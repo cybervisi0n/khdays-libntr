@@ -26,6 +26,8 @@
  *         and loop.  The active scene id lives in data_027e0060.
  * ==========================================================================*/
 
+#include "nitro.h"
+#include "nnsys.h"
 #include "nitro/types.h"
 #include "nitro/os.h"
 
@@ -60,7 +62,6 @@ extern unsigned int VBlank_GetCount(void);   /* GetVBlankCount               */
 extern void  GXi_FlushCommandList(void);                 /* present / VBlank swap        */
 extern void  FrameStep_UpdateTaskQueue(void);                 /* FrameStep_UpdateTaskQueue    */
 extern void  Pad_Sample(void);                 /* per-frame update B           */
-extern void  G3X_ResetMtxStack(void);             /* 0x02006d6c                   */
 extern void  Obj_UpdateAll(int a);                /* render path A (3D)           */
 extern void  Callbacks_Run(int a);                /* render path B (capture)      */
 extern void  SoundMgr_Update(void);
@@ -69,9 +70,6 @@ extern int   Game_PollSceneAlive(void);                 /* Game_PollSceneAlive  
 /* ---- transition / teardown ---- */
 
 extern void  DispCnt_ApplyPendingMode(void);
-extern int   PM_SetLCDPower(int a);                /* DispatchNormalizedArg        */
-extern int   PM_GoSleepMode(int a, int b, int c);
-extern int   PM_GetLCDPower(void);
 extern int   Sleep_IsAllowed(void);
 
 extern int   SoundMgr_PauseBgm(int flag);
@@ -134,7 +132,7 @@ int main(void) {
     /* --- 3. boot resource tables + root/boot task --- */
     func_02016264(&data_027e0350);
     data_020442a0.handle = (int)AllocFromExpHeapWrapper(FS_TryLoadTable(0, 0), gMainHeap);
-    FS_TryLoadTable(data_020442a0.handle, FS_TryLoadTable(0, 0));
+    FS_TryLoadTable((void*)data_020442a0.handle, FS_TryLoadTable(0, 0));
     Obj_InitSystem();
     data_0204c215 = 0;
     Callbacks_Init();

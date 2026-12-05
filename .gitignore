@@ -4,3 +4,4 @@ subprojects/libntrdwc/
 subprojects/libntrsystem/
 subprojects/libntrwifi/
 build_linux/
+.scratch/
