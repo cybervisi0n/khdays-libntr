@@ -1,6 +1,7 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
 
 typedef struct CollCastParams {
     VecFx32 *origin;
@@ -146,7 +147,8 @@ haveMoveVec:
     originVec.x = obj->pos.x;
     originVec.y = groundY;
     originVec.z = baseZ;
-    moveLen = VEC_Normalize(&heightVec, &normDir);
+    // TODO: VEC_normalize is a void function
+    /*moveLen = */VEC_Normalize(&heightVec, &normDir);
     castOrigin = originVec;
     castOrigin.y = obj->pos.y + 0x66 + 0xa00;
     ScaleVec3Fx12(moveLen + 0x410, (int *)&normDir, (int *)&castDir);
@@ -264,7 +266,8 @@ haveMoveVec:
 
         mag = VEC_DotProduct(&heightVec, &faceNormal);
         VEC_MultAdd(-mag, &faceNormal, &heightVec, &slideVec);
-        mag = VEC_Normalize(&slideVec, &slideDir);
+        // TODO: VEC_Normalize is a void function
+        /*mag = */VEC_Normalize(&slideVec, &slideDir);
 
         flags = self->flags;
         if (flags & 0x400) {

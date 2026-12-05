@@ -72,12 +72,6 @@ extern CollisionHit *Collision_RunRayCast(void *world, CollCastParams *params);
 
 static inline fx32 MulRound(fx32 a, fx32 b) { return (fx32)(((fx64)a * b + 0x800) >> 12); }
 
-static inline void VEC_Set(VecFx32 *vec, fx32 x, fx32 y, fx32 z) {
-    vec->x = x;
-    vec->y = y;
-    vec->z = z;
-}
-
 int Actor_ResolveGround(VecFx32 *pos, int *self, int *pOut)
 {
     s16 sentinel;
