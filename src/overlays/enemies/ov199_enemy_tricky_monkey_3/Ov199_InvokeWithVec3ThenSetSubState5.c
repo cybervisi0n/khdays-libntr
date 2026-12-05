@@ -1,6 +1,6 @@
 /* Push the +0x28 vector into 020d43a4; unless busy mark state 5 and dispatch. */
 #include "nitro/types.h"
-#include "nitro/fx_types.h"
+#include "nitro/fx/fx.h"
 
 extern int SetIndexedSlot(int, int, void *);
 extern int Ov199_BuildHeadingRotation(int *self, VecFx32 v, int flag);

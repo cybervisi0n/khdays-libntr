@@ -1,5 +1,5 @@
 
-#include "nitro/fx_types.h"
+#include "nitro/fx/fx.h"
 #include "game/archive.h"
 
 extern int data_ov002_0207f628;

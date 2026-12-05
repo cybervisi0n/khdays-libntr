@@ -3,7 +3,7 @@
  * stats (Ov107_AiState_LoadStats), its +0x1f0 hook the row's Ms up record (Ov107_LoadMsUpRecord). */
 
 #include "nitro/types.h"
-#include "nitro/fx_types.h"
+#include "nitro/fx/fx.h"
 
 typedef struct ActorFlags40 {int pad:1;int bActive:1;} ActorFlags40;
 typedef struct Actor Actor;

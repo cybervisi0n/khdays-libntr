@@ -18,7 +18,7 @@
 
 /* Global camera-commit state (GX dirty flags + cached vectors, NNS_G3dGlb). */
 
-#include "nitro/fx_types.h"
+#include "nitro/fx/fx.h"
 
 extern struct {
     char    _p00[0xd4];

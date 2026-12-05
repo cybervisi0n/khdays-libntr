@@ -2,7 +2,7 @@
  * with the character and draws it. */
 
 #include "nitro/types.h"
-#include "nitro/fx_types.h"
+#include "nitro/fx/fx.h"
 
 extern VecFx32 Ov091_GetMarkPoint(char *self);
 extern void Scene_DrawNode(int p);

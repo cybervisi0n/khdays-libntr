@@ -9,7 +9,7 @@
  * +0x34 / +0x38 are cleared. */
 
 #include "nitro/types.h"
-#include "nitro/fx_types.h"
+#include "nitro/fx/fx.h"
 #include "game/archive.h"
 
 typedef struct Fx32Pair {

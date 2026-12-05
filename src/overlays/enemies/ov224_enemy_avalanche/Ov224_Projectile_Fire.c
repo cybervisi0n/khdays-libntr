@@ -24,7 +24,7 @@
  *    expressions mwcc loads +0xc twice, once predicated for the test and again for the call.
  */
 
-#include "nitro/fx_types.h"
+#include "nitro/fx/fx.h"
 
 extern void Ov107_MoveNodeAndRelayout(int self, char *ap);
 extern void RefreshObjectCallbacks(int rig, int a);

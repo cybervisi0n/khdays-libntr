@@ -10,7 +10,7 @@
  *
  * Matched byte-exact 2026-07-23. One of four byte-identical siblings. */
 
-#include "nitro/fx_types.h"
+#include "nitro/fx/fx.h"
 
 extern void VEC_Subtract(void *a, void *b, void *out);
 extern fx16 FX_Atan2(int x, int z);

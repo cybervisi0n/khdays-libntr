@@ -3,7 +3,7 @@
  * hold, runs the spawn step; with no player near, its enemies are called back. */
 
 #include "nitro/types.h"
-#include "nitro/fx_types.h"
+#include "nitro/fx/fx.h"
 
 typedef struct Ov107Object Ov107Object;
 typedef struct Ov107Actor Ov107Actor;

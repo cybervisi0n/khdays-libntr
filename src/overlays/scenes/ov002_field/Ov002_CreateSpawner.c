@@ -4,7 +4,7 @@
  * a slot for each enemy its group's rows allow (Ov107_Spawner_AddSlot). */
 
 #include "nitro/types.h"
-#include "nitro/fx_types.h"
+#include "nitro/fx/fx.h"
 
 typedef struct Ov107Object Ov107Object;
 struct Ov107Object {

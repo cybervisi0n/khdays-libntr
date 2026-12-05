@@ -1,6 +1,6 @@
 /* Push the +0x28 vector into 020d43a4; unless busy kick anim 3, run 020d4234 and dispatch. */
 #include "nitro/types.h"
-#include "nitro/fx_types.h"
+#include "nitro/fx/fx.h"
 
 extern int Ov107_PostTagUpdate(int, int, int);
 extern int SetIndexedSlot(int, int, void *);

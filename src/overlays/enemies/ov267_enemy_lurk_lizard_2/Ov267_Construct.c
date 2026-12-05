@@ -16,7 +16,7 @@
  * 0x15e. */
 
 #include "nitro/types.h"
-#include "nitro/fx_types.h"
+#include "nitro/fx/fx.h"
 #include "game/archive.h"
 
 typedef void (*Callback)(void);

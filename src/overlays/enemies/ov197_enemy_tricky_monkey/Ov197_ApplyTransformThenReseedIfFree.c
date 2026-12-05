@@ -1,5 +1,5 @@
 
-#include "nitro/fx_types.h"
+#include "nitro/fx/fx.h"
 
 extern int Ov197_BuildHeadingRotation(int *self, VecFx32 v, int flag);
 extern void Ov107_PostTagUpdate(int obj, int a, int b);
