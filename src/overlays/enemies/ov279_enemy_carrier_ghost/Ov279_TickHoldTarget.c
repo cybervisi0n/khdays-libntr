@@ -17,8 +17,8 @@ typedef struct { char pad[0x464]; unsigned long long flags; char pad2[0x12]; } R
 extern void Mtx33_LookAt(int *dst, const VecFx32 *a, const VecFx32 *b, const void *c);
 extern void Quat_FromMtx33(void *dst, const int *src);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int  VEC_Mag(const VecFx32 *v);
+
+
 extern void Ov279_PushOutOfWorld(int world, VecFx32 *pos, int rad, int height);
 extern void func_ov107_020c0b90(int actor, int a, VecFx32 v, int b);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);

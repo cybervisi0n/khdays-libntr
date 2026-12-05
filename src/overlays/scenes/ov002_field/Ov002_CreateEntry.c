@@ -60,7 +60,7 @@ extern Ov002EntryPool *data_ov002_0207f61c;
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int nSize);
 extern void MI_CpuFill8(void *pDest, int nValue, unsigned int nSize);
 extern void NNS_FndAppendListObject(void *pList, Ov002PoolEntry *pObject);
-extern unsigned long long OS_GetTick(void);
+
 extern void *Ov002_FindFreeListEntry(void);
 extern void *Ov002_BumpCounterEntry(void *pEntry, int nDelta, int nOwner);
 extern int Ov002_ForwardToSubDc(int nId);

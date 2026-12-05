@@ -26,7 +26,7 @@ typedef struct {
 
 extern Ov002PanelContext *data_ov002_0207f614;
 
-extern u64 OS_GetTick(void);
+
 extern void Ov002_RetuneAmbientEmitter(void);
 extern void Ov002_StartPanelFadeIn(void);
 

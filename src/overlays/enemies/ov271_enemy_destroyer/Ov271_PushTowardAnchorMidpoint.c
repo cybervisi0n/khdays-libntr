@@ -3,7 +3,7 @@
  * base = self[0x84]; v = base(+0x48) + base(+0x4c) (VEC_Add); scale v by 0x800 (01ffa724); then the
  * 0203bc78 handoff with (self, arg1).
  */
-extern void VEC_Add(void *a, void *b, void *out);
+
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
 extern void Obj_RenderModel(int self, int arg1);
 

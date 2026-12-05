@@ -42,7 +42,7 @@ struct ActorHitEvent {
 };
 
 extern int Ov107_CalcHitDamage(char *actor, struct ActorHitEvent *hit);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Ov107_BuildAndSendUpdate(int actor, int id, unsigned short mode, void *anchor);
 extern const VecFx32 data_02042258;
 

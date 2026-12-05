@@ -24,7 +24,7 @@ typedef struct Ov023SceneRoot {
 
 extern int  LoadGlobalU16At0(void);                                    /* the global mode halfword */
 extern void AnmPlayer_SetFrameStep(void *pDual3D, int nWeight);              /* Dual3D_SetBlendWeight */
-extern void GX_SetBankForLCDC(int nBanks);
+
 extern Ov023SceneRoot data_ov023_0208a784;
 
 void Ov023_ApplyScreenBlend(void)

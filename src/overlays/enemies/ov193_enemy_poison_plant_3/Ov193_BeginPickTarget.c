@@ -15,7 +15,7 @@ typedef struct { unsigned short a, b; } Pair;
 extern int *List_First(void *list);
 extern int *List_Next(void *list);
 extern int RandNextScaled(int bound);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int node, int slot, void *cb);
 extern Pair data_ov193_020d69b0;

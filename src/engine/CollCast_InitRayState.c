@@ -39,7 +39,7 @@ typedef struct CollisionHitRecord {
     s32 distance0c;
 } CollisionHitRecord;
 
-extern s32 VEC_Normalize(VecFx32 *input, VecFx32 *output);
+
 extern CollisionHitRecord data_027e0764;
 
 void CollCast_InitRayState(CollCastState *state, CollCastParams *params)

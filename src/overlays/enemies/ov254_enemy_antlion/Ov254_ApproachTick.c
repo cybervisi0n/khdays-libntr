@@ -8,8 +8,8 @@
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
+
 extern int Ov254_TrackTargetFlatDistance(int *node);
 extern int Ov254_PanelYForPhase(int *state, int a);
 extern void SetIndexedSlot(int *node, int slot, void *cb);

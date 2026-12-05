@@ -15,9 +15,9 @@ extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
 extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
+
 extern void Ov237_RunPreDispatchHook(int shot, const VecFx32 *from, const VecFx32 *dir);
 extern void Ov107_BuildAndSendUpdate(int actor, int bank, int variant, int at);
 extern const short data_0203d210[];

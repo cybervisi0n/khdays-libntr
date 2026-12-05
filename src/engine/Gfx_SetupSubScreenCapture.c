@@ -108,10 +108,10 @@ typedef struct {
     u32 eva;            /* 0x0c */
 } CaptureCfg;
 
-extern void GX_SetGraphicsMode(int a, int b, int c);
-extern void GX_ResetBankForSubOBJ(void);
-extern void GX_SetBankForSubBG(int bank);
-extern void GX_SetBankForLCDC(int bank);
+
+
+
+
 
 void Gfx_SetupSubScreenCapture(CaptureCfg *cfg)
 {

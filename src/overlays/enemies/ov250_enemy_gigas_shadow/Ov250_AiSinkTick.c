@@ -2,7 +2,7 @@
  * floor of 0xcc); when the
  * timer runs out queues action 0xc and clears the step handler. */
 
-extern int FX_Div(int a, int b);
+
 extern void SetIndexedSlot();
 
 void Ov250_AiSinkTick(int this_) {

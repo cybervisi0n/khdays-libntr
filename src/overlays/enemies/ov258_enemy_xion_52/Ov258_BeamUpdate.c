@@ -21,9 +21,9 @@ struct Ov258Beams { char pad[0x3f8]; VecFx32 dirs[2]; };
 extern void Mtx33_LookAt(Mtx33 *out, const VecFx32 *target, const VecFx32 *from, const VecFx32 *up);
 extern void Quat_FromMtx33(Quat *out, const Mtx33 *m);
 extern void Vec3TransformViaTempMtx(VecFx32 *out, const Quat *q, const VecFx32 *in);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
+
+
 extern void Vec4_Normalize(Quat *out, Quat *in);
 extern void QuatFromAxisAngle(Quat *out, const VecFx32 *axis, int angle);
 extern void Quat_Multiply(Quat *out, const Quat *a, const Quat *b);
@@ -31,8 +31,8 @@ extern void Srt_SetTranslation(void *transform, const VecFx32 *translation);
 extern void Srt_SetRotationQuat(void *srt, const Quat *rot);
 extern void Srt_SetScaleXYZ(void *transform, int x, int y, int z);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int FX_Div(int value, int denom);
+
+
 extern int Collision_CastRay(int collision, VecFx32 *start, VecFx32 *ray);
 extern void ScaleVec3Fixed27(int scale, VecFx32 *in, VecFx32 *out);
 extern void Task_MarkFinished(int *node);

@@ -13,9 +13,9 @@ struct v3 { int x, y, z; };
 struct m4 { int w[4]; };
 extern void Quat_Slerp(void *a, int s, void *b, void *m);
 extern void ScaleVec3Fx12(int s, void *v, void *d);
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern int  VEC_Normalize(void *v, void *out);
-extern int  VEC_DotProduct(void *a, void *b);
+
+
+
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern void Ov213_SweepPassHitTest(int *state);
 extern struct v3 data_02042258;

@@ -13,7 +13,7 @@ struct hw60 { unsigned short lo : 8, hi : 8; };
 extern unsigned char data_0204c240;
 extern int *List_First(void *list);
 extern int *List_Next(void *list);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern long long *GetEntryField20ByIndex(int kind);
 
 int Ov124_FindTarget(int self, int *out)

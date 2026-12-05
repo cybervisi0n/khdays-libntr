@@ -3,8 +3,8 @@
 
 #include "game/heap.h"
 
-extern int FS_ReadFile(void *file, void *buf, int size);
-extern void MI_InitUncompContextLZ(void *a, void *buf, void *hdr);
+
+
 
 void *Loader_SetupLZDecompress(char *self, void *file, int existing, int maxSize, int **heap) {
     int hdr;

@@ -57,15 +57,15 @@ typedef struct Obj {
 
 extern void *GetTrackEntryBase(int id);
 extern void ScaleVec3Fx12(int factor, int *src, int *dst);
-extern int VEC_Normalize(const VecFx32 *source, VecFx32 *destination);
+
 extern HitFull *Collision_RunSphereCast(void *world, CollCastParams *params);
 extern void Vec3ScaleAddQ27(int s, const VecFx32 *a, const VecFx32 *b, VecFx32 *c);
 extern void VecFx32FromVecS16(int r0, short *r1, int *r2);
-extern void VEC_MultAdd(int scale, const VecFx32 *v, const VecFx32 *add, VecFx32 *dst);
+
 extern HitFull *Collision_RunRayCast(void *world, CollCastParams *params);
-extern int VEC_Distance(const VecFx32 *a, const VecFx32 *b);
+
 extern int GetFrameRateMode(void);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
 extern HitFull *Collision_CastNearest(void *world, CollCastParams *params);
 
 extern short data_0203d210[];

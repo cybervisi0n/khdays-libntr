@@ -7,8 +7,8 @@ struct flags32 { int bit0 : 1; int live : 1; int targetable : 1; };
 
 extern int *List_First(int list);
 extern int *List_Next(int list);
-extern void VEC_Subtract(int *a, int *b, int *out);
-extern int VEC_Mag(const int *v);
+
+
 
 int Ov107_TriggerSphere_TestPlayers(int self)
 {

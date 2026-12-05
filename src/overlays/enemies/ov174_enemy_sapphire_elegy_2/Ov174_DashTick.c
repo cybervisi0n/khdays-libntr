@@ -15,12 +15,12 @@ struct CastHit {
 };
 
 extern int RandNextScaled(int bound);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
 extern void MTX_MultVec33(const VecFx32 *v, const Mtx33 *m, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern struct CastHit *Collision_CastSphere(void *world, const VecFx32 *from, const VecFx32 *step, int radius);
 extern struct CastHit *Collision_CastRayEx(void *world, const VecFx32 *from, const VecFx32 *step, void *filter);
 extern void ScaleVec3Fixed27(int scale, const VecFx32 *v, VecFx32 *out);

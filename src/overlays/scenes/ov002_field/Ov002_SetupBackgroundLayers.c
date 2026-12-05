@@ -1,9 +1,9 @@
 #include "game/engine.h"
 
-extern void GX_SetBankForBG(int nBank);
-extern void GX_SetBankForBGExtPltt(int nBank);
-extern void GX_SetBankForSubBG(int nBank);
-extern void GX_SetGraphicsMode(int a, int b, int c);
+
+
+
+
 
 /* Bring up the background layers for this scene: claim the VRAM banks and give
  * BG0 the lowest priority with BG1..3 in front of it. */

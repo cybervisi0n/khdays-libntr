@@ -27,7 +27,7 @@ extern const Cmd14 data_ov255_020d2b6e;
 extern int Ov107_FindNearestObject(int obj, int kind);
 extern int *Collision_CastRay(void *collision, VecFx32 *origin, VecFx32 *dir);
 extern void ScaleVec3Fixed27(int plane, VecFx32 *in, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov255_StrikeWindUpTick(int *node);

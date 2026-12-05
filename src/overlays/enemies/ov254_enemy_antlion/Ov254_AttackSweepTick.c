@@ -14,8 +14,8 @@ typedef struct { VecFx32 pos; VecFx32 axis[3]; int ext[3]; } Box;
 
 extern void Ov107_PostTagUpdate(int actor, int pose, int loop);
 extern int Ov107_CollectCapsuleOverlaps(int owner, Box *box, int *hits);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern int Ov107_InvokeHitCallback(int hit, int owner, int item, int kind, VecFx32 *push, int z);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);

@@ -7,7 +7,7 @@ static inline fx32 FX_Mul(fx32 a, fx32 b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
-extern int FX_Div(int a, int b);
+
 
 int Ov107_CalcDamageScale(Actor *obj, fx32 p1, fx32 p2)
 {

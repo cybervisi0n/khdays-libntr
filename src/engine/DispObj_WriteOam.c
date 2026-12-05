@@ -32,7 +32,7 @@ typedef struct DispObj {
 extern void MTX_Rot22_(MtxFx22 *pDst, fx32 sinVal, fx32 cosVal);
 extern void MI_CpuCopy8(const void *src, void *dest, u32 size);
 extern void MTX_ScaleApply22(const MtxFx22 *src, MtxFx22 *dst, fx32 x, fx32 y);
-extern fx32 FX_Inv(fx32 v);
+
 extern int TableAppendRecord(void *base, MtxFx22 *pMtx);
 extern u16 func_020124e0(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellData *pCell,
                          const MtxFx22 *pMtxSR, const NNSG2dFVec2 *pBaseTrans, u16 affineIndex,

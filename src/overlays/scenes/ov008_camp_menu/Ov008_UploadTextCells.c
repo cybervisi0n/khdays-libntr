@@ -16,7 +16,7 @@ struct Cell { int f0; struct Src *pChar; struct Src *pPltt; };
 
 extern int  *data_ov008_02090fa4;
 extern void *Archive_LoadFile(unsigned int entry, int mode, int a);      /* Archive_LoadFile */
-extern void  GX_LoadBGPltt(unsigned int src, int off, unsigned int len);     /* func_02007154 */
+     /* func_02007154 */
 extern void  GX_LoadBG1Char(void *src, int off, unsigned int len);
 extern void  GXS_LoadBG1Char(void *src, int off, unsigned int len);
 extern void  GX_LoadBG2Char(void *src, int off, unsigned int len);

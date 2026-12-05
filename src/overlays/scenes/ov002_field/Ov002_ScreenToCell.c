@@ -1,7 +1,7 @@
 /* Convert a screen-space pair into the panel's cell coordinates: divide each
  * axis by the cell size at +0x10 and bias by the origin halfwords at +0 and +2,
  * shifted into Q12. */
-extern int FX_Div(int numerator, int denominator);
+
 
 extern char *data_ov002_0207f638;
 

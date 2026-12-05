@@ -14,8 +14,8 @@ typedef struct { int m[9]; } MtxFx33;
 
 extern void Mtx33_LookAt(void *out, void *a, int b, VecFx32 *c);
 extern void Quat_FromMtx33(void *dst, void *src);
-extern void VEC_Subtract(void *a, void *b, void *out);
-extern int VEC_Normalize(void *a, void *b);
+
+
 extern void SetIndexedSlot(void *node, int idx, void *cb);
 extern VecFx32 data_02042264;
 

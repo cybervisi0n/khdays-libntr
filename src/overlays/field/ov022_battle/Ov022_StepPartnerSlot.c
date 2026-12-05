@@ -258,17 +258,17 @@ extern struct PlayerSlot *GetPlayerSlotTableEntry(int nSlot);                   
 extern int GetFrameRateMode(void);                                                 /* 0: 30 fps, 1: 20 fps, 2: 60 fps */
 extern int Ov022_IsInputAllowedForActiveSlot(void);                                           /* Ov022_IsInputAllowedForActiveSlot */
 extern void Ov022_SetBit5OfHalf0IfByte2(struct ReactionCtx *pCtx);                      /* ov022_SetBit5OfHalf0IfByte2 */
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
-extern int VEC_Mag(VecFx32 *pVec);
+
+
 extern void Ov022_RequestGuardBreak(struct Actor *pActor);                          /* Ov022_RequestGuardBreak */
-extern int VEC_Distance(VecFx32 *pA, VecFx32 *pB);                             /* VEC_Distance */
+                             /* VEC_Distance */
 extern int Ov022_FindApproachDir(struct Actor *pActor, struct Actor *pLeader, VecFx32 *pPoint);
-extern void VEC_MultAdd(int nScale, VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 extern int Ov022_SteerPartnerToPoint(struct Actor *pSelf, struct Actor *pLeader, VecFx32 *pPoint, int bNoClimb);   /* Ov022_SteerPartnerToPoint */
 extern void func_ov022_020aeef8(struct Actor *pActor, struct Actor *pLeader);    /* ToggleSlotStateAroundCall */
-extern void VEC_Normalize(VecFx32 *pIn, VecFx32 *pOut);                         /* VEC_Normalize */
-extern void VEC_CrossProduct(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+                         /* VEC_Normalize */
+
+
 extern void Ov022_StepFollowSlot(struct Actor *pActor, struct Actor *pPartner);   /* Ov022_StepFollowSlot */
 extern int Ov022_IsState9Or6WithFlag200(struct ActionOwner *pRun);                       /* ov022_IsState9Or6WithFlag200 */
 extern int Session_RandNext(void);                                                 /* Session_RandNext */

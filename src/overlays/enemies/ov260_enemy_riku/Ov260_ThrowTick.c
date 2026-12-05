@@ -11,9 +11,9 @@
 
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern void Ov260_PlaySound(int owner, int mode, int arg);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int x, int y);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Ov260_PlacePart(int part, VecFx32 *at, VecFx32 *dir);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const short data_0203d210[];

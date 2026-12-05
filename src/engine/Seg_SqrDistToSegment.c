@@ -17,8 +17,8 @@ typedef struct Segment3 {
     fx32 length;                        /* +0x18 */
 } Segment3;
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern fx32 VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
+
 extern void ScaleVec3Fx12(fx32 scale, const VecFx32 *v, VecFx32 *out);  /* scale a vector */
 extern fx64c FX_DivFx64c(fx32 numer, fx32 denom);                     /* FX_DivFx64c */
 extern fx64 func_020201b8(fx64 numer, fx64 denom);                      /* 64-bit signed divide */

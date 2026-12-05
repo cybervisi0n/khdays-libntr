@@ -52,7 +52,7 @@ extern void Ov002_InitPlayRecord(void);
 extern void MI_CpuFill8(void *dest, int data, int size);
 extern void Game_ApplyModeFlags(void);
 extern void GameState_SetField(int a, int b, int c);
-extern int OS_SPrintf(char *dst, const char *fmt, ...);
+
 extern int  Msg_OpenContainerAndReadHeader(char *buf, int a);
 extern void Ov002_ResetGlobalTracks(int a);
 extern void Ov002_ClearRosterRow(void);

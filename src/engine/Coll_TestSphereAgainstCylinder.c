@@ -14,7 +14,7 @@ typedef struct CollCastState {
  u8 pad28[0x54-0x28]; VecFx32 vRayEnd;
  u8 pad60[0x74-0x60]; s32 nRadius,nNearestHit;
 } CollCastState;
-extern s32 FX_Sqrt(s32);
+
 extern s64 FX_DivFx64c(s32,s32);
 #define MUL(a,b) ((s32)(((s64)(a)*(b)+0x800)>>12))
 s32 Coll_TestSphereAgainstCylinder(CollisionObject *object,CollCastState *query)

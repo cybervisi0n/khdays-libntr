@@ -48,7 +48,7 @@ struct Params {
 
 extern void func_ov022_020ad44c(VecFx32 *out, char *self);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Ov022_ScaleMoveDamage(char *self, int spin, void *a, void *b);
 extern int Ov022_RunReachHandlers(char *self, struct EmitPair *emit, void *params);
 extern void Ov022_SendAimMessage(char *emitter, int slot, struct EffectRecord *rec);

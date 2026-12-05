@@ -5,7 +5,7 @@
 
 typedef struct { int x, y, z, w; } Quat;
 
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
+
 extern void Quat_FromTwoVectors(Quat *out, const VecFx32 *from, const VecFx32 *to);
 extern void Srt_SetRotationQuat(char *srt, Quat *q);
 extern const VecFx32 data_02042258;

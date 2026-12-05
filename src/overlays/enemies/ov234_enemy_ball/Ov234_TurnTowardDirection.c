@@ -78,11 +78,11 @@ extern const VecFx32 data_02041dc8;
 extern const short data_0203d210[];
 
 extern void Srt_SetRotationQuat(VecFx32 *, VecFx32 *);
-extern int VEC_DotProduct(VecFx32 *, VecFx32 *);
+
 extern void ScaleVec3Fx12(int, VecFx32 *, VecFx32 *);
 extern void VEC_Subtract(VecFx32 *, VecFx32 *,
                          VecFx32 *);
-extern int VEC_Normalize(VecFx32 *, VecFx32 *);
+
 extern fx16 FX_Atan2(int, int);
 extern void Ov107_BuildAndSendUpdate(struct Ov234Object *, int, int, int);
 

@@ -49,7 +49,7 @@ typedef struct Ov022SelectorContext {
 extern Ov022SelectorContext *NNSi_FndGetCurrentRootHeap(void);
 extern VecFx32 *func_ov022_020881f8(int index);
 extern Ov022PartNode *List_First(void *list);
-extern int VEC_Distance(const VecFx32 *a, const VecFx32 *b);
+
 extern int Ov107_HitShape_TestSphere(void *part, const SphereFx32 *sphere, int mode);
 extern void func_ov022_0208484c(int *state, Ov022Candidate *candidate,
                                 Ov022PartNode *part,

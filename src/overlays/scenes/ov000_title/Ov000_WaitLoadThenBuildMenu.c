@@ -3,7 +3,7 @@
 extern void Ov000_StartNewGameMode(void);
 extern void Ov000_ModeSelect_InitObjects(void);
 extern void Ov000_SetupLogoTileSurfaces(void);
-extern long long OS_GetTick(void);
+
 extern void Ov000_DispatchIndexedCallback(void);
 extern char *data_ov000_0205ac28;
 

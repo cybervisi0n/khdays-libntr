@@ -12,8 +12,8 @@ typedef struct { int m[9]; } Mtx33;
 extern void func_ov022_020ad44c(VecFx32 *pOut, char *self);
 extern void MTX_RotY33_(Mtx33 *m, int nSin, int nCos);
 extern void MTX_MultVec33(const VecFx32 *v, const Mtx33 *m, VecFx32 *out);
-extern int VEC_Mag(const VecFx32 *v);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *unit);
+
+
 extern char *data_ov095_020bcba0;
 extern short data_0203d210[];
 

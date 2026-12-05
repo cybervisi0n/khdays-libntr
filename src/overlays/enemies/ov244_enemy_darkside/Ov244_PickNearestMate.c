@@ -4,7 +4,7 @@
  * ties resolve by the bucket count. The winner's bucket is incremented and returned. */
 extern int *List_First(int list);
 extern int *List_Next(int list);
-extern void VEC_Subtract(int *a, int *b, int *out);
+
 
 struct Flags40 { int b0 : 1; int b1 : 1; };
 

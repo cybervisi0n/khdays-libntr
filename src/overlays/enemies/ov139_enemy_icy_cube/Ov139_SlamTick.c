@@ -68,10 +68,10 @@ struct Ov204SlamState {
 extern int Ov107_ActionResource_GetOffsetAndScale(void *part, VecFx32 *out);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern void Ov107_BuildAndSendUpdate(struct Ov204Owner *owner, int a, int id, VecFx32 *at);
-extern int FX_Div(int a, int b);
+
 extern int Ov107_CollectEntitiesTouchingDisc(struct Ov204Owner *owner, struct BoxQuery *query, int *out);
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *a, VecFx32 *d);
+
+
 extern int Ov107_InvokeHitCallback(int hit, struct Ov204Owner *a, struct Ov204Owner *b, int kind, VecFx32 *push, int z);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const VecFx32 data_02042270;

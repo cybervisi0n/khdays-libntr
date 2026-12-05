@@ -8,8 +8,8 @@
 typedef struct { VecFx32 c; int r; } Sphere;
 
 extern int Ov107_CollectSphereOverlaps(int body, Sphere *src, int *out);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern int Ov107_InvokeHitCallback(int hit, int a, int b, int mode, VecFx32 *push, int z);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
 

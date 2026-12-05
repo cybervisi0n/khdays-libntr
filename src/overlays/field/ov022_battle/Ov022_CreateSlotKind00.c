@@ -77,7 +77,7 @@ extern struct ActorSlot *Ov022_CreateChannel(struct ReactionCtx *pCtx, int nKind
                                              int nTag, int nSubKind, int nSize);
 extern void Ov022_BindSlotParts(struct ActorSlot *pSlot, void *pSeq, int nFirst,
                                 int nSecond);
-extern int FX_Mul(int nScale, int nValue);
+
 
 void Ov022_CreateSlotKind00(struct ReactionCtx *pCtx, void *pSeq, int nSubKind,
                          const struct SlotTemplate *pTpl)

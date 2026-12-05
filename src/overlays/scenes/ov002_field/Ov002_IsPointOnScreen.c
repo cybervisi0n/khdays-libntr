@@ -6,10 +6,10 @@
 typedef unsigned int uint;
 
 extern int func_0201653c(const VecFx32 *, int *, int *);
-extern void VEC_Subtract(const VecFx32 *, const VecFx32 *, VecFx32 *);
-extern int VEC_Mag(const VecFx32 *);
-extern int VEC_Normalize(const VecFx32 *, VecFx32 *);
-extern int VEC_DotProduct(const VecFx32 *, const VecFx32 *);
+
+
+
+
 extern VecFx32 data_020475ac[];
 extern VecFx32 data_020475c4;
 

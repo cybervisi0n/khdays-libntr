@@ -17,11 +17,11 @@ struct Flags60 { u16 lo : 8; u16 hi : 8; };
 
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
 extern ListNode *List_First(void *list);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
-extern int FX_Div(int num, int den);
+
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const void *a, const void *b, void *out);
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov235_SwoopTick(int *node);
 

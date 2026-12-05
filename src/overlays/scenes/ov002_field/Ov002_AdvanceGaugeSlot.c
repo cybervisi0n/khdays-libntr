@@ -37,7 +37,7 @@ extern Ov002PresetRow data_ov002_0207de04[];
 /* The quotient is the low half of the helper's long long return; writing `/`
  * emits _s32_div_f, which is not linkable here (same as at 0205a830). */
 extern long long func_02020400(int nNumerator, int nDenominator);
-extern unsigned long long OS_GetTick(void);
+
 extern void Ov002_DrawGaugeTweenCell(int nHandle, int nIndex, int nValue);
 extern void Ov002_DrawShortLayoutRow(int nHandle, int nIndex, int nValue);
 extern void Ov002_RunPresetCallbacks(int nHandle, int nIndex, int nValue,

@@ -47,7 +47,7 @@ extern Ov000LoadContext *data_ov000_0205ac24;
 
 extern int   GetLanguage(void);
 extern void *Msg_OpenContainerAndReadHeader(const void *data, int id);
-extern void  OS_Terminate(void);
+
 extern void  Ov000_InitFromDescAndMark(u8 *obj, Ov000LayoutTemplate *tmpl);
 extern void  Ov000_LoadBlockProcessAndFree(u8 *obj, const char *data, int count);
 extern void  ClampToRange0to16At0x4628(u8 *obj, int v);

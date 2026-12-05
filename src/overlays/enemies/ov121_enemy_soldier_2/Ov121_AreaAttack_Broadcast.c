@@ -87,8 +87,8 @@ extern VecFx32 data_02042258;
 extern struct Ov120AreaMsg data_ov121_020cfd14;
 
 extern int Ov107_CollectSphereOverlaps(struct Ov120Actor *owner, void *query, void *results);
-extern void VEC_Subtract(void *a, void *b, void *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *unit);
+
+
 extern void ScaleVec3Fx12(int scale, void *src, void *dst);
 extern int Ov107_InvokeHitCallback(int ent, struct Ov120Actor *a, struct Ov120Actor *b, int mode,
                                void *dir, int flag);

@@ -12,8 +12,8 @@ struct Mtx22 {
     int m[4];
 };
 
-extern void GX_SetBankForSubBG(int nBank);
-extern void GX_SetBankForSubOBJ(int nBank);
+
+
 extern void GXS_SetGraphicsMode(int nMode);
 extern void Ov024_MobiClip_LoadSpriteGrid(int bMainScreen);
 extern void MTX_Identity22_(struct Mtx22 *pMtx);

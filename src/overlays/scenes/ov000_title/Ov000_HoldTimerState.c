@@ -11,7 +11,7 @@ typedef void *StateFn;
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
 extern void  Ov000_SetupBootTextScreen(int);
-extern unsigned long long OS_GetTick(void);
+
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
 extern int   Ov000_BackupAccessGate(void);
 extern void  MI_CpuFill8(void *dst, int val, int size);

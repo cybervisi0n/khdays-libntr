@@ -12,7 +12,7 @@
 #include "game/engine.h"
 
 extern int Ov022_StepAnchorDelta(char *self, void *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void *Ov022_ActorSetState(char *self, int state);
 extern char *data_ov049_020b4d00;
 

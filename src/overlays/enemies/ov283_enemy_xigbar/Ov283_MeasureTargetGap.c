@@ -5,8 +5,8 @@
 #include "game/actor.h"
 
 extern int Ov107_FindNearestObject();
-extern void VEC_Subtract(int *a, int *b, int *out);
-extern int VEC_Normalize(int *source, int *destination);
+
+
 extern fx16 FX_Atan2();
 
 typedef struct {

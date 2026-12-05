@@ -58,17 +58,17 @@ struct Ov153FlightState {
 };
 
 extern int Ov107_CollectSphereOverlaps(char *item, VecFx32 *sphere, struct Ov153Actor **out);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern int Ov107_InvokeHitCallback(struct Ov153Actor *hit, struct Ov153Actor *a, char *item, int kind, const VecFx32 *push, int z);
 extern void Ov107_BuildAndSendUpdate(struct Ov153Actor *owner, u16 a, u16 id, VecFx32 *pos);
 extern void SetIndexedSlot(int node, int slot, void *cb);
 extern struct Ov153Actor *Ov107_FindNearestObject(struct Ov153Actor *owner, int mode);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
+
 extern fx16 FX_Atan2(int x, int z);
-extern int VEC_Mag(const VecFx32 *v);
+
 extern const short data_0203d210[];
 extern const PosMsg data_ov154_020d1c68;
 extern const PosMsg data_ov154_020d1c76;

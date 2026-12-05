@@ -34,12 +34,12 @@ extern int Ov022_GetEntryField66(int index);
 extern int Ov002_GetSlotTableByte(int group);
 extern Ov022TargetEntry *Ov002_List_GetWord(int value);
 extern Ov022Target *Ov002_TriggerEntryActive(Ov022TargetEntry *entry);
-extern int VEC_Distance(const VecFx32 *a, const VecFx32 *b);
+
 extern int Ov002_TriggerEntrySecondary(Ov022TargetEntry *entry);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Mag(const VecFx32 *vector);
-extern void VEC_Normalize(const VecFx32 *source, VecFx32 *destination);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
+
+
+
 extern void Ov022_ComputeApproachPoint(Ov022Actor *actor, Ov022Target *target,
                                 VecFx32 *result, int mode);
 extern int func_ov022_02085cc0(u32 *state, const VecFx32 *result);

@@ -21,15 +21,15 @@ static volatile u16 *const REG_BG3CNT = (volatile u16 *)0x0400000e;
 static volatile u16 *const REG_DISP3DCNT = (volatile u16 *)0x04000060;
 static volatile u16 *const REG_POWCNT = (volatile u16 *)0x04000304;
 
-extern void GX_SetBankForLCDC(int nBanks);
+
 extern void MIi_CpuClearFast(u32 nValue, void *pDst, u32 nSize);
-extern void GX_DisableBankForLCDC(void);
-extern void GX_SetBankForTex(int nBank);
-extern void GX_SetBankForTexPltt(int nOffset);
-extern void GX_SetBankForOBJ(int nBank);
-extern void GX_SetBankForBG(int nBank);
-extern void GX_SetBankForBGExtPltt(int nBank);
-extern void GX_SetGraphicsMode(int nMode, int nBgMode, int nBg0Mode);    /* GX_SetGraphicsMode */
+
+
+
+
+
+
+    /* GX_SetGraphicsMode */
 extern void NNS_GfdResetFrmTexVramState(void);
 extern void NNS_GfdInitFrmTexVramManager(int nA, int nB);
 extern void NNS_GfdResetFrmPlttVramState(void);

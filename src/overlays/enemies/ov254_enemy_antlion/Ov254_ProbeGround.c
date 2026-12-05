@@ -7,7 +7,7 @@
 
 extern int Collision_CastRay(int grid, VecFx32 *pos, VecFx32 *ray);
 extern void ScaleVec3Fixed27(int scale, VecFx32 *in, VecFx32 *out);
-extern void VEC_Add(const void *a, const void *b, void *out);
+
 
 int Ov254_ProbeGround(int *self, VecFx32 pos, int *outY)
 {

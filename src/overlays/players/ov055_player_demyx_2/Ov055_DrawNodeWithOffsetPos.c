@@ -3,7 +3,7 @@
 
 #include "nitro/fx/fx.h"
 
-extern void VEC_Add(const void *a, const void *b, void *ab);
+
 extern void Scene_DrawNode(int a);
 
 typedef struct {

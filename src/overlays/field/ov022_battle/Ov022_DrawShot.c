@@ -28,7 +28,7 @@ extern struct {
 } NNS_G3dGlb;
 
 extern void MTX_Identity33_(int *m);
-extern void VEC_Normalize(const VecFx32 *pIn, VecFx32 *pOut);   /* VEC_Normalize */
+   /* VEC_Normalize */
 extern void MTX_RotY33_(int *m, int nSin, int nCos);
 extern void MTX_RotX33_(int *m, int nSin, int nCos);
 extern void MTX_Concat33(const int *a, const int *b, int *out);

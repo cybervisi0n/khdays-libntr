@@ -16,7 +16,7 @@
 
 typedef struct { unsigned short a, b; } Ov277Pair;
 
-extern void VEC_Subtract(void *a, void *b, void *out);
+
 extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(void *node, int idx, void *cb);
 extern void Ov277_AiSwingRecover(void);

@@ -21,7 +21,7 @@
 #include "game/enemy_common.h"
 
 extern int Ov199_BuildHeadingRotation(int *self, VecFx32 v, int flag);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *dst);
+
 extern void SetIndexedSlot(int *self, int action, void *cb);
 extern void Ov199_PointHeadingCheckPose(void);
 

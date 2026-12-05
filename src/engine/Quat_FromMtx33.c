@@ -11,7 +11,7 @@
 
 #include "nitro/types.h"
 
-extern s32 FX_Sqrt(s32 x);
+
 extern s64 FX_DivFx64c(s32 num, s32 denom);
 extern unsigned char data_020420f4[3];
 

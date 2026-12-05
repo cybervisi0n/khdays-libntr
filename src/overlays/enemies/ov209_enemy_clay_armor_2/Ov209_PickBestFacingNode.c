@@ -9,9 +9,9 @@ struct hw60 { unsigned short lo : 8, hi : 8; };
 extern void Vec3TransformViaTempMtx(void *out, void *src, void *w);
 extern int  List_First(int list);
 extern int  List_Next(int list);
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern void VEC_Normalize(void *a, void *b);
-extern int  VEC_DotProduct(void *a, void *b);
+
+
+
 extern int  data_02042258;
 
 int Ov209_PickBestFacingNode(int self, int *out) {

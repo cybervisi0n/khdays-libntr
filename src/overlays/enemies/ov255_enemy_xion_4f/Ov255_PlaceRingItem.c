@@ -11,10 +11,10 @@ typedef struct { int w[4]; } Quat;
 
 #define ANG2IDX(a) ((unsigned short)(((long long)(a) * 0x28be60db9391LL + 0x80000000000LL) >> 44) >> 4)
 
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
-extern void VEC_CrossProduct(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
+
 extern void Quat_FromTwoVectors(Quat *out, const VecFx32 *a, const VecFx32 *b);
-extern void VEC_Add(const void *a, const void *b, void *out);
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern const VecFx32 data_02042258;
 extern const short data_0203d210[];

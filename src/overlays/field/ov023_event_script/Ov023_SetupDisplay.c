@@ -17,15 +17,15 @@ static volatile u16 *const REG_BG0CNT = (volatile u16 *)0x04000008;
 static volatile u16 *const REG_BG1CNT = (volatile u16 *)0x0400000a;
 static volatile u32 *const REG_DISPCNT_SUB = (volatile u32 *)0x04001000;
 
-extern void GX_SetBankForTex(int nBank);
-extern void GX_SetBankForTexPltt(int nOffset);
-extern void GX_SetBankForBG(int nBank);
-extern void GX_SetGraphicsMode(int nMode, int nBgMode, int nBg0Mode);    /* GX_SetGraphicsMode */
+
+
+
+    /* GX_SetGraphicsMode */
 extern void Ov002_SetDisplaySwap(int nMode);
-extern void GX_SetBankForBGExtPltt(int nBank);
+
 extern void G3X_SetClearColor(u32 nColor, u32 nAlpha, u32 nDepth, u32 nPolygonId, int bFog);
-extern void GX_SetBankForSubBG(int nBank);
-extern void GX_SetBankForSubOBJ(int nBank);
+
+
 extern void NNS_GfdResetFrmTexVramState(void);
 extern void NNS_GfdInitFrmTexVramManager(int nA, int nB);
 extern void NNS_GfdResetFrmPlttVramState(void);

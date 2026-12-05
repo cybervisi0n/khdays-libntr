@@ -12,7 +12,7 @@
 
 struct b8 { unsigned int b : 8; };
 extern int Ov107_FindNearestObject(int obj, int out);
-extern void VEC_Subtract(void *a, void *b, void *d);
+
 extern fx16 FX_Atan2(int x, int z);
 extern void Ov156_ProbeGroundBelowNode(int *state, int *p);
 extern long long FX_DivFx64c(int a, int b);

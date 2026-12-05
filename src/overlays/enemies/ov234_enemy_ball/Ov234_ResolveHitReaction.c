@@ -71,7 +71,7 @@ extern int Ov107_CalcHitDamage();
 extern void Ov107_BuildAndSendUpdate(struct Ov234Actor *, int, u16, int);
 extern void ScaleVec3Fx12(int, VecFx32 *, VecFx32 *);
 extern fx16 FX_Atan2(int, int);
-extern int VEC_Normalize(VecFx32 *, VecFx32 *);
+
 extern void func_ov107_020c0b90(struct Ov234Object *, int,
                                 VecFx32, int);
 

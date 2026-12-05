@@ -15,9 +15,9 @@ struct BombPair { int obj; int active; };
 struct Spawner { char pad[0x774]; struct BombPair pair[10]; };
 
 extern int CreateRegistryEntry(int scene, int kind, int size, void *cb, void *cls, struct Bomb **out);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
+
+
 extern CollisionHit *Collision_CastRay(void *collision, VecFx32 *origin, VecFx32 *direction);
 extern void Srt_SetTranslation(void *srt, const VecFx32 *v);
 extern void Ov252_GemStart(void);

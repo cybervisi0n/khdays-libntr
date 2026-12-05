@@ -52,10 +52,10 @@ typedef struct Ov254RollState {
     int bSkipTarget;
 } Ov254RollState;
 
-extern int VEC_Mag(const VecFx32 *v);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *d);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
+
+
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern int Ov107_CollectSphereOverlaps(int actor, Sphere *sphere, int *out);
 extern int Ov107_InvokeHitCallback(int hit, int owner, int item, int kind, VecFx32 *push, int z);

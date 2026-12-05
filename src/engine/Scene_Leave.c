@@ -27,7 +27,7 @@ extern u8 data_0204c240;
 extern char gPauseRefreshName[16];
 extern int LoadGlobalU16At0(void);
 extern void SetGameMode(int mode);
-extern void OS_SetTick(unsigned long long nTick);
+
 extern void VBlank_SetCount(unsigned int count);
 extern void SNDi_BroadcastChannelOp(int op);
 extern int SoundMgr_StartStream(int slot, int pos);

@@ -61,7 +61,7 @@ extern void Ov000_LayoutSelectionPages(void);
 extern void Ov000_BuildPageTextSurfaces(void);
 extern void Ov000_UpdateNumberDisplays(void);
 extern void Tween_Clear(void *tween);
-extern u64 OS_GetTick(void);
+
 extern void Ov000_PlaceCursorByMode(int enabled, int mode);
 extern void Ov000_TickSelectionScene(void);
 

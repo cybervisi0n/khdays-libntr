@@ -11,8 +11,8 @@
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
-extern void VEC_Subtract(void *a, void *b, void *out);
-extern int VEC_Normalize(void *a, void *b);
+
+
 extern void Ov192_RelayoutAndStoreVec(int obj, void *p, VecFx32 *v);
 extern void SetIndexedSlot(void *node, int idx, void *cb);
 

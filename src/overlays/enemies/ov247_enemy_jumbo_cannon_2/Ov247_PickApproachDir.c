@@ -37,9 +37,9 @@
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *dst);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *unit);
-extern int FX_Div(int num, int den);
+
+
+
 extern fx16 FX_Atan2(int x, int z);
 extern VecFx32 data_02042258;
 extern const short data_0203d210[];

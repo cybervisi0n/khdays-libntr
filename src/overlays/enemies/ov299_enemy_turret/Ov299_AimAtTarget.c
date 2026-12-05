@@ -1,12 +1,12 @@
 
 #include "nitro/fx/fx.h"
 
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *out, VecFx32 *in);
+
+
 extern fx16 FX_Atan2(int x, int z);
 /* The symbol named FX_Inv at 0x01ff8a04 forwards r0 AND r1 to FX_DivAsync: it is
    the SDK's FX_Div(numer, denom). Declared with both parameters for that reason. */
-extern int FX_Div(int numer, int denom);
+
 
 #define FX_MUL(a, b) ((int)(((long long)(a) * (b) + 0x800) >> 12))
 

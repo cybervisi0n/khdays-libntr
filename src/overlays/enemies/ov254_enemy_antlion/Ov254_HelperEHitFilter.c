@@ -9,9 +9,9 @@
 
 struct HitWord { unsigned int lo : 16, hi : 16; };
 
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
+
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 
 int Ov254_HelperEHitFilter(char *self, int src, unsigned int *hit)

@@ -4,18 +4,18 @@
 #include "nitro/types.h"
 #include "game/engine.h"
 
-extern void GX_SetBankForTex(int bank);
-extern void GX_SetBankForTexPltt(int offset);
-extern void GX_SetBankForBG(int bank);
-extern void GX_SetBankForOBJ(int bank);
-extern void GX_SetBankForSubBG(int bank);
-extern void GX_SetBankForSubOBJ(int bank);
-extern void GX_SetGraphicsMode(int displayMode, int bgMode, int bg0Mode);
+
+
+
+
+
+
+
 extern void GXS_SetGraphicsMode(int bgMode);
-extern void GX_SetBankForOBJExtPltt(int bank);
-extern void GX_SetBankForBGExtPltt(int bank);
-extern void GX_SetBankForSubOBJExtPltt(int bank);
-extern void GX_SetBankForSubBGExtPltt(int bank);
+
+
+
+
 extern void G2x_SetBlendAlpha_(
     volatile u16 *reg, int firstTarget, int secondTarget, int eva, int evb);
 

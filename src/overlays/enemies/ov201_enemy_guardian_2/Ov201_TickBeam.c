@@ -58,9 +58,9 @@ typedef struct Ov200BeamState {
     VecFx32 *pTo;         /* +0x4c */
 } Ov200BeamState;
 
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *in, VecFx32 *out);
 extern void Srt_SetTranslation(void *srt, const VecFx32 *trans);
 extern void Vec3TransformViaTempMtx(VecFx32 *out, void *rot, const VecFx32 *in);
@@ -70,7 +70,7 @@ extern void Srt_SetRotationQuat(void *srt, Quat *q);
 extern struct CollisionHit *Collision_CastSphereEx(void *coll, VecFx32 *origin, VecFx32 *dir, int radius, void *ignore);
 extern struct CollisionHit *Collision_CastRay(void *coll, VecFx32 *origin, VecFx32 *dir);
 extern void ScaleVec3Fixed27(int scale, VecFx32 *in, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *in, VecFx32 *out);
+
 extern void Ov201_RingBufferFillSlot(int *ring, VecFx32 *pos, VecFx32 *normal);
 extern void Srt_SetScaleXYZ(void *srt, int x, int y, int z);
 extern int Ov107_CollectSegmentOverlaps(int owner, BeamQuery *query, int *hits);

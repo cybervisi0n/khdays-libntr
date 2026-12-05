@@ -21,8 +21,8 @@
 
 #include "nitro/fx/fx.h"
 
-extern int VEC_Mag(const VecFx32 *v);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *unit);
+
+
 extern int FX_Atan2Idx(int x, int z);
 extern unsigned char data_0204c240;
 extern void Ov049_HoverStep(void);

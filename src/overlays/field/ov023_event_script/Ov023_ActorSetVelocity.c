@@ -19,9 +19,9 @@ typedef struct Ov023Actor {
     int  nAngleTarget;        /* 0x1a34 */
 } Ov023Actor;
 
-extern void VEC_Normalize(const VecFx32 *pVec, VecFx32 *pOut);      /* VEC_Normalize */
+      /* VEC_Normalize */
 extern u16  FX_Atan2Idx(int nY, int nX);
-extern int  VEC_Mag(const VecFx32 *pVec);
+
 
 void Ov023_ActorSetVelocity(Ov023Actor *pActor, VecFx32 *pVelocity)
 {

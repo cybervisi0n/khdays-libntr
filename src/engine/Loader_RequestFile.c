@@ -6,16 +6,16 @@
 #include "game/engine.h"
 
 extern int *Loader_PopFreeRequest(void);
-extern void FS_InitFile(void *file);
+
 extern void FSi_WaitForCardThread(void);
 extern int Archive_OpenSubfileByHandle(void *file, u32 id);
 extern int strlen(const char *s);
 extern char *Msg_BuildLangPath(char *name);
-extern int FS_OpenFile(void *file, const char *path);
+
 extern void *Loader_SetupLZDecompress(
     char *self, void *file, int existing, int maxSize, int **heap, int id);
-extern int FS_CloseFile(char *file);
-extern int OS_SendMessage(char *q, void *msg, int flags);
+
+
 extern int gFileLoader[];
 extern char data_0204bc1c[];
 extern const unsigned char data_02041c48[128];

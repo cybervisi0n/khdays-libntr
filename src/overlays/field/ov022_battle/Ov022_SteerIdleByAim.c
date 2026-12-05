@@ -107,7 +107,7 @@ extern u8 data_ov022_020b2eb0;              /* gOv022RecoilPick */
 extern short data_0203d210[];               /* kFxSinCosTable: sin, cos pairs */
 
 extern int Session_GetLocalPlayerIndex(void);                                                 /* Session_GetLocalPlayerIndex */
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 extern int Ov022_ActorSetState(struct Actor *pActor, int nState);              /* Ov022_ActorSetState */
 extern int Slot_EvalPackedParam(int nId, int nRule);                                   /* Slot_EvalPackedParam */
 extern int Ov022_ClampAngleTowardTarget(struct Actor *pActor, u32 nAngle);               /* Ov022_ClampAngleTowardTarget */

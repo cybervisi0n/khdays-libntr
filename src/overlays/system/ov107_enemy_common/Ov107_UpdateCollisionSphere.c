@@ -1,7 +1,7 @@
 /* Recomputes the node's world collision sphere and its AABB from the local sphere. Returns the box.
  */
 
-extern void VEC_Add(int *a, int *b, int *out);
+
 extern int SphereToAABB(int *aabb, int *sphere);
 
 int Ov107_UpdateCollisionSphere(int node) {

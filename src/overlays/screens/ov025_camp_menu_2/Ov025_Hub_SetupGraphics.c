@@ -25,22 +25,22 @@ static volatile DisplayRegisters *const SUB_DISPLAY = (volatile DisplayRegisters
 static volatile u16 *const REG_DISP3DCNT = (volatile u16 *)0x04000060;
 static volatile u16 *const REG_POWCNT1 = (volatile u16 *)0x04000304;
 
-extern void  GX_SetBankForTex(int nBank);
-extern void  GX_SetBankForTexPltt(int nOffset);
+
+
 extern void  G3X_SetClearColor(int nColour, int nAlpha, int nDepth, int nPolyId, int bFog);
 extern void  NNS_GfdResetFrmTexVramState(void);
 extern void  NNS_GfdInitFrmTexVramManager(int nA, int nB);
 extern void  NNS_GfdResetFrmPlttVramState(void);
 extern void  NNS_GfdInitFrmPlttVramManager(int nA, int nB);
-extern void  GX_SetBankForOBJExtPltt(int nBank);
-extern void  GX_SetBankForOBJ(int nBank);
-extern void  GX_SetBankForBG(int nBank);
-extern void  GX_SetBankForBGExtPltt(int nBank);
-extern void  GX_SetGraphicsMode(int nMode, int nBgMode, int nBg0Mode);   /* GX_SetGraphicsMode */
-extern void  GX_SetBankForSubBG(int nBank);
-extern void  GX_SetBankForSubBGExtPltt(int nBank);
-extern void  GX_SetBankForSubOBJ(int nBank);
-extern void  GX_SetBankForSubOBJExtPltt(int nBank);
+
+
+
+
+   /* GX_SetGraphicsMode */
+
+
+
+
 extern void  Ov025_SetMode95d0(int nMode);                        /* Ov025_SetMode95d0 */
 extern void *G2_GetBG1CharPtr(void);
 extern void  MIi_CpuClearFast(u32 nValue, void *pDst, u32 nSize);

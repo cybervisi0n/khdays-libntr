@@ -53,11 +53,11 @@ struct Node {
     AI_TASK_FIELDS(struct State)
 };
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
-extern int VEC_Mag(const VecFx32 *v);
-extern int VEC_Normalize(VecFx32 *out, VecFx32 *in);
+
+
+
+
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *in, VecFx32 *out);
 extern fx16 FX_Atan2(int x, int z);
 extern void *Ov107_FindNearestObject(void *actor, int mode);

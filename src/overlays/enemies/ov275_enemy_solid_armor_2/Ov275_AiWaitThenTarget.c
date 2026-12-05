@@ -20,7 +20,7 @@ typedef struct {
 } Hw60;
 
 extern int Ov107_FindNearestObject(int owner, int kind);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int self, int action, void (*cb)(void));
 extern void Ov275_AiStep_QueueAction2OnFlag0cClear(void);

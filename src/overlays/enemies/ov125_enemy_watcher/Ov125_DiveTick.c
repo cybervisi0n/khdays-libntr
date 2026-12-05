@@ -19,14 +19,14 @@ static inline void VEC_Set(VecFx32 *v, int x, int y, int z) {
 
 extern int Ov107_FindNearestObject(int obj, int *pSqDist);
 extern void SetIndexedSlot(int node, int slot, void *cb);
-extern int FX_Sqrt(int a);
+
 extern void Mtx33_LookAt(void *out, void *a, int b, void *c);
 extern void Quat_FromMtx33(void *a, void *b);
-extern int FX_Div(int num, int den);
+
 extern void Vec3TransformViaTempMtx(void *out, void *pose, void *k);
-extern void VEC_CrossProduct(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern int RandNextScaled(int bound);
 extern int Ov125_IsField34Nibble1(int node);
 extern int data_02042264;

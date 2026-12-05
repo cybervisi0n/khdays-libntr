@@ -9,7 +9,7 @@
 
 extern int Ov227_MeasureTargetGap(int *node, VecFx32 *dir);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int y, int x);
 extern int Ov227_ChooseMove(int *node, int dist);
 extern void Ov227_Steer(int *node, int rad);

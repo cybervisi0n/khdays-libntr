@@ -18,8 +18,8 @@ typedef struct { unsigned f : 8; } B8;
 typedef struct { u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; } Bits8;
 struct Ov252Armour { char pad[0x4e8]; int shapes[16]; };
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern fx16 FX_Atan2(int x, int z);
 extern VecFx32 Ov252_PickLandingSpot(int *node);

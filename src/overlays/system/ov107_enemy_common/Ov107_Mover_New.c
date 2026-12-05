@@ -13,7 +13,7 @@ typedef struct { unsigned char lo : 4; unsigned char hi : 4; } NibblePair;
 extern void *CallocInstance(unsigned int size);
 extern void SrtTransform_SetIdentity(void *o);
 extern void ScaleVec3Fx12(int factor, int *src, int *dst);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *out);
+
 
 void *Ov107_Mover_New(VecFx32 *pReq) {
     char *alloc = (char *)CallocInstance(0x98);

@@ -65,19 +65,19 @@ typedef struct FileLoader {
 
 extern FileLoader gFileLoader;
 extern char data_0204bc1c[];            /* request queue */
-extern void OS_WakeupThread(OSThreadQueue *queue);
-extern int OS_ReceiveMessage(void *mq, void *msg, int flags);
-extern int FS_OpenFileDirect(void *file, void *archive, u32 imageTop, u32 imageBottom, u32 fileIndex);
+
+
+
 extern void FSi_WaitForCardThread(void);
-extern int FS_ReadFile(void *file, void *dst, int len);   /* FS_ReadFile */
-extern int FS_ReadFileAsync(void *file, void *dst, int len);
-extern void OS_Terminate(void);
+   /* FS_ReadFile */
+
+
 extern int func_02004484(void *context, void *src, int len);
-extern int FS_CloseFile(void *file);
+
 extern void DC_FlushAll(void);
 extern void DC_FlushRange(const void *startAddr, u32 nBytes);
-extern int FS_WaitAsync(void *file);
-extern void OS_RescheduleThread(void);
+
+
 extern void NNS_SndArcLoadSeq(u32 dataId, void *heap);
 extern int NNS_SndArcLoadSeqArc(u32 dataId, void *heap);
 extern int NNS_SndArcLoadBank(u32 waveId, void *heap);

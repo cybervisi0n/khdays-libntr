@@ -12,7 +12,7 @@ typedef struct Ov022RootContext {
 } Ov022RootContext;
 
 extern Ov022RootContext *NNSi_FndGetCurrentRootHeap(void);
-extern long long OS_GetTick(void);
+
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
 extern void Tween_Configure(Ov022Tween *tween, int mode, int start, int target,
                           int duration);

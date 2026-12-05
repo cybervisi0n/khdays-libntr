@@ -4,10 +4,10 @@
 
 #include "game/engine.h"
 
-extern void GX_SetGraphicsMode(int a, int b, int c);
-extern void GX_SetBankForLCDC(int bank);
+
+
 extern void MIi_CpuClearFast(int value, void *dst, int size);
-extern void GX_DisableBankForLCDC(void);
+
 
 void Ov023_Teardown(void) {
     if (LoadGlobalU16At0() == 4) {

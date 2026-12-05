@@ -22,7 +22,7 @@ typedef struct {
     unsigned int bFinished : 1;   /* set by the sampler when the tween ends */
 } Ov002TweenFlags;
 
-extern void CP_SaveContext(void *pContext);
+
 extern void CPi_RestoreContext(void *pContext);
 extern void Tween_Sample(void *pTween, int *pValue);
 

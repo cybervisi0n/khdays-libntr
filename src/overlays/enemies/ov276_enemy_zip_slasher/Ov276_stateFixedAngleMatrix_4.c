@@ -4,7 +4,7 @@
 #include "game/enemy_common.h"
 
 extern void ScaleVec3Fx12();
-extern void VEC_Subtract();
+
 extern void Ov276_startAnim();
 extern void SetIndexedSlot(void *obj, int idx, void *value);
 extern short data_0203d210[];

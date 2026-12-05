@@ -15,8 +15,8 @@ extern int RandNextScaled(int range);
 extern int *List_First(int list);
 extern int *List_Next(int list);
 extern long long *GetEntryField20ByIndex(int kind);
-extern void VEC_Subtract(const VecFx32 *a, const void *b, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
+
 extern void Ov299_RunSetupThenForwardIfState1(int part, int target, VecFx32 *pos, int actor);
 extern const VecFx32 data_02041dc8;
 

@@ -2,7 +2,7 @@
 
 #include "game/enemy_common.h"
 
-extern void VEC_Subtract(void *a, void *b, void *out);
+
 extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(void *obj, int idx, void *value);
 extern void Ov131_AiDecelUntilFlagClear(void);

@@ -12,8 +12,8 @@ struct Ov253Chains { char pad[0x3ac]; struct Ov253Chain chain[4]; };
 
 extern void Srt_SetTranslation(void *srt, const VecFx32 *translation);
 extern void Srt_SetRotationQuat(void *srt, const struct vec4 *rotation);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern const VecFx32 data_02042264;
 
 static inline void ChainUpdateOne(struct Ov253Chain *chain) {

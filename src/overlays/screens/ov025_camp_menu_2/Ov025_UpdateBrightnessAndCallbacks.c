@@ -22,7 +22,7 @@ extern int data_ov025_020b5744[];
 
 #define CTXV (*(volatile int *)((char *)data_ov025_020b5744 + 4))
 
-extern void CP_SaveContext(void *context);
+
 extern void CPi_RestoreContext(void *context);
 extern void Tween_Sample(void *value, void *state);
 extern int Ov025_GetCtxField95cc(void);

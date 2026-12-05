@@ -189,7 +189,7 @@ extern struct ActorManager *Ov107_GetActorManager(void);
 extern int Slot_EvalPackedParam(int nId, int nRule);                                   /* Slot_EvalPackedParam */
 extern int Session_GetLocalPlayerIndex(void);                                                 /* Session_GetLocalPlayerIndex */
 extern int Session_IsActive(void);                                                 /* Session_IsActive */
-extern int FX_Mul(int a, int b);                                         /* FX_Mul */
+                                         /* FX_Mul */
 extern void func_ov022_02096964(struct Actor *pActor);                          /* ClearVec3At_2bc4: the wall hold */
 extern void Ov022_LoadMissionRecord(struct Actor *pActor);                          /* Ov022_LoadMissionRecord */
 extern void BindAnimTrack(u16 *pAnimFlags, int nArg, u8 *pBind, int nZero);     /* BindAnimTrack */

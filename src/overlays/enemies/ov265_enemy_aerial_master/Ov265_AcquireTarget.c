@@ -5,8 +5,8 @@
  * from it: the gap at +0x20 -- the raw separation less both bodies' radii (+0x80 each), floored
  * at zero so touching bodies read 0 -- and the bearing at +0x1c, from the x/z components only. */
 extern int Ov107_FindNearestObject(int owner, int kind);
-extern void VEC_Subtract(const int *a, const int *b, int *out);
-extern int VEC_Normalize(const int *v, int *out);
+
+
 extern short FX_Atan2(int x, int z);
 
 int Ov265_AcquireTarget(int self) {

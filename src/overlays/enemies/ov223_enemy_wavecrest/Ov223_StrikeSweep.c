@@ -41,12 +41,12 @@ extern int Ov107_CollectSegmentOverlaps(int item, Segment *query, struct Ov223Hi
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern struct CollisionHit *Collision_CastSphereEx(void *collision, VecFx32 *origin, VecFx32 *dir, int radius, void *ignore);
 extern void ScaleVec3Fixed27(int scale, VecFx32 *in, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Quat_FromTwoVectors(Quat *out, const VecFx32 *from, const VecFx32 *to);
 extern struct CollisionHit *Collision_CastRay(void *collision, VecFx32 *origin, VecFx32 *dir);
 extern int Ov107_CollectSphereOverlaps(int item, Sphere *query, struct Ov223Hit **results);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern int Ov107_InvokeHitCallback(struct Ov223Hit *hit, int owner, int item, int kind,
                                    VecFx32 *push, int z);
 extern void Ov223_ForwardVecToOwner(int *state, VecFx32 v);

@@ -23,7 +23,7 @@ extern Ov004Context *data_ov004_02051384;
 extern const FxSinCos data_0203d210[4096];
 extern void Ov004_LayoutRollingDigits(int valueFx12);
 extern void Slot_SetFlagBit1(Ov004SpriteManager *manager, int slotIndex);
-extern u64 OS_GetTick(void);
+
 extern void SetMasterBrightnessMain(int brightness);
 
 void Ov004_UpdateRollingTransition(void)

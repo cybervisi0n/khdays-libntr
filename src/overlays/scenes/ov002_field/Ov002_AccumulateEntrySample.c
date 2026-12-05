@@ -16,7 +16,7 @@ typedef struct {
     int bSampling;                      /* +0x50 */
 } Ov002PoolEntry;
 
-extern unsigned long long OS_GetTick(void);
+
 extern void Ov002_RepaintStopwatchEntry(Ov002PoolEntry *pEntry);
 
 void Ov002_AccumulateEntrySample(Ov002PoolEntry *pEntry, int bRefresh) {

@@ -8,7 +8,7 @@
 
 struct Ov253Axes { VecFx32 v[4]; };
 
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
 extern const struct Ov253Axes data_ov253_020d4910;
 extern const short data_0203d210[];
 

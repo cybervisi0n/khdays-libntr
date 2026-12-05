@@ -13,7 +13,7 @@
 extern void Ov282_BindOwnerAndAttach(int height, int a, int b);
 extern int Ov107_FindNearestObject(int owner, int flag);
 extern int Ov107_BuildAndSendUpdate(int a, int b, int c, int d);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int x, int z);
 extern long long FX_DivFx64c(int num, int denom);
 extern void SetIndexedSlot(int self, int idx, int cb);

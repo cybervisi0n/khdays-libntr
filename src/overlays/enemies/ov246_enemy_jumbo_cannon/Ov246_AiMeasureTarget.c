@@ -18,7 +18,7 @@
  */
 
 extern int Ov107_FindNearestObject(int owner, int *distSq);
-extern int FX_Sqrt(int x);
+
 extern void SetIndexedSlot(int self, int action, int arg);
 
 void Ov246_AiMeasureTarget(int self) {

@@ -41,10 +41,10 @@ typedef struct Mover {
 extern const VecFx32 data_02041dc8;     /* {0, 0, 0} */
 
 extern int GetFrameRateMode(void);         /* 0: 30 fps, 1: 20 fps, 2: 60 fps */
-extern fx32 VEC_Mag(const VecFx32 *v);
-extern fx32 VEC_Normalize(const VecFx32 *pSrc, VecFx32 *pDst);      /* VEC_Normalize, returns length */
+
+      /* VEC_Normalize, returns length */
 extern void ScaleVec3Fx12(fx32 scale, const VecFx32 *v, VecFx32 *out);  /* scale a vector */
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
+
 extern void Actor_ResolveMove(VecFx32 *from, VecFx32 *disp, Mover *mover);
 extern int Mover_ResolveFloor(VecFx32 *pos, Mover *mover, fx32 *fall);
 extern int Actor_ResolveGround(VecFx32 *pos, Mover *mover, fx32 *fall);

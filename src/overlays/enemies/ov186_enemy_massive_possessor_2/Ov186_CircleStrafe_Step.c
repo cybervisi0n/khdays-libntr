@@ -27,12 +27,12 @@ extern VecFx32 data_02042258;
 extern VecFx32 data_02042264;
 
 extern Actor *Ov107_FindNearestObject(Actor *owner, int *pDistSq);
-extern int FX_Sqrt(int x);
+
 extern void Ov186_LookAtQuat(struct Ov185ActionState *state, VecFx32 *pos);
 extern void ScaleVec3Fx12(int scale, void *src, void *dst);
-extern void VEC_CrossProduct(VecFx32 *a, VecFx32 *b, VecFx32 *out);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *unit);
+
+
+
 extern void SetIndexedSlot(void *node, int idx, void *value);
 
 /*

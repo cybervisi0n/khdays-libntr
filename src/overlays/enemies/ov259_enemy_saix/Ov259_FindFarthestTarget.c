@@ -3,7 +3,7 @@
  * clamped at 0; the distance goes to `pDistSq` when both exist. Mirror of ov107 020cab14. */
 extern int *List_First(int list);
 extern int *List_Next(int list);
-extern void VEC_Subtract(int *a, int *b, int *out);
+
 
 struct flags16 { unsigned short lo : 8; unsigned short hi : 8; };
 

@@ -17,7 +17,7 @@ extern int QueryActiveStateOrDelegate(void);
 extern int Ov022_GetEntryField66(int nPlayer);
 /* Base of one track entry group, which is what the cast runs against. */
 extern void *GetTrackEntryBase(int nWorldId);
-extern void VEC_Normalize(const VecFx32 *v, VecFx32 *out);   /* normalise */
+   /* normalise */
 /* Cast one ray; returns the shared hit record, or 0 when nothing was hit. */
 extern int *Collision_RunRayCast(void *pWorld, CollCastParams *pParams);
 extern int Ov002_CollCastResolvePassThrough(void *bSphereCast, int *pHit, void *pUnusedPos,

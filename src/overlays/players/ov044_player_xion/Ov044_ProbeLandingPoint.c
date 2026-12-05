@@ -5,7 +5,7 @@
 #include "game/engine.h"
 
 extern int EntityMgr_RunSphereCast();
-extern void VEC_Add();
+
 extern int EntityMgr_RunRayCast();
 
 void Ov044_ProbeLandingPoint(VecFx32 *out, char *p1, char *p2, int p3, int p4, int p5)

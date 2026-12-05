@@ -28,7 +28,7 @@ typedef struct {
 
 extern int Ov022_IsIndexedRecordByteZero(int subsystem, int index);
 extern void func_ov022_020ad44c(VecFx32 *out, Ov013Context *ctx);
-extern void VEC_MultAdd(int scale, const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern int Ov022_DispatchSpawnRecord(int subsystem, const VecFx32 *position, int zero);
 extern Ov013SpawnedSlot *Ov022_IndexedRecordAddr0x114(int subsystem, int index);
 extern void MTX_Identity33_(MtxFx33 *m);

@@ -124,12 +124,12 @@ extern void Ov022_SendAimAtTarget(struct Actor *pActor, VecFx32 *pFrom, VecFx32 
                                 int bCheck);                                    /* Ov022_SendAimAtTarget */
 extern int Ov022_ValidateTargetRef(struct Actor *pActor);                           /* Ov022_ValidateTargetRef */
 extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);                      /* Ov022_GetTargetPos */
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
-extern int VEC_Mag(VecFx32 *pVec);
-extern void VEC_Normalize(VecFx32 *pSrc, VecFx32 *pDst);                        /* VEC_Normalize */
+
+
+                        /* VEC_Normalize */
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc, VecFx32 *pDst);          /* ScaleVec3Fx12 */
 extern int FX_Atan2Idx(int y, int x);
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 extern void SceneNode_Enable(u16 *pAnimFlags);                                     /* SceneNode_Enable */
 extern int Session_GetLocalPlayerIndex(void);                                                 /* Session_GetLocalPlayerIndex */
 extern void Ov022_SetWord0x110ToC000IfBit3(u8 *pBlk);

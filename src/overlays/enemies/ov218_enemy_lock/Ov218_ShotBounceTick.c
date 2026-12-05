@@ -14,12 +14,12 @@ struct Bit17a { unsigned char b0 : 1, b1 : 1; };
 struct W8 { unsigned int lo : 8; };
 struct Hw60 { unsigned short lo : 8, hi : 8; };
 
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern int *List_First(void *list);
 extern int *List_Next(void *list);
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
-extern int VEC_DotProduct(VecFx32 *a, VecFx32 *b);
+
+
 extern int Ov107_FindEntityHitBySphere(int owner, VecFx32 *at, int *out);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, unsigned char flag);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, int at);

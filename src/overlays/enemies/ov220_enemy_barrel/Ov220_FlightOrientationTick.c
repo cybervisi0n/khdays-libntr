@@ -12,7 +12,7 @@ struct Quat { int a, b, c, d; };
 extern void Quat_FromTwoVectors(struct Quat *q, const VecFx32 *from, const VecFx32 *to);
 extern void Quat_Multiply(struct Quat *dst, const struct Quat *a, const struct Quat *b);
 extern void Srt_SetRotationQuat(int transform, const struct Quat *q);
-extern int FX_Div(int a, int b);
+
 extern void ScaleVec3Fx12(int scale, void *v, void *d);
 extern const VecFx32 data_02042264;
 

@@ -92,7 +92,7 @@ extern int   Session_GetLocalPlayerIndex(void);                                 
 extern int   Ov002_RecordElementHit(void *pPiece, void *pMessage, int nKind); /* queue a message on the piece */
 extern void  Scene_DrawNode(void *pNode);                                   /* Scene_DrawNode */
 extern void  ReleaseNodeResources(void *pNode);                                   /* ReleaseNodeResources */
-extern int   FX_Div(int nNumerator, int nDenominator);
+
 extern void  Slot_Spawn(int nSlot, int nArg, VecFx32 *pPos, int nD);    /* Slot_Spawn */
 extern void  Ov015_ChestNotifyNeighbours(Ov015Chest *pChest, int nExtent);         /* Ov015_ChestNotifyNeighbours */
 extern void  Ov015_ChestPushNearbyPlayers(Ov015Chest *pChest, int nRange);          /* Ov015_ChestPushNearbyPlayers */

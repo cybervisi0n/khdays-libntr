@@ -62,7 +62,7 @@ extern struct Surface *Actor_GetRecord(int *pHandle, u32 nIndex);
 extern int Ov002_RunShutdownHook(void);
 extern int Session_GetLocalPlayerIndex(void);
 extern void VecFx32FromVecS16(int nHandle, short *pTri, VecFx32 *pOut);
-extern void VEC_Normalize(const VecFx32 *pIn, VecFx32 *pOut);
+
 extern void ScaleVec3Fx12(int nScale, const VecFx32 *pIn, VecFx32 *pOut);
 extern VecFx32 *Ov002_GetElementVelocity(void *pElement);
 extern void VEC_Add(const VecFx32 *pA, const VecFx32 *pB,

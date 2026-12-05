@@ -8,9 +8,9 @@
 #include "game/heap.h"
 typedef struct FSFile FSFile;
 
-extern int FS_ReadFile(FSFile *p_file, void *dst, int len);   /* FS_ReadFile */
-extern int FS_ReadFileAsync(FSFile *p_file, void *dst, int len);
-extern void MI_InitUncompContextLZ(void *context, void *dest, void *header);
+   /* FS_ReadFile */
+
+
 extern int func_02004484(void *context, void *src, int len);
 extern char *gFileLoader[];
 

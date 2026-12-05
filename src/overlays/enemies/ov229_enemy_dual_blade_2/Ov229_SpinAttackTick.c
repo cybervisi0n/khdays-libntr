@@ -18,7 +18,7 @@ extern int Ov229_MeasureTargetGap(int *node);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern void Ov229_ContactSweep(int *state, int kind, Sphere *sphere, void *box);
-extern void VEC_Add(void *a, void *b, VecFx32 *d);
+
 extern void Ov107_BuildAndSendUpdate(int actor, int a, int id, void *at);
 extern const short data_0203d210[];
 

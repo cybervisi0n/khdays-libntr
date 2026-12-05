@@ -5,8 +5,8 @@
 #include "nitro/fx/fx.h"
 
 extern int Ov107_FindNearestObject(int actor, int mode);
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
+
 extern fx16 FX_Atan2(int x, int z);
 
 int Ov239_DistanceToTarget(int *node)

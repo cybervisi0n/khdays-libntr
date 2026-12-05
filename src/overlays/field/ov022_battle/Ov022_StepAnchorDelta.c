@@ -48,10 +48,10 @@ struct Actor {
 
 extern short data_0203d210[];            /* sin, cos pairs by angle >> 4 */
 
-extern int FX_Div(int nNumerator, int nDenominator);
+
 extern void MTX_RotY33_(struct MtxFx33 *pMtx, int nSin, int nCos);
 extern void Ov022_GetSlotPos(struct Actor *pActor, int nSlot, VecFx32 *pOut);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *pOut);
+
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc, VecFx32 *pDst);
 extern void MTX_MultVec33(VecFx32 *pVec, struct MtxFx33 *pMtx, VecFx32 *pOut);
 

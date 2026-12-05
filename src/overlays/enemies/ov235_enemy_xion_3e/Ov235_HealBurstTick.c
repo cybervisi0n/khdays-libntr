@@ -28,10 +28,10 @@ struct Nib { u8 lo : 4, hi : 4; };
     ((u8 *)&(cmd))[(at) + 2] = (u8)(dead).value
 
 extern void func_ov107_020c0b90(int owner, int id, VecFx32 at, int flag);
-extern int FX_Div(int num, int den);
+
 extern int Ov107_CollectSphereOverlaps(int owner, Sphere *sphere, int *hits);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern int Ov107_InvokeHitCallback(int hit, int owner, int item, int kind, VecFx32 *push, int z);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);

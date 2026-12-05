@@ -10,7 +10,7 @@ struct b1 { unsigned char b0 : 1; };
 
 extern void MTX_RotY33_(int *m, int s, int c);
 extern void MTX_MultVec33(VecFx32 *v, int *m, VecFx32 *out);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *out);
+
 extern void Scene_DrawNode(void *p);
 extern const short data_0203d210[];
 

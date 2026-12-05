@@ -1,5 +1,5 @@
 /* Expire the lock at +0x5dc once it has been held longer than the timeout. */
-extern unsigned long long OS_GetTick(void);
+
 
 typedef struct {
     char pad0000[1];

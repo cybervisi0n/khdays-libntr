@@ -16,7 +16,7 @@
 typedef struct { unsigned char b0 : 1, b1 : 1; } Flags;
 
 extern int Ov022_StepAnchorDelta(int self, void *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void SceneNode_Enable(int node);
 extern int Session_GetLocalPlayerIndex(void);
 

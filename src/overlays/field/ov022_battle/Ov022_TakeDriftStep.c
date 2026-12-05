@@ -29,9 +29,9 @@ struct Actor {
     VecFx32 vecDrift;     /* 0x047c */
 };
 
-extern int VEC_Mag(const VecFx32 *pA);
+
 /* VEC_Normalize */
-extern int VEC_Normalize(const VecFx32 *pSrc, VecFx32 *pDst);
+
 /* scale a vector */
 extern void ScaleVec3Fx12(int nScale, const VecFx32 *pSrc,
                           VecFx32 *pDst);

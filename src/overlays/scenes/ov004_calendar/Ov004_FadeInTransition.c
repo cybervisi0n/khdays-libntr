@@ -19,7 +19,7 @@ typedef struct {
     int tweenProgressFx16;
 } Ov004Context;
 extern Ov004Context *data_ov004_02051384;
-extern u64 OS_GetTick(void);
+
 extern long long func_02020400(int numerator, int denominator);
 
 void Ov004_FadeInTransition(void)

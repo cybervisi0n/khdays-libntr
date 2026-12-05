@@ -3,7 +3,7 @@
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
-extern void VEC_Subtract();
+
 extern void func_01ffcfd0();
 extern int VEC_DotProductFx16();
 

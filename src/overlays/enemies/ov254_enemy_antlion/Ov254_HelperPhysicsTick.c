@@ -11,7 +11,7 @@
 struct Hw60 { u16 lo : 8; u16 hi : 8; };
 struct Flag17a { u8 b0 : 1; };
 
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
 extern const VecFx32 data_02041dc8;
 
 static inline int FX_Mul(int a, int b) {

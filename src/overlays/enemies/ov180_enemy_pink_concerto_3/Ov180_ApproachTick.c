@@ -10,8 +10,8 @@
 
 extern void Mtx33_LookAt(void *mtx, VecFx32 *from, VecFx32 *to, void *up);
 extern void Quat_FromMtx33(void *dst, void *mtx);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern void VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void Ov180_RunSetupThenSetHw60HighBit0(int rig, int target, VecFx32 *dir);
 extern void SetIndexedSlot(int obj, int slot, void *cb);
 extern int data_02042264;

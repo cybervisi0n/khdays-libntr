@@ -14,7 +14,7 @@ typedef struct Box {
  * argument, but this call site loads and passes a second one. An undeclared
  * trailing parameter is how mwcc reserves that register, so declaring one
  * argument here drops a load the ROM performs. */
-extern int FX_Div(int x, int y);
+
 
 static inline fx32 FX_Mul(fx32 a, fx32 b)
 {

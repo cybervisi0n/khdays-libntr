@@ -62,7 +62,7 @@ extern void Ov121_DecayCopyPosFireOnHitFlag(void);
 
 extern int Ov107_ActionResource_GetOffsetAndScale(void *resource, VecFx32 *out);
 extern void ScaleVec3Fx12(int scale, void *src, void *dst);
-extern void VEC_Add(void *a, void *b, void *out);
+
 extern void func_ov107_020c0b90(struct Ov120Actor *actor, int mode, VecFx32 v,
                                 int flag);
 extern void Ov107_BuildAndSendUpdate(struct Ov120Actor *actor, int id, int mode, void *anchor);

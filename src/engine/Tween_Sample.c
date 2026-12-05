@@ -28,7 +28,7 @@ typedef struct Tween {
     TweenFlags flags;
 } Tween;
 
-extern long long OS_GetTick(void);                     /* 64-bit tick counter */
+                     /* 64-bit tick counter */
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor); /* runtime 64/32 divide */
 
 /* Sample a tween's current value. Does nothing if it hasn't been started.

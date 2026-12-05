@@ -18,10 +18,10 @@ typedef struct { u16 lo; u16 hi; } Cmd4;
 
 extern const Cmd4 data_ov235_020d24d0[];
 extern int Ov107_FindNearestObject(int obj, int kind);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int y, int x);
-extern void VEC_CrossProduct(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void Quat_FromTwoVectors(Quat *out, const VecFx32 *a, const VecFx32 *b);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);

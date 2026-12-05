@@ -15,10 +15,10 @@ struct Flag17a { u8 b0 : 1; u8 b1 : 1; };
 
 extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
 extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
+
 extern fx16 FX_Atan2(int x, int y);
-extern int FX_Div(int num, int den);
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern void Ov260_MapHeldItemKindToAnim(int actor, int flag);
 extern void SetIndexedSlot(int *node, int slot, void *cb);

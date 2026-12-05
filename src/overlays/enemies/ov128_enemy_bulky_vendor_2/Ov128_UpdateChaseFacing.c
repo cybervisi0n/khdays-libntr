@@ -23,10 +23,10 @@ struct SpinState {
 };
 
 extern char *Ov107_FindNearestObject(char *pSelf, int nFlags);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *pOut);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *pOut);
+
+
 extern long long FX_DivFx64c(int nNum, int nDen);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *pOut);
+
 extern short FX_Atan2(int nX, int nZ);
 
 void Ov128_UpdateChaseFacing(struct SpinState *pState)

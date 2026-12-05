@@ -21,7 +21,7 @@
 extern char data_ov002_0207e76c[];
 extern int data_ov002_0207e764[];
 
-extern int FX_Div(int nNumerator, int nDenominator);
+
 
 int Ov002_GetCameraDistance(int nIndex) {
     int nEntry = GetEntryField20ByIndex(QueryActiveStateOrDelegate());

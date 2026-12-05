@@ -56,11 +56,11 @@ static inline void SendPos(struct Ov274State *state, PosMsg *msg, const VecFx32 
 }
 
 extern int Ov107_CollectSphereOverlaps(int owner, Sphere *query, int *out);
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *a, VecFx32 *d);
+
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern int Ov107_InvokeHitCallback(int hit, int a, int b, int kind, VecFx32 *push, int z);
-extern void VEC_Add(void *a, void *b, VecFx32 *d);
+
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const PosMsg data_ov275_020d605a;

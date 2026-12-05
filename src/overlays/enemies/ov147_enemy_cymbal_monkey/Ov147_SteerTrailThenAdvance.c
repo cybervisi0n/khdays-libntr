@@ -3,8 +3,8 @@
 
 #include "nitro/fx/fx.h"
 
-extern void VEC_Subtract(void *a, int b, void *out);
-extern void VEC_Normalize(void *a, void *b);
+
+
 extern fx16 FX_Atan2(int a, int b);
 extern void Ov147_FireThreeWaySpread(int *s, int b, int c);
 extern void SetIndexedSlot(int *self, int idx, void *cb);

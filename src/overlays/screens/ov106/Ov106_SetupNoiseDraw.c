@@ -38,8 +38,8 @@ extern struct {
 extern char data_0204739c[];                                        /* projection matrix output */
 extern char data_020473e0[];                                        /* view (look-at) matrix output */
 extern char data_02047428[];                                        /* G3D globals: the base rotation */
-extern void MTX_OrthoW(int a, int b, int c, int d, int e, int f, int g, void *projOut); /* MTX_OrthoW */
-extern void MTX_LookAt(const VecFx32 *pos, const VecFx32 *up, const VecFx32 *target, void *viewOut); /* MTX_LookAt */
+ /* MTX_OrthoW */
+ /* MTX_LookAt */
 extern void NNS_G3dGlbSetBaseScale(const VecFx32 *pScale);                   /* NNS_G3dGlbSetBaseScale */
 extern void MTX_RotZ33_(MtxFx33 *pMtx, int nSin, int nCos);
 extern void MI_Copy36B(const void *pSrc, void *pDst);

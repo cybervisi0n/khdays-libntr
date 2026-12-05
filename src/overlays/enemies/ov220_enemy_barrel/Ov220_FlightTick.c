@@ -15,10 +15,10 @@ struct Bits17a { unsigned char bit0 : 1, bit1 : 1; };
 
 extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
 extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
-extern int VEC_DotProduct(VecFx32 *a, VecFx32 *b);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *d);
+
+
 extern fx16 FX_Atan2(int x, int z);
 extern int Ov220_DistanceToTarget(int *node);
 extern int Ov220_IdleCountdown(int *node, int dist);

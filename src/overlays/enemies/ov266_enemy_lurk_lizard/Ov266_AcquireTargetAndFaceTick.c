@@ -22,7 +22,7 @@
 #include "game/enemy_common.h"
 
 extern int *Ov107_FindNearestObject(int a, int b);
-extern int VEC_Subtract(void *a, void *b, void *out);
+
 extern fx16 FX_Atan2(int a, int b);
 extern void ScaleVec3Fx12(int s, VecFx32 *v, VecFx32 *out);
 extern void SetIndexedSlot(void *self, int idx, void *cb);

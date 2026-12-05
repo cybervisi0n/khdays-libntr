@@ -74,7 +74,7 @@ extern struct Thing *Actor_GetRecord(struct Hit *pHit, int nId);
 extern void Vec3ScaleAddQ27(void *pShape, VecFx32 *pFrom, struct Ray *pRay,
                           VecFx32 *pOut);
 extern void VecFx32FromVecS16(int nFace, u8 *pVerts, VecFx32 *pOut);
-extern void VEC_Normalize(VecFx32 *pOut, VecFx32 *pIn);
+
 
 int Ov022_ResolveReachSweep(struct Scene *pScene, struct Ray *pRay,
                         struct Contact *pOut)

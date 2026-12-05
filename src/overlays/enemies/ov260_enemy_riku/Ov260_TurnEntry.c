@@ -6,7 +6,7 @@
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int x, int y);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov260_TickRecovery(void);

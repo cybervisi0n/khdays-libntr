@@ -13,11 +13,11 @@
 typedef struct { VecFx32 pos; int nRadius; } Sphere;
 
 extern int Ov107_QuerySphereContacts(void *collision, Sphere *sphere, VecFx32 *list, VecFx32 *direction);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int factor, const VecFx32 *source, VecFx32 *destination);
 extern long long FX_DivFx64c(int numerator, int denominator);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void *Collision_CastRayEx(void *collision, VecFx32 *origin, VecFx32 *direction, int arg3);
 extern void ScaleVec3Fixed27(int plane, VecFx32 *in, VecFx32 *out);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);

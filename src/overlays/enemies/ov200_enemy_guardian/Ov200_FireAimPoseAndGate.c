@@ -11,7 +11,7 @@
 
 struct m4 { int w[4]; };
 struct S200 { char pad[0x84]; struct m4 dst; struct m4 src; };
-extern void VEC_Subtract(void *a, void *b, void *c);
+
 extern fx16  FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern void Ov200_DecayOffsetPickGiveUp(void);

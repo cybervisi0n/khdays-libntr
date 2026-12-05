@@ -11,7 +11,7 @@
 typedef struct { int w[4]; } Quat;
 
 extern int Ov107_FindNearestObject(int obj, int kind);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int y, int x);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void SetIndexedSlot(int *node, int slot, void *cb);

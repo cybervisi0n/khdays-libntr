@@ -7,7 +7,7 @@ typedef struct {
 typedef int (*Ov002SessionProc)(void);
 
 extern Ov002Session *NNSi_FndGetCurrentRootHeap(void);
-extern unsigned long long OS_GetTick(void);
+
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
 extern int Ov002_StepSession(void);
 

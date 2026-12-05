@@ -10,8 +10,8 @@ typedef struct { unsigned f : 8; } B8;
 
 extern int Ov107_FindNearestObject(int actor, int mode);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void Ov107_BuildAndSendUpdate(int owner, int cue, int kind, void *target);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern void Ov249_LeapFlightTick(void);

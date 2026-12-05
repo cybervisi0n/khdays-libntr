@@ -5,9 +5,9 @@
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
+
+
 extern void Ov260_PlaySound(int owner, int mode, int arg);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov260_HurtTick(void);

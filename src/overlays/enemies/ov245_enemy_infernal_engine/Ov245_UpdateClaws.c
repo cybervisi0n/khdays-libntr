@@ -12,7 +12,7 @@ extern void TaskList_FinishByTag(int scene, int link);
 extern void Ov107_UnlinkNodeFromOwner(int effect);
 extern void Vec3TransformViaTempMtx(VecFx32 *out, void *rotation, const VecFx32 *in);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
+
 extern void Srt_SetTranslation(void *srt, const VecFx32 *t);
 extern void Ov107_AiState_PostTickBase(char *self);
 

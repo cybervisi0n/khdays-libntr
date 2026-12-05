@@ -12,8 +12,8 @@
 typedef struct { unsigned f : 8; } B8;
 typedef struct { u8 b0 : 1; } Bit0;
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void Ov107_MoveNodeAndRelayout(int owner, const VecFx32 *pos);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern void Ov107_BuildAndSendUpdate(int actor, int bank, int variant, int at);

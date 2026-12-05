@@ -49,9 +49,9 @@ extern int  func_ov022_020882f8(void);                                    /* sea
 extern int  Ov022_GetEntryField66(int nSeat);                               /* seat -> owner slot */
 extern int  Ov002_GetSlotTableByte(int nGroup);                              /* a group's piece kind */
 extern VecFx32 *func_ov022_020881f8(int nSeat);                           /* where the seat is */
-extern int  VEC_Distance(const VecFx32 *pA, const VecFx32 *pB);          /* VEC_Distance */
-extern void VEC_Subtract(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
-extern void VEC_Normalize(VecFx32 *pVec, VecFx32 *pOut);                  /* VEC_Normalize */
+          /* VEC_Distance */
+
+                  /* VEC_Normalize */
 extern void ScaleVec3Fx12(int nScale, const VecFx32 *pVec, VecFx32 *pOut); /* ScaleVec3Fx12 */
 extern int  func_ov022_02088398(int nSeat, Ov015PushRequest *pRequest);   /* send a request to the seat's player */
 

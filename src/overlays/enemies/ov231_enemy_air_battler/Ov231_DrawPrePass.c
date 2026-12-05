@@ -15,9 +15,9 @@ struct Pieces { char pad[0x3c0]; int piece[3]; };
 struct Piece { char pad[0x10]; Srt srt; };
 struct Part { char pad[4]; Srt srt; };
 
-extern int FX_Div(int num, int den);
+
 extern void Srt_SetScaleXYZ(void *srt, int x, int y, int z);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Srt_SetTranslation(Srt *t, const VecFx32 *v);
 
 void Ov231_DrawPrePass(char *self)

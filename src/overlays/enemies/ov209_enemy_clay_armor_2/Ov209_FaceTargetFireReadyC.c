@@ -11,8 +11,8 @@
 
 extern int  Ov209_PickBestFacingNode(int obj, int flag);
 extern void SetIndexedSlot(int self, int idx, int cb);
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern void VEC_Normalize(void *a, void *b);
+
+
 extern fx16  FX_Atan2(int x, int z);
 extern void Ov209_AiChooseAttack(void);
 

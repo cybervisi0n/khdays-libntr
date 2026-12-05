@@ -96,11 +96,11 @@ struct Actor {
 #define MODEL_2 2
 
 extern struct PlayerSlot *GetPlayerSlotTableEntry(int nSlot);                             /* GetPlayerSlotTableEntry */
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
-extern int VEC_Mag(VecFx32 *pVec);
-extern int FX_Div(int nNumerator, int nDenominator);
+
+
+
 extern int FX_Atan2Idx(int y, int x);
-extern int VEC_Distance(VecFx32 *pA, VecFx32 *pB);                             /* VEC_Distance */
+                             /* VEC_Distance */
 extern int func_ov022_020afd0c(struct Actor *pActor, int nY);                   /* IsDeltaOver1000 */
 extern int Ov022_IsState9Or6WithFlag200(u32 *pRun);                                      /* ov022_IsState9Or6WithFlag200 */
 extern int GetFrameRateMode(void);                                                 /* 0: 30 fps, 1: 20 fps, 2: 60 fps */

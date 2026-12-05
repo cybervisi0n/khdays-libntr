@@ -73,7 +73,7 @@ extern struct Hit *EntityMgr_RunRayCast(int nMask, VecFx32 *pFrom, VecFx32 *pDir
                                         struct ActorNode *pNode);
 extern void Vec3ScaleAddQ27(int nScale, VecFx32 *pDir, VecFx32 *pBase,
                           VecFx32 *pOut);
-extern int FX_Div(int nNumerator, int nDenominator);
+
 extern void ShadowVolume_Draw(VecFx32 *pMark);
 
 void Ov022_DropGroundMark(struct Actor *pActor)

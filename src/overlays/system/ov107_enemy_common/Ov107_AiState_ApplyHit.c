@@ -110,7 +110,7 @@ typedef struct { MsgHeader hdr; u8 amount; Fx24 pos[3]; } ImpactMsg;
 extern int Ov107_BuildAndSendUpdate(struct Obj *, int, int, const FxVec *);
 extern int Ov107_CalcHitDamage(struct Obj *, struct HitPacket *);
 extern struct Manager *Ov107_GetActorManager(void);
-extern int FX_Inv(int);
+
 extern void ScaleVec3Fx12(int, VecFx32 *, VecFx32 *);
 extern int func_02020400(int, int);
 /* Both templates are within ov107's .rodata range. */

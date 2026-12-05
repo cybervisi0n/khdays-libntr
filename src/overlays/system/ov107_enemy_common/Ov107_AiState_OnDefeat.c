@@ -117,7 +117,7 @@ typedef struct {
     int field_8c;
 } ActorManager;
 
-extern int FX_Mul(int a, int b);
+
 extern ActorManager *Ov107_GetActorManager(void);
 extern int Ov002_GetSlotTableByte(int value);
 extern void func_ov022_02088984(int player, int value);

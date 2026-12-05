@@ -11,11 +11,11 @@
 
 struct Ov245Actor { char pad[0x394]; int slots[3]; };
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int FX_Div(int num, int den);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void Ov245_InvokeHookAndRearm(int item, void *anchor, const VecFx32 *dir);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const VecFx32 data_02042258;

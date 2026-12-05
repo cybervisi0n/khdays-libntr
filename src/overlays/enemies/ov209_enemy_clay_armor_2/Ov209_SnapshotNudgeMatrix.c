@@ -18,7 +18,7 @@ typedef struct {
 
 extern int *Ov107_GetActorManager();
 extern void ScaleVec3Fx12();
-extern void VEC_Add();
+
 extern void Srt_SetTranslation();
 extern void Srt_SetScaleUniform();
 

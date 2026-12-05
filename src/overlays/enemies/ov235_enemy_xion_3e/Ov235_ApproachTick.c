@@ -9,8 +9,8 @@
 extern int Ov107_FindNearestObject(int obj, int kind);
 extern void Ov235_SteerToTarget(int *state, int point, VecFx32 *dir, int *speed);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 
 void Ov235_ApproachTick(int *node)

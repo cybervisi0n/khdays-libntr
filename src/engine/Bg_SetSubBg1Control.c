@@ -1,5 +1,5 @@
 /* Program BG1CNT engine B (0x0400100a) for a BG ext-palette slot. */
-extern int GX_GetBankForBGExtPltt(int arg);
+
 
 void Bg_SetSubBg1Control(int size, int colorMode, int screenBase, int charBase) {
     int bank = GX_GetBankForBGExtPltt(size);

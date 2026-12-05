@@ -6,7 +6,7 @@
 #include "game/ai_task.h"
 #include "game/engine.h"
 
-extern int FX_Div();
+
 extern int SetIndexedSlot();
 
 typedef struct {

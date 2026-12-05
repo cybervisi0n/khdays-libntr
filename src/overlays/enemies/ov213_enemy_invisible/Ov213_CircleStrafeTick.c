@@ -11,11 +11,11 @@
 struct v3 { int x, y, z; };
 extern int  Ov107_FindNearestObject(int obj, int flag);
 extern void SetIndexedSlot(int self, int idx, int cb);
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern int  VEC_Normalize(void *v, void *out);
+
+
 extern void ScaleVec3Fx12(int s, void *v, void *d);
-extern void VEC_CrossProduct(const void *a, void *b, void *d);
-extern void VEC_Add(void *a, void *b, void *d);
+
+
 extern void Quat_FromTwoVectors(void *rotation, const void *from, void *to);
 extern struct v3 data_02042264;
 extern struct v3 data_02042240;

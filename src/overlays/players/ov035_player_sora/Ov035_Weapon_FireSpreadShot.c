@@ -8,9 +8,9 @@ typedef struct { VecFx32 p; short a,b,c; short scale; int f14,f18,f1c,f20,f24,f2
 typedef struct { int m[9]; } MtxFx33;
 extern void MTX_RotY33_(MtxFx33 *, int, int);
 extern void MTX_MultVec33(VecFx32 *, MtxFx33 *, VecFx32 *);
-extern void VEC_Add(VecFx32 *, VecFx32 *, VecFx32 *);
-extern int VEC_Mag(VecFx32 *);
-extern int VEC_Normalize(VecFx32 *, VecFx32 *);
+
+
+
 extern int Ov022_ValidateTargetRef(char *);
 extern void Ov022_SendPlacementMessage(char *, Placement *);
 extern short data_0203d210[];

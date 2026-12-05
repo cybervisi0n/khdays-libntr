@@ -33,12 +33,12 @@ typedef struct OSOwnerInfo {
     u16 commentLength;
 } OSOwnerInfo;
 
-extern s32 OS_GetLockID(void);
-extern void OS_ReleaseLockID(u16 lockId);
-extern void OS_GetMacAddress(u8 *pMacAddress);
-extern void OS_GetOwnerInfo(OSOwnerInfo *pInfo);           /* OS_GetOwnerInfo */
-extern void CARD_LockRom(u16 lockId);
-extern void CARD_UnlockRom(u16 lockId);
+
+
+
+           /* OS_GetOwnerInfo */
+
+
 
 /* The library's own units (ov028). config lists them as data symbols in .rodata: their bytes in
  * the ROM are ciphertext (docs/ov028_encrypted_code.md). */

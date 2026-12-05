@@ -10,7 +10,7 @@ typedef struct { unsigned int lo : 16; unsigned int hi : 16; } EvtWord;
 
 extern int Ov107_CalcHitDamage(void *self, unsigned int *evt);
 extern void Ov107_BuildAndSendUpdate(void *self, int id, u8 kind, void *owner);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int x, int z);
 extern u8 data_ov217_020d285c[];
 extern const s16 data_0203d210[];

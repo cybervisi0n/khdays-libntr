@@ -11,8 +11,8 @@
 typedef struct { VecFx32 center; int nRadius; } Sphere;
 
 extern int Ov107_CollectSphereOverlaps(int owner, Sphere *sphere, int *hits);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern int Ov107_InvokeHitCallback(int hit, int owner, int item, int kind, VecFx32 *push, int z);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
@@ -20,7 +20,7 @@ extern void Ov283_PostItemUpdate(int owner, int id, int mode, void *at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern int Collision_CastRay(int grid, void *pos, VecFx32 *step);
 extern int Collision_CastSphereEx(int grid, void *pos, VecFx32 *step, int radius, int flags);
-extern int VEC_Mag(const VecFx32 *v);
+
 
 void Ov283_ShotFlightTick(int *node)
 {

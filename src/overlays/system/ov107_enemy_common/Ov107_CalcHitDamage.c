@@ -72,7 +72,7 @@ struct HitEvent {
 
 extern char *Ov107_GetActorManager(void);
 extern void Vec3TransformViaTempMtx(VecFx32 *out, const void *rotation, const VecFx32 *in);
-extern fx32 VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
 extern int Ov107_CalcDamageScale(Actor *obj, fx32 p1, fx32 p2);
 extern const VecFx32 data_02042258;
 extern u8 data_0204c240;

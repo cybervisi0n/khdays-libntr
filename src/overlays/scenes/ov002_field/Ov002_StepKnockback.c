@@ -4,11 +4,11 @@
 
 extern const VecFx32 data_02041dc8;
 
-extern int VEC_Mag(const VecFx32 *v);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *pUnit);
+
+
+
 extern void ScaleVec3Fx12(int nFactor, const VecFx32 *pSrc, VecFx32 *pDst);
-extern int VEC_Distance(const VecFx32 *a, const VecFx32 *b);
+
 extern void Actor_SetVecAndSyncChild(void *pActor, const VecFx32 *pPos);
 extern int Ov002_GetModuleScale(void);
 extern void Mover_StepActor(void *pActorSlot, int nFlag);

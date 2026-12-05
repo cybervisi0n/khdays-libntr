@@ -14,10 +14,10 @@ static inline int FX_Mul(int a, int b) {
 }
 struct Bits52 { unsigned char b0 : 1; };
 extern int  Ov107_FindNearestObject(int obj, int flag);
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern int  VEC_Normalize(void *a, void *b);
+
+
 extern fx16  FX_Atan2(int x, int z);
-extern int  VEC_DotProduct(void *a, void *b);
+
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
 extern void Ov236_SpawnStep(void);

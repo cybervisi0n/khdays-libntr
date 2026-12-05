@@ -22,14 +22,14 @@ struct MobiClipAudioStream {
 
 extern int Math_DivMod(u32 nBase, int nSampleRate);
 extern void DC_StoreRange(void *pBlock, u32 nSize);
-extern void SND_LockChannel(u32 nChannelMask, u32 nLockId);
+
 extern void SND_SetupChannelPcm(int nChannel, int nFormat, const void *pData,
                                 int nLoop, int nLoopStart, int nLoopLength,
                                 int nVolume, int nShift, int nTimer, int nPan);
-extern void SND_SetupAlarm(int nId, int nTick, int nPeriod, void *pfn, void *pArg);
+
 extern void SND_StartTimer(u32 nChannelMask, u32 nCaptureMask,
                            u32 nAlarmMask, u32 nFlags);
-extern void SND_FlushCommand(int nChannel);
+
 extern void Ov024_MuteChannel3(void);
 
 void Ov024_MobiClip_StartAudio(struct MobiClipAudioStream *pStream)

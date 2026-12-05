@@ -18,8 +18,8 @@ extern VBlankCallbackEntry *data_027e008c;
 
 extern u32 strlen(const char *string);
 extern int strncmp(const char *left, const char *right, u32 length);
-extern int OS_DisableIrqMask(u32 mask);
-extern int OS_EnableIrqMask(u32 mask);
+
+
 
 void VBlank_UnregisterCallback(int unused, const char *name)
 {

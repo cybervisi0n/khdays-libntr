@@ -19,7 +19,7 @@ typedef struct {
 extern void *NNSi_FndAllocFromDefaultExpHeap(int size);
 extern void OS_CreateThread(void *thread, void (*func)(void *), void *arg,
                             void *stack, unsigned stackSize, unsigned prio);
-extern void OS_WakeupThreadDirect(void *thread);
+
 extern void Ov008_Backup_ReadChunked(void *arg);
 
 extern CardTransferCtx data_ov008_02090fb4;

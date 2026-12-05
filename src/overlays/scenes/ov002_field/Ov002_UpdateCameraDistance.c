@@ -20,9 +20,9 @@
 
 extern char data_ov002_0207e764[];
 
-extern void VEC_Subtract(const int *pA, const int *pB, int *pOut);
-extern int VEC_Normalize(const int *pIn, int *pOut);
-extern int VEC_DotProduct(const int *pA, const int *pB);
+
+
+
 extern int Ov002_IsPointOnScreen(int *pOut, const int *pVec, int nA, int nB);
 
 int Ov002_UpdateCameraDistance(int nIndex) {

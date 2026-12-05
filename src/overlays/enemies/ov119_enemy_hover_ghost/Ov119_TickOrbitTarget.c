@@ -14,8 +14,8 @@ static inline int FX_MUL(int a, int b)
 }
 
 extern int Ov107_FindNearestObject(int owner, int flag);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const short data_0203d210[];

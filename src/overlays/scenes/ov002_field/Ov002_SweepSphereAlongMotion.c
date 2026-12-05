@@ -17,8 +17,8 @@ extern int QueryActiveStateOrDelegate(void);
 extern int Ov022_GetEntryField66(int nPlayer);
 /* Base of one track entry group, which is what the cast runs against. */
 extern void *GetTrackEntryBase(int nWorldId);
-extern void VEC_Normalize(const VecFx32 *v, VecFx32 *out);   /* normalise */
-extern int VEC_Mag(const VecFx32 *v);
+   /* normalise */
+
 extern void ScaleVec3Fx12(int k, const VecFx32 *v, VecFx32 *out); /* scale */
 /* Sweep one sphere; returns the shared hit record, or 0 when nothing was hit. */
 extern int *Collision_RunSphereCast(void *pWorld, CollCastParams *pParams);

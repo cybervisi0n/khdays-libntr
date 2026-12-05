@@ -13,11 +13,11 @@ static inline fx32 FX_Mul(fx32 a, fx32 b)
     return (fx32)(((long long)a * b + 0x800) >> 12);
 }
 
-extern void VEC_Add(int *a, int *b, int *out);
-extern fx32 VEC_Normalize(const VecFx32 *source, VecFx32 *destination);
-extern fx32 VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
-extern void VEC_CrossProduct(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int FX_Sqrt(int x);
+
+
+
+
+
 extern long long FX_InvFx64c(int x);
 
 /*

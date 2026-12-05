@@ -1,7 +1,7 @@
 /* Ov002_RewindTagTrackerNode -- (re)arm an animation node: zero its accumulator
  * (+0x14/+0x18), stamp the current time (+0x1c), rewind to frame 0 (+4) and hand
  * that frame to the resolver. See Ov002_TickTagTrackerNodes for the ticker. */
-extern long long OS_GetTick(void);
+
 extern void Ov002_TagTracker_InvokeCallback(int owner, int tag);
 
 void Ov002_RewindTagTrackerNode(int param_1, int param_2) {

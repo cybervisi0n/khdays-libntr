@@ -7,7 +7,7 @@ typedef struct {
     int w;
 } Quat;
 
-extern int FX_Sqrt(int x);
+
 extern fx16 FX_Atan2(int x, int z);
 extern long long FX_InvFx64c(int x);
 extern short data_0203d210[];

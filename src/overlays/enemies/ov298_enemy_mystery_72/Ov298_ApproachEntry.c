@@ -6,9 +6,9 @@
 #include "game/enemy_common.h"
 #include "game/engine.h"
 
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
-extern int VEC_DotProduct(VecFx32 *a, VecFx32 *b);
+
+
+
 extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov298_AiPickApproachOrAttack(int *node);

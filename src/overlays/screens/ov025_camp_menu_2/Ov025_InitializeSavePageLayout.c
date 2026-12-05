@@ -18,7 +18,7 @@ extern void *Archive_LoadFile(u32 handle, int heapId);
 extern int GetResourceSubBlock_CHAR(void *resource, Ov008CharacterBlock **block);
 extern int NNS_G2dGetUnpackedPaletteData(void *resource, Ov008PaletteBlock **block);
 extern void GX_LoadBG3Char(const void *source, u32 offset, u32 size);
-extern void GX_LoadBGPltt(const void *source, u32 offset, u32 size);
+
 extern void *NNSi_FndAllocFromDefaultExpHeap(u32 size);
 extern void MIi_CpuCopyFast(const void *source, void *destination, u32 size);
 extern void NNSi_FndFreeFromDefaultHeap(void *allocation);

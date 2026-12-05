@@ -18,7 +18,7 @@ extern void *NNSi_FndGetCurrentRootHeap(void);
 extern VecFx32 *func_ov022_020881f8(int index);
 extern int func_ov022_020882f8(void);
 extern void func_ov022_020ad44c(VecFx32 *out, Ov022Actor *actor);
-extern int VEC_Distance(const VecFx32 *a, const VecFx32 *b);
+
 extern void Ov022_ComputeApproachPoint(Ov022Actor *actor, const VecFx32 *target,
                                 VecFx32 *result, int mode);
 extern int func_ov022_02085cc0(u32 *state, const VecFx32 *result);

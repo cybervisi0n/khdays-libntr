@@ -75,9 +75,9 @@ extern void MTX_RotY33_(MtxFx33 *pMtx, int nSin, int nCos);
 extern void Ov043_SwingRequestEffect(struct Ov043RequestEffect *pEffect, VecFx32 *pOut);
 extern void MTX_MultVec33(const VecFx32 *pVec, const MtxFx33 *pMtx, VecFx32 *pOut);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *pVec, VecFx32 *pOut);
-extern void VEC_Add(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
-extern void VEC_Subtract(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
-extern int VEC_Mag(const VecFx32 *pVec);
+
+
+
 extern int func_ov022_020a1c80(struct Ov043Actor *pActor, struct Ov043Sweep *pSweep,
                                struct Ov043HitResult *pHit);
 extern void Ov043_ArmRequestRow(struct Ov043Actor *pActor, char *pNode, int slot,

@@ -21,7 +21,7 @@ struct Hw60 { u16 lo : 8, hi : 8; };
 extern void Quat_FromTwoVectors(Quat *out, const VecFx32 *forward, const VecFx32 *direction);
 extern void Quat_Multiply(Quat *out, const Quat *a, const Quat *b);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
-extern void VEC_Add(void *a, void *b, VecFx32 *d);
+
 extern void Srt_SetRotationQuat(void *pose, const Quat *q);
 extern const VecFx32 data_02042264;
 extern const short data_0203d210[];

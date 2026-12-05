@@ -26,7 +26,7 @@ struct w8 { unsigned int lo : 8, rest : 24; };
     ((u8 *)&(cmd))[(at) + 2] = (u8)(dead).value
 
 extern int Ov107_FindNearestObject(int owner, int *out);
-extern int FX_Sqrt(int v);
+
 
 static inline int RandRange(int lo, int hi) { return (int)RandNextScaled(hi - lo + 1) + lo; }
 extern void SetIndexedSlot(int *node, int slot, void *cb);

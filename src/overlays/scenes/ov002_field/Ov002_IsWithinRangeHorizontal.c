@@ -9,7 +9,7 @@
 
 #include "nitro/fx/fx.h"
 
-extern int VEC_Distance(void *a, void *b, int c);
+
 
 int Ov002_IsWithinRangeHorizontal(int param_1, void *param_2)
 {

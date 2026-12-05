@@ -15,8 +15,8 @@ typedef struct { char pad[0x58]; Segment seg; } Ov272Item;
 
 extern void TaskList_FinishByTag(int list, int node);
 extern void Ov022_ToggleBit13ByMode(int partner, int flag);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void Ov107_AiState_PostTickBase(int self);
 
 void Ov272_Tick(int self)

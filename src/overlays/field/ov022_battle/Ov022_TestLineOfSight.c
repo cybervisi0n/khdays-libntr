@@ -16,10 +16,10 @@ typedef struct CollisionHit {
 } CollisionHit;
 
 extern VecFx32 *func_ov022_020881f8(int index);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern CollisionHit *EntityMgr_RunSphereCastSimple(int group, const VecFx32 *origin,
                                     const VecFx32 *direction, int mask);
-extern int VEC_Mag(const VecFx32 *vector);
+
 
 int Ov022_TestLineOfSight(int index, const VecFx32 *position)
 {

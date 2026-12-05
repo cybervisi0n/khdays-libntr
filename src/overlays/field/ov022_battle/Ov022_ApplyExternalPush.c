@@ -20,10 +20,10 @@ struct Actor {
     VecFx32 *pPush;          /* 0x4c0 */
 };
 
-extern int VEC_Mag(const VecFx32 *pVec);
+
 extern void VEC_Add(const VecFx32 *pA, const VecFx32 *pB,
                     VecFx32 *pOut);
-extern void VEC_Normalize(const VecFx32 *pIn, VecFx32 *pOut);
+
 extern void ScaleVec3Fx12(int nScale, const VecFx32 *pIn,
                           VecFx32 *pOut);
 

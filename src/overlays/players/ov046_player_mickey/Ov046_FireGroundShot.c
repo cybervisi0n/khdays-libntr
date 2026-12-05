@@ -17,11 +17,11 @@ typedef struct {
 
 extern int Ov022_ValidateTargetRef(char *self);
 extern VecFx32 *func_ov022_020ad0c0(char *self);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Mag(const VecFx32 *v);
+
+
 extern void MTX_RotY33_(Mtx33 *m, int s, int c);
 extern void MTX_MultVec33(const VecFx32 *v, const Mtx33 *m, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern char *EntityMgr_RunRayCast(unsigned int mask, VecFx32 *from, VecFx32 *dir, void *node);
 extern void Ov022_SendPlacementMessage(char *self, Params *p);
 extern char *data_ov046_020b4b40;

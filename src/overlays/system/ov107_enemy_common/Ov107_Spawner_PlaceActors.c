@@ -48,7 +48,7 @@ extern void        *List_Next(void *list);
 extern void         Ov107_MoveNodeAndRelayout(char *node, VecFx32 *v);
 extern int           RandNextScaled(int range);
 extern void          ScaleVec3Fx12(int factor, VecFx32 *src, VecFx32 *dst);
-extern void          VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *out);
+
 extern int           func_02020400(int a, int b);
 
 extern VecFx32      data_02042270;

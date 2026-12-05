@@ -97,7 +97,7 @@ extern void *G2_GetBG3ScrPtr(void);
 extern void Ov003_SetFourTileBases(void *screen);
 extern void G2x_SetBlendBrightness_(u32 reg, u32 plane, int brightness);
 extern void G2x_SetBlendAlpha_(u32 reg, int plane1, int plane2, int eva, int evb);
-extern void GX_SetBankForSubBG(int bank);
+
 extern void DispatchWithReentrantScratch(void *state, int size);
 extern void Camera_CommitMatrices(void *p);
 

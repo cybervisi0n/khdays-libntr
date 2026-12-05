@@ -79,14 +79,14 @@ extern struct Vec4 data_02042264;
 
 extern struct Hit *Collision_CastSimple(void *a, VecFx32 *b, VecFx32 *c, int d);
 extern void ScaleVec3Fixed27(void *a, VecFx32 *b, VecFx32 *c);
-extern void VEC_Normalize(VecFx32 *dst, VecFx32 *src);
+
 extern int Ov107_MoveNodeAndRelayout(void *node, VecFx32 *pos);
 extern int Quat_FromTwoVectors(struct Vec4 *out, struct Vec4 *m, VecFx32 *v);
 extern int Srt_SetRotationQuat(void *dst, struct Vec4 *src);
 extern void SetIndexedSlot(struct Task *obj, int idx, void *value);
 extern int Ov107_QuerySphereContacts(void *a, struct Sphere *b, VecFx32 *outList, VecFx32 *outDir);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *out);
-extern int VEC_Mag(VecFx32 *v);
+
+
 
 struct StackLocals {
     VecFx32 diff;

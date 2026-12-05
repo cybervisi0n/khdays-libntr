@@ -7,12 +7,12 @@ typedef struct MtxFx33 {
     fx32 _20, _21, _22;
 } MtxFx33;
 
-extern void VEC_Subtract(int *a, int *b, int *out);
-extern fx32 VEC_Normalize(const VecFx32 *source, VecFx32 *destination);
+
+
 extern void INITi_CpuClear32_0x01ff86fc(unsigned int data, void *dst, unsigned int size);
-extern fx32 VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
 extern void ScaleVec3Fx12(int factor, int *src, int *dst);
-extern void VEC_CrossProduct(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern VecFx32 data_02042264;
 extern VecFx32 data_02042258;
 

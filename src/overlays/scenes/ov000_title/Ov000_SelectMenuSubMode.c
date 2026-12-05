@@ -20,7 +20,7 @@ typedef struct Ov000SubSceneContext {
 extern Ov000SubSceneContext *volatile data_ov000_0205ac28;
 extern volatile u16 gPadPressed;
 extern void Ov000_DispatchLogoAction(int selector, int argument);
-extern u64 OS_GetTick(void);
+
 extern void Ov000_SetupWorkArea(int slot);
 extern void Ov000_ModeSelect_ShowGroup(int mode);
 extern void Ov000_PlaceModeMarker(int mode);

@@ -28,13 +28,13 @@ struct Bits17a { unsigned char b0 : 1, b1 : 1; };
 
 extern int Ov107_FindNearestObject(int obj, int kind);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-extern int VEC_Mag(const void *v);
+
 extern void ScaleVec3Fx12(int scale, const void *v, void *out);
-extern int VEC_DotProduct(const void *a, const void *b);
-extern void VEC_Subtract(const void *a, const void *b, void *out);
-extern int VEC_Normalize(const void *v, void *out);
+
+
+
 extern long long func_020201b8(long long a, long long b);
-extern void VEC_Add(const void *a, const void *b, void *out);
+
 extern int Ov107_CollectSegmentOverlaps(int owner, Segment *seg, int *hits);
 extern int Ov107_InvokeHitCallback(int hit, int owner, int item, int kind, VecFx32 *push, int z);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);

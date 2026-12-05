@@ -1,5 +1,5 @@
-extern int OS_DisableInterrupts(void);
-extern void OS_RestoreInterrupts(int state);
+
+
 
 extern int Ov105_WMi_CheckInitialized(void);
 extern char *Ov105_WMi_GetSystemWork(void);

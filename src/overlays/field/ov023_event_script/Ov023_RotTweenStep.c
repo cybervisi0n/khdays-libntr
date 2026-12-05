@@ -26,9 +26,9 @@ typedef struct Ov023RotTween {
     int  nMode;               /* 0x24 */
 } Ov023RotTween;
 
-extern int  FX_Div(int nNumerator, int nDenominator);              /* the SDK divide */
+              /* the SDK divide */
 extern int  func_02020400(int nNumerator, int nDenominator);        /* the 64-bit divide, low word */
-extern void VEC_Subtract(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
+
 extern MtxFx33 *Ov023_BuildRotation33(MtxFx33 *pOut, int nAngleX, int nAngleY, int nAngleZ); /* Ov023_BuildRotation33 */
 extern const FxSinCos data_0203d210[];                              /* FX_SinCosTable_ */
 

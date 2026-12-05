@@ -62,10 +62,10 @@ extern int   Ov246_ProbeGround(DropState *pState, VecFx32 *pStep, VecFx32 *pNorm
 extern void  Quat_FromTwoVectors(Quat *pOut, const VecFx32 *pFrom, const VecFx32 *pTo);
 extern void  Srt_SetRotationQuat(char *pSrt, const Quat *pRot);              /* Srt_SetRotationQuat */
 extern void  Srt_SetTranslation(char *pSrt, const VecFx32 *pPos);              /* Srt_SetTranslation */
-extern fx32  VEC_Normalize(const VecFx32 *pIn, VecFx32 *pOut);                /* VEC_Normalize */
+                /* VEC_Normalize */
 extern int   Ov107_CollectSegmentOverlaps(int nActor, HitQuery *pQuery, int *pResults);
 extern void  Segment_ClosestPoint(void *pVolume, HitQuery *pQuery, fx64 *pDist);
-extern void  VEC_Add(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
+
 extern void  SetIndexedSlot(DropNode *pNode, int nSlot, void (*pfnCallback)(void)); /* SetIndexedSlot */
 extern void  Ov246_EnterGroundDrop(void);
 

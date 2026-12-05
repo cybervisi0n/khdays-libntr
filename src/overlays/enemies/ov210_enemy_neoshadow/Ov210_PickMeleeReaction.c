@@ -14,8 +14,8 @@
 #include "game/engine.h"
 
 struct b17a { unsigned char b0 : 1; };
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern int  VEC_DotProduct(void *a, void *b);
+
+
 extern fx16  FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern void Ov210_AiLandPickNext(void);

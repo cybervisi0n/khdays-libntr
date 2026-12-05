@@ -10,8 +10,8 @@
 #include "nitro/fx/fx.h"
 
 extern int  Ov107_FindNearestObject(int actor, int n);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *out);
-extern int  VEC_Normalize(VecFx32 *in, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *in, VecFx32 *out);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov279_EnterPounce(int *node);

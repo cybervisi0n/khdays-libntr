@@ -24,7 +24,7 @@ typedef struct Node {
 } Node;
 
 extern char *Ov107_FindNearestObject(char *actor, int *pDistSq);
-extern int FX_Sqrt(int x);
+
 extern void SetIndexedSlot(Node *node, int slot, void *next);
 
 extern int data_ov293_020d3660[];

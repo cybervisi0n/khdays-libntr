@@ -6,7 +6,7 @@
 #include "game/engine.h"
 
 extern const VecFx32 *func_ov022_020881f8(int index);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 
 int Ov022_TestSelectorTurn(const VecFx32 *position, const VecFx32 *basis,
                         int turn, int bound, int selectorId, int *newBound)

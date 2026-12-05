@@ -21,7 +21,7 @@ static inline void VEC_Set(VecFx32 *vec, int x, int y, int z) {
 }
 
 extern void ScaleVec3Fx12(int scale, void *v, void *dst);
-extern void VEC_Add(void *a, void *b, void *dst);
+
 extern void func_ov107_020c0b90(int obj, int a, VecFx32 v, int b);
 extern void Ov107_BuildAndSendUpdate(int obj, int id, int a, void *v);
 extern void SetIndexedSlot(int self, int idx, void *cb);

@@ -11,13 +11,13 @@
 struct Sphere { VecFx32 pos; int radius; };
 
 extern int Ov107_CollectSphereOverlaps(int owner, struct Sphere *sphere, int *out);
-extern void VEC_Subtract(void *a, void *b, void *d);
-extern int VEC_Normalize(void *a, void *d);
+
+
 extern void ScaleVec3Fx12(int scale, void *v, void *d);
 /* Defined taking kind as int: declared narrower here, which is what makes mwcc truncate the
  * argument at the call as the ROM does (declared as defined, the code comes out different). */
 extern int Ov107_InvokeHitCallback(int hit, int actor, int item, u8 kind, void *push, int z);
-extern void VEC_Add(void *a, void *b, void *d);
+
 extern void func_ov107_020c0b90(int actor, int a, VecFx32 v, int b);
 extern void Ov107_BuildAndSendUpdate(int actor, int a, int id, void *at);
 extern const VecFx32 data_02042258;

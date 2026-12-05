@@ -9,7 +9,7 @@
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
 extern void *Msg_OpenContainerAndReadHeader(void *desc, int mode);
-extern void  OS_Terminate(void);
+
 extern char  gOv000TtlTtlPath[];
 extern char  gOv000TtlTtlPath_2[];
 

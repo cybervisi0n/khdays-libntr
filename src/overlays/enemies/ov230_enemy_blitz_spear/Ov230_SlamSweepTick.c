@@ -24,10 +24,10 @@ extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
 extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
 extern void Ov107_BuildAndSendUpdate(int actor, int a, int id, void *at);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
-extern void VEC_Add(void *a, void *b, VecFx32 *d);
+
 extern int Ov107_CollectSphereOverlaps(int actor, Sphere *sphere, int *out);
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern short data_0203d210[];
 

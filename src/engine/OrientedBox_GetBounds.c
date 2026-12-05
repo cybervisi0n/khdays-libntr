@@ -17,8 +17,8 @@ typedef struct BoundsFx32 {
 } BoundsFx32;
 
 extern void ScaleVec3Fx12(fx32 scale, const VecFx32 *v, VecFx32 *out);  /* scale a vector */
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
+
+
 
 void OrientedBox_GetBounds(BoundsFx32 *out, const OrientedBox *box)
 {

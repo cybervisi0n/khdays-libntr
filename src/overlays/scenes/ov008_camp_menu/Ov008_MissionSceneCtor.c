@@ -35,12 +35,12 @@ extern void *NNSi_FndGetCurrentRootHeap(void);
 extern void MI_CpuFill8(void *dst, int data, unsigned int size);
 extern void Gfx_Reset2DEngines(void);
 extern void SetGameMode(int a);
-extern void GX_SetBankForBG(int a);
-extern void GX_SetBankForSubBG(int a);
-extern void GX_SetBankForOBJ(int a);
-extern void GX_SetBankForSubOBJ(int a);
+
+
+
+
 extern void GXS_SetGraphicsMode(int a);
-extern void GX_SetGraphicsMode(int a, int b, int c);
+
 extern int NNS_FndAllocFromDefaultExpHeapEx(int size, int align);
 extern void MIi_CpuClear16(int val, int dst, int size);
 extern void Font_LoadUTF16(int dst, int desc);
@@ -50,7 +50,7 @@ extern void SetMasterBrightnessMain(int a);
 extern void SetMasterBrightnessSub(int a);
 extern void Tween_Configure(int *p, int a, int b, int c, int d);
 extern void Tween_Clear(int *p);
-extern long long OS_GetTick(void);
+
 extern void Ov008_SetBgLayout(int state);
 extern void Ov008_UploadTextCells(int state);
 extern void Ov008_RebindBgLayers(int state);

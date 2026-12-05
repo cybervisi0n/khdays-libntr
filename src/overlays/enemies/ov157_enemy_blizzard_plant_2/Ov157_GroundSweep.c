@@ -43,8 +43,8 @@ struct Ov156ChargeState {
 };
 
 extern int Ov107_CollectEntitiesTouchingDisc(struct Ov156Owner *owner, struct BoxQuery *query, int *out);
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *a, VecFx32 *d);
+
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern int Ov107_InvokeHitCallback(int hit, struct Ov156Owner *a, struct Ov156Owner *b, int kind, VecFx32 *push, int z);
 extern void Ov107_BuildAndSendUpdate(struct Ov156Owner *owner, int a, int id, VecFx32 *at);

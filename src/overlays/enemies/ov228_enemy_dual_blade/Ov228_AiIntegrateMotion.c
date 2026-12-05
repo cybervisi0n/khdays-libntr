@@ -4,9 +4,9 @@
 extern int Angle_TurnToward();
 extern int QuatFromAxisAngle();
 extern int Srt_SetRotationQuat();
-extern int VEC_Add();
+
 extern int ScaleVec3Fx12();
-extern int VEC_Normalize();
+
 extern int Vec3TransformViaTempMtx();
 extern void *Collision_CastSphereEx(int world, void *pos, void *dir, int radius, int flags);
 extern int ScaleVec3Fixed27();

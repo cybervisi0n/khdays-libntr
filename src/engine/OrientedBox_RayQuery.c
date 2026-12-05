@@ -19,9 +19,9 @@ typedef struct Ray {
     VecFx32 dir;                        /* +0x0c */
 } Ray;
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern fx32 VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
+
+
 extern void ScaleVec3Fx12(fx32 scale, const VecFx32 *v, VecFx32 *out);  /* scale a vector */
 extern void Shape_ProjectDominantAxis(VecFx32 *p, VecFx32 *n, const OrientedBox *box, int *pFace, fx32 *pResult);
 extern void Particle_SolvePairConstraint(int ax0, int ax1, int ax2, VecFx32 *p, VecFx32 *n, const OrientedBox *box, int *pFace,

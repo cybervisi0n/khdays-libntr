@@ -9,13 +9,13 @@
 #include "game/engine.h"
 
 extern void BootInitHookNoOp(void);
-extern void GX_Init(void);
-extern void OS_InitTick(void);
-extern void RTC_Init(void);
+
+
+
 extern void StoreGlobalPairAt118(int a, int b);
-extern void GX_DispOff(void);
+
 extern void GfxQueue_Configure(void *p, int n);
-extern void OS_EnableIrqMask(int mask);
+
 extern void Ov001_InitGameHeaps(void);
 extern void Ov001_ClearVideoMemory(void);
 extern void Ov001_SetupDisplayRegs(void);

@@ -15,20 +15,20 @@
 typedef struct { u8 b0 : 1; u8 b1 : 1; } Bits;
 
 extern int Ov107_CollectSphereOverlaps(int owner, void *sphere, int *hits);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern int Ov107_InvokeHitCallback(int hit, int owner, int item, int kind, VecFx32 *push, int z);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern int Ov107_FindNearestObject(int actor, int kind);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
+
 extern fx16 FX_Atan2(int x, int z);
-extern int FX_Div(int value, int denom);
+
 extern void Ov107_BuildAndSendUpdate(int actor, int bank, int variant, int at);
 extern int Collision_CastSphereEx(int collision, VecFx32 *origin, VecFx32 *dir, int radius, void *ignore);
-extern int VEC_Mag(const VecFx32 *v);
+
 extern const short data_0203d210[];
 
 #define ANG2IDX(a) ((unsigned short)(((long long)(a) * 0x28be60db9391LL + 0x80000000000LL) >> 44) >> 4)

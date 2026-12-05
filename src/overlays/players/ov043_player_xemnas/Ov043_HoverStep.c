@@ -23,7 +23,7 @@ extern int Ov022_ClampAngleTowardTarget(char *self, unsigned int angle);        
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);            /* ScaleVec3Fx12 */
 extern void Anim_SetFrameWrapped(void *animation, int track, int frame);          /* Anim_SetFrameWrapped */
 extern void Ov022_StepAnchorDelta(char *self, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Ov043_AttackBurstTick(char *self);
 extern void *Ov022_ActorSetState(char *self, int state);
 extern char *data_ov043_020b58e0;

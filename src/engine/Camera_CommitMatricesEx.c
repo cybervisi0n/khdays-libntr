@@ -31,8 +31,8 @@ extern VecFx32 data_020475b8;     /* cached up */
 extern VecFx32 data_020475c4;     /* cached target */
 extern char    data_020473e0[];   /* view (look-at) matrix output */
 
-extern void MTX_OrthoW(int a, int b, int c, int d, int e, int f, int scale, void *projOut);
-extern void MTX_LookAt(const VecFx32 *pos, const VecFx32 *up, const VecFx32 *target, void *viewOut);
+
+
 
 void Camera_CommitMatricesEx(CamActor *param_1, int param_2, int param_3, int param_4, int param_5)
 {

@@ -36,8 +36,8 @@ typedef struct {
     VecFx32 vOrigin;         /* +0x74 */
 } Actor;
 
-extern int VEC_Subtract(void *a, void *b, void *out);
-extern int VEC_Normalize(void *in, void *out);
+
+
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
 extern int *Collision_CastSphereEx(void *world, VecFx32 *origin, VecFx32 *dir, int radius, void *extra);
 extern int *Collision_CastRay(void *world, VecFx32 *origin, VecFx32 *dir);

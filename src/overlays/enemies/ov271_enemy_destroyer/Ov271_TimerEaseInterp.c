@@ -4,7 +4,7 @@
  * value (0x1000 - t)*6 into 0203ca50(state[1]+4, v, 0x2ffee, v). While state[0xd] < 0x800 return.
  * Once past: clear state[0xe] bits 0xf0, state[0x14] = 0, hand off via 0203c634 (cb=0).
  */
-extern int  FX_Div(int x, int k);
+
 extern void Srt_SetScaleXYZ(int p, int a, int b, int c);
 extern void SetIndexedSlot(int self, int idx, int cb);
 

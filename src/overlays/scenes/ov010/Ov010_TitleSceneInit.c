@@ -57,13 +57,13 @@ static inline u16 PriRet(volatile u16 *reg, int p) {
 extern Ov010Context *NNSi_FndGetCurrentRootHeap(void);
 extern void Gfx_Reset2DEngines(void);
 extern void SetGameMode(int value);
-extern void GX_SetBankForBG(int bank);
-extern void GX_SetBankForSubBG(int bank);
-extern void GX_SetBankForOBJ(int bank);
-extern void GX_SetBankForSubOBJ(int bank);
+
+
+
+
 extern void *G2_GetBG3ScrPtr(void);
 extern void MIi_CpuClearFast(int value, void *dest, int size);
-extern void GX_LoadBGPltt(void *src, int offset, int size);
+
 extern void Ov010_BindResourceHandle(Ov010Context *context, char *name);
 extern void *Ov010_GetVarRecordByIndex(Ov010Context *context, int flag);
 extern void Font_LoadUTF16(void *text_engine, char *name);

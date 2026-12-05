@@ -20,11 +20,11 @@ struct CastHit { int f0; int f4; int nBlocked; int nFraction; };
 
 extern int Ov170_AttackSweep(int *state, void *sphere, void *push);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-extern int FX_Div(int a, int b);
-extern void VEC_Subtract(void *a, void *b, void *d);
+
+
 extern struct CastHit *Collision_CastRay(void *world, void *from, void *step);
 extern void ScaleVec3Fixed27(int scale, void *v, void *d);
-extern void VEC_Add(void *a, void *b, void *d);
+
 extern void func_ov107_020c0b90(void *item, int a, VecFx32 v, int b);
 extern void Ov107_BuildAndSendUpdate(int actor, int a, int id, void *at);
 extern struct CastHit *Collision_CastSphereEx(void *world, void *from, void *step, int radius, void *z);

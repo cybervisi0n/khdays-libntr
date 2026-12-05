@@ -13,8 +13,8 @@
 
 extern int Ov107_FindNearestObject(int owner, int kind);
 extern void SetIndexedSlot(int self, int action, void (*cb)(void));
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern fx16 FX_Atan2(int x, int z);
 extern void Ov158_ArmMovePhase2(void);
 

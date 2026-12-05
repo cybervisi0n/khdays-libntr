@@ -71,13 +71,13 @@ extern struct MobiClipGlobals data_ov024_02093a2c;
 extern int gOv024MobiclipIntrName;
 extern struct MobiClipFrameTimer *data_ov024_02093a3c[3];
 
-extern void FS_InitFile(void *pFile);
+
 extern void MI_CpuFill8(void *pDest, int nValue, u32 nSize);
 extern void DC_StoreAll(void);
 extern void *NNS_FndAllocFromDefaultExpHeapEx(u32 nSize, int nAlignment);
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);
-extern void OS_CreateAlarm(void *pAlarm);
-extern void OS_WaitVBlankIntr(void);
+
+
 extern struct MobiClipFrameTimer *Ov024_MobiClip_OpenStreamSlot(int nSlot, const char *pszPath);
 extern void Ov024_MobiClip_ReserveTcmArenas(void);
 extern void *Ov024_MobiClip_MakeStream(void *pFile, int nTries);
@@ -91,7 +91,7 @@ extern void Ov024_MobiClip_FlushStagedBlock(void);
 extern void Ov024_GetFrameBuffer(void);
 extern void Ov024_GetSubScreenBuffer(void);
 extern void Ov024_MobiClip_PresentOnVBlank(void);
-extern void OS_InitAlarm(void);
+
 extern void RegisterNamedTask(int nSlot, void *pTable, void *pfn);
 
 int Ov024_MobiClip_OpenStreams(struct MobiClipOpenRequest *pRequest)

@@ -99,7 +99,7 @@ extern int   TP_CheckError(int mask);
 extern int   ZeroHalfThenFree(void *resource);
 extern void  ResSlot_Release_2(int id);
 extern void  UnloadOverlaySync(int processor, int overlayId);
-extern void  OS_ResetSystem(int result);
+
 
 static volatile u16 *const REG_BG1CNT_MAIN =
     (volatile u16 *)0x0400000a;

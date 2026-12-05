@@ -10,10 +10,10 @@ struct ListFlags5c { int b0 : 1; int b1 : 1; };
 
 extern void Ov107_ProcessObjectTick(int self, int);
 extern void DispatchObjectCallbacks(int list, int a);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void SrtTransform_SetIdentity(void *srt);
 extern void Srt_SetTranslation(void *srt, VecFx32 *translation);
 

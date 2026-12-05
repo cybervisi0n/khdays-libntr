@@ -31,14 +31,14 @@ extern void *G2_GetBG1ScrPtr(void);
 extern void *G2_GetBG2ScrPtr(void);
 extern void *G2_GetBG3ScrPtr(void);
 extern void  MIi_CpuClearFast(u32 value, void *dst, u32 size);
-extern void  GX_SetBankForBG(int bank);
-extern void  GX_SetBankForOBJ(int bank);
-extern void  GX_SetBankForBGExtPltt(int bank);
-extern void  GX_SetGraphicsMode(int a, int b, int c);
-extern void  GX_SetBankForSubBG(int bank);
-extern void  GX_SetBankForSubOBJ(int bank);
-extern void  GX_SetBankForSubBGExtPltt(int bank);
-extern void  GX_SetBankForSubOBJExtPltt(int bank);
+
+
+
+
+
+
+
+
 extern int   GXS_SetGraphicsMode(int mode);
 
 static volatile u32 *const REG_DISPCNT     = (volatile u32 *)0x04000000;

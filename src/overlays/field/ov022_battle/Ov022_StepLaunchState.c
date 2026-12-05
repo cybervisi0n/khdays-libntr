@@ -81,10 +81,10 @@ struct Actor {
 extern const short data_0203d210[];         /* sin, cos pairs by angle >> 4 */
 
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc, VecFx32 *pDst);         /* ScaleVec3Fx12 */
-extern int VEC_Mag(VecFx32 *pVec);
-extern void VEC_Normalize(VecFx32 *pSrc, VecFx32 *pDst);                       /* VEC_Normalize */
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
+                       /* VEC_Normalize */
+
+
 extern void SceneNode_Enable(u16 *pAnimFlags);                                    /* SceneNode_Enable */
 extern int Session_GetLocalPlayerIndex(void);
 extern int Ov022_ActorSetState(struct Actor *pActor, int nState);             /* Ov022_ActorSetState */

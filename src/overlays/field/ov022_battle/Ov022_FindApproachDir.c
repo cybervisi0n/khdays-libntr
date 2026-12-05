@@ -71,11 +71,11 @@ struct Actor {
 
 extern short data_0203d210[];            /* sin, cos pairs by angle >> 4 */
 
-extern int VEC_Distance(VecFx32 *pA, VecFx32 *pB);         /* VEC_Distance */
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
-extern int VEC_Normalize(VecFx32 *pSrc, VecFx32 *pDst);    /* VEC_Normalize, answers the length */
-extern int VEC_DotProduct(VecFx32 *pA, VecFx32 *pB);
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+         /* VEC_Distance */
+
+    /* VEC_Normalize, answers the length */
+
+
 extern int Ov002_GetSlotTableByte(int nGroup);
 extern struct GroupMember *Ov002_List_GetWord(int nId);
 

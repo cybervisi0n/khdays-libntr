@@ -54,7 +54,7 @@ extern char gOv020ColWall10Name[];
 extern char gOv020ColWall09Name[];
 
 extern VecFx32 *func_ov022_020881f8(int id);
-extern int VEC_Distance(const VecFx32 *a, const VecFx32 *b);
+
 extern struct TrackEntryGroup *GetTrackEntryBase(int track);
 extern void *FindEntryByExactName(void *entry, const char *name);
 extern void RoomMesh_ForEachPrimOnPoint(void *entry, int a, void *mesh, void *hook, int d);

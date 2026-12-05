@@ -4,7 +4,7 @@
 #include "game/engine.h"
 #include "nitro/fx.h"
 
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
+
 extern int NNS_G3dGetResultMtx(const void *pRenderObj, MtxFx43 *pos, MtxFx33 *nrm, unsigned int nodeID);
 extern void Srt_SetTranslation(void *transform, const VecFx32 *translation);
 

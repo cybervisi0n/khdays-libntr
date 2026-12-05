@@ -12,8 +12,8 @@ typedef struct { int w[4]; VecFx32 t; int s[4]; } SrtTransform;
 struct Xf10 { char pad[0x10]; SrtTransform srt; };
 struct Ov258Body { char pad[0x3d8]; int parts[8]; };
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void Mtx33_LookAt(Mtx33 *out, const VecFx32 *target, const VecFx32 *from, const VecFx32 *up);
 extern void Quat_FromMtx33(void *srt, const Mtx33 *rot);
 extern const VecFx32 data_02042264;

@@ -35,7 +35,7 @@ typedef struct Ov023ScriptCtx {
     Ov023EventBlock *pEvent;  /* 0x128 */
 } Ov023ScriptCtx;
 
-extern void  GX_SetBankForTex(int nBank);
+
 extern void  NNS_GfdInitFrmTexVramManager(int nA, int nB);
 extern void  NNS_GfdResetFrmPlttVramState(void);
 extern void  Ov023_Teardown(void);                             /* Ov023_Teardown */

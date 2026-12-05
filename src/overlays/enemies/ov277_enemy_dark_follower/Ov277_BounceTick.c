@@ -5,11 +5,11 @@
  * the curve point (capped at 0x800) and the +0x18 heading aims at the target. Reaching 1.0 the
  * bounce ends with sub-state 8. */
 extern void SetIndexedSlot(void *node, int slot, void *cb);
-extern void VEC_Add(void *a, void *b, void *out);
+
 extern void ScaleVec3Fx12(int scale, void *src, void *dst);
-extern void VEC_Subtract(void *a, void *b, void *out);
-extern int VEC_Mag(void *v);
-extern void VEC_Normalize(void *src, void *dst);
+
+
+
 extern short FX_Atan2(int x, int z);
 extern short data_0203d210[];
 

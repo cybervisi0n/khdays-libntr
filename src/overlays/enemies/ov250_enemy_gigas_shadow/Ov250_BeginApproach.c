@@ -15,7 +15,7 @@
 #include "game/engine.h"
 
 extern void SetIndexedSlot(void *node, int idx, void *cb);
-extern void VEC_Subtract(void *a, void *b, void *out);
+
 extern fx16 FX_Atan2(int x, int z);
 extern void Ov107_BuildAndSendUpdate(int obj, int a, int b, int c);
 extern void Ov250_AiSwingRecover(void);

@@ -1,7 +1,7 @@
 /* Resolves a reach sweep between two points (start and direction). Returns what
  * Ov022_ResolveReachSweep returns. */
 
-extern void VEC_Subtract(const void *a, const void *b, void *out);
+
 extern int Ov022_ResolveReachSweep(int arg0, void *arg1, int arg2);
 
 typedef struct { int a; int b; int c; } Vec3w;

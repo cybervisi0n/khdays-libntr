@@ -64,8 +64,8 @@ extern const VecFx32 data_02041dc8;
 extern void Quat_Slerp(struct Quat *out, int t, struct Quat *a, struct Quat *b);
 extern void Srt_SetRotationQuat(struct Quat *dst, struct Quat *src);
 extern struct ListNode *List_First(void *list);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *unit);
+
+
 extern int Ov107_InvokeHitCallback(struct Ov185Target *candidate, Actor *owner,
                                Actor *source, int mode,
                                const VecFx32 *v, int flags);

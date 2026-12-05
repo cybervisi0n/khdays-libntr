@@ -40,7 +40,7 @@ struct Ov194Owner {
 
 extern void Ov107_BuildAndSendUpdate(struct Ov194Owner *owner, int a, int id, void *at);
 extern void ScaleVec3Fx12(int scale, VecFx32 *src, VecFx32 *dst);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern int Ov107_CollectSphereOverlaps(struct Ov194Owner *owner, Sphere *sphere, int *out);
 extern int Ov107_InvokeHitCallback(int hit, struct Ov194Owner *a, struct Ov194Owner *b, int kind, VecFx32 *push, int z);
 extern void SetIndexedSlot(int *node, int slot, void *cb);

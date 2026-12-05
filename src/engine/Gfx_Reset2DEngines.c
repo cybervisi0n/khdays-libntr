@@ -46,18 +46,18 @@ typedef struct { fx32 _00, _01, _10, _11; } MtxFx22;
 extern void DispCnt_ApplyPendingMode(void);                        /* GX_DispOn */
 /* The GX_DisableBankFor* calls return the banks they released (u32), as in the SDK; declaring them
  * void changes how the rest of the function is scheduled. */
-extern u32 GX_DisableBankForTex(void);          /* GX_DisableBankForTex */
-extern u32 GX_DisableBankForTexPltt(void);          /* GX_DisableBankForTexPltt */
-extern u32 GX_DisableBankForBG(void);          /* GX_DisableBankForBG */
-extern u32 GX_DisableBankForBGExtPltt(void);
-extern u32 GX_DisableBankForOBJ(void);          /* GX_DisableBankForOBJ */
-extern u32 GX_DisableBankForOBJExtPltt(void);
-extern u32 GX_DisableBankForSubBG(void);          /* GX_DisableBankForSubBG */
-extern u32 GX_DisableBankForSubOBJ(void);          /* GX_DisableBankForSubOBJ */
-extern u32 GX_DisableBankForSubBGExtPltt(void);
-extern u32 GX_DisableBankForSubOBJExtPltt(void);
-extern u32 GX_DisableBankForLCDC(void);          /* GX_DisableBankForLCDC */
-extern void GX_SetBankForLCDC(int banks);
+          /* GX_DisableBankForTex */
+          /* GX_DisableBankForTexPltt */
+          /* GX_DisableBankForBG */
+
+          /* GX_DisableBankForOBJ */
+
+          /* GX_DisableBankForSubBG */
+          /* GX_DisableBankForSubOBJ */
+
+
+          /* GX_DisableBankForLCDC */
+
 extern void MIi_CpuClearFast(u32 data, void *dest, u32 size);
 extern void MTX_Identity22_(MtxFx22 *pDst);
 extern void G2x_SetBGyAffine_(vu16 *reg, const MtxFx22 *mtx, int centerX, int centerY, int x1, int y1);

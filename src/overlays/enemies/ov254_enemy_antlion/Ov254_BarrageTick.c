@@ -25,10 +25,10 @@ struct HitPacket40 {
 
 extern int Ov254_TrackTargetFlatDistance(int *node);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *d);
+
 extern int Ov107_CollectSphereOverlaps(int actor, Sphere *sphere, int *out);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
+
 extern int Ov254_ProbeGround(int *self, VecFx32 pos, int *outY);
 extern void Ov254_InvokeHookAndRearm2(int shell, VecFx32 *at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);

@@ -1,6 +1,6 @@
 
 #include "nitro/types.h"
-#include "nitro/os_types.h"
+#include "nitro/os.h"
 #include "game/engine.h"
 
 typedef void *OSMessage;
@@ -505,7 +505,7 @@ extern void DC_WaitWriteBufferEmpty(void);
 extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 extern void MI_CpuFill8(void *dst, u8 data, u32 size);
 #define MI_CpuClear8(dst, size) MI_CpuFill8((dst), 0, (size))
-extern void OS_GetMacAddress(u8 *macAddress);
+
 #define OS_GetVBlankCount() (*(volatile u32 *)0x027ffc3c)
 extern void *gMainHeap;                                      /* the heap the helper allocates from */
 #define WH_RAND_INIT(x) (sWh.nRand = (u32)(x))

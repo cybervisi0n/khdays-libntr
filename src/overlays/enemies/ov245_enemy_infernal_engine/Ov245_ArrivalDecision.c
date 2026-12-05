@@ -17,7 +17,7 @@ struct Ov245Actor { char pad[0x3fc]; int slots[9]; };
 struct Ov245Owner { char pad[0x390]; int slots[10]; };
 struct Ov245Parts { char pad[0x420]; int parts[3]; };
 
-extern int FX_Div(int num, int den);
+
 
 static inline int Ov245_Abs(int x) { return x < 0 ? -x : x; }
 

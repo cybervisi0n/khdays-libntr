@@ -2,8 +2,8 @@
 
 #include "nitro/fx/fx.h"
 
-extern void VEC_Subtract(fx32 *a, fx32 *b, fx32 *out);
-extern fx32 VEC_Normalize(const VecFx32 *source, VecFx32 *destination);
+
+
 
 int Ov283_AiCheckTargetDistance(void *self) {
     char *mover = *(char **)self;

@@ -15,8 +15,8 @@ struct Flags394 { int b0 : 1; int b1 : 1; int b2 : 1; };
 extern struct Msg data_ov213_020d2eba;
 extern void SetIndexedSlot(void *obj, int idx, void *value);
 extern int  Ov107_FindNearestObject(int obj, int flag);
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern int  VEC_Normalize(void *v, void *out);
+
+
 extern void ScaleVec3Fx12(int s, void *v, void *d);
 extern void Ov213_PairUpWaitTick(void);
 

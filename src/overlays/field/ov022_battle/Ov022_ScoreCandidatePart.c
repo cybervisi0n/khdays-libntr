@@ -30,7 +30,7 @@ typedef struct Ov022OriginLimit {
 extern VecFx32 *func_ov022_020881f8(int index);
 extern void *GetEntryField20ByIndex(int index);
 extern Ov022PartNode *List_First(void *list);
-extern int VEC_Distance(const VecFx32 *a, const VecFx32 *b);
+
 extern int Ov107_HitShape_TestSphere(void *item, const Ov022OriginLimit *limit,
                                int mode);
 extern void Ov022_ComputeApproachPoint(void *actor, const VecFx32 *target,

@@ -54,7 +54,7 @@ extern int Ov107_CloneResourceTransform(const Placement *placement);
 extern int Ov237_New(char *self);
 extern int JointModel_New(void *record, int kind);
 extern int Ov237_CreateSparkEmitter(char *self);
-extern int OS_SPrintf(char *dst, const char *fmt, ...);
+
 extern int Ov107_OpenCachedResourceByName(char *buf);
 extern void Ov107_AiState_Init(int obj, int arg);
 extern void Res_RequestIdPair(int resourceId);

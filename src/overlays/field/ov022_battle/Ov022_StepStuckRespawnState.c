@@ -135,7 +135,7 @@ extern void MTX_Identity33_(MtxFx33 *pMtx);
 extern void MTX_RotY33_(MtxFx33 *pMtx, int nSin, int nCos);
 extern void MTX_MultVec33(VecFx32 *pVec, MtxFx33 *pMtx, VecFx32 *pOut);
 extern void MTX_Concat33(MtxFx33 *pA, MtxFx33 *pB, MtxFx33 *pOut);
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 extern void ScaleVec3Fx12(int nScale, VecFx32 *pIn, VecFx32 *pOut);             /* ScaleVec3Fx12 */
 extern int EntityMgr_RunSphereCast(int nSlot, VecFx32 *pFrom, VecFx32 *pDir, int nRadius, struct ActorNode *pNode);   /* sphere cast */
 extern struct CollHit *EntityMgr_RunRayCast(int nSlot, VecFx32 *pFrom, VecFx32 *pDir, struct ActorNode *pNode);    /* ray cast */

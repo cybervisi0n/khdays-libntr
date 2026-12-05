@@ -9,7 +9,7 @@ typedef void (*FinishHook)(int obj, int mode);
 
 extern int Session_GetLocalPlayerIndex(void);
 extern void Ov022_StepAnchorDelta(int obj, Vec3 *out);
-extern int VEC_Add(void *a, void *b, void *d);
+
 extern void Ov038_TryEmitChargeBurst(int obj);
 extern void SceneNode_Enable(int p);
 extern int Ov022_ActorSetState(int obj, int mode);

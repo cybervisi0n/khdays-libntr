@@ -26,7 +26,7 @@ extern int func_ov022_02083f0c(void);
 extern int Ov252_CheckTarget(int *node, VecFx32 *to, int b);
 extern fx16 FX_Atan2(int x, int y);
 extern VecFx32 Ov252_TurnVecY(int angle, VecFx32 *vec);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern CollisionHit *Collision_CastRay(void *collision, VecFx32 *origin, VecFx32 *direction);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);

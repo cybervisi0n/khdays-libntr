@@ -14,8 +14,8 @@ typedef struct { unsigned char b0 : 1; } Bit0;
 
 extern int  Ov107_FindNearestObject(int obj, int flag);
 extern void SetIndexedSlot(int self, int index, void *cb);
-extern void VEC_Subtract();
-extern int  VEC_Normalize();
+
+
 extern void Ov118_LookAtQuat();
 extern void ScaleVec3Fx12();
 extern void Ov118_OrbitStep(void);

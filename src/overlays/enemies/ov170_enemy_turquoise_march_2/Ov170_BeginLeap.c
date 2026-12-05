@@ -17,11 +17,11 @@ struct hw60 { unsigned short lo : 8, hi : 8; };
 struct b8 { unsigned f : 8; };
 
 extern int Ov107_FindNearestObject(int actor, int mode);
-extern void VEC_Subtract(void *a, void *b, void *d);
-extern int VEC_Normalize(void *a, void *d);
+
+
 extern void ScaleVec3Fx12(int scale, void *v, void *d);
-extern int FX_Inv(int v);
-extern int FX_Div(int a, int b);
+
+
 extern void Ov107_BuildAndSendUpdate(int actor, int a, int id, void *at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov170_LeapTick(int *node);

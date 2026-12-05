@@ -16,7 +16,7 @@ typedef struct {
     u32 field_18_rest : 30;
 } Stopwatch;
 
-extern u64 OS_GetTick(void);
+
 
 void Stopwatch_SetHold(Stopwatch *pWatch, int bHold)
 {

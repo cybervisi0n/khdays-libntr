@@ -34,7 +34,7 @@ struct Ov185ActionNode {
 
 extern const short data_0203d210[];
 
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *unit);
+
 extern void ScaleVec3Fx12(int scale, void *src, void *dst);
 extern void SetIndexedSlot(void *node, int idx, void *value);
 

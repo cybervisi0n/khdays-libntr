@@ -48,7 +48,7 @@ struct SpawnFrame {
 
 extern void MTX_RotY33_(int *mtx, int nCos, int nSin);
 extern void MTX_MultVec33(VecFx32 *pIn, int *mtx, VecFx32 *pOut);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *pOut);
+
 /* _s32_div_f: the MetroWerks signed divide. Quotient in r0, REMAINDER IN r1, so the
  * 64-bit return type is how the remainder is reached from C. Writing `a % b` emits
  * byte-identical code but names the reloc _s32_div_f, which symbols.txt does not

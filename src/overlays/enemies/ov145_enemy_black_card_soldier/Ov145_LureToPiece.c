@@ -9,8 +9,8 @@ extern int Ov002_List_GetMode(void);
 extern int Ov145_ChargeRange(int *state, int flag);
 extern int Ov014_IsState3(void *self);
 extern VecFx32 *Ov002_Element_CallHook2C(void *piece);
-extern void VEC_Subtract(void *a, void *b, void *d);
-extern int VEC_Normalize(void *a, void *d);
+
+
 
 int Ov145_LureToPiece(int *state, int flag)
 {

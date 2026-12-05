@@ -35,7 +35,7 @@ typedef struct {
 
 extern Ov002PanelContext *data_ov002_0207f614;
 
-extern u64 OS_GetTick(void);
+
 extern u64 func_02020374(u64 a, u64 b);
 extern void EnqueueObjGfxCommand(int *pSurface);
 extern void Ov002_RetuneAmbientEmitter(void);

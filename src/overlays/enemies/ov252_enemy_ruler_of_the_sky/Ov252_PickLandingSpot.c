@@ -6,8 +6,8 @@
 
 typedef struct { VecFx32 v[5]; } Vec3x5;
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
+
+
 extern const Vec3x5 data_ov252_020d43ec;
 
 VecFx32 Ov252_PickLandingSpot(int *node)

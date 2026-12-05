@@ -1,6 +1,6 @@
 /* Registers and initializes a sequence object from its resource descriptor. */
 
-extern int SND_RegisterSeq();
+
 extern void ModelInst_Init();
 
 void RegisterSeqAndInit(void *pThis_, void *pArg1, int arg2, int arg3) {

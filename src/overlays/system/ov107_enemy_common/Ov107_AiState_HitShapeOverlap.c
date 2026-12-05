@@ -57,10 +57,10 @@ typedef struct AiState {
 } AiState;
 
 extern HitShape **List_First(void *list);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *out);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *out);
-extern fx32 VEC_Normalize(VecFx32 *source, VecFx32 *destination);
-extern fx32 FX_Sqrt(fx32 x);
+
+
+
+
 extern void ScaleVec3Fx12(fx32 factor, VecFx32 *src, VecFx32 *dst);
 extern fx32 Segment_ClosestPoint(VecFx32 *point, Segment *seg, fx64 *outDist);
 extern fx32 Seg_SqrDistToSegment(Segment *a, Segment *b, fx64 *outDistA, fx64 *outDistB);

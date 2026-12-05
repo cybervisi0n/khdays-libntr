@@ -9,9 +9,9 @@
 
 typedef struct { int w[4]; } Quat;
 
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int y, int x);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
 extern const VecFx32 data_02042264;
 
 int Ov255_SteerToTarget(int *state, int target, VecFx32 *dir, int *speed)

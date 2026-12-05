@@ -8,8 +8,8 @@
 extern VecFx32 data_020475c4;
 extern VecFx32 data_020475ac;
 
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *dst);
-extern void VEC_Normalize(VecFx32 *src, VecFx32 *dst);
+
+
 extern void Ov107_Region_SyncChildVisibility(void *self, int arg);
 
 void Ov107_FaceReferenceDirection(char *self, int arg) {

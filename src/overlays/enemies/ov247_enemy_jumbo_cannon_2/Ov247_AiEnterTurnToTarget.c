@@ -1,7 +1,7 @@
 /* Set anim 5; if the target object (+0x48) exists, aim toward it via VEC_Subtract
  * + FX_Atan2 and store the angle at +0x10/+0xc; then dispatch. */
 extern void Ov107_PostTagUpdate(int a, int b, int c);
-extern void VEC_Subtract(const void *a, const void *b, void *out);
+
 extern short FX_Atan2(int a, int b);
 extern int SetIndexedSlot(int a, int b, void *handler);
 extern void Ov247_AiDecelUntilAnimEnd(void);

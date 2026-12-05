@@ -13,9 +13,9 @@ struct w40 { int b0 : 1, b1 : 1; };
 
 extern int List_First(int list);
 extern int List_Next(int list);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
+
+
 
 int Ov253_FindNearestTarget(int *self, const VecFx32 *pos, const VecFx32 *dir, int minDot, int maxDist) {
     int *state = (int *)self[1];

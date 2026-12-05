@@ -8,7 +8,7 @@ typedef struct { int m[12]; } MtxFx43;
 typedef struct { int m[16]; } MtxFx44;
 
 extern char *data_ov106_020b8b60;
-extern void MTX_LookAt(const VecFx32 *pos, const VecFx32 *up, const VecFx32 *target, MtxFx43 *viewOut);
+
 extern void MTX_Copy43To44_(const MtxFx43 *src, MtxFx44 *dst);
 extern void MTX_Concat44(const MtxFx44 *a, const void *b, MtxFx44 *out);
 extern void MTX_Copy44To43_(const MtxFx44 *pSrc, MtxFx43 *pDst);

@@ -13,8 +13,8 @@ struct Body { char pad[0x58]; Segment seg; };
 
 extern void TaskList_FinishByTag(int list, int handle);
 extern void Ov107_UnlinkNodeFromOwner(int handle);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void Ov107_AiState_PostTickBase(char *self);
 
 void Ov211_Update(char *self)

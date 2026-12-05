@@ -10,11 +10,11 @@
 #include "game/engine.h"
 
 extern int Ov107_FindNearestObject(int actor, int *distOut);
-extern int FX_Sqrt(int x);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
+
 extern fx16 FX_Atan2(int x, int z);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
-extern void VEC_CrossProduct(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void SetIndexedSlot(int node, int slot, void *cb);
 extern const VecFx32 data_02042264;

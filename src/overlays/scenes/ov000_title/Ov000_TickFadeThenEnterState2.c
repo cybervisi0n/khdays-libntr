@@ -11,7 +11,7 @@ typedef struct {
 } OverlayContext;
 
 extern OverlayContext *volatile data_ov000_0205ac24;
-extern u64 OS_GetTick(void);
+
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
 
 void Ov000_TickFadeThenEnterState2(void) {

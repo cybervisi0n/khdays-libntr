@@ -19,8 +19,8 @@ struct Ov237Body { char pad[0x3f4]; int arms[2][5]; int joints[2][5]; };
 
 extern void Ov237_StopLoopEffects(char *self);
 extern void TaskList_FinishByTag(int model, int handle);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern int queryTableEntry(int rig, int channel);
 extern void callIfTableEntrySet(int rig, int channel, int frame);
 extern void Ov107_UnlinkNodeFromOwner(int item);

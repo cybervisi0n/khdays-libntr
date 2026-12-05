@@ -19,7 +19,7 @@ struct BoxQuery {
     int bFlag;
 };
 
-extern int FX_Div(int num, int den);
+
 extern int Ov107_CollectEntitiesTouchingDisc(int actor, struct BoxQuery *query, int *out);
 extern int Ov107_InvokeHitCallback(int hit, int owner, int item, int kind, VecFx32 *push, int z);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);

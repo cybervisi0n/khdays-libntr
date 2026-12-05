@@ -13,7 +13,7 @@ extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern int func_02020400(int a, int b);
 extern void MTX_RotY33_(MtxFx33 *m, int s, int c);
 extern void MTX_MultVec33(const VecFx32 *v, const MtxFx33 *m, VecFx32 *out);
-extern int FX_Div(int num, int den);
+
 extern const VecFx32 data_02041dc8;
 extern const short data_0203d210[];
 

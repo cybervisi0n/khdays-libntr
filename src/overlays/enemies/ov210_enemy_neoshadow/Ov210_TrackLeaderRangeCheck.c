@@ -11,8 +11,8 @@
 #include "game/enemy_common.h"
 
 extern int  Ov107_FindNearestObject(int obj, int *out);
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern int  VEC_Mag(int *v);
+
+
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 void Ov210_TrackLeaderRangeCheck(int *self) {

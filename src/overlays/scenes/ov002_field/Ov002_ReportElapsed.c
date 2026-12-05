@@ -32,7 +32,7 @@ typedef struct Ov002TickCtx {
 
 extern Ov002TickCtx *data_ov002_0207fa08;
 
-extern unsigned long long OS_GetTick(void);
+
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
 extern void Ov002_ApplyTimerCommand(int bFlag, u32 nElapsed);
 extern int Ov002_BuildSessionCommand(int nKind, void *pCmd);

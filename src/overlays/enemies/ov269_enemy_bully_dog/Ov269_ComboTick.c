@@ -33,13 +33,13 @@ struct Ov269Owner {
 };
 
 extern void Ov107_BuildAndSendUpdate(struct Ov269Owner *owner, int a, int id, void *at);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int x, int z);
 extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
 extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
-extern void VEC_Add(const void *a, const void *b, VecFx32 *d);
+
 extern int Ov107_CollectSphereOverlaps(struct Ov269Owner *owner, Sphere *sphere, int *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern int Ov107_InvokeHitCallback(int hit, struct Ov269Owner *a, struct Ov269Owner *b, int kind, VecFx32 *push, int z);
 extern void SetIndexedSlot(int *node, int slot, void *cb);

@@ -77,9 +77,9 @@ static inline int FX_Mul(int a, int b)
 }
 
 extern int  Ov016_KickableAckPeer(Ov016Kickable *pSelf, int nPeer);        /* Ov016_KickableAckPeer */
-extern void VEC_Subtract(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
+
 extern int  Ov002_GetModuleScale(void);                                    /* frame delta */
-extern int  FX_Div(int nNumerator, int nDenominator);
+
 extern void ScaleVec3Fx12(int nScale, const VecFx32 *pVec, VecFx32 *pOut); /* ScaleVec3Fx12 */
 extern Ov016KickableKindRow data_ov016_02082748[];                        /* per-kind rows */
 

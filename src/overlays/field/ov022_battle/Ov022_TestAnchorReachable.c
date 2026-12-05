@@ -18,7 +18,7 @@ extern const VecFx32 *func_ov022_020ad0c0(const struct Obj_02095dc8 *obj);
 extern void VEC_Subtract(const VecFx32 *a,
                          const VecFx32 *b,
                          int *out);
-extern int VEC_Mag(const int *v);
+
 extern int Ov022_GetByte2770(const struct Obj_02095dc8 *obj);
 
 int Ov022_TestAnchorReachable(const struct Obj_02095dc8 *arg0) {

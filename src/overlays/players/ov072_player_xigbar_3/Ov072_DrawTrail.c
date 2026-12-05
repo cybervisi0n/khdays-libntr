@@ -18,7 +18,7 @@ typedef struct {
 } Trail;
 
 extern void NNS_G3dGetCurrentMtx(MtxFx43 *m, MtxFx33 *n);
-extern void GX_SendFifoWords(int cmd, const void *words, int count);
+
 extern char *data_ov072_020ba7a0;
 
 static inline void VEC_Set(VecFx32 *v, int x, int y, int z)

@@ -10,7 +10,7 @@ typedef struct SpriteResSet {void *screen;CharacterData *character;PaletteData *
 typedef struct Ov005Context {u32 resultArchive;} Ov005Context;
 extern Ov005Context *data_ov005_0205b80c;
 extern void *Archive_LoadFile(u32,int);
-extern void GX_LoadBGPltt(void *,u32,u32);
+
 extern void GX_LoadBG3Char(void *,u32,u32);
 extern void GX_LoadBG1Char(void *,u32,u32);
 extern void NNSi_FndFreeFromDefaultHeap(void *);

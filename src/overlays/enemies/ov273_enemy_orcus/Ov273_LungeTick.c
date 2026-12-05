@@ -24,11 +24,11 @@ typedef struct { VecFx32 center; int nRadius; } Sphere;
     ((u8 *)&(cmd))[(at) + 2] = (u8)(dead).value
 
 extern const VecFx32 data_02042258;
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, void *out);
-extern void VEC_Add(const void *a, const void *b, void *out);
+
 extern int Ov107_CollectSphereOverlaps(int owner, Sphere *sphere, int *hits);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
+
 extern int Ov107_InvokeHitCallback(int hit, int owner, int item, int kind, VecFx32 *push, int z);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);

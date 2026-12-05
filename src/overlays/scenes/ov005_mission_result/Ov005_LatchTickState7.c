@@ -3,7 +3,7 @@
  *
  * OS_GetTick returns a 64-bit value in r0/r1 -- writing it as one `long long` store is
  * what gives the ROM's two adjacent `str`s. */
-extern long long OS_GetTick(void);
+
 extern char *data_ov005_0205b80c;
 
 void Ov005_LatchTickState7(void) {

@@ -14,9 +14,9 @@
 
 #include "nitro/fx/fx.h"
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *dst);
-extern int VEC_Mag(const VecFx32 *v);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *unit);
+
+
+
 extern int FX_Atan2Idx(int x, int z);
 extern void Ov022_FillEightHalvesMinus1At0x2bd4(char *self);
 extern int Ov022_ValidateTargetRef(char *self);

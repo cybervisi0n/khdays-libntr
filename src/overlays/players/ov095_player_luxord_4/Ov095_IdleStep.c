@@ -23,7 +23,7 @@
 
 typedef struct { unsigned char b0 : 1, b1 : 1; } Flags;
 
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern int Ov095_GetBandStepCount(char *self);
 extern void Ov095_PushAttackEvents(char *self);
 extern void func_ov022_020ad28c(char *self, char *at, int effect, int arg);

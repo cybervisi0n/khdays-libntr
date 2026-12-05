@@ -10,7 +10,7 @@ struct MtxFx43 { int m[9]; VecFx32 t; };
 
 extern int NNS_G3dGetResultMtx(void *renderObj, struct MtxFx43 *out, void *b, int joint);
 extern void Srt_SetTranslation(void *transform, VecFx32 *pos);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *d);
+
 
 void Ov276_JointCallback(int item, int actor)
 {

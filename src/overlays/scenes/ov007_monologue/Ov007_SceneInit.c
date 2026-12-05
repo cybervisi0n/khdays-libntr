@@ -17,7 +17,7 @@ extern void Slot_SetPosition(int *a, int b, unsigned int *c);
 extern void Slot_SetMode2Bit(int *a, int b, int c);
 extern void Font_LoadUTF16(int *a, void *b);
 extern void TileTextRenderer_Init(int *a, int b, int *c, unsigned short *d);
-extern void GX_LoadBGPltt(void *a, int b, int c);
+
 extern void Ov007_FadeInStep(void);
 
 extern int data_ov007_0204d420;

@@ -4,7 +4,7 @@
 
 struct bf { unsigned b : 8; };
 extern int Ov107_FindNearestObject();
-extern void VEC_Subtract();
+
 extern fx16 FX_Atan2();
 extern void SetIndexedSlot(void *obj, int idx, void *value);
 extern void Ov277_AiRiseTick(void);

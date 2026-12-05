@@ -28,7 +28,7 @@ typedef struct Ov009SaveContext {
 extern Ov009GameState *volatile gGameState;
 
 extern void Ov009_GetContext(void);
-extern long long OS_GetTick(void);
+
 extern long long Ov009_GetLatchedTick(void);
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
 extern void Ov009_RenderTimeDigits(int value);

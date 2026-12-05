@@ -29,12 +29,12 @@ extern MtxFx33 data_020473e0;
 extern s16 data_0203d210[];
 
 extern void MI_Copy36B(const void *source, void *destination);
-extern int VEC_Distance(const VecFx32 *a, const VecFx32 *b);
+
 extern int Rand16NextScaled(u32 range);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *source, VecFx32 *destination);
 extern void MTX_MultVec33(const VecFx32 *source, const MtxFx33 *matrix,
                           VecFx32 *destination);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *destination);
+
 
 void Ov022_AvoidAnimationSlots(Ov022DispatchContext *context,
                           const VecFx32 *position, int radius,

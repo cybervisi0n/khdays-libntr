@@ -6,8 +6,8 @@
 #include "nitro/fx/fx.h"
 
 extern int Ov107_FindNearestObject(int a, int b);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *src, VecFx32 *dst);
+
+
 extern fx16 FX_Atan2(int x, int z);
 
 int Ov238_TargetGap(int this_) {

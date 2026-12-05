@@ -25,7 +25,7 @@ extern int Slot_Spawn(int slot, int id, VecFx32 *pos, unsigned int flags);
 extern void Ov107_ForwardVisibleEvent(char *self, int a);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern int Collision_CastRay(int grid, VecFx32 *pos, VecFx32 *ray);
-extern void VEC_Add(const void *a, const void *b, void *out);
+
 extern void Srt_SetTranslation(void *srt, VecFx32 *pos);
 extern void SrtTransform_SetIdentity(Srt *srt);
 extern int Ov107_CreateSpawnTask(char *self, int id, int mode, int flag, void *pose);

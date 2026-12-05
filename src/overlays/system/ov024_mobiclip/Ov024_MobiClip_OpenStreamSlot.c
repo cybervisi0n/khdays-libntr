@@ -6,7 +6,7 @@
  * Note this pins the head of the work block: three slots at 0x48 each = 0xd8, which is exactly
  * where the ITCM save area starts (see Ov024_MobiClip_ReserveTcmArenas). */
 extern int Msg_BuildLangPath(int path);
-extern int FS_OpenFile(void *file, int name);
+
 extern void *NNS_FndAllocFromDefaultExpHeapEx(unsigned int size, int align);
 extern void MI_CpuFill8(void *dst, unsigned char val, unsigned int size);
 extern char data_ov024_02093a48[];

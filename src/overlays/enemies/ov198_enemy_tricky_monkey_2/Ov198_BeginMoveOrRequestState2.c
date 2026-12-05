@@ -46,7 +46,7 @@
 extern int  Ov107_FindNearestObject(int obj, int flag);
 extern void SetIndexedSlot(int self, int index, void *cb);
 extern void Ov198_SeedDefaultPoseAndAdvance(int owner, int a);
-extern void VEC_Subtract();
+
 extern void Ov198_ApplyTransformThenReseedIfFree(void);
 
 void Ov198_BeginMoveOrRequestState2(int *self) {

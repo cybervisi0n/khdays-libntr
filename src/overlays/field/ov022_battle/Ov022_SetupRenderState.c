@@ -3,8 +3,8 @@
 
 #include "nitro/types.h"
 
-extern void GX_SetBankForTex(int bank);
-extern void GX_SetBankForTexPltt(int offset);
+
+
 extern void NNS_GfdResetFrmTexVramState(void);
 extern void NNS_GfdInitFrmTexVramManager(int mode, int enable);
 extern void NNS_GfdSetFrmTexVramState(void *matrixState);

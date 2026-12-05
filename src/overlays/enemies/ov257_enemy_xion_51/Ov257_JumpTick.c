@@ -11,7 +11,7 @@ struct Bits17a { unsigned char b0 : 1; };
 
 extern int Ov257_SteerToTarget(int *state, int target, VecFx32 *dir, int *speed);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const void *a, const void *b, void *out);
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov257_LandingSlamTick(int *node);
 

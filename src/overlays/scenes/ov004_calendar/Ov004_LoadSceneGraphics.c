@@ -42,7 +42,7 @@ extern void SlotTable_SetMode(void *manager, int enabled);
 extern void ClampToRange0to16At0x4628(void *manager, int value);
 extern void Font_LoadUTF16(void *textEngine, void *resource);
 extern void TileTextRenderer_Init(void *tileEngine, int layer, void *textEngine, u16 *rect);
-extern void GX_LoadBGPltt(void *src, int offset, u32 size);
+
 
 void Ov004_LoadSceneGraphics(void) {
     Fx32Pair position;

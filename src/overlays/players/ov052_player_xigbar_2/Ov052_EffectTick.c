@@ -8,7 +8,7 @@ extern int Anim_GetFrame(void *anim, int track);                                
 extern int Anim_GetLengthQ12(void *anim, int track);
 extern void Anim_SetFrameWrapped(void *anim, int channel, int frame);
 extern void NNS_G3dGlbFlush(void);
-extern void GX_SendFifoWords(unsigned int cmd, const void *src, unsigned int words);
+
 extern void NNS_G3dDraw(void *obj);
 
 struct b1 { unsigned char b0 : 1; };

@@ -51,8 +51,8 @@ extern void Ov023_ActorStepTrack(Ov023Actor *pActor, VecFx32 *pStep); /* Ov023_A
 extern void Ov023_ActorFollowParent(Ov023Actor *pActor);               /* Ov023_ActorFollowParent */
 extern void Ov023_ActorWalkStep(Ov023Actor *pActor);               /* Ov023_ActorWalkStep */
 extern void Ov023_ActorStepEffects(Ov023Actor *pActor);               /* Ov023_ActorStepEffects */
-extern void VEC_Add(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
-extern int  VEC_Mag(const VecFx32 *pVec);
+
+
 extern void Mover_StepActor(Ov023Entity **ppEntity, int nArg);      /* re-place an entity */
 extern void Actor_SetVecAndSyncChild(Ov023Entity *pEntity, VecFx32 *pPos);   /* Actor_SetVecAndSyncChild */
 extern const VecFx32 data_02041dc8;                                 /* the zero vector */

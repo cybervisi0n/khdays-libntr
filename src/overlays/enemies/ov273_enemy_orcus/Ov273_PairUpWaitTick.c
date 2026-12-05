@@ -11,8 +11,8 @@ struct m4 { int w[4]; };
 struct S213 { char pad[0x28]; struct m4 dst; struct m4 src; };
 struct Flags394 { int b0 : 1; int b1 : 1; };
 extern void Ov107_PostTagUpdate(int a, int b, int c);
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern int  VEC_Normalize(void *v, void *out);
+
+
 extern fx16  FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern void Ov273_EnterFaceTarget(void);

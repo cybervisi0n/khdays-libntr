@@ -49,7 +49,7 @@ extern void Ov002_RepaintSubPanelRows(void);
 extern int Ov002_GetPanelField01b0(void);
 extern int Ov002_AdvanceGaugeSlot(int nIndex, Ov002GaugeSlot *pSlot);
 extern void GFXi_EnqueueCommand(int nQueue, int nTarget, int nSrc, int nSize);
-extern unsigned long long OS_GetTick(void);
+
 extern void Ov002_UploadSlotIconPalette(int nIndex, int nMode);
 extern int Ov002_RunShutdownHook(void);
 

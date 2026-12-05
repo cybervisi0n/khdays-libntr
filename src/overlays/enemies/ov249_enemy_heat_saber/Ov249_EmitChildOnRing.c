@@ -14,7 +14,7 @@ struct hw60 { unsigned short lo : 8, hi : 8; };
 extern int  Ov249_MeasureTargetGap(int self);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
-extern void VEC_Add(void *a, void *b, void *c);
+
 extern void Ov249_SetPlacement(int node, VecFx32 v, VecFx32 v2);
 extern void Ov249_AiStep_QueueAction2OnAnimEnd_2(void);
 extern short data_0203d210;

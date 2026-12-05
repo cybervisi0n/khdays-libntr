@@ -7,7 +7,7 @@ typedef struct {
 
 extern Ov002Blink *data_ov002_0207fa18;
 
-extern unsigned long long OS_GetTick(void);
+
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
 extern void Ov002_DrawTileCursor2x2(int nPhase);
 extern void Ov002_UploadHudTileRow(void);

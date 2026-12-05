@@ -14,9 +14,9 @@ typedef struct { u8 b0 : 1; } Bits1;
 
 extern void Ov022_ComputeShotStep(VecFx32 *out, char *a, char *part, void *arg);
 extern void Ov022_ResolveShotHit(char *a, char *part, VecFx32 *c, VecFx32 *d);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Ov042_LayTrail(VecFx32 *origin, VecFx32 *move);                     /* Ov042_LayTrail */
-extern int VEC_Distance(const VecFx32 *a, const VecFx32 *b);                       /* VEC_Distance */
+                       /* VEC_Distance */
 extern void Ov022_MarshalStateByte9(char *a, char *part);
 extern void Slot_Spawn(int nId, int nSub, VecFx32 *pPos, int nFlag);           /* Slot_Spawn */
 extern void Ov022_ReleaseRigSlots(char *part, int anim);

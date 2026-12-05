@@ -24,7 +24,7 @@ extern void Ov002_SetOrClearFlag200(int nHandle, int nMode);
 extern void Ov002_Camera_SetMode(int nHandle, int nMode, void *pExtra);
 extern void *func_ov022_020881f8(int nIndex);
 extern int func_ov022_020882f8(void);
-extern int VEC_Distance(void *pA, void *pB);
+
 extern void Ov022_RequestGuardBreak(void *pEntry);
 extern void Ov002_AnnounceState(char *pEntry);
 extern int Ov002_RecordElementHit(void *pEntry, void *pReq, int nKind);

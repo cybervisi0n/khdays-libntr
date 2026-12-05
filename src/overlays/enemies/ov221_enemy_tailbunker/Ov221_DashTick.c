@@ -16,12 +16,12 @@ static inline int FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
-extern int FX_Div(int num, int den);
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 v, int flag);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-extern int VEC_Mag(const VecFx32 *v);
+
 extern void Ov221_StrikeSweepEntities(int *state, int action, int arg);
 extern VecFx32 data_02041dc8;
 extern void Ov221_AiStep_QueueAction4OnAnimEnd(int *node);

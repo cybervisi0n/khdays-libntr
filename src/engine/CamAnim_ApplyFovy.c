@@ -1,7 +1,7 @@
 
 #include "nitro/fx/fx.h"
 
-extern int FX_Div(int x, int unused);
+
 extern const short data_0203d210[];
 
 /* src: the same object CamAnim_ApplyPosition reads. field_4c/50/54 are a VecFx32-shaped

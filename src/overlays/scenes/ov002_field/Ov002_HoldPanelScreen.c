@@ -54,7 +54,7 @@ extern Ov002PanelContext *data_ov002_0207f614;
 extern void DC_FlushRange(void *pAddr, u32 nSize);
 extern void GX_LoadBG1Char(void *pSrc, int nOffset, u32 nSize);
 extern void GX_LoadBG2Scr(void *pSrc, int nOffset, u32 nSize);
-extern void GX_LoadBGPltt(void *pSrc, int nOffset, u32 nSize);
+
 extern void *G2_GetBG2ScrPtr(void);
 extern void *G2_GetBG3ScrPtr(void);
 extern void MIi_CpuClearFast(u32 nValue, void *pDst, u32 nSize);

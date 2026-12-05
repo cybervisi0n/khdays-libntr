@@ -59,12 +59,12 @@ struct Actor {
 #define FLAG_SET(nFlags, nBit) (((nFlags) & (nBit)) > 0)
 
 extern int Session_IsActive(void);
-extern int VEC_Mag(VecFx32 *pVec);
-extern void VEC_Normalize(VecFx32 *pSrc, VecFx32 *pDst);   /* VEC_Normalize */
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
-extern int VEC_Distance(VecFx32 *pA, VecFx32 *pB);         /* VEC_Distance */
-extern int VEC_DotProduct(VecFx32 *pA, VecFx32 *pB);
+
+   /* VEC_Normalize */
+
+
+         /* VEC_Distance */
+
 extern int func_ov022_020882f8(void);
 extern struct Actor *func_ov022_0209ee54(struct Actor *pActor, int nEntry, int nGroup,
                                          short *pHitIds);

@@ -1,11 +1,11 @@
 #include "nitro/types.h"
-#include "nitro/os_types.h"
+#include "nitro/os.h"
 
 #include "game/ov008_camp_menu.h"
 #include "game/engine.h"
 #define MISSION_CONTEXT (data_ov008_02090f24.pContext)
 
-extern void OS_GetOwnerInfo(OSOwnerInfo *info);
+
 extern void StrCopy16(void *selection_block, void *payload);
 extern int Ov008_GetPeerTileUploadPending(int value);
 extern void Ov008_UploadSlotTiles(int mode, void *send_block, u32 size);

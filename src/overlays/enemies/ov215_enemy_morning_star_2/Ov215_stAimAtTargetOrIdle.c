@@ -4,8 +4,8 @@
 #include "game/enemy_common.h"
 
 extern void SetIndexedSlot(void *obj, int idx, void *value);
-extern void VEC_Subtract(void *a, void *b, void *out);
-extern int VEC_Normalize(void *v, void *v2);
+
+
 extern fx16 FX_Atan2(int x, int z);
 extern void Ov107_BuildAndSendUpdate();
 extern void Ov215_stEnterSetFlag40(void);

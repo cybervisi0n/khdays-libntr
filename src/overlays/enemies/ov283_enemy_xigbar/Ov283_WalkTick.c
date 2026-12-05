@@ -14,8 +14,8 @@ extern int RandNextScaled(int bound);
 extern int Rand16NextScaled(int bound);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern int Collision_CastSphereEx(int collision, VecFx32 *origin, VecFx32 *dir, int radius, void *ignore);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern fx16 FX_Atan2(int x, int z);
 extern const short data_0203d210[];
 

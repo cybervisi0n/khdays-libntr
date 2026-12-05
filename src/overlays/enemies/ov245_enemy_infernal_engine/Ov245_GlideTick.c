@@ -15,7 +15,7 @@ struct Bit0 { unsigned char b0 : 1; };
 
 extern void Ov107_BuildAndSendUpdate(int actor, int id, int kind, void *anchor);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-extern int FX_Div(int num, int den);
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern const VecFx32 data_02041dc8;
 extern void Ov245_Thrown_AiTimeoutTick(void);

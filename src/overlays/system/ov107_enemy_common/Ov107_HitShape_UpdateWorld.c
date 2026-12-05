@@ -23,7 +23,7 @@ typedef struct {
 extern void Obj_LocalToWorld(VecFx32 *out, XformObj *obj, VecFx32 *in);
 extern void SphereToAABB(int *dst, int *src);
 extern void ScaleVec3Fx12(int factor, VecFx32 *src, VecFx32 *dst);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *out);
+
 extern void Capsule_GetBounds(int *dst, VecFx32 *src);
 extern void OrientedBox_GetBounds(int *dst, VecFx32 *src);
 

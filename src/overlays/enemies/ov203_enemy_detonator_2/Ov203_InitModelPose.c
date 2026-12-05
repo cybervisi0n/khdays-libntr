@@ -2,7 +2,7 @@
 extern int Ov107_AiState_DispatchModelCallbacks();
 extern int *Ov107_GetActorManager();
 extern void ScaleVec3Fx12();
-extern void VEC_Add();
+
 extern void Srt_SetTranslation();
 
 typedef struct {

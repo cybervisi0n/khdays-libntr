@@ -148,7 +148,7 @@ extern void MTX_RotY33_(MtxFx33 *pMtx, int nSin, int nCos);
 extern void MTX_MultVec33(VecFx32 *pVec, MtxFx33 *pMtx, VecFx32 *pOut);
 extern void Ov022_ApplyScaleControl(void *pControl, VecFx32 *pVec, int *pRadius, int *pSpread,
                                 int nScale);                   /* Ov022_ApplySlotScale */
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 extern int Ov022_SearchMatchingRow(struct Actor *pActor, int bFull, int *pMatchMask,
                                u8 *pAmount);                   /* Ov022_SearchMatchingRow */
 extern int Ov022_ComputeStrengthDamage(struct Actor *pActor, int fxDamageFactor, int nMatchMask, int bFull);

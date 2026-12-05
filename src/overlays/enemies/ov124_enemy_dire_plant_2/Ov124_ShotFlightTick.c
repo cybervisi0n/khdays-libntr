@@ -66,9 +66,9 @@ struct Ov191FlightState {
 };
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
-extern int VEC_Mag(const VecFx32 *v);
+
+
+
 extern int Ov107_CollectSphereOverlaps(char *item, ActorSphere *sphere, struct Ov191Actor **out);
 extern int Ov107_InvokeHitCallback(struct Ov191Actor *hit, struct Ov191Actor *a, char *item, int kind, const VecFx32 *push, int z);
 extern void Ov107_BuildAndSendUpdate(struct Ov191Actor *owner, u16 a, u16 id, VecFx32 *pos);

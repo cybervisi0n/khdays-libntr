@@ -33,7 +33,7 @@ typedef struct NNSG3dRS {
 } NNSG3dRS;
 
 extern SceneNode *data_0204c1f4;
-extern void GX_SendFifoWords(unsigned int command, const void *src, unsigned int words);
+
 extern void NNS_G3dGetCurrentMtx(MtxFx43 *matrix, int a);
 
 void SceneNode_JointCallback(NNSG3dRS *rs)

@@ -31,7 +31,7 @@ extern void Ov265_rotateVecByOwnerYaw(VecFx32 *out, int self, const VecFx32 *ref
 extern int Ov265_ProbeGround(int self, const VecFx32 *v, int a);
 extern void SetIndexedSlot(int self, int action, void *cb);
 extern void Vec3TransformViaTempMtx(VecFx32 *out, int a, const VecFx32 *b);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
 extern void Ov265_PlayPoseAnims(int self, int a, int b, int c, void (*cb)(void));
 extern void Ov265_UpdateAimPoint(void);
 extern VecFx32 data_ov265_020d3698;

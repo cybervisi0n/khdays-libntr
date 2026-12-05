@@ -11,8 +11,8 @@
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
 
-extern void VEC_Subtract(void *a, void *b, void *d);
-extern int VEC_Normalize(void *a, void *d);
+
+
 extern void ScaleVec3Fx12(int scale, void *v, void *d);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov262_GrabWalk(int *node);

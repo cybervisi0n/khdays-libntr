@@ -20,7 +20,7 @@ typedef struct Ov008DrawOrigin {
 } Ov008DrawOrigin;
 
 extern Ov008DrawOrigin data_ov008_02090f18;
-extern void GX_SendFifoWords(u32 command, const void *words, u32 count);
+
 
 static inline void color(u32 rgb) {
     GX_SendFifoWords(0x20, &rgb, 1);

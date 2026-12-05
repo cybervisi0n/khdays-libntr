@@ -13,7 +13,7 @@
 
 struct HitWord { unsigned int lo : 16, hi : 16; };
 
-extern int VEC_DotProduct(const void *a, const VecFx32 *b);
+
 extern int Ov107_CalcHitDamage(char *self, unsigned int *hit);
 extern void Ov107_BuildAndSendUpdate(char *self, int id, int mode, void *at);
 extern const VecFx32 data_02042258;

@@ -28,7 +28,7 @@ typedef struct Ov023ScriptCtx {
 /* The quotient is the low half of the helper's long long return; writing `/` emits _s32_div_f,
  * which is not linkable here. */
 extern long long func_02020400(int nNumerator, int nDenominator);
-extern void GX_SetGraphicsMode(int nMode, int nBgMode, int nBg0Mode);    /* GX_SetGraphicsMode */
+    /* GX_SetGraphicsMode */
 extern void Ov023_SceneExit(int nWeight);                       /* Ov023_ScreenBlendDone */
 
 int Ov023_CmdStepScreenBlend(Ov023ScriptCtx *pCtx)

@@ -12,12 +12,12 @@
 
 extern int  Ov268_PickBestFacingNode(int obj, int flag);
 extern void SetIndexedSlot(int self, int idx, int cb);
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern void VEC_Normalize(void *in, void *out);
+
+
 extern fx16  FX_Atan2(int x, int z);
 extern int  Ov107_ActionResource_GetOffsetAndScale(int obj, void *out);
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
-extern int  VEC_DotProduct(void *a, void *b);
+
 extern void Ov268_FaceTargetFireReadyC(void);
 
 void Ov268_AimSteerDotGate(int *self) {

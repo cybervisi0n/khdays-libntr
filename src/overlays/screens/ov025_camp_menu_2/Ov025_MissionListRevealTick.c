@@ -48,7 +48,7 @@ typedef struct Ov008MissionList {
 } Ov008MissionList;
 
 extern void *Ov025_GetNextMissionEntry_2(int nIndex);                            /* mission list entry */
-extern long long OS_GetTick(void);                                    /* GetTick64 */
+                                    /* GetTick64 */
 extern int   Ov025_GetBlock4a80(void);                                  /* Ov008_GetCtxBlock4a80 */
 extern void *Ov025_FindEntryById(int nCtx, int nId);                     /* FindEntryById */
 extern void  Ov025_SetEntrySlotsVisible(int nCtx, void *pEntry, int bVisible);  /* SetEntrySlotsVisible */

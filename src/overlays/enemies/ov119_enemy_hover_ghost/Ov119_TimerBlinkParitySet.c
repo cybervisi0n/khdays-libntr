@@ -4,7 +4,7 @@
  * of clearing it. state[1] += owner_delta; FX_Inv(state[1], 0x1000) (result unused); state[2]++ and
  * write its parity into bit1. While state[1] < 0x800 return. Once past: set bit1, hand off 0203c640.
  */
-extern int  FX_Div(int x, int k);
+
 extern void Task_MarkFinished(int self);
 
 void Ov119_TimerBlinkParitySet(int *self) {

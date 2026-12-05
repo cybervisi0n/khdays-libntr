@@ -20,8 +20,8 @@ struct At30 { char pad[0x30]; Pose pose; };
 
 extern void Ov107_UnlinkNodeFromOwner(int effect);
 extern void TaskList_FinishByTag(int list, int node);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
+
 extern void Quat_Multiply(void *out, const void *a, const Quat *b);
 extern void Srt_SetRotationQuat(void *pose, const Quat *q);
 extern void Ov107_AiState_PostTickBase(char *self);

@@ -73,10 +73,10 @@ extern VecFx32 data_02041dc8;
 
 extern struct Ov107LockTarget *Ov107_FindNearestObject(Actor *owner, int out);
 extern void SetIndexedSlot(void *node, int idx, void *value);
-extern int VEC_Subtract(void *a, void *b, void *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *unit);
+
+
 extern fx16 FX_Atan2(int x, int z);
-extern int VEC_DotProduct(VecFx32 *a, VecFx32 *b);
+
 extern void ScaleVec3Fx12(int scale, void *src, void *dst);
 
 void Ov120_ChargeTowardTarget_Step(struct Ov120ActionNode *node)

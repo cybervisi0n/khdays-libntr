@@ -276,9 +276,9 @@ extern int Session_GetLocalPlayerIndex(void);                                   
 extern int Slot_EvalPackedParam(int nId, int nRule);                                   /* Slot_EvalPackedParam */
 extern struct PlayerSlot *GetPlayerSlotTableEntry(int nSlot);                             /* GetPlayerSlotTableEntry */
 extern int FX_Atan2Idx(int y, int x);
-extern int VEC_Mag(VecFx32 *pVec);
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
-extern void VEC_Normalize(VecFx32 *pSrc, VecFx32 *pDst);                        /* VEC_Normalize */
+
+
+                        /* VEC_Normalize */
 extern void ScaleVec3Fx12(int nScale, VecFx32 *pSrc, VecFx32 *pDst);            /* ScaleVec3Fx12 */
 extern void SceneNode_Enable(u16 *pAnimFlags);                                     /* SceneNode_Enable */
 extern void SNDi_ProcessEntryAlt(int nVoice);

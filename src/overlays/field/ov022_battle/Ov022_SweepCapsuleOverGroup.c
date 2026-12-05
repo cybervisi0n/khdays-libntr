@@ -41,7 +41,7 @@ struct Actor {
     VecFx32 vecImpact;           /* 0x26c8 */
 };
 
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 extern int Ov002_GetSlotTableByte(int nGroup);
 extern struct GroupMember *Ov002_List_GetWord(int nId);
 extern struct ContactPoint *Ov002_TriggerEntryActive(struct GroupMember *pMember);

@@ -26,7 +26,7 @@ struct SlotEffect {
 /* Shared sin/cos table: [i*2] = sin, [i*2+1] = cos. */
 extern short data_0203d210[];
 
-extern void VEC_Add(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
+
 extern void BindAnimTrack(void *pAnim, int nTrack, void *pBlk, int nGroup);
 extern void Anim_SetFrameWrapped(void *pAnim, int nTrack, int nFrame);
 

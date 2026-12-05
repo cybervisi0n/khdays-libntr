@@ -15,10 +15,10 @@ struct Part { char pad[4]; Srt srt; };
 struct CapPiece { char pad[0x58]; Capsule cap; };
 
 extern void Ov107_UnlinkNodeFromOwner(int sub);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Srt_SetTranslation(Srt *t, const VecFx32 *v);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
+
+
 extern void Ov107_AiState_PostTickBase(char *self);
 
 void Ov254_DrawPrePass(char *self)

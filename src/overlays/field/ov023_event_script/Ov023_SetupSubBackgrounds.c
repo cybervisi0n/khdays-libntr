@@ -12,7 +12,7 @@ static volatile u16 *const REG_BG2CNT_SUB = (volatile u16 *)0x0400100c;
 static volatile u16 *const REG_BG3CNT_SUB = (volatile u16 *)0x0400100e;
 
 extern void GXS_SetGraphicsMode(int nMode);
-extern void GX_SetBankForSubBG(int nBank);
+
 
 void Ov023_SetupSubBackgrounds(void)
 {

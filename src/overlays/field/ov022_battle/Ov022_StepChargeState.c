@@ -79,7 +79,7 @@ extern short data_0203d210[];               /* sin, cos pairs by angle >> 4 */
 extern int Session_RandNextScaled(int nRange);                                          /* Session_RandNextScaled */
 extern int Ov022_GetByte2770(struct Actor *pActor);                          /* Ov022_GetChargeKind */
 extern int Ov022_ActorSetState(struct Actor *pActor, int nState);              /* Ov022_ActorSetState */
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 
 /* Byte-exact only with copy propagation off for this function (as Ov022_ShapeMotionDelta): with
  * it on, build 139 forwards the two negated trig values into their fixed-point multiplies, where

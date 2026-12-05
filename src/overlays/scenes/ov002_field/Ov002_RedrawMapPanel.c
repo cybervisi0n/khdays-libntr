@@ -69,7 +69,7 @@ extern Ov002MapScene *data_ov002_0207f638;
 extern Ov002MapEntry data_ov002_0207f69c[];
 extern Ov002MapEntry data_ov002_0207f63c[];
 
-extern unsigned long long OS_GetTick(void);
+
 extern unsigned long long func_02020374(unsigned long long a,
                                             unsigned long long b);
 extern void MIi_CpuClearFast(unsigned int data, void *dest, unsigned int size);

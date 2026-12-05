@@ -80,14 +80,14 @@ struct Ov204BallState {
     u8 nPhase54;                /* +0x54 */
 };
 
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
-extern int VEC_DotProduct(VecFx32 *a, VecFx32 *b);
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
-extern void VEC_Add(void *a, void *b, VecFx32 *d);
+
+
+
 extern void Ov107_BuildAndSendUpdate(struct Ov204Owner *owner, int a, int id, VecFx32 *at);
 extern int Ov107_CollectSegmentOverlaps(struct Ov204Owner *owner, struct Capsule *cap, int *out);
-extern int VEC_Mag(const VecFx32 *v);
+
 extern int Ov107_InvokeHitCallback(int hit, struct Ov204Owner *a, struct Ov204Owner *b, int kind, VecFx32 *push, int z);
 extern int Segment_ClosestPoint(void *point, Segment *seg, fx64 *outDist);
 extern int *List_First(int list);

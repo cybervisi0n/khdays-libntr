@@ -11,7 +11,7 @@
 struct Ov245Actor { char pad[0x3fc]; int slots[9]; };
 
 extern int Ov245_AnimGate(int actor);
-extern int FX_Div(int num, int den);
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov245_HitReact2(int self, VecFx32 *at, VecFx32 *dir, const VecFx32 *base);
 extern void Ov245_WaitPartsSettled(void);

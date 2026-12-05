@@ -16,13 +16,6 @@
 #include "game/engine.h"
 
 typedef struct {
-    char pad00[0x24];
-    u32 top;
-    u32 bottom;
-    char pad2c[0x1c];
-} FSFile;                          /* 0x48 bytes */
-
-typedef struct {
     u8 sector[2][0x200];
     char decompState[0x14];        /* 0x400 */
     u8 readIdx;                    /* 0x414: sector the next read lands in */
@@ -35,22 +28,22 @@ typedef struct {
 extern int *gFileLoader[];
 extern const u8 data_02041c48[128];
 
-extern void FS_InitFile(FSFile *file);
+
 extern void FSi_WaitForCardThread(void);
 extern int Archive_OpenSubfileByHandle(FSFile *file, u32 id);
 extern int strlen(const char *s);
 extern char *Msg_BuildLangPath(char *name);
-extern int FS_OpenFile(FSFile *file, const char *path);
+
 extern void *Stream_StartUncomp(LoadStream *stream, FSFile *file, int a, u32 *outSize,
                            int *heap, u32 kind, int *outStatus);
-extern void FS_WaitAsync(FSFile *file);
-extern int FS_ReadFileAsync(FSFile *file, void *dst, int len);
-extern void OS_Terminate(void);
+
+
+
 extern int func_02004484(void *state, void *src, int len);
 extern void DC_FlushAll(void);
 extern void DC_FlushRange(void *addr, u32 len);
-extern void FS_ReadFile(FSFile *file, void *dst, u32 len);
-extern void FS_CloseFile(FSFile *file);
+
+
 
 static inline int toupper(int c)
 {

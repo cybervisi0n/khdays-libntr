@@ -1,7 +1,7 @@
 /* Arc cosine of an fx32 value as an angle index (0 for 1.0 and above, a half turn for -1.0 and
  * below), via the angle of (sqrt(1 - x^2), x). */
 
-extern int FX_Sqrt(int x);
+
 extern short FX_Atan2(int x, int y);
 
 int Fx_Acos(int x)

@@ -57,10 +57,10 @@ struct Node {
     AI_TASK_FIELDS(struct State)
 };
 
-extern void VEC_Subtract(FxVec *a, FxVec *b, FxVec *ab);
-extern void VEC_Add(FxVec *a, FxVec *b, FxVec *ab);
-extern int VEC_DotProduct(FxVec *a, FxVec *b);
-extern int VEC_Normalize(FxVec *out, FxVec *in);
+
+
+
+
 extern void ScaleVec3Fx12(int scale, FxVec *in, FxVec *out);
 extern void Quat_FromTwoVectors(Quat *out, const FxVec *a, FxVec *b);
 extern void Quat_Slerp(Quat *out, int t, Quat *a, Quat *b);

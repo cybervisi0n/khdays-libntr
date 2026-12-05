@@ -24,9 +24,9 @@ struct ActorHitEvent {
     int nDamage;
 };
 
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
-extern int VEC_DotProduct(VecFx32 *a, VecFx32 *b);
+
+
+
 extern fx16 FX_Atan2(int y, int x);
 extern int Ov107_CalcHitDamage(char *actor, struct ActorHitEvent *hit);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);

@@ -67,7 +67,7 @@ typedef struct Ov025ReportsSet {
 extern Ov025ReportsPage *Ov025_GetPageA(void);                 /* Ov008_GetPageA */
 extern u32   Ov025_PackSlotTag(int nMember);                      /* Ov008_PackSlotTag */
 extern void *Archive_LoadFile(u32 nTag, int nHeap);                    /* Res_Open */
-extern void  GX_LoadBGPltt(const void *pSource, u32 nOffset, u32 nSize);
+
 extern void  GX_LoadBG3Char(const void *pSource, u32 nOffset, u32 nSize);
 extern void  NNSi_FndFreeFromDefaultHeap(void *pBlock);
 extern const Ov025ReportsSet data_ov025_020b4228[];                 /* per mode */

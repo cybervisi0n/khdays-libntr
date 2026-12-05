@@ -26,10 +26,10 @@ typedef struct {
     unsigned short hi : 8;
 } Hw60;
 
-extern int FX_Div(int a, int b);
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *out);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *a, const VecFx32 *b);
+
+
 extern fx16 FX_Atan2(int dx, int dz);
 extern void SetIndexedSlot(int self, int action, void *cb);
 extern void Ov230_SlamTick(void);

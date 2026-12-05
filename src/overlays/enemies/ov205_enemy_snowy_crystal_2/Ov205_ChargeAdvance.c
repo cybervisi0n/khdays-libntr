@@ -12,9 +12,9 @@ extern int Ov107_ActionResource_GetOffsetAndScale(void *part, VecFx32 *out);
 extern void ScaleVec3Fx12(int scale, void *v, void *d);
 extern void Ov205_ChargeSweep(int *state);
 extern int Ov107_FindNearestObject(int actor, int mode);
-extern void VEC_Subtract(void *a, void *b, void *d);
+
 extern fx16 FX_Atan2(int x, int z);
-extern int FX_Div(int a, int b);
+
 extern void Ov107_PostTagUpdate(int actor, int anim, int flag);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov205_AiStep_QueueAction2OnFlag28Clear_5(int *node);

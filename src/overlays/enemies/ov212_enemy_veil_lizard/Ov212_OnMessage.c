@@ -21,8 +21,8 @@ struct b2 { int b0 : 1, b1 : 1; };
 struct Items { char pad[0x38c]; char *items[16]; };
 struct Ov212 { char pad[0x60c]; struct Pair pairs[10]; };
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void Quat_FromTwoVectors(Quat *out, const VecFx32 *forward, const VecFx32 *direction);
 extern void Srt_SetRotationQuat(void *pose, const Quat *q);
 extern void SrtTransform_SetIdentity(SrtTransform *t);

@@ -36,7 +36,7 @@ extern void GX_LoadBG2Char(void);
 extern void GX_LoadBG2Scr(void);
 extern void GX_LoadBG3Char(void);
 extern void GX_LoadBG3Scr(void);
-extern void GX_LoadBGPltt(void);
+
 
 void *const data_02041fd4[1] = {
 

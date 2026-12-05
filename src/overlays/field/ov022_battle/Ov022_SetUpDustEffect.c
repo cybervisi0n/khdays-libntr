@@ -65,7 +65,7 @@ extern const struct ObjectParams data_ov022_020b24fc;
 extern u8 data_ov022_020b2930[];
 extern u8 gOv022BaChGlPath[];
 
-extern int FX_Mul(int nValue, int nScale);
+
 extern void BindAnimTrack(struct SeqBlock *pBlock, int nTrack, u8 *pStore,
                           int nArg);
 extern void Anim_SetFrameWrapped(struct SeqBlock *pBlock, int nTrack, int nFrame);

@@ -61,11 +61,11 @@ typedef struct {
 
 extern int Tri_SqrDistToPoint(const Sphere *sphere, const VecFx32 **vertices,
                          s64 *factorA, s64 *factorB);
-extern int FX_Sqrt(int value);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Mag(const VecFx32 *v);
-extern int VEC_Normalize(const VecFx32 *source, VecFx32 *destination);
+
+
+
+
+
 typedef struct { s16 x, z; } ChildOffset;
 extern const ChildOffset data_ov107_020cb664[4];
 

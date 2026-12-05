@@ -32,12 +32,12 @@ typedef struct HitShape {
     } u94;
 } HitShape;
 
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *out);
-extern fx32 VEC_Normalize(const VecFx32 *source, VecFx32 *destination);
+
+
 extern void ScaleVec3Fx12(fx32 factor, VecFx32 *src, VecFx32 *dst);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *out);
+
 extern fx32 Segment_ClosestPoint(VecFx32 *point, Segment *seg, fx64 *outDist);
-extern fx32 FX_Sqrt(fx32 x);
+
 extern fx32 OBB_DistSqToPoint(VecFx32 *point, Box *box, fx32 *outX, fx32 *outY, fx32 *outZ);
 
 int Ov107_HitShape_TestSphere(HitShape *self, Sphere *sphere, VecFx32 *out)

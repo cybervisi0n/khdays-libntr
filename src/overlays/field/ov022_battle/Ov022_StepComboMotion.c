@@ -88,10 +88,10 @@ extern void Ov022_StepAnchorDelta(struct Actor *pActor, VecFx32 *pOut);
 extern void *Ov022_ComboStateOpenOrSelf(struct ComboState *pCombo);
 extern void Ov022_ShapeMotionDelta(VecFx32 *pOut, struct Actor *pActor, VecFx32 *pIn, int nMode);
 extern int Ov022_GetGlobal34(void);
-extern int FX_Div(int nNumerator, int nDenominator);
+
 extern int Ov022_ValidateTargetRef(struct Actor *pActor);
 extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 
 void Ov022_StepComboMotion(struct Actor *pActor)
 {

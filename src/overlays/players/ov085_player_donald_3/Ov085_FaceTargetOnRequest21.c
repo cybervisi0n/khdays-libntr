@@ -6,9 +6,9 @@
 extern void Ov085_PanelUpdate(void);
 extern int Ov022_ValidateTargetRef(int self);
 extern int func_ov022_020ad0c0(int self);
-extern void VEC_Subtract(int a, int b, void *out);
-extern int VEC_Mag(void *v);
-extern void VEC_Normalize(void *a, void *b);
+
+
+
 extern int FX_Atan2Idx(int y, int x);
 
 void *Ov085_FaceTargetOnRequest21(int self, int req) {

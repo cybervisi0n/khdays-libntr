@@ -158,10 +158,10 @@ extern short data_0203d210[];               /* kFxSinCosTable: sin, cos pairs */
 extern int GetFrameRateMode(void);                                                 /* 0: 30 fps, 1: 20 fps, 2: 60 fps */
 extern int Session_GetLocalPlayerIndex(void);                                                 /* Session_GetLocalPlayerIndex */
 extern void Ov022_CopyWord17cTo170(u8 *pBlk);                                      /* ov022_CopyWord17cTo170 */
-extern int VEC_Mag(VecFx32 *pVec);
-extern void VEC_Normalize(VecFx32 *pSrc, VecFx32 *pDst);                        /* VEC_Normalize */
+
+                        /* VEC_Normalize */
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc, VecFx32 *pDst);          /* ScaleVec3Fx12 */
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 extern int Slot_EvalPackedParam(int nId, int nRule);                                   /* Slot_EvalPackedParam */
 extern void Ov022_FillEffectBlocks(struct Actor *pActor, VecFx32 *pAt, struct EffectPlace *pPlace,
                                 struct EffectRequest *pRequest);                /* Ov022_FillEffectBlocks */

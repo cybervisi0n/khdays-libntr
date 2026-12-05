@@ -31,7 +31,7 @@ typedef struct {
 
 extern void Ov228_startAnim(int owner, int a);
 extern void ScaleVec3Fx12(int xform, VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 /* Slots 3 and 4 are used one-or-the-other across this family: Ov228_AiExpandingSweepTick calls it as
  * (ctx, 2, 0, &params) with a 0x38-byte block in the last slot, this one as (ctx, 1, &anchor, 0). */
 extern void Ov228_ContactSweep(int *ctx, int kind, void *a, void *b);

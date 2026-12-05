@@ -18,9 +18,9 @@ static inline void VEC_Set(VecFx32 *vec, int x, int y, int z) {
     vec->z = z;
 }
 
-extern void VEC_Subtract(void *a, void *b, void *d);
+
 extern fx16 FX_Atan2(int x, int z);
-extern int VEC_Normalize(void *a, void *d);
+
 extern void ScaleVec3Fx12(int s, void *v, void *d);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern const short data_0203d210[];

@@ -9,8 +9,8 @@
 
 #define FX_MUL(a, b) ((int)(((long long)(a) * (b) + 0x800) >> 12))
 
-extern int FX_Div(int num, int den);
-extern void VEC_Add(void *a, void *b, void *out);
+
+
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
 extern void Srt_SetTranslation(void *p, void *v);
 extern void Srt_SetScaleXYZ(void *placement, int x, int y, int z);

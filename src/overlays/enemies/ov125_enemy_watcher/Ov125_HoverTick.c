@@ -14,8 +14,8 @@ static inline unsigned short FX_RadToIdx(int rad) {
 }
 
 extern int  Ov107_FindNearestObject(int obj, int flag);
-extern void VEC_Subtract(const void *a, const void *b, void *out);
-extern int  VEC_Normalize(const void *a, void *out);
+
+
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern short data_0203d210[];
 

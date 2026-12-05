@@ -9,10 +9,10 @@
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
-extern int FX_Div(int num, int den);
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
+
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov260_RecoilEntry(void);
 extern void Ov260_BurstEntry(void);

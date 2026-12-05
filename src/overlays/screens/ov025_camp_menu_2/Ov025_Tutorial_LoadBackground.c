@@ -26,7 +26,7 @@ extern u32   Ov025_PackHandleTag(int nSubFile);                     /* Ov008_Pac
 extern void *Archive_LoadFile(u32 nTag, int nHeap);                    /* Res_Open */
 extern void  GetResourceSubBlock_CHAR2(void *pFile, Ov008CharacterBlock **ppBlock); /* GetResourceSubBlock_CHAR2 */
 extern void  DC_FlushRange(const void *pAddress, u32 nSize);
-extern void  GX_LoadBGPltt(const void *pSource, u32 nOffset, u32 nSize);
+
 extern void  GX_LoadBG3Char(const void *pSource, u32 nOffset, u32 nSize);
 extern void  NNSi_FndFreeFromDefaultHeap(void *pBlock);
 

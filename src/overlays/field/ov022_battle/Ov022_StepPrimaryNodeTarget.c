@@ -48,7 +48,7 @@ extern int Ov002_GetBit0OfField38IfValid(int p);
 extern int Ov022_GetGlobalPlus14(void);
 extern void Ov022_ResolveTargetPick(Ov022Node *node, int value);
 extern VecFx32 *Ov002_GetWordAt0x20Plus0x20(int actor);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern short FX_Atan2Idx(int x, int y);
 extern void func_ov022_020a0678(Ov022Node *node, int isPrimary);
 extern void func_ov022_020ad474(Ov022Node *node);

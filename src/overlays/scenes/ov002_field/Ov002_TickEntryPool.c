@@ -40,7 +40,7 @@ extern int Ov002_Link_IsFlag8(void);
 extern void Ov002_AccumulateEntrySample(Ov002PoolEntry *pEntry, int nFlag);
 extern void Ov002_RepaintStopwatchEntry(Ov002PoolEntry *pEntry);
 extern void Ov002_ExpireIfDeadlinePassed(Ov002PoolEntry *pEntry);
-extern unsigned long long OS_GetTick(void);
+
 
 int Ov002_TickEntryPool(void) {
     Ov002EntryPool *pPool = data_ov002_0207f61c;

@@ -11,7 +11,7 @@ typedef struct { int v[2]; } Steps;
 struct Ov283VolleyTmpl { u8 pairs[4]; Steps steps; };
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern int Ov283_LaunchHelper(int *node);
 extern void Ov283_AiLandWithItem(void);

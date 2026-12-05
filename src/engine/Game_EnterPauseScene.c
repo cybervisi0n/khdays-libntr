@@ -35,13 +35,13 @@ extern u8 data_0204c240;
 extern char gPauseRefreshName[16];
 extern int GameState_IsFlagSet(int id);
 extern void PauseMenu_SetMode(int a);
-extern void GX_SetGraphicsMode(int a, int b, int c);
+
 extern void Ov002_HoldPanelScreen(int nHold, int bLeaving);
 extern void TP_RequestAutoSamplingStopAsync(void);
 extern void TP_WaitBusy(int layer);
 extern void TP_CheckError(int layer);
 extern int LoadGlobalU16At0(void);
-extern u64 OS_GetTick(void);
+
 extern unsigned int VBlank_GetCount(void);
 extern int SoundStrm_HasPlaybackPos(int slot);
 extern int SoundMgr_GetStreamNextPos(int slot);

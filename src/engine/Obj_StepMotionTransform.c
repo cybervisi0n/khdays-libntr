@@ -43,9 +43,9 @@ extern int  ArrayEntryPtrD0(int anchorIndex);
 extern int  Anim_InterpEased(int t, int target, int curve, int base);
 extern int  ScaleAroundPivot(int t, int base, int target);
 extern void MTX_MakeRotXY43(int *dstMtx, unsigned angleX, unsigned angleY);
-extern void VEC_Add(const void *a, const void *b, void *out);
-extern void VEC_Subtract(const void *a, const void *b, void *out);
-extern void VEC_MultAdd(int t, const void *a, const void *b, void *out);
+
+
+
 extern void MTX_MultVec43(const void *v, const int *m, void *out);
 
 void Obj_StepMotionTransform(int *param_1, int *param_2, int *param_3, int *param_4, int *param_5)

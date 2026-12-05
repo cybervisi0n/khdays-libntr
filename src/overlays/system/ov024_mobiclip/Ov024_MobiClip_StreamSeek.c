@@ -1,8 +1,8 @@
 /* Ov024_MobiClip_StreamSeek -- MobiClip: seek a bitstream cursor to `pos`.
  * Settles any in-flight async read first (the flag at +0x10), then seeks the source file.
  * On success the cursor's position cache at +8 is updated. */
-extern void FS_WaitAsync(int *file, int a, void *b, int c);
-extern int  FS_SeekFile(int file, int pos, int whence);
+
+
 
 int Ov024_MobiClip_StreamSeek(int cur, int pos, void *b, int c) {
     if (*(unsigned char *)(cur + 0x10) == 1) {

@@ -18,7 +18,7 @@ extern void Ov008_ReleaseMenuUi(void);
 extern void ClearGlobalArrayInt(int flag);
 extern void Ov008_ReleaseMissionLobby(void);
 extern int  Ov008_CountOccupiedSlots(void);
-extern void OS_ResetSystem(int mode);
+
 
 void Ov008_MainMenuExit(void) {
     int action;

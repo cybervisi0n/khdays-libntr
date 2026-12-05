@@ -28,7 +28,7 @@ typedef struct Ov023ScriptCtx {
     Ov023EventBlock *pEvent;  /* 0x128 */
 } Ov023ScriptCtx;
 
-extern void GX_SetBankForLCDC(int nBanks);
+
 extern void Ov023_SceneExit(int nWeight);                       /* Ov023_ScreenBlendDone */
 extern void Slot48_StoreAtCurrentIndex(Ov023ScriptCtx *pCtx, void *pCmd);        /* ScriptVm_RequeueCommand */
 

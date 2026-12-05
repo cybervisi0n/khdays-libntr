@@ -45,7 +45,7 @@ typedef struct {
 
 extern int data_ov002_0207f628;
 
-extern u64 OS_GetTick(void);
+
 extern void Tween_Configure(Ov002Tween *pTween, int nMode, int nFrom, int nTo,
                           int nDuration);
 extern void Tween_Start(Ov002Tween *pTween);

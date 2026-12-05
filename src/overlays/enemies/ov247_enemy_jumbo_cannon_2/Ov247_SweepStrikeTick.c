@@ -34,9 +34,9 @@ struct Ov246Byte8 { u32 lo : 8, rest : 24; };
 
 extern char **List_First(void *list);
 extern char **List_Next(void *list);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *src, VecFx32 *dst);
 extern int Ov107_CollectSegmentOverlaps(int item, struct Segment *query, int *results);
 extern int Ov107_InvokeHitCallback(int ent, int actor, int item, int mode, void *dir, int flag);

@@ -29,8 +29,8 @@ extern void Ov186_OrbitStep(void);
 
 extern Actor *Ov107_FindNearestObject(Actor *owner, int *pDistSq);
 extern void SetIndexedSlot(void *node, int idx, void *value);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *unit);
+
+
 extern void Ov186_LookAtQuat_2(struct Ov185ActionState *state, VecFx32 *pos);
 extern void ScaleVec3Fx12(int scale, void *src, void *dst);
 

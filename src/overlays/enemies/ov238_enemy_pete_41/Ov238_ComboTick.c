@@ -23,8 +23,8 @@ extern void Ov238_TimedCue(int *node, int ticks, int cue, int variant);
 extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
 extern void MTX_MultVec33(VecFx32 *v, Mtx33 *m, VecFx32 *d);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
+
 extern void Ov107_PostTagUpdate(int owner, int pose, int loop);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov238_AiComboStart(void);

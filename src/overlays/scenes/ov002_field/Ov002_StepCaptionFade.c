@@ -24,7 +24,7 @@ typedef struct {
 
 extern int data_ov002_0207f62c;
 
-extern void CP_SaveContext(void *pContext);
+
 extern void CPi_RestoreContext(const void *pContext);
 extern void Tween_Sample(Ov002Tween *pTween, int *pOut);
 extern void G2x_ChangeBlendBrightness_(int nReg, int nLevel);

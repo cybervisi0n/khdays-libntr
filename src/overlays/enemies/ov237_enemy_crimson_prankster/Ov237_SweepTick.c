@@ -15,11 +15,11 @@ typedef struct { int m[9]; } Mtx33;
 typedef struct { VecFx32 pos; int radius; } Sphere;
 typedef struct { VecFx32 pos; VecFx32 axis[3]; int ext[3]; } Box;
 
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
 extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
 extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern int Ov237_AttackHitTest(int *node, void *sphere, void *box, void *segment, VecFx32 *push, int once, unsigned short effect, int kind);
 extern void Quat_FromTwoVectors(Quat *out, const VecFx32 *from, const VecFx32 *to);
 extern void SetIndexedSlot(int *node, int slot, void *cb);

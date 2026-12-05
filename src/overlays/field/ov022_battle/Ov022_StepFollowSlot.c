@@ -64,7 +64,7 @@ struct Actor {
 #define ITEM_SLACK 0x2000
 #define SLOT_WAIT 0x1000
 
-extern int VEC_Distance(VecFx32 *pA, VecFx32 *pB);         /* VEC_Distance */
+         /* VEC_Distance */
 extern struct PlayerSlot *GetPlayerSlotTableEntry(int nSlot);
 
 void Ov022_StepFollowSlot(struct Actor *pActor, struct Actor *pPartner)

@@ -47,7 +47,7 @@ struct Ov204SweepState {
 
 extern int Ov107_ActionResource_GetOffsetAndScale(void *part, VecFx32 *out);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
 extern int Ov107_CollectSphereOverlaps(struct Ov204Owner *owner, Sphere *sphere, int *out);
 extern int Ov107_InvokeHitCallback(int hit, struct Ov204Owner *a, struct Ov204Owner *b, int kind, VecFx32 *push, int z);
 extern void Ov107_BuildAndSendUpdate(struct Ov204Owner *owner, int a, int id, VecFx32 *at);

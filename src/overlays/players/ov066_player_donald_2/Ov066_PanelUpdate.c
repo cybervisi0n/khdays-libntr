@@ -18,7 +18,7 @@ struct PanelBits {
 
 extern int Session_GetLocalPlayerIndex(void);
 extern void Ov022_StepAnchorDelta(char *self, VecFx32 *pOut);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *pOut);
+
 extern int Ov022_IsState9Or6WithFlag200(char *obj);
 extern void Ov066_SpawnEffectRing(char *self);
 extern int Ov022_GetGlobal34(void);

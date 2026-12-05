@@ -15,8 +15,8 @@ extern int  Ov107_FindNearestObject(int obj, int flag);
 extern void SetIndexedSlot(int self, int index, void *cb);
 extern void Mtx33_LookAt();
 extern void Quat_FromMtx33();
-extern void VEC_Subtract();
-extern void VEC_Normalize();
+
+
 extern void ScaleVec3Fx12();
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 v, int flag);
 extern char data_02042264[];

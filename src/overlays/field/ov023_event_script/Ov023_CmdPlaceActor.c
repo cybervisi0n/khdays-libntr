@@ -55,7 +55,7 @@ extern void  Entity_SetVisible(int nEntity, int bVisible);              /* Entit
 extern int   LoadArrayU8At0cc(int nEntity);                            /* Entity_GetFlags */
 extern int   strncmp(const char *pA, const char *pB, int nCount);
 extern int   func_020200b4(char *pszNumber);                        /* parse a number */
-extern int   FX_Mul(int nA, int nB);                           /* FX_Mul */
+                           /* FX_Mul */
 extern void  Ov023_PlaceActorModel(Ov023Actor *pActor, char *pszAnchor, VecFx32 *pPos, int nMode, int nActor); /* Ov023_PlaceActorModel */
 extern const short data_0203d210[];                                 /* FX_SinCosTable_: sin, cos pairs */
 extern char  gOv023AnchorPosName[];                                 /* "AnchorPos" */

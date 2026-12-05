@@ -21,7 +21,7 @@ extern void *NNS_FndAllocFromDefaultExpHeapEx(unsigned int,int);
 extern void MIi_CpuClear16(unsigned short,void *,unsigned int);
 extern void Tween_Clear(Tween *);
 extern void Ov005_InitResourceRecord(Ov005TextTable *,const char *);
-extern long long OS_GetTick(void);
+
 extern void *Msg_OpenContainerAndReadHeader(const char *,int);
 extern void Ov005_CalculateGaugeRange(int *,int);
 void Ov005_InitResultResources(void) {

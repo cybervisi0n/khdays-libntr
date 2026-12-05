@@ -5,8 +5,8 @@
 
 #include "nitro/fx/fx.h"
 
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
+
 extern long long func_020201b8(long long num, long long den);
 extern void Quat_FromTwoVectors(void *rotation, const VecFx32 *from, const VecFx32 *to);
 extern const VecFx32 data_02042258;

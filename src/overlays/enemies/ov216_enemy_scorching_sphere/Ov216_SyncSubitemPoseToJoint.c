@@ -28,7 +28,7 @@ typedef struct { int w[11]; } PoseBlock;
 extern int NNS_G3dGetResultMtx(void *model, MtxFx43 *out, void *opt, unsigned int jointId);
 extern void SrtTransform_SetIdentity(void *srt);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *src, VecFx32 *dst);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *dst);
+
 extern void Srt_SetTranslation(void *srt, const VecFx32 *translation);
 extern void Srt_SetScaleUniform(void *srt, int scale);
 

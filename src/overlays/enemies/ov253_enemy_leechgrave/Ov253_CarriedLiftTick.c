@@ -6,11 +6,11 @@
 
 #include "nitro/fx/fx.h"
 
-extern int FX_Div(int num, int den);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Quat_FromTwoVectors(void *rotation, const VecFx32 *from, const VecFx32 *to);
 extern void Srt_SetScaleUniform(void *srt, int scale);
 extern void Srt_SetTranslation(void *srt, const VecFx32 *translation);

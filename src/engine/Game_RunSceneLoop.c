@@ -30,7 +30,7 @@ extern void Ov105_WH_Finalize(void);
 extern void GXx_SetMasterBrightness_(unsigned int reg, int value);
 extern unsigned short Ov105_WH_GetLastError(void);
 extern unsigned short Ov105_WH_GetDisconnectReason(void);
-extern void OS_ResetSystem(unsigned int a);
+
 
 void Game_RunSceneLoop(void) {
     int running;

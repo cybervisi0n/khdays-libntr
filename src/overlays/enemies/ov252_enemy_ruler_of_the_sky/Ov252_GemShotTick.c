@@ -16,10 +16,10 @@ typedef struct { VecFx32 center; int nRadius; } Sphere;
 extern int Ov107_FindNearestObject(int actor, int *distOut);
 extern void SetSubitemState(int rig, int channel, int a, int b);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern int Ov107_CollectSphereOverlaps(int owner, Sphere *sphere, int *hits);
 extern int Ov107_InvokeHitCallback(int hit, int owner, int item, int kind, VecFx32 *push, int z);
 extern void Ov107_BuildAndSendUpdate(int actor, int bank, int variant, void *at);

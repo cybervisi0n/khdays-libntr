@@ -35,7 +35,7 @@ typedef struct GameState {
 
 extern Ov008ParamTable *data_ov026_0209136c;
 extern GameState *gGameState;
-extern int FX_Div(int nNumer, int nDenom);                        /* fx32 divide */
+                        /* fx32 divide */
 
 u32 Ov026_ComputeRecordPrice(int nIndex)
 {

@@ -35,7 +35,7 @@ extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern int Ov107_ActionResource_GetOffsetAndScale(int part, VecFx32 *out);
 extern const Cmd14 data_ov257_020d3312;
 extern const VecFx32 data_02042258;
-extern void VEC_Add(const void *a, const void *b, void *out);
+
 
 static inline int RandRange(int lo, int hi)
 {

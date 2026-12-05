@@ -6,8 +6,8 @@ struct nodeinfo { struct v3 pos; int radius; };
 struct pair { int x, y; };
 struct tbl8 { struct pair p[4]; };
 
-extern int VEC_Subtract(void *a, void *b, void *out);
-extern int VEC_Normalize(void *a, void *out);
+
+
 extern const struct tbl8 data_ov165_020d4ae8;
 
 void Ov165_collectObjectsInSphereRec(int *param_1, int param_2, int param_3, int param_4,

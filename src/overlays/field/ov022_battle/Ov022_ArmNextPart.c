@@ -82,7 +82,7 @@ extern void VEC_MultAdd(int nScale, VecFx32 *pA, VecFx32 *pB,
                         VecFx32 *pOut);
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc,
                           VecFx32 *pDst);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *pOut);
+
 extern void MTX_RotY33_(struct MtxFx33 *pMtx, int nSin, int nCos);
 extern void MTX_MultVec33(VecFx32 *pIn, struct MtxFx33 *pMtx,
                           VecFx32 *pOut);

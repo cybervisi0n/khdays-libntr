@@ -15,9 +15,9 @@ struct w40 { int b0 : 1, b1 : 1; };
 extern void Vec3TransformViaTempMtx(VecFx32 *out, void *rotation, const VecFx32 *in);
 extern int List_First(int list);
 extern int List_Next(int list);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
+
+
 extern fx16 FX_Atan2(int y, int x);
 extern int RandNextScaled(int scale);
 extern void SetIndexedSlot(int *node, int slot, void *cb);

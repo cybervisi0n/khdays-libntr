@@ -28,8 +28,8 @@ struct frame {
 
 extern void MTX_RotY33_(int *mtx, int cos, int sin);
 extern void MTX_MultVec33(struct v3 *dst, int *mtx, struct v3 *src);
-extern int VEC_Mag(struct v3 *v);
-extern void VEC_Normalize(struct v3 *dst, struct v3 *src);
+
+
 extern void Ov022_SendPlacementMessage(int global, void *desc);
 
 void Ov031_emitTripleSpreadShots(int this, int param2) {

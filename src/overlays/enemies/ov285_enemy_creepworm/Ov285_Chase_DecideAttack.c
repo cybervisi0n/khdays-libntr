@@ -16,7 +16,7 @@ struct Node {
 };
 
 extern char *Ov107_FindNearestObject(char *actor, int *pOutDistSq);
-extern int FX_Sqrt(int x);
+
 /* Returns long long; the unfoldable `+ (z - z)` below is what makes mwcc
    truncate through `adds r0, r0, #0` the way the ROM does. Do not simplify. */
 extern void SetIndexedSlot(struct Node *node, int slot, void *next);

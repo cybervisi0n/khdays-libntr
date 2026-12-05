@@ -33,7 +33,7 @@ extern const char gOv009UiCmSavePath[];
 
 extern int   Ov009_GetCtxBlock9500(void);
 extern void *Archive_LoadFile(const void *handle, int heapId);
-extern void  GX_LoadBGPltt(const void *source, u32 offset, u32 size);
+
 extern u32   Ov009_PackHandleTag(int index);
 extern void  GetResourceSubBlock_CHAR2(void *resource, CharacterResourceBlock **block);
 extern void  DC_FlushRange(const void *address, u32 size);

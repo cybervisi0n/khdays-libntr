@@ -18,8 +18,8 @@ struct BoxQuery {
 };
 
 extern int Ov107_CollectEntitiesTouchingDisc(int owner, struct BoxQuery *query, int *out);
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *a, VecFx32 *d);
+
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern int Ov107_InvokeHitCallback(int hit, int a, int b, int kind, VecFx32 *push, int z);
 extern void func_ov107_020c0b90(int actor, int a, VecFx32 v, int b);

@@ -33,8 +33,8 @@ struct HitPacket {
 };
 
 extern int Ov107_AiState_HitShapeOverlap(void *a, void *b);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *source, VecFx32 *destination);
+
+
 extern void ScaleVec3Fx12(int factor, VecFx32 *src, VecFx32 *dst);
 extern int Ov107_AiState_ApplyHit(void *obj, int param, struct HitPacket *packet);
 

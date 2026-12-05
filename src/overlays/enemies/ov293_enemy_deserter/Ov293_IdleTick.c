@@ -27,8 +27,8 @@ struct Ov293HitRecord {
 };
 
 extern int Ov107_FindNearestObject(struct Ov293Owner *actor, int mode);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
+
 extern fx16 FX_Atan2(int x, int z);
 extern void Ov107_BuildAndSendUpdate(struct Ov293Owner *actor, int id, int mode, void *anchor);
 extern void SetIndexedSlot(int *node, int slot, void *cb);

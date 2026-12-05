@@ -3,8 +3,8 @@
 
 #include "nitro/fx/fx.h"
 
-extern int VEC_Normalize(const VecFx32 *source, VecFx32 *dest);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *src, VecFx32 *dst);
 
 struct State {

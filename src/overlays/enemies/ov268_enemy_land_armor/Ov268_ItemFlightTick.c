@@ -15,16 +15,16 @@ struct Obb { VecFx32 center; VecFx32 axisX; VecFx32 axisY; VecFx32 axisZ; int ex
 
 extern void Ov107_PostTagUpdate(int owner, int anim, int mode);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_CrossProduct(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern int Ov107_CollectCapsuleOverlaps(int actor, struct Obb *query, int *out);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern int Ov107_InvokeHitCallback(int hit, int a, int b, int kind, VecFx32 *push, int z);
 extern void func_ov107_020c0b90(int actor, int a, VecFx32 v, int b);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
 extern void *Collision_CastRay(void *collision, VecFx32 *origin, VecFx32 *dir);
 extern int *Collision_CastSphereEx(void *collision, VecFx32 *origin, VecFx32 *dir, int radius, void *ignore);
-extern int VEC_Mag(const VecFx32 *v);
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const VecFx32 data_02042264;
 extern void Ov268_AiStep_QueueAction0OnAnimEnd(int *node);

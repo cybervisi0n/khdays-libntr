@@ -49,7 +49,7 @@ extern void Ov008_MenuCursor_MoveToSlotNoAnim(int *node, int v);
 extern void Ov008_WorldMap_SetupToolbar(int obj);
 extern void Ov008_SetupMenuBgCellsAlt(int *obj);
 extern void Ov008_WorldMap_SetupTextSurfaces(int obj);
-extern u64  OS_GetTick(void);
+
 extern void Ov008_DrawMenuPanels(int *node);
 extern Ov008ObjListInitParams data_ov008_0208edd4;
 

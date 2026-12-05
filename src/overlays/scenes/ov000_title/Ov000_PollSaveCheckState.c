@@ -58,7 +58,7 @@ typedef struct Ov000CardContext {
 extern Ov000CardContext *data_ov000_0205ac24;
 extern u16 gPadPressed;
 
-extern s64  OS_GetTick(void);
+
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
 extern int  Ov000_PollSaveCheck(void);
 extern unsigned char  Ov000_UpdateLoadState(int step);

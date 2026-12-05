@@ -28,15 +28,15 @@ typedef struct { int w[4]; } Quat;
 struct Bits17a { unsigned char b0 : 1, b1 : 1; };
 
 extern const VecFx32 data_02042270;
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, void *out);
 extern int Ov244_PickNearestMate(int rider);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
+
 extern void Quat_FromTwoVectors(Quat *out, const VecFx32 *from, const VecFx32 *to);
 extern void Quat_Slerp(void *out, int t, void *a, Quat *b);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-extern void VEC_Add(const void *a, const void *b, void *out);
+
 extern int Ov107_CollectSphereOverlaps(int owner, Sphere *sphere, int *hits);
 extern int Ov107_InvokeHitCallback(int hit, int owner, int item, int kind, void *push, int z);
 extern const Cmd14 data_ov244_020d36ea;

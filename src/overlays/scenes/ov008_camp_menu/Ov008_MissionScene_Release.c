@@ -5,7 +5,7 @@
 
 extern char *data_ov008_02090fa8;
 extern void VeneerTo_Obj_Destroy(int arg0);
-extern void OS_ResetSystem(int arg0);
+
 
 void Ov008_MissionScene_Release(void)
 {

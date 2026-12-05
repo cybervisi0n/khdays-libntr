@@ -48,7 +48,7 @@ typedef struct Ov008SaveMenu {
 
 extern GameState *gGameState;
 extern int  Ov008_GetContext(void);                                   /* Ov008_GetContext */
-extern long long OS_GetTick(void);                                    /* GetTick64 */
+                                    /* GetTick64 */
 extern long long Ov008_GetLatchedTick(void);                              /* tick at menu open */
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor); /* _ll_udiv */
 extern void Ov008_RenderTimeDigits(u32 nSeconds);                           /* Ov008_RenderTimeDigits */

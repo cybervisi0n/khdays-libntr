@@ -24,7 +24,7 @@ extern u8 data_0204be04;
 extern Ov022SelectionController *NNSi_FndGetCurrentRootHeap(void);
 extern void Tween_Sample(void *tween, s32 *value);
 extern void func_ov022_02086d0c(int enabled);
-extern u64 OS_GetTick(void);
+
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
 extern void func_ov022_02086d60(s32 value);
 extern void Ov022_ElapsedGate(void);

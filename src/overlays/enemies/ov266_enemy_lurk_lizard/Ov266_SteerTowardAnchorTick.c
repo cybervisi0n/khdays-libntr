@@ -22,9 +22,9 @@
 struct hw60 { unsigned short lo : 8, hi : 8; };
 
 extern void Ov266_ReactionCueTick(void *self, int a, int b);
-extern int VEC_Subtract(void *a, void *b, void *out);
+
 extern fx16 FX_Atan2(int a, int b);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
 extern void ScaleVec3Fx12(int s, VecFx32 *v, VecFx32 *out);
 extern void SetIndexedSlot(void *self, int idx, void *cb);
 extern const short data_0203d210[];

@@ -56,7 +56,7 @@ extern Ov008MissionListEntry *Ov008_GetNextMissionEntry_2(int nIndex);          
 extern int   Ov008_GetCtxBlock954c(void);                                  /* Ov008_GetCtxBlock954c */
 extern int   Ov008_GetCtxObject9630(void);                                  /* Ov008_GetCtxObject9630 */
 extern int   Ov008_GetStateByte14f0(int nGroup);                            /* mission count of a group */
-extern long long OS_GetTick(void);                                    /* GetTick64 */
+                                    /* GetTick64 */
 extern int   Ov008_GetMenuByte14F3(void);                                  /* cleared mission count */
 extern int   Ov008_FindActiveEntryByTag(int nOwner, u32 nTag);                  /* ov008_FindActiveEntryByTag */
 extern void  Ov008_SetTagTrackerNodeArmed(int nOwner, int nEntry, int bArmed);    /* SetTagTrackerNodeArmed */

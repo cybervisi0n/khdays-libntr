@@ -6,7 +6,7 @@
 extern int QueryActiveStateOrDelegate(void);
 extern void *GetEntryField20ByIndex(int index);
 extern int Ov002_GetCtxTableByte(int arg0);
-extern int VEC_Distance(const VecFx32 *a, const VecFx32 *b);
+
 
 int Ov014_IsPlayerInRange(void *self)
 {

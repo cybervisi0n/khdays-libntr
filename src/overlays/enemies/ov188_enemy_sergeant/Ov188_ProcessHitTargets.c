@@ -29,13 +29,13 @@ extern const VecFx32 data_02042258;
 extern const VecFx32 data_02041dc8;
 extern int Ov107_CollectSphereOverlaps(struct Actor *owner, QuerySphere *query,
                                struct Actor **results);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *in, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *in, VecFx32 *out);
 extern int Ov107_InvokeHitCallback(struct Actor *candidate, struct Actor *owner,
                               struct Actor *source, int mode,
                               VecFx32 *direction, int zero);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *out);
+
 extern void func_ov107_020c0b90(struct Actor *owner, int mode,
                                 VecFx32 position, int zero);
 extern void Ov107_BuildAndSendUpdate(struct Actor *owner, int reactionId,

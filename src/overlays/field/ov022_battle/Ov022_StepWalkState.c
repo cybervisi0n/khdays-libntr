@@ -84,7 +84,7 @@ extern int Ov022_ActorSetState(struct Actor *pActor, int nState);             /*
 extern int Ov022_TryPendingAction(struct Actor *pActor, int nArg);               /* Ov022_TryPendingAction */
 extern int Ov022_ClampAngleTowardTarget(struct Actor *pActor, u32 nAngle);             /* Ov022_ClampAngleTowardTarget */
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc, VecFx32 *pDst);         /* ScaleVec3Fx12 */
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 extern void func_ov022_02097038(struct Actor *pActor, int nFrame);
 
 static inline int FX_MulInline(int nA, int nB)

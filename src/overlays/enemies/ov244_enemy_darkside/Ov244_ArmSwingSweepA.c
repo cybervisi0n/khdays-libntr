@@ -48,12 +48,12 @@ struct SwingEvent {
 };
 
 extern int NNS_G3dGetResultMtx(void *anim, Mtx43 *out, int a, int key);
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *a, VecFx32 *d);
+
+
 extern int Ov107_CollectEntitiesTouchingDisc(struct Owner *owner, struct BoxQuery *query, int *out);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern int Ov107_InvokeHitCallback(int hit, struct Owner *a, struct Owner *b, int kind, VecFx32 *push, int z);
-extern void VEC_Add(void *a, void *b, VecFx32 *d);
+
 extern void Slot_Spawn(int id, int kind, VecFx32 *pos, int flag);
 extern const VecFx32 data_02042270;
 extern const VecFx32 data_02042258;

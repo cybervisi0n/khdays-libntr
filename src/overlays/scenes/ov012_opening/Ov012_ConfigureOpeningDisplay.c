@@ -5,9 +5,9 @@
 #include "game/engine.h"
 
 extern void Ov024_RunDisplayTeardownSteps(int doMain, int doSub);
-extern void GX_SetGraphicsMode(int a, int b, int c);
-extern void GX_SetBankForBG(int bank);
-extern void GX_SetBankForBGExtPltt(int bank);
+
+
+
 
 void Ov012_ConfigureOpeningDisplay(void) {
     SetMasterBrightnessMain(-0x10);

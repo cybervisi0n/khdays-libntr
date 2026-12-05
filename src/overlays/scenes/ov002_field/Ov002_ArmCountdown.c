@@ -1,7 +1,7 @@
 /* Arm the countdown. The kind and the fixed priority 7 are set every time, but
  * the value and the start timestamp only when it is not already running -- an
  * armed countdown keeps its own clock. */
-extern unsigned long long OS_GetTick(void);
+
 
 typedef struct {
     unsigned short wStart;          /* +0 */

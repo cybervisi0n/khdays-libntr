@@ -25,11 +25,11 @@ struct Bits40 { int b0 : 1, b1 : 1; };
 struct Flags17a { unsigned char b0 : 1; };
 
 extern struct ListNode *List_First(void *list);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
-extern int FX_Div(int a, int b);
-extern void VEC_CrossProduct(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
+
+
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const VecFx32 data_02042240;

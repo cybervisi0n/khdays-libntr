@@ -58,9 +58,9 @@ extern int Ov022_ValidateTargetRef(void *pActor);
 extern VecFx32 *func_ov022_020ad0c0(void *pActor);
 extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b,
                          VecFx32 *pOut);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
 /* VEC_Normalize */
-extern void VEC_Normalize(const VecFx32 *pVec, VecFx32 *pOut);
+
 /* ScaleVec3Fx12 */
 extern void ScaleVec3Fx12(int nScale, const VecFx32 *pVec,
                           VecFx32 *pOut);

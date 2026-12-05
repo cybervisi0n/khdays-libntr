@@ -4,7 +4,7 @@
  * The handle must be read BACK out of +0xc for the ResSlot_Acquire call rather than kept in
  * a local: bound to a local, mwcc defers the `mov r2,r0` until after the other three
  * argument moves. */
-extern int SND_RegisterSeq(int c, int d);
+
 extern int ResSlot_Acquire(int h, int flag);
 extern void ModelAnimSet_Bind(int a, int b, int c, int d);
 

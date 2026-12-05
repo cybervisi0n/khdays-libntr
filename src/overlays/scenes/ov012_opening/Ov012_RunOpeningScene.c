@@ -6,8 +6,8 @@
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
 extern int VBlank_GetCount(void);
-extern void OS_WaitVBlankIntr(void);
-extern void GX_DispOff(void);
+
+
 extern void DispCnt_ApplyPendingMode(void);
 extern int PM_SetLCDPower(int mode);
 extern void SetMasterBrightnessMain(int brightness);

@@ -9,8 +9,8 @@
 
 extern int Ov107_FindNearestObject(int actor, int mode);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-extern void VEC_Subtract(void *a, void *b, void *d);
-extern int VEC_Normalize(void *a, void *d);
+
+
 extern fx16 FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, void *v, void *d);
 extern void Ov107_StartAnim(void *part, int a, int b);

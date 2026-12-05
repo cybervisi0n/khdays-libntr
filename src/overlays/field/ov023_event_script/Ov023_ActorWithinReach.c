@@ -14,9 +14,9 @@ typedef struct Ov023Actor {
 } Ov023Actor;
 
 extern void ScaleVec3Fx12(int nScale, const VecFx32 *pVec, VecFx32 *pOut); /* VEC_Scale */
-extern void VEC_Add(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
-extern void VEC_Subtract(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
-extern int  VEC_Mag(const VecFx32 *pVec);
+
+
+
 
 int Ov023_ActorWithinReach(Ov023Actor *pActor, VecFx32 *pPos, VecFx32 *pStep, int nScale)
 {

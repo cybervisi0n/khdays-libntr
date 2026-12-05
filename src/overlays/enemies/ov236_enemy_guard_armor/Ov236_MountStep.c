@@ -9,10 +9,10 @@
 struct Bits17a { unsigned char b0 : 1, b1 : 1; };
 extern int Angle_TurnToward(int cur, int want, int step, int *state);
 extern void Srt_SetRotationAxisAngle(void *quat, const VecFx32 *axis, int angle);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern const VecFx32 data_02042264;
 extern const VecFx32 data_02041dc8;
 

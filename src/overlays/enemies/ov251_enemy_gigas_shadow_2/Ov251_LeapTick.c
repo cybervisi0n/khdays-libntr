@@ -54,9 +54,9 @@ struct Ov250SweepState {
 };
 
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
 extern void Ov251_AiRollTimerQueue2(void);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern int Ov107_CollectSphereOverlaps(struct Ov250Owner *owner, Sphere *sphere, int *out);
 extern int Ov107_InvokeHitCallback(int hit, struct Ov250Owner *a, struct Ov250Owner *b, int kind, VecFx32 *push, int z);
 extern void Ov107_BuildAndSendUpdate(struct Ov250Owner *owner, int a, int id, VecFx32 *at);

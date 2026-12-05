@@ -5,7 +5,7 @@
 #include "game/enemy_common.h"
 #include "game/enemy_id.h"
 
-extern int OS_SPrintf(char *dst, const char *fmt, ...);
+
 extern int gOv205PackPathFmt;
 extern void *CallocInstance(int size);
 extern void Ov107_AiState_Init(void *obj, int arg);

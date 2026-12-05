@@ -24,10 +24,10 @@ struct PathEntry {
 };
 
 extern void Ov107_BuildAndSendUpdate(int actor, int id, int mode, void *anchor);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
+
 extern fx16 FX_Atan2(int x, int z);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov291_ApproachTick(int *node);

@@ -8,7 +8,7 @@
 #include "game/enemy_common.h"
 #include "game/engine.h"
 
-extern void VEC_Subtract(void *a, void *b, void *c);
+
 extern fx16  FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern void Ov126_AimedAttackTick(void);

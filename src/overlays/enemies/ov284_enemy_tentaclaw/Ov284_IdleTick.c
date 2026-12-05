@@ -5,9 +5,9 @@
 #include "nitro/fx/fx.h"
 
 extern int Ov107_FindNearestObject(int actor, int *distOut);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int x, int z);
-extern int FX_Sqrt(int x);
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 
 void Ov284_IdleTick(int *node)

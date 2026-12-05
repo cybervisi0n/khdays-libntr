@@ -23,10 +23,10 @@ typedef struct Ov016Piece {
     u16 nMoveFlags;           /* 0x1ac */
 } Ov016Piece;
 
-extern int  VEC_Distance(const VecFx32 *pA, const VecFx32 *pB);          /* VEC_Distance */
-extern void VEC_Subtract(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
-extern void VEC_Normalize(VecFx32 *pVec, VecFx32 *pOut);                  /* VEC_Normalize */
-extern int  VEC_DotProduct(const VecFx32 *pA, const VecFx32 *pB);
+          /* VEC_Distance */
+
+                  /* VEC_Normalize */
+
 extern const short data_0203d210[];                                       /* FX_SinCosTable_ */
 
 int Ov016_FollowerPieceHolds(Ov016Piece *pPiece, VecFx32 *pFrom, int nRange, VecFx32 *pAt, int nAngle, int nCone)

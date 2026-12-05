@@ -8,7 +8,7 @@
 struct Bit0 { unsigned char bit0 : 1; };
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern int VEC_Mag(const VecFx32 *v);
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 
 void Ov245_GlideTick_2(int *node) {

@@ -2,7 +2,7 @@
  * and runs its animation channels. */
 
 extern void MI_Copy48B(int dst, int src);
-extern void GX_SendFifoWords(int a, void *b, int c);
+
 extern void NNS_G3dGlbFlush(void);
 extern void NNS_G3dDraw(int a);
 

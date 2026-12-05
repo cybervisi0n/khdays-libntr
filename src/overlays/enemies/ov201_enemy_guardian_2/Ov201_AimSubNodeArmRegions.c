@@ -5,7 +5,7 @@
  * 0,2,4 via 0203b9fc(state[3], region, 0, 1). Zero state[0xd]/[0xf]/[0x10] and the *(u8)(state+0x44)
  * flag, then hand off to the 020d0878 state.
  */
-extern void VEC_Add(void *a, void *b, void *out);
+
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
 extern void Srt_SetTranslation(int p, void *v);
 extern void SetSubitemState(int a, int b, int c, int d);

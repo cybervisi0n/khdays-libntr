@@ -6,7 +6,7 @@
 
 #include "nitro/fx/fx.h"
 
-extern fx32 FX_Mul(fx32 a, fx32 b);   /* FX_Mul */
+   /* FX_Mul */
 
 fx32 Anim_InterpEased(fx32 t, fx32 p0, fx32 p1, fx32 p2)
 {

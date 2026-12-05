@@ -13,7 +13,7 @@ typedef struct { unsigned int lo : 8, rest : 24; } Byte8;
 extern void Ov107_BuildAndSendUpdate();
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 v, int flag);
 extern int  Ov107_FindNearestObject(int obj, int flag);
-extern void VEC_Subtract();
+
 extern fx16  FX_Atan2(int a, int b);
 extern void SetIndexedSlot(int self, int index, void *cb);
 extern VecFx32 data_02041dc8;

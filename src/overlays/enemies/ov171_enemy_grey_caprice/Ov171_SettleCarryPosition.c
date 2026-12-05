@@ -25,11 +25,11 @@ extern int Ov107_QuerySphereContacts(void *collision, SphereFx32 *sphere,
                                VecFx32 *contacts, VecFx32 *direction);
 extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b,
                          VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *source, VecFx32 *destination);
+
 extern void ScaleVec3Fx12(int factor, const VecFx32 *source,
                           VecFx32 *destination);
 extern long long FX_DivFx64c(int numerator, int denominator);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern CollisionHit *Collision_CastRayEx(void *collision, VecFx32 *origin,
                                    VecFx32 *direction, void *filter);
 extern void ScaleVec3Fixed27(int factor, int *source, int *destination);

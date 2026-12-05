@@ -13,8 +13,8 @@ extern int  Ov107_FindNearestObject(int obj, int flag);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern void Mtx33_LookAt(void *out, int a, int b, void *c);
 extern void Quat_FromMtx33(void *quat, void *mtx);
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern int  VEC_Normalize(void *v, void *out);
+
+
 extern void ScaleVec3Fx12(int s, void *v, void *d);
 extern int  data_02042264;
 extern struct v3 data_02042258;

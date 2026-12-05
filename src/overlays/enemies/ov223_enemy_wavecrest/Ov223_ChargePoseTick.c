@@ -8,7 +8,7 @@ typedef struct { int q[4]; } Quat;
 
 #define FX_MUL(a, b) ((int)(((long long)(a) * (b) + 0x800) >> 12))
 
-extern int FX_Div(int num, int den);
+
 extern void Srt_SetScaleXYZ(void *pose, int x, int y, int z);
 extern void Quat_FromTwoVectors(Quat *out, const VecFx32 *from, const VecFx32 *to);
 extern void Srt_SetRotationQuat(void *pose, Quat *q);

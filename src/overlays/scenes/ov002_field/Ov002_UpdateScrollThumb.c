@@ -24,7 +24,7 @@ typedef struct {
 
 extern Ov002SceneContext *data_ov002_0207f618;
 
-extern int FX_Div(int nNumerator, int nDenominator);
+
 
 void Ov002_UpdateScrollThumb(int nPos, int nTotal, int nWindow) {
     Ov002SceneContext *ctx = data_ov002_0207f618;

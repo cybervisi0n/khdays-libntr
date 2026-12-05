@@ -9,9 +9,9 @@
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-extern void VEC_Normalize(VecFx32 *pVec, VecFx32 *pOut);                  /* VEC_Normalize */
+                  /* VEC_Normalize */
 extern void ScaleVec3Fx12(int nScale, const VecFx32 *pVec, VecFx32 *pOut); /* ScaleVec3Fx12 */
-extern void VEC_Subtract(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
+
 
 /* Ov107HitPacket */
 typedef struct Ov015HitPacket {

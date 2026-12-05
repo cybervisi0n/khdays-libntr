@@ -57,7 +57,7 @@ extern struct Hit *EntityMgr_RayCastWithParams(int nGroup, struct CollCastParams
 extern struct CollSurfaceAttr *Actor_GetRecord(struct Hit *pHit, unsigned int nSlot);
 extern void Vec3ScaleAddQ27(int nScale, VecFx32 *pDir, VecFx32 *pBase,
                           VecFx32 *pOut);
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 
 #define CAST_FLAGS 0xf
 #define SURFACE_PASS_THROUGH 2

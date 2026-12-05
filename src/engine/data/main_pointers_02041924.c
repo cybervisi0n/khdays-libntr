@@ -34,10 +34,10 @@ extern void GX_LoadBG2Char(void);
 extern void GX_LoadBG2Scr(void);
 extern void GX_LoadBG3Char(void);
 extern void GX_LoadBG3Scr(void);
-extern void GX_LoadBGPltt(void);
-extern void GX_LoadOAM(void);
-extern void GX_LoadOBJ(void);
-extern void GX_LoadOBJPltt(void);
+
+
+
+
 
 void *const data_02041924[4] = {
 

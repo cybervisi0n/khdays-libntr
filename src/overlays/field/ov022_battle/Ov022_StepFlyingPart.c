@@ -99,13 +99,13 @@ extern int Ov022_ValidateTargetRef(struct Actor *pActor);
 extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);
 extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB,
                          VecFx32 *pOut);
-extern int VEC_Mag(VecFx32 *pVec);
-extern void VEC_Normalize(VecFx32 *pSrc, VecFx32 *pDst);
+
+
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc,
                           VecFx32 *pDst);
 extern void VEC_MultAdd(int nScale, VecFx32 *pA, VecFx32 *pB,
                         VecFx32 *pOut);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *pOut);
+
 extern int Ov022_ClampReactionForKind10(int nState, int nReaction);
 extern void Ov022_EndPartRun(struct ReactionCtx *pCtx,
                                 struct SlotPart *pPart, int nReaction);

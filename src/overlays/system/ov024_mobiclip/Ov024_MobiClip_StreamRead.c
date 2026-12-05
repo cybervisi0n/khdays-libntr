@@ -7,9 +7,9 @@
  *
  * FS_ReadFile is the delinked name for the routine at 0x0200ae4c; by its use
  * here (file, buffer, length) -> bytes-or-(-1) it is the blocking file read, not a lock op. */
-extern void FS_WaitAsync(int file);
-extern int  FS_SeekFile(int file, int pos, int whence);
-extern int  FS_ReadFile(int file, void *dst, unsigned int len);
+
+
+
 
 int Ov024_MobiClip_StreamRead(int cur, void *dst, unsigned int len) {
     if (*(unsigned char *)(cur + 0x10) == 1) {

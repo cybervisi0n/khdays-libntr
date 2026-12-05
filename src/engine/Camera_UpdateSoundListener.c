@@ -3,7 +3,7 @@
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *out);
+
 
 typedef struct {
     char _00[4];

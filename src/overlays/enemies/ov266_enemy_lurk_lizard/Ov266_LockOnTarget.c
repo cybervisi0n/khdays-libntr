@@ -8,8 +8,8 @@
 #include "nitro/fx/fx.h"
 
 extern int *Ov107_FindNearestObject(int a, int b);
-extern int VEC_Subtract(void *a, void *b, void *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern VecFx32 data_02041dc8;
 
 void Ov266_LockOnTarget(int *self, VecFx32 *param_2, int param_3) {

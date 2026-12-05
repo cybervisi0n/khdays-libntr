@@ -11,8 +11,8 @@ typedef struct Box {
     fx32 extent[3];                     /* +0x30 */
 } Box;
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern fx32 VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
+
 
 #define BOX_CUTOFF 0xffff
 

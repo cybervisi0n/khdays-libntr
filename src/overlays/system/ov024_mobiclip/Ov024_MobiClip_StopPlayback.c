@@ -60,13 +60,13 @@ extern struct MobiClipFrameTimer *data_ov024_02093a3c[3];
 extern int gOv024MobiclipIntrName;
 
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);
-extern void FS_CloseFile(void *pFile);
+
 extern int Ov024_MobiClip_TickSlot(struct MobiClipFrameTimer *pTimer);
 extern void Ov024_MobiClip_ReleaseAudioChannel(void);
 extern void Ov024_MobiClip_DecoderDestroy(void *pStream);
 extern void Ov024_MobiClip_FlushStagedBlock(void);
-extern void OS_CancelAlarm(void *pAlarm);
-extern void OS_EndAlarm(void);
+
+
 extern void VBlank_UnregisterCallback(int nSlot, void *pTable);
 
 void Ov024_MobiClip_StopPlayback(void)

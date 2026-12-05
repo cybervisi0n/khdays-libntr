@@ -27,7 +27,7 @@ extern Ov000SceneContext *NNSi_FndGetCurrentRootHeap(void);
 extern void Camera_CommitMatricesEx(void *bounds, int right, int left, int top,
                            int bottom);
 extern void Scene_DrawNode(void *object);
-extern u64 OS_GetTick(void);
+
 extern void Ov000_TickMenuLoop(void);
 
 OverlayCallback Ov000_TickBootFadeIn(void) {

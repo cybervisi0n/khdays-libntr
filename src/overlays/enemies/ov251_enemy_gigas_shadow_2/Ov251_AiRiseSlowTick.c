@@ -2,7 +2,7 @@
 
 #include "game/engine.h"
 
-extern int FX_Div();
+
 extern int SetIndexedSlot();
 
 void Ov251_AiRiseSlowTick(int *s)

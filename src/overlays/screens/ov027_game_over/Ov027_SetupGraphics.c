@@ -24,14 +24,14 @@ static volatile u16 *const REG_BLDCNT = (volatile u16 *)0x04000050;
 static volatile u32 *const REG_DB_DISPCNT = (volatile u32 *)0x04001000;
 static volatile u16 *const REG_DB_BG1CNT = (volatile u16 *)0x0400100a;
 
-extern void GX_SetBankForLCDC(int nBanks);
+
 extern void MIi_CpuClearFast(u32 nValue, void *pDst, u32 nSize);
-extern void GX_DisableBankForLCDC(void);
-extern void GX_SetBankForTex(int nBank);
-extern void GX_SetBankForTexPltt(int nOffset);
-extern void GX_SetBankForBG(int nBank);
-extern void GX_SetBankForBGExtPltt(int nBank);
-extern void GX_SetGraphicsMode(int nMode, int nBgMode, int nBg0Mode);    /* GX_SetGraphicsMode */
+
+
+
+
+
+    /* GX_SetGraphicsMode */
 extern void NNS_GfdResetFrmTexVramState(void);
 extern void NNS_GfdInitFrmTexVramManager(int nA, int nB);
 extern void NNS_GfdResetFrmPlttVramState(void);
@@ -39,7 +39,7 @@ extern void NNS_GfdInitFrmPlttVramManager(int nA, int nB);
 extern void Ov002_SetDisplaySwap(int bTop);                          /* ov002: put the display on the top screen */
 extern void G2x_SetBlendAlpha_(volatile u16 *pReg, int nPlane1, int nPlane2, int nEva, int nEvb);
 extern void GXS_SetGraphicsMode(int nMode);
-extern void GX_SetBankForSubBG(int nBank);
+
 extern u8   data_0204c240;                                          /* session bits */
 
 void Ov027_SetupGraphics(void)

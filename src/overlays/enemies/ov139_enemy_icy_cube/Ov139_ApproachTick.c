@@ -11,8 +11,8 @@
 
 extern int Ov107_FindNearestObject(int actor, int *dist);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-extern void VEC_Subtract(void *a, void *b, void *d);
-extern int FX_Sqrt(int x);
+
+
 extern fx16 FX_Atan2(int x, int z);
 extern int Ov107_ActionResource_GetOffsetAndScale(void *part, VecFx32 *out);
 extern void ScaleVec3Fx12(int scale, void *v, void *d);

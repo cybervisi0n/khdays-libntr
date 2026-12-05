@@ -35,7 +35,7 @@ extern void VEC_Subtract(const VecFx32 *pA, const VecFx32 *pB,
 extern void VEC_MultAdd(int nFactor, const VecFx32 *pStep,
                         const VecFx32 *pFrom, VecFx32 *pOut);
 /* VEC_Normalize */
-extern int VEC_Normalize(const VecFx32 *pSrc, VecFx32 *pDst);
+
 
 void Ov022_MoveEffectTowardCamera(struct Actor *pActor)
 {

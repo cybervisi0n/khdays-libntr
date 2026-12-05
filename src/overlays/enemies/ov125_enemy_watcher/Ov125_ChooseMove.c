@@ -55,10 +55,10 @@ typedef struct {
 
 extern int Ov107_FindNearestObject(int obj, int *outDistSq);
 extern void SetIndexedSlot(int self, int slot, void (*cb)(void));
-extern int FX_Sqrt(int x);
+
 extern void Mtx33_LookAt(int *dst, const VecFx32 *a, const VecFx32 *b, const void *c);
 extern void Quat_FromMtx33(int *dst, const int *src);
-extern int FX_Div(int num, int den);
+
 extern void Vec3TransformViaTempMtx(VecFx32 *dst, const int *a, const void *b);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *src, int *dst);
 extern int RandNextScaled();

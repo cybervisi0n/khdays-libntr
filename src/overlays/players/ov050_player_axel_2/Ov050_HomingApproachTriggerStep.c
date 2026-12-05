@@ -8,9 +8,9 @@ struct bits1 { unsigned char b0 : 1; };
 
 extern void Ov022_ComputeShotStep(VecFx32 *out, void *a, int b, int c);
 extern void Ov022_ResolveShotHit(void *a, int b, VecFx32 *c, VecFx32 *d);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *c);
+
 extern void func_ov022_02091540(int a, int b);
-extern int VEC_Distance(int a, VecFx32 *b);
+
 extern void Ov022_MarshalStateByte9(void *a, int b);
 extern void Slot_Spawn(int a, int b, VecFx32 *c, int d);
 extern void Ov050_emitTripleSpreadShots(VecFx32 *a, VecFx32 *b);

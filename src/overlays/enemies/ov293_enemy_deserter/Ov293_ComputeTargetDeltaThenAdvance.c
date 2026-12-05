@@ -3,7 +3,7 @@
 #include "game/enemy_common.h"
 
 struct v3 { int x, y, z; };
-extern void VEC_Subtract(const void *a, const void *b, void *c);
+
 extern fx16 FX_Atan2(int a, int b);
 extern void SetIndexedSlot(void *node, int idx, void *value);
 extern void Ov293_CopyScaleVecCheckMagThenAdvance(void);

@@ -84,7 +84,7 @@ extern VecFx32 *func_ov022_020881f8(int nOwner);
 extern struct Actor *GetEntryField20ByIndex(int nOwner);
 extern void VEC_Subtract(VecFx32 *a, VecFx32 *b,
                          VecFx32 *pOut);
-extern int VEC_Mag(VecFx32 *pVec);
+
 
 static inline int FxMul(int nScale, int nValue)
 {

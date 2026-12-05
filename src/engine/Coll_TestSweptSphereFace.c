@@ -27,13 +27,13 @@ typedef struct CollCastState {
  CollisionPlane *pCachedPlane;
  s32 nRadius,nNearestHit;
 } CollCastState;
-extern void VEC_Add(const VecFx32*,const VecFx32*,VecFx32*);
+
 extern s64 FX_DivFx64c(s32,s32);
 extern void Vec3ScaleAddQ27(s32,const VecFx32*,const VecFx32*,VecFx32*);
 extern s32 VEC_DotProductFx16(const VecFx32*,const VecFx16*);
 extern s32 PickCloserAlongEdge(const VecFx32*,const VecFx32*,const VecFx32*,VecFx32*);
 extern s32 Coll_ComputeSphereRayOffset(const VecFx32*,const VecFx32*,const VecFx32*,s32,VecFx32*);
-extern s32 VEC_Mag(const VecFx32*);
+
 #define DOT_XZ(v,n) ((s32)(((s64)(v).x*(n).x+(s64)(v).z*(n).z+0x800)>>12))
 s32 Coll_TestSweptSphereFace(CollisionFace84 *face,CollCastState *inputQuery)
 {

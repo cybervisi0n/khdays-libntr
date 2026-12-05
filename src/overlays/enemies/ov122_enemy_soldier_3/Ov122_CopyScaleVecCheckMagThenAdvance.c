@@ -5,7 +5,7 @@
 struct w3 { int a, b, c; };
 struct b1 { unsigned char b : 1; };
 extern void ScaleVec3Fx12(int factor, void *src, void *dst);
-extern int VEC_Mag(void *v);
+
 extern void SetIndexedSlot();
 
 void Ov122_CopyScaleVecCheckMagThenAdvance(int this_) {

@@ -12,9 +12,9 @@ struct flags16 { unsigned short lo : 8; unsigned short hi : 8; };
 extern void Vec3TransformViaTempMtx(int *out, int *node, void *basis);
 extern int *List_First(int list);
 extern int *List_Next(int list);
-extern void VEC_Subtract(int *a, int *b, int *out);
-extern int VEC_Normalize(int *v, int *out);
-extern int VEC_DotProduct(int *a, int *b);
+
+
+
 extern int data_02042258;
 
 int Ov119_PickBestFacingTarget(int self, int p2, int p3, int p4) {

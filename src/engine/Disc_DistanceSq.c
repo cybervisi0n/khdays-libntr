@@ -16,11 +16,11 @@ typedef struct Disc {
     int filled;                         /* +0x34 */
 } Disc;
 
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern fx32 VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
-extern void VEC_MultAdd(fx32 a, const VecFx32 *v1, const VecFx32 *v2, VecFx32 *pDest);
-extern fx32 FX_Sqrt(fx32 x);
+
+
+
+
+
 extern fx64c FX_DivFx64c(fx32 numer, fx32 denom);     /* FX_DivFx64c */
 
 static inline fx32 FX_Mul(fx32 v1, fx32 v2)

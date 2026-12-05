@@ -5,7 +5,7 @@
  * and switch to action 7.
  *
  * Matched byte-exact 2026-07-23, first compile. One of three byte-identical siblings. */
-extern int FX_Div(int a, int b);
+
 extern void SetIndexedSlot(void *node, int idx, void *cb);
 
 void Ov277_SinkIntoGround(int *node) {

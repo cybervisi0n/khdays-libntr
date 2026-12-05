@@ -30,8 +30,8 @@ extern int Ov107_CollectSegmentOverlaps(int owner, Segment *seg, int *hits);
 extern int Ov107_InvokeHitCallback(int hit, int owner, int item, int kind, VecFx32 *push, int z);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const Cmd14 data_ov235_020d2518;
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
+
+
 
 static inline int RandRange(int lo, int hi)
 {

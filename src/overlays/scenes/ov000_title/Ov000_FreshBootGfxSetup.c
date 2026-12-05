@@ -18,14 +18,14 @@ extern void *NNSi_FndGetCurrentRootHeap(void);
 extern void  Ov000_PreloadLogoResources(void *heap);
 extern void  SetMasterBrightnessMain(int);
 extern void  SetMasterBrightnessSub(int);
-extern void  GX_SetBankForTex(int);
-extern void  GX_SetBankForTexPltt(int);
-extern void  GX_SetBankForBG(int);
-extern void  GX_SetBankForSubBG(int);
-extern void  GX_SetBankForSubOBJ(int);
+
+
+
+
+
 extern void  NNS_GfdInitFrmTexVramManager(int, int);
 extern void  NNS_GfdInitFrmPlttVramManager(int, int);
-extern void  GX_SetGraphicsMode(int, int, int);
+
 extern void  GXS_SetGraphicsMode(int);
 extern void  RegisterSeqAndInit(void *, u32, int, int);
 extern void  BindAnimTrack(void *, int, void *, int);

@@ -114,7 +114,7 @@ struct ActionParams {
 #define PARAM_FLAG_400 0x400
 #define FIRST_HIT_AGE 0x3000
 
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *pOut);
+
 extern u16 FX_Atan2Idx(int x, int z);
 extern int Ov022_SearchMatchingRow(void *pActor, int bEnabled, int *pMatchMask,
                                u8 *pAmount);

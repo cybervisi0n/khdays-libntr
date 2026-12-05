@@ -3,7 +3,7 @@
  * and obj->f10=obj->fc=FX_Atan2(dx,dz). Clear owner hw60 hi bit 0x80,
  * Ov107_PostTagUpdate(owner,0,0), and dispatch via SetIndexedSlot. */
 extern int Ov107_FindNearestObject(int owner, int a);
-extern void VEC_Subtract(void *a, void *b, void *c);
+
 extern short FX_Atan2(int a, int b);
 extern void Ov107_PostTagUpdate(int owner, int a, int b);
 extern void SetIndexedSlot(int self, int index, void *cb);

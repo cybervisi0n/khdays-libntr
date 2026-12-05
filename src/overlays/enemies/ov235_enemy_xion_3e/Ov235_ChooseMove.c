@@ -57,12 +57,12 @@
 #include "game/engine.h"
 
 extern int Ov107_FindNearestObject(int obj, int kind);
-extern void VEC_Subtract(const int *a, const int *b, int *dst);
+
 extern fx16 FX_Atan2(int x, int z);
-extern int VEC_Normalize(const int *v, int *unit);
+
 extern int func_02020400(int a, int b);
 extern void SetIndexedSlot(int self, int slot, void (*cb)(void));
-extern int VEC_DotProduct(const int *a, const int *b);
+
 extern int data_02041dc8[];
 extern int data_02042258[];
 extern int data_02042264[];

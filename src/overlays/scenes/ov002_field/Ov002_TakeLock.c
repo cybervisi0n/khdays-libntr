@@ -1,7 +1,7 @@
 /* Take the lock at +0x5dc for the given owner, if it is free: raise the held
  * flag at +0x5d8 and stamp the acquisition time at +0x5e0. A lock that is
  * already held is left alone and the caller is not told. */
-extern unsigned long long OS_GetTick(void);
+
 
 typedef struct {
     char pad0000[0x5d8];

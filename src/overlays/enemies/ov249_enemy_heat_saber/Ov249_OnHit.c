@@ -30,9 +30,9 @@ struct ActorHitEvent {
 struct ModePair { u8 a[2]; };
 struct ModeTable { struct ModePair pair; struct ModePair pair22; };
 
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
-extern int VEC_DotProduct(VecFx32 *a, VecFx32 *b);
+
+
+
 extern int Ov107_CalcHitDamage(char *actor, struct ActorHitEvent *hit);
 extern void Ov107_BuildAndSendUpdate(char *actor, int a, int id, void *at);
 extern short data_0203d210[];

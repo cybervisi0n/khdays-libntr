@@ -23,11 +23,11 @@ typedef struct Ov022Actor {
 
 extern const s16 data_0203d210[];
 
-extern int VEC_Distance(const VecFx32 *a, const VecFx32 *b);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Mag(const VecFx32 *vector);
-extern void VEC_Normalize(const VecFx32 *source, VecFx32 *destination);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
+
+
+
+
 
 void Ov022_ComputeApproachPoint(Ov022Actor *actor, const VecFx32 *targetPosition,
                           VecFx32 *result, int mode)

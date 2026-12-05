@@ -25,8 +25,8 @@ typedef struct RoomPoly {
     VecFx32 v[4];                       /* +0x50 */
 } RoomPoly;
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern void VEC_CrossProduct(const VecFx32 *a, const VecFx32 *b, VecFx32 *axb);
+
+
 extern fx32 VEC_DotProductFx16(const VecFx32 *a, const VecFx16 *b);
 extern void func_01ffcfd0(const VecFx32 *v, VecFx16 *n);                        /* normalise into fx16 */
 extern const VecFx16 data_020420d0;     /* the up axis */

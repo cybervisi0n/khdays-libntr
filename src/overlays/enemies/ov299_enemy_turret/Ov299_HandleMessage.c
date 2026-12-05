@@ -13,8 +13,8 @@ extern void Srt_SetTranslation(SrtTransform *transform, const VecFx32 *translati
 extern int Ov107_CreateNodeXformTask(int model, int parent, int kind, int zero,
                                      SrtTransform *transform);
 extern int *Ov107_GetActorManager(void);
-extern void VEC_Subtract(const void *a, const VecFx32 *b, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
+
 extern void Ov107_ForwardVisibleEvent(int owner, int effect);
 extern void Ov107_AiState_OnMessage(int owner, unsigned char *command, int arg);
 

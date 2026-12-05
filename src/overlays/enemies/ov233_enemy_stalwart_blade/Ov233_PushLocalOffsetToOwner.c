@@ -4,7 +4,7 @@
 
 #include "nitro/fx/fx.h"
 
-extern void VEC_Add(int *a, int *b, VecFx32 *out);
+
 extern void func_ov107_020c0b90(int owner, int a, VecFx32 v, int flag);
 extern void Ov107_BuildAndSendUpdate(int owner, int a, int b, VecFx32 *v);
 extern void SetIndexedSlot(int self, int index, void *cb);

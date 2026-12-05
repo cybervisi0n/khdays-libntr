@@ -12,7 +12,7 @@ struct b8 { unsigned f : 8; };
 
 extern void Ov219_startAnim(int actor, int anim);
 extern void Ov107_BuildAndSendUpdate(int actor, int a, int id, void *at);
-extern void VEC_Subtract(void *a, void *b, void *d);
+
 extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov219_AttackTick(int *node);

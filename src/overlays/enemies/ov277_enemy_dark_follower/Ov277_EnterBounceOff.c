@@ -8,8 +8,8 @@
 #include "game/engine.h"
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Mag(const VecFx32 *v);
+
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const VecFx32 data_02042270;
 extern const VecFx32 data_02042240;

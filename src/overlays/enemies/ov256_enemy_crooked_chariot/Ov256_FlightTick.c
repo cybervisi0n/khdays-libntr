@@ -19,8 +19,8 @@
 
 struct Flag17a { u8 b0 : 1; u8 b1 : 1; };
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
+
+
 extern fx16 FX_Atan2(int x, int y);
 extern void Ov256_RotateByActorHeading(VecFx32 *out, int *node, void *part);
 extern int Ov256_PickTarget(int *node);

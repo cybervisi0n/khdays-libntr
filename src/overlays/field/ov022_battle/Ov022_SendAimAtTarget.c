@@ -52,7 +52,7 @@ extern void func_ov022_020ad44c(VecFx32 *pOut, struct Actor *pActor,
                                 VecFx32 *pTo, int nHeight);
 extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB,
                          VecFx32 *pOut);
-extern int VEC_Normalize(VecFx32 *pOut, VecFx32 *pIn);
+
 extern void VEC_Add(VecFx32 *pA, VecFx32 *pB,
                     VecFx32 *pOut);
 extern void Ov022_SendAimMessage(void *pOwner, int nSlot,

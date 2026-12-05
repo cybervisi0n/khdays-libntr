@@ -7,7 +7,7 @@ extern void Ov008_InitLayoutMetrics(int *obj);
 extern void Camera_CommitMatrices(void *obj);
 extern void NNS_GfdGetFrmTexVramState(void *p);
 extern void GFXi_SaveStateTo(void *p);
-extern int OS_SPrintf(char *dst, const char *fmt, ...);
+
 extern void BindAnimTrack(void *seq, int b, void *track, int d);
 extern void NNS_G3dRenderObjSetCallBack(int a, int b, int c, int d, int e);
 extern void Ov008_Menu_LoadSceneText(int obj, int nCharacter, int c);

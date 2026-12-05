@@ -60,7 +60,7 @@ typedef union CollisionObjectView {
 } CollisionObjectView;
 
 extern u32 Mem_CompareBytes(const void *, const void *, int);
-extern void FX_DivAsync(s32 numerator, s32 denominator);
+
 extern s64 FX_GetDivResultFx64c(void);
 
 #define CollisionEdgePlane_Evaluate(edge, px, pz) \

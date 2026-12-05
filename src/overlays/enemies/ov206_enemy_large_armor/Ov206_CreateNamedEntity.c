@@ -5,7 +5,7 @@
 #include "game/enemy_id.h"
 
 extern int CallocInstance(int a);
-extern int OS_SPrintf(char *dst, const char *fmt, ...);
+
 extern void Ov107_AiState_Init(int a, int b);
 extern const char gOv206PackPathFmt[];
 extern void Ov206_Construct(int);

@@ -79,9 +79,9 @@ extern int Session_GetLocalPlayerIndex(void);                                   
 extern int Ov022_ActorSetState(struct Actor *pActor, int nState);              /* Ov022_ActorSetState */
 extern int Ov022_ValidateTargetRef(struct Actor *pActor);                           /* Ov022_ValidateTargetRef */
 extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);                      /* Ov022_GetTargetPos */
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
-extern int VEC_Mag(VecFx32 *pVec);
-extern void VEC_Normalize(VecFx32 *pSrc, VecFx32 *pDst);                        /* VEC_Normalize */
+
+
+                        /* VEC_Normalize */
 extern int FX_Atan2Idx(int y, int x);
 extern int Ov022_ClampAngleTowardTarget(struct Actor *pActor, u32 nAngle);               /* Ov022_ClampAngleTowardTarget */
 extern int Ov022_TestAnchorReachable(struct Actor *pActor);                           /* Ov022_TestAnchorReachable */

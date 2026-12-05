@@ -11,7 +11,7 @@
 #include "game/engine.h"
 
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
-extern void VEC_Add(const void *a, const VecFx32 *b, VecFx32 *d);
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov299_AiEnterProjectileFlight(int *node);
 extern const short data_0203d210[];

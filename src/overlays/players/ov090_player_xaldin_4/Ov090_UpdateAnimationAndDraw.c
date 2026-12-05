@@ -26,7 +26,7 @@ extern int Ov022_GetGlobal34(void);
 extern void Ov090_ReleaseIndexedHandles(char *self);
 extern void BindAnimTrack(char *anim, int track, char *bind, short group);       /* BindAnimTrack */
 extern void Anim_SetFrameWrapped(char *anim, int track, int frame);                     /* Anim_SetFrameWrapped */
-extern void GX_SendFifoWords(unsigned int cmd, const void *src, unsigned int words); /* GX_SendFifoWords */
+ /* GX_SendFifoWords */
 extern void NNS_G3dGlbFlush(void);                                                  /* submit the cached block */
 extern void MaterialColorScale_SetRgb555(unsigned int value);
 

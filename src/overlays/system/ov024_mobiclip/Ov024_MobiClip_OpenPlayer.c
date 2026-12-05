@@ -38,7 +38,7 @@ struct MobiClipOpenArgs {
 extern void *NNSi_FndGetCurrentRootHeap(void);
 extern void MI_CpuFill8(void *dst, int value, int size);
 extern void Font_LoadUTF16(void *dst, void *src);
-extern void GX_LoadBGPltt(const void *src, int offset, int size);
+
 extern void GXS_LoadBGPltt(const void *src, int offset, int size);
 extern void StoreGlobalArrayEntry(int slot, void *table);
 extern void Ov002_FormatEventScriptName(int index, char *out);

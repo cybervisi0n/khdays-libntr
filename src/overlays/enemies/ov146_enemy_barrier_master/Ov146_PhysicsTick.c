@@ -7,7 +7,7 @@
 
 typedef struct { u8 b0 : 1; } Bit0;
 
-extern int FX_Div(int num, int den);
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern const VecFx32 data_02041dc8;
 

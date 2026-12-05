@@ -15,7 +15,7 @@ typedef struct Box3 {
     fx32 extent[3];                     /* +0x30 */
 } Box3;
 
-extern fx32 FX_Div(fx32 numer, fx32 denom);          /* FX_Div */
+          /* FX_Div */
 extern fx64c FX_InvFx64c(fx32 v);                  /* FX_InvFx64c */
 
 /* FX_MulInline of the NitroSDK: rounded 20.12 product. */

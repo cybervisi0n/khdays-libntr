@@ -30,7 +30,7 @@ typedef struct CollCastState {
     s32 nNearestHit;
 } CollCastState;
 extern s32 Mem_CompareBytes(const void *left, const void *right, s32 count);
-extern void FX_DivAsync(s32 numerator, s32 denominator);
+
 extern s64 FX_GetDivResultFx64c(void);
 
 #pragma inline_max_size(1300)

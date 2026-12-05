@@ -33,13 +33,13 @@ typedef struct { int w[4]; } Quat;
 
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
 extern int Ov107_CollectSphereOverlaps(int owner, Sphere *sphere, int *hits);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, void *out);
 extern int Ov107_InvokeHitCallback(int hit, int owner, int item, int kind, VecFx32 *push, int z);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern int Ov107_FindNearestObject(int obj, int kind);
-extern int FX_Div(int a, int b);
+
 extern fx16 FX_Atan2(int y, int x);
 extern const Cmd4 data_ov236_020d6430[];
 extern const Cmd14 data_ov236_020d647e;

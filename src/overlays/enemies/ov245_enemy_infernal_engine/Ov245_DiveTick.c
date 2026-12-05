@@ -7,9 +7,9 @@
 #include "nitro/fx/fx.h"
 
 extern int Ov245_AnimGate(int actor);
-extern int FX_Div(int num, int den);
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Ov245_ResetMode(int actor);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov245_AiStep_FlagAndQueueAction2AfterGate(void);

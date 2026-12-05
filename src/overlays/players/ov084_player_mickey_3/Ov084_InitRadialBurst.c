@@ -55,7 +55,7 @@ extern const short data_0203d210[];
 
 extern void MTX_RotY33_(MtxFx33 *m, int nSin, int nCos);
 extern void MTX_MultVec33(VecFx32 *src, MtxFx33 *m, VecFx32 *dst);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *dst);
+
 extern void Ov084_BindFreeSlotAtPos(int slotPool, VecFx32 *position);
 extern int Session_GetLocalPlayerIndex(void);
 extern void Slot_Spawn(int slotId, int variant, VecFx32 *position,

@@ -4,8 +4,8 @@
  * self->f0->f2c*30/5, and dispatch via SetIndexedSlot. */
 extern int Ov107_FindNearestObject(int owner, int a);
 extern void SetIndexedSlot(int self, int index, void *cb);
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern void VEC_Normalize(void *a, void *b, int c);
+
+
 extern short FX_Atan2(int a, int b);
 extern void Ov143_stateAnimCallbackEffect(void);
 void Ov143_FaceTarget(int self) {

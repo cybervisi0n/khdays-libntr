@@ -5,7 +5,7 @@
 
 #include "nitro/fx/fx.h"
 
-extern int FX_Div(int x, int k);
+
 
 void Ov025_MenuCursor_UpdateShadowProj(int obj) {
     VecFx32 proj;

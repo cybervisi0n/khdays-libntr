@@ -12,8 +12,8 @@
 struct Ov260Parts { char pad[0x430]; int parts[2]; };
 struct flags16 { unsigned short lo : 8; unsigned short hi : 8; };
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
+
+
 
 int Ov260_PickMove(int *node)
 {

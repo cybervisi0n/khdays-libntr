@@ -12,12 +12,12 @@ struct hw60 { unsigned short lo : 8, hi : 8; };
 
 extern int Ov145_ChargeRange(int *state, int flag);
 extern void ScaleVec3Fx12(int scale, void *v, void *d);
-extern void VEC_Add(void *a, void *b, void *d);
+
 extern int *List_First(int list);
 extern int *List_Next(int list);
-extern void VEC_Subtract(void *a, void *b, void *d);
-extern int VEC_Normalize(void *a, void *d);
-extern int VEC_DotProduct(void *a, void *b);
+
+
+
 extern int Ov145_HasLineOfSight(int *state, VecFx32 target, int margin);
 extern u64 *GetEntryField20ByIndex(int index);
 extern short data_0203d210[];

@@ -23,7 +23,7 @@ extern void LoadOverlaySync(int processor, int overlayId);
 extern void Ov012_ConfigureOpeningDisplay(void);
 extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern void Font_LoadUTF16(void *dst, const void *path);
-extern void GX_LoadBGPltt(const void *src, int offset, int size);
+
 extern void GXS_LoadBGPltt(const void *src, int offset, int size);
 extern void *Msg_OpenContainerAndReadHeader(const void *path, int heapId);
 extern void *Archive_LoadFile(u32 archiveEntry, int heapId);

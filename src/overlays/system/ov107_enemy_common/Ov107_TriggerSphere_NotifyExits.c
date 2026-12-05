@@ -18,8 +18,8 @@ typedef struct {
 extern char **List_First(void *listHead);
 extern char **List_Next(void *listHead);
 extern int Ov107_FindNearestObject(void *node, int *out);
-extern void VEC_Subtract(int *a, int *b, int *out);
-extern fx32 VEC_Mag(const int *v);
+
+
 
 void Ov107_TriggerSphere_NotifyExits(char *self) {
     char *base = *(char **)self;

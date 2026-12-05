@@ -70,8 +70,8 @@ extern int Ov212_CheckState6c(int *ctx, int a);
 extern int Ov212_IsField21aBelowField218Div10(int *ctx);
 extern int Ov212_IsState6cActive(int *ctx, int a);
 extern void Ov212_SetMode70(int *ctx, int a);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *dst);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *unit);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *src, VecFx32 *dst);
 extern int Collision_CastRay(int a, const VecFx32 *b, const VecFx32 *c);
 extern int Collision_CastSphereEx(int a, const VecFx32 *b, const VecFx32 *c, int d, int e);

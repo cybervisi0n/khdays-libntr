@@ -1,7 +1,7 @@
 /* Ov024_MobiClip_CursorWaitAsync -- MobiClip: settle a pending async read on a bitstream cursor.
  * The in-flight flag is at +0x10; when set, wait on the source's FS request. The flag is
  * cleared either way. */
-extern void FS_WaitAsync(int *file);
+
 
 void Ov024_MobiClip_CursorWaitAsync(int cur) {
     if (*(unsigned char *)(cur + 0x10) == 1) {

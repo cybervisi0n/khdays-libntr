@@ -10,8 +10,8 @@
 typedef struct { int x, y, z, w; } Quat;
 typedef struct { unsigned f : 8; } B8;
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
+
+
 extern void Quat_FromTwoVectors(Quat *out, const VecFx32 *from, const VecFx32 *to);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov260_HelperFlightTick(void);

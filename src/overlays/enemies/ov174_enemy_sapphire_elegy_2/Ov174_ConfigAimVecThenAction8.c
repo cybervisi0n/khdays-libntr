@@ -3,8 +3,8 @@
 
 #include "game/enemy_common.h"
 
-extern void VEC_Subtract(void *a, void *b, void *out);
-extern int VEC_Normalize(void *dst, void *src);
+
+
 extern void ScaleVec3Fx12(int scale, void *src, void *dst);
 extern void Ov107_BuildAndSendUpdate(int a, int b, int c, int d);
 extern void SetIndexedSlot(void *node, int idx, void *cb);

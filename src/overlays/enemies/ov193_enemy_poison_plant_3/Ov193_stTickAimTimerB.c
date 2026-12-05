@@ -6,7 +6,7 @@
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
 extern int Ov193_FindTarget(void *obj, int flag);
-extern void VEC_Subtract(void *a, void *b, void *out);
+
 extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(void *obj, int idx, void *value);
 extern void Ov193_stRandDelayInRange(void);

@@ -29,16 +29,16 @@ extern void ScaleVec3Fx12(int scale, Vec3 *v, Vec3 *d);
 extern fx16 FX_Atan2(int x, int z);
 extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
 extern void MTX_MultVec33(Vec3 *v, Mtx33 *m, Vec3 *d);
-extern void VEC_Add(Vec3 *a, Vec3 *b, Vec3 *d);
+
 extern int Ov107_CollectCapsuleOverlaps(int owner, Box *box, int *out);
-extern void VEC_Subtract(void *a, void *b, Vec3 *d);
-extern int VEC_Normalize(Vec3 *v, Vec3 *d);
+
+
 extern int Ov107_InvokeHitCallback(int hit, int a, int b, int kind, Vec3 *push, int z);
 extern void func_ov107_020c0b90(int owner, int mode, Vec3 at, int flag);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, int at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern struct CollisionResult *Collision_CastSphereEx(int collision, Vec3 *origin, Vec3 *dir, int radius, void *ignore);
-extern int VEC_Mag(Vec3 *v);
+
 extern const short data_0203d210[];
 extern const Vec3 data_02042270;
 extern const Vec3 data_02042264;

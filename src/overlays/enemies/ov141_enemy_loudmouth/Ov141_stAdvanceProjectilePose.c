@@ -7,7 +7,7 @@
 struct b1 { unsigned char b : 1; };
 extern int Ov107_ActionResource_GetOffsetAndScale(void *obj, int *vec);
 extern void ScaleVec3Fx12(int scale, void *v, void *out);
-extern void VEC_Add(void *a, void *b, void *out);
+
 extern void SetIndexedSlot(void *obj, int idx, void *value);
 
 void Ov141_stAdvanceProjectilePose(char *obj) {

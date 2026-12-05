@@ -122,16 +122,16 @@ extern short data_0203d210[];               /* kFxSinCosTable: sin, cos pairs */
 
 extern int Session_GetLocalPlayerIndex(void);                                                 /* Session_GetLocalPlayerIndex */
 extern VecFx32 *Ov002_GetElementVelocity(void *pElement);                        /* Ov002_GetElementVelocity */
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 extern void Actor_SetVecAndSyncChild(struct Node *pNode, VecFx32 *pVec);              /* Actor_SetVecAndSyncChild */
 extern int Ov022_ActorSetState(struct Actor *pActor, int nState);               /* Ov022_ActorSetState */
 extern int Ov022_TryPendingAction(struct Actor *pActor, int nArg);                 /* Ov022_TryPendingAction */
 extern int func_ov022_020882f8(void);                                           /* GetActiveField34 */
 extern VecFx32 *func_ov022_020881f8(int nIndex);                            /* GetEntryPtr48cOrDefault */
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
-extern int VEC_Mag(VecFx32 *pVec);
-extern int VEC_DotProduct(VecFx32 *pA, VecFx32 *pB);
-extern int VEC_Normalize(VecFx32 *pSrc, VecFx32 *pDst);                 /* VEC_Normalize */
+
+
+
+                 /* VEC_Normalize */
 extern void ScaleVec3Fx12(int nScale, VecFx32 *pSrc, VecFx32 *pDst);    /* ScaleVec3Fx12 */
 
 int Ov022_StepAnchorReadyState(struct Actor *pActor)

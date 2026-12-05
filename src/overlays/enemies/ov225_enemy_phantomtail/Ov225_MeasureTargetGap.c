@@ -2,8 +2,8 @@
  * radii, stores the heading (+0x58) and direction. */
 
 extern int Ov107_FindNearestObject();
-extern int VEC_Subtract();
-extern int VEC_Normalize();
+
+
 extern short FX_Atan2();
 
 struct s3 {

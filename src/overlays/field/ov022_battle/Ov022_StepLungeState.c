@@ -93,9 +93,9 @@ extern int Session_GetLocalPlayerIndex(void);                                   
 extern int func_ov022_0209d7a4(struct Actor *pActor);                           /* Ov022_IsAnimPastEntry */
 extern int Slot_EvalPackedParam(int nId, int nRule);                                   /* Slot_EvalPackedParam */
 extern int GetFrameRateMode(void);                                                 /* 0: 30 fps, 1: 20 fps, 2: 60 fps */
-extern int FX_Div(int nNum, int nDen);
+
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc, VecFx32 *pDst);          /* ScaleVec3Fx12 */
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 extern int Ov022_ActorSetState(struct Actor *pActor, int nState);              /* Ov022_ActorSetState */
 
 int Ov022_StepLungeState(struct Actor *pActor)

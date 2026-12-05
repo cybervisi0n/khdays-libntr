@@ -10,10 +10,10 @@
 typedef struct { int x, y, z, w; } Quat;
 typedef struct { u8 b0 : 1; } Bit0;
 
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
 extern void Quat_FromTwoVectors(Quat *out, const VecFx32 *from, const VecFx32 *to);
 extern void Srt_SetRotationQuat(void *srt, const Quat *rot);
-extern int FX_Div(int num, int den);
+
 extern const VecFx32 data_02042258;
 extern const VecFx32 data_02041dc8;
 

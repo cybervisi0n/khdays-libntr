@@ -6,10 +6,10 @@
 
 extern void *Ov107_FindNearestObject(void *obj, int a);
 extern void SetIndexedSlot(void *node, int idx, void *value);
-extern void VEC_Subtract(void *a, void *b, void *out);
-extern int VEC_Normalize(void *v, void *v2);
+
+
 extern fx16 FX_Atan2(int a, int b);
-extern int VEC_DotProduct(void *a, void *b);
+
 extern void ScaleVec3Fx12(int scale, void *vec, void *out);
 extern void Ov161_AiStep_QueueAction9OnFlag48Clear(void);
 

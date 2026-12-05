@@ -7,7 +7,7 @@ typedef struct { int m[9]; } Mtx33;
 
 extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
 extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern fx16 FX_Atan2(int x, int z);
 extern const short data_0203d210[];

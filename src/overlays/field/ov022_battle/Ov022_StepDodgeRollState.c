@@ -133,7 +133,7 @@ extern int Session_GetLocalPlayerIndex(void);                                   
 extern int Ov022_ActorSetState(struct Actor *pActor, int nState);              /* Ov022_ActorSetState */
 extern void Ov022_StepAnchorDelta(struct Actor *pActor, VecFx32 *pOut);           /* Ov022_StepAnchorDelta */
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc, VecFx32 *pDst);          /* ScaleVec3Fx12 */
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 extern int Slot_EvalPackedParam(int nId, int nRule);                                   /* Slot_EvalPackedParam */
 extern void Ov022_FillEffectBlocks(struct Actor *pActor, VecFx32 *pAt, struct EffectPlace *pPlace,
                                 struct EffectRequest *pRequest);                /* Ov022_FillEffectBlocks */

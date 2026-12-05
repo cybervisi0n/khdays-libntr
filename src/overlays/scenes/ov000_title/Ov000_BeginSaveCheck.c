@@ -4,7 +4,7 @@
  * the current tick (@+0x4ae4) and moves to phase 8 (@+0x4ad0). */
 extern char *data_ov000_0205ac24;
 extern int  Ov000_PollSaveCheck(void);
-extern unsigned long long OS_GetTick(void);
+
 void Ov000_BeginSaveCheck(void) {
     if (*(int *)(data_ov000_0205ac24 + 0x4b08) < 3) {
         int r = Ov000_PollSaveCheck();

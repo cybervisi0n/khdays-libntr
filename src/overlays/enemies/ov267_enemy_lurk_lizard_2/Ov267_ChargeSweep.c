@@ -9,8 +9,8 @@
 
 typedef struct { VecFx32 v; int r; } Sphere;
 
-extern int VEC_Subtract(void *a, void *b, void *out);
-extern int VEC_Normalize(void *in, void *out);
+
+
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
 extern int Ov107_CollectSphereOverlaps(int owner, Sphere *sphere, int *results);
 extern int Ov107_InvokeHitCallback(int ent, int owner, int aux, int mode, VecFx32 *dir, int flag);

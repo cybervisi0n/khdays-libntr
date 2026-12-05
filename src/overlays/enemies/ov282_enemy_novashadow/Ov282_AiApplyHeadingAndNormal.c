@@ -10,8 +10,8 @@ struct S { struct T t; char pad[0x28 - 16]; unsigned char flag; };
 extern void Quat_FromTwoVectors(void *dst, void *axis, int src);
 extern void Quat_Multiply(void *a, void *b, void *c);
 extern int Srt_SetRotationQuat(struct S *dst, struct S *src);
-extern int VEC_Mag(const VecFx32 *v);
-extern int VEC_Normalize(const VecFx32 *source, VecFx32 *destination);
+
+
 extern void ScaleVec3Fx12(int factor, int *src, int *dst);
 extern void INITi_CpuClear32_0x01ff86fc(int value, void *dst, int size);
 extern int data_02042264[3];

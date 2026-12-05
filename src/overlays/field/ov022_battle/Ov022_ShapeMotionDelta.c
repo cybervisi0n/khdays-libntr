@@ -119,14 +119,14 @@ extern short data_0203d210[];               /* kFxSinCosTable: sin, cos pairs */
 
 extern int Ov022_ValidateTargetRef(struct Actor *pActor);                           /* Ov022_ValidateTargetRef */
 extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);                      /* Ov022_GetTargetPos */
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
-extern int VEC_Mag(VecFx32 *pVec);
-extern void VEC_Normalize(VecFx32 *pSrc, VecFx32 *pDst);                        /* VEC_Normalize */
+
+
+                        /* VEC_Normalize */
 extern int FX_Atan2Idx(int y, int x);
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc, VecFx32 *pDst);          /* ScaleVec3Fx12 */
 extern void MTX_RotY33_(MtxFx33 *pMtx, int nSin, int nCos);                   /* MTX_RotY33_ */
 extern void MTX_MultVec33(VecFx32 *pVec, MtxFx33 *pMtx, VecFx32 *pOut);         /* MTX_MultVec33 */
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 
 static inline int FxMul(int nValue, int nScale)
 {

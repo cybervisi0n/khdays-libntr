@@ -92,12 +92,12 @@ extern int Ov022_ActorSetState(struct Actor *pActor, int nState);              /
 extern int Ov022_TryPendingAction(struct Actor *pActor, int bEnabled);            /* Ov022_TryPendingAction */
 extern int Ov022_GetGlobal34(void);                                           /* Ov022_GetGlobal34 */
 extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);                      /* Ov022_GetTargetPos */
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
-extern int VEC_Mag(VecFx32 *pVec);
+
+
 extern int FX_Atan2Idx(int y, int x);
 extern int Ov022_ClampAngleTowardTarget(struct Actor *pActor, u32 nAngle);               /* Ov022_ClampAngleTowardTarget */
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc, VecFx32 *pDst);          /* ScaleVec3Fx12 */
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 
 int Ov022_StepRushState(struct Actor *pActor)
 {

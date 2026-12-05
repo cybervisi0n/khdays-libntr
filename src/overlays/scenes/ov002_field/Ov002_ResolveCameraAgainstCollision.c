@@ -6,13 +6,13 @@ extern void *NNSi_FndGetCurrentRootHeap(void);
 extern int Ov022_GetEntryField66(int nPlayer);
 extern int Ov002_GetSlotTableByte(int nWorldId);
 extern int Ov002_GetPeerRecordValue(int nSlot);
-extern int VEC_Distance(const VecFx32 *a, const VecFx32 *b);
-extern void VEC_Normalize(const VecFx32 *v, VecFx32 *out);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
+
+
 extern void VEC_MultAdd(int k, const VecFx32 *a, const VecFx32 *b,
                         VecFx32 *out);
-extern int VEC_Mag(const VecFx32 *v);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
+
 extern int Ov002_CastRayAlongMotion(VecFx32 *pStart, VecFx32 *pMotion,
                                VecFx32 *pHitPos, VecFx32 *pOutNormal,
                                void *pExclude);

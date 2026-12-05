@@ -70,7 +70,7 @@ extern short data_0203d210[];
 
 extern int Session_GetLocalPlayerIndex(void);
 extern int Ov022_HeadingFromHeldDpad(struct Actor *pActor);
-extern void VEC_Normalize(const VecFx32 *pIn, VecFx32 *pOut);
+
 extern int Ov002_RunShutdownHook(void);
 extern int func_ov022_02095450(u8 *pBlk);
 extern int Ov022_IsState9Or6WithFlag200(u8 *pBlk);
@@ -78,8 +78,8 @@ extern int func_ov022_02083f0c(void);
 extern int Ov002_IsObjectFlag2000Set(int nSlot);
 extern struct Surface *Actor_GetRecord(struct CollBlock *pBlk, u32 nIndex);
 extern void VecFx32FromVecS16(int nHandle, short *pTri, VecFx32 *pOut);
-extern int VEC_DotProduct(const VecFx32 *pA, const VecFx32 *pB);
-extern unsigned long long OS_GetTick(void);
+
+
 extern int Ov002_GetSlotTableByte(int nSlot);
 extern void func_ov022_020ad2e4(struct Actor *pActor, int nMode);
 extern void Ov013_SpawnAtOrientedOffset(struct Actor *pActor, VecFx32 *pNormal);

@@ -16,8 +16,8 @@ extern void Vec3TransformViaTempMtx(VecFx32 *out, void *q, const VecFx32 *in);
 extern int Ov260_AttackHitTest(int *state, void *sphere, void *cyl);
 extern void *Collision_CastRay(void *collision, VecFx32 *origin, VecFx32 *direction);
 extern void ScaleVec3Fixed27(int plane, VecFx32 *in, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
+
 extern void *Collision_CastSphereEx(void *collision, VecFx32 *origin, VecFx32 *dir, int radius, void *ignore);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern void Ov260_PlaySound(int owner, int mode, int arg);

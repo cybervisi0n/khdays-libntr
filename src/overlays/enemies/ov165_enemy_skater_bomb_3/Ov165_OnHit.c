@@ -30,8 +30,8 @@ struct HitMsg {
 
 extern int Ov107_CalcHitDamage(char *actor, struct HitMsg *msg);
 extern void Ov107_BuildAndSendUpdate(char *actor, int id, u16 mode, int param);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *out);
+
+
 
 int Ov165_OnHit(char *actor, int source, struct HitMsg *msg)
 {

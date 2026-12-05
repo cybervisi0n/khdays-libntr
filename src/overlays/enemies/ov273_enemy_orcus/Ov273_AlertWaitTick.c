@@ -11,8 +11,8 @@
 struct m4 { int w[4]; };
 struct S213 { char pad[0x28]; struct m4 lo; struct m4 hi; };
 extern int  Ov107_FindNearestObject(int obj, int flag);
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern int  VEC_Normalize(void *v, void *out);
+
+
 extern fx16  FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern void Ov273_AiQueue2OnAnimEnd(void);

@@ -11,7 +11,7 @@ typedef struct {
 } Ctx;
 
 extern Actor *Ov107_FindNearestObject(Actor *self, int *pDistSq);
-extern int FX_Sqrt(int x);
+
 extern void SetIndexedSlot(Ctx *ctx, int tag, int c);
 
 void Ov203_ReactWhenTargetInReach(Ctx *ctx) {

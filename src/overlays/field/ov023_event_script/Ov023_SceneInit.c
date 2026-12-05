@@ -54,7 +54,7 @@ typedef struct Ov023SceneRoot {
 extern Ov023Scene *NNSi_FndGetCurrentRootHeap(void);
 extern void  MI_CpuFill8(void *pDst, int nValue, unsigned int nSize);
 extern void  StoreGlobalArrayEntry(int nSlot, const void *pTable);          /* register a global table */
-extern int OS_SPrintf(char *dst, const char *fmt, ...);
+
 extern int   LoadGlobalU16At0(void);                                   /* the global mode halfword */
 extern void  Ov023_SetupMainBackgrounds(void);                             /* Ov023_LoadBackgrounds */
 extern void  Ov023_SetupSubBackgrounds(void);
@@ -66,8 +66,8 @@ extern void  Obj_SetWord8(void *pCamera, int nMode);
 extern void  Obj_SetWord4(void *pCamera, int nArg);
 extern void  RegisterNamedTask(int nPriority, const char *pName, void (*pfn)(void)); /* register a named task */
 extern void  NNS_GfdSetFrmTexVramState(void *pMatrices);
-extern void  GX_SetBankForTexPltt(int nOffset);
-extern void  GX_SetBankForOBJ(int nBank);
+
+
 extern void  NNS_GfdResetFrmPlttVramState(void);
 extern void  NNS_GfdInitFrmPlttVramManager(int nA, int nB);
 extern void  Ov023_CreateHintSprites(void);                             /* bring the sprite objects up */

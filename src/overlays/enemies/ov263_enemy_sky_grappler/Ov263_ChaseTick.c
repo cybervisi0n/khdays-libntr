@@ -16,9 +16,9 @@ extern void Srt_SetRotationQuat(void *pose, void *q);
 extern void Ov263_AcquireTarget(int *node);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern int Ov263_ProbeGround(int *node, VecFx32 *dir, int direct);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
+
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern const VecFx32 data_02042264;
 extern const VecFx32 data_ov263_020d3698;

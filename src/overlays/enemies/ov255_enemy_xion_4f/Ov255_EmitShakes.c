@@ -10,10 +10,10 @@
 struct Shake { int offset; int strength; char pad08[0x10]; int handle; char pad1c[0x10]; VecFx32 at; };
 struct ShakeSet { char pad[0x8c]; int count; struct Shake *items; };
 
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
+
 extern long long func_02020400(int num, int den);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const void *a, const void *b, void *out);
+
 
 void Ov255_EmitShakes(int *node)
 {

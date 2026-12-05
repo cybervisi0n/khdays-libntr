@@ -23,8 +23,8 @@
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
 
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *unit);
-extern void VEC_CrossProduct(const VecFx32 *a, const VecFx32 *b, VecFx32 *dst);
+
+
 extern void ScaleVec3Fx12(int t, const VecFx32 *a, VecFx32 *b);
 extern void SetIndexedSlot(int *self, int action, void *cb);
 extern VecFx32 data_02042264;

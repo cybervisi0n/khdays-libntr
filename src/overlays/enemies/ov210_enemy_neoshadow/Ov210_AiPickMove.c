@@ -27,7 +27,7 @@
 
 extern int Ov107_FindNearestObject(int obj, int *outDistSq);
 extern void SetIndexedSlot(int self, int slot, void (*cb)(void));
-extern int FX_Sqrt(int x);
+
 extern int RandNextScaled();
 
 void Ov210_AiPickMove(int self) {

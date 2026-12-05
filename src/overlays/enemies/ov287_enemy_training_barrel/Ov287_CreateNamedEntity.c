@@ -6,7 +6,7 @@
 #include "game/enemy_id.h"
 
 extern int gOv287PackPathFmt;
-extern int OS_SPrintf(char *dst, const char *fmt, ...);
+
 extern void *CallocInstance(int size);
 extern void Ov107_AiState_Init(void *obj, int arg);
 extern void Ov287_Actor_InitClassAndSpawnParts(void *obj);

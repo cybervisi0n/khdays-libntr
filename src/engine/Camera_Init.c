@@ -23,7 +23,7 @@ typedef struct {
 
 extern void CamAnim_Release(unsigned int *dst, unsigned int a, unsigned int b, unsigned int c);
 extern void Projection_LoadDefaults(unsigned int *proj);   /* Projection_LoadDefaults */
-extern int  FX_Mul(int a, int b);          /* FX_Mul */
+          /* FX_Mul */
 extern VecFx32 data_02041dc8;                      /* kVecZero */
 extern short   data_0203d210[];                    /* angle sin/cos table, 4 bytes/entry */
 

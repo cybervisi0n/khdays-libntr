@@ -20,9 +20,9 @@
 
 #include "nitro/fx/fx.h"
 
-extern void VEC_Subtract(void *a, void *b, void *d);
+
 extern int Ov197_BuildHeadingRotation(int *self, VecFx32 v, int flag);
-extern int VEC_Normalize(void *a, void *d);
+
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 void Ov197_FaceTargetCheckReach(int self) {

@@ -12,7 +12,7 @@ typedef struct { int m[9]; } Mtx33;
 extern void BindAnimTrack(void *animation, int track, void *table, short mode);   /* BindAnimTrack */
 extern void Anim_SetFrameWrapped(void *animation, int track, int frame);                /* Anim_SetFrameWrapped */
 extern void func_ov022_020ad44c(VecFx32 *out, char *self);
-extern void VEC_MultAdd(int scale, const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void MTX_Identity33_(Mtx33 *m);
 extern void MTX_RotY33_(Mtx33 *m, int s, int c);
 extern void MTX_RotZ33_(Mtx33 *m, int s, int c);

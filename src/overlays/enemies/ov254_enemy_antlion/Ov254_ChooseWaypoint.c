@@ -7,8 +7,8 @@
 #include "game/engine.h"
 
 extern VecFx32 *List_First(void *list);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Mag(const VecFx32 *v);
+
+
 extern fx16 FX_Atan2(int x, int z);
 
 int Ov254_ChooseWaypoint(int *state, int nearest, int *outHeading)

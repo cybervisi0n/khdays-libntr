@@ -72,8 +72,8 @@ extern struct Ov125Cmd data_ov126_020d4038;
 extern struct Ov125Cmd data_ov126_020d4054;
 
 extern int Ov107_CollectSegmentOverlaps(struct Ov125Item *item, struct Ov125Query *query, int *results);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *src, VecFx32 *dst);
 extern int Ov107_InvokeHitCallback(int ent, struct Ov125Actor *actor, struct Ov125Item *item, int mode, void *dir, int flag);
 extern struct Ov125Actor *Ov107_FindEntityHitBySegment(struct Ov125Actor *actor, struct Ov125Query *query, void **out);

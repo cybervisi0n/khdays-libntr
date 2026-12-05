@@ -16,7 +16,7 @@ typedef struct { void *a; void *b; void *c; int d; } CollisionHit;
 extern void Ov107_PostTagUpdate(int actor, int pose, int loop);
 extern void Ov107_StartAnim(int part, int motion, int mode);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
+
 extern CollisionHit *Collision_CastSphereEx(void *collision, VecFx32 *origin, VecFx32 *dir, int radius, void *ignore);
 extern u8 Ov252_TurnSide(int *state, VecFx32 to);
 extern int Ov252_CheckTarget(int *node, VecFx32 *to, int b);

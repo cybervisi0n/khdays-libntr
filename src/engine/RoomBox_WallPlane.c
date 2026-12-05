@@ -40,7 +40,7 @@ typedef struct RoomPlane {
 
 extern const short data_0203d210[];     /* FX_SinCosTable_ */
 extern void MTX_Rot22_(MtxFx22 *m, fx32 sinVal, fx32 cosVal);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
+
 extern void func_01ffcfd0(const VecFx32 *v, VecFx16 *n);   /* normalise into fx16 */
 extern fx32 VEC_DotProductFx16(const VecFx32 *a, const VecFx16 *b);
 

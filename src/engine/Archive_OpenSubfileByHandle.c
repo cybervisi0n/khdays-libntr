@@ -9,7 +9,7 @@ typedef struct FSArchive FSArchive;
 typedef struct FSFile FSFile;
 typedef struct FSFileID FSFileID;
 
-extern BOOL FS_OpenFileDirect(FSFile *file, FSArchive *archive, u32 image_top, u32 image_bot, FSFileID *id);
+
 
 BOOL Archive_OpenSubfileByHandle(FSFile *file, u32 id)
 {

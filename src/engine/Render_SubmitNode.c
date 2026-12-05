@@ -5,7 +5,7 @@
  * (re)link it into the 0x64 or 0x84 list by that bit. */
 extern int gEntityMgr;
 extern int Collision_ProbeGround(void *cont, int p3, void *out);
-extern void VEC_Add(void *a, void *b, void *c);
+
 extern void ModelObj_Place(void *cont, void *field, void *vec);
 extern int CollModel_GetEntryField14(void *cont, int p3);
 extern void RenderList_PushEarly(int index, void *obj);

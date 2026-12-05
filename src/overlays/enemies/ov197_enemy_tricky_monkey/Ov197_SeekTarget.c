@@ -63,8 +63,8 @@ struct Hw60 {
 
 extern const VecFx32 data_02041dc8;
 extern int Ov107_CollectSphereOverlaps(struct Obj *owner, ActorSphere *position, struct Obj **results);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *out);
-extern void VEC_Normalize(VecFx32 *a, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *a, VecFx32 *out);
 extern int Ov107_InvokeHitCallback(struct Obj *candidate, struct Obj *owner,
                               struct AuxData *aux, int mode, VecFx32 *direction, int zero);
@@ -77,7 +77,7 @@ extern int Ov107_AiState_ApplyHit(struct Obj *target, int value, struct HitComma
 extern void *Collision_CastRay(void *collision, VecFx32 *position, VecFx32 *direction);
 extern struct CollisionResult *Collision_CastSphereEx(void *collision, VecFx32 *position,
                                              VecFx32 *direction, int radius, void *ignore);
-extern int VEC_Mag(VecFx32 *vector);
+
 
 void Ov197_SeekTarget(struct Node *node)
 {

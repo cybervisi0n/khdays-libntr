@@ -14,7 +14,7 @@ typedef struct { int m[9]; } Mtx33;
 
 extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
 extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
-extern int FX_Div(int num, int den);
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern void Ov254_KnockbackAtFeet(int actor, int side);
 extern void Ov254_ForwardToAiIfReady_8(int helper);

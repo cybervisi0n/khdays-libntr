@@ -70,14 +70,14 @@ extern const s16 data_0203d210[];
 
 extern Ov022SelectorContext *NNSi_FndGetCurrentRootHeap(void);
 extern VecFx32 *func_ov022_020881f8(int index);
-extern int VEC_Distance(const VecFx32 *a, const VecFx32 *b);
+
 extern int Ov022_TestLineOfSight(int index, const VecFx32 *position);
 extern Ov022TypeTwoTarget *Ov002_TriggerEntryActive(void *entry);
 extern int Ov002_TriggerEntrySecondary(void *entry);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Mag(const VecFx32 *vector);
-extern void VEC_Normalize(const VecFx32 *source, VecFx32 *destination);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
+
+
+
 extern void func_ov022_020ad44c(VecFx32 *out, Ov022Candidate *candidate);
 extern void Ov022_SetSelectionEnabled(int enabled);
 

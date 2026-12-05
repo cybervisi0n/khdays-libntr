@@ -79,11 +79,11 @@ typedef enum {
     GX_BLEND_PLANEMASK_BD = 0x20
 } GXBlendPlaneMask;
 
-extern void GX_SetBankForTex(int nBank);
-extern void GX_SetBankForTexPltt(int nOffset);
-extern void GX_SetBankForBG(int nBank);
-extern void GX_SetBankForOBJ(int nBank);
-extern void GX_SetGraphicsMode(int nDisplayMode, int nBgMode, int bUse3d);
+
+
+
+
+
 extern void NNS_GfdResetFrmTexVramState(void);
 extern void NNS_GfdInitFrmTexVramManager(int nMode, int bEnable);
 extern void NNS_GfdResetFrmPlttVramState(void);

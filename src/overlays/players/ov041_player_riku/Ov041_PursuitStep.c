@@ -22,12 +22,12 @@ typedef struct { unsigned char b0 : 1, b1 : 1; } Flags;
 
 extern int Ov022_ValidateTargetRef(char *self);
 extern VecFx32 *func_ov022_020ad0c0(char *self);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Mag(const VecFx32 *v);
-extern void VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
+
 extern int FX_Atan2Idx(int y, int x);
 extern int Ov022_StepAnchorDelta(char *self, void *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Ov041_FireTimedBurst(char *self);
 extern int Ov022_IsState9Or6WithFlag200(char *chan);
 extern void func_ov022_020acf14(char *self, int a);

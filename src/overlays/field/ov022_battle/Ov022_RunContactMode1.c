@@ -127,9 +127,9 @@ extern short data_0203d210[];            /* sin, cos pairs by angle >> 4 */
 extern int Ov022_IsIndexedRecordBit0Set(struct Actor *pActor, int nSide);      /* side record armed */
 extern void Ov022_GetSlotPos(struct Actor *pActor, int nSlot, VecFx32 *pOut);   /* Ov022_GetSlotPos */
 extern void MTX_RotY33_(MtxFx33 *pMtx, int nSin, int nCos);
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 extern void MTX_MultVec33(VecFx32 *pVec, MtxFx33 *pMtx, VecFx32 *pOut);
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 extern int Ov022_SearchMatchingRow(struct Actor *pActor, int bFull, int *pMatchMask,
                                u8 *pAmount);                   /* Ov022_SearchMatchingRow */
 extern int Ov022_ComputeStrengthDamage(struct Actor *pActor, int nFace, int nMatchMask, int bFull);
@@ -137,7 +137,7 @@ extern int Slot_EvalPackedParam(int nId, int nRule);
 extern int Ov022_RunCommandHandlers(struct Actor *pActor, struct FanQuery *pFan,
                                struct SweepHit *pCtx);          /* Ov022_RunCommandHandlers */
 extern int FX_Atan2Idx(int x, int z);
-extern void VEC_Normalize(VecFx32 *pSrc, VecFx32 *pDst);       /* VEC_Normalize */
+       /* VEC_Normalize */
 extern void Ov022_EmitEventBlocks(struct Actor *pActor, int nKind, u32 nAngle,
                                 VecFx32 *pAt);                 /* Ov022_EmitEventBlocks */
 extern void Ov022_MarshalNetworkRecord(struct Actor *pActor, int nRecord, VecFx32 *pAt, int nTag,

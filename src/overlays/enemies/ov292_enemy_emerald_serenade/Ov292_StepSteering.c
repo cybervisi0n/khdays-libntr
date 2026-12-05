@@ -16,11 +16,11 @@
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *src, VecFx32 *dst);
+
+
 extern fx16 FX_Atan2(int x, int z);
 extern long long func_02020400(int num, int den);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void *List_First(void *list);
 

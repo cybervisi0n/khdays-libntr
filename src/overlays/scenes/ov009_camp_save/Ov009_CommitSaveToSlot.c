@@ -27,10 +27,10 @@ typedef struct {
     void *thread;
 } CardTransferCtx;
 
-extern void CARD_LockBackup(int lockId);
-extern void CARD_UnlockBackup(int lockId);
+
+
 extern int Ov009_EmitCommandAndStoreHandle(int a, void *buf, int size);
-extern long long OS_GetTick(void);
+
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
 extern void MATH_CalcSHA1(void *digest, const void *data, int len);
 extern void Ov009_EmitCommandVariantA(int a, int b, int c);

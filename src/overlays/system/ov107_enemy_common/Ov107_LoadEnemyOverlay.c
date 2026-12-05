@@ -4,11 +4,11 @@
 #include "nitro/types.h"
 #include "game/engine.h"
 
-extern int FS_StartOverlay(void *info);
-extern void FS_EndOverlay(char *overlay);
-extern int FS_UnloadOverlayImage(void *p);
+
+
+
 extern int Math_DivMod(void *a, int b);
-extern void OS_Terminate(void);
+
 
 extern int data_ov107_020cb6a0;
 extern int data_ov107_020cb610[6];

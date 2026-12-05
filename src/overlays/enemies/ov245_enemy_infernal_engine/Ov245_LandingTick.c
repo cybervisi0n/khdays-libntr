@@ -13,7 +13,7 @@
 struct Ov245Query { VecFx32 pos; int w[12]; };
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern int Ov107_CollectCapsuleOverlaps(int actor, struct Ov245Query *query, int *out);
 extern int Ov107_InvokeHitCallback(int hit, int a, int b, int kind, const VecFx32 *push, int z);
 extern void func_ov107_020c0b90(int actor, int effect, VecFx32 v, int flag);

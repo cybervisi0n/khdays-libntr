@@ -44,7 +44,7 @@ extern long long FX_DivFx64c(int a, int b);
 extern void Ov191_BoxSweepPush(int *state, long long t, int *p);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern int Ov191_FindTarget(int obj, int out);
-extern void VEC_Subtract(void *a, void *b, void *d);
+
 extern fx16 FX_Atan2(int x, int z);
 extern int Ov191_stTimedInterpPhases;
 

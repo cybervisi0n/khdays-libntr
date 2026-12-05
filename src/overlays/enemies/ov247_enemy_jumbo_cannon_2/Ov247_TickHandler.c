@@ -13,8 +13,8 @@ typedef struct { char pad[0x58]; Segment seg; } Ov246Item;
 
 extern void TaskList_FinishByTag(int list, int node);
 extern void Ov107_UnlinkNodeFromOwner(int sub);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void Ov107_AiState_PostTickBase(int self);
 
 void Ov247_TickHandler(int self)

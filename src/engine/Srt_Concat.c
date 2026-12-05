@@ -26,7 +26,7 @@ typedef struct Srt {
 extern void Quat_Multiply(Srt *out, const Srt *a, const Srt *b);          /* Quat_Mul */
 extern void Vec3TransformViaTempMtx(VecFx32 *out, const Srt *rot, const VecFx32 *in);  /* Quat_RotateVec */
 extern void ScaleVec3Fx12(fx32 scale, const VecFx32 *src, VecFx32 *dst);  /* VEC_Scale */
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
+
 extern void Srt_SetTranslation(Srt *srt, const VecFx32 *trans);                /* Srt_SetTrans */
 extern void Srt_SetScaleUniform(Srt *srt, fx32 scale);                          /* Srt_SetUniformScale */
 extern void Srt_SetScaleVec(Srt *srt, const VecFx32 *scale);                /* Srt_SetScale */

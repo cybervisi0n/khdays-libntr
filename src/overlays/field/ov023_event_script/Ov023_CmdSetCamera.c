@@ -47,7 +47,7 @@ extern int   ScriptVm_ReadOperandFx32(Ov023ScriptCtx *pCtx, Ov023Operand *pOpera
 extern char *ByteCode_ResolveOperand(Ov023ScriptCtx *pCtx, Ov023Operand *pOperand);   /* ScriptVm_ReadOperandString */
 extern Ov023Operand *ScriptVm_ResolveOperand(Ov023ScriptCtx *pCtx, Ov023Operand *pOperand); /* ScriptVm_ResolveOperand */
 extern Ov023Placement *EntityMgr_FindCollEntry(int nSlot, const char *pszName); /* find a placement */
-extern void  VEC_Add(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
+
 
 int Ov023_CmdSetCamera(Ov023ScriptCtx *pCtx, Ov023Operand *pOperand)
 {

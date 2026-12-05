@@ -25,7 +25,7 @@ typedef struct CollisionModelBlob {
     VecFx32 castOffset64;
 } CollisionModelBlob;
 
-extern void VEC_Add(const VecFx32 *, const VecFx32 *, VecFx32 *);
+
 
 void CollCast_SetupModelSpace(CollCastState *state, CollisionModelBlob *model)
 {

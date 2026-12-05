@@ -33,7 +33,7 @@ struct Node {
     AI_TASK_FIELDS(struct State)
 };
 
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *ab);
+
 extern short FX_Atan2(int x, int z);
 extern void *Ov107_FindNearestObject(char *actor, int mode);
 extern void Ov107_PostTagUpdate(char *actor, int a, int b);

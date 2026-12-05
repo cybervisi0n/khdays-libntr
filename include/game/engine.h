@@ -3,6 +3,8 @@
 
 /* The main module's game code (src/engine): the functions other modules call, declared as they are defined. */
 
+#include "nitro.h"
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/actor.h"

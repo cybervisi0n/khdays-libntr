@@ -1,7 +1,7 @@
 /* Program BG0CNT (0x04000008) for a BG ext-palette slot. Reads DISPCNT VRAM-mode
  * bits to pick the palette-load path, then writes BG0CNT preserving 0x43. */
-extern int GX_GetBankForBGExtPltt(int arg);
-extern void GX_SetGraphicsMode(int a, int b, int c);
+
+
 
 void Bg_SetMainBg0Control(int size, int colorMode, int screenBase, int charBase) {
     int bank = GX_GetBankForBGExtPltt(size);

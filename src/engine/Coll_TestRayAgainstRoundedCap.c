@@ -11,9 +11,9 @@ typedef struct CollCastState {
  VecFx32 vRayEnd;
  u8 pad60[0x74-0x60]; s32 nRadius,nNearestHit;
 } CollCastState;
-extern void VEC_Subtract(const VecFx32*,const VecFx32*,VecFx32*);
-extern s32 VEC_DotProduct(const VecFx32*,const VecFx32*);
-extern s32 FX_Sqrt(s32);
+
+
+
 extern s64 FX_GetDivResultFx64c(void);
 #define MUL(a,b) ((s32)(((s64)(a)*(b)+0x800)>>12))
 static inline void WaitDivider(void) { while(*(volatile u16*)0x04000280&0x8000) {} }

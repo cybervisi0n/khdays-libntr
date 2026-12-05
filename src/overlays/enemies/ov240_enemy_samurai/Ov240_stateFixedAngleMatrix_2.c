@@ -1,8 +1,8 @@
 /* AI step: turns towards the target, rotates the offset and, once close enough, queues action 2. */
 
-extern void VEC_Subtract();
+
 extern short FX_Atan2();
-extern int VEC_Normalize();
+
 extern void MTX_RotY33_();
 extern void MTX_MultVec33();
 extern void SetIndexedSlot(void *obj, int idx, void *value);

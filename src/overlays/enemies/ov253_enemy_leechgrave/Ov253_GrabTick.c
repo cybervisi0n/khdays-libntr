@@ -27,10 +27,10 @@ extern long long func_020201b8(long long a, long long b);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
 extern int *List_First(int list);
 extern int *List_Next(int list);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern int Ov107_InvokeHitCallback(int hit, int owner, int item, int kind, const VecFx32 *push, int z);
-extern void VEC_Add(const void *a, const VecFx32 *b, void *out);
+
 extern void Ov022_ToggleBit13ByMode(int a, int b);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const Cmd14 data_ov253_020d497e;

@@ -10,8 +10,8 @@
 struct blk11 { int w[11]; };
 struct Flags5c { int b0 : 1; int b1 : 1; };
 struct Ov236Anchor { VecFx32 pos; VecFx32 dir; int len; };
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 
 void Ov236_InitRiderAnchors(char *obj, int flag) {
     struct Ov236Anchor *a;

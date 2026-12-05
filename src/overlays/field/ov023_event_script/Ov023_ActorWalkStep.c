@@ -29,9 +29,9 @@ typedef struct Ov023Actor {
     int  nFlags;              /* 0x1a28 */
 } Ov023Actor;
 
-extern void VEC_Subtract(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
-extern int  VEC_Mag(const VecFx32 *pVec);
-extern int  FX_Div(int nNumerator, int nDenominator);              /* the SDK divide (FX_Inv in the symbol table) */
+
+
+              /* the SDK divide (FX_Inv in the symbol table) */
 extern void Ov023_ActorSetVelocity(Ov023Actor *pActor, VecFx32 *pVelocity); /* Ov023_ActorSetVelocity */
 extern int  Ov023_ActorWithinReach(Ov023Actor *pActor, VecFx32 *pPos, VecFx32 *pStep, int nScale); /* Ov023_ActorWithinReach */
 extern void Ov023_ResetActorModel(Ov023Actor *pActor);               /* Ov023_ResetActorModel */

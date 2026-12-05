@@ -8,8 +8,8 @@
 
 #include "nitro/fx/fx.h"
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern fx32 VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
+
 extern fx64c FX_DivFx64c(fx32 numer, fx32 denom);     /* FX_DivFx64c */
 
 #define FX64C_ONE ((fx64c)1 << 32)

@@ -22,9 +22,9 @@
 
 #include "game/engine.h"
 
-extern void VEC_Subtract(void *a, void *b, void *d);
+
 extern fx16 FX_Atan2(int x, int z);
-extern int VEC_Normalize(void *a, void *d);
+
 extern void MTX_RotY33_(void *mtx, int sin, int cos);
 extern void MTX_MultVec33(void *a, void *mtx, void *d);
 extern short data_0203d210[];

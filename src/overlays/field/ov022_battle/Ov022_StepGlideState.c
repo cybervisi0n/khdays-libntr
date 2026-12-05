@@ -252,15 +252,15 @@ extern int Session_GetLocalPlayerIndex(void);                                   
 extern int Slot_EvalPackedParam(int nId, int nRule);                                   /* Slot_EvalPackedParam */
 extern int func_ov022_020ad1b4(struct Actor *pActor);                           /* Ov022_GetField4f4UnlessState5 */
 extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);                      /* Ov022_GetTargetPos */
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
-extern int VEC_Mag(VecFx32 *pVec);
-extern void VEC_Normalize(VecFx32 *pIn, VecFx32 *pOut);                         /* VEC_Normalize */
+
+
+                         /* VEC_Normalize */
 extern int FX_Atan2Idx(int y, int x);
 extern u32 Ov022_ClampAngleTowardTarget(struct Actor *pActor, u32 nAngle);               /* Ov022_ClampAngleTowardTarget */
 extern int GetFrameRateMode(void);                                                 /* 0: 30 fps, 1: 20 fps, 2: 60 fps */
-extern int VEC_Distance(VecFx32 *pA, VecFx32 *pB);                             /* VEC_Distance */
+                             /* VEC_Distance */
 extern struct CollSurfaceAttr *Actor_GetRecord(struct CollBlock *pBlock, int nTag);
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 extern void VecFx32FromVecS16(int nHandle, short *pPacked, VecFx32 *pOut);          /* VecFx32FromVecS16 */
 extern void Ov022_FillEffectBlocks(struct Actor *pActor, VecFx32 *pAt, struct EffectPlace *pPlace,
                                 struct EffectRequest *pRequest);                /* Ov022_FillEffectBlocks */

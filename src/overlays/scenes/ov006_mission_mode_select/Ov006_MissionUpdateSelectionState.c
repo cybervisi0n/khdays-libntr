@@ -1,5 +1,5 @@
 #include "nitro/types.h"
-#include "nitro/os_types.h"
+#include "nitro/os.h"
 
 #include "game/ov006_mission_mode_select.h"
 #include "game/engine.h"
@@ -10,7 +10,7 @@
 
 #define MISSION_CONTEXT (data_ov006_020565e4.pContext)
 
-extern void OS_GetOwnerInfo(OSOwnerInfo *info);
+
 extern void StrCopy16(void *selection_block, void *payload);
 extern int Ov006_GetPeerTileUploadPending(int value);
 extern void Ov006_UploadSlotTiles(int mode, void *send_block, u32 size);

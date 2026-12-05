@@ -8,8 +8,8 @@
 #include "nitro/fx/fx.h"
 
 extern int  Ov107_FindNearestObject(int obj, int flag);
-extern void VEC_Subtract();
-extern int  VEC_Normalize();
+
+
 extern void Ov197_FireThreeWaySpread();
 extern void SetIndexedSlot(int self, int index, void *cb);
 

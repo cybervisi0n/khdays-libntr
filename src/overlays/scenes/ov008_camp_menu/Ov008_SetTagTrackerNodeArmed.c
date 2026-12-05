@@ -2,7 +2,7 @@
  * for the ticker that consumes these). Arming a node that was not already armed
  * resets its accumulator (+0x14/+0x18), stamps the current time (+0x1c) and
  * re-resolves its selected frame. Bit 0 of node+0x24 records the armed state. */
-extern long long OS_GetTick(void);
+
 extern void Ov008_TagTracker_InvokeCallback(int owner, int tag);
 
 struct NodeFlags { unsigned char armed : 1, visible : 1; };

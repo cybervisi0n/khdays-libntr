@@ -11,11 +11,11 @@
 
 typedef struct { int w[4]; } Vec4;
 
-extern void VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern int Ov107_CollectSphereOverlaps(int owner, Vec4 *src, int *out);
 extern int Ov107_InvokeHitCallback(int victim, int a, int b, int mode, VecFx32 *push, int flags);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void func_ov107_020c0b90(int obj, int cmd, VecFx32 v, int flag);
 extern void Ov107_BuildAndSendUpdate(int obj, int effect, int kind, VecFx32 *pos);
 extern void SetIndexedSlot(int node, int slot, void *cb);

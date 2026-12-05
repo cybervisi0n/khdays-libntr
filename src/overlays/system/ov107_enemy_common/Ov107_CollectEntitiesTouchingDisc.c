@@ -45,7 +45,7 @@ typedef struct Ov264Params Ov264Params;
 
 extern void **List_First(void *list);
 extern int Disc_DistanceSq(VecFx32 *pos, Ov264Params *params);
-extern int FX_Sqrt(int x);
+
 
 int Ov107_CollectEntitiesTouchingDisc(Ov264Owner *owner, Ov264Params *params, void **out)
 {

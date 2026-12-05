@@ -54,13 +54,13 @@ extern void  Actor_SetVecAndSyncChild(Ov023Entity *pEntity, VecFx32 *pPos);   /*
 extern void  Entity_SetVisible(int nEntity, int bVisible);              /* Entity_SetVisible */
 extern int   strncmp(const char *pA, const char *pB, int nCount);
 extern int   func_020200b4(char *pszNumber);                        /* parse a number */
-extern int   FX_Mul(int nA, int nB);                         /* FX_Mul */
+                         /* FX_Mul */
 /* Defined taking nGroup as int: declared narrower here, which is what makes mwcc truncate the
  * argument at the call as the ROM does (declared as defined, the code comes out different). */
 extern void *GetTrackEntryBase(u16 nGroup);                             /* the actor group by id */
 extern int   Collision_ProbeGround(void *pGroup, char *pszSpot, VecFx32 *pOut); /* Group_GetSpotPosition */
 extern int   CollModel_GetEntryField14(void *pGroup, char *pszSpot);            /* Group_GetSpotAngle */
-extern void  VEC_Add(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
+
 extern void  Ov023_DetachActorModel(Ov023Actor *pActor);               /* Ov023_DetachActorModel */
 extern void  Ov023_ResetActorModel(Ov023Actor *pActor);               /* Ov023_ResetActorModel */
 extern void  Ov023_SetScrollAndMarkDirty(Ov023Actor *pActor, int nAngle);   /* Ov023_SetActorAngle */

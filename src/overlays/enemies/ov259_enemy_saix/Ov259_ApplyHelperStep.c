@@ -4,7 +4,7 @@
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern const VecFx32 data_02041dc8;
 
 void Ov259_ApplyHelperStep(int *node)

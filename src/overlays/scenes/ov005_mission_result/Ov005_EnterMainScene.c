@@ -42,7 +42,7 @@ extern void Ov005_InitializeResultTextSurfaces(void);
 extern void Ov005_InitRowSelection(int *p);
 extern void Ov005_InvokeTagCallback(int a);
 extern void Ov005_RenderTextSurface(int a);
-extern long long OS_GetTick(void);
+
 extern void Ov005_UpdateMainScene(void);
 
 extern Ov005Context *data_ov005_0205b80c;

@@ -9,11 +9,11 @@ struct flags16 { unsigned short lo : 8; unsigned short hi : 8; };
 extern void Vec3TransformViaTempMtx(int *out, int *node, void *basis);
 extern int *List_First(int list);
 extern int *List_Next(int list);
-extern void VEC_Subtract(int *a, int *b, int *out);
+
 extern int Collision_CastSphereEx(void *collision, int *position, int *direction, int radius, void *ignore);
 extern int Collision_CastRay(void *collision, int *position, int *direction);
-extern int VEC_Normalize(int *v, int *out);
-extern int VEC_DotProduct(int *a, int *b);
+
+
 extern int data_02042258;
 
 int Ov291_FindTarget(int self) {

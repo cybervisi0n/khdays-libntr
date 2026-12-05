@@ -1,5 +1,5 @@
 #include "nitro/types.h"
-#include "nitro/os_types.h"
+#include "nitro/os.h"
 
 #include "game/ov008_camp_menu.h"
 #include "game/engine.h"
@@ -13,7 +13,7 @@ typedef void (*MissionCallback)(void);
 extern u16 data_ov008_02090f40[];
 
 extern void Ov105_WH_SetGgid(u32 value);
-extern void OS_GetOwnerInfo(OSOwnerInfo *info);
+
 extern u16 *StrCopy16(u16 *dst, const u16 *src);
 extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 extern void Ov105_WH_StartMeasureChannel(void);

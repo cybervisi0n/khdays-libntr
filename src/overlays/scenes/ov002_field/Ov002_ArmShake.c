@@ -1,6 +1,6 @@
 extern char *data_ov002_0207f628;
 
-extern unsigned long long OS_GetTick(void);
+
 extern void Tween_Clear(char *pEmitter);
 
 /* Arm the shake for the given duration: record it with the current tick, raise

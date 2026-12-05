@@ -22,8 +22,8 @@ typedef struct {
 } Segment;
 
 extern void ScaleVec3Fx12(int factor, int *src, int *dst);
-extern void VEC_Subtract(int *a, int *b, int *out);
-extern fx32 VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
+
 extern fx64 func_020201b8(fx64 numerator, fx64 denominator);
 
 fx32 Segment_ClosestPoint(VecFx32 *point, Segment *seg, fx64 *outDist)

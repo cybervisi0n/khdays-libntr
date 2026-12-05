@@ -18,7 +18,7 @@
  *    loads and nothing else; it is the last byte in the function to come right.
  */
 extern int *Ov107_FindNearestObject(int *owner, int *outDistSq);
-extern int FX_Sqrt(int x);
+
 extern void SetIndexedSlot(int *self, int action, void (*cb)(void));
 
 void Ov152_TriggerWhenTargetInRange(int *self)

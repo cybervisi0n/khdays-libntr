@@ -6,7 +6,7 @@
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Camera_CommitMatrices(void *actor);
 
 extern unsigned char data_0204be04;

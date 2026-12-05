@@ -10,10 +10,10 @@
 struct PartFlags { unsigned int lo : 8; };
 
 extern int Ov107_FindNearestObject(int owner, int a);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
+
+
 extern fx16 FX_Atan2(int x, int z);
-extern void VEC_CrossProduct(const VecFx32 *a, const VecFx32 *b, void *out);
+
 extern void ScaleVec3Fx12(int scale, void *v, void *out);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const VecFx32 data_02042264;

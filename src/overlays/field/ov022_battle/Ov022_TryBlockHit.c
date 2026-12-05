@@ -181,10 +181,10 @@ extern int func_ov022_0209fc78(struct Actor *pActor, int nSlot);                
 extern short FX_Atan2Idx(int y, int x);
 extern struct PlayerSlot *GetPlayerSlotTableEntry(int nSlot);                             /* GetPlayerSlotTableEntry */
 extern int Session_RandNext(void);                                                 /* Session_RandNext */
-extern int VEC_Normalize(VecFx32 *pIn, VecFx32 *pOut);                          /* VEC_Normalize */
-extern int VEC_DotProduct(VecFx32 *pA, VecFx32 *pB);
+                          /* VEC_Normalize */
+
 extern int Session_GetLocalPlayerIndex(void);                                                 /* Session_GetLocalPlayerIndex */
-extern int VEC_Mag(VecFx32 *pVec);
+
 extern void Ov022_SendInterruptRecord(struct Actor *pActor);                          /* Ov022_SendInterruptRecord */
 extern void func_ov022_0208a0b4(int nId, int nEvent, int nArg);                 /* MarshalEventPacketSix */
 extern void func_ov022_02097038(struct Actor *pActor, int nArg);                /* SetField7b0AndDispatch */

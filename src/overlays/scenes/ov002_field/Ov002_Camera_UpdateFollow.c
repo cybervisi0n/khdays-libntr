@@ -75,10 +75,10 @@ extern void Ov002_ClearPendingOnBoot(void);
 extern void Ov002_Camera_LeaveLookView(void);
 extern short LoadGlobalU16At0(void);
 extern ushort *Ov002_ResolveRequestUnlessKind2a(ushort *);
-extern int FX_Div(int,int);
-extern void VEC_Normalize(uint *, int *);
-extern void VEC_Subtract(int *,int *,int *);
-extern uint VEC_DotProduct(int *,int *);
+
+
+
+
 extern int Ov022_GetGlobalPlusE0(void);
 extern void func_ov022_02088280(uint, int);
 extern int Ov002_UpdateCameraDistance(int);

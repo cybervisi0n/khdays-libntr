@@ -28,7 +28,7 @@ extern int data_ov002_0207de04;
 extern void Ov002_DrawGaugeTweenCell(void);
 extern void Ov002_DrawShortLayoutRow(void);
 extern long long func_02020400(int nNumerator, int nDenominator);
-extern unsigned long long OS_GetTick(void);
+
 extern void Ov002_AdvanceGaugeSlot(int nIndex, Ov002FadeSlot *pSlot);
 extern void Ov002_RunPresetCallbacks(int nHandle, int nIndex, unsigned int nValue,
                                 void *pfnDraw, int bEmpty);

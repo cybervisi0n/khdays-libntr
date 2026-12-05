@@ -38,7 +38,7 @@ extern Ov002SceneCtx *data_ov002_0207f618;
 extern const Ov002GaugeRow data_ov002_0207de04[];
 
 extern long long func_02020400(int nNumerator, int nDenominator);
-extern unsigned long long OS_GetTick(void);
+
 extern void Ov002_UploadSlotIconPalette(int nIndex, int nMode);
 extern void Ov002_SetGaugeSlotShown(int nIndex, int nShown);
 extern void Ov002_StartGaugeTween(void *pDst, u16 *pSrc, int nValue, void *pDraw,

@@ -3,7 +3,7 @@
 
 typedef struct { unsigned long long x, mul, add; } Rand64;
 typedef struct { unsigned x, mul, add; } Rand32;
-extern void OS_GetLowEntropyData(unsigned *buf);
+
 extern Rand32 data_0204c168;
 extern Rand64 data_0204c174;
 static inline void initRand64(Rand64 *c, unsigned long long seed) {

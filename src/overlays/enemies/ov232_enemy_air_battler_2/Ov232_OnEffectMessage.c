@@ -8,7 +8,7 @@
 
 struct Pair { void *res; void *handle; };
 
-extern int FX_Div(int num, int den);
+
 extern void *Ov107_CreateNodeXformTaskFx24(void *taskList, void *subitem, int mode, int blend,
                                            int weight, void *payload);
 extern void *Ov107_CreateNodeBodyTask(void *taskList, void *subitem, int kind, void *at, int a,

@@ -21,8 +21,8 @@ extern void Ov107_BuildAndSendUpdate(int actor, int id, int mode, void *at);
 extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
 extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
 extern int func_02020400(int nNum, int nDen);
-extern int FX_Div(int a, int b);
-extern int FX_Inv(int v);
+
+
 extern void Ov223_StrikeSweepEntities(int *state, int mode, int b);
 extern short data_0203d210[];
 

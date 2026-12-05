@@ -22,8 +22,8 @@ static inline unsigned short FX_RadToIdx(int rad) {
 extern int Ov226_MeasureTargetGap(int *node, VecFx32 *dir);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, u16 mode, void *at);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 v, int flag);
 extern const short data_0203d210[];

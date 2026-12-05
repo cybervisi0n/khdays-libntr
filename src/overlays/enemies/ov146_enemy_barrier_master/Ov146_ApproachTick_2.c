@@ -4,9 +4,9 @@
 
 #include "nitro/fx/fx.h"
 
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int x, int z);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const short data_0203d210[];

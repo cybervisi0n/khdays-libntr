@@ -15,7 +15,7 @@ typedef struct {
 } Ov004Context;
 extern Ov004Context *data_ov004_02051384;
 extern char OVERLAY_28_ID[];
-extern u64 OS_GetTick(void);
+
 extern int Ov028_DSProt_DetectNotDummy(Ov004AlarmCallback callback);
 extern int Ov028_DSProt_DetectFlashcart(Ov004AlarmCallback callback);
 extern int Ov028_DSProt_DetectEmulator(Ov004AlarmCallback callback);

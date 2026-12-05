@@ -82,7 +82,7 @@ extern s16 data_0203d210[];
 extern int Ov022_GetSlotMoveMode(struct ReactionCtx *pCtx, int nKind);
 extern void Ov022_MovePartTo(struct ReactionCtx *pCtx, struct SlotPart *pPart,
                                 VecFx32 *pAt, VecFx32 *pDir);
-extern int VEC_Normalize(VecFx32 *pSrc, VecFx32 *pDst);
+
 extern void Sequence_UpdateTracks(struct AnimBlock *pAnim, int nDelta);
 extern void VEC_MultAdd(int nFactor, VecFx32 *pStep,
                         VecFx32 *pFrom, VecFx32 *pOut);

@@ -12,7 +12,7 @@ typedef struct Ov005MenuQuad {
 } Ov005MenuQuad;
 typedef struct Ov005DrawOrigin {s16 x,y;} Ov005DrawOrigin;
 extern Ov005DrawOrigin data_ov025_020b5758;
-extern void GX_SendFifoWords(u32 command,const void *words,u32 count);
+
 static inline void color(u32 rgb) {GX_SendFifoWords(0x20,&rgb,1);}
 static inline void polygon(u32 lights,u32 mode,u32 cull,u32 polygonId,u32 alpha,u32 misc) {
     u32 attrs=lights|(mode<<4)|(cull<<6)|(polygonId<<24)|(alpha<<16)|misc;

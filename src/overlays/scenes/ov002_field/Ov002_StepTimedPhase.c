@@ -23,7 +23,7 @@ typedef struct {
 
 extern Ov002TickCtx *data_ov002_0207fa08;
 
-extern long long OS_GetTick(void);   /* the 64-bit tick counter */
+   /* the 64-bit tick counter */
 /* The MSL divide.  The tree calls it by address rather than letting mwcc emit
  * its own _ll_sdiv reference. */
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);

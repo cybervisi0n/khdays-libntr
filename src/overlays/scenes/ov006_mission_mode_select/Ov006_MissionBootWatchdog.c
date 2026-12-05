@@ -6,7 +6,7 @@
 #include "game/engine.h"
 
 extern void VeneerTo_Obj_Destroy(int *p);
-extern void OS_ResetSystem(int code);
+
 extern int  data_ov006_02056668;
 
 #define OBJ (*(int **)&data_ov006_02056668)

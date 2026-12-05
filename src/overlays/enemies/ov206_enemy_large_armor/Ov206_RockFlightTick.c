@@ -28,10 +28,10 @@ typedef struct { VecFx32 push; u8 b0c; u8 b0d; u8 pad[2]; int team; int mode; in
     ((u8 *)&(cmd))[(at) + 2] = (u8)(dead).value
 
 extern fx16 FX_Atan2(int y, int x);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern int Ov107_CollectSphereOverlaps(int owner, Sphere *src, int *out);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern int Ov107_InvokeHitCallback(int hit, int a, int b, int mode, VecFx32 *push, int z);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);

@@ -78,18 +78,18 @@ extern void Ov003_RankPlayers(void);
 extern void Gfx_ResetDisplayAndVram(unsigned int *p, int a);
 extern void Obj_SetWord8(int p, int a);
 extern void Obj_SetWord4(int p, int a);
-extern void GX_SetBankForTex(int a);
-extern void GX_SetBankForTexPltt(int a);
-extern void GX_SetBankForBG(int a);
+
+
+
 extern void NNS_GfdInitFrmPlttVramManager(int a, int b);
-extern void GX_SetGraphicsMode(int a, int b, int c);          /* SetDisplayControl(1,0,1) */
+          /* SetDisplayControl(1,0,1) */
 extern void CamAnim_Start();
 extern void RegisterSeqAndInit(unsigned short *obj, unsigned int *vram, int a, int b); /* RegisterSeqAndInit */
-extern int OS_SPrintf(char *dst, const char *fmt, ...);
+
 extern void SceneNode_AttachToModelJoint(int obj, int anim, unsigned int *ctx);
 extern void Snd_RegisterSeqAndBind(unsigned int *a, int obj, unsigned int *vram, int b);
 extern void BindAnimTrack(int obj, int slot, int a, int b);
-extern void GX_SetBankForSubBG(int a);
+
 extern unsigned int Archive_LoadFile(unsigned int vram, int heap);
 extern int GetLanguage(void);
 extern void Ov003_LoadCharResource(unsigned int *out, int root, int a, int b, int c); /* LoadCharResource */

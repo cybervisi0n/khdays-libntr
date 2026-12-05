@@ -10,9 +10,9 @@
 struct Ov253JointsNext { char *cur[1]; char *next[4]; };
 struct Ov253Links { char pad[0x390]; char *link[4]; };
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void BindAnimTrack(int object, int channel, void *target, int flag);
 extern void Anim_SetFrameWrapped(int object, int channel, int a);
 extern void SetIndexedSlot(int *node, int slot, void *cb);

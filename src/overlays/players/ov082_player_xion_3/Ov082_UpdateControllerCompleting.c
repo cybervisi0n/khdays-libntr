@@ -69,8 +69,8 @@ extern int Ov022_ValidateTargetRef(struct Ov082Actor *actor);
 extern VecFx32 *func_ov022_020ad0c0(struct Ov082Actor *actor);
 extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b,
                          VecFx32 *out);
-extern int VEC_Mag(const VecFx32 *v);
-extern void VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern int FX_Atan2Idx(int y, int x);
 extern void Ov022_StepAnchorDelta(struct Ov082Actor *actor, VecFx32 *out);
 extern void VEC_Add(const VecFx32 *a, const VecFx32 *b,

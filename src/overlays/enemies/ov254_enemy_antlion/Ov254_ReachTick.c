@@ -17,12 +17,12 @@ typedef struct { VecFx32 p; int r; } Sphere;
 typedef struct { void *a; void *b; void *c; int d; } CollisionHit;
 struct Hw60 { u16 lo : 8; u16 hi : 8; };
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
+
+
 extern void Vec3TransformViaTempMtx(VecFx32 *out, const Srt *m, const VecFx32 *in);
 extern void Ov254_SubActorHitTest(int *node, Sphere *s, Capsule *c);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern CollisionHit *Collision_CastRay(void *collision, VecFx32 *origin, VecFx32 *direction);
 extern void ScaleVec3Fixed27(int factor, VecFx32 *in, VecFx32 *out);

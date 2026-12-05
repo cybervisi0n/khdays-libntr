@@ -102,12 +102,12 @@ struct Actor {
 extern int Session_GetLocalPlayerIndex(void);                                                 /* Session_GetLocalPlayerIndex */
 extern int Ov022_ValidateTargetRef(struct Actor *pActor);                           /* Ov022_ValidateTargetRef */
 extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);                      /* Ov022_GetTargetPos */
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 extern int FX_Atan2Idx(int y, int x);
 extern int Ov022_IsEnabledAndFlag100Set(u16 *pCtx);                                      /* Ov022_IsEnabledAndFlag100Set */
 extern void func_ov022_02097038(struct Actor *pActor, int nFrame);              /* SetField7b0AndDispatch */
 extern void Ov022_StepAnchorDelta(struct Actor *pActor, VecFx32 *pOut);           /* Ov022_StepAnchorDelta */
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 extern void SceneNode_Enable(u16 *pAnimFlags);                                     /* SceneNode_Enable */
 extern int Ov022_ActorSetState(struct Actor *pActor, int nState);              /* Ov022_ActorSetState */
 extern int Ov022_GetSlotMoveMode(u16 *pCtx, int nArg);                            /* Ov022_GetSlotMoveMode */

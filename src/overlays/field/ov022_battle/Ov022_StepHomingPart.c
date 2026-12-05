@@ -57,18 +57,18 @@ extern int Ov022_ValidateTargetRef(void *pActor);
 extern VecFx32 *func_ov022_020ad0c0(void *pActor);
 extern void VEC_Subtract(VecFx32 *a, VecFx32 *b,
                          VecFx32 *pOut);
-extern int VEC_DotProduct(VecFx32 *a, VecFx32 *b);
-extern int VEC_Normalize(VecFx32 *pSrc, VecFx32 *pDst);
+
+
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc,
                           VecFx32 *pDst);
 extern void VEC_MultAdd(int nScale, VecFx32 *pVec,
                         VecFx32 *pAdd, VecFx32 *pDst);
 extern int func_ov022_0208a9ac(int nSpeed, int nDecay, int nTimer);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *pOut);
+
 extern void Ov022_MovePartTo(struct ReactionCtx *pCtx,
                                 struct SlotPart *pPart,
                                 VecFx32 *pAt, VecFx32 *pDir);
-extern int VEC_Distance(VecFx32 *a, VecFx32 *b);
+
 extern int Ov022_ClampReactionForKind10(int nKind, int nReaction);
 extern void Ov022_EndPartRun(struct ReactionCtx *pCtx,
                                 struct SlotPart *pPart, int nReaction);

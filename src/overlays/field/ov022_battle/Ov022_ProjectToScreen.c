@@ -10,10 +10,10 @@ typedef struct Ov022SelectionPoint {
 } Ov022SelectionPoint;
 
 extern int func_0201653c(const VecFx32 *world, int *screenX, int *screenY);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Mag(const VecFx32 *vector);
-extern void VEC_Normalize(const VecFx32 *source, VecFx32 *destination);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
+
+
+
 extern VecFx32 data_020475ac[];
 extern VecFx32 data_020475c4;
 

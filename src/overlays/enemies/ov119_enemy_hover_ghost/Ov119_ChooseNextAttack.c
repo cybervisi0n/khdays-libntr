@@ -11,8 +11,8 @@
 
 #include "game/engine.h"
 
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern int  VEC_Normalize(void *a, void *b);
+
+
 
 static inline int RandRange(int low, int high)
 {

@@ -18,7 +18,7 @@ struct Bits17a { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1; };
 
 extern const VecFx32 data_02041dc8;
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
 extern int Ov107_CollectSegmentOverlaps(int owner, Segment *seg, int *hits);
 extern int Ov253_IdIsFree(int owner, int hit);
 extern int Ov107_InvokeHitCallback(int hit, int owner, int item, int kind, VecFx32 *push, int z);

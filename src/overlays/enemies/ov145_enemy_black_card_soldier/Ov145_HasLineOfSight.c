@@ -4,8 +4,8 @@
 
 #include "nitro/fx/fx.h"
 
-extern void VEC_Subtract(void *a, void *b, void *d);
-extern int VEC_Normalize(void *a, void *d);
+
+
 extern void ScaleVec3Fx12(int scale, void *v, void *d);
 extern void *Collision_CastSphere(void *world, void *from, void *step, int radius);
 

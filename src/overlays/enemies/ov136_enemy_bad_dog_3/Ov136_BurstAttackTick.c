@@ -61,11 +61,11 @@ extern struct Ov134AreaMsg data_ov136_020d3a02;
 extern struct Ov134AreaMsg data_ov136_020d39f4;
 extern VecFx32 data_02042258;
 
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *unit);
+
 extern void ScaleVec3Fx12(int scale, void *src, void *dst);
-extern void VEC_Add(void *a, void *b, void *out);
+
 extern int Ov107_CollectSphereOverlaps(struct Ov134Actor *owner, void *query, void *results);
-extern void VEC_Subtract(void *a, void *b, void *out);
+
 extern int Ov107_InvokeHitCallback(int ent, struct Ov134Actor *a, struct Ov134Actor *b, int mode,
                                void *dir, int flag);
 extern void Ov107_BuildAndSendUpdate(struct Ov134Actor *owner, int a, int id, void *anchor);

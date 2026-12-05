@@ -8,7 +8,7 @@
 
 extern void *Collision_CastRayEx(void *world, VecFx32 *from, VecFx32 *ray, void *arg);   /* Collision_CastRayEx */
 extern void ScaleVec3Fixed27(int scale, VecFx32 *in, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void func_ov107_020c0b90(int obj, int cmd, VecFx32 v, int flag);
 extern void Ov107_BuildAndSendUpdate(int obj, int effect, int kind, void *pos);
 

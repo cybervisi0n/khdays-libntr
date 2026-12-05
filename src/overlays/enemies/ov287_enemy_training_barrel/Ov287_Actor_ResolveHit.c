@@ -69,7 +69,7 @@ struct HitEvent {
 };
 
 extern void Ov107_PostTagUpdate(void *owner, int state, int arg);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *ab);
+
 extern int Ov107_CalcHitDamage(struct Actor *actor, struct HitEvent *event);
 extern void Ov107_BuildAndSendUpdate(struct Actor *actor, int id, int sub, void *anchor);
 

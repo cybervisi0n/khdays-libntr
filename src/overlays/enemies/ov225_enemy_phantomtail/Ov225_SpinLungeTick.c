@@ -11,8 +11,8 @@
 #include "game/engine.h"
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern void VEC_Normalize(void *a, void *b);
+
+
 extern void Quat_FromTwoVectors(void *out, void *axis, void *in);
 extern void Quat_Slerp(void *a, int s, void *b, void *m);
 extern void Ov225_ProjectileTick(int self, int a, int b);

@@ -17,8 +17,8 @@ struct Ov169Hit {
 
 extern int Ov107_CollectSegmentOverlaps(void *item, void *query, void *out);
 extern int Ov107_CollectSphereOverlaps(void *item, void *sphere, void *out);
-extern void VEC_Subtract(void *a, void *b, void *d);
-extern int VEC_Normalize(void *a, void *d);
+
+
 extern void ScaleVec3Fx12(int scale, void *v, void *d);
 extern int Ov107_InvokeHitCallback(struct Ov169Hit *hit, int actor, void *item, int mode, void *push, int z);
 extern void func_ov107_020c0b90(void *item, int a, VecFx32 v, int b);

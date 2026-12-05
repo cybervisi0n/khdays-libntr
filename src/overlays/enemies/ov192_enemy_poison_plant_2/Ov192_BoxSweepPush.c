@@ -45,8 +45,8 @@ struct Ov191ActionState {
 };
 
 extern int Ov107_CollectEntitiesTouchingDisc(Actor *owner, struct BoxQuery *query, Actor **out);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *a, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern int Ov107_InvokeHitCallback(Actor *hit, Actor *a,
                                    Actor *b, int kind, VecFx32 *push, int z);

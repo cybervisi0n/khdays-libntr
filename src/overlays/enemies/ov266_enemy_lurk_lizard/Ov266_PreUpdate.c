@@ -6,7 +6,7 @@
 
 extern void TaskList_FinishByTag(int taskList, int task);
 extern void Vec3TransformViaTempMtx(VecFx32 *out, void *pose, VecFx32 *in);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Ov107_AiState_PostTickBase(int self);
 
 void Ov266_PreUpdate(int self)

@@ -8,7 +8,7 @@
 typedef struct { int x, y, z, w; } Quat;
 
 extern void Srt_SetRotationQuat(void *srt, Quat *q);
-extern int FX_Div(int num, int den);
+
 extern void ScaleVec3Fx12(int scale, void *v, void *out);
 extern const VecFx32 data_02042264;
 

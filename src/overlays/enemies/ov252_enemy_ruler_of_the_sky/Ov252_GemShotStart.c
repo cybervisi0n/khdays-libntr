@@ -15,8 +15,8 @@ extern void SetSubitemState(int rig, int channel, int a, int b);
 extern void RefreshObjectCallbacks(int rig, int a);
 extern int Ov107_FindNearestObject(int actor, int *distOut);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov252_GemFinishTick(void);
 extern void Ov252_GemShotTick(void);

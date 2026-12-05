@@ -3,7 +3,7 @@
 
 extern int *List_First(int list);
 extern int *List_Next(int list);
-extern void VEC_Subtract(int *a, int *b, int *out);
+
 
 struct flags16 { unsigned short lo : 8; unsigned short hi : 8; };
 

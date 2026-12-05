@@ -8,11 +8,11 @@
 #include "game/engine.h"
 
 struct v3 { int x, y, z; };
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern int  VEC_Normalize(void *v, void *out);
-extern void VEC_CrossProduct(void *a, void *b, void *d);
+
+
+
 extern void ScaleVec3Fx12(int s, void *v, void *d);
-extern void VEC_Add(void *a, void *b, void *d);
+
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern int  data_02042240;
 extern int  data_02042264;

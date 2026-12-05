@@ -5,8 +5,8 @@
 #include "nitro/types.h"
 #include "game/engine.h"
 
-extern void GX_SetBankForTex(int bank);
-extern void GX_SetBankForTexPltt(int bank);
+
+
 extern void G2x_SetBlendAlpha_(volatile u16 *reg, int firstTarget,
                               int secondTarget, int eva, int evb);
 extern void G3X_SetClearColor(int red, int green, int blue, int alpha,
@@ -15,15 +15,15 @@ extern void NNS_GfdResetFrmTexVramState(void);
 extern void NNS_GfdInitFrmTexVramManager(int mode, int enable);
 extern void NNS_GfdResetFrmPlttVramState(void);
 extern void NNS_GfdInitFrmPlttVramManager(int value, int enable);
-extern void GX_SetBankForOBJExtPltt(int bank);
-extern void GX_SetBankForOBJ(int bank);
-extern void GX_SetBankForBG(int bank);
-extern void GX_SetBankForBGExtPltt(int bank);
-extern void GX_SetGraphicsMode(int displayMode, int bgMode, int bg0Mode);
-extern void GX_SetBankForSubBG(int bank);
-extern void GX_SetBankForSubBGExtPltt(int bank);
-extern void GX_SetBankForSubOBJ(int bank);
-extern void GX_SetBankForSubOBJExtPltt(int bank);
+
+
+
+
+
+
+
+
+
 extern void Ov008_SetRenderModeWord(int mode);
 extern void *G2_GetBG1CharPtr(void);
 extern void MIi_CpuClearFast(u32 value, void *destination, u32 size);

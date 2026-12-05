@@ -10,7 +10,7 @@ extern void Ov252_GuardSweep(int *node);
 extern void Ov107_BuildAndSendUpdate(int actor, int bank, int variant, void *at);
 extern VecFx32 Ov252_TurnVecY(int angle, VecFx32 *vec);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern int Ov252_CheckTarget(int *node, VecFx32 *delta, int face);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov252_HoverTick_2(void);

@@ -45,7 +45,7 @@ struct Ov151ShotState {
 };
 
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
+
 extern int Collision_CastSphere(void *collision, void *from, VecFx32 *dir, int radius);
 extern void Ov107_BuildAndSendUpdate(struct Ov151Owner *owner, int a, int id, VecFx32 *at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);

@@ -25,7 +25,7 @@ extern int func_ov022_02083f0c(void);
 extern int Ov002_GetBit0OfField38IfValid(int p);
 extern int Ov002_PollSession(void);
 extern VecFx32 *Ov002_GetWordAt0x20Plus0x20(int owner);
-extern int VEC_Distance(VecFx32 *a, VecFx32 *b);
+
 extern int Ov022_GetGlobal34(void);
 extern void Ov022_DrawStateMarker(int kind, int entryId,
                                 VecFx32 *position, int value);

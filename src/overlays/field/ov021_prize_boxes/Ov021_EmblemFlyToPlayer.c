@@ -43,9 +43,9 @@ static inline int FX_Mul(int a, int b)
 extern int   Ov002_IsSessionOpen(void);                               /* scene running? */
 extern int   Ov002_GetModuleScale(void);                               /* frame delta */
 extern Ov021PlayerActor *GetEntryField20ByIndex(int nPlayer);                  /* the player's actor */
-extern void  VEC_Subtract(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
-extern int   VEC_Normalize(VecFx32 *pSrc, VecFx32 *pDst);             /* VEC_Normalize, returns the length */
-extern void  VEC_MultAdd(int nScale, VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
+             /* VEC_Normalize, returns the length */
+
 
 int Ov021_EmblemFlyToPlayer(Ov021Emblem *pSelf)
 {

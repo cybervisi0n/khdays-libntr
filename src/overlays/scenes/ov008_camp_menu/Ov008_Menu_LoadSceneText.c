@@ -18,7 +18,7 @@
 
 typedef struct { int pszFolder; unsigned char pad_04[0x30]; } Ov008CampCharacterRecord;
 
-extern int OS_SPrintf(char *dst, const char *fmt, ...);
+
 extern void *Msg_OpenContainerAndReadHeader(void *name, int unit);
 extern void Ov008_LoadCharacterWeapon(void *dst, int nCharacter, int slot);
 extern Ov008CampCharacterRecord gOv008CampCharacterRecords[];

@@ -84,7 +84,7 @@ extern void  Ov002_RebindAnimTracks(void *pNode, int nTrack, int nFrame); /* rew
 extern void  SceneNode_Enable(void *pNode);                              /* SceneNode_Enable */
 extern void  Scene_DrawNode(void *pNode);                              /* Scene_DrawNode */
 extern VecFx32 *Ov002_GetElementVelocity(void *pPiece);                    /* a piece's velocity */
-extern int   VEC_Mag(VecFx32 *pVec);
+
 extern int   Ov016_BreakableHit(Ov016Breakable *pSelf, Ov016HitRecord *pHit); /* Ov016_BreakableHit */
 extern Ov016StateFn Ov002_DoneTick;                              /* terminal state */
 extern Ov016StateFn Ov016_BreakableDoneStep;                              /* sequence playing state */

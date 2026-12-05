@@ -22,7 +22,7 @@
 
 struct h2 { unsigned short a, b; };
 extern int  Ov271_GetState(int obj);
-extern void VEC_Add(void *a, void *b, void *c);
+
 extern void Mtx33_LookAt(void *out, void *a, int b, void *c);
 extern void Quat_FromMtx33(void *quat, void *mtx);
 extern void SetIndexedSlot(int self, int idx, int cb);

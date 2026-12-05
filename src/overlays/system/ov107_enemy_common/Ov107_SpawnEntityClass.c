@@ -7,7 +7,7 @@ typedef struct Actor Actor;
 
 extern int Ov107_LoadEnemyOverlay(int id, int cnt, void *slot);
 extern int Ov107_LoadSpawnRecord(int id, void *slot);
-extern void OS_Terminate(void);
+
 
 typedef struct { char raw[0x2c]; } Slot44;
 typedef struct { char raw[0x6a]; } Slot106;

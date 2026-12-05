@@ -23,7 +23,7 @@ typedef struct {
     Ov107Slot slots[1]; /* +0x50 */
 } Ov107Object;
 
-extern void OS_Terminate(void);
+
 
 int Ov107_Spawner_AddSlot(Ov107Object *obj, u8 id, u8 mask, int unused, s8 mode, u32 ownerTag) {
     int index = obj->count;

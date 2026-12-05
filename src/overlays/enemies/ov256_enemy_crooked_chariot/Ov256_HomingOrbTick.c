@@ -19,8 +19,8 @@ struct Bits17a { unsigned char b0 : 1, b1 : 1, b2 : 1, b3 : 1; };
 
 extern const short data_0203d210[];
 extern int Ov107_FindNearestObject(int obj, int kind);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern fx16 FX_Atan2(int y, int x);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern int Ov107_CollectSphereOverlaps(int owner, Sphere *sphere, int *hits);

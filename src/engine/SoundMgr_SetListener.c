@@ -2,8 +2,8 @@
 
 #include "nitro/fx/fx.h"
 
-extern void VEC_CrossProduct();
-extern void VEC_Normalize();
+
+
 extern char *gSoundMgr;
 
 void SoundMgr_SetListener(VecFx32 *src, VecFx32 *a, VecFx32 *b)

@@ -66,11 +66,11 @@ extern const VecFx32 data_02041dc8;
 extern struct Ov293AreaMsg data_ov293_020d3608;
 extern void Ov293_DecayCopyPosFireOnHitFlag(void);
 extern int Ov107_FindNearestObject(struct Ov293Actor *actor, int mode);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int x, int z);
 extern int Ov107_ActionResource_GetOffsetAndScale(void *resource, VecFx32 *out);
 extern void ScaleVec3Fx12(int scale, void *src, void *dst);
-extern void VEC_Add(void *a, void *b, void *out);
+
 extern void Ov107_BuildAndSendUpdate(struct Ov293Actor *actor, int id, int mode, void *anchor);
 extern int Ov107_CollectSphereOverlaps(struct Ov293Actor *actor, void *query, void *results);
 extern int Ov107_InvokeHitCallback(struct Ov107SweepEntity *ent, struct Ov293Actor *a,

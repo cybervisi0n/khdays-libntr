@@ -7,9 +7,9 @@
 extern void MTX_RotY33_();
 extern void ScaleVec3Fx12();
 extern void MTX_MultVec33();
-extern void VEC_Add();
-extern void VEC_Normalize();
-extern int VEC_Distance();
+
+
+
 extern unsigned short Sequence_UpdateTracks();
 extern void Ov099_beginState5();
 extern void Ov099_RebindEmitterSlots();

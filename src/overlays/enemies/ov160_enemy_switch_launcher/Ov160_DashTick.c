@@ -47,10 +47,10 @@ extern int Ov107_InvokeHitCallback(int ent, int actor, int item, int mode, const
 extern void Ov022_ToggleBit13ByMode(int effect, int a);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern int Ov107_FindNearestObject(int owner, int flag);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void Quat_FromTwoVectors(Quat *out, const VecFx32 *from, const VecFx32 *to);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
 extern void Quat_Slerp(Quat *out, int t, Quat *a, Quat *b);
 extern void Ov107_BuildAndSendUpdate(int item, int id, int mode, void *at);
 extern const VecFx32 data_02042258;

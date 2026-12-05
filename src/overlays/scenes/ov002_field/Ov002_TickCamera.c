@@ -5,17 +5,17 @@ extern void *NNSi_FndGetCurrentRootHeap(void);
 extern int QueryActiveStateOrDelegate(void);
 extern void *GetEntryField20ByIndex(int nPlayer);
 extern void *Obj_GetCurrent(void);   /* the active actor */
-extern int FX_Div(int a, int b);
+
 extern short FX_Atan2Idx(int x, int y);
 /* Cosine to angle: a binary search over the shared sin/cos table. The other
  * three registers Ghidra shows at the call site are the callee's own locals. */
-extern unsigned short FX_AcosIdx(int nCos);
+
 extern void func_0201653c(int *pObj, int *pOutA, int *pOutB);
 extern void func_020166c4(int a, int b, int *pOut, int *pWork);
-extern int VEC_Mag(const VecFx32 *v);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern void VEC_Normalize(const VecFx32 *v, VecFx32 *out);   /* normalise */
+
+
+
+   /* normalise */
 
 extern void *func_ov022_020881f8(int player);
 extern int func_ov022_02083f5c(void);

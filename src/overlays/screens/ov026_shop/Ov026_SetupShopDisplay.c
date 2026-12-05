@@ -28,17 +28,17 @@ static volatile DisplayRegisters *const MAIN_DISPLAY = (volatile DisplayRegister
 static volatile DisplayRegisters *const SUB_DISPLAY  = (volatile DisplayRegisters *)0x04001000;
 static volatile u16 *const REG_POWCNT1 = (volatile u16 *)0x04000304;
 
-extern void  GX_SetBankForTex(int nBank);
-extern void  GX_SetBankForTexPltt(int nBank);
-extern void  GX_SetBankForBG(int nBank);
-extern void  GX_SetBankForOBJ(int nBank);
-extern void  GX_SetBankForOBJExtPltt(int nBank);
+
+
+
+
+
 extern void  NNS_GfdInitFrmTexVramManager(int nA, int nB);
 extern void  NNS_GfdInitFrmPlttVramManager(int nA, int nB);
-extern void  GX_SetGraphicsMode(int nMode, int nBgMode, int nBg0Mode);         /* GX_SetGraphicsMode */
-extern void  GX_SetBankForSubBG(int nBank);
-extern void  GX_SetBankForSubOBJ(int nBank);
-extern void  GX_SetBankForSubOBJExtPltt(int nBank);
+         /* GX_SetGraphicsMode */
+
+
+
 extern void  GXS_SetGraphicsMode(int nMode);
 
 void Ov026_SetupShopDisplay(void)

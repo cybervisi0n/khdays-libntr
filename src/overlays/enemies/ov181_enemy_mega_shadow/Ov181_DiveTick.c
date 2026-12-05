@@ -33,12 +33,12 @@ struct Ov181Actor {
 };
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern int Ov107_CollectSphereOverlaps(struct Ov181Actor *owner, Sphere *sphere, struct Ov181Actor **out);
 extern int Ov107_InvokeHitCallback(struct Ov181Actor *hit, struct Ov181Actor *a, struct Ov181Actor *b, int kind, const VecFx32 *push, int z);
 extern void Ov107_BuildAndSendUpdate(struct Ov181Actor *owner, u16 a, u16 id, VecFx32 *pos);
 extern const struct Msg data_ov181_020cea12;
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
 extern void SetIndexedSlot(int node, int slot, void *cb);
 extern void Ov181_AiRollTimerQueue2(void);
 struct hw60 { unsigned short lo : 8, hi : 8; };

@@ -21,7 +21,7 @@ extern void Mtx33_LookAt(int *dst, const VecFx32 *a, const VecFx32 *b, const voi
 extern void Quat_FromMtx33(void *dst, const int *src);
 extern int Ov107_InvokeHitCallback(int hit, int a, int b, int kind, const VecFx32 *push, int z);
 extern int RandNextScaled(int n);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Ov272_PushOutOfWorld(int world, VecFx32 *point, int unused, int radius);
 extern void Actor_SetVecAndSyncChild(int model, VecFx32 *pos);
 extern void SetIndexedSlot(int *node, int slot, void *cb);

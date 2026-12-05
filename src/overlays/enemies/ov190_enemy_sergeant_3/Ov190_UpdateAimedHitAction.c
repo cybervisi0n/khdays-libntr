@@ -51,7 +51,7 @@ static inline void VecFx32_Set(VecFx32 *vec, int x, int y, int z)
 
 extern Actor *Ov107_FindNearestObject(Actor *actor, int index);
 extern void SetIndexedSlot(Ov190ActionNode *node, int slot, void *callback);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *dst);
+
 extern fx16 FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *src, VecFx32 *dst);
 extern void func_ov107_020c0b90();

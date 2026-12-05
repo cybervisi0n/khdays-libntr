@@ -11,7 +11,7 @@ extern u16 *GXx_SetMasterBrightness_(u16 *reg, int brightness);
 extern int Ov008_Link_GetField4F0(void);
 extern u16 Ov105_WH_GetLastError(void);
 extern u16 Ov105_WH_GetDisconnectReason(void);
-extern void OS_ResetSystem(u32 value);
+
 
 void *Ov008_MissionInitVideoScene(void) {
     u32 packed;

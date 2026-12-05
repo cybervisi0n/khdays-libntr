@@ -39,8 +39,8 @@ struct HitPacket {
 };
 
 extern int Ov107_CollectSphereOverlaps(int actor, struct Sphere *sphere, int *out);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern int Ov107_InvokeHitCallback(int hit, int a, int b, int kind, VecFx32 *push, int z);
 extern void func_ov107_020c0b90(int actor, int effect, VecFx32 v, int flag);
@@ -52,7 +52,7 @@ extern int Ov107_HitShape_TestSphere(int shape, struct Sphere *sphere, int a);
 extern int Ov107_AiState_ApplyHit(int other, int source, struct HitPacket *packet);
 extern int Collision_CastRay(int collision, const VecFx32 *from, const VecFx32 *step);
 extern int Collision_CastSphereEx(int collision, const VecFx32 *from, const VecFx32 *step, int radius, void *ignore);
-extern int VEC_Mag(const VecFx32 *v);
+
 extern const VecFx32 data_02041dc8;
 
 static inline void VEC_Set(VecFx32 *p, int x, int y, int z) { p->x = x; p->y = y; p->z = z; }

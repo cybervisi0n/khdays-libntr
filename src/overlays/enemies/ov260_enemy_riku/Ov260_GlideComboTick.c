@@ -18,7 +18,7 @@ extern void Ov260_PlaySound(int owner, int mode, int arg);
 extern void Ov260_MapHeldItemKindToAnim(int actor, int flag);
 extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
 extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
+
 extern void Ov260_AttackSweep(int *state, int kind, void *sphere, void *cyl, void *seg);
 extern void Ov107_PostTagUpdate(int actor, int pose, int loop);
 extern int Ov107_StartAnim(int part, int motion, int mode);

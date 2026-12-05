@@ -2,7 +2,7 @@
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *c);
+
 extern void func_ov107_020c0b90(int obj, int cmd, VecFx32 v, int flag);
 extern void Ov107_BuildAndSendUpdate(int a, int b, int c, void *d);
 extern void SetIndexedSlot(void *self, int idx, void *cb);

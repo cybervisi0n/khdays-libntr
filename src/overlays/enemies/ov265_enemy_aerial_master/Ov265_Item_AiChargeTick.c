@@ -77,12 +77,12 @@ extern void  ScaleVec3Fx12(int nScale, const VecFx32 *pSrc, VecFx32 *pDst);   /*
 extern long long func_02020400(int nNum, int nDen);                    /* _s32_div_f */
 extern void  MTX_RotY33_(Mtx33 *pMtx, fx32 nSin, fx32 nCos);
 extern void  MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
-extern int   FX_Div(int nNumer, int nDenom);                            /* fx32 divide */
+                            /* fx32 divide */
 extern int   Ov107_CollectSphereOverlaps(int hWorld, ActorSphere *pVolume, HitEntry **apHit);
 extern int   Ov107_InvokeHitCallback(HitEntry *pHit, ChargeActor *pSelf, int hWorld, int nMode, VecFx32 *pDir, int nFlag);
 extern void  func_ov107_020c0b90(int hWorld, int nCmd, VecFx32 vAt, int nFlag);
 extern void  Ov107_BuildAndSendUpdate(ChargeActor *pSelf, int nId, int nReaction, VecFx32 *pAt);
-extern int   VEC_Mag(const VecFx32 *pVec);
+
 extern void  SetIndexedSlot(ChargeNode *pNode, int nSlot, void *pValue); /* SetIndexedSlot */
 
 static inline fx32 FX_Mul(fx32 a, fx32 b)

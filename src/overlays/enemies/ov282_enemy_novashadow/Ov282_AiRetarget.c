@@ -20,7 +20,7 @@
 #include "game/engine.h"
 
 extern int  Ov107_FindNearestObject(int obj, void *out);
-extern int  FX_Sqrt(int x);
+
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 void Ov282_AiRetarget(int *self) {

@@ -25,11 +25,11 @@ struct Bits52 { u8 b0 : 1; u8 b1 : 1; };
 typedef struct { int b0 : 1; } Flag1;
 
 extern int Ov107_CalcHitDamage(char *self, unsigned int *hit);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
-extern int VEC_Mag(const VecFx32 *v);
+
+
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
 extern void Ov107_BuildAndSendUpdate(char *self, int id, u16 mode, void *at);
 
 int Ov278_MountHitFilter(char *self, int src, unsigned int *hit)

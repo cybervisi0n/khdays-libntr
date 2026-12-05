@@ -4,7 +4,7 @@
 
 #include "game/engine.h"
 
-extern int FX_Div();
+
 extern int SetIndexedSlot();
 
 void Ov244_AiRiseTick(int *s)

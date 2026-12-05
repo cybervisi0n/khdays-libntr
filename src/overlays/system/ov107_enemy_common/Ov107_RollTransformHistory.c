@@ -4,7 +4,7 @@
  * the reset/dirty flag bits. */
 typedef struct { int w[3]; } Blk12;
 
-extern void VEC_Add(int *a, int *b, int *out);
+
 extern int data_02041dc8[3];
 
 typedef struct {

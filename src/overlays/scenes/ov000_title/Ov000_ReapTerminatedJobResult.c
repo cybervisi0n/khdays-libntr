@@ -6,7 +6,7 @@
  * (or if no thread is pending). Polled by Ov000_PollSaveLoad. */
 
 extern char data_ov000_0205ac2c[];
-extern int  OS_IsThreadTerminated(void *thread);
+
 extern void NNSi_FndFreeFromDefaultHeap(void *ptr);
 
 #define g_saveThread (*(void **)(data_ov000_0205ac2c + 8))

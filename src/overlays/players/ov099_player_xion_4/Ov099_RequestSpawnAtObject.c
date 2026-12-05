@@ -8,7 +8,7 @@
  * !! THIS WAS MIS-DIAGNOSED AS A REGISTER-ALLOCATION TIE FOR A LONG TIME. It is not one:
  * VEC_Mag takes ONE argument. The old source called it as
  * `VEC_Mag(r3p, 0x625, obj->ext, kind)` -- four. Because the extern was unprototyped
- * (`extern int VEC_Mag();`) that compiled silently, and the three phantom arguments were exactly
+ * (``) that compiled silently, and the three phantom arguments were exactly
  * enough extra live values to push mwcc over its keep-vs-rematerialise threshold: it parked the
  * constant 1 (the `one` field) in a callee-saved register so it could reuse it for the later
  * `flag = 1`, emitting `movne r5,r6` where the ROM emits `movne r5,#1`. That one decision then
@@ -26,8 +26,8 @@
 
 #include "nitro/fx/fx.h"
 
-extern int VEC_Mag();
-extern int VEC_Normalize();
+
+
 extern int Ov022_ScaleMoveDamage();
 extern int Ov022_RunReachHandlers();
 extern int Ov022_PlayEntityVoice();

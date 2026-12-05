@@ -25,7 +25,7 @@ extern Ov009MenuContext *volatile data_ov009_020563e4[];
 
 #define OV009_CONTEXT (data_ov009_020563e4[1])
 
-extern void  CP_SaveContext(void *context);
+
 extern void  CPi_RestoreContext(const void *context);
 extern void  Tween_Sample(void *tween, int *value);
 extern int   Ov009_GetCtxField95cc(void);

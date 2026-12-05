@@ -51,9 +51,9 @@ struct CollisionResult {
 
 struct Ov125Phase { int cur : 4, next : 4; };
 
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern int FX_Div(int num, int den);
+
 extern void Srt_SetTranslation(void *p, VecFx32 *v);
 extern void Vec3TransformViaTempMtx(VecFx32 *out, void *pose, void *k);
 extern void Quat_FromTwoVectors(Quat *dst, void *src, VecFx32 *m);
@@ -61,13 +61,13 @@ extern void Vec4_Normalize(Quat *out, Quat *in);
 extern void Srt_SetRotationQuat(void *pose, Quat *q);
 extern struct CollisionResult *Collision_CastSphereEx(void *collision, VecFx32 *position, VecFx32 *direction, int radius, void *ignore);
 extern void ScaleVec3Fixed27(int scale, VecFx32 *in, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
+
 extern struct CollisionResult *Collision_CastRay(void *collision, VecFx32 *position, VecFx32 *direction);
 extern void Srt_SetScaleXYZ(void *placement, int x, int y, int z);
 extern int Ov107_CollectSegmentOverlaps(int owner, Segment *query, int *results);
 extern int Segment_ClosestPoint(VecFx32 *point, Segment *seg, fx64 *outDist);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern int Ov107_InvokeHitCallback(int ent, int owner, int aux, int mode, VecFx32 *dir, int flag);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int a, VecFx32 *at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);

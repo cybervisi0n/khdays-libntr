@@ -13,18 +13,18 @@
 
 typedef struct { int w[4]; } Quat;
 
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
-extern int FX_Div(int num, int den);
+
 extern int Ov107_CollectSphereOverlaps(int owner, void *query, int *out);
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
+
 extern int Ov107_InvokeHitCallback(int hit, int a, int b, int kind, VecFx32 *push, int z);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern void Ov260_PlaySound(int owner, int mode, int arg);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern int Ov107_FindNearestObject(int actor, int mode);
 extern void Quat_FromTwoVectors(Quat *out, const VecFx32 *forward, const VecFx32 *direction);
-extern int VEC_DotProduct(VecFx32 *a, VecFx32 *b);
+
 extern void Quat_Slerp(Quat *out, int t, Quat *a, Quat *b);
 extern int Collision_CastRay(int collision, VecFx32 *start, VecFx32 *ray);
 extern int Collision_CastSphereEx(int collision, VecFx32 *origin, VecFx32 *dir, int radius, void *ignore);

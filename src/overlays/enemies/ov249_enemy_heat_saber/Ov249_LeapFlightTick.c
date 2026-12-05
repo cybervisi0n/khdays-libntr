@@ -17,16 +17,16 @@ extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *out);
 extern int func_02020400(int a, int b);
 extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
 extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
-extern int FX_Div(int a, int b);
+
 extern int Ov107_CollectSphereOverlaps(int actor, Sphere *sphere, int *out);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern int Ov107_InvokeHitCallback(int hit, int a, int b, int kind, VecFx32 *push, int z);
 extern void func_ov107_020c0b90(int actor, int a, VecFx32 v, int b);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern int Collision_CastRay(int collision, VecFx32 *start, VecFx32 *ray);
-extern int VEC_Mag(const VecFx32 *v);
+
 extern void Ov249_AiTimerQueueAction0(void);
 extern const short data_0203d210[];
 

@@ -15,15 +15,15 @@ struct hw60 { unsigned short lo : 8, hi : 8; };
 
 extern void func_ov107_020c0b90(int actor, int effect, VecFx32 v, int flag);
 extern int Ov107_CollectSphereOverlaps(int actor, struct Sphere *sphere, int *out);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern int Ov107_InvokeHitCallback(int hit, int a, int b, int kind, VecFx32 *push, int z);
 extern void Ov107_BuildAndSendUpdate(int actor, int id, int kind, void *anchor);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern int Collision_CastRay(int collision, const VecFx32 *from, const VecFx32 *step);
 extern int Collision_CastSphereEx(int collision, const VecFx32 *from, const VecFx32 *step, int radius, void *ignore);
-extern int VEC_Mag(const VecFx32 *v);
+
 
 void Ov245_RollTick(int *node) {
     int *state = (int *)node[1];

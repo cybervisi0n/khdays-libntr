@@ -24,7 +24,7 @@ extern u8 data_0204c240;
 extern Ov022Context *data_ov022_020b2e60;
 
 extern void Ov002_UpdateHudRecord(int id, int slot, int payload);
-extern u64 OS_GetTick(void);
+
 extern void Ov022_NotifyRowsAndFlag(void);
 extern int func_ov022_02083f0c(void);
 extern void Ov002_SetOrClearFlag200(int object, int enabled);

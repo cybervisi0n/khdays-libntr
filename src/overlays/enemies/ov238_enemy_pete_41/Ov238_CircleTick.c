@@ -13,8 +13,8 @@ typedef struct { int m[9]; } Mtx33;
 struct b2 { unsigned char b0 : 1, b1 : 1; };
 
 extern int Ov107_FindNearestObject(int actor, int mode);
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
+
 extern fx16 FX_Atan2(int x, int z);
 extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
 extern void MTX_MultVec33(VecFx32 *v, Mtx33 *m, VecFx32 *d);

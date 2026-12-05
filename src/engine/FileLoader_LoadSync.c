@@ -12,22 +12,22 @@
 
 typedef struct FSFile FSFile;
 
-extern void FS_InitFile(void *file);
+
 extern void FSi_WaitForCardThread(void);
 extern int Archive_OpenSubfileByHandle(void *file, u32 id);
 extern int strlen(const char *s);
 extern char *Msg_BuildLangPath(char *name);
-extern int FS_OpenFile(void *file, const char *path);
+
 extern void *Stream_StartUncomp(char *rd, FSFile *file, void *dest, int *pSize, int **heap, int unused,
                            int *pDone);
-extern int FS_WaitAsync(void *file);
-extern int FS_ReadFileAsync(void *file, void *dst, int len);
-extern void OS_Terminate(void);
+
+
+
 extern int func_02004484(void *context, void *src, int len);
 extern void DC_FlushAll(void);
 extern void DC_FlushRange(const void *startAddr, u32 nBytes);
-extern int FS_ReadFile(void *file, void *dst, int len);   /* FS_ReadFile */
-extern int FS_CloseFile(void *file);
+   /* FS_ReadFile */
+
 extern char *gFileLoader[];
 extern const unsigned char data_02041c48[128];
 

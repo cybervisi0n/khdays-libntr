@@ -38,7 +38,7 @@ extern int Ov022_GetEntryField66(int nPlayer);
 extern int func_ov022_020886d0(int nPlayer);
 extern int Ov022_GetEntryField12(int nPlayer);
 extern Ov002PeerRow *Ov002_FindPeerRow(int nKey,int nRosterIndex);
-extern int VEC_Distance(const VecFx32 *pA,const VecFx32 *pB);
+
 
 int Ov002_FindSharedPlayerExit(void)
 {

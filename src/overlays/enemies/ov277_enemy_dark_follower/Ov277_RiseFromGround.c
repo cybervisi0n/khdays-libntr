@@ -9,7 +9,7 @@
 
 #include "game/engine.h"
 
-extern int FX_Div(int a, int b);
+
 extern void SetIndexedSlot(void *node, int idx, void *cb);
 
 void Ov277_RiseFromGround(int *node) {

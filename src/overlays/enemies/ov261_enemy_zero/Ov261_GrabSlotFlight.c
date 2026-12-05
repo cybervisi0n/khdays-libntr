@@ -11,16 +11,16 @@
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-extern void VEC_Subtract(void *a, void *b, void *d);
-extern int VEC_Normalize(void *a, void *d);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
+
+
 extern void Ov261_SetFacingAnchor(void *anchor, VecFx32 *dir, const VecFx32 *pos);
 extern void Ov015_SpotArrive(int piece, int slot, int carried, int a);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-extern void VEC_CrossProduct(void *a, void *b, void *d);
-extern int FX_Div(int a, int b);
+
+
 extern void ScaleVec3Fx12(int scale, void *v, void *d);
-extern void VEC_Add(void *a, void *b, void *d);
+
 extern const VecFx32 data_02042264;
 extern const VecFx32 data_02042258;
 extern const VecFx32 data_02041dc8;

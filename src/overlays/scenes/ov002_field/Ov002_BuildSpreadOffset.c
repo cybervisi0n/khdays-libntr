@@ -11,7 +11,7 @@ extern short data_0203e210[2];
 /* The engine's sine and cosine table: entry n is at [n * 2] and [n * 2 + 1]. */
 extern short data_0203d210[];
 
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *pUnit);
+
 extern void MTX_RotY33_(Mtx33 *pMtx, short nSin, short nCos);
 extern void MTX_MultVec33(const VecFx32 *v, const Mtx33 *pMtx, VecFx32 *pOut);
 extern void func_01ff9044(Mtx33 *pMtx, const VecFx32 *pAxis, int nSin, int nCos);

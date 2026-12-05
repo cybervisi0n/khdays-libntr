@@ -114,17 +114,17 @@ struct ModeByte { u8 flag : 1; u8 count : 7; };
 struct ModePacket { u16 index; u8 kind; u8 mode; };
 
 extern char *Ov107_FindNearestObject(struct AiState *self, int *distance);
-extern int FX_Sqrt(int value);
+
 extern struct ThreadState *Ov107_GetActorManager(void);
 extern int Ov107_IsBehindView(void *context, VecFx32 *position);
 extern void Ov107_AiState_ApplyHit(struct AiState *self, void *arg, void *data);
 extern void ObjList_Update(void *owner, int tick);
 extern void Ov107_PlaceAttachmentAtOwner(struct AiState *self, void *node);
 extern void Ov107_AiState_ResolveContacts(struct AiState *self, int tick);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *source, VecFx32 *destination);
+
+
 extern void ScaleVec3Fx12(int factor, VecFx32 *source, VecFx32 *destination);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *out);
+
 extern void Quat_FromTwoVectors(Quat *out, VecFx32 *forward, VecFx32 *direction);
 extern int Srt_SetRotationQuat(void *out, void *in);
 extern void Srt_SetScaleXYZ(void *out, int a, int b, int c);

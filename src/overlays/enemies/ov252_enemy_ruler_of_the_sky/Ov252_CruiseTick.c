@@ -29,13 +29,13 @@ typedef struct { int v[3]; } Offs3;
 
 extern void Ov252_GuardSweep(int *node);
 extern int Ov252_CheckTarget(int *node, VecFx32 *delta, int face);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern int Ov252_HeadingDelta(int *node, VecFx32 *v, int angle, int wantAbs);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern VecFx32 Ov252_TurnVecY(int angle, VecFx32 *vec);
 extern int Ov252_DropReward(int *node, int param);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Ov107_BuildAndSendUpdate(int actor, int bank, int variant, void *at);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern int Ov252_IsAwayFromOrigin(int *node);

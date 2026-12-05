@@ -19,7 +19,7 @@ extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
 extern int Ov280_ProbeSpawnPoint(int *self, Sphere *sphere, void *query, void *pt, int flags);
 extern void func_ov107_020c0b90(int actor, int a, VecFx32 v, int b);
 extern void Ov280_rotateVecByOwnerYaw(void *out, int *self, VecFx32 *vec);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const short data_0203d210[];
 extern const VecFx32 data_02041dc8;

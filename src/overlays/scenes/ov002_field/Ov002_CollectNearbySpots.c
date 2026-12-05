@@ -53,7 +53,7 @@ extern Ov002SpotHolder data_ov002_0207fa28;
 extern int Ov002_RunShutdownHook(void);
 extern int Ov002_GetCtxTableByte(int);
 extern u32 func_ov022_020886f8(int);
-extern int VEC_Distance(const VecFx32 *, const VecFx32 *);
+
 extern void Ov022_Member_ShowSpotMessage(int, u32, int);
 extern int Ov002_PostSpotCommand(Ov002Spawned *, int, u8, int);
 extern void Ov002_PlaySlotActionSound(Ov002SpotActionOwner *, int);

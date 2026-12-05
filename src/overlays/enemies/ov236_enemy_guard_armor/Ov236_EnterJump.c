@@ -9,9 +9,9 @@
 #include "game/enemy_common.h"
 
 extern void Ov107_BuildAndSendUpdate(int actor, int id, int kind, void *anchor);
-extern void VEC_Subtract(void *a, void *b, void *d);
-extern int  VEC_Normalize(void *a, void *d);
-extern int  VEC_Mag(void *v);
+
+
+
 extern void ScaleVec3Fx12(int scale, void *v, void *d);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov236_JumpTick(void);

@@ -19,7 +19,7 @@ typedef struct {
 } Segment;
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern int OrientedBox_RayQuery(Segment *seg, void *other, int *t, int *a, int *b, int *c);
 extern int OBB_DistSqToPoint(VecFx32 *point, void *other, int *a, int *b, int *c);
 

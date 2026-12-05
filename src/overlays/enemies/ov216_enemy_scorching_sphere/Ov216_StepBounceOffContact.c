@@ -76,14 +76,14 @@ struct Ov214CollisionFlags {
 extern void func_ov107_020c0b90(struct Ov214Actor *actor, int mode, VecFx32 value, int zero);
 extern struct Ov214CollisionResult *Collision_CastSphereEx(void *collision, VecFx32 *origin,
                                                  VecFx32 *direction, int radius, int zero);
-extern int VEC_Normalize(VecFx32 *source, VecFx32 *destination);
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *source, VecFx32 *destination);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *out);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *out);
-extern int VEC_DotProduct(VecFx32 *a, VecFx32 *b);
+
+
+
 extern fx16 FX_Atan2(int x, int z);
 extern int Ov107_FindNearestObject(struct Ov214Actor *actor, int kind);
-extern int FX_Div(int numerator, int denominator);
+
 extern void MTX_RotY33_(struct MtxFx33 *matrix, int sine, int cosine);
 extern void MTX_MultVec33(VecFx32 *vector, struct MtxFx33 *matrix, VecFx32 *out);
 extern int func_02020400(int a, int b);

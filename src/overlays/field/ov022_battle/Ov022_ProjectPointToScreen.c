@@ -23,9 +23,9 @@ extern VecFx32 data_020475ac;     /* cached camera eye */
 extern VecFx32 data_020475c4;     /* cached camera target */
 
 extern int func_0201653c(VecFx32 *pWorld, int *pScreenX, int *pScreenY);
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
-extern void VEC_Normalize(VecFx32 *pSrc, VecFx32 *pDst);   /* VEC_Normalize */
-extern int VEC_DotProduct(VecFx32 *pA, VecFx32 *pB);
+
+   /* VEC_Normalize */
+
 
 int Ov022_ProjectPointToScreen(VecFx32 *pWorld, struct ScreenPos *pScreen)
 {

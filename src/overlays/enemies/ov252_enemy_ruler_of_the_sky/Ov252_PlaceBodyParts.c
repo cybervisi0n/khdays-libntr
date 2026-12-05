@@ -61,9 +61,9 @@ typedef struct Ov252Boss {
 } Ov252Boss;
 
 extern void Vec3TransformViaTempMtx(VecFx32 *out, void *rot, VecFx32 *in);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int  VEC_Normalize(const VecFx32 *in, VecFx32 *out);
+
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *in, VecFx32 *out);
 extern void Srt_SetTranslation(Srt *srt, const VecFx32 *pos);
 extern void Ov107_UnlinkNodeFromOwner(int effect);

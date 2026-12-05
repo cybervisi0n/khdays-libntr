@@ -3,7 +3,7 @@
 #include "nitro/types.h"
 
 extern void GXS_SetGraphicsMode(int);
-extern void GX_SetGraphicsMode(int,int,int);
+
 void Ov005_ConfigureBackgroundControls(void) {
     volatile u16 *subBg1=(volatile u16 *)0x0400100a;
     volatile u16 *mainBg1=(volatile u16 *)0x0400000a;

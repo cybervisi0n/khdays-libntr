@@ -63,7 +63,7 @@ extern void **List_First(void *list);
 extern void **List_Next(void *list);
 extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b,
                          VecFx32 *dst);
-extern int VEC_Mag(const VecFx32 *v);
+
 extern void Ov107_BuildAndSendUpdate(struct Ov141Self *self, int id, int kind,
                                 VecFx32 *at);
 extern int Ov141_bindSubitemsByTypeId(struct Ov141Self *self, short *ids);

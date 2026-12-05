@@ -1,4 +1,4 @@
-extern void GX_LoadBGPltt(void *src, unsigned int offset, unsigned int size);
+
 extern void GX_LoadBG3Char(void *src, unsigned int offset, unsigned int size);
 extern int NNSi_FndFreeFromDefaultHeap(int block);
 /* Upload the resource's palette (res+8) and BG3 character data (res+4) to VRAM, then release the

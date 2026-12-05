@@ -111,18 +111,18 @@ struct AiStateNode {
     AI_TASK_FIELDS(struct ThrowState)
 };
 
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *ab);
-extern int VEC_DotProduct(VecFx32 *a, VecFx32 *b);
+
+
 extern int Ov107_CollectSphereOverlaps(void *actor, void *shape, void **out);
 extern struct Hit *Collision_CastSphereEx(void *world, VecFx32 *from, VecFx32 *delta, int radius,
                                  void *ignore);
 extern struct Hit *Collision_CastRay(void *world, VecFx32 *from, VecFx32 *delta);
 extern struct ListNode *List_First(void *list);
 extern int Ov107_HitShape_TestSphere(void *shape, void *other, int mode);
-extern int FX_Div(int a, int b);
-extern int VEC_Normalize(VecFx32 *out, VecFx32 *in);
+
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *in, VecFx32 *out);
-extern int FX_Inv(int a);
+
 extern void SetIndexedSlot(struct AiStateNode *node, int slot, void *arg);
 
 extern const struct SinCos data_0203d210[];

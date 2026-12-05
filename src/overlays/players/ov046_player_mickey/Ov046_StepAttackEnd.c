@@ -67,7 +67,7 @@ struct Ov044Controller4c14 {
  * quiet or the attack bit is clear finish through 020a35f4: mode 0x22 while the shared rig's
  * +0x2d90 counter is still 2 or more, otherwise clear both accumulated vectors and finish with
  * mode 0 (after the +0x664 callback) or 2 depending on the +0x24 bit. */
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern int Ov022_IsState9Or6WithFlag200(void *context);
 extern void *Ov022_ActorSetState(struct Ov044Actor *actor, int mode);
 extern char *data_ov046_020b4b40;

@@ -33,8 +33,8 @@ struct MobiClipFrameTimer {
 extern void Ov024_MobiClip_DecodeAudioEntryChecked_4(void *pDecoder);
 extern void Ov024_MobiClip_DecodeAudioEntryChecked_3(void *pDecoder, int nValue, int nCount, int nFlags);
 extern void Ov024_MobiClip_FrameAlarm(struct MobiClipFrameTimer *pTimer);
-extern s64 OS_GetTick(void);
-extern void OS_SetAlarm(void *pAlarm, u64 nTick, void *pfnHandler, void *pArg);
+
+
 
 void Ov024_MobiClip_FrameAlarm(struct MobiClipFrameTimer *pTimer)
 {

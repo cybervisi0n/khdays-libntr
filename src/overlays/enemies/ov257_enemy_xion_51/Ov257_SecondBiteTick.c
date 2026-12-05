@@ -30,7 +30,7 @@ extern void Ov107_StartAnim(int part, int motion, int mode);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const Cmd14 data_ov257_020d3320;
 extern const VecFx32 data_02042258;
-extern void VEC_Add(const void *a, const void *b, void *out);
+
 extern void Ov257_ThirdBiteTick(int *node);
 
 static inline int FX_Mul(int a, int b)

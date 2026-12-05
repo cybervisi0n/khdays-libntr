@@ -26,11 +26,11 @@ struct Ov253Actor {
 struct Capsules { char pad[0x3a0]; int handles[3]; };
 
 extern int Ov107_FindNearestObject(int actor, int mode);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int x, int z);
 extern int Ov107_CollectSphereOverlaps(int actor, Sphere *sphere, int *out);
 extern int Ov253_IdIsFree(int item, int hit);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern int Ov107_InvokeHitCallback(int hit, int a, int b, int kind, VecFx32 *push, int z);
 extern void Ov107_BuildAndSendUpdate(int owner, int a, int id, void *at);

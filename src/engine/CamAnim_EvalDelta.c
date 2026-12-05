@@ -4,7 +4,7 @@
 #include "nitro/fx/fx.h"
 
 extern void MI_CpuCopy8(const void *src, void *dst, unsigned int size);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
+
 extern void DispatchWithReentrantScratch(void *a, void *b);
 
 void CamAnim_EvalDelta(char *a, char *b, void *c)

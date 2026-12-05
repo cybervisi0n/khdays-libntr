@@ -23,9 +23,9 @@ typedef struct {
     int m[9];
 } MtxFx33;
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int dx, int dz);
-extern int VEC_Normalize(const VecFx32 *a, const VecFx32 *b);
+
 extern void SetIndexedSlot(int self, int action, void *cb);
 extern void Ov248_startAnim(int owner, int a);
 extern void MTX_RotY33_(MtxFx33 *mtx, int sinVal, int cosVal);

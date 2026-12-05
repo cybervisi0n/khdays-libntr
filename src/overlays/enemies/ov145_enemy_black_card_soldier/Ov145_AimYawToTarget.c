@@ -1,6 +1,6 @@
 /* Turns the heading toward the stored point, or toward the target when there is no point. */
 
-extern void VEC_Subtract(void *a, void *b, void *out);
+
 extern short FX_Atan2(int x, int y);
 
 void Ov145_AimYawToTarget(int *state) {

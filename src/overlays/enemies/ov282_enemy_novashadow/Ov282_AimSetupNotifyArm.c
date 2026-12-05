@@ -14,8 +14,8 @@
 struct h2 { unsigned short a, b; };
 struct hw60 { unsigned short lo : 8, hi : 8; };
 extern int  Ov107_FindNearestObject(int obj, int flag);
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern int  VEC_Normalize(void *in, void *out);
+
+
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern VecFx32 data_02042258;
 extern struct h2 data_ov282_020d4700;

@@ -5,9 +5,9 @@
 
 extern int Ov022_ValidateTargetRef();
 extern void *func_ov022_020ad0c0();
-extern void VEC_Subtract();
-extern int VEC_Mag();
-extern void VEC_Normalize();
+
+
+
 extern int FX_Atan2Idx();
 extern void Ov022_ActorSetState();
 

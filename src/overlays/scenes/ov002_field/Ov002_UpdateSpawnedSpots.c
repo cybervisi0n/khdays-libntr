@@ -65,10 +65,10 @@ extern Ov002SpotHolder data_ov002_0207fa28;
 extern SinCos data_0203d210[];
 extern int Ov002_GetModuleScale(void);
 extern int Ov002_GetCtxTableByte(int);
-extern int VEC_Normalize(const Ov002Vec3 *, Ov002Vec3 *);
-extern void VEC_Subtract(const Ov002Vec3 *, const Ov002Vec3 *, Ov002Vec3 *);
-extern void VEC_Add(const Ov002Vec3 *, const Ov002Vec3 *, Ov002Vec3 *);
-extern void VEC_MultAdd(int, const Ov002Vec3 *, const Ov002Vec3 *, Ov002Vec3 *);
+
+
+
+
 extern int VEC_DotProductFx16(const Ov002Vec3 *, const VecFx16 *);
 extern void Ov002_ReleaseSlotOwner(Ov002Spawned *);
 extern void Ov002_PlaceSlotMarkerOnGround(Ov002Spawned *);

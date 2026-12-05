@@ -3,11 +3,11 @@
 
 extern void NNS_G3dInit(void);
 extern void G3X_InitMtxStack(void);
-extern void GX_SetBankForTex(int bank);
-extern void GX_SetBankForTexPltt(int offset);
-extern void GX_SetBankForBG(int bank);
-extern void GX_SetBankForBGExtPltt(int bank);
-extern void GX_SetGraphicsMode(int a, int b, int c);
+
+
+
+
+
 extern void Ov001_SetupSubScreenBanks(void);
 extern void DispCnt_ApplyPendingMode(void);
 

@@ -37,7 +37,7 @@ struct ActorFlags60 {
 };
 
 extern struct Actor *Ov107_FindNearestObject(struct Actor *actor, int mode);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int x, int z);
 extern void Ov107_PostTagUpdate(struct Actor *actor, int arg1, int arg2);
 extern void Ov107_BuildAndSendUpdate(struct Actor *actor, int reactionId,

@@ -5,10 +5,10 @@
 
 #include "nitro/fx/fx.h"
 
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *unit);
-extern int VEC_Mag(const VecFx32 *v);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *src, VecFx32 *dst);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Ov098_ClaimSlotAndLaunch(VecFx32 *pos, VecFx32 *dir);                         /* Ov042_ClaimSlotAndLaunch */
 extern char *data_ov098_020bbda0;
 

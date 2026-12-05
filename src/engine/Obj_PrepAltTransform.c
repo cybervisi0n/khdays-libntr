@@ -24,8 +24,8 @@
 extern int  ArrayEntryPtrD0(int anchorIndex);
 extern void Transform_SetBasePos(int dst, void *src);
 extern void DispatchWithReentrantScratch(int dst, int cmd);
-extern void VEC_Add(const void *a, const void *b, void *out);
-extern void VEC_Subtract(const void *a, const void *b, void *out);
+
+
 extern void MTX_MakeRotXY43(int *dstMtx, unsigned angleX, unsigned angleY);
 extern void MTX_MultVec43(const void *v, const int *m, void *out);
 

@@ -12,8 +12,8 @@
 typedef struct { VecFx32 pos; int radius; } Sphere;
 typedef struct { u8 b0 : 1; u8 b1 : 1; } Bits;
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern int Ov237_AttackHitTest(int *node, void *sphere, void *box, void *segment, VecFx32 *push, int once, unsigned short effect, int kind);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);

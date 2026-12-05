@@ -27,8 +27,8 @@ typedef enum { OS_ARENA_MAIN = 0 } OSArenaId;
 extern u32 OVERLAY_28_ID[1];
 #define FS_OVERLAY_ID_ov028 ((FSOverlayID)(u32) & (OVERLAY_28_ID))
 
-extern BOOL FS_LoadOverlay(MIProcessor target, FSOverlayID id);
-extern BOOL FS_UnloadOverlay(MIProcessor target, FSOverlayID id);
+
+
 extern void *OS_AllocFromArenaLo(OSArenaId id, u32 size, u32 align);
 extern void *OS_GetArenaLo(OSArenaId id);
 extern void *OS_GetArenaHi(OSArenaId id);

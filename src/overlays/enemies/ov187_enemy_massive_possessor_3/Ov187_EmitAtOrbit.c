@@ -77,9 +77,9 @@ typedef struct {
     signed char actionSlot;
 } OrbitTask;
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *dst);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *dst);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *unit);
+
+
+
 extern int RandNextScaled();
 extern void SetIndexedSlot(OrbitTask *self, int slot, void *cb);
 extern void QuatFromAxisAngle(Quaternion *dst, const VecFx32 *axis, int angle);

@@ -43,7 +43,7 @@ typedef struct {
 
 extern int data_ov002_0207f62c;
 
-extern u64 OS_GetTick(void);
+
 extern int func_02020400(int nNumer, int nDenom);
 
 extern Ov002Progress *Ov002_GetMissionProgress(void);

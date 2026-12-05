@@ -52,7 +52,7 @@ extern Ov000NewGameContext *data_ov000_0205ac28;
 extern void *Msg_OpenContainerAndReadHeader(const void *descriptor, int mode);
 extern void *Archive_LoadFile(u32 handle, int heapId);
 extern void GXS_LoadBGPltt(const void *source, u32 offset, u32 size);
-extern void OS_Terminate(void);
+
 extern void GetResourceSubBlock_CHAR2(void *resource, Ov000ResourceBlock **block);
 extern void DC_FlushRange(const void *address, u32 size);
 extern void GXS_LoadBG1Char(const void *source, u32 offset, u32 size);

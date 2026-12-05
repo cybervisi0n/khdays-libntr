@@ -67,7 +67,7 @@ struct Actor {
 #define STATE_END 2
 
 extern void Ov022_StepAnchorDelta(struct Actor *pActor, VecFx32 *pOut);   /* Ov022_StepAnchorDelta */
-extern void VEC_Add(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
+
 extern void Actor_SetVecAndSyncChild(struct ActorNode *pNode, VecFx32 *pPos);      /* Actor_SetVecAndSyncChild */
 extern int Session_GetLocalPlayerIndex(void);
 extern void SceneNode_Enable(u16 *pAnimFlags);                                    /* SceneNode_Enable */

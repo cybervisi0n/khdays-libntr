@@ -19,7 +19,7 @@ extern int Ov008_GetCtxBlock9500(void);
 extern int Ov008_FindEntryById(int manager, int id);
 extern void Ov008_SetEntrySlotsVisible(int manager, int entry, int visible);
 extern void Ov008_DrawNumberDigits(int value);
-extern long long OS_GetTick(void);
+
 extern long long Ov008_GetLatchedTick(void);
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
 extern void Ov008_RenderTimeDigits(u32 value);

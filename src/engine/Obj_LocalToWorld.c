@@ -4,7 +4,7 @@
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
+
 
 typedef struct {
     char pad_00[0x10];

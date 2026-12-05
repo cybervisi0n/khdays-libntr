@@ -16,8 +16,8 @@ struct Ov245Chain {
     int anchors[4];    /* +0x3a4: each part spans anchors[i]..anchors[i + 1] */
 };
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void Ov107_AiState_PostTickBase(int self);
 
 void Ov245_ChainTeardown(int self) {

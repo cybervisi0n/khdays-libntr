@@ -102,7 +102,7 @@ struct Actor {
 extern u8 data_0204c248;
 extern const VecFx32 data_02041dc8;        /* kVecZero */
 
-extern int VEC_Normalize(VecFx32 *pSrc, VecFx32 *pDst);                         /* VEC_Normalize */
+                         /* VEC_Normalize */
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc, VecFx32 *pDst);          /* ScaleVec3Fx12 */
 extern int Session_RandNextScaled(int nRange);                                           /* Session_RandNextScaled */
 extern int Slot_EvalPackedParam(int nId, int nRule);                                   /* Slot_EvalPackedParam */

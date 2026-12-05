@@ -16,11 +16,11 @@ typedef struct { int m[9]; } Mtx33;
 struct Bits17a { unsigned char b0 : 1; };
 struct Shards { char pad[0x3c0]; int shards[8]; };
 
-extern int FX_Div(int a, int b);
+
 extern void ScaleVec3Fx12(int scale, Vec3 *v, Vec3 *out);
 extern int Collision_CastRay(int collision, Vec3 *start, Vec3 *ray);
 extern void ScaleVec3Fixed27(int scale, Vec3 *in, Vec3 *out);
-extern void VEC_Add(const Vec3 *a, const Vec3 *b, Vec3 *out);
+
 extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
 extern int RandNextScaled(int bound);
 extern void MTX_MultVec33(const Vec3 *pIn, const Mtx33 *pMtx, Vec3 *pOut);

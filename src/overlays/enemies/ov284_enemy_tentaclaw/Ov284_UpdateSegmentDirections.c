@@ -9,8 +9,8 @@
 
 #include "nitro/fx/fx.h"
 
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *a, VecFx32 *b);
+
+
 
 void Ov284_UpdateSegmentDirections(int unused, char **arg) {
     char **ctx;

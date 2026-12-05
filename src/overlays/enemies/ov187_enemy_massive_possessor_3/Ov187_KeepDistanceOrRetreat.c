@@ -8,7 +8,7 @@
 
 extern int  Ov107_FindNearestObject(int obj, int *out);
 extern void SetIndexedSlot(int self, int index, void *cb);
-extern int  FX_Sqrt(int x);
+
 extern void Ov187_LookAtQuat_2();
 extern void ScaleVec3Fx12();
 extern char data_02042258[];

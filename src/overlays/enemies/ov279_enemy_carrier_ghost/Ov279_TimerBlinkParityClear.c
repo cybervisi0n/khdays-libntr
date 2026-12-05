@@ -4,7 +4,7 @@
  * Increment the frame counter state[2] and write its parity into bit1 of *(*(state[0]+0x384))+0x5c.
  * While state[1] < 0x800 return. Once past: clear that bit1 and hand off via 0203c640(self).
  */
-extern int  FX_Div(int x, int k);
+
 extern void Task_MarkFinished(int self);
 
 void Ov279_TimerBlinkParityClear(int *self) {

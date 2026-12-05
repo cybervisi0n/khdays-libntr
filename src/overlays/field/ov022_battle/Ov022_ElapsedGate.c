@@ -16,7 +16,7 @@
  * Always finishes with func_ov022_02086d60(0x10000).
  */
 extern int NNSi_FndGetCurrentRootHeap(void);
-extern long long OS_GetTick(void);
+
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
 extern void func_ov022_02086d60(int arg0);
 extern int Ov022_StepCursorTween(void);

@@ -12,8 +12,8 @@
 #include "game/engine.h"
 
 struct q4 { int a, b, c, d; };
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern int  VEC_Normalize(void *a, void *b);
+
+
 extern void Quat_FromTwoVectors(void *out, void *fwd, void *dir);
 extern VecFx32 data_02042258;
 extern void SetIndexedSlot(int self, int idx, int cb);

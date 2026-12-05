@@ -9,7 +9,7 @@
 struct Bit0 { unsigned char b0 : 1; };
 
 extern int Session_GetLocalPlayerIndex(void);
-extern int VEC_Distance(int *a, int *b);
+
 extern void Slot_Spawn(unsigned int a, unsigned int b, int *c, unsigned int d);
 
 void Ov022_NotifyPeerHit(unsigned int *param_1, int *param_2, unsigned int param_3,

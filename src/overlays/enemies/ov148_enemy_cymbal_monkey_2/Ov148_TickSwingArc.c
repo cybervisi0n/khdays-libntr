@@ -16,8 +16,8 @@
 
 extern void Obj_RenderModel();
 extern int NNS_G3dGetResultMtx();
-extern void VEC_Subtract();
-extern int VEC_Normalize();
+
+
 extern void SetSubitemState();
 extern void QuatFromAxisAngle();
 extern VecFx32 data_02042264;

@@ -6,8 +6,8 @@
  * The cursor's position still advances by only `len`, and +0x10 is flagged so that a later
  * Ov024_MobiClip_StreamRead knows to settle the transfer and re-seek before reading normally.
  * Returns 0 if the read could not be issued. */
-extern int FS_SeekFile(int file, int pos, int whence);
-extern int FS_ReadFileAsync(int file, void *dst, unsigned int len);
+
+
 
 int Ov024_MobiClip_StreamReadAhead(int cur, void *dst, unsigned int len) {
     int pos = *(int *)(cur + 8);

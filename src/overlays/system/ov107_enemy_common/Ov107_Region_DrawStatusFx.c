@@ -19,10 +19,10 @@ typedef struct { int m[9]; } Mtx33;
 extern void *List_First(void *list);
 extern void *List_Next(void *list);
 extern void *Ov107_GetActorManager(void);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *src, VecFx32 *dst);
+
+
 extern void ScaleVec3Fx12(int factor, VecFx32 *src, VecFx32 *dst);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *out);
+
 extern void MTX_Identity33_(Mtx33 *m);
 extern void NNS_G3dGlbFlush(void);
 extern void NNS_G3dDraw(unsigned int *p);

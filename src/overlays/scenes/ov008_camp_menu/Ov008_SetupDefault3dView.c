@@ -30,7 +30,7 @@ typedef struct NNSG3dGlb {
 } NNSG3dGlb;
 
 extern NNSG3dGlb NNS_G3dGlb;
-extern void MTX_OrthoW(int, int, int, int, int, int, int, MtxFx44 *);
+
 extern void NNS_G3dGlbSetBaseScale(const VecFx32 *);
 extern void MTX_Identity33_(MtxFx33 *);
 extern void MI_Copy36B(const void *, void *);

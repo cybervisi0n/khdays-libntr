@@ -6,8 +6,8 @@
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern s64 func_020201b8(s64 num, s64 den);
 
 void Ov245_PlanHop(int *state, VecFx32 *target, int step) {

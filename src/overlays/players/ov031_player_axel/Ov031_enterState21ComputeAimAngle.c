@@ -3,9 +3,9 @@
 
 extern int Ov022_ValidateTargetRef(int this);
 extern int func_ov022_020ad0c0(int this);
-extern void VEC_Subtract(void *a, void *b, void *out);
-extern int VEC_Mag(void *v);
-extern void VEC_Normalize(void *a, void *b);
+
+
+
 extern int FX_Atan2Idx(int x, int z);
 extern void Ov031_ActorFireAttack(void);
 

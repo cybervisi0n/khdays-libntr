@@ -13,7 +13,7 @@ extern void Ov107_BuildAndSendUpdate(int actor, int a, int b, void *at);
 extern struct CastHit *Collision_CastSphere(void *world, void *from, VecFx32 *step, int radius);
 extern struct CastHit *Collision_CastRayEx(void *world, void *from, VecFx32 *ray, void *arg);
 extern void ScaleVec3Fixed27(int scale, VecFx32 *v, VecFx32 *d);
-extern void VEC_Add(void *a, void *b, VecFx32 *d);
+
 extern void func_ov107_020c0b90(int actor, int a, VecFx32 v, int d);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov240_stClearReadyFlag(int *node);

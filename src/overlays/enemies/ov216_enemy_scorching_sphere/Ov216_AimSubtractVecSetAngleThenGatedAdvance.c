@@ -3,8 +3,8 @@
 
 extern int Ov107_FindNearestObject(int node, int flag);
 extern int SetIndexedSlot();
-extern int VEC_Subtract();
-extern int VEC_Normalize();
+
+
 extern short FX_Atan2();
 extern int Ov216_AiCountdownQueue6(int this_, int x);
 

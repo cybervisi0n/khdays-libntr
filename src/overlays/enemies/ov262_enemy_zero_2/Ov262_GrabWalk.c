@@ -10,10 +10,10 @@
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
-extern void VEC_Subtract(void *a, void *b, void *d);
-extern int VEC_Normalize(void *a, void *d);
+
+
 extern void Ov262_SetFacingAnchor(void *anchor, VecFx32 *dir, const VecFx32 *pos);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
 extern void ScaleVec3Fx12(int scale, void *v, void *d);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const VecFx32 data_02041dc8;

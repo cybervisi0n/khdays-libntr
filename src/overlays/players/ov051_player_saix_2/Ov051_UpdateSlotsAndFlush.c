@@ -3,7 +3,7 @@
 
 extern void Ov051_DispatchWhenStateActive(int a);
 extern void NNS_G3dGlbFlush(void);
-extern void GX_SendFifoWords(int a, int b, int c);
+
 extern void NNS_G3dDraw(int a);
 
 typedef struct { unsigned char b0 : 1; } Flags;

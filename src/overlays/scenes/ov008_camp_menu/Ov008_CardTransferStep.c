@@ -1,8 +1,8 @@
 #include "game/engine.h"
 
 extern int Ov008_CARD_TryWaitRomAsync(void);
-extern int CARD_GetResultCode(void);
-extern void CARD_UnlockBackup(int id);
+
+
 extern void Ov008_EmitCommandVariantA(int arg0, int arg1, int arg2);
 
 extern unsigned char data_ov008_02090fb4[];

@@ -78,9 +78,9 @@ extern short data_0203d210[];            /* sin, cos pairs by angle >> 4 */
 
 extern void Ov022_GetSlotPos(struct Actor *pActor, int nSlot, VecFx32 *pOut);   /* Ov022_GetSlotPos */
 extern void MTX_RotY33_(MtxFx33 *pMtx, int nSin, int nCos);
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 extern void MTX_MultVec33(VecFx32 *pVec, MtxFx33 *pMtx, VecFx32 *pOut);
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 
 int Ov022_RunContactMode2(struct Actor *pActor, struct ComboSlot *pSlot, int bFull)
 {

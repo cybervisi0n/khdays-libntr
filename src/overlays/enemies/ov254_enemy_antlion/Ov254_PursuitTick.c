@@ -22,16 +22,16 @@ struct Ov254 {
 };
 
 extern void Ov254_ChooseWaypoint(int *state, int a, int b);
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
+
 extern fx16 FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
-extern int VEC_Mag(VecFx32 *v);
-extern int FX_Div(int num, int den);
+
+
 extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
 extern void MTX_MultVec33(VecFx32 *v, Mtx33 *m, VecFx32 *d);
 extern void Ov254_PickRoutePoint(int *state);
-extern void VEC_Add(void *a, void *b, VecFx32 *d);
+
 extern void Ov254_InvokeHookAndRearm2_2(int shard, VecFx32 *at);
 extern int Ov107_QuerySphereContacts(int collision, Sphere *sphere, int *out, VecFx32 *outDir);
 extern void Ov107_PostTagUpdate(int owner, int pose, int loop);

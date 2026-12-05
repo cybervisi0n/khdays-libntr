@@ -23,9 +23,9 @@ typedef struct {
 } HoverState;
 
 extern void Ov261_SetFacingAnchor(VecFx32 *anchor, VecFx32 *pos, VecFx32 *target);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *d);
-extern int VEC_Normalize(const VecFx32 *a, VecFx32 *d);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
+
+
 extern void Ov107_BuildAndSendUpdate(int actor, int reaction, int mode, VecFx32 *at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const VecFx32 data_02042258;

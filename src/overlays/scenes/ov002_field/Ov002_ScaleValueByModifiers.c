@@ -3,7 +3,7 @@
  * the result. Rounds up on the way back out of Q12. Values that start at or
  * below zero are returned untouched. */
 extern int Slot_EvalPackedParam(void *self, int prop);
-extern int FX_Mul(int value, int scale);
+
 
 int Ov002_ScaleValueByModifiers(void *self, int value) {
     int q = value << 0xc;

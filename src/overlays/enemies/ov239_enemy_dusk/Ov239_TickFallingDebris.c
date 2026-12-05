@@ -37,7 +37,7 @@ static inline void VEC_Set(VecFx32 *vec, int x, int y, int z) {
 
 extern void Ov107_BuildAndSendUpdate(int a, int b, int c, int d);
 extern int Vec3TransformViaTempMtx(void *a, int m, void *d);
-extern int VEC_Add(void *a, int b, void *d);
+
 extern void Ov239_ContactSweep(int *node, int a, VecFx32 *v);
 extern void SetIndexedSlot(int *self, int slot, int arg);
 

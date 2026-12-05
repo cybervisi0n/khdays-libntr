@@ -16,7 +16,7 @@ typedef struct {
     int nOwner;                         /* +0x30 */
 } Ov002PoolEntry;
 
-extern unsigned long long OS_GetTick(void);
+
 extern void Ov002_ReleasePoolEntry(Ov002PoolEntry *pEntry, int bNotify);
 extern void Ov002_RenderDecimalIntoEntry(Ov002PoolEntry *pEntry, int nValue);
 

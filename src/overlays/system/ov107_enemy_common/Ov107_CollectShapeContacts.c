@@ -57,9 +57,9 @@ typedef struct ChildOffset {
 extern void QuatFromAxisAngle(Quat *out, const VecFx32 *axis, int angle);
 extern void Vec3TransformViaTempMtx(void *in_vec, int unused, void *out_vec);
 extern fx32 OBB_DistSqToPoint(VecFx32 *point, Box *box, fx32 *outX, fx32 *outY, fx32 *outZ);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *out);
-extern fx32 VEC_Normalize(const VecFx32 *source, VecFx32 *destination);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *out);
+
+
+
 
 extern const VecFx32 data_02042270;
 extern const VecFx32 data_02042264;

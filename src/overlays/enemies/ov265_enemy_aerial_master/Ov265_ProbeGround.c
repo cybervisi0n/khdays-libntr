@@ -12,7 +12,7 @@ extern void *Collision_CastRay(void *pColl, VecFx32 *pFrom, VecFx32 *pDir);
 extern void *Collision_CastSphere(void *pColl, VecFx32 *pFrom, VecFx32 *pDir, int nFlags);
 extern void  ScaleVec3Fixed27(int nScale, VecFx32 *pIn, VecFx32 *pOut);
 extern void  Ov265_rotateVecByOwnerYaw(VecFx32 *pIn, int *node, VecFx32 *pOut);
-extern void  VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *out);
+
 
 int Ov265_ProbeGround(int *node, VecFx32 *dir, int bRay)
 {

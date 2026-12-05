@@ -7,7 +7,7 @@
 #include "game/engine.h"
 
 extern fx16 FX_Atan2(int x, int z);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
 extern const short data_0203d210[];
 
 #define ANG2IDX(a) ((unsigned short)(((long long)(a) * 0x28be60db9391LL + 0x80000000000LL) >> 44) >> 4)

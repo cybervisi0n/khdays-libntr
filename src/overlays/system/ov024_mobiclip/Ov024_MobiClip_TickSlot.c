@@ -47,11 +47,11 @@ struct MobiClipGlobals {
 extern struct MobiClipGlobals data_ov024_02093a2c;
 extern int data_ov024_0209ba48;
 
-extern s64 OS_GetTick(void);
-extern void OS_SetAlarm(void *pAlarm, u64 nTick, void *pfnHandler, void *pArg);
-extern void SND_SetChannelVolume(u32 nChannelMask, int nVolume, int nShift);
-extern void SND_FlushCommand(int nChannel);
-extern void OS_CancelAlarm(void *pAlarm);
+
+
+
+
+
 extern void Ov024_MobiClip_StartAudio(struct MobiClipAudioStream *pAudio);
 extern int Ov024_MobiClip_DecodeAudioEntryChecked(void *pStream);
 extern void Ov024_AdvanceNodeAnim(struct MobiClipFrameTimer *pTimer);

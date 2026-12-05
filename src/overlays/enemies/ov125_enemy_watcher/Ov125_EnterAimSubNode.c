@@ -6,7 +6,7 @@
  * regions 0,2,4 via 0203b9fc(state[4], region, 0, 1). Zero state[0xc], then hand off to the
  * 020ce998 state.
  */
-extern void VEC_Add(void *a, void *b, void *out);
+
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
 extern int *Ov107_GetActorManager(void);
 extern void Srt_SetTranslation(int p, void *v);

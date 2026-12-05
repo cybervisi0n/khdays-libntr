@@ -12,14 +12,14 @@ struct Sphere { VecFx32 vCentre; int nRadius; };
 struct Flags17a { u8 b0 : 1, b1 : 1; };
 
 extern int Ov107_CollectSphereOverlaps(void *item, struct Sphere *sphere, void *out);
-extern void VEC_Subtract(void *a, void *b, void *d);
-extern int VEC_Normalize(void *a, void *d);
+
+
 extern void ScaleVec3Fx12(int scale, void *v, void *d);
 extern int Ov107_InvokeHitCallback(void *hit, int actor, void *item, int mode, void *push, int z);
 extern void func_ov107_020c0b90(void *item, int a, VecFx32 v, int b);
 extern void Ov107_BuildAndSendUpdate(int actor, int a, int id, void *at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-extern int VEC_Mag(const VecFx32 *v);
+
 
 void Ov176_DashTick(int *node)
 {

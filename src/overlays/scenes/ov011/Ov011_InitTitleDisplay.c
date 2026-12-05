@@ -18,13 +18,13 @@
 #define reg_G2S_DB_BG2CNT   (*(REGType16v *)0x0400100c)
 #define reg_G2S_DB_BG3CNT   (*(REGType16v *)0x0400100e)
 
-extern void GX_SetBankForBG(int nBank);
-extern void GX_SetBankForOBJ(int nBank);
-extern void GX_SetBankForBGExtPltt(int nBank);
-extern void GX_SetBankForSubBG(int nBank);
-extern void GX_SetBankForSubOBJ(int nBank);
-extern void GX_SetBankForSubBGExtPltt(int nBank);
-extern void GX_SetGraphicsMode(int nDispMode, int nBgMode, int nBg0_2d3d);
+
+
+
+
+
+
+
 extern void GXS_SetGraphicsMode(int nBgMode);
 
 static inline void G2_SetBG0Control(int screenSize, int colorMode, int screenBase, int charBase, int bgExtPltt)

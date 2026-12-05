@@ -21,8 +21,8 @@ typedef struct {
 
 extern int Ov107_FindNearestObject(int owner, int a);
 extern void SetIndexedSlot(int self, int action, void *cb);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *a, const VecFx32 *b);
+
+
 extern void Ov107_BuildAndSendUpdate(int owner, int a, int b, int ptr);
 extern void Ov263_Item_AiChargeTick(void);
 

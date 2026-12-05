@@ -8,7 +8,7 @@ typedef struct {
     int field_18;
 } A;
 
-extern void VEC_Subtract(int *a, int *b, int *out);
+
 extern short FX_Atan2(int x, int z);
 
 void Ov283_Item_AiAimAtTarget(A *a, void *b) {

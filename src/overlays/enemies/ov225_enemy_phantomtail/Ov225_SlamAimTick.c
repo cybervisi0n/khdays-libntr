@@ -12,8 +12,8 @@ typedef struct { int m[9]; } Mtx33;
 struct CollisionHit { int pad00; int pad04; int pad08; int nAlong; };
 
 extern int RandNextScaled(int bound);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
 extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);

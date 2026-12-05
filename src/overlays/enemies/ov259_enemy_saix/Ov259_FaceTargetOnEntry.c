@@ -1,7 +1,7 @@
 /* Face the target on entry: clear the pause flag (+0xac), and if a target is set (node[3]) compute
  * the heading to it (atan2 of the flattened owner->target vector) into node[0x1f]/[0x1e]; then
  * register the think callback. */
-extern void VEC_Subtract(void *a, void *b, void *d);
+
 extern short FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int self, int idx, void *cb);
 extern void Ov259_EnterLunge(void);

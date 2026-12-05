@@ -16,12 +16,14 @@
  * is used here, so it is prototyped to return int.
  */
 
+#inlude "nitro/fx/fx.h"
+
 typedef struct {
     short sin;
     short cos;
 } SinCos;
 
-extern int   FX_Div(int a, int b);
+
 extern int   func_02020400(int a, int b);
 extern SinCos data_0203d210[];
 

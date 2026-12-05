@@ -1,9 +1,9 @@
 #include "game/engine.h"
 
-extern void GX_SetGraphicsMode(int a, int b, int c);
-extern void GX_SetBankForBG(int bank);
-extern void GX_SetBankForBGExtPltt(int bank);
-extern void GX_SetBankForOBJ(int bank);
+
+
+
+
 
 /* Configure the sub-screen display for the ov007 text scene: reset brightness,
  * assign VRAM banks, then set DISPCNT (BG mode + ext-palette), BG1/BG2 control

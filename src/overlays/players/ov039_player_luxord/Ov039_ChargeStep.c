@@ -19,7 +19,7 @@
 typedef struct { unsigned char b0 : 1, b1 : 1; } Flags;
 
 extern int Ov022_StepAnchorDelta(char *self, void *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Ov039_StartFlight(char *self);
 extern void *Ov022_ActorSetState(char *self, int state);
 extern char *data_ov039_020b5600;

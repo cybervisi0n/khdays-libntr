@@ -53,7 +53,7 @@ extern int  Ov025_FirstPositiveCountNodeOfList(void);                           
 extern Ov008MissionListEntry *Ov025_GetNextMissionEntry(Ov008MissionListEntry *pEntry); /* Ov008_GetNextMissionEntry */
 extern u32  GameState_GetField(int nField, int nBits);                         /* GameState_GetField */
 extern int  Ov025_FireNodeTutorialOnce(void);                                    /* Ov008_FireNodeTutorialOnce */
-extern long long OS_GetTick(void);                                     /* GetTick64 */
+                                     /* GetTick64 */
 extern int  Ov025_GetCtxObject9634(void);                                    /* Ov008_GetCtxObject9634 */
 extern int  Ov025_GetCtxObject9630(void);                                    /* Ov008_GetCtxObject9630 */
 extern int  Ov025_AnyMissionKindPending(void);                                    /* Ov008_AnyMissionKindPending */

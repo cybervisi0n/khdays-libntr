@@ -40,10 +40,10 @@ struct Ov264Params {
 
 extern int Ov107_CollectSphereOverlaps(struct Ov264Owner *owner, void *query, void *out);
 extern int Ov107_CollectEntitiesTouchingDisc(struct Ov264Owner *owner, struct Ov264Params *params, void *out);
-extern void VEC_Subtract(void *a, void *b, void *d);
-extern int VEC_Normalize(void *a, void *d);
+
+
 extern void ScaleVec3Fx12(int scale, void *v, void *d);
-extern void VEC_Add(void *a, void *b, void *d);
+
 /* Defined taking kind as int: declared narrower here, which is what makes mwcc truncate the
  * argument at the call as the ROM does (declared as defined, the code comes out different). */
 extern int Ov107_InvokeHitCallback(struct Ov264Hit *hit, struct Ov264Owner *a, struct Ov264Owner *b,

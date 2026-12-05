@@ -27,7 +27,7 @@ extern int Ov002_PlaceElementNode(void *obj, int node, PlaceParams *out,
 extern void Ov002_BuildSpawnPosition(VecFx32 *out, const VecFx32 *pos,
                                  const PlaceParams *params);
 extern void Ov002_PushBucketNode(int idx, int *node);
-extern int FX_Mul(int a, int b);
+
 extern void Ov014_TickHeightMotion(void);
 extern unsigned char data_0204c240;
 

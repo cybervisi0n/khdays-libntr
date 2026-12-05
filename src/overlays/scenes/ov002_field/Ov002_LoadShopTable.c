@@ -1,4 +1,4 @@
-extern int SND_RegisterSeq(void *name, int mode);
+
 extern void InstallHandlerPairByFlag(int a);
 extern int ResSlot_Acquire(int h, int a);
 extern int Obj_GetIndirectWord(int h, int kind);

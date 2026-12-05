@@ -4,8 +4,8 @@
 extern void Ov050_ComputeApproachVelocity(VecFx32 *out, void *a, int b, int c);
 extern void Ov022_ResolveShotHit(void *a, int b, VecFx32 *c, VecFx32 *d);
 extern void func_ov022_02091540(int a, int b);
-extern int VEC_Distance(int a, VecFx32 *b);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *c);
+
+
 extern void Ov022_ReleaseRigSlots(int a, int b);
 
 /* Per-frame homing/approach step: copy the target's stored offset (+0xcc) into a

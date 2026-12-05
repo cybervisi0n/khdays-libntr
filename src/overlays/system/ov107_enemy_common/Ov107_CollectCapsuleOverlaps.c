@@ -6,7 +6,7 @@
 
 extern int List_First(void *list);
 extern int Capsule_ClosestToBox(void *a, void *b, int c, int d, int e, int f);
-extern int FX_Sqrt(int x);
+
 
 typedef struct { int w[8]; } Blk32;
 

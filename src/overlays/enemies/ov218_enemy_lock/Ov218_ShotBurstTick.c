@@ -36,8 +36,8 @@ struct ShotState {
 };
 
 extern int Ov107_CollectSphereOverlaps(int owner, struct Sphere *query, int *out);
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 /* Defined taking kind as int: declared narrower here, which is what makes mwcc truncate the
  * argument at the call as the ROM does (declared as defined, the code comes out different). */

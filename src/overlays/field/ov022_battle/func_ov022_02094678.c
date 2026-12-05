@@ -1,6 +1,6 @@
 /* Returns the gauge rate for a count out of a total, scaled by the frame-rate mode. */
 
-extern int FX_Div(int arg0, int arg1);
+
 extern int gObjSystem;
 
 int func_ov022_02094678(int arg0, unsigned int arg1) {

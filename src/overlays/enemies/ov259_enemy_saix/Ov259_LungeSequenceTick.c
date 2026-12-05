@@ -18,8 +18,8 @@ typedef struct { int x, y, z, w; } Quat;
 extern int Ov259_FaceTargetGap(int *node);
 extern void Ov259_RefreshAim(int *node);
 extern void Ov259_ForwardSweep(int body, int a, int b, VecFx32 lift);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
+
+
 extern fx16 FX_Atan2(int x, int y);
 extern void Ov259_LaunchHelper(int helper, int climb, VecFx32 *dir, int heading);
 extern void Ov259_MirrorPartnerPose(int *node, int pose, int mode);

@@ -62,9 +62,9 @@ extern Ov022RootContext *NNSi_FndGetCurrentRootHeap(void);
 extern int func_ov022_02083f0c(void);
 extern void Ov002_ResetViewToDefault(void);
 extern int Ov002_ResourceNodeCallback(Ov022DisplayRecord *record);
-extern u64 OS_GetTick(void);
+
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
-extern int FX_Div(int numerator, int denominator);
+
 extern void Ov002_ReaimActor();
 
 void Ov022_DrawSelectionMarkers(void *state,

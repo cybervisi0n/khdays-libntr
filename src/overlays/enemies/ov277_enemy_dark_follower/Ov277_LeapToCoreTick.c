@@ -41,11 +41,11 @@ static inline int FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
-extern int FX_Div(int num, int den);
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const void *a, const void *b, void *out);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
+
+
 extern void Srt_SetTranslation(int srt, VecFx32 *pos);
 extern int Ov107_AiState_ApplyHit(int other, int source, struct HitPacket *packet);
 extern int *Ov107_GetActorManager(void);

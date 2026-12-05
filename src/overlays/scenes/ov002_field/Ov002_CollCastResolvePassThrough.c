@@ -8,12 +8,12 @@ extern void NNSi_FndGetCurrentRootHeap(void);
 /* Surface attribute record for one slot id of a hit, or 0. */
 extern int Actor_GetRecord(void *hit, int slotId);
 /* Distance between two points, through the hardware square root. */
-extern int VEC_Distance(const VecFx32 *a, const VecFx32 *b);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
+
 extern void VEC_MultAdd(int k, const VecFx32 *a, const VecFx32 *b,
                         VecFx32 *out);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Mag(const VecFx32 *v);
+
+
 
 /* Resolve one collision-cast hit against the pass-through attribute.
  *

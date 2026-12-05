@@ -14,7 +14,7 @@ typedef struct { unsigned short lo : 8, hi : 8; } Hw60;
 
 extern void Ov212_GrabPhaseMachine(int *state);
 extern void Srt_SetRotationQuat(void *srt, Quat *q);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern int *Collision_CastRay(void *world, VecFx32 *origin, VecFx32 *dir);
 extern int Ov212_CheckState6c(int *state, int a);
 extern const VecFx32 data_02042264;

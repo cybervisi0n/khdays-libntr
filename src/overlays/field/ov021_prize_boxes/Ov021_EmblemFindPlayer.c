@@ -28,7 +28,7 @@ extern int   func_ov022_020882f8(void);                               /* number 
 extern int   Ov022_GetEntryField66(int nSeat);                          /* seat -> owner slot */
 extern int   Ov002_GetSlotTableByte(int nGroup);                         /* a group's piece kind */
 extern VecFx32 *func_ov022_020881f8(int nSeat);                       /* where the seat is */
-extern int   VEC_Distance(VecFx32 *pA, VecFx32 *pB);                 /* VEC_Distance */
+                 /* VEC_Distance */
 
 int Ov021_EmblemFindPlayer(Ov021Emblem *pSelf)
 {

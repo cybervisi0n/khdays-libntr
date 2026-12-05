@@ -5,9 +5,9 @@
 #include "nitro/fx/fx.h"
 
 extern char *Ov107_FindNearestObject(char *o, int a);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int a, int b);
-extern int VEC_Mag(VecFx32 *v);
+
 
 int Ov254_TrackTargetFlatDistance(char *self) {
     VecFx32 d;

@@ -83,7 +83,7 @@ struct MoveProbe {
 extern int func_ov022_0208a9ac(int nRadius, int nPending, int nTimer);
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc,
                           VecFx32 *pDst);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *pOut);
+
 extern void Ov022_MovePartTo(struct ReactionCtx *pCtx,
                                 struct SlotPart *pPart,
                                 VecFx32 *pAt, VecFx32 *pDir);

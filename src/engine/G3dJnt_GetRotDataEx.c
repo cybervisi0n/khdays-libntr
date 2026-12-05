@@ -28,7 +28,7 @@ typedef struct NNSG3dResJntAnm {
 extern BOOL func_01ffae5c(MtxFx33 *pRot, const void *pArrayRot3,
                           const void *pArrayRot5, u32 info);
 extern void func_01ffa7fc(VecFx32 *first, VecFx32 *second);
-extern fx32 VEC_Normalize(const VecFx32 *src, VecFx32 *dst);
+
 
 static inline void vecCross_(const VecFx32 *a, const VecFx32 *b, VecFx32 *axb)
 {

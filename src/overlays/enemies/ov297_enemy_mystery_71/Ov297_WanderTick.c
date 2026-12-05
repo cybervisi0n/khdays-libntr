@@ -20,14 +20,14 @@
 
 struct Bits17a { u8 bit0 : 1, bit1 : 1; };
 
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern int Ov297_AcquireTargetGapAndAngle(int *node);
 extern void Ov297_UpdateHeadingVector(int *node);
 extern fx16 FX_Atan2(int x, int z);
 extern int Ov107_FindNearestObject(int actor, int mode);
-extern int VEC_DotProduct(VecFx32 *a, VecFx32 *b);
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern void Ov297_MapHeldItemKindToAnim(int actor, int anim);
 extern short data_0203d210[];

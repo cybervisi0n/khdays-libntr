@@ -52,7 +52,7 @@ extern void VEC_Add(VecFx32 *pA, VecFx32 *pB,
 extern void func_ov022_02091540(u16 *pFlags, int nDelta);
 extern void Ov022_ResolveShotHit(struct ReactionCtx *pCtx, struct Shot *pShot,
                                 VecFx32 *pAt, VecFx32 *pDelta);
-extern int VEC_Distance(VecFx32 *pA, VecFx32 *pB);
+
 extern void Ov022_MarshalStateByte9(struct ReactionCtx *pCtx, struct Shot *pShot);
 extern void Ov022_ReleaseRigSlots(struct Shot *pShot, int nRig);
 

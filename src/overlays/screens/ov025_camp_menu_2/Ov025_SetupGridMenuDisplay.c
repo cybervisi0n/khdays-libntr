@@ -48,14 +48,14 @@ extern void *G2_GetBG2ScrPtr(void);
 extern void *G2_GetBG3ScrPtr(void);
 extern void *G2_GetBG1CharPtr(void);
 extern int   MIi_CpuClearFast(u32 nValue, void *pDst, u32 nSize);    /* declared with a result: see Codegen */
-extern void  GX_SetBankForBG(int nBank);
-extern void  GX_SetBankForOBJ(int nBank);
-extern void  GX_SetBankForBGExtPltt(int nBank);
-extern void  GX_SetGraphicsMode(int nMode, int nBgMode, int nBg0Mode);         /* GX_SetGraphicsMode */
-extern void  GX_SetBankForSubBG(int nBank);
-extern void  GX_SetBankForSubOBJ(int nBank);
-extern void  GX_SetBankForSubBGExtPltt(int nBank);
-extern void  GX_SetBankForSubOBJExtPltt(int nBank);
+
+
+
+         /* GX_SetGraphicsMode */
+
+
+
+
 extern void  Ov025_SetMode95d0(int nMode);                              /* Ov008_SetRenderModeWord */
 
 #pragma push

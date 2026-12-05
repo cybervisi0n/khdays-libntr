@@ -8,10 +8,10 @@
 #include "game/engine.h"
 
 extern int  Ov107_FindNearestObject(int obj, int *out);
-extern int  FX_Sqrt(int x);
+
 extern void SetIndexedSlot(int self, int index, void *cb);
 extern void Ov187_LookAtQuat_2();
-extern void VEC_CrossProduct();
+
 extern void ScaleVec3Fx12();
 extern char data_02042258[];
 extern char data_02042264[];

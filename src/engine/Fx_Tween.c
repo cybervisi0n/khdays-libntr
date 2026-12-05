@@ -33,7 +33,7 @@
 #define DIV_RESULT32  (*(volatile s32 *)0x040002a0)
 #define DIV_RESULT    (*(volatile s64 *)0x040002a0)
 
-extern int FX_Div(int x, int y);
+
 
 static inline s32 FX_Mul(s32 a, s32 b)
 {

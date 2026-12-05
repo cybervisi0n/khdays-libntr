@@ -149,7 +149,7 @@ typedef struct Ov027SessionInfo {
     u16  nRoom;               /* 0x02: the room number */
 } Ov027SessionInfo;
 
-extern int   FX_Mul(int nA, int nB);                         /* FX_Mul */
+                         /* FX_Mul */
 extern void  Ov027_ObjectAimAt(Ov027Object *pObject, Fx32Pair *pTarget); /* Ov027_ObjectAimAt */
 /* khdays: shared-bss */
 int data_ov027_02084360 = 0;                                        /* the fade-out frame counter */

@@ -30,8 +30,8 @@ extern void MIi_CpuCopy16(const void *src, void *dest, unsigned int size);
 extern ScriptValue *ScriptVm_ResolveOperand(ScriptContext *ctx, u16 *operand);
 extern fx32 Script_ValueToFx32(ScriptValue *v);      /* value as fixed point */
 extern int GetField4UnlessState2(ScriptValue *v);       /* value as integer */
-extern fx32 FX_Mul(fx32 a, fx32 b);      /* FX_Mul */
-extern fx32 FX_Div(fx32 a, fx32 b);             /* FX_Div */
+      /* FX_Mul */
+             /* FX_Div */
 extern int func_02020400(int a, int b);         /* integer divide */
 
 #define BINARY_CMP(OP)                                                          \

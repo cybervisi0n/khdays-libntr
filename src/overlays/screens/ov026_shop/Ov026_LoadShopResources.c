@@ -65,7 +65,7 @@ extern char gOv026UiShopShopPath[];                                /* "ui/shop/s
 extern int   Msg_OpenContainerAndReadHeader(const char *pPath, int nHeap);         /* Msg_OpenContainerAndReadHeader */
 extern void  Ov026_Container_Init(void *pTracker, const Ov008SurfaceConfig *pConfig);
 extern void *Archive_LoadFile(u32 nHandle, int nHeap);               /* Archive_LoadFile */
-extern void  GX_LoadBGPltt(const void *pSrc, u32 nOffset, u32 nSize);
+
 extern void  GetResourceSubBlock_CHAR2(void *pFile, Ov008CharacterBlock **ppBlock); /* GetResourceSubBlock_CHAR2 */
 extern void  DC_FlushRange(const void *pAddress, u32 nSize);
 extern void  GX_LoadBG2Char(const void *pSrc, u32 nOffset, u32 nSize);

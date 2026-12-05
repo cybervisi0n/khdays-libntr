@@ -15,10 +15,10 @@ typedef struct {
     char *src;
 } Obj;
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Srt_SetTranslation(Mat *mat, VecFx32 *translation);
 
 void Ov164_InitModelPose(Obj *obj, int flag) {

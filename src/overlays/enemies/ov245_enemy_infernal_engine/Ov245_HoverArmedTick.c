@@ -10,7 +10,7 @@
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void Ov245_ResetMode(int actor);
-extern int FX_Div(int num, int den);
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov245_HoverTick(void);
 extern void Ov245_ApplyRecoilPush(void);

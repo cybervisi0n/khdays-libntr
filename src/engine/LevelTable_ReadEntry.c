@@ -14,7 +14,7 @@ typedef struct {
     int fc;
 } LevelEntry;
 
-extern int OS_SPrintf(char *dst, const char *fmt, ...);
+
 extern void *Archive_LoadFile(const char *path, int heap);
 extern void NNSi_FndFreeFromDefaultHeap(void *p);
 extern char *data_02042a70[];

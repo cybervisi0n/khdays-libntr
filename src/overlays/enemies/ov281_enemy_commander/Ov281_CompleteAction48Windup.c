@@ -6,7 +6,7 @@
 #include "game/enemy_common.h"
 
 extern int Ov107_FindNearestObject(int actor, int mode);
-extern void VEC_Subtract(void *a, void *b, void *out);
+
 extern fx16 FX_Atan2(int x, int z);
 extern void Ov107_BuildAndSendUpdate(int actor, int resource, int mode, int position);
 extern void SetIndexedSlot(void *node, int index, void *next);

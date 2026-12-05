@@ -15,7 +15,7 @@
 struct bf { unsigned b : 8; };
 
 extern int Ov191_FindTarget(int obj, int *out);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int x, int z);
 extern void Ov191_ProbeGroundBelowNode(int *node, VecFx32 *out);
 extern long long FX_DivFx64c(int num, int denom);

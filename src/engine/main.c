@@ -27,7 +27,7 @@
  * ==========================================================================*/
 
 #include "nitro/types.h"
-#include "nitro/os_types.h"
+#include "nitro/os.h"
 
 #include "game/scene.h"
 #include "game/heap.h"
@@ -37,25 +37,25 @@ extern u32 OVERLAY_1_ID[1];
 #define FS_OVERLAY_ID_ov001 ((FSOverlayID)(u32)&OVERLAY_1_ID)
 
 /* ---- core services / overlays ---- */
-extern void  OS_Init(void);                 /* early system init            */
-extern void  FS_Init(int mode);                   /* 0x0200a9a8                   */
-extern int   FS_LoadOverlay(int proc, FSOverlayID overlay);
-extern int   FS_UnloadOverlay(int proc, FSOverlayID overlay);
+                 /* early system init            */
+                   /* 0x0200a9a8                   */
+
+
 extern void  Ov001_BootInit(void);           /* ov001_BootInit  (HW init)    */
 extern void  G3d_InitSbcFuncTable(void);                 /* subsystem init               */
 extern void  InputState_Init(void);                 /* task-system init             */
-extern void  OS_GetOwnerInfo(OSOwnerInfo *info);
+
 /* The game's language; main passes a second word, 0, which the function does not read. */
 extern void  Msg_SetLanguage(int language, int unused);
 extern int   func_02016264(void *list);           /* init global list             */
-extern int   FS_TryLoadTable(int a, int b);       /* 0x0200b100  resource table   */
+       /* 0x0200b100  resource table   */
 extern void  Obj_InitSystem(void);
 extern void  Callbacks_Init(void);
 extern void  SoundCtx_Init(void);
 extern void  InstantiateClass(void *classDesc, int ctorArg);
 
 /* ---- per-frame ---- */
-extern void  OS_WaitVBlankIntr(void);             /* 0x02003878  frame begin      */
+             /* 0x02003878  frame begin      */
 extern unsigned int VBlank_GetCount(void);   /* GetVBlankCount               */
 extern void  GXi_FlushCommandList(void);                 /* present / VBlank swap        */
 extern void  FrameStep_UpdateTaskQueue(void);                 /* FrameStep_UpdateTaskQueue    */
@@ -67,7 +67,7 @@ extern void  SoundMgr_Update(void);
 extern int   Game_PollSceneAlive(void);                 /* Game_PollSceneAlive          */
 
 /* ---- transition / teardown ---- */
-extern void  GX_DispOff(void);
+
 extern void  DispCnt_ApplyPendingMode(void);
 extern int   PM_SetLCDPower(int a);                /* DispatchNormalizedArg        */
 extern int   PM_GoSleepMode(int a, int b, int c);
@@ -75,7 +75,7 @@ extern int   PM_GetLCDPower(void);
 extern int   Sleep_IsAllowed(void);
 extern void  NNS_SndPlayerPauseAll(int flag);
 extern int   SoundMgr_PauseBgm(int flag);
-extern void  OS_Sleep(unsigned int ms);
+
 extern int  GetMasterBrightnessMain(void);
 extern void  SetMasterBrightnessMain(int brightness);
 extern int  GetMasterBrightnessSub(void);

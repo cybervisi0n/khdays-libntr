@@ -11,12 +11,12 @@
 extern void          *data_0204be14;
 extern unsigned short  data_0204be10;
 extern void          *gMainHeap;
-extern int   OS_GetLockID(void);
-extern void  OS_Terminate(void);
-extern void  CARD_LockBackup(int deviceId);
+
+
+
 extern int   Ov000_IdentifyBackup(void);
 extern int   Ov000_VerifySaveSignature(void);
-extern void  CARD_UnlockBackup(int deviceId);
+
 extern void  Ov000_SetupWorkArea(int);
 
 int Ov000_InitSaveSystem(void) {

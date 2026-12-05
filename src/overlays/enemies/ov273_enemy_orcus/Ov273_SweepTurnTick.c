@@ -13,13 +13,13 @@ struct m4 { int w[4]; };
 
 extern int  Ov107_FindNearestObject(int obj, int flag);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-extern int FX_Div(int num, int den);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
+
 extern void Quat_FromTwoVectors(void *rotation, const VecFx32 *from, const VecFx32 *to);
 extern void Quat_Slerp(void *a, int s, void *b, void *m);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Ov107_BuildAndSendUpdate(int actor, int id, int kind, void *anchor);
 extern void Ov273_SweepPassHitTest(int *state);
 extern const VecFx32 data_02042258;

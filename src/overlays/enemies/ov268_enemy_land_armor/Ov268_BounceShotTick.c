@@ -30,10 +30,10 @@ struct Bits17a { unsigned char b0 : 1, b1 : 1; };
 
 extern const VecFx32 data_02042258;
 extern fx16 FX_Atan2(int y, int x);
-extern void VEC_Add(const void *a, const void *b, void *out);
+
 extern int Ov107_CollectSphereOverlaps(int owner, Sphere *sphere, int *hits);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, void *out);
 extern int Ov107_InvokeHitCallback(int hit, int owner, int item, int kind, VecFx32 *push, int z);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);

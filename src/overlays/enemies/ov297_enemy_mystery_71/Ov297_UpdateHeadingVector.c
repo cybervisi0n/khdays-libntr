@@ -6,7 +6,7 @@ struct Mtx33_ov297 { int m[9]; };
 
 extern void MTX_RotY33_(void *mtx, int cos, int sin);
 extern void MTX_MultVec33(VecFx32 *vec, void *mtx, VecFx32 *dst);
-extern int VEC_Normalize(VecFx32 *src, VecFx32 *dst);
+
 extern void ScaleVec3Fx12(int factor, VecFx32 *src, VecFx32 *dst);
 extern fx16 FX_Atan2(int x, int z);
 extern const short data_0203d210[];

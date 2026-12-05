@@ -23,7 +23,7 @@ struct Capsule {
 extern int Ov022_ClosestPointOnSegment(VecFx32 *pOut, int *pnDist, VecFx32 *pSpare,
                                const VecFx32 *pPoint, const VecFx32 *pA,
                                const VecFx32 *pB, int nFlags);
-extern int VEC_Distance(const VecFx32 *pA, const VecFx32 *pB);  /* VEC_Distance */
+  /* VEC_Distance */
 
 int Ov022_TestCapsuleReach(const VecFx32 *pPoint, int nRadius, VecFx32 *pOut,
                         struct Capsule *pCapsule)

@@ -8,12 +8,12 @@
 
 #define reg_GX_DISPCNT (*(vu32 *)0x04000000)
 
-extern void GX_SetBankForBG(int);
-extern void GX_SetBankForSubBG(int);
-extern void GX_SetBankForOBJ(int);
-extern void GX_SetBankForSubOBJ(int);
+
+
+
+
 extern void GXS_SetGraphicsMode(int);
-extern void GX_SetGraphicsMode(int, int, int);
+
 
 void Ov008_SetupMenuDisplay(void) {
     Gfx_Reset2DEngines();

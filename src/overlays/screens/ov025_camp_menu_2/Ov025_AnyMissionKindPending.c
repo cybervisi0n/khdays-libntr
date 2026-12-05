@@ -14,7 +14,7 @@ typedef struct Ov008MissionListEntry {
 #define FIELD_SLOT_BASE 0x379f
 #define FIELD_SLOT_BITS 2
 
-extern long long OS_GetTick(void);                                    /* GetTick64 */
+                                    /* GetTick64 */
 extern Ov008MissionListEntry *Ov025_GetNextMissionEntry_2(int nIndex);
 extern u32 GameState_GetField(int nField, int nBits);                         /* GameState_GetField */
 

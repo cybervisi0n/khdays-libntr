@@ -14,11 +14,11 @@
 
 extern void Ov254_KnockbackAtFeet(int actor, int side);
 extern VecFx32 *List_First(void *list);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Mag(const VecFx32 *v);
+
+
 extern int Ov107_FindNearestObject(int obj, int kind);
 extern int Collision_CastSphere(void *world, const VecFx32 *from, const VecFx32 *step, int radius);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov254_ApproachTick(void);
 extern const short data_0203d210[];

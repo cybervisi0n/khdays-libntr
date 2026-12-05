@@ -45,7 +45,7 @@ extern void VeneerTo_SceneNode_JointCallback(Ov023Node *pNode, int nValue); /* a
 extern void NNS_G3dGetCurrentMtx(MtxFx43 *pPosition, MtxFx33 *pVector);  /* G3_ReadClipAndVectorMtx */
 extern MtxFx33 *Ov023_RotTweenStep(Ov023RotTween *pTween, MtxFx33 *pOut); /* Ov023_RotTweenStep */
 extern void MTX_Concat43(const MtxFx43 *pA, const MtxFx43 *pB, MtxFx43 *pOut);
-extern void GX_SendFifoWords(u32 nCommand, const void *pWords, u32 nCount); /* GX_SendFifoWords */
+ /* GX_SendFifoWords */
 extern Ov023JointHook data_ov023_0208a790;
 extern Ov023RotTween *data_ov023_0208a7a0[7];                       /* the joint rotation tweens */
 

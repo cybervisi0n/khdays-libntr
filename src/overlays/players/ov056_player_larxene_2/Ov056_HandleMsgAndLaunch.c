@@ -19,9 +19,9 @@ extern void Ov022_FillEightHalvesMinus1At0x2bd4(char *self);
 extern void Anim_SetFrameWrapped(char *p, int i, int v);
 extern int Ov022_ValidateTargetRef(char *self);
 extern VecFx32 *func_ov022_020ad0c0(char *self);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *dst);
-extern int VEC_Mag(const VecFx32 *v);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *unit);
+
+
+
 extern int FX_Atan2Idx(int x, int z);
 extern char *data_ov056_020b7620;
 extern void Ov056_ApproachStep(void);

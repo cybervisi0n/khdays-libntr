@@ -3,7 +3,7 @@
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
-extern void VEC_Subtract();
+
 extern int Ov199_BuildHeadingRotation(int *self, VecFx32 v, int flag);
 extern void Ov199_SeedDefaultPoseAndAdvance(int owner, int a);
 extern void SetIndexedSlot(int self, int index, void *cb);

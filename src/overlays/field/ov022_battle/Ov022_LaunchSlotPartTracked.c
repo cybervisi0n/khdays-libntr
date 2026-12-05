@@ -100,7 +100,7 @@ extern struct VecFx32 *func_ov022_0208a96c(struct ReactionCtx *pCtx);
 extern void MTX_RotY33_(struct MtxFx33 *pMtx, int nSin, int nCos);
 extern void MTX_MultVec33(struct VecFx32 *pVec, struct MtxFx33 *pMtx,
                           struct VecFx32 *pOut);
-extern void VEC_Add(struct VecFx32 *a, struct VecFx32 *b, struct VecFx32 *pOut);
+
 extern void Ov022_BindBlockAnimations(struct ReactionCtx *pCtx, void *pTarget,
                                 u16 *pAnim, int nIndex);
 extern void func_ov022_020b15a4(void *pLevelAnim, u16 *pAnim);

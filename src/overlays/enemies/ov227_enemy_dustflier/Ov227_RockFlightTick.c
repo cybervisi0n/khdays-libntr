@@ -13,15 +13,15 @@
 struct Bits17a { unsigned char bit0 : 1, bit1 : 1; };
 struct CollisionResult { int pad00; int pad04; int pad08; int nAlong; };
 
-extern int VEC_Mag(VecFx32 *v);
-extern int FX_Div(int num, int den);
+
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern int Ov227_HitSweep(int *state, VecFx32 *pos);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern struct CollisionResult *Collision_CastRay(void *collision, VecFx32 *position, VecFx32 *direction);
 extern void ScaleVec3Fixed27(int scale, VecFx32 *in, VecFx32 *out);
-extern void VEC_Add(VecFx32 *a, VecFx32 *b, VecFx32 *d);
+
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, VecFx32 *at);
 extern void Ov227_GrowTick(void);
 extern const VecFx32 data_02041dc8;

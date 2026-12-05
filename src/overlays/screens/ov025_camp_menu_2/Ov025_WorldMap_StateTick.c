@@ -52,7 +52,7 @@ extern void  Ov025_MenuCursor_MoveToSlotNoAnim(void *pSub, int nDir);
 extern void  Ov025_WorldMap_SetupToolbar(Ov008WorldMap *pMenu);
 extern void  Ov025_SetupMenuBgCellsAlt(Ov008WorldMap *pMenu);
 extern void  Ov025_WorldMap_SetupTextSurfaces(Ov008WorldMap *pMenu);
-extern u64   OS_GetTick(void);                                   /* GetTick64 */
+                                   /* GetTick64 */
 extern void  Ov025_DrawMenuPanels(void *pSub);
 extern const Ov008MissionResourceDescriptor data_ov025_020b3934;
 

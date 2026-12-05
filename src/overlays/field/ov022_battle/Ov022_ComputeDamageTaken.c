@@ -123,7 +123,7 @@ extern struct PanelThresholds data_0204c254;       /* g_ov002PanelThresholds */
 extern int Slot_EvalPackedParam(int nId, int nRule);                                   /* Slot_EvalPackedParam */
 extern int Ov022_GetByte2770(struct Actor *pActor);                           /* Ov022_GetChargeKind */
 extern int func_ov022_020ad7b0(struct Actor *pActor);                           /* Ov022_IsShielded */
-extern int FX_Div(int nNumerator, int nDenominator);
+
 extern int Load2DArrayU8_2(int nId, int nKind);                                   /* Load2DArrayU8_c690 */
 extern int GameState_GetField(int nField, int nWidth);                               /* GameState_GetField */
 extern int Ov022_IsState9Or6WithFlag200(u32 *pRun);                                      /* ov022_IsState9Or6WithFlag200 */

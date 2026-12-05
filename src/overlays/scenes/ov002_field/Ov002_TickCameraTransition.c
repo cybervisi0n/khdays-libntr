@@ -7,12 +7,12 @@ extern int GetFrameRateMode(void);     /* 0: 30 fps, 1: 20 fps, 2: 60 fps */
 extern int PauseMenu_GetMode(void);
 extern int Session_GetLocalPlayerIndex(void);
 extern void NNS_G3dMdlSetMdlAlphaAll(int nModel, int nValue);
-extern int FX_Sqrt(int v);
-extern int FX_Div(int a, int b);
-extern int VEC_Distance(const VecFx32 *a, const VecFx32 *b);
-extern void VEC_Normalize(const VecFx32 *v, VecFx32 *out);   /* normalise */
-extern int VEC_Mag(const VecFx32 *v);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
+
+
+   /* normalise */
+
+
 extern void VEC_MultAdd(int k, const VecFx32 *a, const VecFx32 *b,
                         VecFx32 *out);
 

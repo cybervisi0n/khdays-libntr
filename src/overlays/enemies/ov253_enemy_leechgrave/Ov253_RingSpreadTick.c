@@ -10,12 +10,12 @@
 
 typedef struct { VecFx32 pos; VecFx32 axis[3]; int radius; int flag; } Cylinder;
 
-extern int FX_Div(int a, int b);
+
 extern int func_02020400(int a, int b);
 extern int Ov107_CollectEntitiesTouchingDisc(int actor, void *box, int *out);
 extern int Ov253_IdIsFree(int item, int hit);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern int Ov107_InvokeHitCallback(int hit, int owner, int item, int kind, const VecFx32 *push, int z);
 extern const short data_0203d210[];

@@ -22,7 +22,7 @@ struct FlagBits2c30 {
     unsigned char bReleased : 1;
 };
 
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void func_ov022_0209190c(int item);
 extern int Ov022_ActorSetState(char *self, int mode);
 extern const VecFx32 data_02041dc8;

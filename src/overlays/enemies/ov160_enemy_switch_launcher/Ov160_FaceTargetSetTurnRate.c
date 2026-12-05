@@ -7,8 +7,8 @@
  */
 extern int  Ov107_FindNearestObject(int obj, int flag);
 extern void SetIndexedSlot(int self, int idx, int cb);
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern void VEC_Normalize(void *a, void *b);
+
+
 extern short  FX_Atan2(int x, int z);
 extern void Ov160_ArmMovePhase2(void);
 

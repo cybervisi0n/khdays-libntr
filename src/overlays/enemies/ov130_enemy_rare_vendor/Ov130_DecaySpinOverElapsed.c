@@ -19,7 +19,7 @@
  * constant is only a source-level lever when it is hoisted across a CALL, as in the 96-byte
  * Tally family; inside straight-line arithmetic the compiler already does it.
  */
-extern int FX_Div(int num, int den);
+
 extern void ScaleVec3Fx12(int t, const int *src, int *dst);
 extern const short data_0203d210[];
 

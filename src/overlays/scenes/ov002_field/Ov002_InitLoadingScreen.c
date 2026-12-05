@@ -20,7 +20,7 @@ extern void *Archive_LoadFile(char *,int);
 extern void Res_LoadSpriteSet(SpriteResSet *,void *,int,int,int);
 extern void DC_FlushRange(void *,u32);
 extern void GX_LoadBG3Char(void *,u32,u32);
-extern void GX_LoadBGPltt(void *,u32,u32);
+
 extern void NNSi_FndFreeFromDefaultHeap(void *);
 extern u16 *G2_GetBG3ScrPtr(void);
 extern void *G2_GetBG1ScrPtr(void);
@@ -29,7 +29,7 @@ extern void MIi_CpuClearFast(u32,void *,u32);
 extern void Ov002_DrawTileCursor2x2(int);
 extern u8 *NNSi_FndAllocFromDefaultExpHeap(u32);
 extern void MIi_CpuCopyFast(void *,void *,u32);
-extern u64 OS_GetTick(void);
+
 extern void RegisterNamedTask(int,char *,void (*)(void));
 extern void Ov002_TickBlink(void);
 extern void SetMasterBrightnessMain(int);

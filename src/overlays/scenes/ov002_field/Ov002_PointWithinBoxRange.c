@@ -1,7 +1,7 @@
 
 #include "nitro/fx/fx.h"
 
-extern int FX_Sqrt(int n);
+
 
 /* Is a point within range of a box built around a centre?
  *

@@ -49,9 +49,9 @@ extern int Ov107_ActionResource_GetOffsetAndScale(void *part, VecFx32 *out);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern void Ov204_ChargeSweep(struct Ov204ChargeState *state);
 extern int Ov107_FindNearestObject(struct Ov204Owner *actor, int mode);
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
+
 extern fx16 FX_Atan2(int x, int z);
-extern int FX_Div(int a, int b);
+
 extern void Ov107_BuildAndSendUpdate(struct Ov204Owner *owner, int a, int id, VecFx32 *at);
 extern s64 FX_DivFx64c(int num, int den);
 extern void Ov204_GroundSweep(struct Ov204ChargeState *state, s64 t, VecFx32 *at);

@@ -26,10 +26,10 @@ extern void Srt_SetRotationQuat(void *transform, const Quat *q);
 extern void Srt_SetTranslation(void *transform, const VecFx32 *translation);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
 extern int Ov107_CollectSegmentOverlaps(int owner, Segment *query, int *results);
 extern int Segment_ClosestPoint(VecFx32 *point, Segment *seg, fx64 *outDist);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Ov159_EnterGroundDrop(int *node);
 extern const VecFx32 data_02042264;
 

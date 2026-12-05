@@ -13,9 +13,9 @@ extern int Ov107_FindNearestObject(int obj, int *out);
 extern int Ov257_SteerToTarget(int *state, int target, VecFx32 *dir, int *speed);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
-extern int VEC_Mag(const VecFx32 *v);
+
+
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov257_JumpTick(int *node);
 

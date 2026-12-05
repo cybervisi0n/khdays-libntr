@@ -194,20 +194,20 @@ extern void Ov022_ResolveTargetPick(struct Actor *pActor);                      
 extern struct RefNode **List_First(void *pList);                             /* List_First */
 extern struct RefNode **List_Next(void *pList);                             /* List_Next */
 extern struct RefNode *Ov107_FindChildById(struct EntryTable *pTable, int nId); /* Ov107_FindChildById */
-extern int VEC_Distance(VecFx32 *pA, VecFx32 *pB);                             /* VEC_Distance */
+                             /* VEC_Distance */
 extern int func_ov022_020afd38(struct Actor *pActor, int nY);                   /* IsDeltaInRange */
 extern int func_ov022_020afd78(struct Actor *pActor);                           /* GetInverseByHeaderKind */
 extern int QueryActiveStateOrDelegate(void);                                                 /* QueryActiveStateOrDelegate */
 extern int Ov022_GetEntryField66(int nIndex);                                     /* Ov022_GetEntryField66 (slot index) */
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
-extern int VEC_Normalize(VecFx32 *pIn, VecFx32 *pOut);                          /* VEC_Normalize */
+
+                          /* VEC_Normalize */
 extern void ScaleVec3Fx12(int nScale, VecFx32 *pIn, VecFx32 *pOut);             /* ScaleVec3Fx12 */
 extern struct Hit *EntityMgr_RunSphereCast(int nSlot, VecFx32 *pFrom, VecFx32 *pDir, int nRadius,
                                            struct ActorNode *pNode);   /* sphere cast */
 extern int func_ov022_020882f8(void);                                           /* GetActiveField34 (actor count) */
 extern struct Actor *GetEntryField20ByIndex(int nIndex);                                 /* Ov022_GetEntryField20ByIndex */
-extern int VEC_Mag(VecFx32 *pVec);
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
+
 extern int Ov022_SteerPartnerToPoint(struct Actor *pSelf, struct Actor *pLeader, VecFx32 *pPoint, int bNoClimb);   /* Ov022_SteerPartnerToPoint */
 extern int Ov022_IsState9Or6WithFlag200(u32 *pRun);                                      /* ov022_IsState9Or6WithFlag200 */
 extern int Ov022_IsActionBlocked(u32 *pRun);                                      /* Ov022_IsActionBlocked */

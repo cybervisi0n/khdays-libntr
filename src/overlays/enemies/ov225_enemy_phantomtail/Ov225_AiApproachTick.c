@@ -2,9 +2,9 @@
 
 #include "game/ai_task.h"
 
-extern int VEC_Subtract();
+
 extern short FX_Atan2();
-extern int VEC_Normalize();
+
 extern int ScaleVec3Fx12();
 extern int MTX_RotY33_();
 extern int MTX_MultVec33();

@@ -17,9 +17,9 @@
 typedef struct { int q[4]; } Quat;
 typedef struct { u16 lo; u16 hi; } Cmd4;
 
-extern void VEC_Add(void *a, void *b, void *out);
+
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
-extern int FX_Div(int num, int den);
+
 extern void Srt_SetTranslation(void *p, void *v);
 extern void Srt_SetScaleXYZ(void *placement, int x, int y, int z);
 extern void Quat_FromTwoVectors(Quat *dst, void *src, VecFx32 *m);

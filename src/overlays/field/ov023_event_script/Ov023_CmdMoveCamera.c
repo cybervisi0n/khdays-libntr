@@ -72,7 +72,7 @@ extern void  Obj_StepMotionTransform(Ov023Camera *pCamera, VecFx32 *pPos, VecFx3
 extern void  Game_UpdateObjectMotion(Ov023Camera *pCamera);                   /* Camera_Update */
 extern int   Session_GetLocalPlayerIndex(void);                                   /* Session_GetLocalPlayerIndex */
 extern int   strncmp(const char *pA, const char *pB, int nCount);
-extern void  VEC_Add(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
+
 extern Ov023Placement *EntityMgr_FindCollEntry(int nSlot, const char *pszName); /* find a placement */
 extern char  gOv023AnchorPosName[];                                 /* "AnchorPos" */
 

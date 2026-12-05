@@ -24,7 +24,7 @@ extern void Obj_PrepAltTransform(int);
 extern void Obj_StepMotionTransform(void *obj, int a, int b, int c, int d);
 extern void CamAnim_EvalDelta(void *src, void *dst, int arg);
 extern void MI_CpuCopy8(void *src, void *dst, int n);
-extern void VEC_Add(const void *a, const void *b, void *dst);
+
 
 void Game_UpdateObjectMotion(char *obj)
 {

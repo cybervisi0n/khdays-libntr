@@ -3,9 +3,9 @@
 
 #include "nitro/fx/fx.h"
 
-extern void VEC_Add(int *a, int *b, int *c);
+
 extern void ScaleVec3Fx12(int scale, int *src, int *dst);
-extern int VEC_Mag(int *v);
+
 
 void Ov022_IntegrateRecoilVec(int obj) {
     VecFx32 stack;

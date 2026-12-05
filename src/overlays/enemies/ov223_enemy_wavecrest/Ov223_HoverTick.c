@@ -45,7 +45,7 @@ extern void Srt_SetRotationQuat(void *pose, Quat *q);
 extern int Ov107_FindNearestObject(int owner, int flag);
 extern struct CollisionHit *Collision_CastSphereEx(void *collision, VecFx32 *origin, VecFx32 *dir, int radius, void *ignore);
 extern void ScaleVec3Fixed27(int scale, VecFx32 *in, VecFx32 *out);
-extern int FX_Div(int num, int den);
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void Ov223_RunSubStateScript(int self, int *node);
 extern void Ov223_StrikeSweepEntities(int *state, int mode, struct Ov221SweepParams *params);

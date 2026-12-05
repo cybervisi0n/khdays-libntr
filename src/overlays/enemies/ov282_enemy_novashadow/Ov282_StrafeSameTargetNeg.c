@@ -7,10 +7,10 @@
 
 extern int  Ov107_FindNearestObject(int obj, int flag);
 extern void SetIndexedSlot(int self, int idx, int cb);
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern void VEC_Normalize(void *a, void *b);
+
+
 extern fx16  FX_Atan2(int x, int z);
-extern void VEC_CrossProduct(void *a, void *b, void *c);
+
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
 extern int  data_02042264;
 extern void Ov282_StrafeSameTargetTimedNeg(void);

@@ -23,7 +23,7 @@ typedef struct Ov023NoiseState {
 } Ov023NoiseState;
 
 extern void Ov023_DrawNoiseTile(Fx32Pair *pTile);                   /* Ov023_DrawNoiseTile */
-extern void GX_SendFifoWords(u32 nCommand, const void *pWords, u32 nCount); /* GX_SendFifoWords */
+ /* GX_SendFifoWords */
 extern Ov023NoiseState *data_ov023_0208a7c0;                        /* the noise overlay state */
 
 void Ov023_DrawNoiseQuad(Fx32Pair *pTile)

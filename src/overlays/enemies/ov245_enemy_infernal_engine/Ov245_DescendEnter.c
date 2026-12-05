@@ -4,7 +4,7 @@
  * 0.925 into the +0x20 z speed (x/y zero), and hands the node to 020cd9f4. */
 extern void Ov245_SetNodeMode3(int actor);
 extern int Ov245_TargetHeightGap(int *node, int flat);
-extern int FX_Div(int num, int den);
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov245_DropTick(void);
 

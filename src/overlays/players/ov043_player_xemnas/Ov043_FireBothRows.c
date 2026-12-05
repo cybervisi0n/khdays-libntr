@@ -19,8 +19,8 @@ struct FireParams {
 };
 
 extern void Ov043_ComputeSlotPosition(char *self, int slot, VecFx32 *out);
-extern int VEC_Mag(const VecFx32 *v);
-extern void VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void Ov022_SendPlacementMessage(char *self, struct FireParams *p);
 extern char *data_ov043_020b58e0;
 

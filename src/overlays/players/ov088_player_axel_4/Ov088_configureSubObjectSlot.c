@@ -4,7 +4,7 @@
 
 extern void MI_Copy48B(int a, int b);
 extern void NNS_G3dMdlSetMdlPolygonID(int a, int b, int c);
-extern void GX_SendFifoWords(int tag, int *buf, int count);
+
 extern void NNS_G3dGlbFlush(void);
 extern void NNS_G3dDraw(int p);
 

@@ -15,7 +15,7 @@ typedef struct { unsigned char b0 : 1, b1 : 1; } Flags;
 
 extern int Ov022_ClampAngleTowardTarget(char *self, unsigned int angle);            /* Ov022_ClampAngleTowardTarget */
 extern int Ov022_StepAnchorDelta(char *self, void *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern int Ov022_IsState9Or6WithFlag200(char *emitter);
 extern void Anim_SetFrameWrapped(void *animation, int track, int frame);          /* Anim_SetFrameWrapped */
 extern void Ov033_FireForwardBurst(char *self);

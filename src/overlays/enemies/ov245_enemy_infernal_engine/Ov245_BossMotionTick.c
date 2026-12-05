@@ -34,8 +34,8 @@ static inline void VecSet_(Vec3 *v, int x, int y, int z)
 extern void QuatFromAxisAngle(int *quat, const Vec3 *axis, int angle);
 extern void Srt_SetRotationQuat(int placement, const int *quat);
 extern void ScaleVec3Fx12(int scale, const Vec3 *v, Vec3 *out);
-extern int VEC_Normalize(const Vec3 *v, Vec3 *out);
-extern void VEC_Add(const Vec3 *a, const Vec3 *b, Vec3 *out);
+
+
 extern int *List_First(void *list);
 extern int *List_Next(void *list);
 extern void Ov022_ToggleBit13ByMode(int target, int a);

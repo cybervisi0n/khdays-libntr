@@ -8,7 +8,7 @@
 extern void Ov245_SetNodeMode3(int actor);
 extern void Ov245_NodeUpdateTickForward_b(int item, int a);
 extern int Ov245_TargetHeightGap(int *node, int flat);
-extern int FX_Div(int num, int den);
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov245_DiveTick(void);
 

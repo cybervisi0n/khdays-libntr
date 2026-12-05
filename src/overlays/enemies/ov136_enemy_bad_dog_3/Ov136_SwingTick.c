@@ -60,7 +60,7 @@ extern void Ov136_BranchByFlag42SetStateThenAdvance(void);
 extern void Ov107_BuildAndSendUpdate(void *actor, int id, u16 mode, void *at);
 extern int Ov107_ActionResource_GetOffsetAndScale(void *resource, FxVec *out);
 extern void ScaleVec3Fx12(int scale, FxVec *in, FxVec *out);
-extern void VEC_Add(FxVec *a, FxVec *b, FxVec *ab);
+
 extern int Ov107_CollectSphereOverlaps(void *actor, struct Sphere *shape, void *victims[]);
 extern int Ov107_InvokeHitCallback(void *victim, void *actor, void *actor2, int kind, FxVec *push, int flags);
 extern void SetIndexedSlot(struct Node *node, int slot, void *cb);

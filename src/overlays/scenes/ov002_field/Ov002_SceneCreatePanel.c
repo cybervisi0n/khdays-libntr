@@ -51,7 +51,7 @@ extern const char gOv002UiHcntArcPath_2[];
 extern void *NNSi_FndGetCurrentRootHeap(void);
 extern void MI_CpuFill8(void *pDst, int nValue, unsigned int nSize);
 extern void MI_CpuCopy8(const void *pSrc, void *pDst, unsigned int nSize);
-extern u64 OS_GetTick(void);
+
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
 extern int Msg_OpenContainerAndReadHeader(const void *pName, int nHeap);
 extern void ZeroHalfThenFree(int nRes);

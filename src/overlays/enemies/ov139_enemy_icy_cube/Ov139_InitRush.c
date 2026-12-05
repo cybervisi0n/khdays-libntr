@@ -20,8 +20,8 @@ struct Ov139RushState {
     u8 nPhase;
 };
 
-extern void VEC_Subtract(void *a, void *b, void *out);
-extern int VEC_Normalize(void *source, void *dest);
+
+
 extern void Ov107_BuildAndSendUpdate(void *actor, int reaction, int mode,
                                 VecFx32 *position);
 extern void SetIndexedSlot(int *node, int slot, void *callback);

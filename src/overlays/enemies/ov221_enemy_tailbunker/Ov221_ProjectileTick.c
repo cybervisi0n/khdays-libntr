@@ -21,12 +21,12 @@ struct CollisionHit {
 
 extern int Ov221_SweepStrike(int *node, Sphere *sphere);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern struct CollisionHit *Collision_CastRay(void *collision, VecFx32 *origin, VecFx32 *dir);
 extern struct CollisionHit *Collision_CastSphereEx(void *collision, VecFx32 *origin, VecFx32 *dir, int radius, void *ignore);
 extern void Ov221_ForwardVecToOwner(int *state, VecFx32 v, int flag);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
-extern int VEC_Mag(const VecFx32 *v);
+
 
 void Ov221_ProjectileTick(int *node, int bStrike, int bBurst)
 {

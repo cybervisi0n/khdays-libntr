@@ -11,10 +11,10 @@ typedef struct { int w[4]; } Quat;
 extern void Ov235_StepAttackCues(int *state, int rate);
 extern void Quat_Slerp(Quat *dst, int t, const Quat *from, const Quat *to);
 extern void Srt_SetRotationQuat(void *srt, const Quat *q);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern const VecFx32 data_02041dc8;
 
 void Ov235_BodyTick(int *node)

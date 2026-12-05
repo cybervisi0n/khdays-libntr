@@ -8,7 +8,7 @@
 #include "game/enemy_common.h"
 
 extern void *Ov107_FindNearestObject(void *obj, int a);
-extern void VEC_Subtract(void *a, void *b, void *out);
+
 extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(void *node, int idx, void *cb);
 extern void Ov153_AiStep_QueueAction2OnFlag0cClear(void);

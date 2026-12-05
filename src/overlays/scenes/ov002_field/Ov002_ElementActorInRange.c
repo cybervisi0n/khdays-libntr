@@ -4,7 +4,7 @@
 extern int Ov002_IsSessionOpen(void);
 extern int Ov002_GetRootField8b68Alt(void);
 extern int Ov002_GetSlotTableByte(int nHandle);
-extern int VEC_Distance(void *pA, void *pB);
+
 
 /* Decide whether an actor is close enough to trigger a spare entry.
  *

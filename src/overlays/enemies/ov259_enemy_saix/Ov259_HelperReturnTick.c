@@ -11,8 +11,8 @@ struct Flag17a { u8 b0 : 1; };
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern void Ov259_PlaySound(int actor, int id, int variant, void *at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern void Ov259_HelperFlightStep(int *node);
 extern void Ov259_HelperSweepTick(void);

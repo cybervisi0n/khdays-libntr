@@ -67,7 +67,7 @@ extern void  Ov023_PlaceActorModel(Ov023Actor *pActor, char *pszAnchor, VecFx32 
 extern void  MTX_Identity43_(MtxFx43 *pMtx);
 extern void  MTX_RotY43_(MtxFx43 *pMtx, int nSin, int nCos);
 extern void  MTX_MultVec43(const VecFx32 *pVec, const MtxFx43 *pMtx, VecFx32 *pOut);
-extern void  VEC_Add(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
+
 extern const short data_0203d210[];                                        /* FX_SinCosTable_ */
 
 static inline void Ov023_EntitySetAngle(Ov023Entity *pEntity, int nAngle)

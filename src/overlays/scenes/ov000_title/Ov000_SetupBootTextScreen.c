@@ -36,16 +36,16 @@ typedef struct Ov000BootContext {
 extern Ov000BootContext *NNSi_FndGetCurrentRootHeap(void);
 extern void SetMasterBrightnessMain(int brightness);
 extern void SetMasterBrightnessSub(int brightness);
-extern void OS_WaitVBlankIntr(void);
-extern void GX_SetBankForBG(int bank);
-extern void GX_SetBankForBGExtPltt(int bank);
-extern void GX_SetGraphicsMode(int enabled, int field, int mode);
+
+
+
+
 extern void *G2_GetBG3ScrPtr(void);
 extern void MIi_CpuClearFast(int value, void *destination, unsigned int size);
 extern void Ov000_InitResourceRecord(Ov000MessageArchive *archive,
                                 const char *resourceName);
 extern void Font_LoadUTF16(Ov000FontResource *font, const char *resourceName);
-extern void GX_LoadBGPltt(const void *palette, int offset, int size);
+
 extern void TileTextRenderer_Init(Ov000TileTextRenderer *renderer, int layer,
                           Ov000FontResource *font,
                           const Ov000TextFrame *frame);

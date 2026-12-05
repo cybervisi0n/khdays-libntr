@@ -9,10 +9,10 @@
 #include "nitro/fx/fx.h"
 
 extern int  Ov107_FindNearestObject(int obj, int flag);
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern void VEC_Normalize(void *a, void *b);
+
+
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
-extern void VEC_Add(void *a, void *b, void *c);
+
 extern fx16  FX_Atan2(int x, int z);
 
 void Ov271_AimLeadTarget(int *self) {

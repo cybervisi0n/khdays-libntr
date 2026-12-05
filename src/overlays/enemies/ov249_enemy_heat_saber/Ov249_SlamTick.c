@@ -17,9 +17,9 @@ typedef struct {
 
 struct Bits17a { unsigned char b0 : 1; };
 
-extern int FX_Div(int a, int b);
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Ov249_ContactSweep(int *ctx, int kind, Sphere *sphere, void *box);
 extern void func_ov107_020c0b90(int actor, int a, VecFx32 v, int b);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);

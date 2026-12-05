@@ -8,8 +8,8 @@
  */
 struct v4 { int w[4]; };
 extern int  Ov107_CollectSphereOverlaps(int list, void *pos, void *results);
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern void VEC_Normalize(void *a, void *b);
+
+
 extern int  Ov107_InvokeHitCallback(int a, int b, int c, int d, void *e, int f);
 
 int Ov229_ScanNearbyEntitiesReact(int self) {

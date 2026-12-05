@@ -19,7 +19,7 @@ extern void MTX_Identity33_(MtxFx33 *pMtx);
 extern void MTX_RotY33_(MtxFx33 *pMtx, int nSin, int nCos);
 extern void MTX_MultVec33(const VecFx32 *pVec, const MtxFx33 *pMtx,
                           VecFx32 *pDst);
-extern void VEC_Add(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pDst);
+
 
 /* Spreads one peer away from a shared place so several do not land on top of
    each other.  An nIndex of -1 means the local peer.  The slot's offset is

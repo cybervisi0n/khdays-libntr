@@ -35,7 +35,7 @@ struct AiState {
     FxVec vec74;        /* +0x074 */
 };
 
-extern void VEC_Add(FxVec *a, FxVec *b, FxVec *out);
+
 extern void *Ov107_CreateNodeXformTaskFx24(void *taskList, void *subitem, int mode, int blend,
                                  int weight, Fx24 *payload);
 

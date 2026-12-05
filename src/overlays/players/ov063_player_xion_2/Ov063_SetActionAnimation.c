@@ -6,9 +6,9 @@
 extern int func_ov022_020acf14();
 extern int Ov022_ValidateTargetRef();
 extern int func_ov022_020ad0c0();
-extern int VEC_Subtract();
-extern int VEC_Mag();
-extern int VEC_Normalize();
+
+
+
 extern int FX_Atan2Idx();
 
 struct Obj {

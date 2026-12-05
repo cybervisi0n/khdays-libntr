@@ -15,7 +15,7 @@
 
 typedef struct { unsigned char b0 : 1, b1 : 1; } Flags;
 
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Ov064_SpawnNextEffect(char *self, int dt);
 extern int Ov022_IsState9Or6WithFlag200(char *emitter);
 extern int Ov022_IsSlotReady(char *context);

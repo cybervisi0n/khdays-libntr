@@ -80,8 +80,8 @@ struct Ov107Object {
 
 extern int *List_First(void *list);
 extern int *List_Next(void *list);
-extern void VEC_Subtract(int *a, int *b, int *out);
-extern int FX_Sqrt(int x);
+
+
 extern int Ov107_FindNearestObject(Ov107Actor *actor, int *out);
 extern s16 Ov107_GetSlotCount(Ov107Object *self);
 extern int Ov107_Spawner_CountInactiveSlots(Ov107Object *self);

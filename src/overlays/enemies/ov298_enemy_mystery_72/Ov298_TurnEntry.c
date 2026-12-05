@@ -10,8 +10,8 @@
 struct LowByte32 { unsigned bits : 8; };
 
 extern int Ov298_AcquireTargetGapAndAngle(void *node);
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
+
 extern fx16 FX_Atan2(int x, int z);
 extern void Ov107_BuildAndSendUpdate(int actor, int a, int b, void *at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);

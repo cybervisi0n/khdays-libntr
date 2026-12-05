@@ -24,8 +24,8 @@ struct SweepHit {
 /* Two signed halfwords per angle step: the sine first, then the cosine. */
 extern short data_0203d210[];
 
-extern int VEC_Mag(VecFx32 *pVec);
-extern void VEC_Normalize(VecFx32 *pIn, VecFx32 *pOut);
+
+
 extern void ScaleVec3Fx12(int nScale, VecFx32 *pIn, VecFx32 *pOut);
 extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB,
                          VecFx32 *pOut);

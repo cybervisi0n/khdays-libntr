@@ -8,7 +8,7 @@
 #include "game/engine.h"
 
 extern void Srt_SetRotationQuat(int placement, void *rotation);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Ov107_ProcessObjectTick(int self, int a);
 
 void Ov245_MountedPoseSync(int self, int a) {

@@ -6,7 +6,7 @@
  * The budget word is read TWICE -- once as a flag word for the top-bit test and
  * once as a signed magnitude after the call. Caching it in a local would be a
  * stale read across the call as well as a mismatch. */
-extern int VEC_Distance(int value, void *descriptor);
+
 
 typedef struct {
     char pad0000[0x20];

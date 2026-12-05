@@ -2,7 +2,7 @@
  * step (clearing the timer); does nothing during replay. */
 
 extern void Ov022_UpdateCameraAndViews(int a);
-extern unsigned long long OS_GetTick(void);
+
 extern void Ov022_StateReturnToHub(void);
 extern int data_0204be04;
 extern int data_ov022_020b2e60;

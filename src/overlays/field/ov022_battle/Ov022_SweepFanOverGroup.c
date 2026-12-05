@@ -51,12 +51,12 @@ struct Actor {
     VecFx32 vecImpact;           /* 0x26c8 */
 };
 
-extern int VEC_Mag(VecFx32 *pVec);
-extern void VEC_Normalize(VecFx32 *pSrc, VecFx32 *pDst);   /* VEC_Normalize */
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
-extern int VEC_Distance(VecFx32 *pA, VecFx32 *pB);         /* VEC_Distance */
-extern int VEC_DotProduct(VecFx32 *pA, VecFx32 *pB);
-extern void VEC_MultAdd(int nScale, VecFx32 *pVec, VecFx32 *pBase, VecFx32 *pOut);
+
+   /* VEC_Normalize */
+
+         /* VEC_Distance */
+
+
 extern int Ov002_GetSlotTableByte(int nGroup);
 extern struct GroupMember *Ov002_List_GetWord(int nId);
 extern struct ContactPoint *Ov002_TriggerEntryActive(struct GroupMember *pMember);

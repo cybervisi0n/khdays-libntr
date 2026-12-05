@@ -3,7 +3,7 @@
  * "infinite"). While the +0x44 delay is positive and the gap is at least half the owner's
  * +0x2d8 reach nothing happens; otherwise sub-state 4 is queued and the state ends. */
 extern int Ov107_FindNearestObject(int owner, int *outDist);
-extern int FX_Sqrt(int x);
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 
 void Ov160_ReachCheckTick(int *node)

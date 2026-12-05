@@ -8,7 +8,7 @@ typedef struct MtxFx33 {
 } MtxFx33;
 
 extern void MTX_MultVec33(const VecFx32 *vec, const MtxFx33 *m, VecFx32 *dst);
-extern void VEC_Add(int *a, int *b, int *out);
+
 extern VecFx32 data_020420e8;
 
 /* self: an actor-local vector workspace. field_24 is a scratch VecFx32 built

@@ -8,7 +8,7 @@
 
 extern int Ov224_MeasureTargetGap(int self, int a);
 extern void SetIndexedSlot(int self, int index, void *cb);
-extern void VEC_Subtract(int *a, int *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int dx, int dz);
 extern int Ov224_ChooseMove(int self, int r);
 extern void Ov224_Steer(int self, int arg);

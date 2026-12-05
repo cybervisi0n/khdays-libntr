@@ -14,7 +14,7 @@ typedef struct {
     u16 nFitFlags;          /* 0x1ac */
 } Ov002PieceElement;
 
-extern int VEC_Distance(const VecFx32 *a, const VecFx32 *b);
+
 
 /* Answers whether a piece is one the peer should be told about.
  *

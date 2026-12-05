@@ -9,7 +9,7 @@
 
 #define FX_MUL(a, b) ((int)(((long long)(a) * (b) + 0x800) >> 12))
 
-extern int FX_Div(int num, int den);
+
 extern int Ov107_PackTextureHandle(int pool, int kind);
 extern int CreateSubitemInstance0xB4(int res);
 extern void Srt_SetScaleUniform(void *srt, int weight);

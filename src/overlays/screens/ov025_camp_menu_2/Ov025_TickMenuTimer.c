@@ -19,7 +19,7 @@ typedef struct Ov008TimerState {
     int field14e8;              /* 0x14e8 */
 } Ov008TimerState;
 
-extern u64   OS_GetTick(void);
+
 extern void  Ov025_WorldMap_UpdateSelectionText(int a, int b);
 extern void  Ov025_DrawMenuPanels(void *sub);
 extern void *Ov025_GetContext(void);

@@ -52,10 +52,10 @@ struct Ov151ShotState {
 
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern int Ov107_FindNearestObject(struct Ov151Owner *owner, int mode);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
+
 extern void Quat_FromTwoVectors(struct Quat *out, const VecFx32 *forward, VecFx32 *direction);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
 extern void Quat_Slerp(struct Quat *out, int t, struct Quat *from, struct Quat *to);
 extern int Ov107_CollectSphereOverlaps(void *item, VecFx32 *sphere, int *out);
 extern int Ov107_InvokeHitCallback(int hit, struct Ov151Owner *a, void *item, int kind, const VecFx32 *push, int z);

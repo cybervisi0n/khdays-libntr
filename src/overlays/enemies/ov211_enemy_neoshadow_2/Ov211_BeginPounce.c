@@ -13,7 +13,7 @@
 
 struct pt { unsigned short a, b; };
 extern int  Ov107_FindNearestObject(int obj, void *out);
-extern void VEC_Subtract(void *a, void *b, void *c);
+
 extern fx16  FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern struct pt data_ov211_020d650c[];

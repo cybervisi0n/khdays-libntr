@@ -36,7 +36,7 @@ extern void BindAnimTrack(u8 *pAnim, int nChannel, u8 *pBind, int nGroup);
 extern int Anim_GetLengthQ12(u8 *pAnim, int nChannel);
 extern void Anim_SetFrameWrapped(u8 *pAnim, int nChannel, int nFrame);
 extern void NNS_G3dGlbFlush(void);
-extern void GX_SendFifoWords(u32 nCmd, const void *pSrc, u32 nWords);
+
 extern void NNS_G3dDraw(u8 *pObj);
 
 void Ov022_DrawTaggedVoice(struct ActionTable *pTable, int nTag, int nFrame,

@@ -13,10 +13,10 @@
 
 extern int  Ov209_PickBestFacingNode(int obj, void *p);
 extern void SetIndexedSlot(int self, int idx, int cb);
-extern void VEC_Subtract(void *a, void *b, void *c);
-extern void VEC_Normalize(void *a, void *b);
+
+
 extern fx16  FX_Atan2(int x, int z);
-extern int  VEC_DotProduct(void *a, void *b);
+
 extern void Ov209_FireRangedShot(void);
 extern void Ov209_FaceTargetFireReady(void);
 extern short data_0203d210;

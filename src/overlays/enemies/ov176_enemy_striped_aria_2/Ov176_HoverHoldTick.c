@@ -14,8 +14,8 @@ struct hw60 { unsigned short lo : 8, hi : 8; };
 
 extern void Mtx33_LookAt(int *out, VecFx32 *from, VecFx32 *at, const int *up);
 extern void Quat_FromMtx33(int *quat, int *mtx);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void func_ov107_020c0b90(int obj, int cmd, VecFx32 v, int flag);
 extern void Ov176_RelayoutAndStoreVec(int subitem, VecFx32 *from, VecFx32 *dir);
 extern void SetIndexedSlot(int node, int slot, void *cb);

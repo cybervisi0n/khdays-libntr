@@ -36,9 +36,9 @@ struct Node {
     AI_TASK_FIELDS(struct State)
 };
 
-extern void VEC_Subtract(const Vec3 *a, const Vec3 *b, Vec3 *dst);
-extern int VEC_Normalize(const Vec3 *v, Vec3 *unit);
-extern int FX_Div(int num, int den);
+
+
+
 extern int RandNextScaled();
 extern short FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, const Vec3 *src, Vec3 *dst);

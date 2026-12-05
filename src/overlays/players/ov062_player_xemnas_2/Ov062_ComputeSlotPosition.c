@@ -10,7 +10,7 @@ typedef struct { VecFx32 v[2]; } OffsetPair;
 
 extern void MTX_RotY33_(MtxFx33 *m, int s, int c);
 extern void MTX_MultVec33(const VecFx32 *v, const MtxFx33 *m, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern const OffsetPair data_ov062_020b7f8c;
 extern short data_0203d210[];
 

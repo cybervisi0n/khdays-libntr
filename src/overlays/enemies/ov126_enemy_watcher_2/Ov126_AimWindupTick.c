@@ -12,10 +12,10 @@
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
-extern void VEC_Add(void *a, void *b, void *out);
+
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
 extern int *Ov107_GetActorManager(void);
-extern int FX_Div(int num, int den);
+
 extern void Srt_SetTranslation(void *p, void *v);
 extern void Srt_SetScaleXYZ(void *placement, int x, int y, int z);
 extern void Quat_FromTwoVectors(void *dst, void *src, void *m);

@@ -13,7 +13,7 @@ typedef struct { int m[4]; VecFx32 trans; int pad[4]; } SrtTransform;
 struct b2 { int b0 : 1, b1 : 1; };
 struct Pair { int res; int handle; };
 
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Srt_SetTranslation(SrtTransform *t, const VecFx32 *v);
 extern int Ov107_CreateNodeXformTask(int model, int res, int kind, int zero, SrtTransform *t);
 extern void Ov107_AiState_OnMessage(char *self, u8 *msg, int arg);

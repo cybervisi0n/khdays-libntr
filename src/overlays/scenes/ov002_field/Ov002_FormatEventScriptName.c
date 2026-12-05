@@ -1,6 +1,6 @@
 /* Format the name of an event script into the caller's buffer: the given name ("%s") when there
  * is one, else the field's own event script, its number ("%d" of the field root's +0x8baa). */
-extern int OS_SPrintf(char *dst, const char *fmt, ...);
+
 
 typedef struct {
     char pad0000[2];

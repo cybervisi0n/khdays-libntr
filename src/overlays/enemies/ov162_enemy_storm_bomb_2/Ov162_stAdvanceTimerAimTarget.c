@@ -7,7 +7,7 @@
 struct hw { unsigned short lo:8, hi:8; };
 
 extern int Ov107_FindNearestObject(int a, int b);
-extern void VEC_Subtract(void *a, void *b, void *out);
+
 extern fx16 FX_Atan2(int a, int b);
 extern void SetIndexedSlot(int node, int slot, void *cb);
 extern void Ov162_AiRollTimerQueue2(void);

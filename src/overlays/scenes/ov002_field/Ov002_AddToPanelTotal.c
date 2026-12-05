@@ -37,7 +37,7 @@ typedef struct {
 
 extern int data_ov002_0207f628;
 
-extern u64 OS_GetTick(void);
+
 
 extern int Ov002_MaxValueForDigits(int nKind);
 

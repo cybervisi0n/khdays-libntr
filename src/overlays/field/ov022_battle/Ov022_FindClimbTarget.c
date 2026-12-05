@@ -158,17 +158,17 @@ extern const short data_0203d210[];               /* kFxSinCosTable: sin, cos pa
 extern const short data_0203e110[];               /* kFxSinCosTable entry 960 (+0xfc: entry 1023, ~90 degrees) */
 extern const short data_02040210[];               /* kFxSinCosTable entry 3072 (270 degrees) */
 
-extern int VEC_Mag(VecFx32 *pVec);
+
 extern void ScaleVec3Fx12(int nScale, VecFx32 *pIn, VecFx32 *pOut);             /* ScaleVec3Fx12 */
 extern struct Hit *EntityMgr_RunSphereCast(int nSlot, VecFx32 *pFrom, VecFx32 *pDir, int nRadius,
                                            struct ActorNode *pNode);   /* sphere cast */
 extern int IsField1cEqualData42910(struct HitState *pState);                              /* IsField1cEqualData42910 */
 extern void VecFx32FromVecS16(void *pModel, VecS16 *pPacked, VecFx32 *pOut);        /* VecFx32FromVecS16 */
-extern int VEC_DotProduct(VecFx32 *pA, VecFx32 *pB);
+
 extern void Vec3ScaleAddQ27(int nT, VecFx32 *pDir, VecFx32 *pFrom, VecFx32 *pOut); /* Vec3ScaleAddQ27 */
-extern void VEC_MultAdd(int nScale, VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
-extern void VEC_Normalize(VecFx32 *pIn, VecFx32 *pOut);                         /* VEC_Normalize */
+
+
+                         /* VEC_Normalize */
 extern struct Hit *Ov022_FindGroundUnder(int nSlot, VecFx32 *pPos, VecFx32 *pOut, struct Hit **ppHit);   /* Ov022_FindGroundUnder */
 extern struct CollSurfaceAttr *Actor_GetRecord(struct Hit *pHit, int nTag);
 extern void MTX_RotY33_(MtxFx33 *pMtx, int nSin, int nCos);
@@ -176,7 +176,7 @@ extern void MTX_MultVec33(VecFx32 *pVec, MtxFx33 *pMtx, VecFx32 *pOut);
 extern struct Hit *EntityMgr_SphereCastWithParams(int nSlot, struct CollCastParams *pParams);    /* CollCast (sphere) */
 extern struct Hit *EntityMgr_RayCastWithParams(int nSlot, struct CollCastParams *pParams);    /* CollCast (ray) */
 extern short FX_Atan2Idx(int y, int x);
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 
 /* Keep the signed 16-bit return and explicit inline: changing the return to
  * int changes MWCC 3.0/139's register allocation/spill scheduling. The lookups

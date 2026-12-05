@@ -43,7 +43,7 @@ extern void Ov024_MobiClip_PlaybackIdleState(void);
 extern void ActionScript_RequestSkip(void *pStream);
 extern int Game_RunActionScript(void *pStream);
 extern void Obj_ResetBothSubBlocksAndArm(void *pStream);
-extern void GX_DispOff(void);
+
 extern void DispCnt_ApplyPendingMode(void);
 extern int GXx_GetMasterBrightness_(unsigned int nRegister);
 extern int PM_SetLCDPower(int bResume);
@@ -55,7 +55,7 @@ extern int SoundStrm_HasPlaybackPos(int nChannel);
 extern void Table_TailCallWithEntry(int nChannel, int nFrames);
 extern void MsgQueue_SetMoviePlaying(int bOn);
 extern void Session_SetMoviePlaying(int bOn);
-extern void OS_WaitVBlankIntr(void);
+
 
 void *Ov024_MobiClip_UpdatePlayback(void)
 {

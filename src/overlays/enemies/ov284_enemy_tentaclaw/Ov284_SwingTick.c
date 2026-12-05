@@ -45,10 +45,10 @@ struct Ov284SwingState {
 };
 
 extern int Ov107_FindNearestObject(struct Ov284Owner *owner, int mode);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int x, int z);
 extern s64 FX_DivFx64c(int num, int den);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern int Ov107_CollectSphereOverlaps(struct Ov284Owner *owner, Sphere *sphere, int *out);
 extern int Ov107_InvokeHitCallback(int hit, struct Ov284Owner *a, struct Ov284Owner *b, int kind, VecFx32 *push, int z);

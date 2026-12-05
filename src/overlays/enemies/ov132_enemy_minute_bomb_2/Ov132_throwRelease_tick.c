@@ -74,9 +74,9 @@ struct Node {
     AI_TASK_FIELDS(struct State)
 };
 
-extern void VEC_Subtract(FxVec *a, FxVec *b, FxVec *ab);
-extern void VEC_Add(FxVec *a, FxVec *b, FxVec *ab);
-extern int VEC_Normalize(FxVec *out, FxVec *in);
+
+
+
 extern void ScaleVec3Fx12(int scale, FxVec *in, FxVec *out);
 extern struct ListNode *List_First(void *list);
 extern int Ov107_CollectSphereOverlaps(char *actor, struct Sphere *shape, void **out);

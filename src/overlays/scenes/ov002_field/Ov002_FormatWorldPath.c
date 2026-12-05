@@ -1,6 +1,6 @@
 /* Formats the world's path string from its index. */
 
-extern int OS_SPrintf(char *dst, const char *fmt, ...);
+
 extern char gOv002StrIntFmt[];
 extern char gOv002PentName[];
 

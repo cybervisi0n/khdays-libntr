@@ -90,10 +90,10 @@ extern void VecFx32FromVecS16(void *model, char *face, VecFx32 *normal);
 extern Rider *GetEntryField20ByIndex(int index);
 extern int IsField1cEqualData42910(FloorObject *obj);     /* sliding floor? */
 extern int GetFrameRateMode(void);         /* 0: 30 fps, 1: 20 fps, 2: 60 fps */
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern void VEC_MultAdd(fx32 a, const VecFx32 *v1, const VecFx32 *v2, VecFx32 *pDest);
-extern fx32 VEC_Normalize(const VecFx32 *pSrc, VecFx32 *pDst);      /* VEC_Normalize */
+
+
+
+      /* VEC_Normalize */
 extern void ScaleVec3Fx12(fx32 scale, const VecFx32 *v, VecFx32 *out);  /* scale a vector */
 
 static inline fx32 MulRound(fx32 a, fx32 b) { return (fx32)(((s64)a * b + 0x800) >> 12); }

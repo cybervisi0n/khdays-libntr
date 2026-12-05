@@ -13,8 +13,8 @@ struct Part { char pad[0x10]; Srt pose; };
 struct Rig { int pad; Srt srt; };
 
 extern void SrtTransform_SetIdentity(Srt *srt);
-extern void VEC_Subtract(const void *a, const void *b, VecFx32 *out);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
+
 extern void Quat_FromTwoVectors(Quat *out, const VecFx32 *a, const VecFx32 *b);
 extern void Srt_SetTranslation(Srt *srt, const void *pos);
 extern void Srt_SetRotationQuat(Srt *srt, const Quat *q);

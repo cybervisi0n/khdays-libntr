@@ -16,7 +16,7 @@ extern int Ov252_GuardSweep(int *node);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern VecFx32 Ov252_TurnVecY(int angle, VecFx32 *vec);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Ov252_ReboundHitTest(int *state, int kind, Sphere *sphere, int a, int b);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const VecFx32 data_02041dc8;

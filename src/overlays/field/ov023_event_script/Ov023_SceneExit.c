@@ -5,7 +5,7 @@
 #include "game/engine.h"
 
 extern void Ov023_Teardown(void);
-extern void GX_SetGraphicsMode(int a, int b, int c);
+
 
 void Ov023_SceneExit(int kind) {
     if (kind == 0x10) {

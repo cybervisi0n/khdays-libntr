@@ -21,8 +21,8 @@ struct Quat { int a, b, c, d; };
 struct Flags17a { u8 b0 : 1, b1 : 1, b2 : 1, b3 : 1; };
 
 extern int Ov107_FindNearestObject(int actor, int mode);
-extern void VEC_Subtract(void *a, void *b, void *d);
-extern int VEC_Normalize(void *a, void *d);
+
+
 extern void Quat_FromTwoVectors(struct Quat *dst, const VecFx32 *from, const VecFx32 *to);
 extern void Quat_Slerp(struct Quat *dst, int t, const struct Quat *a, const struct Quat *b);
 extern int Ov107_CollectSphereOverlaps(void *item, void *sphere, void *out);
@@ -34,7 +34,7 @@ extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void *Collision_CastRayEx(void *world, void *from, void *step, void *z);
 extern void *Collision_CastSimple(void *world, void *from, void *step, void *z);
 extern void *Collision_CastSphereEx(void *world, void *from, void *step, int radius, void *z);
-extern int VEC_Mag(const VecFx32 *v);
+
 extern const VecFx32 data_02042258;
 extern void Ov171_CarryReleaseTick(int *node);
 

@@ -75,7 +75,7 @@ struct Actor {
 extern void Ov022_FillEightHalvesMinus1At0x2bd4(int self);
 extern void func_ov022_020ad44c(VecFx32 *out, int self);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Ov022_ScaleMoveDamage(int self, int spin, int *a, int *b);
 extern int Ov022_RunReachHandlers(struct Actor *self, struct EmitPair *emit, struct Params *params);
 extern void Ov022_MarshalNetworkRecord(int self, int record, VecFx32 *at, int scale, unsigned int angle, int kind);

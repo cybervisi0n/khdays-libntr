@@ -17,7 +17,7 @@ extern int RandNextScaled(int n);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern int Collision_CastSphere(int walls, VecFx32 *at, VecFx32 *dir, int radius);
 extern void ScaleVec3Fixed27(int plane, VecFx32 *in, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov260_AiEndCircle(void);
 extern void Ov260_BurstEntry(void);

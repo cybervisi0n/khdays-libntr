@@ -11,7 +11,7 @@ extern int RandNextScaled(int n);
 extern void *List_First(void *list);
 extern void *List_Next(void *list, void *node);
 extern int Ov107_FindNearestObject(int obj, void *out);
-extern int FX_Sqrt(int x);
+
 extern void SetIndexedSlot(void *node, int idx, void *cb);
 
 void Ov287_ChargeAndPickTarget(int *node) {

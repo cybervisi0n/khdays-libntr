@@ -10,7 +10,7 @@ typedef struct ActorFlags60 {
 } ActorFlags60;
 
 extern int Ov107_FindNearestObject(int actor, int arg);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int x, int z);
 extern void Ov107_PostTagUpdate(int actor, int a, int b);
 extern void SetIndexedSlot(void *node, int idx, void *next);

@@ -69,10 +69,10 @@ typedef struct Owner {
 
 extern void ScaleVec3Fx12(int factor, int *src, int *dst);
 extern int func_02020400(int numerator, int denominator);
-extern void VEC_Add(int *a, int *b, int *out);
+
 extern CollisionHit *Collision_CastSphere(void *collision, VecFx32 *origin,
                                     VecFx32 *direction, int radius);
-extern int VEC_Normalize(VecFx32 *source, VecFx32 *destination);
+
 extern CollisionHit *Collision_CastSimple(void *collision, VecFx32 *origin,
                                     VecFx32 *direction, int extra);
 extern CollisionHit *Collision_CastRay(void *collision, VecFx32 *origin,

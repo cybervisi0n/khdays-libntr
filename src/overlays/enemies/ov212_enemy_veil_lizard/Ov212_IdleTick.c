@@ -35,8 +35,8 @@ extern int Ov212_CheckState6c(int *ctx, int a);
 extern int Ov212_IsTargetOutsideCone(int self);
 extern int Ov212_ChooseMove(int self, int dist);
 extern int Ov107_FindNearestObject(int obj, int kind);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *dst);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *unit);
+
+
 extern void SetIndexedSlot(int self, int slot, void *cb);
 
 void Ov212_IdleTick(int self) {

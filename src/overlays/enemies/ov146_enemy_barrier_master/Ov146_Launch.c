@@ -3,7 +3,7 @@
 
 #include "nitro/fx/fx.h"
 
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *out);
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 
 void Ov146_Launch(int *state, VecFx32 dir)

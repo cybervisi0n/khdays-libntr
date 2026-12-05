@@ -13,9 +13,9 @@
 #include "game/actor.h"
 
 extern void ScaleVec3Fx12(int factor, const VecFx32 *src, VecFx32 *dst); /* scale */
-extern fx32 VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
 extern long long FX_DivFx64c(int num, int denom); /* fixed-point divide */
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern const VecFx32 data_02041dc8; /* zero vector */
 
 void Ov107_ApplySeparationPush(int nFactor, VecFx32 *pDelta, Actor *pA, Actor *pB)

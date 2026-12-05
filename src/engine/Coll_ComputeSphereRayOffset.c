@@ -4,9 +4,9 @@
 
 #include "nitro/fx/fx.h"
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *dst);
-extern fx32 VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
-extern fx32 FX_Sqrt(fx32 x);
+
+
+
 extern void ScaleVec3Fx12(fx32 a, const VecFx32 *b, void *c);
 
 #define FX_MUL(a, b) ((fx32)(((long long)(a) * (long long)(b) + 0x800) >> 12))

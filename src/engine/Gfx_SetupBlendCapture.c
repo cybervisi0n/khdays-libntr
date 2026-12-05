@@ -13,10 +13,10 @@ typedef struct {
     u32 eva;            /* 0x0c */
 } CaptureCfg;
 
-extern void GX_SetGraphicsMode(int a, int b, int c);
-extern void GX_ResetBankForSubBG(void);
-extern void GX_SetBankForSubOBJ(int bank);
-extern void GX_SetBankForLCDC(int bank);
+
+
+
+
 
 void Gfx_SetupBlendCapture(CaptureCfg *cfg)
 {

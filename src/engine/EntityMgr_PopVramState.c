@@ -1,4 +1,4 @@
-extern void OS_Terminate(void);
+
 extern void NNS_GfdSetFrmTexVramState(void *);
 extern void NNS_GfdSetFrmPlttVramState(void *);
 extern void SNDi_ProcessEntry(unsigned short);

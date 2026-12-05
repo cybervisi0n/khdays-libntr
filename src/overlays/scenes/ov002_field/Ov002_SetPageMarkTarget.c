@@ -30,7 +30,7 @@ typedef struct {
 extern int data_ov002_0207f634;
 
 extern long long func_02020400(int nNumerator, int nDenominator);
-extern unsigned long long OS_GetTick(void);
+
 
 extern int Ov002_GetMissionProgress(void);
 extern int Ov002_Field_GetBlock194(void);

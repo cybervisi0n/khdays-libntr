@@ -10,7 +10,7 @@ typedef struct { int m[11]; } Pose44;
 struct Ov245Item { char pad[0x10]; Pose44 pose; };
 
 extern void Srt_SetRotationQuat(int placement, void *rotation);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Ov107_ProcessObjectTick(int self, int a);
 
 void Ov245_OwnedPoseSync(int self, int a) {

@@ -16,18 +16,18 @@
 struct Flags17a { u8 b0 : 1, b1 : 1; };
 
 extern int Ov107_CollectSphereOverlaps(void *item, void *sphere, void *out);
-extern void VEC_Subtract(void *a, void *b, void *d);
-extern int VEC_Normalize(void *a, void *d);
+
+
 extern void ScaleVec3Fx12(int scale, void *v, void *d);
 extern int Ov107_InvokeHitCallback(void *hit, int actor, void *item, int mode, void *push, int z);
 extern void func_ov107_020c0b90(void *item, int a, VecFx32 v, int b);
 extern void Ov107_BuildAndSendUpdate(int actor, int a, int id, void *at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern int Ov107_FindNearestObject(int actor, int mode);
-extern int VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
-extern void VEC_Add(void *a, void *b, void *d);
+
+
 extern fx16 FX_Atan2(int x, int z);
-extern int VEC_Mag(const VecFx32 *v);
+
 extern const short data_0203d210[];
 
 void Ov167_DashTick(int *node)

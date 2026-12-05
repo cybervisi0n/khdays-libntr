@@ -12,8 +12,8 @@
 typedef struct { int x, y, z, w; } Quat;
 
 extern void Srt_SetRotationQuat(int a, void *b);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
+
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern const VecFx32 data_02042264;
 extern const VecFx32 data_ov256_020d2594;

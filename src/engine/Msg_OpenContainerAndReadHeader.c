@@ -18,13 +18,13 @@ typedef struct {
     u32 word[4];
 } FileHeader;
 
-extern void FS_InitFile(void *f);
+
 extern void FSi_WaitForCardThread(void);
 extern char *Msg_BuildLangPath(char *name);
-extern int FS_OpenFile(void *f, const char *path);
-extern int FS_ReadFile(void *file, void *buf, int size);
+
+
 extern void *NNS_FndAllocFromDefaultExpHeapEx(u32 size, int align);
-extern int FS_CloseFile(void *f);
+
 
 void *Msg_OpenContainerAndReadHeader(const char *name, int mode)
 {

@@ -7,10 +7,10 @@ typedef struct Box {
     fx32 halfExtent[3];
 } Box;
 
-extern void VEC_Subtract(int *a, int *b, int *out);
-extern fx32 VEC_DotProduct(const VecFx32 *a, const VecFx32 *b);
+
+
 extern void ScaleVec3Fx12(int factor, int *src, int *dst);
-extern void VEC_Add(int *a, int *b, int *out);
+
 
 static inline fx32 FX_Mul(fx32 a, fx32 b)
 {

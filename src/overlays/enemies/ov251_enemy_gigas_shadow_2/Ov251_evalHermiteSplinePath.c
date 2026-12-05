@@ -7,11 +7,11 @@
 struct hw60 { unsigned short lo:8, hi:8; };
 
 extern void SetIndexedSlot(void *node, int slot, void *cb);
-extern void VEC_Add(void *a, void *b, void *out);
+
 extern void ScaleVec3Fx12(int scale, void *src, void *dst);
-extern void VEC_Subtract(void *a, void *b, void *out);
-extern int VEC_Mag(void *v);
-extern void VEC_Normalize(void *src, void *dst);
+
+
+
 extern fx16 FX_Atan2(int x, int z);
 extern void Ov251_AiRiseTick(void);
 extern short data_0203d210[];

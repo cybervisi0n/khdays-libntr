@@ -13,9 +13,9 @@
 struct hw60 { unsigned short lo : 8, hi : 8; };
 
 extern int Ov107_FindNearestObject(int actor, int mode);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern fx16 FX_Atan2(int x, int z);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
 extern void Ov107_BuildAndSendUpdate(int actor, int id, int mode, void *anchor);
 extern void Ov157_RelayoutAndStoreVec(int item, void *from, VecFx32 *dir);
 extern void SetIndexedSlot(int *node, int slot, void *cb);

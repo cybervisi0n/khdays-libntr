@@ -11,7 +11,7 @@ typedef struct { int m[9]; } Mtx33;
 
 extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
 extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern int Ov256_HelperOrbitHeading(int *node);
 extern void Ov256_AttackHitTestB(int *node, int a, int b);
 extern void SetIndexedSlot(int *node, int slot, void *cb);

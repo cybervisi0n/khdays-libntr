@@ -23,7 +23,7 @@ typedef struct Ov002TaskNodePath {
     char szName[16];                    /* +0x38 */
 } Ov002TaskNodePath;
 
-extern int VEC_Distance(const VecFx32 *pA, const VecFx32 *pB);
+
 
 /* Is this point inside the node's reach?
  *

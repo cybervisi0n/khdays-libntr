@@ -65,7 +65,7 @@ extern Ov000MenuContext *data_ov000_0205ac24;
 extern u16 gPadPressed;
 
 extern void Ov000_PushSubWidgetValue(int a);
-extern u64  OS_GetTick(void);
+
 extern void Ov000_PlaceCursorByMode(int mode, int page);
 extern void Ov000_UpdateMenuMarkers(int a, int b, int c);
 extern int  Ov000_FindEntryById(u8 *obj, int id);

@@ -50,11 +50,11 @@ typedef struct Ov023Actor {
 } Ov023Actor;
 
 extern void  Ov023_ActorSampleTrack(Ov023Actor *pActor, VecFx32 *pOut); /* Ov023_ActorSampleTrack */
-extern void  VEC_Subtract(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
+
 extern void  MTX_Identity43_(MtxFx43 *pMtx);
 extern void  MTX_RotY43_(MtxFx43 *pMtx, int nSin, int nCos);
 extern void  MTX_MultVec43(const VecFx32 *pVec, const MtxFx43 *pMtx, VecFx32 *pOut);
-extern u16   FX_AcosIdx(int nCos);                               /* FX_AcosIdx */
+                               /* FX_AcosIdx */
 extern const short data_0203d210[];                                 /* FX_SinCosTable_: sin, cos pairs */
 
 /* Give an entity a heading unless it is locked (bit 5 of its flags). */

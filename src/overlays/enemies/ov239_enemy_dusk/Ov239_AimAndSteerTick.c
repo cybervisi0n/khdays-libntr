@@ -1,7 +1,7 @@
 /* Ov239_AimAndSteerTick: ported from a matched sibling family (same shape, constants and offsets adjusted). */
-extern void VEC_Subtract();
+
 extern short FX_Atan2();
-extern int VEC_Normalize();
+
 extern void MTX_RotY33_();
 extern void MTX_MultVec33();
 extern void SetIndexedSlot(void *obj, int idx, void *value);

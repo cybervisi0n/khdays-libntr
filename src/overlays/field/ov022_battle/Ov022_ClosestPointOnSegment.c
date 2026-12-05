@@ -17,15 +17,15 @@
 
 extern void VEC_Subtract(const VecFx32 *pA, const VecFx32 *pB,
                          VecFx32 *pOut);
-extern int VEC_DotProduct(const VecFx32 *pA, const VecFx32 *pB);
-extern int VEC_Mag(const VecFx32 *pA);
+
+
 extern void VEC_MultAdd(int nFactor, const VecFx32 *pStep,
                         const VecFx32 *pFrom, VecFx32 *pOut);
 /* the tree's name for the fixed-point divide; it takes the numerator and the
  * denominator, not a single value to invert */
-extern int FX_Div(int nNum, int nDen);
+
 /* VEC_Normalize */
-extern int VEC_Normalize(const VecFx32 *pSrc, VecFx32 *pDst);
+
 
 int Ov022_ClosestPointOnSegment(VecFx32 *pOutFoot, int *pOutDist,
                         VecFx32 *pOutDir, const VecFx32 *pPoint,

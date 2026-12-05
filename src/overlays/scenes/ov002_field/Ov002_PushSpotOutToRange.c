@@ -8,9 +8,9 @@ typedef struct {
     unsigned char bSlot;            /* +0x0c */
 } Ov002Spot;
 
-extern int VEC_Mag(const VecFx32 *v);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *pUnit);
+
+
+
 extern void ScaleVec3Fx12(int nFactor, const VecFx32 *pSrc, VecFx32 *pDst);
 extern VecFx32 *Ov002_Element_CallHook2C(int nObj);
 extern int func_ov022_020882f8(void);

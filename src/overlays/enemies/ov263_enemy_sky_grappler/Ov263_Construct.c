@@ -30,7 +30,7 @@ extern void *CallocInstance(int size);
 extern void Ov107_EnqueueValue(void *self, void *obj);
 extern void *Ov263_Item_New(void *self);
 extern void Ov107_Actor_SetAttachSlot(void *self, int a, int b, const VecFx32 *v, int e);
-extern int FX_Div(int num, int den);
+
 extern void *List_InsertSorted(void *list, int size, int count);
 extern void *Ov107_CloneResourceTransform(const Placement *placement);
 extern void *Ov107_HitShape_NewBox(const Obb *box);

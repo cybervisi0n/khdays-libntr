@@ -38,7 +38,7 @@ extern Ov002SpotStage *data_ov002_0207fa28[];
 extern int Ov002_GetCtxTableByte(int nSlot);
 extern void *EntityMgr_RayCastWithParams(int nId, CollCastParams *pParams);
 extern void ScaleVec3Fixed27(void *pObject, VecFx32 *pOut, VecFx32 *pIn);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *ab);
+
 extern void Ov002_SpawnSpot(int nRow, int nColumn, int nId, int nSlot,
                                 VecFx32 *pAt, int nKind, int nFlags);
 

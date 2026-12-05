@@ -15,13 +15,13 @@ extern int Ov107_FindNearestObject(int obj, int kind);
 extern void SetIndexedSlot(int self, int slot, void (*cb)(void));
 extern void Mtx33_LookAt(int *dst, const VecFx32 *a, const VecFx32 *b, const void *c);
 extern void Quat_FromMtx33(int *dst, const int *src);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *dst);
-extern int VEC_Normalize(const VecFx32 *v, VecFx32 *unit);
-extern int FX_Div(int num, int den);
+
+
+
 extern void Vec3TransformViaTempMtx(VecFx32 *dst, const int *a, const void *b);
-extern void VEC_CrossProduct(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *src, VecFx32 *dst);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, int *out);
+
 extern int RandNextScaled();
 extern int Ov201_IsField38NibbleZero(int slot);
 extern void Ov201_AiChooseMoveSteering(void);

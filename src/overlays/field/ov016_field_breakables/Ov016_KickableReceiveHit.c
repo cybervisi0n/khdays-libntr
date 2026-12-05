@@ -30,7 +30,7 @@ typedef struct Ov016Kickable {
     void *pKicker;            /* 0x62c: source of the last kick */
 } Ov016Kickable;
 
-extern int VEC_Distance(VecFx32 *pA, VecFx32 *pB);                   /* VEC_Distance */
+                   /* VEC_Distance */
 extern int Ov002_RecordElementHit(void *pPiece, void *pMessage, int nKind); /* queue a message on the piece */
 
 int Ov016_KickableReceiveHit(Ov016Kickable *pSelf, int nMode, Ov016Hit *pHit)

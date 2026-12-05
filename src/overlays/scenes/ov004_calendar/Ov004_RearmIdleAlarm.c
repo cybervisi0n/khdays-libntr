@@ -19,9 +19,9 @@ typedef struct Ov004Context {
 
 extern Ov004Context *data_ov004_02051384;
 
-extern void OS_InitAlarm(void);
-extern void OS_CreateAlarm(OSAlarm *alarm);
-extern s64 OS_GetTick(void);
+
+
+
 extern void OS_SetPeriodicAlarm(OSAlarm *alarm, s64 fire, s64 period,
                           OSAlarmHandler handler, void *arg);
 

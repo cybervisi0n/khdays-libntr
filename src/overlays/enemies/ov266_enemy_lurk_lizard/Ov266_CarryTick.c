@@ -14,12 +14,12 @@ struct Flags464 { char pad[0x464]; unsigned long long flags; };
 
 extern int *Collision_CastRay(void *world, VecFx32 *origin, VecFx32 *dir);
 extern void ScaleVec3Fixed27(int scale, VecFx32 *in, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void Actor_SetVecAndSyncChild(int node, VecFx32 *pos);
 extern void Ov022_ToggleBit13ByMode(int actor, int a);
 extern void Ov266_FlagSlotsDirty(int *state);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-extern int FX_Div(int num, int den);
+
 
 static inline int FX_Mul(int a, int b)
 {

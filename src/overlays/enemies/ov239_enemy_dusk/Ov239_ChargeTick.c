@@ -15,7 +15,7 @@ extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
 extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
 extern void Ov239_ContactSweep(int *state, int kind, void *sphere);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *d);
+
 extern void Ov239_ConfigSubStateThenAdvanceSlot(int *node, int anim, int action, int flag, void *next);
 extern void Ov239_stateFixedAngleMatrix(int *node);
 extern short data_0203d210[];

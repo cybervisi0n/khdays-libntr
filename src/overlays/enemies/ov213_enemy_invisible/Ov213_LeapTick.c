@@ -36,12 +36,12 @@ struct Ov213State {
 
 #define FX_MUL(a, b) ((int)(((long long)(a) * (b) + 0x800) >> 12))
 
-extern int FX_Div(int num, int den);
+
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
-extern void VEC_Add(void *a, void *b, VecFx32 *d);
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
+
+
 extern int Ov107_CollectSphereOverlaps(int owner, Sphere *query, int *out);
-extern int VEC_Normalize(VecFx32 *a, VecFx32 *d);
+
 extern int Ov107_InvokeHitCallback(int hit, int a, int b, int kind, VecFx32 *push, int z);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);

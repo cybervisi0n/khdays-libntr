@@ -9,7 +9,7 @@
 typedef int (*ActorHook)(int actor);
 typedef void (*ActorFinishHook)(int actor, int mode);
 
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern int Ov022_IsState9Or6WithFlag200(void *state);
 extern int Ov022_ActorSetState(int actor, int mode);
 extern int data_ov094_020bc240;

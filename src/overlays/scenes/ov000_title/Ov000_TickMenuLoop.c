@@ -64,7 +64,7 @@ extern void      Ov000_RefreshMenuLayout(void);
 extern void      Ov000_RegisterLogoObjects(void);
 extern void      Camera_CommitMatricesEx(void *bounds, int a, int b, int c, int d);
 extern void      Scene_DrawNode(void *node);
-extern long long OS_GetTick(void);
+
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
 extern void      Table_TailCallWithEntry(int a, int b);
 extern void      Ov000_TickMenuLevelChange(void);

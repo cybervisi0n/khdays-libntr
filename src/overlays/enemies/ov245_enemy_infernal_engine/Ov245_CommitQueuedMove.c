@@ -19,7 +19,7 @@
 struct hw60 { unsigned short lo : 8, hi : 8; };
 struct b8 { unsigned f : 8; };
 
-extern int FX_Div(int a, int b);
+
 extern void SetIndexedSlot(void *self, int idx, void *cb);
 extern void Ov245_stateSetFlagsClearBit(void);
 extern void Ov245_LandingDecision(void);

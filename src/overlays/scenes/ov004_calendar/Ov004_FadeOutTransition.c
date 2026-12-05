@@ -10,7 +10,7 @@ typedef struct {
     u64 lastTick;
 } Ov004Context;
 extern Ov004Context *data_ov004_02051384;
-extern u64 OS_GetTick(void);
+
 
 void Ov004_FadeOutTransition(void)
 {

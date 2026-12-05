@@ -22,23 +22,23 @@
 #include "nitro/types.h"
 #include "game/engine.h"
 
-extern void  GX_DisableBankForOBJExtPltt(void);
-extern void  GX_SetBankForTex(int bank);
-extern void  GX_SetBankForTexPltt(int a);
+
+
+
 extern void  G3X_SetClearColor(int r, int g, int b, int a, int e);
 extern void  NNS_GfdResetFrmTexVramState(void);
 extern void  NNS_GfdInitFrmTexVramManager(int a, int b);
 extern void  NNS_GfdSetFrmTexVramState(void *p);
 extern void  NNS_GfdResetFrmPlttVramState(void);
 extern void  NNS_GfdInitFrmPlttVramManager(int a, int b);
-extern void  GX_SetBankForOBJ(int bank);
-extern void  GX_SetBankForBG(int bank);
-extern void  GX_SetBankForBGExtPltt(int bank);
-extern void  GX_SetGraphicsMode(int a, int b, int c);
-extern void  GX_SetBankForSubBG(int bank);
-extern void  GX_SetBankForSubBGExtPltt(int bank);
-extern void  GX_SetBankForSubOBJ(int bank);
-extern void  GX_SetBankForSubOBJExtPltt(int bank);
+
+
+
+
+
+
+
+
 extern void *G2S_GetBG0ScrPtr(void);
 extern void  MIi_CpuClearFast(u32 value, void *dst, u32 size);
 extern void  Ov008_SetRenderModeWord(int arg);

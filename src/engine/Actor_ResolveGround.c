@@ -67,8 +67,8 @@ typedef struct HitSnapshot {
 extern void *GetTrackEntryBase(int idx);
 extern CollisionHit *Collision_CastNearest(void *world, CollCastParams *params);
 extern CollisionHit *Collision_RunRayCast(void *world, CollCastParams *params);
-extern int FX_Div(int numerator, int denominator);
-extern int FX_Sqrt(int x);
+
+
 
 static inline fx32 MulRound(fx32 a, fx32 b) { return (fx32)(((fx64)a * b + 0x800) >> 12); }
 

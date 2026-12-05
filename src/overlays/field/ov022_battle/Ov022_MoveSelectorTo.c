@@ -62,12 +62,12 @@ extern Ov022Candidate *GetEntryField20ByIndex(int index);
 extern void *List_Last(void *list);
 extern Ov022Candidate *List_First(void *list);
 extern Ov022Candidate *List_Next(void *list);
-extern int VEC_Distance(const VecFx32 *a, const VecFx32 *b);
+
 extern VecFx32 *func_ov022_020881f8(int index);
 extern int func_ov022_02083f0c(void);
 extern VecFx32 *Ov002_GetWordAt0x20Plus0x20(int value);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
+
 extern s16 Ov022_GetEntryField66(int index);
 extern int Ov002_GetSlotTableByte(int value);
 extern Ov022Candidate *Ov002_List_GetWord(unsigned int index);

@@ -17,7 +17,7 @@
 #include "game/engine.h"
 
 extern int *Ov107_FindNearestObject(int a, int b);
-extern int VEC_Subtract(void *a, void *b, void *out);
+
 extern fx16 FX_Atan2(int a, int b);
 extern short data_0203d210[];
 

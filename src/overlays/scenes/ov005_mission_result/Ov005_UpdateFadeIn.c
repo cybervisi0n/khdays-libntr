@@ -5,7 +5,7 @@
 
 typedef struct Ov005Context { char opaque00[0x4bf0]; int menuState; u64 startTick; } Ov005Context;
 extern Ov005Context *data_ov005_0205b80c;
-extern u64 OS_GetTick(void);
+
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
 #define REG_DISPCNT (*(volatile unsigned int *)0x04000000)
 void Ov005_UpdateFadeIn(void) {

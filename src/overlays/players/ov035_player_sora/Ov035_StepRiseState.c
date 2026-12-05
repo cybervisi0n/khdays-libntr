@@ -108,12 +108,12 @@ extern struct BossCtx *data_ov035_020b4ca0;                                    /
 extern int Session_GetLocalPlayerIndex(void);                                                 /* Session_GetLocalPlayerIndex */
 extern int Ov022_ValidateTargetRef(struct Actor *pActor);                           /* Ov022_ValidateTargetRef */
 extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);                      /* Ov022_GetTargetPos */
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
-extern int VEC_Mag(VecFx32 *pVec);
-extern void VEC_Normalize(VecFx32 *pSrc, VecFx32 *pDst);                        /* VEC_Normalize */
+
+
+                        /* VEC_Normalize */
 extern int FX_Atan2Idx(int y, int x);
 extern void Ov022_StepAnchorDelta(struct Actor *pActor, VecFx32 *pOut);           /* Ov022_StepAnchorDelta */
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB, VecFx32 *pOut);
+
 extern VecFx32 Ov035_GetMarkPoint(struct Actor *pActor);                       /* Ov035_GetMarkPoint */
 extern void Ov022_MarshalNetworkRecord(struct Actor *pActor, int nRecord, VecFx32 *pAt, int nScale, int nAngle, int nKind);   /* Ov022_MarshalNetworkRecord */
 extern void Anim_SetFrameWrapped(u16 *pAnimFlags, int nIndex, int nFrame);             /* Anim_SetFrameWrapped */

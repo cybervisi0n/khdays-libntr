@@ -73,7 +73,7 @@ extern struct CollSurfaceAttr *Actor_GetRecord(struct Hit *pHit, int nTag);
 extern void VecFx32FromVecS16(void *pModel, u8 *pFace, VecFx32 *pOut);
 /* VEC_Normalize is VEC_Normalize and Vec3ScaleAddQ27 is Vec3ScaleAddQ27; both
  * still carry their address names in the tree's symbol table. */
-extern int VEC_Normalize(VecFx32 *pSrc, VecFx32 *pDst);
+
 extern void Vec3ScaleAddQ27(int nFactor, VecFx32 *pDir,
                           VecFx32 *pOrigin, VecFx32 *pOut);
 

@@ -23,10 +23,10 @@ struct Bit0 { unsigned char b : 1; };
 
 extern void Ov022_ComputeShotStep(VecFx32 *out, char *a, char *ent, int arg);
 extern void Ov022_ResolveShotHit(char *a, char *ent, VecFx32 *p, VecFx32 *v);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *dst);
+
 extern int func_ov022_02091540(char *p, int arg);
 extern void Ov022_ReleaseRigSlots(char *ent, int n);
-extern int VEC_Distance(const VecFx32 *a, const VecFx32 *b);
+
 extern void Slot_Spawn(int a, int b, VecFx32 *p, int d);
 
 int Ov091_StepProjectile(char *a, char *ent, int arg) {

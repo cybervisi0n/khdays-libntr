@@ -3,8 +3,8 @@
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-extern void VEC_Subtract(void *a, void *b, void *out);
-extern int VEC_Normalize(void *dst, void *src);
+
+
 
 int Ov259_ComputeNormalizedDir(int node, VecFx32 pos) {
     int diff[3];

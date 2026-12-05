@@ -31,7 +31,7 @@ typedef struct Ov008PageBCtx {
 } Ov008PageBCtx;
 
 extern Ov008PageBCtx *Ov008_GetPageB(void);
-extern void  CP_SaveContext(void *ctx);
+
 extern void  CPi_RestoreContext(const void *ctx);
 extern void  Tween_Sample(void *tween, int *out);
 extern void  Ov008_SetCtxField962c(int a);
@@ -39,7 +39,7 @@ extern int   Ov008_GetCtxBlock4a80(void);
 extern void  Ov008_OffsetActiveListEntries(int a, Point *pt, int b);
 extern int   Ov008_FindEntryById(int ctx, int id);
 extern int   Ov008_GetEntryBlock2c(int ctx, int entry);
-extern int   FX_Div(int num, int den);
+
 extern void  Ov008_ApplyOffsetSum(int ctx, int entry, Point *pt);
 extern void  Ov008_CallSelectionHandler(int ctx, int a);
 extern void *Ov008_ResetEntry(int id);

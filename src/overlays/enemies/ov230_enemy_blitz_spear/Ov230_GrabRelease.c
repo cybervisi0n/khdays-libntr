@@ -7,7 +7,7 @@
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
-extern void VEC_Subtract(void *a, void *b, VecFx32 *d);
+
 extern fx16 FX_Atan2(int x, int z);
 extern void Ov230_startAnim(int actor, int anim);
 extern void func_ov107_020c0b90(int actor, int a, VecFx32 v, int b);

@@ -10,9 +10,9 @@
 #include "nitro/fx/fx.h"
 
 extern long long func_02020400(int num, int den);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern void BindAnimTrack(int model, int channel, void *block, int a);
 extern void Anim_SetFrameWrapped(int model, int channel, int a);
 extern void SetIndexedSlot(int *node, int slot, void *cb);

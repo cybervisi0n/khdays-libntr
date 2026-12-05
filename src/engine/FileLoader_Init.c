@@ -41,13 +41,13 @@ extern void *data_0204bc3c[32];         /* request queue buffer */
 extern char data_0204bcbc[];            /* loader thread */
 extern char data_027e0350[];            /* loader thread stack top (DTCM) */
 extern void MI_CpuFill8(void *dest, int data, u32 size);
-extern void FS_InitFile(void *file);
+
 extern void EnqueueGfxCmd0(void);
 extern void EnqueueGfxCmd1(void);
 extern void FileLoader_ThreadMain(void *arg);
-extern void OS_InitMessageQueue(void *mq, void **msgArray, int msgCount);
-extern void OS_CreateThread(void *thread, void (*func)(void *), void *arg, void *stack, u32 stackSize, u32 prio);
-extern void OS_WakeupThreadDirect(void *thread);
+
+
+
 
 BOOL FileLoader_Init(void)
 {

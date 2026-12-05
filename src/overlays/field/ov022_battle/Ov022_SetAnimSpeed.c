@@ -3,7 +3,7 @@
  * speed, which Ov022_StepScaledAnimTracks hands to Sequence_UpdateTracks. */
 
 extern int Ov022_GetGlobal34(void);
-extern int FX_Div(int actor, int speed);
+
 
 void Ov022_SetAnimSpeed(int actor, int speed) {
     volatile unsigned int *p = *(unsigned int **)(actor + 0x20);

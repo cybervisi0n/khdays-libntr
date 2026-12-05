@@ -32,8 +32,8 @@ struct Shot {
     struct Desc *pDesc;          /* 0x0138 */
 };
 
-extern void VEC_Add(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
-extern int VEC_Distance(const VecFx32 *pA, const VecFx32 *pB);
+
+
 extern void Ov022_ComputeShotStep(VecFx32 *pDelta, void *pCtx, struct Shot *pShot,
                                 int nFrame);
 extern void Ov022_ResolveShotHit(void *pCtx, struct Shot *pShot,

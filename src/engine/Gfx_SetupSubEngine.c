@@ -1,12 +1,12 @@
 #include "game/engine.h"
 
-extern int GX_ResetBankForSubOBJ();
-extern int GX_ResetBankForSubBG();
-extern int GX_SetBankForTex(int);
-extern int GX_SetBankForSubBG(int);
-extern int GX_SetBankForSubOBJ(int);
+
+
+
+
+
 extern int GXS_SetGraphicsMode(int);
-extern void GX_SetGraphicsMode(int a, int b, int c);
+
 extern int NNS_GfdResetFrmTexVramState(void);
 extern int NNS_GfdInitFrmTexVramManager(int a, int b);
 

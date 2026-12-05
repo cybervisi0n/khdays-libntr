@@ -51,7 +51,7 @@ struct Actor {
 
 extern struct RumbleStatus data_0204c3d8[];
 
-extern unsigned long long OS_GetTick(void);
+
 extern int Session_GetLocalPlayerIndex(void);
 extern int Ov022_GetGlobal34(void);
 extern void Ov002_HudWidgets_IncCounter(void);

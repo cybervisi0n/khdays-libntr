@@ -116,10 +116,10 @@ extern void func_ov022_0209a1ac(struct Actor *pActor);
 extern void Ov022_ApplyExternalPush(struct Actor *pActor);
 extern int Ov002_GetSlotTableByte(int nSlot);
 extern int Ov002_GetSlotGround(int nArea);
-extern int VEC_Mag(const VecFx32 *pVec);
+
 extern void Mover_StepActor(struct Node **ppNode, int nOn);
 extern void Actor_SetVecAndSyncChild(struct Node *pNode, const VecFx32 *pPos);
-extern int VEC_Distance(const VecFx32 *pA, const VecFx32 *pB);
+
 extern int func_ov022_02088338(void);
 extern void Ov022_RunReplayFrame(struct Actor *pActor);
 extern void func_ov022_020965b8(struct Actor *pActor);

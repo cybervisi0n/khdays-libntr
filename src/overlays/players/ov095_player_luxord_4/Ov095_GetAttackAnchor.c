@@ -11,7 +11,7 @@ typedef struct { VecFx32 v[2]; } Ov039SidePair;
 
 extern void MTX_RotY33_(Mtx33 *m, int nSin, int nCos);
 extern void MTX_MultVec33(const VecFx32 *v, const Mtx33 *m, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
+
 extern char *data_ov095_020bcba0;
 extern const VecFx32 data_ov095_020bc930;               /* the plain anchor offset */
 extern const Ov039SidePair data_ov095_020bc950;      /* the left/right anchor offsets */

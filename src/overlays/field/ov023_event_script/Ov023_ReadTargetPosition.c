@@ -29,8 +29,8 @@ extern long long func_02020400(int nNumerator, int nDenominator);
 extern Ov023Entity *ArrayEntryPtrD0(int nEntity);                     /* Entity_Get */
 extern int   LoadArrayU8At0ce(int nEntity);                            /* Entity_GetModelId */
 extern void  EntityMgr_ProbeGround(int nModel, char *pszSpot, VecFx32 *pOut); /* Model_GetSpotPosition */
-extern void  VEC_Add(const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
-extern void  VEC_MultAdd(int nScale, const VecFx32 *pA, const VecFx32 *pB, VecFx32 *pOut);
+
+
 extern const short data_0203d210[];                                 /* FX_SinCosTable_: sin, cos pairs */
 
 void Ov023_ReadTargetPosition(void *pCtx, Ov023Operand *pOperand, int nActor, VecFx32 *pOut)

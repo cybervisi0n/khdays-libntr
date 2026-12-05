@@ -7,7 +7,7 @@ extern void MIi_CpuClear16(int val, void *buf, int n);
 extern void Utf8_ToUcs2(void *src, unsigned short *dst);
 extern void MI_CpuFill8(void *buf, int val, int n);
 extern int GameState_GetField(int key, int kind);
-extern int OS_SPrintf(char *dst, const char *fmt, ...);
+
 extern void Ov002_SetSeatFlag(int a, int b);
 extern void Ov002_TryBeginPanelRequest(void *s, int nValue);
 

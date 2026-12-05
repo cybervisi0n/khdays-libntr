@@ -3,8 +3,8 @@
 
 #include "nitro/fx/fx.h"
 
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *out);
-extern int VEC_Normalize(VecFx32 *v, VecFx32 *out);
+
+
 extern fx16 FX_Atan2(int x, int y);
 
 void Ov259_FaceTarget(int *node)

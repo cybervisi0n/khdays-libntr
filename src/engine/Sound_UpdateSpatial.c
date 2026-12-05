@@ -15,10 +15,10 @@
  */
 
 extern unsigned char *gSoundMgr;
-extern void VEC_Subtract(int *a, int *b, int *out);
-extern int VEC_Mag(int *v);
-extern int VEC_DotProduct(int *a, int *b);
-extern int FX_Div(int num, int den);
+
+
+
+
 extern void NNS_SndPlayerSetTrackPan(int *ch, int mask, int val);
 extern void NNS_SndPlayerSetTrackVolume(int *ch, int mask, int val);
 

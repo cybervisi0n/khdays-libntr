@@ -11,7 +11,7 @@ extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern void MI_CpuCopy8(void *src, void *dst, u32 size);
 extern void Ov004_InitResourceRecord(void *object, void *resource);
 extern void Ov004_LoadSceneGraphics(void);
-extern s64 OS_GetTick(void);
+
 extern void *Ov004_StepSceneFrame(void);
 
 void *Ov004_CreateSceneObjects(void *args) {
