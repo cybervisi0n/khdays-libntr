@@ -1,0 +1,24 @@
+/* AI step: sets the stance bits 0x82, flags the actor, sends the action 0x48 update and continues
+ * with the aim timer. */
+
+extern void Ov107_BuildAndSendUpdate(int a, int b, int c, int d);
+extern void SetIndexedSlot(void *node, int idx, void *cb);
+extern void Ov124_AimTimerTick(void);
+
+struct ov124_LowByteFlags { unsigned bits : 8; };
+
+void Ov124_Action48Callback(int *node) {
+    int *state = (int *)node[1];
+
+    {
+        unsigned short hw60 = *(unsigned short *)(*state + 0x60);
+        *(unsigned short *)(*state + 0x60) =
+            (hw60 & ~0xff00) | (((((unsigned int)hw60 << 0x10) >> 0x18 | 0x82) << 0x18) >> 0x10);
+    }
+
+    *(unsigned short *)(*state + 0x1ae) |= 1;
+    ((struct ov124_LowByteFlags *)(*(int *)(*state + 0x388) + 8))->bits &= ~1;
+    Ov107_BuildAndSendUpdate(*state, 0, 0x48, state[5]);
+    state[10] = 0;
+    SetIndexedSlot(node, *(signed char *)(node + 8), Ov124_AimTimerTick);
+}

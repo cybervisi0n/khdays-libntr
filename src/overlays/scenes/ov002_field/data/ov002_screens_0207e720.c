@@ -1,0 +1,23 @@
+/* ov002 screen descriptors, 0x0207e720-0x0207e734.
+ *
+ * 1 record of the shape Ov002_OpenPanelScreen takes: a class id whose high half
+ * selects the group and whose low half is the index, the pair of handlers, the work
+ * size the screen needs, and a word that is zero in every record.
+ */
+
+typedef void (*Ov002ScreenFn)(void);
+
+typedef struct {
+    unsigned int nClassId;
+    Ov002ScreenFn pfnOpen;
+    Ov002ScreenFn pfnClose;
+    int nWorkSize;
+    int nReserved;
+} Ov002ScreenDesc;
+
+extern void Ov002_InitWorldState(void);
+extern void Ov002_ScreenCloseNoOp(void);
+
+Ov002ScreenDesc data_ov002_0207e720 = {
+    0x0f000d, Ov002_InitWorldState, Ov002_ScreenCloseNoOp, 256, 0,
+};

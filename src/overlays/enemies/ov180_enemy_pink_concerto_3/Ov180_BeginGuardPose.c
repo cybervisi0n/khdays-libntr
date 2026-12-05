@@ -1,0 +1,38 @@
+
+#include "nitro/fx_types.h"
+#include "game/enemy_common.h"
+
+extern int Ov107_FindNearestObject(int obj, int b);
+extern void SetIndexedSlot(int obj, int slot, void *cb);
+extern void func_ov107_020c0b90(int obj, int cmd, VecFx32 v, int flag);
+extern VecFx32 data_02041dc8;
+extern void Ov180_TrackTargetUntilCharge(void);
+
+/* ★ Ov107_PostTagUpdate takes THREE arguments (obj, anim, flag). This file declared two, and the
+ * dropped 0 is the ROM's `mov r2, #0` at +0x28 -- hoisted ABOVE the branch because it serves as the
+ * 3rd argument to BOTH arms: SetIndexedSlot's callback in the no-target case, and 020c9264's flag
+ * here. With two args that 0 is unaccounted for and the function will not match. (2026-07-17)
+ *
+ * Begin the "guard/block" pose: acquire the guard object (020cab14); if none,
+ * fall back to sub-state 2. Otherwise play the pose, push a fixed offset vector
+ * to the render hook twice (cmds 3 and 8), reset the timer, and advance to the
+ * hold handler (020ce2e4). */
+void Ov180_BeginGuardPose(int param_1) {
+    int *piVar5 = *(int **)(param_1 + 4);
+    int iVar1 = Ov107_FindNearestObject(*piVar5, 0);
+
+    piVar5[3] = iVar1;
+    if (iVar1 == 0) {
+        *(unsigned char *)(*piVar5 + 0x1c7) = 2;
+        SetIndexedSlot(param_1, *(signed char *)(param_1 + 0x20), 0);
+        return;
+    }
+    Ov107_PostTagUpdate((Actor *)(*piVar5), 5, 0);
+    {
+        VecFx32 v = data_02041dc8;
+        func_ov107_020c0b90(*piVar5, 3, v, 0);
+        func_ov107_020c0b90(*piVar5, 8, v, 0);
+    }
+    piVar5[0x12] = 0;
+    SetIndexedSlot(param_1, *(signed char *)(param_1 + 0x20), Ov180_TrackTargetUntilCharge);
+}

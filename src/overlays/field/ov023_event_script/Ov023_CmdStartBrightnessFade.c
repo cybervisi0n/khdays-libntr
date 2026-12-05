@@ -1,0 +1,38 @@
+/* Ov023_CmdStartBrightnessFade -- Ov023_CmdStartBrightnessFade: script command that starts a master
+ * brightness fade in the event block (+0x128 of the context).  The current fade level
+ * (0201e428) becomes the fade's start (+0x14) and level (+0x20), operand 0 less 16 its end
+ * (+0x18), operand 1 its frame count (+0x1c) and the elapsed count (+0x24) is cleared; the
+ * level is applied to both engines (0201e374 / 0201e3cc), the command re-queued (020219b4)
+ * for Ov023_CmdStepBrightnessFade (02084cc4) and 0 returned. */
+
+#include "nitro/types.h"
+#include "game/engine.h"
+
+typedef struct Ov023EventBlock {
+    u8   pad_00[0x14];
+    int  nFadeFrom;           /* 0x14 */
+    int  nFadeTo;             /* 0x18 */
+    int  nFadeFrames;         /* 0x1c */
+    int  nBrightness;         /* 0x20 */
+    int  nFadeElapsed;        /* 0x24 */
+} Ov023EventBlock;
+
+typedef struct Ov023ScriptCtx {
+    u8   pad_000[0x128];
+    Ov023EventBlock *pEvent;  /* 0x128 */
+} Ov023ScriptCtx;
+
+extern void Slot48_StoreAtCurrentIndex(Ov023ScriptCtx *pCtx, void *pCmd);        /* ScriptVm_RequeueCommand */
+
+int Ov023_CmdStartBrightnessFade(Ov023ScriptCtx *pCtx, u8 *pOperand)
+{
+    pCtx->pEvent->nBrightness = GetMasterBrightnessMain();
+    pCtx->pEvent->nFadeFrom = pCtx->pEvent->nBrightness;
+    pCtx->pEvent->nFadeTo = ScriptVm_ReadOperandInt(pCtx, pOperand) - 16;
+    pCtx->pEvent->nFadeFrames = ScriptVm_ReadOperandInt(pCtx, pOperand + 8);
+    pCtx->pEvent->nFadeElapsed = 0;
+    SetMasterBrightnessMain(pCtx->pEvent->nBrightness);
+    SetMasterBrightnessSub(pCtx->pEvent->nBrightness);
+    Slot48_StoreAtCurrentIndex(pCtx, pOperand);
+    return 0;
+}

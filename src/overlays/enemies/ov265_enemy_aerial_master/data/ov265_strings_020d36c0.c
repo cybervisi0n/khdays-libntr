@@ -1,0 +1,17 @@
+/* ov265 .data strings, 0x020d36c0-0x020d3720.
+ *
+ * 6 symbols in one contiguous run. Each array is sized as the original is, so
+ * the literal supplies the text and the declared length pads the rest with NUL.
+ */
+
+char gOv265PackPathFmt[12] = "Ms/%02x.p";
+
+char gOv265BonePelvisName[12] = "Bone_pelvis";
+
+char gOv265BoneLHandName[12] = "Bone_L_hand";
+
+char gOv265BoneHaneLName[12] = "Bone_hane_L";
+
+char gOv265BoneHaneRName[12] = "Bone_hane_R";
+
+char gOv265MoveName[36] = "move";

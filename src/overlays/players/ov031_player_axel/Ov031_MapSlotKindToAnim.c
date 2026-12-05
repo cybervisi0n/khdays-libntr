@@ -1,0 +1,12 @@
+/* Maps slot kind 0x14/0x15/0x16 to anim 0x71/0x72/0x73 (else 0x70). */
+
+int Ov031_MapSlotKindToAnim(int i)
+{
+    unsigned char v = ((unsigned char *)0x918)[i];
+    switch (v) {
+    case 0x14: return 0x71;
+    case 0x15: return 0x72;
+    case 0x16: return 0x73;
+    default:   return 0x70;
+    }
+}

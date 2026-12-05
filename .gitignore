@@ -1,0 +1,6 @@
+.fontconfig_cache/
+subprojects/libntr/
+subprojects/libntrdwc/
+subprojects/libntrsystem/
+subprojects/libntrwifi/
+build_linux/

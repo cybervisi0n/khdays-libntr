@@ -1,0 +1,18 @@
+/* Free one element buffer: null +0xc, free heap alloc at +4 (if set) and null it. */
+
+extern int NNSi_FndFreeFromDefaultHeap();
+
+struct S {
+    int unk0;
+    int unk4;
+    int unk8;
+    int unkc;
+};
+
+void Ov000_FreeElementBuffer(int a0, struct S *a1) {
+    a1->unkc = 0;
+    if (a1->unk4 != 0) {
+        NNSi_FndFreeFromDefaultHeap(a1->unk4);
+        a1->unk4 = 0;
+    }
+}

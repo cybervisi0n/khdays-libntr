@@ -1,0 +1,12 @@
+/* Clears both active handler slots when set. */
+
+extern int data_ov025_020b574c;
+
+void Ov025_ResetActiveHandlers(void) {
+    if (data_ov025_020b574c != -1) {
+        data_ov025_020b574c = -1;
+    }
+    if (*(int *)((char *)&data_ov025_020b574c + 4) != -1) {
+        *(int *)((char *)&data_ov025_020b574c + 4) = -1;
+    }
+}

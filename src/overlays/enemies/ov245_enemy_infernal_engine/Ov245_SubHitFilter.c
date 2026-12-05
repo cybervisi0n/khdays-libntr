@@ -1,0 +1,21 @@
+/* Ov245_SubHitFilter -- hit filter of the +0x214 sub-state: in sub-state 1 a hit whose low
+ * flags carry bits 0 and 4 spawns effect 2 at the state's +8 position (020c0b90), fires
+ * reaction 0x53 there (020c5af8) and requests sub-state 0; returns 1 when handled. */
+
+#include "nitro/fx_types.h"
+
+extern void func_ov107_020c0b90(int actor, int effect, VecFx32 v, int flag);
+extern void Ov107_BuildAndSendUpdate(int actor, int a, int id, void *anchor);
+
+int Ov245_SubHitFilter(int self, int a, unsigned int *hit) {
+    int *state = *(int **)(self + 0x214);
+    int actor = *state;
+
+    if (*(signed char *)(actor + 0x1c6) == 1 && ((unsigned short)*hit & 1) != 0 && ((unsigned short)*hit & 0x10) != 0) {
+        func_ov107_020c0b90(actor, 2, *(VecFx32 *)state[2], 0);
+        Ov107_BuildAndSendUpdate(*state, 0, 0x53, (void *)state[2]);
+        *(unsigned char *)(*state + 0x1c7) = 0;
+        return 1;
+    }
+    return 0;
+}

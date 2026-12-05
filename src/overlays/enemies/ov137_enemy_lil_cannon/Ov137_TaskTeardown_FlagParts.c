@@ -1,0 +1,26 @@
+/* Task teardown callback: sets bit 1 of the flags of the three parts the task drove. */
+
+struct inner {
+    char pad[0x5c];
+    unsigned int flags;
+};
+
+struct mid {
+    char pad[4];
+    struct inner *a;
+    struct inner *b;
+    struct inner *c;
+};
+
+struct outer {
+    char pad[4];
+    struct mid *m;
+};
+
+void Ov137_TaskTeardown_FlagParts(struct outer *r0)
+{
+    struct mid *m = r0->m;
+    m->a->flags |= 2;
+    m->b->flags |= 2;
+    m->c->flags |= 2;
+}

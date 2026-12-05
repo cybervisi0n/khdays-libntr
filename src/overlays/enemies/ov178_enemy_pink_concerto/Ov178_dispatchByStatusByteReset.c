@@ -1,0 +1,22 @@
+/* State dispatcher: when an action is pending (+0x1c7 not -1) makes it current (+0x1c6) and
+ * installs the step that starts it; then marks nothing pending. */
+
+extern void SetIndexedSlot(void *obj, int idx, void *value);
+extern void Ov178_ToggleStanceFlags(void);
+extern void Ov178_SettleEnter(void);
+void Ov178_dispatchByStatusByteReset(int *node) {
+    int *state = (int *)node[1];
+    signed char c = *(signed char *)(*state + 0x1c7);
+    if (c != -1) {
+        *(signed char *)(*state + 0x1c6) = c;
+        switch (*(signed char *)(*state + 0x1c6)) {
+        case 0:
+            SetIndexedSlot(node, 1, Ov178_ToggleStanceFlags);
+            break;
+        case 1:
+            SetIndexedSlot(node, 1, Ov178_SettleEnter);
+            break;
+        }
+    }
+    *(signed char *)(*state + 0x1c7) = 0xff;
+}

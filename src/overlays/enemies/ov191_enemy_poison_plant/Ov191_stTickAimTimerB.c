@@ -1,0 +1,32 @@
+/* AI step: advances the timer by the owner's frame step until it passes 0x6ee; then acquires a
+ * target and faces it, clears flags 0x82 in the high byte of the actor's flags, posts pose 0 and
+ * installs the random-delay step. */
+
+#include "game/enemy_common.h"
+
+struct hw60 { unsigned short lo : 8, hi : 8; };
+extern int Ov191_FindTarget(void *obj, int flag);
+extern void VEC_Subtract(void *a, void *b, void *out);
+extern fx16 FX_Atan2(int x, int z);
+extern void SetIndexedSlot(void *obj, int idx, void *value);
+extern void Ov191_stRandDelayInRange(void);
+
+void Ov191_stTickAimTimerB(int *node) {
+    int a = node[0];
+    int *state = (int *)node[1];
+    int buf[3];
+    int v = state[0xb] + *(int *)(a + 0x2c);
+    state[0xb] = v;
+    if (v < 0x6ee) return;
+    {
+        int r = Ov191_FindTarget(*state, 0);
+        state[6] = r;
+        if (r != 0) {
+            VEC_Subtract((void *)(r + 0x74), (void *)(*state + 0x74), buf);
+            state[4] = FX_Atan2(buf[0], buf[2]);
+        }
+    }
+    ((struct hw60 *)(*state + 0x60))->hi &= ~0x82;
+    Ov107_PostTagUpdate((Actor *)(*state), 0, 0);
+    SetIndexedSlot(node, *(signed char *)(node + 8), Ov191_stRandDelayInRange);
+}

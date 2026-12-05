@@ -1,0 +1,21 @@
+/* State step: sets bit 7 and clears bit 0 of the high flag byte, clears bit 0 of the model's flag
+ * byte and the alpha, clears the timer and installs the charge-and-pick-target step. */
+
+struct bf { unsigned b : 8; };
+struct hw60 { unsigned short lo : 8, hi : 8; };
+extern void SetIndexedSlot();
+extern void Ov287_ChargeAndPickTarget(void);
+
+void Ov287_ResetHw60FlagsAndTimer34ThenAdvance(int this_) {
+    int holder = *(int *)(this_ + 4);
+    {
+        unsigned short *p = (unsigned short *)(*(int *)holder + 0x60);
+        unsigned int u = *p;
+        *p = (unsigned short)((u & ~0xff00) | ((((u << 0x10) >> 0x18 | 0x80) << 0x18) >> 0x10));
+    }
+    ((struct hw60 *)(*(int *)holder + 0x60))->hi &= ~1;
+    ((struct bf *)(*(int *)(*(int *)holder + 0x388) + 8))->b &= ~1;
+    *(int *)(*(int *)holder + 0x394) = 0;
+    *(int *)(holder + 0x34) = 0;
+    SetIndexedSlot(this_, *(signed char *)(this_ + 0x20), (int)&Ov287_ChargeAndPickTarget);
+}

@@ -1,0 +1,45 @@
+/* Ov212_PushStanceToChannels -- push the current stance byte out to the sub-object's state channels.
+ *
+ * Stances 0..2 drive channels 2 and 4; anything else drives channel 0 with the stance rebased
+ * by 3, so the two groups index separate tables. RefreshObjectCallbacks(sub, 0) then closes the update.
+ *
+ * One of a 3-member shape family; the twins live in ov266/ov267.
+ *
+ * Four things are load-bearing and each was checked against the disassembly, not the decompiler:
+ *  - it is a SWITCH, not an `||` chain. Written as `s == 0 || s == 1 || s == 2` mwcc range-folds
+ *    the test into `and #0xff ; cmp #2 ; bhi`; the switch keeps the ROM's `cmp #0 ; cmpne #1 ;
+ *    cmpne #2 ; bne`.
+ *  - nothing is cached in a local pointer. The stance is at +0x310, past ldrsb's 8-bit immediate,
+ *    so the ROM rebuilds `add rN, obj, #0x300` before every `ldrsb [rN, #0x10]`; binding it to a
+ *    local instead keeps one pointer live and loses that split.
+ *  - SetSubitemState's 3rd parameter is `short`. That single word IS the default branch's
+ *    `lsl #0x10 ; asr #0x10`, and it costs nothing in the other branch because `ldrsb` has
+ *    already sign-extended. RefreshObjectCallbacks takes two arguments; the ROM sets up r0/r1 only.
+ *  - the flag at +0x311 is a bitfield read, not `& 1`: the ROM's `lsl #0x1f ; lsr #0x1f` is the
+ *    bit-0 extract. A narrowing cast or a flat mask folds to `and #1`.
+ */
+
+#include "game/engine.h"
+
+typedef struct {
+    unsigned char b0 : 1;
+    unsigned char rest : 7;
+} StanceFlags;
+
+void Ov212_PushStanceToChannels(int obj) {
+    switch (*(signed char *)(obj + 0x310)) {
+    case 0:
+    case 1:
+    case 2:
+        SetSubitemState(*(void **)(obj + 0x384), 2, *(signed char *)(obj + 0x310),
+                      ((StanceFlags *)(obj + 0x311))->b0);
+        SetSubitemState(*(void **)(obj + 0x384), 4, *(signed char *)(obj + 0x310),
+                      ((StanceFlags *)(obj + 0x311))->b0);
+        break;
+    default:
+        SetSubitemState(*(void **)(obj + 0x384), 0, *(signed char *)(obj + 0x310) - 3,
+                      ((StanceFlags *)(obj + 0x311))->b0);
+        break;
+    }
+    RefreshObjectCallbacks(*(void **)(obj + 0x384), 0);
+}

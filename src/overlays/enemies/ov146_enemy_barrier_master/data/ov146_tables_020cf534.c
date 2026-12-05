@@ -1,0 +1,12 @@
+/* ov146 .data tables, 0x020cf534-0x020cf540.
+ *
+ * 1 contiguous tables, each written in the width its contents are in:
+ * words where the values are small integers, bytes where the words are
+ * packed bytes.
+ */
+
+#include "nitro/types.h"
+
+int data_ov146_020cf534[3] = {
+    84, 0, 0,
+};

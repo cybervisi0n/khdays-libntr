@@ -1,0 +1,17 @@
+/* State step: sets state bits in the high byte of the actor's flags (+0x60), clears bit 0 of its
+ * model's flag byte (+8) and installs the step that queues the stored action once the actor is
+ * active. */
+
+struct bf { unsigned b : 8; };
+extern void SetIndexedSlot(void *obj, int idx, void *value);
+extern void Ov124_AiStep_QueueStoredActionIfActive(void);
+void Ov124_stateSetFlagsClearBit(int *node) {
+    int *state = (int *)node[1];
+    {
+        unsigned short *p = (unsigned short *)(*state + 0x60);
+        unsigned int u = *p;
+        *p = (unsigned short)((u & ~0xff00) | ((((u << 0x10) >> 0x18 | 0xc6) << 0x18) >> 0x10));
+    }
+    ((struct bf *)(*(int *)(*state + 0x388) + 8))->b &= ~1;
+    SetIndexedSlot(node, *(signed char *)(node + 8), Ov124_AiStep_QueueStoredActionIfActive);
+}

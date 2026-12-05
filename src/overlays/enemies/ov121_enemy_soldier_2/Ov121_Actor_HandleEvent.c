@@ -1,0 +1,144 @@
+/* Actor class event handler installed in the +0x1c onAction slot. Kind 5 dispatches on the
+ * sub-opcode: 0 starts the first node slot's subitem from the message payload, 1 starts the second
+ * from a scaled copy of the actor transform, 2 packs the actor's translation into a nine-byte
+ * payload and starts the third from it. Every path forwards to the ov107 base handler. The twelve
+ * bytes the original also leaves at sp+8 are a copy of the translation that nothing ever reads. */
+
+/*
+ * Ov121_Actor_HandleEvent -- Ov121_Actor_HandleEvent.
+ *
+ * The actor class event handler installed in the +0x1c onAction slot by the ov121 initializer,
+ * shared byte-for-byte with ov120 and ov122. Against ov120 even the relocations match,
+ * because all five call targets are ov107 base helpers rather than overlay-local ones. Kind 5
+ * dispatches on the sub-opcode; every path then forwards the event to the ov107 base handler.
+ *
+ *   0  start the first node slot's subitem through ov107::020c08cc at weight 0x999, passing the
+ *      message packet's own payload bytes, and keep the returned handle in that slot
+ *   1  take a private copy of the actor's bone transform, scale it by the same 0x999 weight and
+ *      start the second slot's subitem from that transform
+ *   2  pack the actor's current translation into a nine-byte payload -- three components, each
+ *      as sign plus 23-bit magnitude split high/middle/low -- and start the third slot's subitem
+ *      from it, again at weight 0x999
+ *
+ * Ghidra: Ov121_Actor_HandleEvent(Ov120Actor *pActor, ActorEventMsg *pMsg, uint uParam), types
+ * /khdays/Ov120Actor, /khdays/Ov120NodeSlot, /khdays/Ov120BoneXform, /khdays/Vec3,
+ * /khdays/PackedFx24 and /khdays/ActorEventPacket.
+ *
+ * Byte-exact codegen notes (mwccarm 3.0/139):
+ *  - ov107::020c08cc TAKES SIX ARGUMENTS, NOT NINE. Its prologue is `push {r4-r8,lr}` plus
+ *    `sub sp, #0x48`, so its incoming stack slots start at sp+0x60, and it reads exactly two of
+ *    them: the weight at +0x60 and the payload pointer at +0x64. The three words the original
+ *    also leaves at sp+8, sp+0xc and sp+0x10 are therefore NOT arguments -- they are a local
+ *    twelve-byte copy of the translation that nothing ever reads. Modelling them as three extra
+ *    call arguments costs three live values across the packing, which pushes the parameters down
+ *    from r5-r7 to r4-r6 and makes the whole tail of the case schedule differently. Ghidra's
+ *    decompiler makes the same wrong guess, because the call is unresolved on its side.
+ *  - Coordinates are held in a one-value wrapper type (Fx32), a tentative reconstruction of the
+ *    original's coordinate type. Copying a wrapped value is a struct copy, which mwcc keeps, and
+ *    that is the ROM's unread stack copy of the translation.
+ *  - The payload buffer is declared first and the dead vector last; that is what puts the
+ *    outgoing arguments at sp+0, the vector at sp+8, the transform at sp+0x14 and the payload at
+ *    sp+0x40 in a 0x4c-byte frame.
+ *  - Within a component the bytes are written high, middle, low -- ascending address order.
+ */
+
+#include "nitro/types.h"
+
+struct Ov120NodeSlot {
+    void *pSubitem;
+    void *pResult;
+};
+
+typedef struct { int value; } Fx32;
+typedef struct { Fx32 x, y, z; } FxVec;
+
+struct Ov120BoneXform {
+    int aRotation[4];
+    FxVec vTranslation;
+    int aScale[3];
+    u8 bFlags;
+    u8 aPad29[3];
+};
+
+/* one translation component on the wire: sign + 23-bit magnitude, high byte first */
+struct PackedFx24 {
+    u8 hi;
+    u8 mid;
+    u8 lo;
+};
+
+struct Ov120Actor {
+    char pad000[0x3c];
+    void *taskList;
+    char pad040[0x60];
+    struct Ov120BoneXform xfm;
+    char pad0cc[0x2d8];
+    struct Ov120NodeSlot *pNodeSlots;
+};
+
+struct ActorEventPacket {
+    u16 wSenderId;
+    u8 bKind;
+    u8 bSub;
+    u8 bArg;
+    u8 aPayload[9];
+};
+
+struct ActorEventMsg {
+    struct ActorEventPacket packet;
+};
+
+extern void Srt_SetScaleUniform(struct Ov120BoneXform *xform, int weight);
+extern void *Ov107_CreateNodeXformTask(void *taskList, void *subitem, int mode, int blend,
+                                 struct Ov120BoneXform *xform);
+extern void *Ov107_CreateNodeXformTaskFx24(void *taskList, void *subitem, int mode, int blend,
+                                 int weight, void *payload);
+extern void Ov107_AiState_OnMessage(struct Ov120Actor *actor, struct ActorEventMsg *msg, u32 param);
+
+void Ov121_Actor_HandleEvent(struct Ov120Actor *actor, struct ActorEventMsg *msg, u32 param)
+{
+    struct PackedFx24 aPayload[3];
+    struct Ov120BoneXform xfmCopy;
+    FxVec vTranslationCopy;
+
+    if (msg->packet.bKind == 5) {
+        switch (msg->packet.bSub) {
+        case 0:
+            actor->pNodeSlots[0].pResult =
+                Ov107_CreateNodeXformTaskFx24(actor->taskList, actor->pNodeSlots[0].pSubitem,
+                                    5, 0, 0x999, msg->packet.aPayload);
+            break;
+        case 1:
+            xfmCopy = actor->xfm;
+            Srt_SetScaleUniform(&xfmCopy, 0x999);
+            actor->pNodeSlots[1].pResult =
+                Ov107_CreateNodeXformTask(actor->taskList, actor->pNodeSlots[1].pSubitem,
+                                    5, 0, &xfmCopy);
+            break;
+        case 2:
+            vTranslationCopy.x = actor->xfm.vTranslation.x;
+            aPayload[0].hi = (u8)((((u32)vTranslationCopy.x.value >> 0x10) & 0x7f) |
+                                  (((u32)vTranslationCopy.x.value >> 0x18) & 0x80));
+            aPayload[0].mid = (u8)((u32)vTranslationCopy.x.value >> 8);
+            aPayload[0].lo = (u8)vTranslationCopy.x.value;
+
+            vTranslationCopy.y = actor->xfm.vTranslation.y;
+            aPayload[1].hi = (u8)((((u32)vTranslationCopy.y.value >> 0x10) & 0x7f) |
+                                  (((u32)vTranslationCopy.y.value >> 0x18) & 0x80));
+            aPayload[1].mid = (u8)((u32)vTranslationCopy.y.value >> 8);
+            aPayload[1].lo = (u8)vTranslationCopy.y.value;
+
+            vTranslationCopy.z = actor->xfm.vTranslation.z;
+            aPayload[2].hi = (u8)((((u32)vTranslationCopy.z.value >> 0x10) & 0x7f) |
+                                  (((u32)vTranslationCopy.z.value >> 0x18) & 0x80));
+            aPayload[2].mid = (u8)((u32)vTranslationCopy.z.value >> 8);
+            aPayload[2].lo = (u8)vTranslationCopy.z.value;
+
+            actor->pNodeSlots[2].pResult =
+                Ov107_CreateNodeXformTaskFx24(actor->taskList, actor->pNodeSlots[2].pSubitem,
+                                    5, 0, 0x999, aPayload);
+            break;
+        }
+    }
+    Ov107_AiState_OnMessage(actor, msg, param);
+}
