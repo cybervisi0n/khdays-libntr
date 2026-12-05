@@ -1,9 +1,10 @@
 /* Allocates via Archive_LoadFile(arg1, arg2); if NNS_G2dGetUnpackedScreenData(r, this) succeeds
  * returns r, else frees r via NNSi_FndFreeFromDefaultHeap and returns 0. */
 
-extern void *Archive_LoadFile();
+#include "nnsys/fnd.h"
+#include "nnsys/g2d.h"
 
-extern void NNSi_FndFreeFromDefaultHeap();
+extern void *Archive_LoadFile();
 
 void *AllocAndRegisterOrFree(int this_, int arg1, int arg2) {
     void *r = Archive_LoadFile(arg1, arg2);
