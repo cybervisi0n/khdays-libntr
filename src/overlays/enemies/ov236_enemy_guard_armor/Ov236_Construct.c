@@ -42,7 +42,7 @@ extern int InsertSortedEntryWithKey(int item, int kind, void *name);
 extern void Ov107_EnqueueValue(char *self, int item);
 extern void Srt_SetScaleXYZ(int srt, int sx, int sy, int sz);
 extern void Srt_SetTranslationXYZ(int srt, int x, int y, int z);
-extern void NNS_G3dMdlSetMdlAlphaAll(int nList, int nValue);
+
 extern int Ov107_CreateNamedResourceBinding(void *item, const char *name);
 extern int Ov236_FrontRiders_New(char *self);
 extern int Ov236_RearRiders_New(char *self);

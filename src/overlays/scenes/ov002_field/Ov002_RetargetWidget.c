@@ -6,7 +6,7 @@
  * it just wrote -- the ROM rebuilds the address every time, so a held pointer or
  * a single value reused across the three loses it. */
 extern void RegisterSeqAndInit(void *self, int owner, int flags, int style);
-extern void NNS_G3dMdlSetMdlPolygonIDAll(void *renderer, void *source);
+
 
 typedef struct {
     char pad0000[0x78];

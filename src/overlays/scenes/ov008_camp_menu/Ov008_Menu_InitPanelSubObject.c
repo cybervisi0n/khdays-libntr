@@ -30,7 +30,7 @@
 #include "game/archive.h"
 
 extern void  RegisterSeqAndInit(void *node, u32 desc, int a, int b);
-extern void  NNS_G3dMdlSetMdlPolygonIDAll(int list, int a);
+
 extern void  SceneNode_SetFlag40(void *node, int a);
 extern void  Widget_SetTagWord(int node, int a);
 extern void *Archive_LoadFile(char *name, int kind);

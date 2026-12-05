@@ -159,7 +159,7 @@ typedef struct Ov008MenuContext {
 extern int   Ov008_GetContext(void);                                 /* Ov008_GetContext */
 extern Ov008TrackedNode *Ov008_FindGridHit(Ov008MenuContext *pCtx, u32 nPage, u32 nCol, u32 nRow); /* Ov008_FindGridHit */
 extern void *NNS_FndGetNextListObject(NNSFndList *pList, void *pObject);
-extern void  NNS_FndInitList(NNSFndList *pList, int nLinkOffset);
+
 extern void  Ov008_InitRecordContext(Ov008GridSummary *pSummary, void *pHooks); /* init a summary */
 extern void  Ov008_BuildMenuGrid(Ov008GridSummary *pSummary, u32 *pCells, NNSFndList *pList, u16 *pGrid); /* fill the summary from a grid */
 extern void  Ov008_RebuildViewAndCountCells(Ov008GridSummary *pSummary, u32 *pCells, NNSFndList *pList); /* RebuildViewAndCountCells */

@@ -34,7 +34,7 @@ typedef struct Ov009GameState {
 
 extern Ov009GameState *volatile gGameState;
 extern void MI_CpuFill8(void *dst, unsigned char value, unsigned int size);
-extern void NNS_FndInitList(void *list, int offset);
+
 extern void Ov009_InitRecordContext(void *state, void **callbacks);
 extern void Ov009_BuildMenuGrid(
     void *state,

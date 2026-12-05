@@ -29,7 +29,7 @@ typedef struct Ov023JointHook {
     int  nValue;              /* 0x2c */
 } Ov023JointHook;
 
-extern void NNS_G3dRenderObjSetCallBack(u32 *pAnimControl, void *pfnHook, int nA, int nCommand, int nB); /* Anim_SetJointHook */
+ /* Anim_SetJointHook */
 extern void Ov023_DrawJointRotations(void *pNode);                       /* Ov023_DrawJointRotations */
 extern Ov023RotTween *data_ov023_0208a7a0[7];                       /* the joint rotation tweens */
 extern Ov023JointHook data_ov023_0208a790;

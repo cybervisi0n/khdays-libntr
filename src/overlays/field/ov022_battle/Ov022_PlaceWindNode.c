@@ -52,8 +52,8 @@ struct RenderState {
 
 extern char data_ov022_020b24e4[];   /* "ef_wind_B01" */
 
-extern int NNS_G3dGetResDictIdxByName(void *pDict, const char *pszName);
-extern void NNS_G3dGetCurrentMtx(MtxFx43 *pClip, MtxFx33 *pDirection);
+
+
 
 
 static inline void *GetNodeDict(void *pResMdl)

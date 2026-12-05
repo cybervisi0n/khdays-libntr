@@ -32,7 +32,7 @@ extern void SetGameMode(int a);
 
 extern void GXS_SetGraphicsMode(int a);
 
-extern int NNS_FndAllocFromDefaultExpHeapEx(int size, int align);
+
 extern void MIi_CpuClear16(int val, int dst, int size);
 extern void Font_LoadUTF16(int dst, int desc);
 extern int Msg_OpenContainerAndReadHeader(int path, int mode);

@@ -4,7 +4,7 @@
 extern void INITi_CpuClear32_0x01ff86fc(unsigned int data, void *dst, unsigned int size);
 extern void SceneNode_Detach(void *p);
 extern void strcpy(void *dst, void *src);
-extern int NNS_G3dGetResDictIdxByName(void *p, void *q);
+
 
 extern char data_0204c1f8[];
 

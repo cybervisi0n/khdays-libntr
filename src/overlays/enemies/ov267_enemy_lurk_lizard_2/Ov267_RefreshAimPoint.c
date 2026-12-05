@@ -4,7 +4,7 @@
 typedef struct { char pad0[0x24]; VecFx32 pos; } Probe;
 
 extern void Obj_RenderModel(int a, int b);
-extern int NNS_G3dGetResultMtx(int a, Probe *out, int b, int c);
+
 
 
 extern VecFx32 data_02041dc8;

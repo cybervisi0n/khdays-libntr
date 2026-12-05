@@ -493,7 +493,7 @@ extern BOOL Ov105_RunStep3OnThirdHandle(void);            /* WH_StateInSetChildW
 extern BOOL Ov105_WH_StateInStartChild(void);            /* WH_StateInStartChild */
 extern void Ov105_WH_StateOutStartChild(void *arg);       /* WH_StateOutStartChild */
 extern BOOL CTRDGi_IsAgbCartridge(WMBssDesc *pBssDesc);   /* CHT_IsPictochatParent */
-extern void DC_InvalidateRange(void *addr, u32 size);
+
 
 /* Ov105_WH_StateOutEndScan -- WH_StateOutEndScan: the scan is over: back to IDLE, and when a
  * parent was picked start the child connection (through the WEP key step when a child

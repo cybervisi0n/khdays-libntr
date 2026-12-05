@@ -22,12 +22,12 @@ typedef struct NNSG3dGlb {
 } NNSG3dGlb;
 extern NNSG3dGlb NNS_G3dGlb;
 
-extern void NNS_G3dGlbSetBaseScale(const VecFx32 *);
+
 extern void MTX_Identity33_(MtxFx33 *);
 extern void MI_Copy36B(const void *,void *);
-extern void NNS_G3dGlbSetBaseTrans(const VecFx32 *);
 
-extern void NNS_G3dGlbFlushP(void);
+
+
 
 static inline void setProjection(int top,int bottom,int left,int right,int near,int far) {
     MTX_OrthoW(top,bottom,left,right,near,far,0x1000,&NNS_G3dGlb.projMtx);

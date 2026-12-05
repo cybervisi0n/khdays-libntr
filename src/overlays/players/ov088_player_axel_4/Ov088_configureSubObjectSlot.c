@@ -3,10 +3,10 @@
  * channels. */
 
 extern void MI_Copy48B(int a, int b);
-extern void NNS_G3dMdlSetMdlPolygonID(int a, int b, int c);
 
-extern void NNS_G3dGlbFlush(void);
-extern void NNS_G3dDraw(int p);
+
+
+
 
 void Ov088_configureSubObjectSlot(int this, int entry, int p3) {
     int buf[3];

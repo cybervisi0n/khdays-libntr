@@ -54,8 +54,8 @@ typedef struct {
 extern Ov002PanelSession *data_ov002_0207f620;
 
 extern void *NNS_FndGetNextListObject(void *pList, void *pObject);
-extern void NNS_FndRemoveListObject(void *pList, void *pObject);
-extern void NNS_FndAppendListObject(void *pList, void *pObject);
+
+
 extern long long func_02020400(int nNum, int nDen);
 
 extern int Ov002_ClassifyCode(int *pOut, int nIndex);

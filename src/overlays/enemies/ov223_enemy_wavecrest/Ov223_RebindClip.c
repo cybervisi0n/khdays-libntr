@@ -2,7 +2,7 @@
  * from the sub-object at *(owner+0x88), run the local setup + ov107 query (index+1),
  * append the result, then re-init and finalize the owner list. */
 extern void FreeAllResourceTables(int a);
-extern void NNS_G3dRenderObjInit(int a, int b);
+
 extern int Ov223_ArmModelCallback(int a);
 extern int Ov107_PackTextureHandle(int a, int b);
 extern void Snd_RegisterSeqAndBind(int a, int b, int c, int d);

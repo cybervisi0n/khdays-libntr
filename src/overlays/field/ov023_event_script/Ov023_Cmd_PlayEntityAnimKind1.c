@@ -5,7 +5,7 @@ extern char *ArrayEntryPtrD0(int index);
 extern void Slot48_StoreAtCurrentIndex(int ctx, int args);
 
 extern void EntityMgr_SetTransition(int id, int kind, int value);
-extern void NNS_G3dMdlSetMdlPolygonIDAll(int anim, int flags);
+
 
 /* Script command: starts animation kind 1 with operand 1 as its parameter and restarts playback.
  * Operand 3 asks the command to block until it finishes. */

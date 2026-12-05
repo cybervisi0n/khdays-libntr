@@ -45,7 +45,7 @@ typedef struct Ov002LoadNode {
 extern int data_ov002_0207f638;
 
 extern void Ov002_DestroyOwnedEntry(Ov002LoadNode *pNode, int bFreeOwned);
-extern int NNS_G2dGetUnpackedScreenData(void *pBuffer, void *ppOut);
+
 extern u16 *Ov002_GetItemResource(int nItemId);
 extern void Ov002_SelectEntry(int nItemId);
 extern void MIi_CpuCopyFast(const void *pSrc, void *pDst, unsigned int nSize);

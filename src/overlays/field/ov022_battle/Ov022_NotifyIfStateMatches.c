@@ -4,7 +4,7 @@
 #include "game/engine.h"
 
 extern int Ov022_GetEntryField66(int state);
-extern void NNS_G3dMdlSetMdlPolygonID(int a, int b, int c);
+
 extern void func_ov022_0208ffe8(int a);
 
 struct Sel0208b374 { unsigned char sel : 3; };

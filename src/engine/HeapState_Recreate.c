@@ -4,9 +4,9 @@
 
 #include "game/heap.h"
 
-extern void NNS_FndDestroyExpHeap(void *heap);
+
 extern void *NNS_FndCreateExpHeapEx(void *start, unsigned int size, int opt);
-extern void NNS_FndInitAllocatorForExpHeap(void *allocator, void *heap, int align);
+
 
 void HeapState_Recreate(GameHeap *heap) {
     char *old = (char *)heap->handle;

@@ -16,7 +16,7 @@
 extern void *NNS_FndGetNextListObject(void *pList, void *pObj);
 extern void MIi_CpuCopy16(void *pSrc, void *pDst, unsigned int nSize);
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);
-extern void NNS_FndRemoveListObject(void *pList, void *pObj);
+
 
 extern int data_ov002_0207f60c;
 

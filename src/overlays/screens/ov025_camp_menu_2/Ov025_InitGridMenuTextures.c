@@ -47,16 +47,16 @@ typedef struct Ov008MenuContext {
 } Ov008MenuContext;
 
 extern char gOv025UiPnl3DPackPath[];                                        /* "ui/pnl/3d_&.pak.z" */
-extern void  NNS_GfdInitFrmTexVramManager(int a, int b);
-extern void  NNS_GfdInitFrmPlttVramManager(int a, int b);
+
+
 extern void *Archive_LoadFile(const char *pPath, int nHeap);                 /* Archive_LoadFile */
 extern void  Obj_RelocateSections(void *pFile, int bEnableDispatch);             /* Obj_RelocateSections */
 extern void  InstallHandlerPairByFlag(int bPhase);                                   /* InstallHandlerPairByFlag */
-extern u32   NNS_GfdAllocFrmTexVram(int nSize, int a, int b);                      /* texture VRAM slot */
+                      /* texture VRAM slot */
 extern u32   func_020111c0(int nSize, int a, int b);                      /* palette VRAM slot */
 extern void *Archive_GetMember(void *pFile, int nMember, int nSub);           /* Archive_GetMember */
 extern NNSG3dResTex *NNS_G3dGetTex(void *pResource);                      /* NNS_G3dGetTex */
-extern void  NNS_G3dTexSetTexKey(NNSG3dResTex *pTex, u32 hTexSlot, int nArg);
+
 extern void  NNSG2d_SetOamManExDrawOrderType(NNSG3dResTex *pTex, u32 hPalSlot);
 extern void  Tex_LoadVram(NNSG3dResTex *pTex);
 extern void  Gfx_UploadBlock(NNSG3dResTex *pTex);

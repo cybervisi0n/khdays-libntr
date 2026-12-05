@@ -3,7 +3,7 @@
 
 #include "game/heap.h"
 
-extern int NNS_FndFreeToExpHeap(struct NNSiFndHeapHead *heap, void *block);
+
 extern GameHeap *gCurrentHeap;
 
 int ExpHeap_Free(void *block, GameHeap *heap) {

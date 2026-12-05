@@ -42,7 +42,7 @@ typedef struct {
 } TileSurfaceCfg;
 
 extern void MI_CpuFill8(void *dst, unsigned char val, unsigned int size);
-extern void NNS_FndInitList(void *list, unsigned short offset);
+
 extern void TileSurface_AddCanvas(TileSurface *s, int a);
 extern void Tilemap_FillRect(int vram, int w, int h, int u04, int u00, int u24,
                           int rowTiles, int pal);

@@ -24,8 +24,6 @@ extern void *Stream_StartUncomp(char *rd, FSFile *file, void *dest, int *pSize, 
 
 
 extern int func_02004484(void *context, void *src, int len);
-extern void DC_FlushAll(void);
-extern void DC_FlushRange(const void *startAddr, u32 nBytes);
    /* FS_ReadFile */
 
 extern char *gFileLoader[];

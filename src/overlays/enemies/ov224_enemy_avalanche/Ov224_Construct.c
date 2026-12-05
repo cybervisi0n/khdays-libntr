@@ -17,7 +17,7 @@ struct RollingCounter { unsigned char value; };
 extern int Ov107_PackTextureHandle(int owner, int kind);
 extern int CreateSubitemInstance0xB4(int a);
 extern void SetSubitemState(int obj, int mode, int a, int b);
-extern void NNS_G3dMdlSetMdlPolygonID(int a, unsigned int b, unsigned int slot);
+
 extern void RegisterSubscriberSlot(int a, int obj);
 extern void RefreshObjectCallbacks(int obj, int a);
 extern void Ov107_EnqueueValue(int self, int obj);

@@ -83,7 +83,7 @@ extern void VEC_Add(VecFx32 *pA, VecFx32 *pB,
 extern int Ov022_ClampReactionForKind10(int nKind, int nArg1);
 extern void func_ov022_0208acdc(struct ReactionCtx *pCtx, VecFx32 *pAt,
                                 int nReaction);
-extern void NNS_G3dMdlSetMdlAlphaAll(int nModel, int nSpeed);
+
 
 #define HALF_TURN 0x8000
 #define SLOT_FLAG_ARMED 0x20

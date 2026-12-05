@@ -41,7 +41,7 @@ extern void  GXS_LoadBG2Char(const void *pSrc, u32 nOffset, u32 nSize);
 extern void  NNSi_FndFreeFromDefaultHeap(void *pBlock);
 extern void  Ov025_WithCharBlock(u32 nTag, Ov025CharLoader pfnLoad); /* Ov025_LoadCharBlock */
 extern void  GetResourceSubBlock_CHAR2(void *pFile, Ov008CharacterBlock **ppBlock); /* NNS_G2dGetUnpackedCharacterData */
-extern void  DC_FlushRange(const void *pAddress, u32 nSize);
+
 extern int   Ov025_GetCtxObject9634(void);                             /* Ov025_GetCtxObject9634: page transition */
 extern int   Ov025_GetCtxObject9630(void);                             /* Ov008_GetCtxObject9630 */
 extern void *Ov025_FindEntryByTag(int nTracker, int nTag);           /* Ov008_TagTracker_FindCell */

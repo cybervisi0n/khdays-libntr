@@ -3,7 +3,7 @@
  * param_4(rec, param_3) is nonzero, build a node via Ov009_BuildRecordNode and append it
  * to the list at param_1+0x18; return how many appended nodes had node[4]==0. */
 extern int *Ov009_BuildRecordNode(unsigned short *rec, short *sub);
-extern void NNS_FndAppendListObject(void *list, int *obj);
+
 unsigned short Ov009_WalkRecordsAppendMatching(int param_1, unsigned short *param_2, int param_3,
                                    int (*param_4)(unsigned short *, int)) {
     int i;

@@ -52,7 +52,7 @@ typedef struct {
 } TallyOwner;
 
 extern void *NNS_FndGetNextListObject(void *list, void *obj);
-extern void NNS_FndAppendListObject(void *list, void *obj);
+
 extern void *NNSi_FndAllocFromDefaultExpHeap(int size);
 
 void Ov004_AddToTally(TallyOwner *owner, int id, int qtyA, int qtyB, int flag) {

@@ -40,7 +40,7 @@ extern void *Msg_OpenContainerAndReadHeader(const char *path, int heapId);
 extern int GetLanguage(void);
 extern void Touch_StartAutoSampling(void);
 extern int InstantiateClass(void *descriptor, void *parent);
-extern void NNS_FndInitList(void *list, int offset);
+
 extern void Ov025_PushCannedDescriptors(void);
 extern void Ov025_ClearActiveHandlers(void);
 extern void *NNS_FndAllocFromDefaultExpHeapEx(int size, int alignment);

@@ -4,7 +4,7 @@
 
 #include "nitro/fx.h"
 
-extern void NNS_G3dGetCurrentMtx(MtxFx43 *m, MtxFx33 *n);
+
 extern void Srt_SetTranslation(void *transform, const VecFx32 *translation);
 
 struct Obj {

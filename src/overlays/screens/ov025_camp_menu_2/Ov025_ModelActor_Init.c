@@ -50,14 +50,14 @@ typedef struct Ov025ModelParams {
 
 extern void  MI_CpuFill8(void *pDst, int nValue, u32 nSize);
 extern void  Camera_CommitMatrices(Ov025ModelActor *pActor);                /* Camera_CommitMatrices */
-extern void  NNS_GfdGetFrmTexVramState(void *pMatrix);
+
 extern void  GFXi_SaveStateTo(void *pState);
 
 extern void  BindAnimTrack(void *pSequence, int nTrack, void *pBlend, int nArg); /* BindAnimTrack */
-extern void  NNS_G3dRenderObjSetCallBack(void *pController, void *pCallback, int nA, int nB, int nC); /* Obj_SetValueAndTwoBytes */
+ /* Obj_SetValueAndTwoBytes */
 extern void  Ov025_RefreshMatchingMatrices(int nNode);                        /* the matrix re-read callback */
 extern void  Ov025_LoadCharacterMsgAndWeapon(Ov025ModelActor *pActor, int nSceneId, int nKind); /* load the model file */
-extern u32   NNS_G3dGetResDictIdxByName(void *pDictionary, const void *pszName); /* ResDict_FindIndexByName */
+ /* ResDict_FindIndexByName */
 extern void  Ov025_ClearBytes01AndWord160(void *pPanel);                     /* clear the panel header */
 extern void  Ov025_Menu_InitPanelSubObject(u8 *pPanel, void *pResBase, int nSubId, int nSceneId, u32 nCharFlags, int nSlot); /* Ov008_Menu_InitPanelSubObject */
 extern void  Ov025_BuildPanelIdSummary(void *pPanel, void *pSummary, int nSrc); /* build the panel-id summary */

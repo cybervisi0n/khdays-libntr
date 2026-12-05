@@ -1,6 +1,6 @@
 /* Removes and frees every item of the object's list (+0x1cc). */
 
-extern int NNS_FndGetNextListObject();
+
 extern void Ov025_RemoveAndFreeItem();
 
 void Ov025_ProcessAllAtField1cc(int arg0) {

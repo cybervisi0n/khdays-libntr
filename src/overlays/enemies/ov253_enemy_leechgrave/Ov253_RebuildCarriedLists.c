@@ -6,7 +6,7 @@ struct Ov253PoseTable { int w[13]; };
 
 extern void FreeAllResourceTables(int list);
 extern void MI_CpuFill8(void *dst, int val, int size);
-extern void NNS_G3dRenderObjInit(int a, int b);
+
 extern int Ov107_PackTextureHandle(int self, int pose);
 extern void Snd_RegisterSeqAndBind(int list, int owner, int pose, int d);
 extern void MainBlob_ResetSlotRows(int owner, int list);

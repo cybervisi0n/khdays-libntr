@@ -3,8 +3,8 @@
  * new item's key, and inserts the item before it (NNS_FndInsertListObject); if none is greater,
  * appends it (NNS_FndAppendListObject). */
 extern void *NNS_FndGetNextListObject(void *list, void *prev);
-extern void  NNS_FndInsertListObject(void *list, int before, int item);
-extern void  NNS_FndAppendListObject(void *list, int item);
+
+
 
 void Ov008_InsertWidgetByDepth(int unused, void *list, int *item) {
     int *node;

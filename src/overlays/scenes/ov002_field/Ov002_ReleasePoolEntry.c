@@ -6,7 +6,7 @@
  * walks the list and calls this for every entry.
  */
 extern char *data_ov002_0207f61c;
-extern void NNS_FndRemoveListObject(void *list, void *node);
+
 extern void NNSi_FndFreeFromDefaultHeap(void *block);
 extern void Ov002_ForwardToSubDc_2(int entry);
 

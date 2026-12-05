@@ -2,7 +2,7 @@
  * sets the cull mode of each model part (the first parts shown, the last three hidden). */
 
 extern int Anim_SetFrameWrapped(int, int, int);
-extern int NNS_G3dMdlSetMdlCullMode(int, int, int);
+
 
 void Ov073_enterState1ConfigAnims(int a, int *this) {
     int i;

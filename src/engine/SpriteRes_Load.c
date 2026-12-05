@@ -24,12 +24,12 @@ extern void *Archive_LoadFile(char *name, int kind);
 extern void Obj_RelocateSections(void *arc, int kind);
 extern int Archive_GetMember(int arc, int type, int idx);
 extern void GetResourceSubBlock_CHAR(int member, unsigned short **out);
-extern void NNS_G2dLoadImage1DMapping(unsigned short *hdr, unsigned int a, int mode, int *out);
-extern void NNS_G2dGetUnpackedCellBank(int member, int *out);
+
+
 extern void func_020116e4(int member, int *out);
 extern unsigned int CountBlocksForSpan(unsigned int mapState, int obj);
 extern unsigned int ComputeAlignedEndOffset(unsigned int mapState, int *obj);
-extern void NNS_G2dGetUnpackedPaletteData(int member, PlttUpload **out);
+
 extern void Pltt_Upload(PlttUpload *desc, int addr, int slot, int *out);
 
 void SpriteRes_Load(unsigned int param_1, char *param_2, int *param_3)

@@ -44,7 +44,7 @@ extern void *Ov107_PackTextureHandle(int pool, int index);
 extern int CreateSubitemInstance0xB4(void *item);
 extern int RegisterSubscriberSlot(int subscriber, int item);
 extern int FindResourceIndexByName(int item, const char *name);
-extern void NNS_G3dRenderObjSetCallBack(int renderObj, void *cb, int ptr, int timing, int opt);
+
 extern int Ov107_CreateNamedResourceBinding(void *item, const char *name);
 extern void SetSubitemState(int item, int channel, int a, int b);
 extern int ModelNode_New(void);

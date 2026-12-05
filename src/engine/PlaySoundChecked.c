@@ -3,7 +3,7 @@
 
 extern unsigned char *gSoundMgr;
 extern int RecentRing_Record(void *ptr, int arg);
-extern void NNS_SndArcPlayerStartSeqArc(void *ptr, void *arg1, int arg2);
+
 
 void PlaySoundChecked(void *ptr, int arg) {
     if (ptr == 0) {

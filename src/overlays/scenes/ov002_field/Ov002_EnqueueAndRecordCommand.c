@@ -5,7 +5,7 @@
 extern void GFXi_EnqueueCommand(int a, int b, int c, int d);
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
 extern void MI_CpuFill8(void *dst, unsigned char value, unsigned int size);
-extern void NNS_FndAppendListObject(void *list, void *object);
+
 
 extern char *data_ov002_0207f60c;
 

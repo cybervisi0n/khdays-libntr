@@ -19,7 +19,7 @@ extern int data_ov002_0207f628;
 
 extern void Tween_Clear(void *pTween);
 extern void Ov002_RewindWidget(void *pWidget, int nFrame);
-extern void NNS_G3dMdlSetMdlAlphaAll(int nList, int nValue);
+
 
 extern void Ov002_RetargetWidget(void *pWidget, unsigned int nFileId, int nKind,
                                 int nParam);

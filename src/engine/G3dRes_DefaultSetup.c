@@ -43,15 +43,15 @@ extern BOOL data_020427f0;                      /* texture setup enabled */
 #define NNS_GfdFreePlttVram(key)             (*data_020423f8)(key)
 
 extern NNSG3dResTex *NNS_G3dGetTex(void *file);                     /* NNS_G3dGetTex */
-extern u32 NNS_G3dTexGetRequiredSize(const NNSG3dResTex *tex);                  /* NNS_G3dTexGetRequiredSize */
-extern u32 NNS_G3dTex4x4GetRequiredSize(const NNSG3dResTex *tex);                  /* NNS_G3dTex4x4GetRequiredSize */
-extern u32 NNS_G3dPlttGetRequiredSize(const NNSG3dResTex *tex);                  /* NNS_G3dPlttGetRequiredSize */
-extern void NNS_G3dTexSetTexKey(NNSG3dResTex *tex, NNSG3dTexKey key, NNSG3dTexKey key4x4);   /* NNS_G3dTexSetTexKey */
+                  /* NNS_G3dTexGetRequiredSize */
+                  /* NNS_G3dTex4x4GetRequiredSize */
+                  /* NNS_G3dPlttGetRequiredSize */
+   /* NNS_G3dTexSetTexKey */
 extern void NNSG2d_SetOamManExDrawOrderType(NNSG3dResTex *tex, NNSG3dPlttKey key);    /* NNS_G3dPlttSetPlttKey */
 extern void Tex_LoadVram(NNSG3dResTex *tex);                       /* texture upload */
 extern void Gfx_UploadBlock(NNSG3dResTex *tex);                       /* palette upload */
 extern void *NNS_G3dGetMdlSet(void *file);                             /* NNS_G3dGetMdlSet */
-extern BOOL NNS_G3dBindMdlSet(void *mdlSet, NNSG3dResTex *tex);         /* NNS_G3dBindMdlSet */
+         /* NNS_G3dBindMdlSet */
 
 BOOL G3dRes_DefaultSetup(void *pResData)
 {

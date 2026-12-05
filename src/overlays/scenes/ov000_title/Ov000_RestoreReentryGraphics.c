@@ -12,7 +12,7 @@ extern void *NNSi_FndGetCurrentRootHeap(void);
 extern void  Bg_LoadPaletteForScreen(int, void *, void *, int, int);
 extern void *Archive_LoadFile(unsigned int addr, int mode);
 extern void  GetResourceSubBlock_CHAR2(void *handle, void **out);
-extern void  DC_FlushRange(void *addr, int len);
+
 extern void  GXS_LoadBG1Char(void *src, int offset, int size);
 extern void  NNSi_FndFreeFromDefaultHeap(void *handle);
 

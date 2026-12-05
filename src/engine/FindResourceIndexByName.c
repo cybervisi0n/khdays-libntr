@@ -4,7 +4,7 @@
 extern void MI_CpuFill8(void *dst, unsigned char val, unsigned int size);
 extern void MI_CpuCopy8(const void *src, void *dst, unsigned int size);
 extern int strlen(void *p);
-extern int NNS_G3dGetResDictIdxByName(void *p, void *q);
+
 
 extern char data_0204ca98[];
 

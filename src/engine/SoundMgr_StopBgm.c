@@ -1,7 +1,7 @@
 /* Stops the BGM player sequence with the fade frames and marks the manager stopping. */
 
 extern unsigned char *gSoundMgr;
-extern void NNS_SndPlayerStopSeq(void *ptr, int arg);
+
 
 void SoundMgr_StopBgm(int arg) {
     unsigned char *base = gSoundMgr;

@@ -15,7 +15,7 @@ struct MenuNode {
     u16 nRow;               /* +0x12 */
 };
 
-extern void NNS_FndInitList(void *list, int offset);
+
 extern void Ov069_InitRecordContext(void *ctx, void **hooks);
 extern void Ov069_BuildMenuGrid(void *ctx, void **entries, void *list, u16 *ids);
 extern void Ov069_RebuildViewAndCountCells(void *ctx, void **entries, void *list);

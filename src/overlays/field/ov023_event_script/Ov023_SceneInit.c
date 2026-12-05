@@ -65,11 +65,11 @@ extern void  Gfx_ResetDisplayAndVram(void *pCamera, int nArg);
 extern void  Obj_SetWord8(void *pCamera, int nMode);
 extern void  Obj_SetWord4(void *pCamera, int nArg);
 extern void  RegisterNamedTask(int nPriority, const char *pName, void (*pfn)(void)); /* register a named task */
-extern void  NNS_GfdSetFrmTexVramState(void *pMatrices);
 
 
-extern void  NNS_GfdResetFrmPlttVramState(void);
-extern void  NNS_GfdInitFrmPlttVramManager(int nA, int nB);
+
+
+
 extern void  Ov023_CreateHintSprites(void);                             /* bring the sprite objects up */
 extern void  Tween_Clear(void *pTween);                           /* Tween_Clear */
 extern void  Ov023_Dual3DUpdate(void);                             /* Ov023_Dual3DUpdate */

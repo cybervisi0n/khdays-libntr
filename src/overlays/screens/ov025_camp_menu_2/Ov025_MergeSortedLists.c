@@ -23,8 +23,8 @@ typedef struct NNSFndLink {
 typedef int (*NNSFndCompare)(void *pLeft, void *pRight);
 
 extern void *NNS_FndGetNextListObject(NNSFndList *pList, void *pObject);
-extern void  NNS_FndRemoveListObject(NNSFndList *pList, void *pObject);
-extern void  NNS_FndAppendListObject(NNSFndList *pList, void *pObject);
+
+
 
 void Ov025_MergeSortedLists(NNSFndList *pDest, NNSFndList *pLeftList, NNSFndList *pRightList, NNSFndCompare compare)
 {

@@ -33,8 +33,8 @@ static volatile u16 *const REG_POWCNT1 = (volatile u16 *)0x04000304;
 
 
 
-extern void  NNS_GfdInitFrmTexVramManager(int nA, int nB);
-extern void  NNS_GfdInitFrmPlttVramManager(int nA, int nB);
+
+
          /* GX_SetGraphicsMode */
 
 

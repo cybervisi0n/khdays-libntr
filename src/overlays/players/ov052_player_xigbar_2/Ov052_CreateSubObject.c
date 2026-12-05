@@ -42,8 +42,8 @@ struct PanelSubCfg {
 extern void *NNSi_FndAllocFromDefaultExpHeap(int nBytes);
 extern void Ov022_TakeChannelBlock(void *pSub, int a, int b);
 extern void Ov022_PublishGroupUpdate(void *pSub, char *self, int packed, struct PanelSubCfg *pCfg, int a, int b);
-extern void NNS_G3dRenderObjSetCallBack(void *part, void *cb, int ptr, int timing, int opt);
-extern int NNS_G3dGetResDictIdxByName(void *node, void *desc);
+
+
 extern void Ov052_DrawTrail(void);
 extern char data_0204c4d8[];
 extern int gOv052EfB00Name;

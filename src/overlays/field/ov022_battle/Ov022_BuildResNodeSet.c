@@ -56,7 +56,7 @@ extern void MI_CpuFill8(void *pDst, int nValue, u32 nSize);
 extern u8 *NNS_G3dGetAnmByIdx(void *pMember, int nIndex);
 extern u32 NTRi_GetRegionTableSize(u8 *pNode, void *pRegion);
 extern void *NNS_G3dGetTex(void *pResource);                          /* NNS_G3dGetTex */
-extern void NNS_G3dAnmObjInit(void *pDst, u8 *pNode, void *pRegion, void *pTex);
+
 
 void Ov022_BuildResNodeSet(struct LoadRequest *pReq, struct ResNodeSet *pSet)
 {

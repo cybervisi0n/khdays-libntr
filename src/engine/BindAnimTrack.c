@@ -1,5 +1,5 @@
-extern void NNS_G3dRenderObjRemoveAnmObj(int *ptr, int arg);
-extern void NNS_G3dRenderObjAddAnmObj(void *pRenderObj, void *pAnmObj);
+
+
 
 /* pAnim: per-track animation binding state, embeds an NNSG3dRenderObj at +0x20. */
 typedef struct {

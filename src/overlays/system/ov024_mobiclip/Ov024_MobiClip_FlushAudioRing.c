@@ -11,7 +11,7 @@
  */
 extern unsigned int Ov024_GetIndexedWordIfSet(int chan);
 extern void Ov024_MobiClip_DecodeAudioEntryChecked_5(int chan, int buf);
-extern void DC_StoreRange(void *addr, unsigned int len);
+
 
 void Ov024_MobiClip_FlushAudioRing(int *ring) {
     int i;

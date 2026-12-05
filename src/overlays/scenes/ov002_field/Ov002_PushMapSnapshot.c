@@ -17,7 +17,7 @@ extern void MI_CpuFill8(void *pDst, int nValue, unsigned int nSize);
 extern void *NNS_FndAllocFromDefaultExpHeapEx(unsigned int nSize, int nAlign);
 extern void MIi_CpuCopy16(void *pSrc, void *pDst, unsigned int nSize);
 extern void MIi_CpuClear16(int nValue, void *pDst, unsigned int nSize);
-extern void NNS_FndPrependListObject(void *pList, void *pObj);
+
 
 extern int data_ov002_0207f60c;
 

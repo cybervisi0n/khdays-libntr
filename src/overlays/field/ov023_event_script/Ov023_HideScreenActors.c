@@ -29,7 +29,7 @@ extern int  Ov023_Window_GetFlags(Ov023Actor *pActor);                /* the act
 extern void Ov023_ActorHookJoints(Ov023Actor *pActor);                /* hide the actor */
 extern void Entity_SetVisible(int nId, int bOn);                        /* arm a sprite id */
 extern void Entity_Tick(int nId);
-extern void NNS_G3dRenderObjResetCallBack(void *pModel);                            /* reset a bound model */
+                            /* reset a bound model */
 extern Ov023SceneRoot data_ov023_0208a784;
 
 void Ov023_HideScreenActors(void)

@@ -2,8 +2,8 @@
  * of the twelve 0x108-byte row surfaces at +0x590 whose entry in data_ov025_020b3bb0 is
  * non-negative, and finally the two command lists at +0x1248 and +0x1270. */
 extern void ReleaseField74AndCleanup(int p);
-extern void NNS_GfdSetFrmTexVramState(int p);
-extern void NNS_GfdSetFrmPlttVramState(int p);
+
+
 extern int data_ov025_020b3bb0;
 
 void Ov025_ReleaseRowSurfaces(int obj) {

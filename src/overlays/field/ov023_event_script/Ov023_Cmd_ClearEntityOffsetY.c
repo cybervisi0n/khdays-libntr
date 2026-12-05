@@ -5,8 +5,8 @@ extern int ByteCode_ResolveOperand(int ctx, void *arg);
 extern int ScriptVm_ResolveActorIndex(int ctx, int arg);
 extern char *ArrayEntryPtrD0(int index);
 
-extern void NNS_G3dMdlSetMdlAlphaAll(int anim, int a);
-extern void NNS_G3dMdlSetMdlPolygonIDAll(int anim, int a);
+
+
 
 /* Script command: zeroes the Y component of the entity node's offset vector and restarts its
  * animation. */

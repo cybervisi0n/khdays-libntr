@@ -7,9 +7,9 @@ extern void Ov072_EffectBlockPlace(int self, char *block);
 extern int Anim_GetFrame(void *anim, int track);                                 /* Anim_GetFrame */
 extern int Anim_GetLengthQ12(void *anim, int track);
 extern void Anim_SetFrameWrapped(void *anim, int channel, int frame);
-extern void NNS_G3dGlbFlush(void);
 
-extern void NNS_G3dDraw(void *obj);
+
+
 
 struct b1 { unsigned char b0 : 1; };
 

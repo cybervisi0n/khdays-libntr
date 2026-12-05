@@ -13,7 +13,7 @@ struct Ov252Rig { char pad[0x3a0]; AnimSlot slots[4]; };
 
 extern void Ov252_FetchArmourRecords(char *actor, signed char which, int *frames);
 extern void FreeAllResourceTables(AnimSlot *slot);
-extern void NNS_G3dRenderObjInit(int a, int b);
+
 extern void *Ov107_PackTextureHandle(char *actor, int index);
 extern void Snd_RegisterSeqAndBind(AnimSlot *slot, int bank, void *record, int d);
 extern void Ov252_SwapArmourAnim(char *actor, signed char which, int *frames);

@@ -66,16 +66,16 @@ typedef struct SoundCtx {
 
 extern SoundCtx *gSoundMgr;
 extern const char gSndSoundDataPath[];      /* default sound archive path */
-extern void NNS_SndPlayerStopSeqAll(int mode);
-extern void NNS_SndInit(void);
-extern void NNS_SndArcInit(void *arc, const char *path, NNSSndHeapHandle heap, int bSymbolLoad);   /* NNS_SndArcInit */
-extern void NNS_SndArcSetLoadBlockSize(int prio);
-extern void NNS_SndArcPlayerSetup(NNSSndHeapHandle heap);
+
+
+   /* NNS_SndArcInit */
+
+
 extern void Word_Clear(NNSSndHandle *handle);           /* NNS_SndHandleInit */
 extern void MI_CpuFill8(void *dest, int data, u32 size);
-extern void NNS_SndArcStrmInit(u32 threadPrio, NNSSndHeapHandle heap);   /* NNS_SndArcStrmInit */
+   /* NNS_SndArcStrmInit */
 extern void Word_ClearB(NNSSndStrmHandle *handle);       /* NNS_SndStrmHandleInit */
-extern int NNS_SndArcLoadBank(u32 waveId, NNSSndHeapHandle heap);
+
 extern void *NNS_SndHeapSaveState(NNSSndHeapHandle heap);
 
 /* SoundSys_Start -- start the sound system on a sound archive, MAIN. `path` (default

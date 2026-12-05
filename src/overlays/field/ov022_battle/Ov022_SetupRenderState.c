@@ -5,11 +5,11 @@
 
 
 
-extern void NNS_GfdResetFrmTexVramState(void);
-extern void NNS_GfdInitFrmTexVramManager(int mode, int enable);
-extern void NNS_GfdSetFrmTexVramState(void *matrixState);
-extern void NNS_GfdResetFrmPlttVramState(void);
-extern void NNS_GfdInitFrmPlttVramManager(int value, int installCallbacks);
+
+
+
+
+
 extern void Ov002_SetDisplaySwap(int top);
 extern void G3X_SetClearColor(int red, int green, int blue, int alpha, int polygonId);
 extern void Ov002_LoadShopTable(void);

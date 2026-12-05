@@ -19,8 +19,8 @@ extern unsigned char *gSoundMgr;
 
 
 
-extern void NNS_SndPlayerSetTrackPan(int *ch, int mask, int val);
-extern void NNS_SndPlayerSetTrackVolume(int *ch, int mask, int val);
+
+
 
 void Sound_UpdateSpatial(int param_1)
 {

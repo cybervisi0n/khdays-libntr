@@ -4,7 +4,7 @@
 typedef struct { char data[0x24]; } AnimSlot;
 
 extern void FreeAllResourceTables(AnimSlot *slot);
-extern void NNS_G3dRenderObjInit(int a, int b);
+
 extern void *Ov107_PackTextureHandle(int set, int index);
 extern void Snd_RegisterSeqAndBind(AnimSlot *slot, int bank, void *record, int d);
 extern void MainBlob_ResetSlotRows(int rig, AnimSlot *slot);

@@ -49,7 +49,7 @@ struct Run {
 
 extern void func_ov022_020ad44c(VecFx32 *pOut, struct Actor *pActor);
 extern void Scene_DrawNode(struct Sequence *pSeq);
-extern void NNS_G3dMdlSetMdlCullMode(void *pChannel, int nWhich, int nValue);
+
 
 void Ov022_FeedRunSequences(struct Run *pRun)
 {

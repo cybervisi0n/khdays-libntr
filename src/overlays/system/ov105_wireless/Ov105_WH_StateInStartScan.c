@@ -482,7 +482,7 @@ extern BOOL Ov105_RunStep3OnThirdHandle(void);            /* WH_StateInSetChildW
 extern BOOL Ov105_WH_StateInStartChild(void);            /* WH_StateInStartChild */
 extern void Ov105_WH_StateOutStartChild(void *arg);       /* WH_StateOutStartChild */
 extern BOOL CTRDGi_IsAgbCartridge(WMBssDesc *pBssDesc);   /* the game's own vetting of a found parent's game info */
-extern void DC_InvalidateRange(void *addr, u32 size);
+
 
 /* Ov105_WH_StateInStartScan -- WH_StateInStartScan: issue the next single-channel scan: the
  * requested channel, or the next allowed one after the last scanned (wrapping at 16),

@@ -1,8 +1,8 @@
 #include "game/engine.h"
 
 
-extern int NNS_GfdResetFrmTexVramState(void);
-extern int NNS_GfdInitFrmTexVramManager(int a, int b);
+
+
 extern int GXS_SetGraphicsMode(int);
 extern void MIi_CpuClearFast(int value, void *dst, int size);
 

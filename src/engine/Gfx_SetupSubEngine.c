@@ -7,8 +7,8 @@
 
 extern int GXS_SetGraphicsMode(int);
 
-extern int NNS_GfdResetFrmTexVramState(void);
-extern int NNS_GfdInitFrmTexVramManager(int a, int b);
+
+
 
 extern char data_0204c214[];
 

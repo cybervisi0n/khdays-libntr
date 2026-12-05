@@ -23,7 +23,7 @@ typedef struct Ov023MotionState {  /* at +4 of the actor */
 } Ov023MotionState;
 
 extern void Sequence_UpdateTracks(void *pSequence, int nStep);              /* Sequence_UpdateTracks */
-extern void NNS_G3dDraw(u32 *pAnimControl);                       /* Anim_Advance */
+                       /* Anim_Advance */
 
 int Ov023_MotionAdvance(Ov023MotionState *pState, int nStep)
 {

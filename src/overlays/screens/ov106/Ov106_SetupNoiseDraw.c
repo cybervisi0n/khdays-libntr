@@ -40,7 +40,7 @@ extern char data_020473e0[];                                        /* view (loo
 extern char data_02047428[];                                        /* G3D globals: the base rotation */
  /* MTX_OrthoW */
  /* MTX_LookAt */
-extern void NNS_G3dGlbSetBaseScale(const VecFx32 *pScale);                   /* NNS_G3dGlbSetBaseScale */
+                   /* NNS_G3dGlbSetBaseScale */
 extern void MTX_RotZ33_(MtxFx33 *pMtx, int nSin, int nCos);
 extern void MI_Copy36B(const void *pSrc, void *pDst);
 extern const short data_0203d210[];                                 /* FX_SinCosTable_: sin, cos pairs */

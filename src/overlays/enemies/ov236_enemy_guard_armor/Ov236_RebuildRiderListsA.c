@@ -4,7 +4,7 @@
  * owner's five +2 / +0xca halfword pairs, bind the rider to its list with channel 0 = (0, flag),
  * then run the 020cda7c hook and re-init both riders. */
 extern void FreeAllResourceTables(int a);
-extern void NNS_G3dRenderObjInit(int a, int b);
+
 extern int Ov107_PackTextureHandle(int a, int b);
 extern void Snd_RegisterSeqAndBind(int a, int b, int c, int d);
 extern void MainBlob_ResetSlotRows(int a, int b);

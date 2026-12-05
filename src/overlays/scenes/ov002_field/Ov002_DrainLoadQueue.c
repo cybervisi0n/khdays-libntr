@@ -20,7 +20,7 @@
 #include "game/engine.h"
 
 extern void *NNS_FndGetNextListObject(void *pList, void *pObj);
-extern void NNS_FndRemoveListObject(void *pList, void *pObj);
+
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);
 extern void Ov002_DestroyOwnedEntry(int *pNode, int nFlag);
 

@@ -23,7 +23,7 @@ typedef struct Ov008IterFrame {
 
 extern int   data_ov025_020b575c;
 extern char *gGameState;
-extern void  NNS_FndInitList(NNSFndList *list, int offset);
+
 extern void  Ov025_InitRecordContext(void *self, int a);
 extern void  Ov025_BuildMenuGrid(void *self, void *entries, NNSFndList *list, u16 *ids);
 extern void  Ov025_RebuildViewAndCountCells(void *self, void *entries, NNSFndList *list);

@@ -21,7 +21,7 @@ extern void Ov022_SetSlotClaim(int a, int b, int c);
 extern void Ov002_BuildPanelIdSummary(int a, int b, int c);
 extern void Ov002_LoadAnimTables(int a, int b, int c, int d, int e);
 extern void RegisterSeqAndInit(void *seq, unsigned int key, int a, int b);     /* RegisterSeqAndInit */
-extern void NNS_G3dMdlSetMdlPolygonIDAll(void *model, int id);                           /* NNS_G3dMdlSetMdlPolygonIDAll */
+                           /* NNS_G3dMdlSetMdlPolygonIDAll */
 extern void SceneNode_SetFlag40(void *node, int on);                            /* SceneNode_SetFlag40 */
 extern int data_ov100_020bc1c0;
 

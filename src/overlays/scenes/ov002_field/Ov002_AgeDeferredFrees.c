@@ -14,7 +14,7 @@
  */
 
 extern void *NNS_FndGetNextListObject(void *pList, void *pObj);
-extern void NNS_FndRemoveListObject(void *pList, void *pObj);
+
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);
 
 extern int data_ov002_0207f60c;

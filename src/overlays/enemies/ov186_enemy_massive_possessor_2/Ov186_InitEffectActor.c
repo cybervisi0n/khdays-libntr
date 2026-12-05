@@ -85,7 +85,7 @@ extern void Ov186_PlayAnimPair(struct Obj *self);
 
 extern void *Ov107_PackTextureHandle(struct Obj *self, int index);
 extern struct CreatedItem *CreateSubitemInstance0xB4(void *item);
-extern void NNS_G3dMdlSetMdlPolygonID(void *config, unsigned int index, unsigned int variant);
+
 extern void Ov107_Actor_SetAttachSlot(struct Obj *, int, unsigned int, int);
 extern int Ov107_CloneResourceTransform(void *camera);
 

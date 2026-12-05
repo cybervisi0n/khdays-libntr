@@ -51,8 +51,8 @@ extern Ov002PanelSession *data_ov002_0207f620;
 extern int gOv002UiBtlMagicTextPath[];
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
-extern void NNS_FndInitList(void *pList, int nLinkOffset);
-extern void NNS_FndAppendListObject(void *pList, void *pObject);
+
+
 extern void MI_CpuFill8(void *pDst, int nValue, unsigned int nSize);
 extern long long func_02020400(int nNum, int nDen);
 

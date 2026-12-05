@@ -9,7 +9,7 @@
 #include "game/engine.h"
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
-extern int  NNS_G3dGetResDictIdxByName(void *node, void *desc);
+
 extern void Ov022_InitActor(void *obj);
 
 extern void Ov051_dispatchStateTransitionCode(void);

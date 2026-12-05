@@ -2,7 +2,7 @@ extern void *NNSi_FndAllocFromDefaultExpHeap(int size);
 extern void MI_CpuFill8(void *p, int v, int n);
 extern int STD_GetStringLength(char *s);
 extern char *STD_CopyString(char *dst, char *src);
-extern void NNS_FndAppendListObject(void *list, void *obj);
+
 
 extern int data_ov002_0207f608;
 

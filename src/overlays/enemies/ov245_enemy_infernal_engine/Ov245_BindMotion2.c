@@ -5,7 +5,7 @@
 struct Ov245Model { char pad[0x20]; char anim[0x58]; int pool78; };
 
 extern void FreeAllResourceTables(void *track);
-extern void NNS_G3dRenderObjInit(void *anim, int pool);
+
 extern void *Ov107_PackTextureHandle(int self, int index);
 extern void Snd_RegisterSeqAndBind(void *track, struct Ov245Model *model, void *resource, int slot);
 extern void MainBlob_ResetSlotRows(int item, void *track);

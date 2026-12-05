@@ -12,7 +12,7 @@ typedef struct { int m[9]; } MtxFx33;
 typedef struct { int m[9]; VecFx32 t; } MtxFx43;
 typedef struct { int a, b, c, d; } Quat;
 
-extern void NNS_G3dGetCurrentMtx(MtxFx43 *m43, MtxFx33 *m33);
+
 extern void Quat_FromMtx33(Quat *out, MtxFx33 *m33);
 extern void SrtTransform_SetIdentity(void *transform);
 extern void Srt_SetTranslation(void *transform, const VecFx32 *translation);

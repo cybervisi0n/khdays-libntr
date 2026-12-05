@@ -5,7 +5,7 @@
 #include "game/engine.h"
 
 extern int Ov022_GetEntryField66(int state);
-extern void NNS_G3dMdlSetMdlCullMode(int a, int b, int c);
+
 extern void func_ov022_0208ffe8(int a);
 
 struct Flags0208fd70 { unsigned char b0 : 1; unsigned char b1 : 1; };

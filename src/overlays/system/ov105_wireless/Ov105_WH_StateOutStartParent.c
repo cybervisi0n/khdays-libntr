@@ -482,7 +482,7 @@ extern BOOL Ov105_RunStep3OnThirdHandle(void);            /* WH_StateInSetChildW
 extern BOOL Ov105_WH_StateInStartChild(void);            /* WH_StateInStartChild */
 extern void Ov105_WH_StateOutStartChild(void *arg);       /* WH_StateOutStartChild */
 extern BOOL CTRDGi_IsAgbCartridge(WMBssDesc *pBssDesc);   /* the game's own vetting of a found parent's game info */
-extern void DC_InvalidateRange(void *addr, u32 size);
+
 
 /* Ov105_WH_StateOutStartParent -- WH_StateOutStartParent: the parent's connection events: a
  * child connecting is vetted by the judge callback (refused ones are disconnected)

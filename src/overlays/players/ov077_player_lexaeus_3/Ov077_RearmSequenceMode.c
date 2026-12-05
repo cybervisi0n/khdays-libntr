@@ -6,7 +6,7 @@
 
 #include "nitro/types.h"
 
-extern void NNS_G3dRenderObjRemoveAnmObj(void *p, int handle);
+
 extern void BindAnimTrack(void *p, u16 idx, int a, short b);
 extern void Anim_SetFrameWrapped(void *p, int idx, int a);
 

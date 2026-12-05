@@ -19,7 +19,7 @@ extern void Obj_SetWord8(void *pCamera, int nMode);
 extern void Obj_SetWord4(void *p, int a);
 extern void RegisterNamedTask(int priority, const char *name, void (*callback)(void));
 extern int GetMasterBrightnessMain(void);
-extern void NNS_GfdSetFrmTexVramState(ViewRects *p);
+
 extern void Ov106_SetupView(void);
 extern void Ov106_FrameTask(void);
 extern void Ov106_WaitPendingText(void);

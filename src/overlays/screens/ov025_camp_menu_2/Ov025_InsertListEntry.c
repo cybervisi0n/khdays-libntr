@@ -21,8 +21,8 @@ extern char *NNSi_FndAllocFromDefaultExpHeap(int size);
 extern void  MI_CpuFill8(void *dst, int data, int size);
 extern int   Wcslen(short *s);
 extern void  MIi_CpuCopy16(const void *src, void *dest, unsigned int size);
-extern int   NNS_FndGetNextListObject(void *list, int obj);
-extern void  NNS_FndInsertListObject(void *list, int before, int item);
+
+
 
 void Ov025_InsertListEntry(int self, int id, int kind, int p4, int p5, int p6, int p7, int p8, short *label)
 {

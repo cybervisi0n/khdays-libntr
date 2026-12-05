@@ -7,10 +7,10 @@
 #include "nitro/fx/fx.h"
 
 extern void MTX_Identity33_(int *m);
-extern void NNS_G3dGlbSetBaseTrans(const VecFx32 *target);
+
 extern void Gfx_ApplyBaseTransform(void);
-extern void NNS_G3dMdlSetMdlPolygonIDAll(void *model, int id);
-extern void NNS_G3dDraw(unsigned int *param_1);
+
+
 extern int data_02047428[9];
 
 extern struct {

@@ -47,7 +47,7 @@ typedef struct Ov023Actor {
     int  nFlags;              /* 0x1a28 */
 } Ov023Actor;
 
-extern void  NNS_G3dRenderObjRemoveAnmObj(u32 *pAnimControl, int nHandle);        /* Anim_Unhook */
+        /* Anim_Unhook */
 extern void  strcpy(char *pszDst, const char *pszSrc);       /* STD_CopyString */
 extern int   strlen(const char *pszString);
 extern int   strcmp(const char *pA, const char *pB);         /* STD_CompareString */

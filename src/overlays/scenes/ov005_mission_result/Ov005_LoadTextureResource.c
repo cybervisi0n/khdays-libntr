@@ -8,7 +8,7 @@ extern Ov005Context *data_ov005_0205b80c;
 extern void InstallHandlerPairByFlag(int);
 extern NNSG3dResFileHeader *Archive_GetMember(void *,int,int);
 extern NNSG3dResTex *NNS_G3dGetTex(NNSG3dResFileHeader *);
-extern void NNS_G3dTexSetTexKey(NNSG3dResTex *,unsigned int,unsigned int);
+
 extern void NNSG2d_SetOamManExDrawOrderType(NNSG3dResTex *,unsigned int);
 extern void Tex_LoadVram(NNSG3dResTex *);
 extern void Gfx_UploadBlock(NNSG3dResTex *);

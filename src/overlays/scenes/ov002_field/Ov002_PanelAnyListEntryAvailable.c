@@ -26,7 +26,7 @@ extern Ov002PanelSession *data_ov002_0207f620;
 
 extern int Ov002_GetPanelField0058(void);
 extern int Ov002_PanelListHasUsableEntry(NNSFndList *pList, int nWhich);
-extern int NNS_FndGetNextListObject(NNSFndList *pList, void *pObject);
+
 
 int Ov002_PanelAnyListEntryAvailable(void) {
     Ov002PanelSession *s = data_ov002_0207f620;

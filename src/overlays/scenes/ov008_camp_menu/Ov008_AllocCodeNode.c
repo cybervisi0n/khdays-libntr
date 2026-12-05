@@ -3,7 +3,7 @@
  * shared code list (ctx+0x9660), and returns it. */
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
 extern void MI_CpuFill8(void *dst, int val, unsigned int size);
-extern void NNS_FndAppendListObject(void *list, void *obj);
+
 extern int  data_ov008_02090f04[];   /* [1] -> shared screen context */
 
 unsigned int *Ov008_AllocCodeNode(unsigned int param_1) {

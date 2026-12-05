@@ -53,7 +53,7 @@ extern void Text_FormatUtf16(u16 *dst, unsigned int len, const u16 *fmt, ...); /
 extern u16  *Ov025_NextStreamRecord(void *pList);                            /* entry text */
 extern int   Ov025_CountWideStringLines(const u16 *pText);                       /* CountWideStringLines */
 extern void  Ov025_ForwardConfigured(void *pSurface, const u16 *pText, int nX, int nY); /* Ov008_ForwardConfigured */
-extern void  DC_FlushRange(const void *pAddress, u32 nSize);
+
 extern void  GXS_LoadBG3Char(const void *pSrc, u32 nOffset, u32 nSize);
 extern void  Ov025_MarkSlotUsed(int nSlot);                              /* Ov008_MarkSlotUsed */
 

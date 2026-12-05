@@ -1,6 +1,6 @@
 /* Ov004_FirstPositiveCountNode -- return the first node in the list at obj+0x18 whose count (+0x10) is
  * positive, or 0 if none. */
-extern int NNS_FndGetNextListObject(void *list, int obj);
+
 
 int Ov004_FirstPositiveCountNode(int param_1) {
     int n = NNS_FndGetNextListObject((void *)(param_1 + 0x18), 0);

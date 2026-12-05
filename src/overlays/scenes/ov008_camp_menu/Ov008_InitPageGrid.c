@@ -25,7 +25,7 @@ typedef struct Ov008MenuContext {
     u8         aWorkGrid[GRID_PAGES][GRID_ROWS][GRID_COLS]; /* 0x1f00 */
 } Ov008MenuContext;
 
-extern void NNS_FndInitList(NNSFndList *pList, unsigned short nOffset);
+
 extern void MI_CpuCopy8(const void *pSrc, void *pDst, unsigned int nSize);
 
 void Ov008_InitPageGrid(Ov008MenuContext *pCtx)

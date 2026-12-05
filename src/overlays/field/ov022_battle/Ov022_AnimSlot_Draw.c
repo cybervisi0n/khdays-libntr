@@ -35,7 +35,7 @@ extern void NNS_G3dMdlSetMdlPolygonID(void *object, unsigned int index,
                           unsigned int value, int slot);
 extern void Scene_DrawNode(void *renderNode);
 extern void MTX_RotY33_(MtxFx33 *matrix, int sine, int cosine);
-extern void NNS_G3dGlbFlush(void);
+
 extern void GX_SendFifoWords(unsigned int command, const void *source,
                           unsigned int wordCount);
 

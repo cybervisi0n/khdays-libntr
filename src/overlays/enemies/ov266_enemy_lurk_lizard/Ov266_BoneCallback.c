@@ -29,7 +29,7 @@ struct Ov266 {
     Quat quats[16];         /* +0x3cc */
 };
 
-extern int NNS_G3dGetResultMtx(int a, Mtx43 *out, int b, int bone);
+
 
 extern void Srt_SetTranslation(void *srt, const VecFx32 *t);
 

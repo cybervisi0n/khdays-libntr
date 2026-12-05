@@ -2,7 +2,7 @@
  * from *(owner+0x88), query the ov107 pose (index at +0x310, +1), append the result,
  * then re-init and finalize the owner list (flag from bit 0 of +0x311). */
 extern void FreeAllResourceTables(int a);
-extern void NNS_G3dRenderObjInit(int a, int b);
+
 extern int Ov107_PackTextureHandle(int a, int b);
 extern void Snd_RegisterSeqAndBind(int a, int b, int c, int d);
 extern void MainBlob_ResetSlotRows(int a, int b);

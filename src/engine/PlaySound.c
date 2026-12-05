@@ -2,7 +2,7 @@
  */
 
 extern char *gSoundMgr;
-extern int NNS_SndArcPlayerStartSeqArc(void *ptr, int arg1, int arg2);
+
 
 int PlaySound(int arg0, int arg1) {
     if (arg0 == 0) {

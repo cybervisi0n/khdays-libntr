@@ -40,7 +40,7 @@ static inline int Ov044_GetBoneBase(char *object)
 }
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
-extern int NNS_G3dGetResDictIdxByName(void *, void *);
+
 extern void Ov022_InitActor(void *);
 
 extern void Ov088_ActorApplyModeChange(void);

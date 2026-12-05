@@ -3,10 +3,10 @@
 #include "nitro/types.h"
 #include "game/engine.h"
 
-extern void  NNS_GfdResetFrmTexVramState(void);
-extern void  NNS_GfdInitFrmTexVramManager(int a, int b);
-extern void  NNS_GfdResetFrmPlttVramState(void);
-extern void  NNS_GfdInitFrmPlttVramManager(int a, int b);
+
+
+
+
 
 
 

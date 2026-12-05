@@ -8,7 +8,7 @@ typedef struct {
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
 extern void MI_CpuFill8(void *dst, unsigned char value, unsigned int size);
-extern void NNS_FndInitList(void *list, unsigned short offset);
+
 extern void Ov002_ListPairSceneLoadStep(void);
 
 extern Ov002ListPairContext *data_ov002_0207f608;

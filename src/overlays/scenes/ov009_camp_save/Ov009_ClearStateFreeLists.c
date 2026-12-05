@@ -3,7 +3,7 @@
 
 extern int MI_CpuFill8();
 extern int INITi_CpuClear32_0x01ff86fc();
-extern int NNS_FndRemoveListObject();
+
 extern int *NNS_FndGetNextListObject();
 extern int NNSi_FndFreeFromDefaultHeap();
 

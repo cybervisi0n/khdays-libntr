@@ -59,7 +59,7 @@ extern u8 gOv025Dummy04Name[];
 extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern void Tween_Clear(void *tween);
 extern s32 GetFrameRateMode(void);
-extern void NNS_GfdGetFrmTexVramState(void *state);
+
 extern void GFXi_SaveStateTo(void *state);
 extern void Projection_LoadDefaults(void *camera);
 extern void *Ov025_PackSlotTag(u32 slot);
@@ -67,7 +67,7 @@ extern void RegisterSeqAndInit(void *object, void *tag, int enabled, int kind);
 extern void Ov025_BindUiAnimTracks(void *object, int track);
 extern void SceneNode_SetFlag40(void *object, int enabled);
 extern void Widget_SetTagWord(void *object, u16 color);
-extern u32 NNS_G3dGetResDictIdxByName(void *dictionary, const void *name);
+
 extern void Ov025_DecodeResourceTransform(void *out, u8 *resourceBase, u32 recordIndex);
 extern u32 GameState_GetField(u32 field, int kind);
 

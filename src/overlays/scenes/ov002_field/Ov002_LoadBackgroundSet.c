@@ -8,9 +8,9 @@ extern int data_ov002_0207f9fc;
 extern int Ov002_GetWord8(int page);
 extern void Obj_RelocateSections(int arc, int a);
 extern int Archive_GetMember(int arc, int member, int a);
-extern int NNS_G2dGetUnpackedPaletteData(int block, void *out);
+
 extern int GetResourceSubBlock_CHAR(int block, void *out);
-extern int NNS_G2dGetUnpackedScreenData(int block, void *out);
+
 extern void GXS_LoadBGPltt(void *src, int offset, unsigned int size);
 extern void GXS_LoadBG3Char(void *src, int offset, unsigned int size);
 extern void GXS_LoadBG3Scr(void *src, int offset, unsigned int size);

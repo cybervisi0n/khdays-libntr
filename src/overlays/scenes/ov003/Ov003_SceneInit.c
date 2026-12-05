@@ -81,7 +81,7 @@ extern void Obj_SetWord4(int p, int a);
 
 
 
-extern void NNS_GfdInitFrmPlttVramManager(int a, int b);
+
           /* SetDisplayControl(1,0,1) */
 extern void CamAnim_Start();
 extern void RegisterSeqAndInit(unsigned short *obj, unsigned int *vram, int a, int b); /* RegisterSeqAndInit */
@@ -96,7 +96,7 @@ extern void Ov003_LoadCharResource(unsigned int *out, int root, int a, int b, in
 extern void MIi_CpuClear16(int a, int dst, int len);
 extern void Res_LoadSpriteSet(unsigned int *out, int *res, int a, int b, int c);
 extern void Ov003_LayoutHudRow(int i);                  /* LayoutHudPanelRow */
-extern void DC_FlushRange(int addr, int len);
+
 extern void Bg_LoadPaletteForScreen(int engine, void *resource, void *data, int offset, int size);
 extern void Gfx_EnqueueTableCmdAt14(int a, int b, int c, int d);
 extern void Callbacks_RunTableEntry(int a, unsigned short *b, int c, int d);

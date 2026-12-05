@@ -34,7 +34,7 @@ typedef struct {
 extern Ov002CueCtx *data_ov002_0207f99c;
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int nSize);
-extern void NNS_FndAppendListObject(void *pList, void *pObject);
+
 
 extern int Ov002_ForwardToSubDc(int nCue);
 

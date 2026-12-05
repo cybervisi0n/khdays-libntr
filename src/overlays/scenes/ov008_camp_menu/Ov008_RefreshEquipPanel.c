@@ -24,7 +24,7 @@ extern void  Ov008_ForEachNode(int self);
 extern int   Ov008_GetLocalPlayerStatB(void);
 extern int   Ov008_GetVarRecordByIndex(int base, int id);
 extern void  Ov008_AddListEntry(int p1, int a, int b, int c, int d, int e, int f, int g, int h, int i);
-extern int   NNS_FndGetNextListObject(void *list, int prev);
+
 extern void  Ov008_DrawStatBar(int root, int *self, int idx, int val);
 extern void  Ov008_UpdateScrollGauge(void *p);
 extern int   Ov008_ScrollMenuMoveTo(int a, int b, int c, int d);

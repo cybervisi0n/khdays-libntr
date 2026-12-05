@@ -25,7 +25,7 @@ extern int data_ov002_0207f628;
 extern void Tween_Sample(void *pTween, int *pOut);
 extern unsigned short Sequence_UpdateTracks(void *pWidget, int nTime);
 extern void Scene_DrawNode(void *pWidget);
-extern void NNS_G3dMdlSetMdlAlphaAll(int nList, int nValue);
+
 
 extern void Ov002_RewindWidget(void *pWidget, int nFrame);
 extern void Ov002_DrawAndStepNode(void *pWidget);

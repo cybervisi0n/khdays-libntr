@@ -14,9 +14,9 @@
 
 extern void GX_SendFifoWords(unsigned int nCmd, const void *pSrc,
                           unsigned int nWords);   /* GX_SendFifoWords */
-extern void NNS_G3dGlbFlush(void);                  /* submit the cached block */
+                  /* submit the cached block */
 extern void MaterialColorScale_SetRgb555(unsigned int nValue);
-extern void NNS_G3dDraw(unsigned int *pChannels);
+
 
 void Ov002_SubmitActorDraw(unsigned char *pActor)
 {

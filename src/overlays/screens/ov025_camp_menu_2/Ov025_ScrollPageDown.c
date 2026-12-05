@@ -18,7 +18,7 @@ extern int  func_ov025_02085850(void);
 extern int  Ov025_GetBlock4a80(void);
 extern int  Ov025_GetCtxBlock954c(void);
 extern void Ov025_GetPoint1C(int block, void *out);
-extern int  NNS_FndGetNextListObject(void *list, int obj);
+
 extern int  Ov025_FindEntryById(int root, int id);
 extern void Ov025_SetEntrySlotsVisible(int root, int entry, int vis);
 extern void Ov025_ApplyControlValue(int a);

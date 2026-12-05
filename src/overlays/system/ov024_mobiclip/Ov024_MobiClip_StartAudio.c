@@ -21,7 +21,7 @@ struct MobiClipAudioStream {
 };
 
 extern int Math_DivMod(u32 nBase, int nSampleRate);
-extern void DC_StoreRange(void *pBlock, u32 nSize);
+
 
 extern void SND_SetupChannelPcm(int nChannel, int nFormat, const void *pData,
                                 int nLoop, int nLoopStart, int nLoopLength,

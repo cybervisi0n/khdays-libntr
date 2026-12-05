@@ -23,7 +23,7 @@ typedef struct Ov008IterFrame {
     u8 buffer[0x1e0];  /* 0x10c */
 } Ov008IterFrame;
 
-extern void NNS_FndInitList(NNSFndList *list, int offset);
+
 extern void Ov008_InitRecordContext(void *self, int a);
 extern void Ov008_BuildMenuGrid(void *self, void *entries, NNSFndList *list, void *arg);
 extern void Ov008_RebuildViewAndCountCells(void *self, void *entries, NNSFndList *list);

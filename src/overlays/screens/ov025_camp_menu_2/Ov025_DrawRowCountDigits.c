@@ -51,7 +51,7 @@ typedef struct Ov008MenuContext {
 
 extern Font *Ov025_GetDescriptor3(void);                                   /* wide glyph set */
 extern void *Ov025_GetCtxBlock968c(void);                                   /* Ov008_GetCtxBlock968c */
-extern unsigned short   NNS_G2dFontFindGlyphIndex(Font *pFont, u16 nChar);                       /* glyph index of a character */
+                       /* glyph index of a character */
 extern GlyphInfo *NNS_G2dFontGetCharWidthsFromIndex(Font *pFont, u32 nGlyph);                 /* glyph info */
 
 void Ov025_DrawRowCountDigits(Ov008MenuContext *pCtx, int nRow, int nPlaced, int nOwned)

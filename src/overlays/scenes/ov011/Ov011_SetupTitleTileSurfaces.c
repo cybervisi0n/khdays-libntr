@@ -10,7 +10,7 @@
 typedef struct Ov011Globals { u32 nTimer; u8 *pScene; } Ov011Globals;
 
 extern Ov011Globals data_ov011_0205e960;
-extern void NNS_G2dFontInitUTF16(int *a, int *b);
+
 extern int Ov011_InitTitleTileSurface(int a, int b, int c, int d);
 
 int Ov011_SetupTitleTileSurfaces(void)

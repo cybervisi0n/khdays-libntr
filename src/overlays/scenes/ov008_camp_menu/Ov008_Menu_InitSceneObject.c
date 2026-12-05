@@ -5,11 +5,11 @@
 extern int  MI_CpuFill8(void *dest, int data, int size);
 extern void Ov008_InitLayoutMetrics(int *obj);
 extern void Camera_CommitMatrices(void *obj);
-extern void NNS_GfdGetFrmTexVramState(void *p);
+
 extern void GFXi_SaveStateTo(void *p);
 
 extern void BindAnimTrack(void *seq, int b, void *track, int d);
-extern void NNS_G3dRenderObjSetCallBack(int a, int b, int c, int d, int e);
+
 extern void Ov008_Menu_LoadSceneText(int obj, int nCharacter, int c);
 extern void Ov008_Menu_BindScenePanels(int obj, int *pCharacter);
 extern void Ov008_RefreshMatchingMatrices(void);

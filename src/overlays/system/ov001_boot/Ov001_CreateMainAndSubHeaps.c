@@ -32,7 +32,7 @@ extern u32 OVERLAY_28_ID[1];
 extern void *OS_AllocFromArenaLo(OSArenaId id, u32 size, u32 align);
 extern void *OS_GetArenaLo(OSArenaId id);
 extern void *OS_GetArenaHi(OSArenaId id);
-extern NNSFndHeapHandle NNS_FndCreateExpHeapEx(void *startAddress, u32 size, u16 optFlag);
+
 
 /* Self-decrypting anti-tamper predicates living in ov028's encrypted .rodata
    block. Their bodies are ciphertext in the static ROM and only become ARM

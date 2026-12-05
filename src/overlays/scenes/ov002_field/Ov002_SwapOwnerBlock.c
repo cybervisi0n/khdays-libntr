@@ -4,7 +4,7 @@ extern void Ov002_DestroyOwnedEntry(int pTask, int nResult);
 extern int Ov002_GetWord8(int pTask);
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);
 extern void GetResourceSubBlock_CHAR(int nHandle, int *ppInfo);
-extern void DC_FlushRange(void *pAddress, int nSize);
+
 
 /* Swap in a freshly loaded block for the owner: drop the old one, take the
  * task's payload, resolve it, flush it to memory and mark the slot ready. */

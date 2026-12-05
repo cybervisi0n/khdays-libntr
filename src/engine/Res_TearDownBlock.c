@@ -4,8 +4,8 @@
  *
  * `i` has to be declared between the two pointers to reproduce the ROM's r4/r5. */
 extern char *gSoundMgr;
-extern void NNS_SndStopSoundAll(void);
-extern void NNS_SndHandleReleaseSeq(void *p);
+
+
 
 int Res_TearDownBlock(void) {
     char *base;

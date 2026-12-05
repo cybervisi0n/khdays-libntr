@@ -37,7 +37,7 @@ typedef struct MenuEntry {
 
 extern char *gGameState;
 extern void  MI_CpuFill8(void *dst, int v, unsigned int n);
-extern void  NNS_FndInitList(NNSFndList *list, int offset);
+
 extern void  Ov025_InitRecordContext(void *self, int a);
 extern void  Ov025_BuildMenuGrid(void *self, void *entries, NNSFndList *list, void *ids);
 extern void  Ov025_RebuildViewAndCountCells(void *self, void *entries, NNSFndList *list);

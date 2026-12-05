@@ -9,7 +9,7 @@
  * ROM's `cmp; bne <advance>` block order.
  */
 extern void *NNS_FndGetNextListObject(void *list, void *prev);
-extern void NNS_FndRemoveListObject(void *list, void *obj);
+
 extern void NNSi_FndFreeFromDefaultHeap(void *obj);
 extern int data_ov009_020563e4[];
 

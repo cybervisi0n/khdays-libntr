@@ -26,10 +26,10 @@ extern void Ov002_SetDisplaySwap(int nMode);
 extern void G3X_SetClearColor(u32 nColor, u32 nAlpha, u32 nDepth, u32 nPolygonId, int bFog);
 
 
-extern void NNS_GfdResetFrmTexVramState(void);
-extern void NNS_GfdInitFrmTexVramManager(int nA, int nB);
-extern void NNS_GfdResetFrmPlttVramState(void);
-extern void NNS_GfdInitFrmPlttVramManager(int nA, int nB);
+
+
+
+
 
 void Ov023_SetupDisplay(void)
 {

@@ -26,11 +26,11 @@
 
 
 extern void  G3X_SetClearColor(int r, int g, int b, int a, int e);
-extern void  NNS_GfdResetFrmTexVramState(void);
-extern void  NNS_GfdInitFrmTexVramManager(int a, int b);
-extern void  NNS_GfdSetFrmTexVramState(void *p);
-extern void  NNS_GfdResetFrmPlttVramState(void);
-extern void  NNS_GfdInitFrmPlttVramManager(int a, int b);
+
+
+
+
+
 
 
 

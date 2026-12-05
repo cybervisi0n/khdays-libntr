@@ -1,7 +1,7 @@
 /* Rebind the +0x88 owner's render object: remove its five hooked animation objects (+0xc..),
  * reset and free the entry at *pEntry, allocate a fresh 0x24-byte one seeded from the owner
  * with `tag` (kind 0xc), bind it to this item, bind channel 0 with (0, flag) and re-init. */
-extern void NNS_G3dRenderObjRemoveAnmObj(void *renderObj, int anmObj);   /* NNS_G3dRenderObjRemoveAnmObj */
+   /* NNS_G3dRenderObjRemoveAnmObj */
 extern void FreeAllResourceTables(int entry);
 extern void FreeInstanceMemory(int ptr);
 extern int CallocInstance(int size);

@@ -57,7 +57,7 @@ extern void Tween_Configure(Ov002Tween *pTween, int nMode, int nFrom, int nTo,
                           int nDuration);
 extern void Tween_Start(Ov002Tween *pTween);
 extern void Tween_Sample(Ov002Tween *pTween, int *pOut);
-extern void NNS_G3dMdlSetMdlAlphaAll(int nList, int nValue);
+
 
 void Ov002_SceneStepPanelFlash(void)
 {

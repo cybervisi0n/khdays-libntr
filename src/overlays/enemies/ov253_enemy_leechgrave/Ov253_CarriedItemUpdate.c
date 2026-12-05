@@ -14,7 +14,7 @@ struct Ov253Item { char pad[0x10]; Pose44 pose; };
 struct Ov253Actor { char pad[0x30]; Pose44 pose; };
 
 extern void Obj_RenderModel(int self, int arg);
-extern int NNS_G3dGetResultMtx(void *model, MtxFx43 *out, MtxFx33 *rot, unsigned int jointId);
+
 extern void SrtTransform_SetIdentity(Pose44 *srt);
 extern void Srt_SetTranslation(Pose44 *srt, const VecFx32 *translation);
 extern void Node_SetRotationFromMtx(Pose44 *srt, const MtxFx33 *rot);

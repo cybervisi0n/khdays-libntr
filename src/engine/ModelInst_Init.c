@@ -63,7 +63,7 @@ extern void *ResSlot_Acquire(ModelResList *list, int fileId);
 extern void ModelArchive_DropTextureImage(void *file, void *texSet, int texSrc);
 extern void *Archive_GetMember(void *file, int nMember, int nSub);
 extern NNSG3dResMdlSet *NNS_G3dGetMdlSet(void *file);   /* NNS_G3dGetMdlSet */
-extern void NNS_G3dRenderObjInit(void *renderObj, void *resMdl);   /* NNS_G3dRenderObjInit */
+   /* NNS_G3dRenderObjInit */
 extern void ModelAnimSet_Bind(void *animBlock, ModelInst *inst, void *file, int texSrc);
 extern void MTX_Identity33_(MtxFx33 *m);
 

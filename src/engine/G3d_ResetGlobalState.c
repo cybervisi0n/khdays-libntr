@@ -6,7 +6,7 @@ typedef struct { int m[3][3]; } MtxFx33;
 extern void MTX_Identity33_(MtxFx33 *mtx);
 extern void GXi_FlushCommandList(void);
 
-extern void NNS_G3dGlbFlush(void);
+
 
 typedef struct {
     char pad_00[0xb8];

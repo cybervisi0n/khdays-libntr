@@ -3,7 +3,7 @@
 
 #include "game/engine.h"
 
-extern void NNS_FndRemoveListObject();
+
 extern void NNSi_FndFreeFromDefaultHeap();
 
 void Ov025_DestroyEntry(int *arg0, int arg1) {

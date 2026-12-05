@@ -24,8 +24,8 @@ typedef struct {
 
 extern int data_ov002_0207f628;
 
-extern void NNS_G3dMdlSetMdlPolygonIDAll(int nList, int nValue);
-extern void NNS_G3dMdlSetMdlAlphaAll(int nList, int nValue);
+
+
 
 extern void Ov002_PlaceWidget_2(char *pWidget, const VecFx32 *pPos, int nTag,
                                 int nValue);

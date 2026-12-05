@@ -21,14 +21,14 @@
 #include "game/engine.h"
 
 extern char *gSoundMgr;
-extern void NNS_SndPlayerStopSeq(void *ptr, int arg);
-extern int NNS_SndPlayerReadVariable(int *param_1, int param_2, short *param_3);
+
+
 extern int *SoundMgr_PeekQueued(int i);
-extern int NNS_SndArcPlayerStartSeq(void *ptr, int arg);
-extern int NNS_SndPlayerWriteVariable(void *obj, int a, int b);
-extern void NNS_SndPlayerMoveVolume(void *obj, int param_1, int param_2);
-extern int NNS_SndPlayerCountPlayingSeqByPlayerNo(int index);
-extern void NNS_SndMain(void);
+
+
+
+
+
 extern const unsigned char data_02042124[48];
 
 typedef struct SlotLink {

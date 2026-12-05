@@ -4,7 +4,7 @@
 
 #include "nitro/types.h"
 
-extern void NNS_G3dGetCurrentMtx(void *dst, void *src);
+
 
 void Ov025_RefreshMatchingMatrices(int node) {
     int ctx = *(int *)(*(int *)(node + 4) + 0x2c);

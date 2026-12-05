@@ -30,7 +30,7 @@ extern void *MI_CpuFill8(void *dst, unsigned char v, unsigned int n);
 extern int Ov069_LookupTypeCode(int a);
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
 extern void Ov069_GetGridMaskExtent(int a, short *out1, short *out2);
-extern void NNS_FndAppendListObject(void *list, void *obj);
+
 
 void Ov069_BuildMenuGrid(int self, void **entries, void *list, unsigned short *ids) {
     /* The spilled locals go on the stack in reverse declaration order: h at sp+4, page at sp+8

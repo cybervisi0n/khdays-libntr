@@ -1,5 +1,5 @@
 extern int Ov028_RC4_InitAndDecryptInstructions(int key, int data, int out, int nbytes);
-extern void DC_FlushRange(unsigned int addr, int size);
+
 extern void IC_InvalidateRange(unsigned int addr, int size);
 
 /* Anti-tamper DECRYPTOR (MATCHED). Rebuilds a 16-byte XOR key from the 4-byte

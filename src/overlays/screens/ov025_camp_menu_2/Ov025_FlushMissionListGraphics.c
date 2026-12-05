@@ -50,7 +50,7 @@ extern Ov008MissionList *Ov025_GetPageB(void);                     /* Ov008_GetP
 extern void *Ov025_LookupEntry(int nSlot);                            /* Ov008_ResetEntry: slot data */
 extern void  GXS_LoadBG3Scr(const void *pSrc, u32 nOffset, u32 nSize);
 extern void  GXS_LoadBG2Scr(const void *pSrc, u32 nOffset, u32 nSize);
-extern void  DC_FlushRange(const void *pAddress, u32 nSize);
+
 extern void  GXS_LoadBG2Char(const void *pSrc, u32 nOffset, u32 nSize);
 
 int Ov025_FlushMissionListGraphics(void)

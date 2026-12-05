@@ -31,8 +31,8 @@ typedef struct {
 extern int data_ov002_0207f628;
 
 extern void Tween_Sample(void *pTween, int *pOut);
-extern void NNS_G3dMdlSetMdlPolygonIDAll(int nList, int nValue);
-extern void NNS_G3dMdlSetMdlAlphaAll(int nList, int nValue);
+
+
 extern void Widget_SetTagWord(void *pWidget, u16 nValue);
 
 extern int Ov002_CountDecimalDigits_2(int nValue);

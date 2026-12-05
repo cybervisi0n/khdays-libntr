@@ -84,10 +84,10 @@ typedef enum {
 
 
 
-extern void NNS_GfdResetFrmTexVramState(void);
-extern void NNS_GfdInitFrmTexVramManager(int nMode, int bEnable);
-extern void NNS_GfdResetFrmPlttVramState(void);
-extern void NNS_GfdInitFrmPlttVramManager(int nValue, int bInstallCallbacks);
+
+
+
+
 extern void *G2_GetBG1ScrPtr(void);
 extern void *G2_GetBG2ScrPtr(void);
 extern void *G2_GetBG3ScrPtr(void);

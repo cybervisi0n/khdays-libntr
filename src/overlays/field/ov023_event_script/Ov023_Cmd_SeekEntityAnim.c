@@ -4,7 +4,7 @@ extern int ScriptVm_ResolveActorIndex(int ctx, int arg);
 extern char *ArrayEntryPtrD0(int index);
 extern void Slot48_StoreAtCurrentIndex(int ctx, int args);
 
-extern void NNS_G3dMdlSetMdlAlphaAll(int anim, int frame);
+
 
 /* Script command: seeks the entity's animation to operand 1 (12.4 fixed point). Operand 3 asks the
  * command to block until the animation finishes. */

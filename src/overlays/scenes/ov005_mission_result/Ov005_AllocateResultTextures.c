@@ -9,11 +9,11 @@ typedef struct Ov005TextureSet {void *archive;Ov005TextureResource textures[213]
 typedef struct Ov005Context {char pad0[0x61548];Ov005TextureSet textureSet;} Ov005Context;
 extern Ov005Context *data_ov005_0205b80c;
 extern char gOv005UiPnl3DPackPath[];
-extern void NNS_GfdInitFrmTexVramManager(int,int);
-extern void NNS_GfdInitFrmPlttVramManager(int,int);
+
+
 extern void *Archive_LoadFile(const char *,int);
 extern void Obj_RelocateSections(void *,int);
-extern u32 NNS_GfdAllocFrmTexVram(int,int,int);
+
 extern u32 func_020111c0(int,int,int);
 extern void Ov005_InitializeMenuQuad(Ov005MenuQuad *,short,short,short,short);
 void Ov005_AllocateResultTextures(void) {

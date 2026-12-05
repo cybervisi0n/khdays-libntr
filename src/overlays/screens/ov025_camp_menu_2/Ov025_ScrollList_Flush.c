@@ -61,7 +61,7 @@ extern Ov025ScrollList *Ov025_GetPageB(void);                  /* Ov025_GetPageB
 extern int   Ov025_LookupEntry(int nSlot);                        /* Ov008_ResetEntry: slot handle */
 extern void  GXS_LoadBG3Scr(const void *pSrc, u32 nOffset, u32 nSize);
 extern void  GXS_LoadBG2Scr(const void *pSrc, u32 nOffset, u32 nSize);
-extern void  DC_FlushRange(const void *pAddress, u32 nSize);
+
 extern void  GXS_LoadBG2Char(const void *pSrc, u32 nOffset, u32 nSize);
 
 int Ov025_ScrollList_Flush(void)

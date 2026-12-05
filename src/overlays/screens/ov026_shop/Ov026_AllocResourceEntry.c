@@ -2,7 +2,7 @@
  * 02011a6c, mark it active (+0xc=1) and return it. */
 extern int Ov026_FindFirstUnusedElem(int a);
 extern void MI_CpuFill8(void *dst, int val, int size);
-extern void NNS_G2dGetUnpackedScreenData(int a, int b);
+
 int Ov026_AllocResourceEntry(int a, int b, unsigned short c) {
     int obj = Ov026_FindFirstUnusedElem(a);
     MI_CpuFill8((void *)obj, 0, 0x10);

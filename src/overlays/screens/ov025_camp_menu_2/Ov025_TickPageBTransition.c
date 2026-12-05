@@ -43,7 +43,7 @@ extern int   Ov025_GetEntryBlock2c(int ctx, int entry);
 extern void  Ov025_ApplyOffsetSum(int ctx, int entry, Point *pt);
 extern void  Ov025_CallSelectionHandler(int ctx, int a);
 extern void *Ov025_LookupEntry(int id);
-extern void  DC_FlushRange(u32 addr, u32 size);
+
 extern void  GXS_LoadBG2Scr(const void *src, u32 off, u32 size);
 extern void  GXS_LoadBG2Char(const void *src, u32 off, u32 size);
 

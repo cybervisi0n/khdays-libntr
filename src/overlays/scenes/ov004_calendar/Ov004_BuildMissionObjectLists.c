@@ -5,7 +5,7 @@
 
 extern unsigned char *gGameState;
 
-extern void NNS_FndInitList(void *list, int offset);
+
 extern void *NNS_FndGetNextListObject(void *list, void *object);
 extern void Ov004_InitRecordContext(void *state, void *callbacks);
 extern void Ov004_BuildMenuGrid(void *state, void *work, void *list, u16 *ids);

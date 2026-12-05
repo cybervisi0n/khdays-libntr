@@ -3,7 +3,7 @@
  */
 
 extern void *NNS_FndGetNextListObject(void *list, void *object);
-extern void NNS_FndRemoveListObject(void *list, void *object);
+
 extern void Ov302_FreeWorkBuffers(void *object);
 extern void NNSi_FndFreeFromDefaultHeap(void *ptr);
 

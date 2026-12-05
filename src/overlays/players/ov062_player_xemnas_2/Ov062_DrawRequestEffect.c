@@ -30,11 +30,11 @@ extern void MTX_Identity33_(int *m);
 extern void MTX_RotY33_(int *m, int nSin, int nCos);
 extern void MTX_RotX33_(int *m, int nSin, int nCos);
 extern void MTX_Concat33(const int *a, const int *b, int *out);
-extern void NNS_G3dGlbSetBaseScale(const VecFx32 *v);   /* NNS_G3dGlbSetBaseScale */
+   /* NNS_G3dGlbSetBaseScale */
 extern void MI_Copy36B(const int *src, void *dst);
-extern void NNS_G3dGlbSetBaseTrans(const VecFx32 *v);   /* NNS_G3dGlbSetBaseTrans */
+   /* NNS_G3dGlbSetBaseTrans */
 extern void Gfx_ApplyBaseTransform(void);               /* apply the base transform */
-extern void NNS_G3dDraw(u8 *pObj);           /* NNS_G3dDraw */
+           /* NNS_G3dDraw */
 extern char *data_ov062_020b80e0;
 
 void Ov062_DrawRequestEffect(struct Effect *pEffect)

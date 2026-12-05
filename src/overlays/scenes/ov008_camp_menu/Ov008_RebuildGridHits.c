@@ -2,7 +2,7 @@
  * re-registers each node in the list at obj+0x1e7c with its (page, col, row) keys, then flushes
  * the renderer at obj+0xac. */
 extern void Ov008_RebuildPanelRevealMask(int obj);
-extern int  NNS_FndGetNextListObject(void *list, int obj);
+
 extern void Ov008_PlaceNodeShape(int obj, int node, unsigned int page, unsigned int col,
                                 unsigned int row, int flag);
 extern void EnqueueObjGfxCommand(int renderer);

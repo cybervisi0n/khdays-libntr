@@ -73,7 +73,7 @@ extern void *Archive_LoadFile(u32 nTag, int nHeap);                    /* Res_Op
 extern void  GetResourceSubBlock_CHAR2(void *pFile, Ov008CharacterBlock **ppBlock); /* NNS_G2dGetUnpackedCharacterData */
 extern void  GXS_LoadBGPltt(const void *pSrc, u32 nOffset, u32 nSize);
 extern void  GXS_LoadBG3Char(const void *pSrc, u32 nOffset, u32 nSize);
-extern void  DC_FlushRange(const void *pAddress, u32 nSize);
+
 extern void  NNSi_FndFreeFromDefaultHeap(void *pBlock);
 extern u8   *G2S_GetBG2CharPtr(void);
 extern void *G2S_GetBG2ScrPtr(void);

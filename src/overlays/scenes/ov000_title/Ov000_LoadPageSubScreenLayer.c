@@ -60,7 +60,7 @@ extern void *Archive_LoadFile(u32 handle, int heapId);
 extern void GXS_LoadBGPltt(const void *source, u32 offset, u32 size);
 
 extern void GetResourceSubBlock_CHAR2(void *resource, Ov000ResourceBlock **block);
-extern void DC_FlushRange(const void *address, u32 size);
+
 extern void GXS_LoadBG1Char(const void *source, u32 offset, u32 size);
 extern void NNSi_FndFreeFromDefaultHeap(void *allocation);
 extern void Ov000_Container_Init(Ov000LoadContext *tracker,

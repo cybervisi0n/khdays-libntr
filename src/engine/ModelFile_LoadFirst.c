@@ -27,7 +27,7 @@ typedef struct {
 
 extern void *Archive_LoadFile(const char *path, int heap);
 extern NNSG3dResMdlSet *NNS_G3dGetMdlSet(void *file);   /* NNS_G3dGetMdlSet */
-extern void NNS_G3dMdlSetMdlLightEnableFlag(void *mdl, int a, int b);
+
 extern void *data_0204c20c[];
 
 static inline void *GetResDataByIdx(const NNSG3dResDict *dict, u32 idx)

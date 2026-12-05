@@ -7,7 +7,7 @@ typedef struct {
     int *sections[8];
 } ResGroup;
 
-extern void NNS_G3dResDefaultRelease(void *pResData);
+
 
 void ResGroup_Release(ResGroup *state)
 {

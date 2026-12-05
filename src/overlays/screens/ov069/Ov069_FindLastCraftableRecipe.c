@@ -47,9 +47,9 @@ typedef struct {
 } Recipe;
 
 extern void *MI_CpuFill8(void *dst, unsigned char v, unsigned int n);
-extern void NNS_FndInitList(NNSFndList *list, unsigned short offset);
+
 extern void *NNS_FndGetNextListObject(NNSFndList *list, void *obj);
-extern void NNS_FndAppendListObject(NNSFndList *list, void *obj);
+
 extern int Ov069_FindKeyedByte(int id, int *owner);
 extern void Ov069_RecipeVisitHookNoOp(int self, Recipe *entry, int units);
 extern void Ov069_AddToSecondaryTally(int self, int a, int units, int b, int c);

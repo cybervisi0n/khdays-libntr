@@ -2,9 +2,9 @@
  * main effect when it is active. */
 
 extern void Ov089_DispatchWhenStateActive(int a);
-extern void NNS_G3dGlbFlush(void);
 
-extern void NNS_G3dDraw(int a);
+
+
 
 typedef struct { unsigned char b0 : 1; } Flags;
 

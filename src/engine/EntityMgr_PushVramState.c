@@ -2,7 +2,7 @@
  * the new depth. */
 
 
-extern void NNS_GfdGetFrmTexVramState(void *);
+
 extern void GFXi_SaveStateTo(void *);
 
 typedef struct {

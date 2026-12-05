@@ -29,7 +29,7 @@ extern int   ScriptVm_ReadOperandFx32(void *pCtx, Ov023Operand *pOperand);     /
 /* Defined taking nEntity as int: declared narrower here, which is what makes mwcc truncate the
  * argument at the call as the ROM does (declared as defined, the code comes out different). */
 extern Ov023Entity *ArrayEntryPtrD0(u16 nEntity);                     /* Entity_Get */
-extern void  NNS_G3dMdlSetMdlAlphaAll(void *pAnim, int nFrame);                /* Anim_SetFrame */
+                /* Anim_SetFrame */
 extern int   Anim_GetBlendFactor(int nMode, int nTotal, int nRemaining);  /* Anim_GetBlendFactor */
 extern int   ScaleAroundPivot(int nFactor, int nFrom, int nTo);        /* Anim_Interpolate */
 extern void  Slot48_StoreAtCurrentIndex(void *pCtx, void *pCmd);                 /* ScriptVm_RequeueCommand */

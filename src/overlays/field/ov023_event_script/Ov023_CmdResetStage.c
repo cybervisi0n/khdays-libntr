@@ -36,8 +36,8 @@ typedef struct Ov023ScriptCtx {
 } Ov023ScriptCtx;
 
 
-extern void  NNS_GfdInitFrmTexVramManager(int nA, int nB);
-extern void  NNS_GfdResetFrmPlttVramState(void);
+
+
 extern void  Ov023_Teardown(void);                             /* Ov023_Teardown */
 extern void  Ov002_ScheduleRetry(void);
 extern void  Ov023_ResetEntryTable(void);                             /* Ov023_ResetActors */

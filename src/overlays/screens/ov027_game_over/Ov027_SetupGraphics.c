@@ -32,10 +32,10 @@ extern void MIi_CpuClearFast(u32 nValue, void *pDst, u32 nSize);
 
 
     /* GX_SetGraphicsMode */
-extern void NNS_GfdResetFrmTexVramState(void);
-extern void NNS_GfdInitFrmTexVramManager(int nA, int nB);
-extern void NNS_GfdResetFrmPlttVramState(void);
-extern void NNS_GfdInitFrmPlttVramManager(int nA, int nB);
+
+
+
+
 extern void Ov002_SetDisplaySwap(int bTop);                          /* ov002: put the display on the top screen */
 extern void G2x_SetBlendAlpha_(volatile u16 *pReg, int nPlane1, int nPlane2, int nEva, int nEvb);
 extern void GXS_SetGraphicsMode(int nMode);

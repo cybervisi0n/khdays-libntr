@@ -28,7 +28,7 @@ extern Ov002PanelSession *data_ov002_0207f620;
 
 extern Ov002PanelEntry *NNS_FndGetNextListObject(NNSFndList *pList,
                                                  Ov002PanelEntry *pPrev);
-extern void NNS_FndRemoveListObject(NNSFndList *pList, Ov002PanelEntry *pObject);
+
 extern int Ov002_CountSecondListEntries(void);
 
 void Ov002_PanelRemoveSubEntry(int nKey, int nTag) {

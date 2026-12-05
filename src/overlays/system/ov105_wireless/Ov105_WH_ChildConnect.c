@@ -523,8 +523,8 @@ extern void Ov105_WH_Reset(void);            /* WH_Reset */
 extern BOOL Ov105_AdvanceState2To3(void);            /* WH_EndScan */
 extern BOOL Ov105_EnterMode3Step(void);            /* WH_StateInEndParentMP */
 extern BOOL Ov105_EnterMode3Step_b(void);            /* WH_StateInEndChildMP */
-extern void DC_FlushRange(void *addr, u32 size);
-extern void DC_WaitWriteBufferEmpty(void);
+
+
 extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 extern void MI_CpuFill8(void *dst, u8 data, u32 size);
 #define MI_CpuClear8(dst, size) MI_CpuFill8((dst), 0, (size))

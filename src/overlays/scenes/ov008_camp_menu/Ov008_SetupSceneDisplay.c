@@ -11,10 +11,10 @@ extern void G2x_SetBlendAlpha_(volatile u16 *reg, int firstTarget,
                               int secondTarget, int eva, int evb);
 extern void G3X_SetClearColor(int red, int green, int blue, int alpha,
                              int polygonId);
-extern void NNS_GfdResetFrmTexVramState(void);
-extern void NNS_GfdInitFrmTexVramManager(int mode, int enable);
-extern void NNS_GfdResetFrmPlttVramState(void);
-extern void NNS_GfdInitFrmPlttVramManager(int value, int enable);
+
+
+
+
 
 
 

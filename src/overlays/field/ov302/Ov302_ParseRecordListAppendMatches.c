@@ -1,5 +1,5 @@
 extern int *Ov302_CreateEncounterRecord(int entry, int body);
-extern void NNS_FndAppendListObject(int list, int entry);
+
 
 // Walk the variable-length record list (count-prefixed, each record self-sized).
 // For every record the predicate accepts, build a node and append it to this+0x18,

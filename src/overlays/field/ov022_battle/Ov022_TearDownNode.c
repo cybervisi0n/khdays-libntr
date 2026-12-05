@@ -5,11 +5,11 @@
  * Parked over which register holds the pooled base of that read-modify-write. It was the
  * spelling of the global: `*(unsigned int *)((char *)&data + 0xd4)` puts the base and the value
  * in mwcc's preferred order, `data[0x35]` puts them in the original's. */
-extern void NNS_G3dGlbSetBaseScale(unsigned int *p);
+
 extern void MI_Copy36B(void *dst, void *src);
-extern void NNS_G3dGlbSetBaseTrans(unsigned int *p);
+
 extern void Gfx_ApplyBaseTransform(void);
-extern void NNS_G3dDraw(unsigned int *p);
+
 extern int data_02047428;
 extern unsigned int NNS_G3dGlb[];
 

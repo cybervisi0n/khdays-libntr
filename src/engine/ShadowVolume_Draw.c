@@ -37,12 +37,12 @@ typedef struct ShadowVolume {
 extern NNSG3dGlb NNS_G3dGlb;         /* NNS_G3dGlb */
 extern const short data_0203d210[];     /* FX_SinCosTable_ */
 extern void MTX_RotY33_(MtxFx33 *m, fx32 sinVal, fx32 cosVal);
-extern void NNS_G3dGlbFlush(void);                                  /* NNS_G3dGlbFlushP */
-extern void NNS_G3dMdlSetMdlPolygonID(void *mdl, u32 matID, int polygonID);   /* NNS_G3dMdlSetMdlPolygonID */
-extern void NNS_G3dMdlSetMdlCullMode(void *mdl, u32 matID, int cullMode);    /* NNS_G3dMdlSetMdlCullMode */
-extern void NNS_G3dMdlSetMdlAlpha(void *mdl, u32 matID, int alpha);       /* NNS_G3dMdlSetMdlAlpha */
-extern void NNS_G3dMdlSetMdlPolygonMode(void *mdl, u32 matID, int polyMode);    /* NNS_G3dMdlSetMdlPolygonMode */
-extern void NNS_G3dDraw1Mat1Shp(void *mdl, u32 matID, u32 shpID, int sendMat);   /* NNS_G3dDraw1Mat1Shp */
+                                  /* NNS_G3dGlbFlushP */
+   /* NNS_G3dMdlSetMdlPolygonID */
+    /* NNS_G3dMdlSetMdlCullMode */
+       /* NNS_G3dMdlSetMdlAlpha */
+    /* NNS_G3dMdlSetMdlPolygonMode */
+   /* NNS_G3dDraw1Mat1Shp */
 
 void ShadowVolume_Draw(ShadowVolume *sv)
 {

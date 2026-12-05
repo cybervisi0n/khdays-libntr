@@ -66,7 +66,7 @@ extern int Ov002_PanelAnyListEntryAvailable(void);
 extern int Ov002_CountPanelListEntries(void);
 extern int Ov002_CountSecondListEntries(void);
 extern int Ov002_Panel_IsSlotEnabledA(int a, int nKey);
-extern int NNS_FndGetNthListObject(void *pList, int nIndex);
+
 extern void *NNS_FndGetNextListObject(void *pList, void *pObject);
 
 int Ov002_RebuildPanelSlots(int nRaw) {

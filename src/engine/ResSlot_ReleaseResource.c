@@ -2,7 +2,7 @@
  * released. */
 
 extern int ResGroup_Release(void *p);
-extern int NNS_G3dResDefaultRelease(void *p);
+
 
 struct S {
     short _0;

@@ -34,7 +34,7 @@ typedef struct NNSG3dRS {
 
 extern SceneNode *data_0204c1f4;
 
-extern void NNS_G3dGetCurrentMtx(MtxFx43 *matrix, int a);
+
 
 void SceneNode_JointCallback(NNSG3dRS *rs)
 {

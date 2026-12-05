@@ -73,7 +73,7 @@ extern void Ov025_EmitSplinePair(Root *self, void *obj, int n, void *a, void *b,
 extern void Ov025_ReleaseTwoSlotsEx(Root *self, void *obj, void *a);
 extern void Slot_SetVisible(Root *self, int slot, int a);
 extern void SlotTable_SetEntryFlag(Root *self, int slot, int a);
-extern void NNS_FndAppendListObject(NNSFndList *list, void *obj);
+
 
 void *Ov025_CreateWidget(Root *self, WidgetDescriptor *desc) {
     Widget *obj;

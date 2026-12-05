@@ -32,7 +32,7 @@ typedef struct Ov000GameState {
 
 extern Ov000LoadSceneContext *volatile data_ov000_0205ac24;
 extern Ov000GameState *volatile gGameState;
-extern void NNS_FndInitList(void *list, int offset);
+
 extern void Ov000_InitRecordContext(void *state, int value);
 extern void Ov000_BuildMenuGrid(
     void *state,

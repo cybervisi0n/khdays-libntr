@@ -5,7 +5,7 @@ extern void INITi_CpuClear32_0x01ff86fc(unsigned int data, void *dst, unsigned i
 extern int SlotTable_FindFree(char *);
 extern void SlotTable_InitCellAnim(void *dst, int a, int b, int c);
 extern void *List_Nth(void *a, int b);
-extern void NNS_FndAppendDoubleListObject(void *a, void *b);
+
 
 int SlotTable_AddEntry(void *a0, int a1, int a2) {
     int idx;

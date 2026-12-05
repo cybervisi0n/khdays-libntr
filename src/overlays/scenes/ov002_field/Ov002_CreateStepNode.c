@@ -2,7 +2,7 @@
  * first word and append it to the menu root's list at +0xa4. Returns the node. */
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
 extern void MI_CpuFill8(void *dst, unsigned char value, unsigned int size);
-extern void NNS_FndAppendListObject(void *list, void *object);
+
 
 extern char *data_ov002_0207f60c;
 

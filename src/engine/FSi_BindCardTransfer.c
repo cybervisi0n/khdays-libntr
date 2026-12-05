@@ -8,11 +8,11 @@
  * a callee-saved register. Reaching the fields through a STRUCT is what reproduces it: each
  * `obj->uId` is its own address computation, where a single `*(unsigned int *)(obj + 0x9c)`
  * expression is one value mwcc is free to keep. */
-extern void NNS_SndHeapLoadState(int *list, int value);
+
 extern long long FSi_WaitForCardThread(void);
 extern void SoundMgr_WaitLoaderIfState1(long long tick);
-extern void NNS_SndArcLoadSeqArc(unsigned int id, int *list);
-extern int NNS_SndHeapSaveState(int *list);
+
+
 
 struct CardCtx {
     char _pad0[0x94];

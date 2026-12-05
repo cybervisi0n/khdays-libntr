@@ -2,7 +2,7 @@
  * exists. */
 
 extern int *NNS_FndGetNextListObject();
-extern void NNS_FndAppendListObject();
+
 extern void *NNSi_FndAllocFromDefaultExpHeap();
 
 typedef struct Node {

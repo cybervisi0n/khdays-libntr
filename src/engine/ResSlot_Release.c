@@ -6,7 +6,7 @@
 typedef struct ResGroup ResGroup;
 
 extern void ResGroup_Release(ResGroup *state);
-extern void NNS_G3dResDefaultRelease(void *pResData);
+
 
 struct S {
     unsigned short field_00;

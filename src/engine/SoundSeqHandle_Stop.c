@@ -4,7 +4,7 @@
 #include "game/engine.h"
 
 extern unsigned char *gSoundMgr;
-extern void NNS_SndPlayerStopSeq(void *ptr, int value);
+
 
 void SoundSeqHandle_Stop(unsigned int arg) {
     unsigned char *entry = gSoundMgr + 0xb44e4 + (arg >> 24) * 0x20;

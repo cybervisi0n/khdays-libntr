@@ -21,7 +21,7 @@ typedef struct {
 } Ov022Root;
 
 extern void ConstReturn1(void *p);
-extern void NNS_G3dRenderObjResetCallBack(Ov022Inner *p);
+
 extern void NNSi_FndFreeFromDefaultHeap(void *p);
 extern void Ov022_ReleaseAllSubsystems(void *p);
 extern void Ov022_CommitPanes(void *p);

@@ -36,10 +36,10 @@ typedef struct CameraState {
 extern void GX_SendFifoWords(unsigned int command, const void *src,
                           unsigned int words);
 extern void MTX_RotY33_(MtxFx43 *matrix, s32 sine, s32 cosine);
-extern void NNS_G3dGlbFlush(void);
+
 extern void NNS_G3dRenderObjSetCallBack(void *object, void (*callback)(void), int unused,
                           int field24, int field25);
-extern void NNS_G3dRenderObjResetCallBack(void *object);
+
 extern void MaterialColorScale_SetRgb555(int value);
 extern int NNS_G3dGetResultMtx(void *object, MtxFx43 *matrix, void *unused,
                          int jointId);

@@ -5,7 +5,7 @@
  * link arg5 into the owner (0203b9ac) and configure it (0203b9fc(arg2, 0, 0, arg4)). arg1 unused.
  */
 extern void FreeAllResourceTables(int a);
-extern void NNS_G3dRenderObjInit(int a, int b);
+
 extern void Snd_RegisterSeqAndBind(int a, int b, int c, int d);
 extern void MainBlob_ResetSlotRows(int a, int b);
 extern void SetSubitemState(int a, int b, int c, int d);

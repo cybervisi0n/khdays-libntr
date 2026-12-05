@@ -40,7 +40,7 @@ struct Effect {
 extern short data_0203d210[];
 
 extern void MTX_RotY33_(struct MtxFx33 *pMtx, int nSin, int nCos);
-extern void NNS_G3dMdlSetMdlAlphaAll(int nModel, int nAngle);
+
 
 #define EFFECT_ON 1
 #define STATE_RESTING 0

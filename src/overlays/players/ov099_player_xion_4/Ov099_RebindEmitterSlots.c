@@ -14,7 +14,7 @@
  * The correct prototypes were already written down in ov038's parked file next door.
  */
 extern void Anim_SetFrameWrapped(void *p, int i, int z);
-extern void NNS_G3dRenderObjRemoveAnmObj(void *base, int item);
+
 extern void BindAnimTrack(void *p, unsigned short i, int a, short m);
 
 void Ov099_RebindEmitterSlots(int r0, int r1) {

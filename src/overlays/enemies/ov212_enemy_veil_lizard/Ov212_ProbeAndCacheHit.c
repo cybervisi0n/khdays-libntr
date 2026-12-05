@@ -17,7 +17,7 @@ typedef struct {
 
 extern void SrtTransform_SetIdentity(int a);
 extern void Obj_RenderModel(int a, int b);
-extern int NNS_G3dGetResultMtx(int a, Probe *out, int b, int c);
+
 
 void Ov212_ProbeAndCacheHit(int obj) {
     Probe probe;

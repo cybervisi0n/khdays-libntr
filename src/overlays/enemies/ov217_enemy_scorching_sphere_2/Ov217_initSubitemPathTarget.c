@@ -5,7 +5,7 @@
 struct v3 { int x, y, z; };
 
 extern void Obj_RenderModel(int a, int b, int c, int d);
-extern int NNS_G3dGetResultMtx(int a, void *buf, void *c, unsigned d);
+
 
 
 extern void SetSubitemState(int a, int b, int c, int d);

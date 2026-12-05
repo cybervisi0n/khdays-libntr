@@ -57,8 +57,8 @@ extern int data_ov002_0207f628;
 
 
 extern void Tween_Sample(Ov002Tween *pTween, int *pOut);
-extern void NNS_G3dMdlSetMdlPolygonIDAll(int nList, int nValue);
-extern void NNS_G3dMdlSetMdlAlphaAll(int nList, int nValue);
+
+
 
 extern void Ov002_SceneStartPanelBlink(void);
 extern void Ov002_DrawAndStepNode(void *pWidget);

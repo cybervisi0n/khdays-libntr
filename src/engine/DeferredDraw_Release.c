@@ -2,7 +2,7 @@
  * finalizer (NNS_G3dResDefaultRelease with the supplied args), free the buffer, and clear both
  * slots of the handle pair. Returns 1. */
 #pragma thumb on
-extern void NNS_G3dResDefaultRelease(unsigned int *h, int b, int c, int d);
+
 extern void NNSi_FndFreeFromDefaultHeap(void *p);
 extern int data_0204c20c[];
 int DeferredDraw_Release(int param_1, int param_2, int param_3, int param_4) {

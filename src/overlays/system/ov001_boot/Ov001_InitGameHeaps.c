@@ -4,7 +4,7 @@
 #include "game/heap.h"
 
 extern void Ov001_CreateMainAndSubHeaps(struct NNSiFndHeapHead **outMainHeap, struct NNSiFndHeapHead **outSubHeap);
-extern void NNS_FndInitAllocatorForExpHeap(void *allocator, struct NNSiFndHeapHead *heap, int align);
+
 extern GameHeap *gMainHeap;
 extern GameHeap *gCurrentHeap;
 extern GameHeap *gSubHeap;

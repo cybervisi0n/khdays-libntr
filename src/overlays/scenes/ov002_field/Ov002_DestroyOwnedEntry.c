@@ -16,7 +16,7 @@
 #include "nitro/types.h"
 
 extern char *data_ov002_0207f608;
-extern void NNS_FndRemoveListObject(void *list, void *object);
+
 extern void NNSi_FndFreeFromDefaultHeap(void *block);
 
 void Ov002_DestroyOwnedEntry(char *self, int freeOwned) {

@@ -73,7 +73,7 @@ extern struct MobiClipFrameTimer *data_ov024_02093a3c[3];
 
 
 extern void MI_CpuFill8(void *pDest, int nValue, u32 nSize);
-extern void DC_StoreAll(void);
+
 extern void *NNS_FndAllocFromDefaultExpHeapEx(u32 nSize, int nAlignment);
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);
 

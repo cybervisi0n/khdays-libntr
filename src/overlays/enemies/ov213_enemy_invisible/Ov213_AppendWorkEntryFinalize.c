@@ -2,7 +2,7 @@
  * it, clear +0xc, bind the owner list, register the entry with tag param_2, then re-init
  * and finalize the owner list with param_3. No-op when param_2 is 0. */
 extern void FreeAllResourceTables(int a);
-extern void NNS_G3dRenderObjInit(int a, int b);
+
 extern void Snd_RegisterSeqAndBind(int a, int b, int c, int d);
 extern void MainBlob_ResetSlotRows(int a, int b);
 extern void SetSubitemState(int a, int b, int c, int d);

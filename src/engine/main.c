@@ -73,7 +73,7 @@ extern int   PM_SetLCDPower(int a);                /* DispatchNormalizedArg     
 extern int   PM_GoSleepMode(int a, int b, int c);
 extern int   PM_GetLCDPower(void);
 extern int   Sleep_IsAllowed(void);
-extern void  NNS_SndPlayerPauseAll(int flag);
+
 extern int   SoundMgr_PauseBgm(int flag);
 
 extern int  GetMasterBrightnessMain(void);

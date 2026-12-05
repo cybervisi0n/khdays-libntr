@@ -29,7 +29,7 @@ typedef struct RenderContext {
     u8 selectedSlotAE;
 } RenderContext;
 
-extern void NNS_G3dGetCurrentMtx(MtxFx43 *position, VecFx32 *vector);
+
 
 void Obj_CaptureSelectedJointMtx(RenderContext *context)
 {

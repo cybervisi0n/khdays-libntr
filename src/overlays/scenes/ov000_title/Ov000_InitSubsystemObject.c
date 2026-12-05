@@ -6,7 +6,7 @@
 extern void MI_CpuFill8(void *dst, int val, unsigned int n);
 extern int func_02020400(int a, int b);
 extern void Tween_Clear(void *p);
-extern void NNS_FndInitList(void *list, int a);
+
 extern void Ov000_InitFromDescAndMark(char *obj, int *tmpl);
 extern void Ov000_LoadBlockProcessAndFree(char *obj, char *data, int count);
 extern unsigned char gObjSystem;

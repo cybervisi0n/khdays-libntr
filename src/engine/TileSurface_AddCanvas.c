@@ -3,11 +3,11 @@
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
 extern void *NNS_FndAllocFromDefaultExpHeapEx(unsigned int a, unsigned int b);
-extern void NNS_G2dCharCanvasInitForBG(void *a, void *b, int c, int d, int e);
+
 extern void TileSurface_SetCurrentItem(void *a, void *b, int c);
 extern void MI_CpuFill8(void *dest, unsigned char value, unsigned int size);
 extern void MIi_CpuClearFast(unsigned int data, void *destp, unsigned int size);
-extern void NNS_FndAppendListObject(void *list, void *object);
+
 
 typedef struct {
     int field_0;

@@ -42,7 +42,7 @@ typedef struct Ov023JointHook {
 } Ov023JointHook;
 
 extern void VeneerTo_SceneNode_JointCallback(Ov023Node *pNode, int nValue); /* apply the joint hook value (0202afe8) */
-extern void NNS_G3dGetCurrentMtx(MtxFx43 *pPosition, MtxFx33 *pVector);  /* G3_ReadClipAndVectorMtx */
+  /* G3_ReadClipAndVectorMtx */
 extern MtxFx33 *Ov023_RotTweenStep(Ov023RotTween *pTween, MtxFx33 *pOut); /* Ov023_RotTweenStep */
 extern void MTX_Concat43(const MtxFx43 *pA, const MtxFx43 *pB, MtxFx43 *pOut);
  /* GX_SendFifoWords */

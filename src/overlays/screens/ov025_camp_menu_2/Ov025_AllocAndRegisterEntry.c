@@ -2,7 +2,7 @@
 
 extern int NNSi_FndAllocFromDefaultExpHeap();
 extern void MI_CpuFill8();
-extern void NNS_FndAppendListObject();
+
 extern int data_ov025_020b5744;
 
 unsigned int * Ov025_AllocAndRegisterEntry(unsigned int arg0) {

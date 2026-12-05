@@ -53,8 +53,8 @@ typedef struct SoundCtx {
 extern SoundCtx *gSoundMgr;
 extern GameHeap *gMainHeap;
 extern void MI_CpuFill8(void *dest, int data, u32 size);
-extern void NNS_SndInit(void);
-extern NNSSndHeapHandle NNS_SndHeapCreate(void *startAddress, u32 size);   /* NNS_SndHeapCreate */
+
+   /* NNS_SndHeapCreate */
 extern void ClearGlobalFields80to84(void);
 
 BOOL SoundCtx_Init(void)

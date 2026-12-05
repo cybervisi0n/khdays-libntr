@@ -50,7 +50,7 @@ extern void *Msg_OpenContainerAndReadHeader(const void *descriptor, int mode);
 extern void *Archive_LoadFile(u32 handle, int heapId);
 
 extern void GetResourceSubBlock_CHAR2(void *resource, Ov000CharacterBlock **block);
-extern void DC_FlushRange(const void *address, u32 size);
+
 extern void GX_LoadBG3Char(const void *source, u32 offset, u32 size);
 extern void NNSi_FndFreeFromDefaultHeap(void *allocation);
 extern void MIi_CpuCopy32(

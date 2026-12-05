@@ -5,7 +5,7 @@
 #include "nitro/fx.h"
 
 
-extern int NNS_G3dGetResultMtx(const void *pRenderObj, MtxFx43 *pos, MtxFx33 *nrm, unsigned int nodeID);
+
 extern void Srt_SetTranslation(void *transform, const VecFx32 *translation);
 
 struct A {

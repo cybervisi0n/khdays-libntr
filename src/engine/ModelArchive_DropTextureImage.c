@@ -4,7 +4,7 @@
 
 
 extern int Archive_GetMember(int a, int b, int c);
-extern int NNS_G3dGetTex(int entry);
+
 extern void ExpHeap_ResizeBlock(int a, int b, int c, int d);
 
 void ModelArchive_DropTextureImage(int archive, int heap, int arg3) {

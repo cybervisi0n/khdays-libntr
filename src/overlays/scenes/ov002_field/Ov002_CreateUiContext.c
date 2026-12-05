@@ -18,7 +18,7 @@
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
 extern void MI_CpuFill8(void *pDst, int nValue, unsigned int nSize);
-extern void NNS_FndInitList(void *pList, int nLinkOffset);
+
 extern void Ov002_Container_Init(void *pRunner, int *pSetup);
 extern void Ov002_StorePairAt0x44(void *pRunner, void *pfnA, void *pfnB);
 extern void Tween_Clear(void *pTween);

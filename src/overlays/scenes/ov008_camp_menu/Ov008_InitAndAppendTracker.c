@@ -2,7 +2,7 @@
  * Stores the four bytes at node+0x1c..0x1f and the user word at node+0x24; resolves the bound tag
  * (node+0x28), where 0xffff means "no tag" -> 0. */
 extern int  Ov008_FindEntryByTag(int owner, unsigned int tag);
-extern void NNS_FndAppendListObject(void *list, void *obj);
+
 
 void Ov008_InitAndAppendTracker(int *param_1, int param_2, unsigned char param_3, unsigned char param_4,
                          unsigned char param_5, unsigned char param_6, unsigned short param_7,

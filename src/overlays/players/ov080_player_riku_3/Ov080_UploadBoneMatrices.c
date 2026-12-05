@@ -3,8 +3,8 @@
 
 extern void MI_Copy48B(int dst, int src);
 
-extern void NNS_G3dGlbFlush(void);
-extern void NNS_G3dDraw(int a);
+
+
 
 void Ov080_UploadBoneMatrices(int self, int *blk) {
     int tmp[3];

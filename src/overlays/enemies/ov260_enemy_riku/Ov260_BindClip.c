@@ -2,7 +2,7 @@
  * (+0x88 -> +0x20 / +0x78) resyncs, the clip loads at 12 bones, the bank attaches to the model on
  * track 0 with `flag` and the model's frame restarts (0203c7ac). */
 extern void FreeAllResourceTables(void *bank);
-extern void NNS_G3dRenderObjInit(int a, int b);
+
 extern void Snd_RegisterSeqAndBind(void *bank, int animation, int clip, int bones);
 extern void MainBlob_ResetSlotRows(char *model, void *bank);
 extern void SetSubitemState(char *model, int track, int a, int flag);

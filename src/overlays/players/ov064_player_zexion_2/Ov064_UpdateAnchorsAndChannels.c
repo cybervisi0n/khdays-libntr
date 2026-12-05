@@ -31,7 +31,7 @@ extern int Ov022_IsIndexedRecordBit0Set(char *self, int i);
 extern void BindAnimTrack(char *anim, int track, char *bind, short group);         /* BindAnimTrack */
 extern void Anim_SetFrameWrapped(char *anim, int track, int frame);                     /* Anim_SetFrameWrapped */
  /* GX_SendFifoWords */
-extern void NNS_G3dGlbFlush(void);                                                  /* submit the cached block */
+                                                  /* submit the cached block */
 extern void MaterialColorScale_SetRgb555(unsigned int value);
 extern void func_ov022_020ad588(char *self);
 

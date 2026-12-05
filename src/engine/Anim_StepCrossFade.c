@@ -1,4 +1,4 @@
-extern void NNS_G3dRenderObjRemoveAnmObj(int *ptr, int arg);
+
 
 /* Per-track anim object bound during a blend. BindAnimTrack sets +4 to
    FX32_ONE (0x1000) and +0 to 0 on this same kind of object ("speed"/"frame"

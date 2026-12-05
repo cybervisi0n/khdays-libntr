@@ -1,6 +1,6 @@
 /* Clear and release the temporary grid cells tracked by the ov008 menu. */
-extern int  NNS_FndGetNextListObject(void *list, int obj);
-extern void NNS_FndRemoveListObject(void *list, int obj);
+
+
 extern void NNSi_FndFreeFromDefaultHeap(int p);
 
 typedef struct Ov008GridDisplayCell {

@@ -26,8 +26,8 @@ typedef struct SoundCtx {
 } SoundCtx;
 
 extern SoundCtx *gSoundMgr;
-extern NNSSndHeapHandle NNS_SndHeapCreate(void *startAddress, unsigned int size);   /* NNS_SndHeapCreate */
-extern void NNS_SndHeapDestroy(NNSSndHeapHandle heap);   /* NNS_SndHeapDestroy */
+   /* NNS_SndHeapCreate */
+   /* NNS_SndHeapDestroy */
 extern void Loader_PostTypedRequest(unsigned short dataId, unsigned short waveId, NNSSndHeapHandle heap, u8 *pState);
 
 BOOL SoundBank_Acquire(int id, int dataId)

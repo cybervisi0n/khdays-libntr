@@ -19,8 +19,8 @@ typedef struct Ov008IdListOwner {
 #define ID_LAST  0xff
 
 extern void *NNS_FndGetNextListObject(NNSFndList *pList, void *pObject);
-extern void NNS_FndInsertListObject(NNSFndList *pList, void *pTarget, void *pObject);
-extern void NNS_FndAppendListObject(NNSFndList *pList, void *pObject);
+
+
 
 u8 Ov025_AssignTrackedNodeId(Ov008IdListOwner *pOwner, u8 *pNode)
 {

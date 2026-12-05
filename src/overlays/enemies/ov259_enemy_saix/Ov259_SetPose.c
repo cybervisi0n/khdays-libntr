@@ -15,7 +15,7 @@ struct Ov259Model { char pad[0x398]; AnimSlot banks[2]; };
 
 extern int Anim_GetFrame(int animation, int track);
 extern void FreeAllResourceTables(void *bank);
-extern void NNS_G3dRenderObjInit(int a, int b);
+
 extern void Snd_RegisterSeqAndBind(void *bank, int animation, int clip, int bones);
 extern void MainBlob_ResetSlotRows(int model, void *bank);
 extern void SetSubitemState(int model, int track, int a, int flag);

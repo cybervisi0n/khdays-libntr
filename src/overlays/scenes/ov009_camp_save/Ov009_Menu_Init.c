@@ -61,7 +61,7 @@ extern void *Msg_OpenContainerAndReadHeader(const void *descriptor, int heapId);
 extern int   GetLanguage(void);
 extern void  Touch_StartAutoSampling(void);
 extern void *InstantiateClass(const void *descriptor, int value);
-extern void  NNS_FndInitList(void *list, int linkOffset);
+
 extern void  Ov009_PushCannedDescriptors(void);
 extern void  Ov009_ClearActiveHandlers(void);
 extern void *NNS_FndAllocFromDefaultExpHeapEx(u32 size, int alignment);

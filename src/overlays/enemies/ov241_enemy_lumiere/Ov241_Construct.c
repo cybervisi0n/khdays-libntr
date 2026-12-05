@@ -30,7 +30,7 @@ extern void *Ov107_PackTextureHandle(int pool, int index);
 extern int CreateSubitemInstance0xB4(void *item);
 extern int RegisterSubscriberSlot(int subscriber, int item);
 extern int FindResourceIndexByName(int item, const char *name);
-extern void NNS_G3dRenderObjSetCallBack(int renderObj, void *cb, int ptr, int timing, int opt);
+
 extern void Srt_SetTranslationXYZ(void *placement, int x, int y, int z);
 extern int Ov107_CreateNamedResourceBinding(void *item, const char *name);
 extern void Ov107_EnqueueValue(int self, int item);

@@ -45,14 +45,14 @@ extern struct {
     unsigned int flags;         /* +0xd4 */
 } NNS_G3dGlb;
 
-extern void NNS_G3dGlbSetBaseTrans(const VecFx32 *v);   /* set primary camera target */
-extern void NNS_G3dGlbSetBaseScale(const VecFx32 *v);   /* set secondary camera target */
+   /* set primary camera target */
+   /* set secondary camera target */
 extern void MTX_RotZ33_(int *m, int nSin, int nCos);
 extern void MTX_Identity33_(int *m);
 extern void MTX_RotY33_(int *m, int nSin, int nCos);
 extern void MTX_Concat33(const int *a, const int *b, int *out);
 extern void MI_Copy36B(const int *src, void *dst);
-extern void NNS_G3dGlbFlushP(void);
+
 extern void GX_SendFifoWords(unsigned int nCmd, const void *pSrc,
                           unsigned int nWords);   /* GX_SendFifoWords */
 

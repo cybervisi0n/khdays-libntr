@@ -3,7 +3,7 @@
  * and a 0x1e0-byte work area. The state is initialised, populated from `arg`, resolved, handed to
  * PlayRecord_FoldFrame for the caller's object, post-processed, and released again before returning --
  * nothing survives the call. */
-extern void NNS_FndInitList(void *list, int offset);
+
 extern void Ov005_InitRecordContext(void *state, int v);
 extern void Ov005_BuildMenuGrid(void *state, void *work, void *list, int arg);
 extern void Ov005_RebuildViewAndCountCells(void *state, void *work, void *list);

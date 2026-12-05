@@ -29,8 +29,8 @@ extern int data_ov002_0207f638;
 extern void *NNS_FndAllocFromDefaultExpHeapEx(int nSize, int nAlign);
 extern void GFXi_EnqueueCommand(int nCmd, int nDest, int nSrc, int nSize);
 extern void GetResourceSubBlock_CHAR(int hPart, void *pOut);
-extern void NNS_G2dGetUnpackedPaletteData(int hPart, void *pOut);
-extern void NNS_G2dGetUnpackedScreenData(int hPart, void *pOut);
+
+
 extern void Obj_RelocateSections(int hObj, int nMode);
 extern int Archive_GetMember(int hObj, int nPart, int nFlags);
 

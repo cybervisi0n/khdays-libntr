@@ -76,10 +76,10 @@ extern void Mtx33_FromQuat(MtxFx33 *mtx, const Quat *q);
 extern void Widget_SetTagWord(u16 *p, u16 v);
 extern void MaterialColorScale_SetRgb555(int value);
 extern void Gfx_ApplyBaseTransform(void);
-extern void NNS_G3dDraw(u32 *param_1);
+
 extern void *List_First(ObjList *o);
 extern void *List_Next(ObjList *o);
-extern int NNS_G3dGetResultMtx(void *pRenderObj, MtxFx43 *pos, MtxFx33 *nrm, u32 nodeID);
+
 extern void SrtTransform_SetIdentity(void *o);
 extern void Srt_SetTranslation(void *dst, void *src);
 extern void Node_SetRotationFromMtx(unsigned char *ptr, void *nrm);

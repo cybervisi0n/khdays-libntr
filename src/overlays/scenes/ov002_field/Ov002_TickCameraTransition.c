@@ -6,7 +6,7 @@ extern int *GetEntryField20ByIndex(int nPlayer);
 extern int GetFrameRateMode(void);     /* 0: 30 fps, 1: 20 fps, 2: 60 fps */
 extern int PauseMenu_GetMode(void);
 extern int Session_GetLocalPlayerIndex(void);
-extern void NNS_G3dMdlSetMdlAlphaAll(int nModel, int nValue);
+
 
 
 

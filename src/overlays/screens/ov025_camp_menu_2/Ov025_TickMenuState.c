@@ -20,7 +20,7 @@ typedef struct Ov008State {
 
 extern int   data_ov025_020b575c;
 extern void  Ov025_SetupSubBgLayers(void);
-extern void  NNS_FndInitList(void *list, int size);
+
 extern void  Tween_Clear(void *tween);
 extern int   Ov025_AcquireMsgDb(int id);
 extern int   Ov025_GetMenuMsgDbId(void);

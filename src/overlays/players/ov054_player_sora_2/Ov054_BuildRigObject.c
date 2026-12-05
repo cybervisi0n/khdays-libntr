@@ -18,7 +18,7 @@ struct OpenParams { int enabled, limit, scale, unused0c, unused10; };
 struct RigHeader { int unused, rig; };
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
-extern int NNS_G3dGetResDictIdxByName(void *, void *);
+
 extern void Ov022_InitActor(void *);
 
 extern void Ov054_ApplyModeChange(void);

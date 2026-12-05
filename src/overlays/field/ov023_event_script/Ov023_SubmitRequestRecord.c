@@ -5,7 +5,7 @@
  * a bare `if (p != 0) p = p + 0x40;` mwcc drops the ROM's redundant `moveq r0,#0`. */
 extern void INITi_CpuClear32_0x01ff86fc(int val, void *dst, int len);
 extern void strcpy(void *dst, int a);
-extern int NNS_G3dGetResDictIdxByName(char *p, void *q);
+
 extern char data_ov023_0208a790[];
 
 int Ov023_SubmitRequestRecord(char *self, int a) {

@@ -2,7 +2,7 @@
  * the rig's *(+0x88) owner list, append the pose with tag 0xc, attach the list to the rig, set
  * channel 0 = (0, flag) and re-init the rig. */
 extern void FreeAllResourceTables(int list);
-extern void NNS_G3dRenderObjInit(int a, int b);
+
 extern void Snd_RegisterSeqAndBind(int list, int owner, int pose, int tag);
 extern void MainBlob_ResetSlotRows(int rig, int list);
 extern void SetSubitemState(int rig, int channel, int a, int b);

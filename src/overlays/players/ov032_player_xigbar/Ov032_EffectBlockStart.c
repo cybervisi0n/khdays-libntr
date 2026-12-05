@@ -5,7 +5,7 @@
 
 #include "nitro/types.h"
 
-extern void NNS_G3dRenderObjRemoveAnmObj(void *p, int handle);
+
 extern int Ov022_GetWordAt0x348Plus4(void *p);
 extern void BindAnimTrack(void *p, u16 idx, int a, short b);
 

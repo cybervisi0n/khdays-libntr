@@ -3,7 +3,7 @@
  * callbacks. */
 
 extern void FreeAllResourceTables(void *p);
-extern void NNS_G3dRenderObjInit(void *a, int b);
+
 extern void Snd_RegisterSeqAndBind(void *a, void *b, int c, int d);
 extern void MainBlob_ResetSlotRows(void *a, void *b);
 extern void SetSubitemState(void *a, int b, int c, int d);

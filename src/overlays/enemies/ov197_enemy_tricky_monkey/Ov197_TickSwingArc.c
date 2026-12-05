@@ -15,7 +15,7 @@
 #include "nitro/fx/fx.h"
 
 extern void Obj_RenderModel();
-extern int NNS_G3dGetResultMtx();
+
 
 
 extern void SetSubitemState();

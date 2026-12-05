@@ -8,7 +8,7 @@
  * The scale is written to self+0x4c three times (once per clamp step, matching the ROM), and the
  * loop-invariant (scale-0x20)/8 keeps its final arithmetic shift inside the per-iteration compare. */
 extern int  func_02020400(int a, int b);
-extern int  NNS_FndGetNextListObject(void *list, int obj);
+
 extern int  Ov025_GetBlock4a80(void);
 extern int  Ov025_FindEntryById(int ctx, int id);
 extern void Ov025_SetEntrySlotsVisible(int obj, int entry, int n);

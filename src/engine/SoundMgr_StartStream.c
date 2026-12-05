@@ -1,6 +1,6 @@
 /* Starts stream slot index at the position with the manager's volume. */
 
-extern int NNS_SndArcStrmStart(void *a0, unsigned int a1, int a2);
+
 extern unsigned char *gSoundMgr;
 
 int SoundMgr_StartStream(int arg0, int arg1)

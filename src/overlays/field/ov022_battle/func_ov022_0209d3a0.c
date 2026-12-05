@@ -7,9 +7,9 @@
  * `*(T*)a = *(T*)b` picks the reversed base order; the field form picks the ROM's. Same crack landed
  * ov208_020cfc04 (an 11-word copy). See codegen-cracks.md.
  */
-extern void NNS_G3dMdlSetMdlCullMode(int a, int b, int c, int d);
+
 extern void Scene_DrawNode(unsigned short *a);
-extern void NNS_G3dMdlSetMdlCullModeAll(int a, int b);
+
 extern unsigned char data_0204c240;
 
 struct vec3_0209d3a0 {

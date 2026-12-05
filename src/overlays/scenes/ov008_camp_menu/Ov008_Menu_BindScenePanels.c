@@ -24,7 +24,7 @@ typedef struct {
     char name3[0x10];
 } Ov008CampCharacterRecord;
 
-extern int  NNS_G3dGetResDictIdxByName(void *dict, void *name);
+
 extern void Ov008_ClearBytes01AndWord160(int subobj);
 extern void Ov008_Menu_InitPanelSubObject(int subobj, int msg, int b, int nCharacter, int chr, int slot);
 extern void Ov008_BuildPanelIdSummary(int subobj, char *out, int src);

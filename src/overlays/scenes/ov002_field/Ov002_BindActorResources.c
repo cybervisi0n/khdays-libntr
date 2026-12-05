@@ -24,7 +24,7 @@
 
 extern void RegisterSeqAndInit(unsigned short *pNode, unsigned int nKey, int nMode,
                           int nHeap);
-extern void NNS_G3dMdlSetMdlPolygonIDAll(int nList, int nMask);
+
 extern void SceneNode_SetFlag40(unsigned short *pNode, int nFlag);
 extern void Widget_SetTagWord(int nNode, int nValue);
 extern unsigned int Archive_LoadFile(unsigned int nKey, int nHeap);

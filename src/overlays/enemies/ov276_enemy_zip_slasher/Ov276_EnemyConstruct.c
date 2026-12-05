@@ -77,7 +77,7 @@ extern void SrtTransform_SetIdentity(void *shape);
 extern int Ov107_CreateNamedResourceBinding(void *item, const char *name);
 extern int *Ov107_GetActorManager(void);
 extern void Ov107_EnqueueValue(int self, int item);
-extern void NNS_G3dMdlSetMdlPolygonID(void *model, int a, int id);
+
 extern void Ov107_Actor_SetAttachSlot(int self, int a, int b, struct Lift *lift, int id);
 extern int *List_InsertSorted(void *list, int stride, int max);
 extern int Ov107_CloneResourceTransform(void *pose);

@@ -38,7 +38,7 @@ extern void  GXS_LoadBG2Char(const void *pSrc, u32 nOffset, u32 nSize);
 extern void  NNSi_FndFreeFromDefaultHeap(void *pBlock);
 extern void  Ov025_WithCharBlock_2(u32 nArchiveId, BgCharLoader pLoad);   /* stream a character block */
 extern void  GetResourceSubBlock_CHAR2(void *pFile, Ov008CharacterBlock **ppBlock); /* GetResourceSubBlock_CHAR2 */
-extern void  DC_FlushRange(const void *pAddress, u32 nSize);
+
 extern void *Ov025_FindEntryByTag(void *pOwner, int nTag);                /* ov008_FindEntryByTag */
 extern void  Ov025_TagTracker_InvokeCallback(void *pOwner, void *pEntry);            /* Ov008_TagTracker_InvokeCallback */
 extern void  Ov025_MarkSlotUsed(int nSlot);                             /* Ov008_MarkSlotUsed */

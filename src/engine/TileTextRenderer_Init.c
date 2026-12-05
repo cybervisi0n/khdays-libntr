@@ -74,7 +74,7 @@ extern void Tilemap_FillRect(u16 *dst, int width, int height, int x, int y,
                           int mapW, int tile, int palette);
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
 extern void MIi_CpuClearFast(unsigned int data, void *dest, unsigned int size);
-extern void NNS_G2dCharCanvasInitForBG(void *a, void *b, int c, int d, int e);
+
 
 int TileTextRenderer_Init(Obj *obj, int layer, void *res, Frame *frame)
 {

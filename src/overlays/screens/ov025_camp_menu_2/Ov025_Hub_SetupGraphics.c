@@ -28,10 +28,10 @@ static volatile u16 *const REG_POWCNT1 = (volatile u16 *)0x04000304;
 
 
 extern void  G3X_SetClearColor(int nColour, int nAlpha, int nDepth, int nPolyId, int bFog);
-extern void  NNS_GfdResetFrmTexVramState(void);
-extern void  NNS_GfdInitFrmTexVramManager(int nA, int nB);
-extern void  NNS_GfdResetFrmPlttVramState(void);
-extern void  NNS_GfdInitFrmPlttVramManager(int nA, int nB);
+
+
+
+
 
 
 

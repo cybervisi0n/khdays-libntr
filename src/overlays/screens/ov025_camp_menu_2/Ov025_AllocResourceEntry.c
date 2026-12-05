@@ -2,7 +2,7 @@
 
 extern int Ov025_FindFirstUnusedElem();
 extern void MI_CpuFill8();
-extern void NNS_G2dGetUnpackedScreenData();
+
 
 unsigned int * Ov025_AllocResourceEntry(int arg0, unsigned int arg1, unsigned short arg2) {
     unsigned int *p = (unsigned int *)Ov025_FindFirstUnusedElem(arg0);

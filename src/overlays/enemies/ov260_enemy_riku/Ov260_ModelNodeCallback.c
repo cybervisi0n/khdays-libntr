@@ -8,7 +8,7 @@
 
 struct MtxFx43 { int m[9]; VecFx32 t; };
 
-extern void NNS_G3dGetCurrentMtx(struct MtxFx43 *dst, void *src);
+
 extern void SrtTransform_SetIdentity(void *transform);
 extern void Srt_SetRotationQuat(void *transform, void *quat);
 extern void Srt_SetTranslation(void *transform, VecFx32 *pos);

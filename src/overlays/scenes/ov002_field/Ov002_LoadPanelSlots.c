@@ -75,7 +75,7 @@ typedef struct {
 extern void *Archive_LoadFile(unsigned int nHandle, int nHeap);
 extern void MI_CpuCopy8(const void *pSrc, void *pDst, unsigned int nSize);
 extern void Ov002_PrintHelpPage(int nPage, int *pCursor);
-extern void NNS_G2dGetUnpackedPaletteData(void *hRes, void *pOut);
+
 extern void Ov002_PlayCaptionCues(int a, int b);
 extern void NNSi_FndFreeFromDefaultHeap(void *p);
 

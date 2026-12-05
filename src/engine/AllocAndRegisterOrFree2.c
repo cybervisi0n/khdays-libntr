@@ -2,7 +2,7 @@
  * returns r, else frees r via NNSi_FndFreeFromDefaultHeap and returns 0. */
 
 extern void *Archive_LoadFile();
-extern int NNS_G2dGetUnpackedPaletteData();
+
 extern void NNSi_FndFreeFromDefaultHeap();
 
 void *AllocAndRegisterOrFree2(int this_, int arg1, int arg2) {

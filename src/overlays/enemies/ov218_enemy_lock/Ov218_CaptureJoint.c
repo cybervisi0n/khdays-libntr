@@ -7,7 +7,7 @@
 
 typedef struct { int m[9]; VecFx32 trans; } MtxFx43;
 
-extern void NNS_G3dGetCurrentMtx(MtxFx43 *dst, void *src);
+
 
 void Ov218_CaptureJoint(int node)
 {

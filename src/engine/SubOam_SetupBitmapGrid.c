@@ -18,7 +18,7 @@ typedef struct {
 } GXOamAttr;
 
 extern void *NNS_FndAllocFromDefaultExpHeapEx(u32 size, int align);
-extern void DC_FlushRange(const void *start, u32 size);
+
 extern void GXS_LoadOAM(const void *src, u32 offset, u32 size);
 extern void NNSi_FndFreeFromDefaultHeap(void *p);
 

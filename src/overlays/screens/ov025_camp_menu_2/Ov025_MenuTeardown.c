@@ -1,8 +1,8 @@
 /* Ov025_MenuTeardown -- tear down an ov008 menu object: release its two renderers
  * (obj+0x4f4, obj+0x51c), free each live text buffer (obj+0x1b8 / obj+0x31c, gated by
  * obj+0x140 / obj+0x144), release the base node (obj+0x38) and run the final cleanup. */
-extern void NNS_GfdSetFrmTexVramState(int p);
-extern void NNS_GfdSetFrmPlttVramState(int p);
+
+
 extern void Ov025_ReleaseSlotObject(int p);
 extern void ReleaseField74AndCleanup(int p);
 extern void Ov025_FreeMsgBlock(int obj);

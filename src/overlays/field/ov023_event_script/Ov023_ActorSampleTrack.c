@@ -25,7 +25,7 @@ typedef struct Ov023Actor {
     Ov023Entity *pEntity;     /* 0x15e0 */
 } Ov023Actor;
 
-extern void NNS_G3dDraw(u32 *pAnimControl);                       /* Anim_Advance */
+                       /* Anim_Advance */
 
 void Ov023_ActorSampleTrack(Ov023Actor *pActor, VecFx32 *pOut)
 {

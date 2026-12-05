@@ -4,7 +4,7 @@ extern char *NNSi_FndGetCurrentRootHeap(void);
 extern void MI_CpuFill8(void *dst, int value, unsigned size);
 extern int Obj_GetCurrent(void);
 extern int Archive_LoadFile(void *name, int slot);
-extern void NNS_G2dGetUnpackedPaletteData(int handle, char *p);
+
 extern int Ov002_Hud_GetBlock30(void);
 extern void TileSurface_Init8bpp(char *p, PanelCfg *cfg);
 extern void Ov002_InitResourceRecord(char *p, void *tbl);

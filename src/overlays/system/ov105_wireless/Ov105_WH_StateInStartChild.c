@@ -493,7 +493,7 @@ extern BOOL Ov105_RunStep3OnThirdHandle(void);            /* WH_StateInSetChildW
 extern BOOL Ov105_WH_StateInStartChild(void);            /* WH_StateInStartChild */
 extern void Ov105_WH_StateOutStartChild(void *arg);       /* WH_StateOutStartChild */
 extern BOOL CTRDGi_IsAgbCartridge(WMBssDesc *pBssDesc);   /* CHT_IsPictochatParent */
-extern void DC_InvalidateRange(void *addr, u32 size);
+
 
 /* Ov105_WH_StateInStartChild -- WH_StateInStartChild: connect to the parent found by the scan
  * (power save on, shared-key authentication when a child WEP key generator exists)

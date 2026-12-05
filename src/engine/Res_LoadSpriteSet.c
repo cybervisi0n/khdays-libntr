@@ -11,9 +11,9 @@
 
 extern void Obj_RelocateSections(int *arc, int a, int b, int c);
 extern int Archive_GetMember(int arc, int type, int idx);
-extern int NNS_G2dGetUnpackedScreenData(int member, void *out);
+
 extern int GetResourceSubBlock_CHAR2(int member, void *out);
-extern int NNS_G2dGetUnpackedPaletteData(int member, void *out);
+
 
 void Res_LoadSpriteSet(void *pArg1, void *pArg2, int param_3, int param_4, int param_5)
 {

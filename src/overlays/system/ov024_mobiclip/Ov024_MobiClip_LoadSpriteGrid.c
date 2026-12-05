@@ -33,7 +33,7 @@ typedef struct ObjEntry {
 
 extern void *NNS_FndAllocFromDefaultExpHeapEx(u32 nSize, int nAlignment);
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);
-extern void DC_FlushRange(const void *pBlock, u32 nSize);
+
 
 extern void GXS_LoadOAM(const void *pSource, u32 nOffset, u32 nSize);
 

@@ -28,7 +28,7 @@ extern int  *NNS_FndGetNthListObject(void *list, int key);
 extern void  Ov025_ProcessAllAtField1cc(int self);
 extern int   Ov025_GetMenuMsgDbId(void);
 extern void  Ov025_AddListEntry(int p1, int a, int b, int c, int d, int e, int f, int g, int h, int i);
-extern int   NNS_FndGetNextListObject(void *list, int prev);
+
 extern void  Ov025_DrawStatBar(int root, int *self, int idx, int val);
 extern void  Ov025_UpdateScrollGauge(void *p);
 extern int   Ov025_ScrollMenuMoveTo(int a, int b, int c, int d);

@@ -1,6 +1,6 @@
 /* Starts a stream on one of the stream players and records the stream id. */
 
-extern void NNS_SndArcStrmStart();
+
 extern int gSoundMgr;
 
 void StampByteAndInvokeSubStructAt(int arg0, int arg1) {

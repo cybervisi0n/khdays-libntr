@@ -2,7 +2,7 @@
  * element pools from the given counts. */
 
 extern void MI_CpuFill8();
-extern void NNS_FndInitList();
+
 extern void *NNSi_FndAllocFromDefaultExpHeap();
 
 typedef struct {

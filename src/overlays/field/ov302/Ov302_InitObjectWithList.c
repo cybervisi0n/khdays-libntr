@@ -2,7 +2,7 @@
  * the query for the selector. */
 
 extern void MI_CpuFill8(void *dst, int value, int size);
-extern void NNS_FndInitList(void *list, int objectSize);
+
 extern void Ov002_InitResourceRecord(void *this_, void *vtable);
 extern int Archive_LoadFile(int arg0, int arg1);
 extern void Ov302_QueryFieldBySelector(int this_, int arg1, int arg2);

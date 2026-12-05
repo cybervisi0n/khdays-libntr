@@ -108,8 +108,8 @@ typedef struct Ov000PanelView {
 } Ov000PanelView;
 
 extern void MI_CpuFill8(void *dst, int value, unsigned int size);
-extern void NNS_FndInitList(void *list, u16 offset);
-extern void NNS_FndAppendListObject(void *list, void *obj);
+
+
 extern void Ov025_TallySlots(void *self, Ov000TallyEntry *entry, Ov000GridCell *cell);
 extern void Ov025_TallyScaledSlots(void *self, Ov000TallyEntry *entry, Ov000GridCell *cell,
                                 int flag);

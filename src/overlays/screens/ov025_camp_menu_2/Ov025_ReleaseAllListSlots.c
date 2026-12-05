@@ -1,6 +1,6 @@
 /* Sets the mode bit on the slots of every layout entry. */
 
-extern int NNS_FndGetNextListObject();
+
 extern void Ov025_ReleaseTwoSlotsEx_3();
 
 void Ov025_ReleaseAllListSlots(int arg0, unsigned int arg1) {

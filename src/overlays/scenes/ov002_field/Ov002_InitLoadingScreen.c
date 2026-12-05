@@ -18,7 +18,7 @@ extern void Ov002_World_SetField4(int);
 extern void Ov002_SaveOrRestoreLcdSwap(int);
 extern void *Archive_LoadFile(char *,int);
 extern void Res_LoadSpriteSet(SpriteResSet *,void *,int,int,int);
-extern void DC_FlushRange(void *,u32);
+
 extern void GX_LoadBG3Char(void *,u32,u32);
 
 extern void NNSi_FndFreeFromDefaultHeap(void *);

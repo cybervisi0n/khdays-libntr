@@ -6,7 +6,7 @@ typedef struct Ov005PanelView {char opaque[0x20];NNSFndList itemQuantities;char 
 typedef struct Ov005ItemQuantity {int itemId,quantity;} Ov005ItemQuantity;
 typedef struct PlayerItemLimit {u16 itemId;short limit;} PlayerItemLimit;
 extern char *gGameState;
-extern void NNS_FndInitList(NNSFndList *,u16);
+
 extern void *NNS_FndGetNextListObject(NNSFndList *,void *);
 extern void Ov005_InitRecordContext(Ov005PanelView *,void *);
 extern void Ov005_BuildMenuGrid(Ov005PanelView *,void **,NNSFndList *,u16 *);

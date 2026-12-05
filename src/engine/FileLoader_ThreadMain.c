@@ -73,14 +73,6 @@ extern void FSi_WaitForCardThread(void);
 
 
 extern int func_02004484(void *context, void *src, int len);
-
-extern void DC_FlushAll(void);
-extern void DC_FlushRange(const void *startAddr, u32 nBytes);
-
-
-extern void NNS_SndArcLoadSeq(u32 dataId, void *heap);
-extern int NNS_SndArcLoadSeqArc(u32 dataId, void *heap);
-extern int NNS_SndArcLoadBank(u32 waveId, void *heap);
 extern void FileLoader_FreeRequest(LoaderRequest *request);
 
 static inline void FlushLoaded(void *buffer, u32 size)

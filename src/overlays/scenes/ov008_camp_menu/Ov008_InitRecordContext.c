@@ -4,7 +4,7 @@
 #include "game/engine.h"
 
 extern void MI_CpuFill8();
-extern void NNS_FndInitList();
+
 
 typedef struct {
     char pad0[8];

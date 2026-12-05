@@ -29,9 +29,9 @@ extern void Ov002_ResetViewToDefault(void);          /* reset the view */
 extern void Ov002_ResourceEntryCallback(int nName);     /* draw the scene's own quad */
 extern void MTX_OrthoW(int a, int b, int c, int d, int e, int f, int g,
                           void *pProjOut);
-extern void NNS_G3dGlbSetBaseScale(const VecFx32 *v);    /* secondary camera target */
-extern void NNS_G3dGlbSetBaseTrans(const VecFx32 *v);    /* primary camera target */
-extern void NNS_G3dGlbFlushP(void);
+    /* secondary camera target */
+    /* primary camera target */
+
 extern void Ov002_DrawFlatRect(int nX0, int nY0, int nX1, int nY1, int nZ);
 extern void *Ov002_GetWord20(int nHandle);
 extern void Camera_CommitMatrices(void *pCam);          /* commit the matrices */

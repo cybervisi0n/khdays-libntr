@@ -9,7 +9,7 @@
 
 struct Flags { unsigned f0 : 1, f1 : 1, f2 : 1; };
 extern void DispObj_WriteOam(int base, int entry);
-extern void NNS_G2dTickCellAnimation(unsigned int *p, int size);
+
 
 void Obj_CommitAlphaBlend(void *pBase, int idx) {
     int base = (int)pBase;

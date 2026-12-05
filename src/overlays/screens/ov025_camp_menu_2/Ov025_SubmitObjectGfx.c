@@ -2,9 +2,9 @@
  * then the cached command block; palette-swap when bit6 of +4 is set; finally push the 12-word
  * matrix command at +0x10c and submit the object's queued gfx. */
 
-extern void NNS_G3dGlbFlush(void);
+
 extern void MaterialColorScale_SetRgb555(unsigned int pal);
-extern void NNS_G3dDraw(void *cmdList);
+
 
 void Ov025_SubmitObjectGfx(int param_1) {
     if (*(unsigned char *)param_1 & 1) {

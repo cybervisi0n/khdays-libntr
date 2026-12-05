@@ -18,7 +18,7 @@
 extern unsigned char *gSoundMgr;
 extern int RecentRing_Record(unsigned int a, unsigned int b);
 extern int ScriptPool_AllocSlot(void);
-extern void NNS_SndArcPlayerStartSeqArcEx(int *dst, int a, int b, int c, unsigned int p1, unsigned int p2);
+
 extern void Sound_UpdateSpatial(int slot);
 
 typedef struct { unsigned int w[3]; } Blk3;

@@ -2,7 +2,7 @@
  * release its two slot handles (+0x14,+0x18) unless empty (-1); unlink obj from
  * ctx's list (+0x4a38); free obj. */
 extern void Slot_UnlinkIfLinked(int ctx, int handle);
-extern void NNS_FndRemoveListObject(int list, int obj);
+
 extern void NNSi_FndFreeFromDefaultHeap(int obj);
 void Ov026_DestroyObject(int ctx, int obj) {
     int i;

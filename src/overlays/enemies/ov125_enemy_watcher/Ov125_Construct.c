@@ -33,7 +33,7 @@ extern int InsertSortedEntryWithKey(int item, int kind, void *name);
 extern int *CallocInstance(int size);
 extern void Ov107_EnqueueValue(char *self, int item);
 extern void Ov107_Actor_SetAttachSlot(char *self, int slot, int a, int b, int c);
-extern void NNS_G3dMdlSetMdlPolygonIDAll(int anim, int blend);
+
 extern int *List_InsertSorted(void *pool, int elementSize, int capacity);
 extern int Ov107_CloneResourceTransform(void *camera);
 extern int *Ov125_SpawnProjectileEntry(char *self);

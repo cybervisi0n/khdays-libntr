@@ -27,14 +27,14 @@ typedef struct {
     BlendTable defaultTable;  /* +0xe0 */
 } AnimState;
 
-extern void NNS_G3dRenderObjRemoveAnmObj(int *ptr, int arg);
+
 extern void BindAnimTrack(AnimState *anim, u16 nTrack, BlendTable *table, short nBlend);
 /* Real definition (libs/nitro/fx/calls/FX_Inv.c) takes one int and ignores
    anything else; this caller evaluates and passes a second, unread argument
    (nFlags scaled to Q12) before the call, which is why the ROM materialises
    that shift right before the bl even though FX_Inv never reads it. */
 
-extern void NNS_G3dRenderObjAddAnmObj(void *pRenderObj, void *pAnmObj);
+
 
 void Anim_BlendToTrack(AnimState *anim, u16 nTrack, BlendTable *table, short nBlend, int nFlags)
 {

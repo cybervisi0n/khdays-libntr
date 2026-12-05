@@ -5,7 +5,7 @@
  * rig (clear +0x5c bit 1) and set its channels 0, 2, 4, 1 to (0, 0), (1, 1) or (2, 0); any other
  * move hides it. Unless the move is 0xd or 0xe, the +0x3c4 effect is released and cleared. */
 extern void FreeAllResourceTables(int a);
-extern void NNS_G3dRenderObjInit(int a, int b);
+
 extern int Ov107_PackTextureHandle(int a, int b);
 extern void Snd_RegisterSeqAndBind(int a, int b, int c, int d);
 extern void MainBlob_ResetSlotRows(int a, int b);

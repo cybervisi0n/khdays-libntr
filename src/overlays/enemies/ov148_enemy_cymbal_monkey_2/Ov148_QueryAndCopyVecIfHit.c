@@ -1,7 +1,7 @@
 /* Samples a joint matrix of the owner's model; when it is available, copies its translation into
  * the tracked position (+0x3d8). */
 
-extern int NNS_G3dGetResultMtx();
+
 
 struct w3 { int a, b, c; };
 

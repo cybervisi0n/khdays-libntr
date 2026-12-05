@@ -2,7 +2,7 @@
  * the list and frees it. */
 
 extern int Slot_UnlinkIfLinked();
-extern int NNS_FndRemoveListObject();
+
 extern int NNSi_FndFreeFromDefaultHeap(void *block);
 
 void Ov000_DestroyObject(char *a, int *b)

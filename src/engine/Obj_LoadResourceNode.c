@@ -9,8 +9,8 @@ struct Node {
 };
 
 extern struct Node *NNSi_FndAllocFromDefaultExpHeap(int size);
-extern void NNS_G2dInitImageProxy(void *);
-extern void NNS_G2dInitImagePaletteProxy(void *);
+
+
 extern void MI_CpuFill8(void *dst, int val, u32 n);
 extern void SpriteRes_Load(void *a, void *b, struct Node *node);
 

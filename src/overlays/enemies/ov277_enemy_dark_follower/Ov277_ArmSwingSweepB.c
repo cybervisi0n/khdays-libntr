@@ -43,7 +43,7 @@ struct SwingEvent {
     int nKey;               /* +0x0c */
 };
 
-extern int NNS_G3dGetResultMtx(void *anim, Mtx43 *out, int a, int key);
+
 
 
 extern int Ov107_CollectEntitiesTouchingDisc(struct Owner *owner, struct BoxQuery *query, int *out);

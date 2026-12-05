@@ -1,6 +1,6 @@
 /* Ov025_NthZeroCountNode -- return the param_2'th node in the list at obj+0x18 counting only the
  * zero-count ones (+0x10 == 0), or 0 if there are fewer than that. */
-extern int NNS_FndGetNextListObject(void *list, int obj);
+
 
 int Ov025_NthZeroCountNode(int param_1, int param_2) {
     int idx = 0;

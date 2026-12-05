@@ -193,12 +193,12 @@ extern int Session_IsActive(void);                                              
 extern void func_ov022_02096964(struct Actor *pActor);                          /* ClearVec3At_2bc4: the wall hold */
 extern void Ov022_LoadMissionRecord(struct Actor *pActor);                          /* Ov022_LoadMissionRecord */
 extern void BindAnimTrack(u16 *pAnimFlags, int nArg, u8 *pBind, int nZero);     /* BindAnimTrack */
-extern void NNS_G3dMdlSetMdlPolygonIDAll(void *pList, int nArg);                               /* ForEachElement */
+                               /* ForEachElement */
 extern void EventRecord_Init(u8 *pMark, const VecFx32 *pVec, void *pArg, int nZero);   /* EventRecord_Init */
 extern void Widget_SetTagWord(u16 *pAnimFlags, int nTag);                           /* Widget_SetTagWord */
 extern void SceneNode_SetFlag40(u16 *pAnimFlags, int bSet);                           /* SceneNode_SetFlag40 */
 extern void *NNSi_FndAllocFromDefaultExpHeap(u32 nSize);
-extern void NNS_G3dRenderObjSetInitFunc(u32 *pRenderObj, void (*pfn)(void));                   /* sets the object's +0x28 callback */
+                   /* sets the object's +0x28 callback */
 extern void Ov022_ResetActionBlockFromTable(struct Actor *pActor);                          /* Ov022_ResetActionBlockFromTable */
 extern void Ov022_ResetByte8AndSetField4(u8 *pAnimReq, struct Actor *pActor);            /* Ov022_ResetByte8AndSetField4 */
 extern void func_ov022_020b1be8(u8 *pHdr, int nId);                              /* InitNodeHeader */

@@ -35,9 +35,9 @@ extern u32   Ov025_Res_GetEntryOffset(void *pList, int nRow);                /* 
 extern void *Archive_LoadFile(u32 nArchiveId, int nHeap);                  /* Archive_LoadFile */
 extern void  Obj_RelocateSections(void *pFile, int bEnableDispatch);           /* Obj_RelocateSections */
 extern int   Archive_GetMember(void *pFile, int nMember, int nSub);         /* Archive_GetMember */
-extern int   NNS_G2dGetUnpackedPaletteData(int hMember, Ov008PaletteBlock **ppBlock);   /* GetResourceSubBlock_PLTT */
+   /* GetResourceSubBlock_PLTT */
 extern int   GetResourceSubBlock_CHAR(int hMember, Ov008CharacterBlock **ppBlock); /* GetResourceSubBlock_CHAR */
-extern int   NNS_G2dGetUnpackedScreenData(int hMember, Ov008ScreenBlock **ppBlock);    /* findResourceNRCS */
+    /* findResourceNRCS */
 extern void  GXS_LoadBGPltt(const void *pSrc, u32 nOffset, u32 nSize);
 extern void  GXS_LoadBG1Char(const void *pSrc, u32 nOffset, u32 nSize);
 extern void  GXS_LoadBG1Scr(const void *pSrc, u32 nOffset, u32 nSize);

@@ -23,8 +23,8 @@ extern void  SetMasterBrightnessSub(int);
 
 
 
-extern void  NNS_GfdInitFrmTexVramManager(int, int);
-extern void  NNS_GfdInitFrmPlttVramManager(int, int);
+
+
 
 extern void  GXS_SetGraphicsMode(int);
 extern void  RegisterSeqAndInit(void *, u32, int, int);

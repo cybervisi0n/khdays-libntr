@@ -2,7 +2,7 @@
  * mode of the model parts (all shown except one hidden). */
 
 extern int Anim_SetFrameWrapped(int, int, int);
-extern int NNS_G3dMdlSetMdlCullMode(int, int, int);
+
 
 void Ov053_enterState5ConfigAnims(int a, int *this) {
     int i;

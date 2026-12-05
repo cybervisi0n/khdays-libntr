@@ -24,8 +24,8 @@ extern void *Ov107_GetActorManager(void);
 extern void ScaleVec3Fx12(int factor, VecFx32 *src, VecFx32 *dst);
 
 extern void MTX_Identity33_(Mtx33 *m);
-extern void NNS_G3dGlbFlush(void);
-extern void NNS_G3dDraw(unsigned int *p);
+
+
 
 extern Xform394 NNS_G3dGlb;
 extern VecFx32 data_0204744c;

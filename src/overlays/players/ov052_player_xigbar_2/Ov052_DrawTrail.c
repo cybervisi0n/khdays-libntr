@@ -17,7 +17,7 @@ typedef struct {
     signed char head;
 } Trail;
 
-extern void NNS_G3dGetCurrentMtx(MtxFx43 *m, MtxFx33 *n);
+
 
 extern char *data_ov052_020b80c0;
 

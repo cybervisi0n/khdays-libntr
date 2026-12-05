@@ -2,7 +2,7 @@
  * embedded list (link offset 0x4c), load the default config table, cache count (+0xc) and
  * acquire resource 0xe (+0x14), then run the sub-init with the two config words. */
 extern void MI_CpuFill8(void *dst, int val, int size);
-extern void NNS_FndInitList(int list, int offset);
+
 extern void Ov025_InitResourceRecord(int a, void *b);
 extern int Archive_LoadFile(int a, int b);
 extern void Ov025_QueryFieldBySelector(int a, int b, int c);

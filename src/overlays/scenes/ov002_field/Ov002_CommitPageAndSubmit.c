@@ -12,7 +12,7 @@ extern unsigned char data_0204c240;
 
 extern void *Ov002_Field_GetBlock194(void);
 extern void Ov002_DestroyOwnedEntry(void *page, int a);
-extern int NNS_G2dGetUnpackedPaletteData(int block, void *out);
+
 extern void Ov002_EnqueueAndRecordCommand(int a, int b, int c, int d, int e);
 extern int *Ov002_GetMissionProgress(void);
 extern int Ov002_GetPanelField0058(void);

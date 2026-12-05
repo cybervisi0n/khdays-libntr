@@ -3,8 +3,8 @@
 
 #include "game/engine.h"
 
-extern int NNS_FndRemoveListObject();
-extern int NNS_FndGetNextListObject();
+
+
 extern int NNSi_FndFreeFromDefaultHeap();
 
 void Ov009_ReleaseHandleGridAndList(int unused, int **a, int *b) {

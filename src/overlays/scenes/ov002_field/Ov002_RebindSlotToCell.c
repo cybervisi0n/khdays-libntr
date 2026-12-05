@@ -18,7 +18,7 @@
 #include "nitro/types.h"
 #include "game/engine.h"
 
-extern int NNS_G3dGetTex(void *pRes);
+
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);
 
 static inline void *Ov002_GetSection(int nSec, int nCountOff, int nTableOff, u32 nIndex) {

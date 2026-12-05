@@ -68,7 +68,7 @@ typedef struct Ov008MenuContext {
 extern void  Ov025_ClearTrackedGridCells(Ov008MenuContext *pCtx);                /* Ov008_ClearTrackedGridCells */
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int nSize);                 /* AllocDefault */
 extern void  MI_CpuFill8(void *pDst, int nValue, unsigned int nSize);
-extern void  NNS_FndAppendListObject(void *pList, void *pObject);
+
 extern Ov008TextureEntry *Ov025_FindEntryBy1BasedTag(Ov008MenuContext *pCtx, unsigned int nTag); /* Ov008_FindEntryBy1BasedTag */
 extern void  Ov025_ResolveTextureParams(int *pTexture, int *pParams);           /* Ov008_GetTextureParams */
 

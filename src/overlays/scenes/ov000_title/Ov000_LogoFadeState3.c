@@ -16,7 +16,7 @@ extern void *NNSi_FndGetCurrentRootHeap(void);
 extern void  Ov000_FadeStateHookNoOp(void);
 extern void *Archive_LoadFile(unsigned int addr, int mode);
 extern void  GetResourceSubBlock_CHAR2(void *handle, void **out);
-extern void  DC_FlushRange(void *addr, int len);
+
 extern void  GX_LoadBG1Char(void *src, int offset, int size);
 extern void  NNSi_FndFreeFromDefaultHeap(void *handle);
 extern void  Ov000_HandoffState(void);

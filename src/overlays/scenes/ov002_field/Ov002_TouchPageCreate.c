@@ -34,7 +34,7 @@ extern int data_ov002_0207eeb0;
 
 extern Ov002SlotContext *NNSi_FndGetCurrentRootHeap(void);
 extern void MI_CpuFill8(void *pDest, u8 nValue, u32 nSize);
-extern void NNS_FndInitList(void *pList, u16 nOffset);
+
 extern void Ov002_QueuePageCue(int nId, int nX, int nY, int nWidth, int nHeight,
                                 int nHeldId, void *pHandler);
 extern int InstantiateClass(int *pResource, int nArg);

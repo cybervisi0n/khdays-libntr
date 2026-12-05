@@ -40,7 +40,7 @@ extern void *NNS_G3dGetAnmByIdx(void *anmSet, int idx);                         
 extern void *NNSi_FndGetAllocatorForDefaultHeap(int idx);
 extern void *NNS_G3dAllocAnmObj(void *allocator, void *anm, void *resMdl);       /* NNS_G3dAllocAnmObj */
 extern void *NNS_G3dGetTex(void *file);                                     /* NNS_G3dGetTex */
-extern void NNS_G3dAnmObjInit(void *anmObj, void *anm, void *resMdl, void *tex); /* NNS_G3dAnmObjInit */
+ /* NNS_G3dAnmObjInit */
 
 void ModelAnimSet_Bind(ModelAnimSet *set, ModelInst *inst, void *file, int texSrc)
 {

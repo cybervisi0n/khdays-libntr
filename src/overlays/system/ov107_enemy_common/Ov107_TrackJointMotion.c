@@ -7,7 +7,7 @@
 typedef struct { fx32 rot[9]; VecFx32 pos; } MtxFx43;
 
 extern void Obj_RenderModel(void *self, int region);
-extern int NNS_G3dGetResultMtx(void *pRenderObj, MtxFx43 *pos, void *nrm, u32 nodeID);
+
 
 
 extern void ScaleVec3Fx12(int factor, VecFx32 *src, VecFx32 *dst);

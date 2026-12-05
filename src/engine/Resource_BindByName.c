@@ -1,7 +1,7 @@
 #pragma thumb on
 extern void MI_CpuFill8(void *dest, int val, int size);
 extern int Archive_LoadFile(char *name, int kind);
-extern void NNS_G2dFontInitUTF16(int *a, int *b);
+
 /* Zero a 0xc-byte handle, bind the Archive_LoadFile(name,0xe) resource at handle[2],
  * then run NNS_G2dFontInitUTF16 on it. */
 void Resource_BindByName(void *pHandle, void *pName) {

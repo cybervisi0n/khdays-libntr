@@ -27,7 +27,7 @@ typedef struct {
 extern void *Ov002_Hud_GetBlock24(void);
 extern void TileSurface_Init4bpp(TileSurface *surface, TileSurfaceCfg *cfg);
 extern void Ov002_DrawPanelRowText(TileSurface *surfaces);
-extern void DC_FlushRange(void *addr, int len);
+
 extern void GX_LoadBG1Char(void *src, int offset, int len);
 extern void FreeAllListNodeSubBuffers(TileSurface *surface);
 extern TileSurfaceCfg data_ov002_0207ea14[];

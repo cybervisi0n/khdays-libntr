@@ -1,5 +1,5 @@
 extern void *Ov302_CreateEncounterRecord(int rec, void *sub);
-extern void NNS_FndAppendListObject(void *list, void *obj);
+
 
 /* Scan the count-prefixed candidate array `param_2` for the best entry whose
  * level window brackets `param_3` (or that starts above it), preferring the

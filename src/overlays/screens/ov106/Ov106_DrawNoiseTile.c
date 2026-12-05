@@ -24,8 +24,8 @@ typedef struct Ov023NoiseState {
     u32  nPlttBase;           /* 0x78 */
 } Ov023NoiseState;
 
-extern void NNS_G3dGlbSetBaseTrans(const VecFx32 *pTrans);                  /* NNS_G3dGlbSetBaseTrans */
-extern void NNS_G3dGlbFlushP(void);                                    /* NNS_G3dGlbFlushP */
+                  /* NNS_G3dGlbSetBaseTrans */
+                                    /* NNS_G3dGlbFlushP */
  /* GX_SendFifoWords */
 extern Ov023NoiseState *data_ov106_020b8b68;                        /* the noise overlay state */
 extern u8   data_0204be04;                                          /* the published active screen */

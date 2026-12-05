@@ -80,7 +80,7 @@ typedef struct GameState {
 
 extern GameState *gGameState;
 extern int   Ov008_GetContext(void);                                  /* Ov008_GetContext */
-extern void  NNS_FndInitList(void *pList, int nOffset);
+
 extern void  Ov008_GetPlayerSlotConfig(int *pSlot, void *pArg);                /* open the resource slot */
 extern int   Ov008_AcquireMsgDb(int nDb);                               /* Ov008_AcquireMsgDb */
 extern void  Ov008_InitMessageRecordCaches(Ov008MenuContext *pCtx);                /* Ov008_InitMessageRecordCaches */

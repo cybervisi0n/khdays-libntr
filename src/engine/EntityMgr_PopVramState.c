@@ -1,6 +1,6 @@
 
-extern void NNS_GfdSetFrmTexVramState(void *);
-extern void NNS_GfdSetFrmPlttVramState(void *);
+
+
 extern void SNDi_ProcessEntry(unsigned short);
 extern void SNDi_ProcessEntryAlt(unsigned short);
 

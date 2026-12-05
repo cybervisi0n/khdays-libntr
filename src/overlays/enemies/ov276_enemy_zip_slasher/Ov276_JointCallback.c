@@ -8,7 +8,7 @@
 
 struct MtxFx43 { int m[9]; VecFx32 t; };
 
-extern int NNS_G3dGetResultMtx(void *renderObj, struct MtxFx43 *out, void *b, int joint);
+
 extern void Srt_SetTranslation(void *transform, VecFx32 *pos);
 
 

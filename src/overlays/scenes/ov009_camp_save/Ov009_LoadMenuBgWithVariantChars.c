@@ -36,7 +36,7 @@ extern void *Archive_LoadFile(const void *handle, int heapId);
 
 extern u32   Ov009_PackHandleTag(int index);
 extern void  GetResourceSubBlock_CHAR2(void *resource, CharacterResourceBlock **block);
-extern void  DC_FlushRange(const void *address, u32 size);
+
 extern void  GX_LoadBG3Char(const void *source, u32 offset, u32 size);
 extern void  NNSi_FndFreeFromDefaultHeap(void *allocation);
 extern void  Ov009_LoadAndInitResourceSections(int tracker, const void *resource);

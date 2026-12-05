@@ -40,8 +40,6 @@ extern void *Stream_StartUncomp(LoadStream *stream, FSFile *file, int a, u32 *ou
 
 
 extern int func_02004484(void *state, void *src, int len);
-extern void DC_FlushAll(void);
-extern void DC_FlushRange(void *addr, u32 len);
 
 
 

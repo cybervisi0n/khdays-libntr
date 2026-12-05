@@ -1,6 +1,6 @@
 extern char *NNSi_FndGetCurrentRootHeap(void);
 extern void MI_CpuFill8(void *dst, int value, unsigned size);
-extern void NNS_FndInitList(void *list, int offset);
+
 extern void Ov002_LoadArchiveResource(int a);
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned size);
 extern void MIi_CpuCopyFast(const void *src, void *dst, unsigned size);

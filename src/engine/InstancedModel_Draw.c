@@ -31,12 +31,12 @@ typedef struct {
 
 extern void ScaleVec3Fx12(int factor, int *src, int *dst);
 extern void Mtx33_FromQuat(int *mtx, const Quat_0203c304 *q);
-extern void NNS_G3dGlbSetBaseTrans(const VecFx32 *target);
+
 extern void Gfx_ApplyBaseTransform(void);
-extern void NNS_G3dMdlSetMdlCullMode(int obj, unsigned int idx, unsigned int val);
-extern void NNS_G3dMdlSetMdlAlpha(int obj, unsigned int idx, unsigned int val);
-extern void NNS_G3dMdlSetMdlPolygonIDAll(unsigned char *ptr, int arg);
-extern void NNS_G3dDraw1Mat1Shp(void *model, unsigned int materialId, unsigned int shapeId, int sendMaterial);
+
+
+
+
 extern int data_02047458[3];
 extern int data_02047428[9];
 

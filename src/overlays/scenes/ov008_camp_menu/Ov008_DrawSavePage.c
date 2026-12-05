@@ -44,7 +44,7 @@ extern char      data_ov008_020903e0[];
 extern char      data_ov008_020903e8[];
 
 extern int   Obj_GetWord18(int a);
-extern void  NNS_FndInitList(NNSFndList *list, int off);
+
 extern void  Ov008_InitRecordContext(IterSelf *self, int a);
 extern void  Ov008_BuildMenuGrid(IterSelf *self, void *entries, NNSFndList *list, void *ids);
 extern void  Ov008_RebuildViewAndCountCells(IterSelf *self, void *entries, NNSFndList *list);
