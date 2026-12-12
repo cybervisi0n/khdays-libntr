@@ -22,7 +22,7 @@
 
 #include "game/engine.h"
 
-extern void MI_CpuFill8(void *dst, int data, unsigned int size);
+#include <nitro/mi/memory.h>
 
 int ObjNode_InitFromDesc(char *obj, int *desc)
 {

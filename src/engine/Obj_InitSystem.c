@@ -1,4 +1,4 @@
-extern void MI_CpuFill8(void *dst, int value, int size);
+#include <nitro/mi/memory.h>
 extern char gObjKeyBuckets[];
 extern char gObjSystem[];
 /* Clear the 0x100-byte scratch table and reset the three cursor words of its header. */

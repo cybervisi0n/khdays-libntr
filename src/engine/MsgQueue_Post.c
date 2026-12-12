@@ -19,10 +19,11 @@
  * as in the sibling MsgQueue_Contains.c.
  */
 
-static inline unsigned int Clz(unsigned int x) { asm { clz x, x } return x; }
+#include <nitro/mi/memory.h>
+
+static inline unsigned int Clz(unsigned int x) { return x == 0 ? 32 : (unsigned int)__builtin_clz(x); }
 
 extern char *gMsgQueue;
-extern void MI_CpuCopy8(const void *src, void *dst, unsigned int size);
 
 typedef struct {
     unsigned short handle;

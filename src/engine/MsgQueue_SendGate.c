@@ -19,7 +19,6 @@
 
 #include "game/engine.h"
 
-extern void MI_CpuCopy8(const void *src, void *dst, unsigned int n);
 
 typedef struct {
     unsigned short f0:1;

@@ -20,14 +20,17 @@
  */
 
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
+#include "nitro/fx/fx_mtx43.h"
 
 extern int  ArrayEntryPtrD0(int anchorIndex);
 extern void Transform_SetBasePos(int dst, void *src);
 extern void DispatchWithReentrantScratch(int dst, int cmd);
 
 
+/* MTX_MakeRotXY43 is an engine-internal function (src/engine/MTX_MakeRotXY43.c),
+ * not an SDK function -- kept as an extern rather than an SDK declaration. */
 extern void MTX_MakeRotXY43(int *dstMtx, unsigned angleX, unsigned angleY);
-extern void MTX_MultVec43(const void *v, const int *m, void *out);
 
 void Obj_PrepAltTransform(int param_1)
 {
@@ -38,7 +41,7 @@ void Obj_PrepAltTransform(int param_1)
     if (*(int *)(param_1 + 0xfc) != 0x40) {
         iVar1 = ArrayEntryPtrD0(*(int *)(param_1 + 0xfc) & 0xffff);
         tmp = *(VecFx32 *)(iVar1 + 0xa8);
-        VEC_Add(&tmp, (int *)(param_1 + 0x94), &tmp);
+        VEC_Add(&tmp, (VecFx32 *)(param_1 + 0x94), &tmp);
     } else {
         tmp = *(VecFx32 *)(param_1 + 0x94);
     }
@@ -47,11 +50,11 @@ void Obj_PrepAltTransform(int param_1)
     iVar1 = *(int *)(param_1 + 0xa0);
     if (iVar1 != 0 || *(int *)(param_1 + 0xa4) != 0 || *(int *)(param_1 + 0xdc) != 0) {
         iVar2 = -*(int *)(param_1 + 0xa4);
-        VEC_Subtract((int *)(param_1 + 0x6c), (int *)(param_1 + 0x60), (int *)(param_1 + 0x6c));
+        VEC_Subtract((VecFx32 *)(param_1 + 0x6c), (VecFx32 *)(param_1 + 0x60), (VecFx32 *)(param_1 + 0x6c));
         *(int *)(param_1 + 0x74) = *(int *)(param_1 + 0x74) + *(int *)(param_1 + 0xdc);
         MTX_MakeRotXY43(aiStack_50, iVar2 & 0xffff, -iVar1 & 0xffff);
-        MTX_MultVec43((int *)(param_1 + 0x6c), aiStack_50, (int *)(param_1 + 0x6c));
-        VEC_Add((int *)(param_1 + 0x6c), (int *)(param_1 + 0x60), (int *)(param_1 + 0x6c));
+        MTX_MultVec43((VecFx32 *)(param_1 + 0x6c), (MtxFx43 *)aiStack_50, (VecFx32 *)(param_1 + 0x6c));
+        VEC_Add((VecFx32 *)(param_1 + 0x6c), (VecFx32 *)(param_1 + 0x60), (VecFx32 *)(param_1 + 0x6c));
     }
     *(int *)(param_1 + 0x5c) = 0x006a4000;
     *(int *)(param_1 + 0x58) = 0x0000019a;

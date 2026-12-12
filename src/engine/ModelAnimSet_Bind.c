@@ -13,6 +13,11 @@
  * it, measured) mwcc copies the value to r1 for the halfword store, 4 bytes more. */
 
 #include "nitro/types.h"
+#include <nitro/mi/memory.h>
+#include <nnsys/g3d/mem.h>
+#include <nnsys/g3d/kernel.h>
+#include <nnsys/g3d/binres/res_struct_accessor.h>
+#include <nnsys/g3d/binres/res_struct_accessor_anm.h>
 
 typedef struct ModelResList {
     char pad00[0xc];
@@ -35,12 +40,7 @@ typedef struct ModelAnimSet {
 extern void *Archive_GetMember(void *file, int nMember, int nSub);
 extern int NitroFile_GetSection0Byte9(void *anmSet);
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
-extern void MI_CpuFill8(void *dest, int data, unsigned int size);
-extern void *NNS_G3dGetAnmByIdx(void *anmSet, int idx);                          /* NNS_G3dGetAnmByIdx */
 extern void *NNSi_FndGetAllocatorForDefaultHeap(int idx);
-extern void *NNS_G3dAllocAnmObj(void *allocator, void *anm, void *resMdl);       /* NNS_G3dAllocAnmObj */
-extern void *NNS_G3dGetTex(void *file);                                     /* NNS_G3dGetTex */
- /* NNS_G3dAnmObjInit */
 
 void ModelAnimSet_Bind(ModelAnimSet *set, ModelInst *inst, void *file, int texSrc)
 {

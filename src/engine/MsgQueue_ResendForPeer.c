@@ -18,7 +18,7 @@
 
 #include "game/engine.h"
 
-static inline unsigned int Clz(unsigned int x) { asm { clz x, x } return x; }
+static inline unsigned int Clz(unsigned int x) { return x == 0 ? 32 : (unsigned int)__builtin_clz(x); }
 
 extern int *gMsgQueue;
 

@@ -6,12 +6,13 @@
 extern int Archive_GetMember(int a, int b, int c);
 
 extern void ExpHeap_ResizeBlock(int a, int b, int c, int d);
+#include <nnsys/g3d/binres/res_struct_accessor.h>
 
 void ModelArchive_DropTextureImage(int archive, int heap, int arg3) {
     int entry = Archive_GetMember(archive, 7, 0);
     int base;
     if (entry == 0) return;
-    base = NNS_G3dGetTex(entry);
+    base = (int)NNS_G3dGetTex((const NNSG3dResFileHeader *)entry);
     if (base == 0) return;
     ExpHeap_ResizeBlock(heap, archive, base + *(int *)(base + 0x14) - archive, arg3);
 }

@@ -98,7 +98,7 @@ extern struct SceneState data_020442a0;
 #define LID_CLOSED ((ARM7_KEYS & 0x8000) >> 15)
 #define REG_0540   (*(volatile unsigned int   *)0x04000540)
 
-int main(void) {
+void NitroMain(void) {
     OSOwnerInfo owner;
     unsigned int  frameTarget;
 

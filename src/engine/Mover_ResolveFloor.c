@@ -18,6 +18,7 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include <nitro/fx/fx_vec.h>
 
 typedef struct CollCastParams {
     VecFx32 *origin;                    /* +0x00 */
@@ -97,13 +98,6 @@ extern int GetFrameRateMode(void);         /* 0: 30 fps, 1: 20 fps, 2: 60 fps */
 extern void ScaleVec3Fx12(fx32 scale, const VecFx32 *v, VecFx32 *out);  /* scale a vector */
 
 static inline fx32 MulRound(fx32 a, fx32 b) { return (fx32)(((s64)a * b + 0x800) >> 12); }
-
-static inline void VEC_Set(VecFx32 *vec, fx32 x, fx32 y, fx32 z)
-{
-    vec->x = x;
-    vec->y = y;
-    vec->z = z;
-}
 
 int Mover_ResolveFloor(VecFx32 *pos, Mover *mover, fx32 *fall)
 {

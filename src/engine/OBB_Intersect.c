@@ -4,6 +4,7 @@
  * three half extents. Returns 1 when no axis separates the boxes. */
 
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
 
 typedef struct Box {
     VecFx32 center;                     /* +0x00 */
@@ -16,7 +17,7 @@ typedef struct Box {
 
 #define BOX_CUTOFF 0xffff
 
-static inline fx32 FX_Mul(fx32 v1, fx32 v2)
+static inline fx32 FX_Mul_0203cf0c(fx32 v1, fx32 v2)
 {
     return (fx32)(((fx64)v1 * v2 + 0x800) >> 12);
 }
@@ -55,7 +56,7 @@ int OBB_Intersect(const Box *box0, const Box *box1)
     }
     AD[0] = VEC_DotProduct(&A[0], &D);
     fR = FX_Abs(AD[0]);
-    fR1 = FX_Mul(EB[0], absC[0][0]) + FX_Mul(EB[1], absC[0][1]) + FX_Mul(EB[2], absC[0][2]);
+    fR1 = FX_Mul_0203cf0c(EB[0], absC[0][0]) + FX_Mul_0203cf0c(EB[1], absC[0][1]) + FX_Mul_0203cf0c(EB[2], absC[0][2]);
     fR01 = EA[0] + fR1;
     if (fR > fR01) {
         return 0;
@@ -71,7 +72,7 @@ int OBB_Intersect(const Box *box0, const Box *box1)
     }
     AD[1] = VEC_DotProduct(&A[1], &D);
     fR = FX_Abs(AD[1]);
-    fR1 = FX_Mul(EB[0], absC[1][0]) + FX_Mul(EB[1], absC[1][1]) + FX_Mul(EB[2], absC[1][2]);
+    fR1 = FX_Mul_0203cf0c(EB[0], absC[1][0]) + FX_Mul_0203cf0c(EB[1], absC[1][1]) + FX_Mul_0203cf0c(EB[2], absC[1][2]);
     fR01 = EA[1] + fR1;
     if (fR > fR01) {
         return 0;
@@ -87,7 +88,7 @@ int OBB_Intersect(const Box *box0, const Box *box1)
     }
     AD[2] = VEC_DotProduct(&A[2], &D);
     fR = FX_Abs(AD[2]);
-    fR1 = FX_Mul(EB[0], absC[2][0]) + FX_Mul(EB[1], absC[2][1]) + FX_Mul(EB[2], absC[2][2]);
+    fR1 = FX_Mul_0203cf0c(EB[0], absC[2][0]) + FX_Mul_0203cf0c(EB[1], absC[2][1]) + FX_Mul_0203cf0c(EB[2], absC[2][2]);
     fR01 = EA[2] + fR1;
     if (fR > fR01) {
         return 0;
@@ -95,7 +96,7 @@ int OBB_Intersect(const Box *box0, const Box *box1)
 
     /* axis B0 */
     fR = FX_Abs(VEC_DotProduct(&B[0], &D));
-    fR0 = FX_Mul(EA[0], absC[0][0]) + FX_Mul(EA[1], absC[1][0]) + FX_Mul(EA[2], absC[2][0]);
+    fR0 = FX_Mul_0203cf0c(EA[0], absC[0][0]) + FX_Mul_0203cf0c(EA[1], absC[1][0]) + FX_Mul_0203cf0c(EA[2], absC[2][0]);
     fR01 = fR0 + EB[0];
     if (fR > fR01) {
         return 0;
@@ -103,7 +104,7 @@ int OBB_Intersect(const Box *box0, const Box *box1)
 
     /* axis B1 */
     fR = FX_Abs(VEC_DotProduct(&B[1], &D));
-    fR0 = FX_Mul(EA[0], absC[0][1]) + FX_Mul(EA[1], absC[1][1]) + FX_Mul(EA[2], absC[2][1]);
+    fR0 = FX_Mul_0203cf0c(EA[0], absC[0][1]) + FX_Mul_0203cf0c(EA[1], absC[1][1]) + FX_Mul_0203cf0c(EA[2], absC[2][1]);
     fR01 = fR0 + EB[1];
     if (fR > fR01) {
         return 0;
@@ -111,7 +112,7 @@ int OBB_Intersect(const Box *box0, const Box *box1)
 
     /* axis B2 */
     fR = FX_Abs(VEC_DotProduct(&B[2], &D));
-    fR0 = FX_Mul(EA[0], absC[0][2]) + FX_Mul(EA[1], absC[1][2]) + FX_Mul(EA[2], absC[2][2]);
+    fR0 = FX_Mul_0203cf0c(EA[0], absC[0][2]) + FX_Mul_0203cf0c(EA[1], absC[1][2]) + FX_Mul_0203cf0c(EA[2], absC[2][2]);
     fR01 = fR0 + EB[2];
     if (fR > fR01) {
         return 0;
@@ -123,81 +124,81 @@ int OBB_Intersect(const Box *box0, const Box *box1)
     }
 
     /* axis A0 x B0 */
-    fR = FX_Abs(FX_Mul(AD[2], C[1][0]) - FX_Mul(AD[1], C[2][0]));
-    fR0 = FX_Mul(EA[1], absC[2][0]) + FX_Mul(EA[2], absC[1][0]);
-    fR1 = FX_Mul(EB[1], absC[0][2]) + FX_Mul(EB[2], absC[0][1]);
+    fR = FX_Abs(FX_Mul_0203cf0c(AD[2], C[1][0]) - FX_Mul_0203cf0c(AD[1], C[2][0]));
+    fR0 = FX_Mul_0203cf0c(EA[1], absC[2][0]) + FX_Mul_0203cf0c(EA[2], absC[1][0]);
+    fR1 = FX_Mul_0203cf0c(EB[1], absC[0][2]) + FX_Mul_0203cf0c(EB[2], absC[0][1]);
     fR01 = fR0 + fR1;
     if (fR > fR01) {
         return 0;
     }
 
     /* axis A0 x B1 */
-    fR = FX_Abs(FX_Mul(AD[2], C[1][1]) - FX_Mul(AD[1], C[2][1]));
-    fR0 = FX_Mul(EA[1], absC[2][1]) + FX_Mul(EA[2], absC[1][1]);
-    fR1 = FX_Mul(EB[0], absC[0][2]) + FX_Mul(EB[2], absC[0][0]);
+    fR = FX_Abs(FX_Mul_0203cf0c(AD[2], C[1][1]) - FX_Mul_0203cf0c(AD[1], C[2][1]));
+    fR0 = FX_Mul_0203cf0c(EA[1], absC[2][1]) + FX_Mul_0203cf0c(EA[2], absC[1][1]);
+    fR1 = FX_Mul_0203cf0c(EB[0], absC[0][2]) + FX_Mul_0203cf0c(EB[2], absC[0][0]);
     fR01 = fR0 + fR1;
     if (fR > fR01) {
         return 0;
     }
 
     /* axis A0 x B2 */
-    fR = FX_Abs(FX_Mul(AD[2], C[1][2]) - FX_Mul(AD[1], C[2][2]));
-    fR0 = FX_Mul(EA[1], absC[2][2]) + FX_Mul(EA[2], absC[1][2]);
-    fR1 = FX_Mul(EB[0], absC[0][1]) + FX_Mul(EB[1], absC[0][0]);
+    fR = FX_Abs(FX_Mul_0203cf0c(AD[2], C[1][2]) - FX_Mul_0203cf0c(AD[1], C[2][2]));
+    fR0 = FX_Mul_0203cf0c(EA[1], absC[2][2]) + FX_Mul_0203cf0c(EA[2], absC[1][2]);
+    fR1 = FX_Mul_0203cf0c(EB[0], absC[0][1]) + FX_Mul_0203cf0c(EB[1], absC[0][0]);
     fR01 = fR0 + fR1;
     if (fR > fR01) {
         return 0;
     }
 
     /* axis A1 x B0 */
-    fR = FX_Abs(FX_Mul(AD[0], C[2][0]) - FX_Mul(AD[2], C[0][0]));
-    fR0 = FX_Mul(EA[0], absC[2][0]) + FX_Mul(EA[2], absC[0][0]);
-    fR1 = FX_Mul(EB[1], absC[1][2]) + FX_Mul(EB[2], absC[1][1]);
+    fR = FX_Abs(FX_Mul_0203cf0c(AD[0], C[2][0]) - FX_Mul_0203cf0c(AD[2], C[0][0]));
+    fR0 = FX_Mul_0203cf0c(EA[0], absC[2][0]) + FX_Mul_0203cf0c(EA[2], absC[0][0]);
+    fR1 = FX_Mul_0203cf0c(EB[1], absC[1][2]) + FX_Mul_0203cf0c(EB[2], absC[1][1]);
     fR01 = fR0 + fR1;
     if (fR > fR01) {
         return 0;
     }
 
     /* axis A1 x B1 */
-    fR = FX_Abs(FX_Mul(AD[0], C[2][1]) - FX_Mul(AD[2], C[0][1]));
-    fR0 = FX_Mul(EA[0], absC[2][1]) + FX_Mul(EA[2], absC[0][1]);
-    fR1 = FX_Mul(EB[0], absC[1][2]) + FX_Mul(EB[2], absC[1][0]);
+    fR = FX_Abs(FX_Mul_0203cf0c(AD[0], C[2][1]) - FX_Mul_0203cf0c(AD[2], C[0][1]));
+    fR0 = FX_Mul_0203cf0c(EA[0], absC[2][1]) + FX_Mul_0203cf0c(EA[2], absC[0][1]);
+    fR1 = FX_Mul_0203cf0c(EB[0], absC[1][2]) + FX_Mul_0203cf0c(EB[2], absC[1][0]);
     fR01 = fR0 + fR1;
     if (fR > fR01) {
         return 0;
     }
 
     /* axis A1 x B2 */
-    fR = FX_Abs(FX_Mul(AD[0], C[2][2]) - FX_Mul(AD[2], C[0][2]));
-    fR0 = FX_Mul(EA[0], absC[2][2]) + FX_Mul(EA[2], absC[0][2]);
-    fR1 = FX_Mul(EB[0], absC[1][1]) + FX_Mul(EB[1], absC[1][0]);
+    fR = FX_Abs(FX_Mul_0203cf0c(AD[0], C[2][2]) - FX_Mul_0203cf0c(AD[2], C[0][2]));
+    fR0 = FX_Mul_0203cf0c(EA[0], absC[2][2]) + FX_Mul_0203cf0c(EA[2], absC[0][2]);
+    fR1 = FX_Mul_0203cf0c(EB[0], absC[1][1]) + FX_Mul_0203cf0c(EB[1], absC[1][0]);
     fR01 = fR0 + fR1;
     if (fR > fR01) {
         return 0;
     }
 
     /* axis A2 x B0 */
-    fR = FX_Abs(FX_Mul(AD[1], C[0][0]) - FX_Mul(AD[0], C[1][0]));
-    fR0 = FX_Mul(EA[0], absC[1][0]) + FX_Mul(EA[1], absC[0][0]);
-    fR1 = FX_Mul(EB[1], absC[2][2]) + FX_Mul(EB[2], absC[2][1]);
+    fR = FX_Abs(FX_Mul_0203cf0c(AD[1], C[0][0]) - FX_Mul_0203cf0c(AD[0], C[1][0]));
+    fR0 = FX_Mul_0203cf0c(EA[0], absC[1][0]) + FX_Mul_0203cf0c(EA[1], absC[0][0]);
+    fR1 = FX_Mul_0203cf0c(EB[1], absC[2][2]) + FX_Mul_0203cf0c(EB[2], absC[2][1]);
     fR01 = fR0 + fR1;
     if (fR > fR01) {
         return 0;
     }
 
     /* axis A2 x B1 */
-    fR = FX_Abs(FX_Mul(AD[1], C[0][1]) - FX_Mul(AD[0], C[1][1]));
-    fR0 = FX_Mul(EA[0], absC[1][1]) + FX_Mul(EA[1], absC[0][1]);
-    fR1 = FX_Mul(EB[0], absC[2][2]) + FX_Mul(EB[2], absC[2][0]);
+    fR = FX_Abs(FX_Mul_0203cf0c(AD[1], C[0][1]) - FX_Mul_0203cf0c(AD[0], C[1][1]));
+    fR0 = FX_Mul_0203cf0c(EA[0], absC[1][1]) + FX_Mul_0203cf0c(EA[1], absC[0][1]);
+    fR1 = FX_Mul_0203cf0c(EB[0], absC[2][2]) + FX_Mul_0203cf0c(EB[2], absC[2][0]);
     fR01 = fR0 + fR1;
     if (fR > fR01) {
         return 0;
     }
 
     /* axis A2 x B2 */
-    fR = FX_Abs(FX_Mul(AD[1], C[0][2]) - FX_Mul(AD[0], C[1][2]));
-    fR0 = FX_Mul(EA[0], absC[1][2]) + FX_Mul(EA[1], absC[0][2]);
-    fR1 = FX_Mul(EB[0], absC[2][1]) + FX_Mul(EB[1], absC[2][0]);
+    fR = FX_Abs(FX_Mul_0203cf0c(AD[1], C[0][2]) - FX_Mul_0203cf0c(AD[0], C[1][2]));
+    fR0 = FX_Mul_0203cf0c(EA[0], absC[1][2]) + FX_Mul_0203cf0c(EA[1], absC[0][2]);
+    fR1 = FX_Mul_0203cf0c(EB[0], absC[2][1]) + FX_Mul_0203cf0c(EB[1], absC[2][0]);
     fR01 = fR0 + fR1;
     if (fR > fR01) {
         return 0;

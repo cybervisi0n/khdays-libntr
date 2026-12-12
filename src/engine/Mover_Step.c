@@ -13,6 +13,7 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include <nitro/fx/fx_vec.h>
 
 typedef struct MoverOwner {
     char pad00[0xa8];
@@ -42,7 +43,6 @@ extern const VecFx32 data_02041dc8;     /* {0, 0, 0} */
 
 extern int GetFrameRateMode(void);         /* 0: 30 fps, 1: 20 fps, 2: 60 fps */
 
-      /* VEC_Normalize, returns length */
 extern void ScaleVec3Fx12(fx32 scale, const VecFx32 *v, VecFx32 *out);  /* scale a vector */
 
 extern void Actor_ResolveMove(VecFx32 *from, VecFx32 *disp, Mover *mover);
@@ -77,7 +77,8 @@ int Mover_Step(Mover *mover, VecFx32 *pos, int collide)
         a = zero;
         limit = 0x200;
         if (VEC_Mag(&mover->push) != 0) {
-            fx32 len = VEC_Normalize(&mover->push, &dir);
+            fx32 len = VEC_Mag(&mover->push);
+            VEC_Normalize(&mover->push, &dir);
 
             if (!(mover->flags & 0x200)) {
                 limit = len;
@@ -101,7 +102,8 @@ int Mover_Step(Mover *mover, VecFx32 *pos, int collide)
         fx32 len;
 
         b = zero;
-        len = VEC_Normalize(&mover->walk, &dir2);
+        len = VEC_Mag(&mover->walk);
+        VEC_Normalize(&mover->walk, &dir2);
         if (len > 0x200) {
             ScaleVec3Fx12(0x200, &dir2, &b);
             ScaleVec3Fx12(len - 0x200, &dir2, &mover->walk);

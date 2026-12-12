@@ -7,12 +7,14 @@
  * even number, plus another count * 8 bytes when the flag is set. A buffer of that
  * size plus the 16-byte header is taken from the default expanding heap, the header
  * is copied into it, word 1 is replaced by the caller's mode, word 2 takes the file's
- * start offset and word 3 is rebased onto the file's image base, and the record
+ * archive pointer and word 3 is rebased onto the file's image base, and the record
  * table is read in directly behind the header. The file is closed and the buffer
  * returned; the caller owns it.
  */
 
 #include "nitro/types.h"
+#include "nitro/fs/file.h"
+#include "stubs.h"
 
 typedef struct {
     u32 word[4];
@@ -23,21 +25,18 @@ extern void FSi_WaitForCardThread(void);
 extern char *Msg_BuildLangPath(char *name);
 
 
-extern void *NNS_FndAllocFromDefaultExpHeapEx(u32 size, int align);
-
-
 void *Msg_OpenContainerAndReadHeader(const char *name, int mode)
 {
-    u32 file[0x12];          /* FSFile: [2] = start offset, [9] = image base */
+    FSFile file;
     FileHeader header;
     u16 count;
     u32 size;
     u32 *buf;
 
-    FS_InitFile(file);
+    FS_InitFile(&file);
     FSi_WaitForCardThread();
-    FS_OpenFile(file, Msg_BuildLangPath((char *)name));
-    FS_ReadFile(file, &header, 0x10);
+    FS_OpenFile(&file, Msg_BuildLangPath((char *)name));
+    FS_ReadFile(&file, &header, 0x10);
 
     {
         u16 countAndFlags = *(u16 *)((char *)&header + 2);
@@ -54,9 +53,9 @@ void *Msg_OpenContainerAndReadHeader(const char *name, int mode)
     buf = (u32 *)NNS_FndAllocFromDefaultExpHeapEx((u16)(size + 0x10), 4);
     *(FileHeader *)buf = header;
     buf[1] = mode;
-    buf[2] = file[2];
-    buf[3] = buf[3] + file[9];
-    FS_ReadFile(file, buf + 4, size);
-    FS_CloseFile(file);
+    buf[2] = (int)FS_GetAttachedArchive(&file);
+    buf[3] = buf[3] + FS_GetFileImageTop(&file);
+    FS_ReadFile(&file, buf + 4, size);
+    FS_CloseFile(&file);
     return buf;
 }

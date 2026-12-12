@@ -2,11 +2,13 @@
  */
 
 #include "nitro/types.h"
+#include "nitro/gx/gx_load.h"
 
 
 
 extern void GXS_LoadOAM(const void *src, u32 offset, u32 size);
 extern void GFXi_EnqueueCommand(u32 engine, u32 zero, void *oam, u32 size);
+extern void DC_FlushRange(const void *startAddr, u32 nBytes);
 
 struct OamCtrl {
     char pad0[0x608];

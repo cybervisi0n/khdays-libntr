@@ -6,7 +6,10 @@
 
 extern void *Archive_LoadFile();
 
-void *AllocAndRegisterOrFree(int this_, int arg1, int arg2) {
+/* NOTE: NNSi_FndFreeFromDefaultHeap not found in libntrsystem headers; kept as extern. */
+extern void NNSi_FndFreeFromDefaultHeap();
+
+void *AllocAndRegisterOrFree(NNSG2dScreenData ** this_, int arg1, int arg2) {
     void *r = Archive_LoadFile(arg1, arg2);
     if (r == 0) goto ret0;
     if (NNS_G2dGetUnpackedScreenData(r, this_) != 0) return r;

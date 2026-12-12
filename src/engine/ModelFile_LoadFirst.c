@@ -5,28 +5,10 @@
 
 #include "nitro/types.h"
 #include "game/engine.h"
-
-typedef struct {
-    u8 revision;
-    u8 numEntry;
-    u16 sizeDictBlk;
-    u16 dummy_;
-    u16 ofsEntry;
-} NNSG3dResDict;
-
-typedef struct {
-    u16 sizeUnit;
-    u16 sizeName;
-    u8 data[4];
-} NNSG3dResDictEntryHeader;
-
-typedef struct {
-    u32 header[2];
-    NNSG3dResDict dict;
-} NNSG3dResMdlSet;
+#include <nnsys/g3d/binres/res_struct_accessor.h>
+#include <nnsys/g3d/model.h>
 
 extern void *Archive_LoadFile(const char *path, int heap);
-extern NNSG3dResMdlSet *NNS_G3dGetMdlSet(void *file);   /* NNS_G3dGetMdlSet */
 
 extern void *data_0204c20c[];
 

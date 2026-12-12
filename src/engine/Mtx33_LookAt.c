@@ -1,12 +1,6 @@
 
 #include "nitro/fx/fx.h"
-
-typedef struct MtxFx33 {
-    fx32 _00, _01, _02;
-    fx32 _10, _11, _12;
-    fx32 _20, _21, _22;
-} MtxFx33;
-
+#include "nitro/fx/fx_vec.h"
 
 
 extern void INITi_CpuClear32_0x01ff86fc(unsigned int data, void *dst, unsigned int size);
@@ -27,26 +21,28 @@ int Mtx33_LookAt(MtxFx33 *out, VecFx32 *from, VecFx32 *to, VecFx32 *up)
     VecFx32 proj;
     VecFx32 right;
 
-    VEC_Subtract((int *)to, (int *)from, (int *)&forward);
-    if (VEC_Normalize(&forward, &forward) == 0) {
+    VEC_Subtract(to, from, &forward);
+    if (VEC_Mag(&forward) == 0) {
         INITi_CpuClear32_0x01ff86fc(0, out, sizeof(MtxFx33));
         return 0;
     }
+    VEC_Normalize(&forward, &forward);
 
     ScaleVec3Fx12(VEC_DotProduct(up, &forward), (int *)&forward, (int *)&proj);
-    VEC_Subtract((int *)up, (int *)&proj, (int *)&ref);
-    if (VEC_Normalize(&ref, &ref) == 0) {
+    VEC_Subtract(up, &proj, &ref);
+    if (VEC_Mag(&ref) == 0) {
         ScaleVec3Fx12(forward.y, (int *)&forward, (int *)&proj);
-        VEC_Subtract((int *)&data_02042264, (int *)&proj, (int *)&ref);
-        if (VEC_Normalize(&ref, &ref) == 0) {
+        VEC_Subtract(&data_02042264, &proj, &ref);
+        if (VEC_Mag(&ref) == 0) {
             ScaleVec3Fx12(forward.z, (int *)&forward, (int *)&proj);
-            VEC_Subtract((int *)&data_02042258, (int *)&proj, (int *)&ref);
-            if (VEC_Normalize(&ref, &ref) == 0) {
+            VEC_Subtract(&data_02042258, &proj, &ref);
+            if (VEC_Mag(&ref) == 0) {
                 INITi_CpuClear32_0x01ff86fc(0, out, sizeof(MtxFx33));
                 return 0;
             }
         }
     }
+    VEC_Normalize(&ref, &ref);
 
     VEC_CrossProduct(&ref, &forward, &right);
     out->_00 = -right.x;

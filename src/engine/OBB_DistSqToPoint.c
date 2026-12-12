@@ -1,5 +1,6 @@
 
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
 
 typedef struct Box {
     VecFx32 center;
@@ -12,7 +13,7 @@ typedef struct Box {
 extern void ScaleVec3Fx12(int factor, int *src, int *dst);
 
 
-static inline fx32 FX_Mul(fx32 a, fx32 b)
+static inline fx32 FX_Mul_0203cf0c(fx32 a, fx32 b)
 {
     return (fx32)(((long long)a * b + 0x800) >> 12);
 }
@@ -27,7 +28,7 @@ fx32 OBB_DistSqToPoint(VecFx32 *point, Box *box, fx32 *outX, fx32 *outY, fx32 *o
     int i;
 
     sum = 0;
-    VEC_Subtract((int *)point, (int *)box, (int *)&diff);
+    VEC_Subtract(point, &box->center, &diff);
 
     for (i = 0; i < 3; i++) {
         fx32 d = VEC_DotProduct(&diff, &box->axis[i]);
@@ -35,11 +36,11 @@ fx32 OBB_DistSqToPoint(VecFx32 *point, Box *box, fx32 *outX, fx32 *outY, fx32 *o
         local[i] = d;
         if (d < -halfExtent) {
             fx32 pen = d + halfExtent;
-            sum += FX_Mul(pen, pen);
+            sum += FX_Mul_0203cf0c(pen, pen);
             local[i] = -halfExtent;
         } else if (d > halfExtent) {
             fx32 pen = d - halfExtent;
-            sum += FX_Mul(pen, pen);
+            sum += FX_Mul_0203cf0c(pen, pen);
             local[i] = halfExtent;
         }
     }
@@ -48,7 +49,7 @@ fx32 OBB_DistSqToPoint(VecFx32 *point, Box *box, fx32 *outX, fx32 *outY, fx32 *o
     for (i = 0; i < 3; i++) {
         VecFx32 scaled;
         ScaleVec3Fx12(local[i], (int *)&box->axis[i], (int *)&scaled);
-        VEC_Add((int *)&closest, (int *)&scaled, (int *)&closest);
+        VEC_Add(&closest, &scaled, &closest);
     }
 
     if (outX) *outX = closest.x;

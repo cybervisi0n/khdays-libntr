@@ -2,8 +2,7 @@
  */
 
 #include "game/heap.h"
-
-extern void MI_CpuFill8(void *dst, unsigned char val, unsigned int size);
+#include <nitro/mi/memory.h>
 
 extern GameHeap *gMainHeap;
 extern unsigned char *data_0204c238;

@@ -6,6 +6,7 @@
  * +0x78: bit2 -> DispObj_WriteOam(base,entry); bit1 -> NNS_G2dTickCellAnimation(&entry[0x14], 0x1000). */
 
 #include "nitro/types.h"
+#include <nnsys/g2d/g2d_CellAnimation.h>
 
 struct Flags { unsigned f0 : 1, f1 : 1, f2 : 1; };
 extern void DispObj_WriteOam(int base, int entry);
@@ -31,6 +32,6 @@ void Obj_CommitAlphaBlend(void *pBase, int idx) {
         DispObj_WriteOam(base, entry);
     }
     if (((struct Flags *)(entry + 0x78))->f1) {
-        NNS_G2dTickCellAnimation((unsigned int *)(entry + 0x14), 0x1000);
+        NNS_G2dTickCellAnimation((NNSG2dCellAnimation *)(entry + 0x14), 0x1000);
     }
 }

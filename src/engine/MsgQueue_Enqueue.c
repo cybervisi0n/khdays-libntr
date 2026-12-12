@@ -24,7 +24,6 @@ typedef struct { MsgQueueBuf slots[2]; MsgQueueBuf *pActive; int field1c; } MsgQ
 typedef struct { int f0; MsgQueueEntry *entries; int count; } MsgQueueCtx;
 
 extern MsgQueueCtx *gMsgQueue;
-extern void MI_CpuCopy8(void *src, void *dst, unsigned int size);
 
 int MsgQueue_Enqueue(int param1, int param2, unsigned short *param3)
 {

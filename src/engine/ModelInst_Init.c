@@ -9,27 +9,9 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct {
-    u8 revision;
-    u8 numEntry;
-    u16 sizeDictBlk;
-    u16 dummy_;
-    u16 ofsEntry;
-} NNSG3dResDict;
-
-typedef struct {
-    u16 sizeUnit;
-    u16 sizeName;
-    u8 data[4];
-} NNSG3dResDictEntryHeader;
-
-typedef struct {
-    u32 header[2];
-    NNSG3dResDict dict;
-} NNSG3dResMdlSet;
-
-typedef struct { fx32 m[9]; } MtxFx33;
+#include <nitro/fx/fx_mtx33.h>
+#include <nnsys/g3d/binres/res_struct_accessor.h>
+#include <nnsys/g3d/kernel.h>
 
 typedef struct ModelResList {
     char pad00[8];
@@ -62,10 +44,7 @@ extern void InstallHandlerPairByFlag(int flag);
 extern void *ResSlot_Acquire(ModelResList *list, int fileId);
 extern void ModelArchive_DropTextureImage(void *file, void *texSet, int texSrc);
 extern void *Archive_GetMember(void *file, int nMember, int nSub);
-extern NNSG3dResMdlSet *NNS_G3dGetMdlSet(void *file);   /* NNS_G3dGetMdlSet */
-   /* NNS_G3dRenderObjInit */
 extern void ModelAnimSet_Bind(void *animBlock, ModelInst *inst, void *file, int texSrc);
-extern void MTX_Identity33_(MtxFx33 *m);
 
 static inline void *GetResDataByIdx(const NNSG3dResDict *dict, u32 idx)
 {
@@ -105,7 +84,7 @@ BOOL ModelInst_Init(ModelInst *inst, int texSrcFlag, int fileId, int texSrc)
         ModelArchive_DropTextureImage(file, inst->resList->texSet, texSrc);
     }
     inst->resMdl = GetMdlByIdx(NNS_G3dGetMdlSet(Archive_GetMember(file, 7, 0)), 0);
-    NNS_G3dRenderObjInit(inst->renderObj, inst->resMdl);
+    NNS_G3dRenderObjInit((NNSG3dRenderObj *)inst->renderObj, inst->resMdl);
     inst->animCount = 0;
     ModelAnimSet_Bind(inst->animBlock, inst, file, texSrc);
     for (i = 0; i < 5; i++) {

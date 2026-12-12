@@ -2,6 +2,7 @@
  * flagged). */
 
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
 #include "game/engine.h"
 
 
