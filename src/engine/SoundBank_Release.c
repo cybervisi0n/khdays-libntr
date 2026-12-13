@@ -6,8 +6,7 @@
  * loses a reference and, at zero, is cleared and forgotten; the id is unmapped either way. */
 
 #include "nitro/types.h"
-
-typedef struct NNSSndHeap *NNSSndHeapHandle;
+#include "nnsys/snd/heap.h"
 
 #define SND_BANK_NUM 4
 #define SND_BANK_SIZE 0x1c00
@@ -26,9 +25,6 @@ typedef struct SoundCtx {
 } SoundCtx;
 
 extern SoundCtx *gSoundMgr;
-   /* NNS_SndHeapCreate */
-   /* NNS_SndHeapDestroy */
-   /* NNS_SndHeapClear */
 
 BOOL SoundBank_Release(int id)
 {

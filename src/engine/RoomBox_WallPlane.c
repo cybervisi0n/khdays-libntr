@@ -7,9 +7,11 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_mtx22.h"
+#include "nitro/fx/fx_vec.h"
+#include "stubs.h"
 
-typedef struct { fx16 x, y, z; } VecFx16;
-typedef struct { fx32 _00, _01, _10, _11; } MtxFx22;
+
 
 typedef struct RoomBox {
     char pad00[0x24];
@@ -39,10 +41,7 @@ typedef struct RoomPlane {
 } RoomPlane;
 
 extern const short data_0203d210[];     /* FX_SinCosTable_ */
-extern void MTX_Rot22_(MtxFx22 *m, fx32 sinVal, fx32 cosVal);
-
 extern void func_01ffcfd0(const VecFx32 *v, VecFx16 *n);   /* normalise into fx16 */
-extern fx32 VEC_DotProductFx16(const VecFx32 *a, const VecFx16 *b);
 
 void RoomBox_WallPlane(const RoomBox *box, const RoomContact *c, RoomPlane *pl)
 {

@@ -1,3 +1,5 @@
+#include "nitro/fx/fx.h"
+
 /* Scales a value's distance from the pivot: pivot + (value - pivot) * scale (fx32). */
 
 

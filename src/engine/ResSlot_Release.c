@@ -2,6 +2,7 @@
  * its memory and clears the slot. Returns 1 when freed. */
 
 #include "game/engine.h"
+#include "nnsys/g3d/util.h"
 
 typedef struct ResGroup ResGroup;
 

@@ -1,3 +1,5 @@
+#include "nnsys/g3d/util.h"
+
 /* Drops one reference; at zero releases the resource (HPAK group or G3D resource). Returns 1 when
  * released. */
 

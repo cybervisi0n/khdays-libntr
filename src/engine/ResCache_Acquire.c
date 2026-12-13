@@ -5,7 +5,6 @@
 
 extern void *ResCache_FindSlot(int a, int b);
 extern int Loader_RequestFile(int a, int b);
-extern void strcpy(void *dst, int src);
 
 extern int gFileLoader[];
 
@@ -16,7 +15,7 @@ typedef struct {
     unsigned short s6;
     int w8;
     int wc;
-    int w10;
+    char name[0x20];
 } Slot_0201f468;
 
 int ResCache_Acquire(int a, Slot_0201f468 **out, int c) {
@@ -37,9 +36,9 @@ int ResCache_Acquire(int a, Slot_0201f468 **out, int c) {
     p->w8 = v;
     p->wc = Loader_RequestFile(a, c);
     if (a & 0x80000000) {
-        p->w10 = a;
+        *(int *)p->name = a;
     } else {
-        strcpy(&p->w10, a);
+        strcpy(p->name, (void *)a);
     }
     p->s0 = 1;
     p->s2 = 0;

@@ -9,20 +9,8 @@
  * callback Session_CheckSceneLoop. */
 
 #include "nitro/types.h"
+#include "nitro/math/rand.h"
 #include "game/engine.h"
-
-typedef struct MATHRandContext32 {
-    u64 x;
-    u64 mul;
-    u64 add;
-} MATHRandContext32;
-
-static inline void MATH_InitRand32(MATHRandContext32 *context, u64 seed)
-{
-    context->x = seed;
-    context->mul = (0x5d588b65ULL << 32) + 0x6c078965ULL;
-    context->add = 0x269ec3ULL;
-}
 
 typedef struct SessionSource {
     int id;                             /* +0x00 */

@@ -2,6 +2,8 @@
 
 
 
+#include "nnsys/snd/player.h"
+
 void SoundMgr_StopAllSePlayers(void) {
     int index;
 

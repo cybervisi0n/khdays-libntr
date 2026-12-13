@@ -10,6 +10,8 @@
  * THUMB. nRowBytes written rowTiles*bpp so bpp stays in r0 across both multiplies; the
  * pCurrent/pPixels reads are grouped so mwcc schedules the two loads together like the ROM.
  */
+#include "nnsys/fnd/list.h"
+
 typedef struct {
     void *pPixels;
     int nWidthTiles;
@@ -52,7 +54,7 @@ void TileSurface_Init(TileSurface *s, TileSurfaceCfg *cfg, int bUpload, unsigned
     int bpp;
 
     MI_CpuFill8(s, 0, 0x3c);
-    NNS_FndInitList(&s->nUnk2c, 0);
+    NNS_FndInitList((NNSFndList *)&s->nUnk2c, 0);
     bpp = bIs8bpp != 0 ? 0x40 : 0x20;
     s->nRowBytes = cfg->nRowTiles * bpp;
     s->pPixels = cfg->pPixels;

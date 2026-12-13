@@ -7,9 +7,9 @@
  * and the child's translation goes through the parent matrix. */
 
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
 
 typedef struct { fx32 w, x, y, z; } Quat;
-typedef struct { fx32 m[9]; } MtxFx33;
 
 typedef struct SrtFlags {
     unsigned char identity : 1;

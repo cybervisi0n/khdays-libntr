@@ -7,8 +7,9 @@
  * unused. */
 
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
+#include "stubs.h"
 
-typedef struct { fx16 x, y, z; } VecFx16;
 
 typedef struct RoomPlane {
     VecFx16 n;                          /* +0x00 */
@@ -27,7 +28,6 @@ typedef struct RoomPoly {
 
 
 
-extern fx32 VEC_DotProductFx16(const VecFx32 *a, const VecFx16 *b);
 extern void func_01ffcfd0(const VecFx32 *v, VecFx16 *n);                        /* normalise into fx16 */
 extern const VecFx16 data_020420d0;     /* the up axis */
 extern void func_01ffcf48(const VecFx32 *a, const VecFx16 *b, VecFx32 *axb);   /* cross with an fx16 vector */

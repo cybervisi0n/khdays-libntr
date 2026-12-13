@@ -38,7 +38,7 @@ typedef struct VmState {
 extern void Obj_RelocateSections(void *archive, int bDispatchSection7);   /* Obj_RelocateSections */
 extern int Archive_FindNameIndex(void *archive, const char *name);   /* Archive_FindNameIndex */
 extern char *Archive_GetMember(void *archive, int group, int index);   /* Archive_GetMember */
-extern void MI_CpuFill8(void *dest, int data, unsigned int size);
+#include "nitro/mi/memory.h"
 extern void Camera_Init(VmRecord *rec);
 
 #define ARCHIVE_MAGIC 0x504b4143   /* "CAKP" */

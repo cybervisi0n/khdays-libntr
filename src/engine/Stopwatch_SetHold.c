@@ -4,6 +4,7 @@
    accumulated so far. Both directions are the same subtraction. */
 
 #include "nitro/types.h"
+#include "nitro/os/common/tick.h"
 
 typedef struct {
     u32 field_00;

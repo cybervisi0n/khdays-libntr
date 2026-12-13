@@ -11,6 +11,8 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_cp.h"
+#include "nitro/mi/memory.h"
 
 typedef struct ScriptValue {
     s16 type;                           /* +0x00 */
@@ -26,7 +28,6 @@ typedef struct ScriptContext {
 #define SCRIPT_FIXED 0x10
 #define SCRIPT_INT   1
 
-extern void MIi_CpuCopy16(const void *src, void *dest, unsigned int size);
 extern ScriptValue *ScriptVm_ResolveOperand(ScriptContext *ctx, u16 *operand);
 extern fx32 Script_ValueToFx32(ScriptValue *v);      /* value as fixed point */
 extern int GetField4UnlessState2(ScriptValue *v);       /* value as integer */

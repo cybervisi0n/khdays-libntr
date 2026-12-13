@@ -8,6 +8,7 @@
  * the next task. */
 
 #include "nitro/types.h"
+#include "nitro/os/common/tick.h"
 
 #define REG_DISPCNT (*(volatile u32 *)0x04000000)
 
@@ -46,7 +47,7 @@ void Scene_Leave(void)
         SetGameMode(2);
     }
     if ((data_0204c240 & 4) == 0 || (LoadGlobalU16At0() & 2) == 0) {
-        OS_SetTick(heap->savedTick);
+        OS_SetTick((OSTick)heap->savedTick);
         VBlank_SetCount(heap->vblankCount);
         SNDi_BroadcastChannelOp(0);
         if (heap->object == 0 && heap->streamPos != -1) {

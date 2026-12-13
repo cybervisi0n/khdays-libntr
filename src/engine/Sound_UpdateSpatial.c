@@ -14,6 +14,11 @@
  * mwcc predicates it as `movne` instead of a separate tail block.
  */
 
+#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
+#include "nitro/fx/fx_cp.h"
+#include "nnsys/snd/player.h"
+
 extern unsigned char *gSoundMgr;
 
 
@@ -32,8 +37,8 @@ void Sound_UpdateSpatial(int param_1)
         vol = 0;
     } else {
         int dist;
-        VEC_Subtract((int *)(param_1 + 8), (int *)(base + 0xb44cc), delta);
-        dist = VEC_Mag(delta);
+        VEC_Subtract((const VecFx32 *)(param_1 + 8), (const VecFx32 *)(base + 0xb44cc), (VecFx32 *)delta);
+        dist = VEC_Mag((const VecFx32 *)delta);
         if ((*(unsigned short *)(param_1 + 0x14) & 2) == 0) {
             int near = *(int *)(base + 0xb46ec);
             if (dist <= near) {
@@ -48,10 +53,10 @@ void Sound_UpdateSpatial(int param_1)
             vol = 0x7f;
         }
         {
-            int dot = VEC_DotProduct(delta, (int *)(base + 0xb44d8));
+            int dot = VEC_DotProduct((const VecFx32 *)delta, (const VecFx32 *)(base + 0xb44d8));
             int p = FX_Div(dot, dist);
-            NNS_SndPlayerSetTrackPan((int *)(param_1 + 0x1c), 0xffff, (p << 7) >> 0xc);
+            NNS_SndPlayerSetTrackPan((struct NNSSndHandle *)(param_1 + 0x1c), 0xffff, (p << 7) >> 0xc);
         }
     }
-    NNS_SndPlayerSetTrackVolume((int *)(param_1 + 0x1c), 0xffff, vol);
+    NNS_SndPlayerSetTrackVolume((struct NNSSndHandle *)(param_1 + 0x1c), 0xffff, vol);
 }

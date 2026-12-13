@@ -6,8 +6,10 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct { fx32 m[9]; } MtxFx33;
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/gx/g3.h"
+#include "nnsys/g3d/model.h"
+#include "nnsys/g3d/1mat1shp.h"
 
 typedef struct NNSG3dGlb {
     char pad000[0x94];
@@ -21,9 +23,6 @@ typedef struct NNSG3dGlb {
 #define NNS_G3D_GLB_FLAG_INVBASE_UPTODATE       0x00000004
 #define NNS_G3D_GLB_FLAG_INVBASECAMERA_UPTODATE 0x00000020
 #define NNS_G3D_GLB_FLAG_BASECAMERA_UPTODATE    0x00000080
-#define GX_CULL_FRONT          1
-#define GX_CULL_NONE           3
-#define GX_POLYGONMODE_SHADOW  3
 
 typedef struct ShadowVolume {
     VecFx32 pos;                        /* +0x00 */
@@ -35,15 +34,9 @@ typedef struct ShadowVolume {
 } ShadowVolume;
 
 extern NNSG3dGlb NNS_G3dGlb;         /* NNS_G3dGlb */
+extern void NNS_G3dGlbFlush(void);
 extern const short data_0203d210[];     /* FX_SinCosTable_ */
-extern void MTX_RotY33_(MtxFx33 *m, fx32 sinVal, fx32 cosVal);
-                                  /* NNS_G3dGlbFlushP */
-   /* NNS_G3dMdlSetMdlPolygonID */
-    /* NNS_G3dMdlSetMdlCullMode */
-       /* NNS_G3dMdlSetMdlAlpha */
-    /* NNS_G3dMdlSetMdlPolygonMode */
-   /* NNS_G3dDraw1Mat1Shp */
-
+                              
 void ShadowVolume_Draw(ShadowVolume *sv)
 {
     void *mdl = sv->resMdl;
@@ -60,17 +53,17 @@ void ShadowVolume_Draw(ShadowVolume *sv)
                             NNS_G3D_GLB_FLAG_BASECAMERA_UPTODATE);
     NNS_G3dGlbFlush();
 
-    NNS_G3dMdlSetMdlPolygonID(mdl, 0, 0);
-    NNS_G3dMdlSetMdlCullMode(mdl, 0, GX_CULL_FRONT);
-    NNS_G3dMdlSetMdlAlpha(mdl, 0, sv->alpha);
-    NNS_G3dMdlSetMdlPolygonMode(mdl, 0, GX_POLYGONMODE_SHADOW);
-    NNS_G3dDraw1Mat1Shp(mdl, 0, 0, 1);
+    NNS_G3dMdlSetMdlPolygonID((NNSG3dResMdl *)mdl, 0, 0);
+    NNS_G3dMdlSetMdlCullMode((NNSG3dResMdl *)mdl, 0, GX_CULL_FRONT);
+    NNS_G3dMdlSetMdlAlpha((NNSG3dResMdl *)mdl, 0, sv->alpha);
+    NNS_G3dMdlSetMdlPolygonMode((NNSG3dResMdl *)mdl, 0, GX_POLYGONMODE_SHADOW);
+    NNS_G3dDraw1Mat1Shp((const NNSG3dResMdl *)mdl, 0, 0, 1);
 
-    NNS_G3dMdlSetMdlPolygonID(mdl, 0, 0x3f);
-    NNS_G3dMdlSetMdlCullMode(mdl, 0, GX_CULL_NONE);
-    NNS_G3dMdlSetMdlAlpha(mdl, 0, sv->alpha);
-    NNS_G3dMdlSetMdlPolygonMode(mdl, 0, GX_POLYGONMODE_SHADOW);
-    NNS_G3dDraw1Mat1Shp(mdl, 0, 0, 1);
+    NNS_G3dMdlSetMdlPolygonID((NNSG3dResMdl *)mdl, 0, 0x3f);
+    NNS_G3dMdlSetMdlCullMode((NNSG3dResMdl *)mdl, 0, GX_CULL_NONE);
+    NNS_G3dMdlSetMdlAlpha((NNSG3dResMdl *)mdl, 0, sv->alpha);
+    NNS_G3dMdlSetMdlPolygonMode((NNSG3dResMdl *)mdl, 0, GX_POLYGONMODE_SHADOW);
+    NNS_G3dDraw1Mat1Shp((const NNSG3dResMdl *)mdl, 0, 0, 1);
 
     NNS_G3dGlb.prmBaseScale.x = NNS_G3dGlb.prmBaseScale.y = NNS_G3dGlb.prmBaseScale.z = 0x1000;
     NNS_G3dGlb.flag &= ~(NNS_G3D_GLB_FLAG_INVBASE_UPTODATE | NNS_G3D_GLB_FLAG_INVBASECAMERA_UPTODATE |

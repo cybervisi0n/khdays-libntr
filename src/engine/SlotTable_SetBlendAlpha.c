@@ -1,6 +1,6 @@
 /* Sets the alpha blend of the table's engine (main or sub) to alpha. */
 
-extern void G2x_SetBlendAlpha_(unsigned int reg, int a, int b, int c, int d);
+#include "nitro/gx/g2.h"
 
 void SlotTable_SetBlendAlpha(char *p, int alpha) {
     if (*(int *)(p + 0x4604) == 2)

@@ -1,5 +1,7 @@
 /* Pauses or resumes the BGM player; returns the current BGM id when none is playing. */
 
+#include "nnsys/snd/player.h"
+
 extern char *gSoundMgr;
 
 
@@ -11,5 +13,6 @@ int SoundMgr_PauseBgm(int arg) {
         return value;
     }
 
-    return NNS_SndPlayerPause(base + 0xb44c4, arg);
+    NNS_SndPlayerPause((struct NNSSndHandle *)(base + 0xb44c4), (BOOL)arg);
+    return 0;
 }

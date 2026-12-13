@@ -19,6 +19,9 @@
  * in r1 and the -1 in lr, as in the ROM. Nothing else in this function is sensitive to it. */
 
 #include "game/engine.h"
+#include "nnsys/snd/player.h"
+#include "nnsys/snd/main.h"
+#include "nnsys/snd/sndarc_player.h"
 
 extern char *gSoundMgr;
 
@@ -96,7 +99,7 @@ void SoundMgr_Update(void)
                 }
                 if (target >= 0) {
                     *(short *)(base + 0xb46f6) = -1;
-                    NNS_SndPlayerStopSeq(base + 0xb44c4, *(unsigned short *)(base + 0xb47a0));
+                    NNS_SndPlayerStopSeq((struct NNSSndHandle *)(base + 0xb44c4), *(unsigned short *)(base + 0xb47a0));
                     *(int *)(base + 0xb4700) = *(unsigned short *)(base + 0xb47a0);
                     *(unsigned char *)(base + 0xb46fc) = 4;
                 } else {
@@ -113,14 +116,14 @@ void SoundMgr_Update(void)
                     if (targetKind == 1 && data_02042124[param] == 2) {
                         *(short *)(base + 0xb46f8) = target;
                         *(unsigned char *)(base + 0xb479e) = 4;
-                        NNS_SndPlayerReadVariable((int *)(base + 0xb44c4), 0, (short *)(base + 0xb46fa));
+                        NNS_SndPlayerReadVariable((struct NNSSndHandle *)(base + 0xb44c4), 0, (short *)(base + 0xb46fa));
                     } else if (!(*(short *)(base + 0xb46f8) >= 0 &&
                                  *(short *)(base + 0xb46f8) == param &&
                                  data_02042124[param] == 1)) {
                         *(short *)(base + 0xb46f8) = -1;
                         *(unsigned char *)(base + 0xb479e) = 4;
                     }
-                    NNS_SndPlayerStopSeq(base + 0xb44c4, *(unsigned short *)(base + 0xb47a0));
+                    NNS_SndPlayerStopSeq((struct NNSSndHandle *)(base + 0xb44c4), *(unsigned short *)(base + 0xb47a0));
                     *(int *)(base + 0xb4700) = *(unsigned short *)(base + 0xb47a0);
                     *(unsigned char *)(base + 0xb46fc) = 4;
                 } else {
@@ -161,18 +164,18 @@ void SoundMgr_Update(void)
         }
         case 2:
         case 4:
-            NNS_SndArcPlayerStartSeq(base + 0xb44c4, *(short *)(base + 0xb46f6));
-            NNS_SndPlayerWriteVariable(base + 0xb44c4, 0, 0);
-            NNS_SndPlayerMoveVolume(base + 0xb44c4, *(unsigned char *)(base + 0xb46fd), 0);
+            NNS_SndArcPlayerStartSeq((struct NNSSndHandle *)(base + 0xb44c4), *(short *)(base + 0xb46f6));
+            NNS_SndPlayerWriteVariable((struct NNSSndHandle *)(base + 0xb44c4), 0, 0);
+            NNS_SndPlayerMoveVolume((struct NNSSndHandle *)(base + 0xb44c4), *(unsigned char *)(base + 0xb46fd), 0);
             *(unsigned char *)(base + 0xb479e) = 0;
             *(unsigned char *)(base + 0xb46fc) = 3;
             break;
         case 3:
             break;
         case 5:
-            NNS_SndArcPlayerStartSeq(base + 0xb44c4, *(short *)(base + 0xb46f6));
-            NNS_SndPlayerWriteVariable(base + 0xb44c4, 0, *(short *)(base + 0xb46fa));
-            NNS_SndPlayerMoveVolume(base + 0xb44c4, *(unsigned char *)(base + 0xb46fd), 0x14);
+            NNS_SndArcPlayerStartSeq((struct NNSSndHandle *)(base + 0xb44c4), *(short *)(base + 0xb46f6));
+            NNS_SndPlayerWriteVariable((struct NNSSndHandle *)(base + 0xb44c4), 0, *(short *)(base + 0xb46fa));
+            NNS_SndPlayerMoveVolume((struct NNSSndHandle *)(base + 0xb44c4), *(unsigned char *)(base + 0xb46fd), 0x14);
             *(unsigned char *)(base + 0xb479e) = 0;
             *(unsigned char *)(base + 0xb46fc) = 3;
             break;

@@ -1,5 +1,6 @@
 #pragma thumb on
-extern void MI_CpuFill8(void *dest, int val, int size);
+#include "nitro/mi/memory.h"
+#include "nnsys/g2d/g2d_Font.h"
 extern int Archive_LoadFile(char *name, int kind);
 
 /* Zero a 0xc-byte handle, bind the Archive_LoadFile(name,0xe) resource at handle[2],
@@ -9,5 +10,5 @@ void Resource_BindByName(void *pHandle, void *pName) {
     char *name = (char *)pName;
     MI_CpuFill8(handle, 0, 0xc);
     handle[2] = Archive_LoadFile(name, 0xe);
-    NNS_G2dFontInitUTF16((int *)handle, (int *)handle[2]);
+    NNS_G2dFontInitUTF16((NNSG2dFont *)handle, (void *)handle[2]);
 }

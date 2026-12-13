@@ -22,6 +22,7 @@
 
 #include "nitro/types.h"
 #include "game/engine.h"
+#include "nnsys/g2d/g2d_CharCanvas.h"
 
 typedef struct {
     u16 x;         /* +0x00 */
@@ -174,8 +175,8 @@ int TileTextRenderer_Init(Obj *obj, int layer, void *res, Frame *frame)
     obj->pixels = NNSi_FndAllocFromDefaultExpHeap(obj->size);
     MIi_CpuClearFast(0, obj->pixels, obj->size);
 
-    NNS_G2dCharCanvasInitForBG(obj->field_04, obj->pixels, frame->width, frame->height,
-                  colorMode == 0 ? 4 : 8);
+    NNS_G2dCharCanvasInitForBG((NNSG2dCharCanvas *)obj->field_04, obj->pixels, frame->width, frame->height,
+                  (NNSG2dCharaColorMode)(colorMode == 0 ? 4 : 8));
 
     {
         u16 field_0e = frame->field_0e;

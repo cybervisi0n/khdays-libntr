@@ -1,4 +1,4 @@
-extern unsigned short *GXx_SetMasterBrightness_(unsigned short *p, int v);
+#include "nitro/gx/gx.h"
 extern unsigned char data_027e0080;
 extern unsigned char gMasterBrightness;
 
@@ -9,7 +9,7 @@ void SetMasterBrightnessSub(int brightness) {
     {
         volatile unsigned short *reg_dispstat = (volatile unsigned short *)0x04000004;
         if (*reg_dispstat & 1) {
-            GXx_SetMasterBrightness_((unsigned short *)0x0400106C, brightness); /* MASTER_BRIGHT (sub) */
+            GXx_SetMasterBrightness_((vu16 *)0x0400106C, brightness); /* MASTER_BRIGHT (sub) */
             data_027e0080 &= ~2;
         } else {
             data_027e0080 |= 2;

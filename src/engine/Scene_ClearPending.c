@@ -1,6 +1,6 @@
 /* Clears the 0x14-byte pending scene record; returns 1. */
 
-extern int MI_CpuFill8();
+#include "nitro/mi/memory.h"
 extern char gSceneCtl[];
 
 int Scene_ClearPending(void) {

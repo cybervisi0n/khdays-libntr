@@ -4,11 +4,11 @@
  * state's posScale, then back with invPosScale), billboarded first when the child asks (flag 8). */
 
 #include "nitro/types.h"
+#include "nitro/fx/fx_mtx43.h"
+#include "nitro/fx/fx_mtx33.h"
 #include "game/engine.h"
-
-typedef struct {
-    s32 m[12];
-} MtxFx43;
+#include "stubs.h"
+#include "nnsys/g3d/util.h"
 
 typedef struct SceneNode SceneNode;
 
@@ -54,7 +54,7 @@ void SceneNode_JointCallback(NNSG3dRS *rs)
             scale[1] = posScale;
             scale[2] = posScale;
             GX_SendFifoWords(0x1b, scale, 3);
-            NNS_G3dGetCurrentMtx(&child->matrix, 0);
+            NNS_G3dGetCurrentMtx(&child->matrix, (MtxFx33 *)0);
             if (child->flags & 8) {
                 Mtx33_ApplyFixedRotation(&child->matrix);
             }

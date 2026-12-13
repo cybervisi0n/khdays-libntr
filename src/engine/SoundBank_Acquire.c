@@ -6,8 +6,7 @@
  * a reference; else the last free bank is taken and loading starts. */
 
 #include "nitro/types.h"
-
-typedef struct NNSSndHeap *NNSSndHeapHandle;
+#include "nnsys/snd/heap.h"
 
 #define SND_BANK_NUM 4
 #define SND_BANK_SIZE 0x1c00
@@ -26,8 +25,6 @@ typedef struct SoundCtx {
 } SoundCtx;
 
 extern SoundCtx *gSoundMgr;
-   /* NNS_SndHeapCreate */
-   /* NNS_SndHeapDestroy */
 extern void Loader_PostTypedRequest(unsigned short dataId, unsigned short waveId, NNSSndHeapHandle heap, u8 *pState);
 
 BOOL SoundBank_Acquire(int id, int dataId)

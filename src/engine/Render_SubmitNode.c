@@ -3,6 +3,8 @@
  * via ModelObj_Place, cache the CollModel_GetEntryField14 result at obj+0x8c and set flag
  * 0x20; otherwise apply p4 directly. Then set state bits 0xa on obj+8 and
  * (re)link it into the 0x64 or 0x84 list by that bit. */
+#include "nitro/fx/fx_vec.h"
+
 extern int gEntityMgr;
 extern int Collision_ProbeGround(void *cont, int p3, void *out);
 
@@ -16,7 +18,7 @@ void Render_SubmitNode(void *obj, int index, int p3, void *p4) {
     unsigned int buf[3];
     if (p3 != 0 && Collision_ProbeGround(cont, p3, buf) != 0) {
         if (p4 != 0) {
-            VEC_Add(buf, p4, buf);
+            VEC_Add((const VecFx32 *)buf, (const VecFx32 *)p4, (VecFx32 *)buf);
         }
         ModelObj_Place(cont, (char *)obj + 0xc, buf);
         {

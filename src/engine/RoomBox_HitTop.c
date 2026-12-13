@@ -8,29 +8,13 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_mtx22.h"
 #include "game/engine.h"
 
-typedef u64 REGType64;           /* the SDK register type is not volatile */
+#define FX32_ONE 0x1000
 
-typedef struct { fx32 _00, _01, _10, _11; } MtxFx22;
 typedef struct { fx32 x, z; } XZ;
-
-#define REG_DIVCNT     (*(vu16 *)0x04000280)
-#define REG_DIV_NUMER  (*(REGType64 *)0x04000290)
-#define REG_DIV_DENOM  (*(REGType64 *)0x04000298)
-#define FX32_ONE       0x1000
-
-static inline void CP_SetDivImm64_64(u64 numer, u64 denom)
-{
-    REG_DIV_NUMER = numer;
-    REG_DIV_DENOM = denom;
-}
-
-static inline void CP_WaitDiv(void)
-{
-    while (REG_DIVCNT & 0x8000) {
-    }
-}
 
 typedef struct RoomBox {
     char pad00[0xc];
@@ -55,8 +39,6 @@ typedef struct RoomSegment {
 } RoomSegment;
 
 extern const short data_0203d210[];     /* FX_SinCosTable_ */
-extern s64 FX_GetDivResultFx64c(void);         /* CP_GetDivResult64 */
-extern void MTX_Rot22_(MtxFx22 *m, fx32 sinVal, fx32 cosVal);
 
 fx32 RoomBox_HitTop(const RoomBox *box, RoomSegment *seg)
 {

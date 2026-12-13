@@ -12,6 +12,11 @@
  */
 #pragma thumb on
 
+#include "nnsys/g2d/g2d_Image.h"
+#include "nnsys/g2d/load/g2d_NCE_load.h"
+#include "nnsys/g2d/load/g2d_NCL_load.h"
+#include "nitro/types.h"
+
 typedef struct PlttUpload {
     unsigned int dwHandle;
     unsigned int dwUseExt;
@@ -54,12 +59,12 @@ void SpriteRes_Load(unsigned int param_1, char *param_2, int *param_3)
     *param_3 = *(int *)(charHdr + 8);
     param_3[1] = *(int *)(charHdr + 2);
     param_3[2] = *(int *)(charHdr + 4);
-    NNS_G2dLoadImage1DMapping(charHdr, *(unsigned int *)(param_1 + 0x4610), mode, param_3 + 0xd);
+    NNS_G2dLoadImage1DMapping((const NNSG2dCharacterData *)charHdr, *(unsigned int *)(param_1 + 0x4610), (NNS_G2D_VRAM_TYPE)mode, (NNSG2dImageProxy *)(param_3 + 0xd));
     member = Archive_GetMember((int)arc, 3, 0);
     param_3[5] = member;
     member = Archive_GetMember((int)arc, 5, 0);
     param_3[6] = member;
-    NNS_G2dGetUnpackedCellBank(param_3[5], param_3 + 3);
+    NNS_G2dGetUnpackedCellBank((void *)(uintptr_t)param_3[5], (NNSG2dCellDataBank **)(param_3 + 3));
     func_020116e4(param_3[6], param_3 + 4);
     span = CountBlocksForSpan(param_1, (int)param_3);
     param_3[0x16] = span;
@@ -68,7 +73,7 @@ void SpriteRes_Load(unsigned int param_1, char *param_2, int *param_3)
     *(short *)(param_3 + 0x18) = -1;
     member = Archive_GetMember((int)arc, 0, 0);
     if (member != 0) {
-        NNS_G2dGetUnpackedPaletteData(member, &pltt);
+        NNS_G2dGetUnpackedPaletteData((void *)(uintptr_t)member, (NNSG2dPaletteData **)&pltt);
         if (pltt->dwUseExt != 0) {
             pltt->dwSize = 0x200;
             Pltt_Upload(pltt, *(unsigned short *)(param_1 + 0x4616), mode, param_3 + 8);

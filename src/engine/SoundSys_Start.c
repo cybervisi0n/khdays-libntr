@@ -2,10 +2,15 @@
 
 #include "nitro/types.h"
 #include "game/engine.h"
+#include "nitro/mi/memory.h"
+#include "nnsys/snd/main.h"
+#include "nnsys/snd/heap.h"
+#include "nnsys/snd/sndarc.h"
+#include "nnsys/snd/sndarc_loader.h"
+#include "nnsys/snd/sndarc_stream.h"
+#include "nnsys/snd/sndarc_player.h"
+#include "nnsys/snd/player.h"
 
-typedef struct NNSSndHeap *NNSSndHeapHandle;
-typedef struct { void *player; } NNSSndHandle;
-typedef struct { void *player; } NNSSndStrmHandle;
 
 #define SND_BANK_NUM 4
 #define SND_BANK_SIZE 0x1c00
@@ -68,15 +73,11 @@ extern SoundCtx *gSoundMgr;
 extern const char gSndSoundDataPath[];      /* default sound archive path */
 
 
-   /* NNS_SndArcInit */
-
-
 extern void Word_Clear(NNSSndHandle *handle);           /* NNS_SndHandleInit */
-extern void MI_CpuFill8(void *dest, int data, u32 size);
+
    /* NNS_SndArcStrmInit */
 extern void Word_ClearB(NNSSndStrmHandle *handle);       /* NNS_SndStrmHandleInit */
 
-extern void *NNS_SndHeapSaveState(NNSSndHeapHandle heap);
 
 /* SoundSys_Start -- start the sound system on a sound archive, MAIN. `path` (default
  * gSndSoundDataPath) is opened into the context's archive with the main heap; the player priority,
@@ -96,7 +97,7 @@ void SoundSys_Start(const char *path)
     SoundMgr_WaitLoaderIfState1();
     NNS_SndPlayerStopSeqAll(0);
     NNS_SndInit();
-    NNS_SndArcInit(ctx->arc, path, ctx->mainHeap, 0);
+    NNS_SndArcInit((NNSSndArc *)ctx->arc, path, ctx->mainHeap, 0);
     NNS_SndArcSetLoadBlockSize(0x400);
     NNS_SndArcPlayerSetup(ctx->mainHeap);
     Word_Clear(&ctx->seHandle);
@@ -116,7 +117,7 @@ void SoundSys_Start(const char *path)
     ctx->nextBgm = -1;
     ctx->bgmFlags = 0;
     NNS_SndArcLoadBank(0x25, ctx->mainHeap);
-    ctx->waveHeap = NNS_SndHeapSaveState(gSoundMgr->mainHeap);
+    ctx->waveHeap = (void *)NNS_SndHeapSaveState(gSoundMgr->mainHeap);
     ctx->waveHeapCur = ctx->waveHeap;
     ctx->waveState = -1;
 }

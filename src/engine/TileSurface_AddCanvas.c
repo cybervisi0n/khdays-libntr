@@ -1,6 +1,9 @@
 /* Allocates a character canvas with its cleared buffer, appends it to the surface and optionally
  * makes it current. */
 
+#include "nnsys/g2d/g2d_CharCanvas.h"
+#include "nnsys/fnd/list.h"
+
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
 extern void *NNS_FndAllocFromDefaultExpHeapEx(unsigned int a, unsigned int b);
 
@@ -29,8 +32,8 @@ void *TileSurface_AddCanvas(S0202fff8 *a0, int a1)
     *((void **)obj + 8) = buf;
     MIi_CpuClearFast(0, *((void **)obj + 8), a0->field_c);
     mode = a0->field_38 ? 8 : 4;
-    NNS_G2dCharCanvasInitForBG((char *)obj + 8, *((void **)obj + 8), a0->field_4, a0->field_8, mode);
-    NNS_FndAppendListObject((char *)a0 + 0x2c, obj);
+    NNS_G2dCharCanvasInitForBG((NNSG2dCharCanvas *)((char *)obj + 8), *((void **)obj + 8), a0->field_4, a0->field_8, (NNSG2dCharaColorMode)mode);
+    NNS_FndAppendListObject((NNSFndList *)((char *)a0 + 0x2c), obj);
     if (a1 != 0) {
         TileSurface_SetCurrentItem(a0, obj, 0);
     }

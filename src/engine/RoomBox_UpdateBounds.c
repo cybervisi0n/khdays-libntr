@@ -7,8 +7,8 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_mtx22.h"
 
-typedef struct { fx32 _00, _01, _10, _11; } MtxFx22;
 typedef struct { fx32 x, z; } XZ;
 
 typedef struct RoomBox {
@@ -24,7 +24,6 @@ typedef struct RoomBox {
 } RoomBox;
 
 extern const short data_0203d210[];     /* FX_SinCosTable_ */
-extern void MTX_Rot22_(MtxFx22 *m, fx32 sinVal, fx32 cosVal);
 
 void RoomBox_UpdateBounds(RoomBox *box)
 {

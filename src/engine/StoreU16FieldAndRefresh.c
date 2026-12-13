@@ -2,6 +2,8 @@
  * and posts the id request to the loader. */
 
 
+#include "nnsys/snd/heap.h"
+
 extern void Loader_PostIdRequest(unsigned int a, void *node, void *dst);
 extern char *gSoundMgr;
 

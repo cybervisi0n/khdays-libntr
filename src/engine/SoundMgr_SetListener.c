@@ -1,6 +1,7 @@
 /* Stores the listener position and its normalised up vector (cross product of the two axes). */
 
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
 
 
 
@@ -13,6 +14,6 @@ void SoundMgr_SetListener(VecFx32 *src, VecFx32 *a, VecFx32 *b)
 
     base = gSoundMgr;
     VEC_CrossProduct(a, b, &local);
-    VEC_Normalize(&local, base + 0xb44d8);
+    VEC_Normalize(&local, (VecFx32 *)(base + 0xb44d8));
     *(VecFx32 *)(base + 0xb44cc) = *src;
 }

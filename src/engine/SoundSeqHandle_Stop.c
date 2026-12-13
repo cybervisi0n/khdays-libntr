@@ -2,6 +2,7 @@
  * frees the handle's entry. */
 
 #include "game/engine.h"
+#include "nnsys/snd/player.h"
 
 extern unsigned char *gSoundMgr;
 
@@ -17,6 +18,6 @@ void SoundSeqHandle_Stop(unsigned int arg) {
         return;
     }
 
-    NNS_SndPlayerStopSeq(entry + 0x1c, 0);
+    NNS_SndPlayerStopSeq((struct NNSSndHandle *)(entry + 0x1c), 0);
     ScriptPool_FreeSlot(entry);
 }

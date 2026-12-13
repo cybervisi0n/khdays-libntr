@@ -6,7 +6,8 @@
  * with FS_ReadFileAsync. Returns the destination (0 when it does not fit). */
 
 #include "game/heap.h"
-typedef struct FSFile FSFile;
+#include "nitro/fs/file.h"
+#include "nitro/mi/uncomp_stream.h"
 
    /* FS_ReadFile */
 
@@ -28,7 +29,7 @@ void *Stream_StartUncomp(char *rd, FSFile *file, void *dest, int *pSize, int **h
         return 0;
     }
     *pSize = size;
-    MI_InitUncompContextLZ(rd + 0x400, dest, rd);
+    MI_InitUncompContextLZ((MIUncompContextLZ *)(rd + 0x400), (u8 *)dest, (const MICompressionHeader *)rd);
     *(int *)(m + 0x418) -= 4;
     *pDone = func_02004484(m + 0x400, m + 4, *(int *)(m + 0x418)) == 0;
     if (*pDone == 0) {

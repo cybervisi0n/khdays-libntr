@@ -3,6 +3,9 @@
  * +0xb44c4, and finally drops the pointer.  Returns 1 (also when nothing was allocated).
  *
  * `i` has to be declared between the two pointers to reproduce the ROM's r4/r5. */
+#include "nnsys/snd/main.h"
+#include "nnsys/snd/player.h"
+
 extern char *gSoundMgr;
 
 
@@ -19,12 +22,12 @@ int Res_TearDownBlock(void) {
     i = 0;
     p = base + 0xb4500;
     do {
-        NNS_SndHandleReleaseSeq(p);
+        NNS_SndHandleReleaseSeq((NNSSndHandle *)p);
         i = i + 1;
         p = p + 0x20;
     } while (i < 0x10);
-    NNS_SndHandleReleaseSeq(base + 0xb44c8);
-    NNS_SndHandleReleaseSeq(base + 0xb44c4);
+    NNS_SndHandleReleaseSeq((NNSSndHandle *)(base + 0xb44c8));
+    NNS_SndHandleReleaseSeq((NNSSndHandle *)(base + 0xb44c4));
     gSoundMgr = 0;
     return 1;
 }

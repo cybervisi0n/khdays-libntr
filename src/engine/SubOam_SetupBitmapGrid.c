@@ -5,6 +5,7 @@
 #pragma thumb on
 
 #include "nitro/types.h"
+#include "nitro/os/ARM9/cache.h"
 
 typedef struct {
     u32 attr01;

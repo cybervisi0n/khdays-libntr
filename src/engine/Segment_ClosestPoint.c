@@ -14,6 +14,7 @@
  */
 
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
 
 typedef struct {
     VecFx32 p0;
@@ -34,7 +35,7 @@ fx32 Segment_ClosestPoint(VecFx32 *point, Segment *seg, fx64 *outDist)
     fx64 t;
 
     ScaleVec3Fx12(seg->scale, (int *)&seg->dir, (int *)&scaledDir);
-    VEC_Subtract((int *)point, (int *)seg, (int *)&diff);
+    VEC_Subtract(point, &seg->p0, &diff);
 
     dot64 = (fx64)VEC_DotProduct(&diff, &scaledDir) << 20;
 
@@ -42,7 +43,7 @@ fx32 Segment_ClosestPoint(VecFx32 *point, Segment *seg, fx64 *outDist)
         t = 0;
     } else if (dot64 >= (((fx64)seg->scale * seg->scale) << 8)) {
         t = (fx64)1 << 32;
-        VEC_Subtract((int *)&diff, (int *)&scaledDir, (int *)&diff);
+        VEC_Subtract(&diff, &scaledDir, &diff);
     } else {
         VecFx32 delta;
 
@@ -50,7 +51,7 @@ fx32 Segment_ClosestPoint(VecFx32 *point, Segment *seg, fx64 *outDist)
         delta.x = (fx32)(((t * scaledDir.x) + 0x80000000LL) >> 32);
         delta.y = (fx32)(((t * scaledDir.y) + 0x80000000LL) >> 32);
         delta.z = (fx32)(((t * scaledDir.z) + 0x80000000LL) >> 32);
-        VEC_Subtract((int *)&diff, (int *)&delta, (int *)&diff);
+        VEC_Subtract(&diff, &delta, &diff);
     }
 
     if (outDist) {

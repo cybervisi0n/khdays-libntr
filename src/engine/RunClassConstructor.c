@@ -5,7 +5,7 @@
  * +8 method, +0xc auxSize, +0x10 arenaRef. */
 
 #include "game/heap.h"
-extern void MI_CpuFill8(void *dst, int val, int n);
+#include "nitro/mi/memory.h"
 extern void Obj_LinkNode(int obj);
 extern char gObjSystem;
 

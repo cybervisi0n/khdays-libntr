@@ -7,6 +7,7 @@
  * value is a ternary: the if form spills it after the 64-bit sign-extended pairs instead of first. */
 
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
 
 
 
@@ -14,7 +15,7 @@ extern fx64c FX_DivFx64c(fx32 numer, fx32 denom);     /* FX_DivFx64c */
 
 #define FX64C_ONE ((fx64c)1 << 32)
 
-static inline fx32 FX_Mul32x64c(fx32 v32, fx64c v64c)
+static inline fx32 Tri_FX_Mul32x64c(fx32 v32, fx64c v64c)
 {
     fx64c tmp = v64c * v32 + 0x80000000LL;
 
@@ -69,7 +70,7 @@ fx32 Tri_SqrDistToPoint(const VecFx32 *p, const VecFx32 **tri, fx64c *pS, fx64c 
                         sqr = a00 + 2 * b0 + c;
                     } else {
                         s = -FX_DivFx64c(b0, a00);
-                        sqr = FX_Mul32x64c(b0, s) + c;
+                        sqr = Tri_FX_Mul32x64c(b0, s) + c;
                     }
                 } else {
                     s = 0;
@@ -81,7 +82,7 @@ fx32 Tri_SqrDistToPoint(const VecFx32 *p, const VecFx32 **tri, fx64c *pS, fx64c 
                         sqr = a11 + 2 * b1 + c;
                     } else {
                         t = -FX_DivFx64c(b1, a11);
-                        sqr = FX_Mul32x64c(b1, t) + c;
+                        sqr = Tri_FX_Mul32x64c(b1, t) + c;
                     }
                 }
             } else {
@@ -95,7 +96,7 @@ fx32 Tri_SqrDistToPoint(const VecFx32 *p, const VecFx32 **tri, fx64c *pS, fx64c 
                     sqr = a11 + 2 * b1 + c;
                 } else {
                     t = -FX_DivFx64c(b1, a11);
-                    sqr = FX_Mul32x64c(b1, fT) + c;
+                    sqr = Tri_FX_Mul32x64c(b1, fT) + c;
                 }
             }
         } else if (fT < 0) {
@@ -109,14 +110,14 @@ fx32 Tri_SqrDistToPoint(const VecFx32 *p, const VecFx32 **tri, fx64c *pS, fx64c 
                 sqr = a00 + 2 * b0 + c;
             } else {
                 s = -FX_DivFx64c(b0, a00);
-                sqr = FX_Mul32x64c(b0, s) + c;
+                sqr = Tri_FX_Mul32x64c(b0, s) + c;
             }
         } else {
             /* region 0 */
             s = FX_DivFx64c(fS, det);
             t = FX_DivFx64c(fT, det);
-            sqr = FX_Mul32x64c(FX_Mul32x64c(a00, s) + FX_Mul32x64c(a01, t) + 2 * b0, s) +
-                  FX_Mul32x64c(FX_Mul32x64c(a01, s) + FX_Mul32x64c(a11, t) + 2 * b1, t) + c;
+            sqr = Tri_FX_Mul32x64c(Tri_FX_Mul32x64c(a00, s) + Tri_FX_Mul32x64c(a01, t) + 2 * b0, s) +
+                  Tri_FX_Mul32x64c(Tri_FX_Mul32x64c(a01, s) + Tri_FX_Mul32x64c(a11, t) + 2 * b1, t) + c;
         }
     } else {
         fx32 tmp0;
@@ -138,8 +139,8 @@ fx32 Tri_SqrDistToPoint(const VecFx32 *p, const VecFx32 **tri, fx64c *pS, fx64c 
                 } else {
                     s = FX_DivFx64c(numer, denom);
                     t = FX64C_ONE - s;
-                    sqr = FX_Mul32x64c(FX_Mul32x64c(a00, s) + FX_Mul32x64c(a01, t) + 2 * b0, s) +
-                          FX_Mul32x64c(FX_Mul32x64c(a01, s) + FX_Mul32x64c(a11, t) + 2 * b1, t) + c;
+                    sqr = Tri_FX_Mul32x64c(Tri_FX_Mul32x64c(a00, s) + Tri_FX_Mul32x64c(a01, t) + 2 * b0, s) +
+                          Tri_FX_Mul32x64c(Tri_FX_Mul32x64c(a01, s) + Tri_FX_Mul32x64c(a11, t) + 2 * b1, t) + c;
                 }
             } else {
                 s = 0;
@@ -151,7 +152,7 @@ fx32 Tri_SqrDistToPoint(const VecFx32 *p, const VecFx32 **tri, fx64c *pS, fx64c 
                     sqr = c;
                 } else {
                     t = -FX_DivFx64c(b1, a11);
-                    sqr = FX_Mul32x64c(b1, t) + c;
+                    sqr = Tri_FX_Mul32x64c(b1, t) + c;
                 }
             }
         } else if (fT < 0) {
@@ -168,8 +169,8 @@ fx32 Tri_SqrDistToPoint(const VecFx32 *p, const VecFx32 **tri, fx64c *pS, fx64c 
                 } else {
                     t = FX_DivFx64c(numer, denom);
                     s = FX64C_ONE - t;
-                    sqr = FX_Mul32x64c(FX_Mul32x64c(a00, s) + FX_Mul32x64c(a01, t) + 2 * b0, s) +
-                          FX_Mul32x64c(FX_Mul32x64c(a01, s) + FX_Mul32x64c(a11, t) + 2 * b1, t) + c;
+                    sqr = Tri_FX_Mul32x64c(Tri_FX_Mul32x64c(a00, s) + Tri_FX_Mul32x64c(a01, t) + 2 * b0, s) +
+                          Tri_FX_Mul32x64c(Tri_FX_Mul32x64c(a01, s) + Tri_FX_Mul32x64c(a11, t) + 2 * b1, t) + c;
                 }
             } else {
                 t = 0;
@@ -181,7 +182,7 @@ fx32 Tri_SqrDistToPoint(const VecFx32 *p, const VecFx32 **tri, fx64c *pS, fx64c 
                     sqr = c;
                 } else {
                     s = -FX_DivFx64c(b0, a00);
-                    sqr = FX_Mul32x64c(b0, s) + c;
+                    sqr = Tri_FX_Mul32x64c(b0, s) + c;
                 }
             }
         } else {
@@ -200,8 +201,8 @@ fx32 Tri_SqrDistToPoint(const VecFx32 *p, const VecFx32 **tri, fx64c *pS, fx64c 
                 } else {
                     s = FX_DivFx64c(numer, denom);
                     t = FX64C_ONE - s;
-                    sqr = FX_Mul32x64c(FX_Mul32x64c(a00, s) + FX_Mul32x64c(a01, t) + 2 * b0, s) +
-                          FX_Mul32x64c(FX_Mul32x64c(a01, s) + FX_Mul32x64c(a11, t) + 2 * b1, t) + c;
+                    sqr = Tri_FX_Mul32x64c(Tri_FX_Mul32x64c(a00, s) + Tri_FX_Mul32x64c(a01, t) + 2 * b0, s) +
+                          Tri_FX_Mul32x64c(Tri_FX_Mul32x64c(a01, s) + Tri_FX_Mul32x64c(a11, t) + 2 * b1, t) + c;
                 }
             }
         }

@@ -2,6 +2,7 @@
  * linked callback list under IRQ masking, clears the slot and updates the list head. */
 
 #include "nitro/types.h"
+#include "nitro/os/common/interrupt.h"
 
 typedef struct VBlankCallbackEntry VBlankCallbackEntry;
 
@@ -15,9 +16,6 @@ struct VBlankCallbackEntry {
 
 extern VBlankCallbackEntry data_027e0090[4];
 extern VBlankCallbackEntry *data_027e008c;
-
-extern u32 strlen(const char *string);
-extern int strncmp(const char *left, const char *right, u32 length);
 
 
 
@@ -45,7 +43,7 @@ void VBlank_UnregisterCallback(int unused, const char *name)
         VBlankCallbackEntry *previous;
         VBlankCallbackEntry *head;
 
-        OS_DisableIrqMask(1);
+        OS_DisableIrqMask((OSIrqMask)1);
         next = entry->next;
         previous = entry->previous;
         if (previous != 0) {
@@ -60,6 +58,6 @@ void VBlank_UnregisterCallback(int unused, const char *name)
             previous = entry->next;
             *storeAddress = previous;
         }
-        OS_EnableIrqMask(1);
+        OS_EnableIrqMask((OSIrqMask)1);
     }
 }

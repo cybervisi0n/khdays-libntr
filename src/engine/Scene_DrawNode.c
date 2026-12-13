@@ -6,11 +6,12 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_mtx43.h"
+#include "nitro/fx/fx_mtx33.h"
 #include "game/engine.h"
-
-typedef struct MtxFx43 {
-    s32 m[12];
-} MtxFx43;
+#include "stubs.h"
+#include "nnsys/g3d/kernel.h"
+#include "nnsys/g3d/util.h"
 
 typedef struct SceneNode SceneNode;
 
@@ -33,16 +34,9 @@ typedef struct CameraState {
     unsigned int flags;
 } CameraState;
 
-extern void GX_SendFifoWords(unsigned int command, const void *src,
-                          unsigned int words);
-extern void MTX_RotY33_(MtxFx43 *matrix, s32 sine, s32 cosine);
-
-extern void NNS_G3dRenderObjSetCallBack(void *object, void (*callback)(void), int unused,
-                          int field24, int field25);
 
 extern void MaterialColorScale_SetRgb555(int value);
-extern int NNS_G3dGetResultMtx(void *object, MtxFx43 *matrix, void *unused,
-                         int jointId);
+extern void NNS_G3dGlbFlush(void);
 extern void SceneNode_JointCallback(void);
 
 extern VecFx32 data_02047458;
@@ -61,7 +55,7 @@ void Scene_DrawNode(SceneNode *node)
         data_02047458 = node->position;
         if (node->flags & 0x20) {
             int index = (node->angleY >> 4) * 2;
-            MTX_RotY33_(&node->matrix, data_0203d210[index],
+            MTX_RotY33_((MtxFx33 *)&node->matrix, data_0203d210[index],
                         data_0203d210[index + 1]);
 
             if (node->angleX != 0) {
@@ -72,14 +66,14 @@ void Scene_DrawNode(SceneNode *node)
                 index = (node->angleX >> 4) * 2;
                 cosine = data_0203d210[index + 1];
                 sine = data_0203d210[index];
-                node->matrix.m[4] = cosine;
-                node->matrix.m[1] = sine;
-                value = node->matrix.m[0];
-                node->matrix.m[3] = (s32)(((s64)-sine * value) >> 12);
-                node->matrix.m[0] = (s32)(((s64)cosine * value) >> 12);
-                value = node->matrix.m[2];
-                node->matrix.m[5] = (s32)(((s64)-sine * value) >> 12);
-                node->matrix.m[2] = (s32)(((s64)cosine * value) >> 12);
+                node->matrix.a[4] = cosine;
+                node->matrix.a[1] = sine;
+                value = node->matrix.a[0];
+                node->matrix.a[3] = (s32)(((s64)-sine * value) >> 12);
+                node->matrix.a[0] = (s32)(((s64)cosine * value) >> 12);
+                value = node->matrix.a[2];
+                node->matrix.a[5] = (s32)(((s64)-sine * value) >> 12);
+                node->matrix.a[2] = (s32)(((s64)cosine * value) >> 12);
             }
             node->flags &= ~0x20;
         }
@@ -92,7 +86,7 @@ void Scene_DrawNode(SceneNode *node)
     if ((node->flags & 0x10) && node->child != 0) {
         data_0204c1f4 = node;
         if (!(node->flags & 0x80)) {
-            NNS_G3dRenderObjSetCallBack(node->object, SceneNode_JointCallback, 0, 6, 3);
+            NNS_G3dRenderObjSetCallBack((NNSG3dRenderObj *)node->object, (NNSG3dSbcCallBackFunc)SceneNode_JointCallback, 0, 6, NNS_G3D_SBC_CALLBACK_TIMING_C);
         }
     }
 
@@ -106,12 +100,12 @@ void Scene_DrawNode(SceneNode *node)
         return;
 
     if ((node->flags & 0x10) && !(node->flags & 0x80)) {
-        NNS_G3dRenderObjResetCallBack(node->object);
+        NNS_G3dRenderObjResetCallBack((NNSG3dRenderObj *)node->object);
         return;
     }
 
     while (child != 0) {
-        NNS_G3dGetResultMtx(node->object, &child->matrix, 0, child->jointId);
+        NNS_G3dGetResultMtx((const NNSG3dRenderObj *)node->object, &child->matrix, (MtxFx33 *)0, child->jointId);
         if (child->flags & 8)
             Mtx33_ApplyFixedRotation(&child->matrix);
         child = child->next;

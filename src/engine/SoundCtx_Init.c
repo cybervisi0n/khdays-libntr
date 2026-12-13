@@ -7,9 +7,10 @@
  * scale 1.0). Returns TRUE. */
 
 #include "nitro/types.h"
+#include "nitro/mi/memory.h"
+#include "nnsys/snd/main.h"
+#include "nnsys/snd/heap.h"
 #include "game/heap.h"
-
-typedef struct NNSSndHeap *NNSSndHeapHandle;
 
 #define SND_BANK_NUM 4
 #define SND_BANK_SIZE 0x1c00
@@ -52,9 +53,6 @@ typedef struct SoundCtx {
 
 extern SoundCtx *gSoundMgr;
 extern GameHeap *gMainHeap;
-extern void MI_CpuFill8(void *dest, int data, u32 size);
-
-   /* NNS_SndHeapCreate */
 extern void ClearGlobalFields80to84(void);
 
 BOOL SoundCtx_Init(void)

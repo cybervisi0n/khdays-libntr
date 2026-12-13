@@ -2,7 +2,7 @@
  * save buffer (gPartyState[2], words first, halfwords at +0x60); the counterpart of
  * PartyState_CopyEquipTables. */
 #pragma thumb on
-extern void MI_CpuCopy8(const void *src, void *dst, unsigned int size);
+#include "nitro/mi/memory.h"
 
 extern char *gPartyState[];
 extern char data_0204c6b4[];

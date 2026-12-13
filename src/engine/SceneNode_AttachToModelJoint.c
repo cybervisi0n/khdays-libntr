@@ -3,7 +3,7 @@
 
 extern void INITi_CpuClear32_0x01ff86fc(unsigned int data, void *dst, unsigned int size);
 extern void SceneNode_Detach(void *p);
-extern void strcpy(void *dst, void *src);
+#include "nnsys/g3d/binres/res_struct_accessor.h"
 
 
 extern char data_0204c1f8[];
@@ -25,7 +25,7 @@ void SceneNode_AttachToModelJoint(void *a0, void *a1, void *a2) {
     if (p == (void *)0) {
         r = -1;
     } else {
-        r = NNS_G3dGetResDictIdxByName(p, data_0204c1f8);
+        r = NNS_G3dGetResDictIdxByName((const NNSG3dResDict *)p, (const NNSG3dResName *)data_0204c1f8);
     }
     *(unsigned short *)((char *)a0 + 0xc8) = (unsigned short)r;
 

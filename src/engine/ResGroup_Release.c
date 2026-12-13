@@ -1,3 +1,5 @@
+#include "nnsys/g3d/util.h"
+
 /* Drops a reference to an 'HPAK' resource group; at zero releases every G3D resource of its section
  * 7. */
 

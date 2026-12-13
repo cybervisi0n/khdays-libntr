@@ -10,8 +10,9 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_mtx22.h"
 
-typedef struct { fx32 _00, _01, _10, _11; } MtxFx22;
 typedef struct { fx32 x, z; } XZ;
 
 #define FX32_ONE 0x1000
@@ -42,8 +43,6 @@ typedef struct RoomSegment {
 } RoomSegment;
 
 extern const short data_0203d210[];     /* FX_SinCosTable_ */
-extern s64 FX_DivFx64c(fx32 numer, fx32 denom);
-extern void MTX_Rot22_(MtxFx22 *m, fx32 sinVal, fx32 cosVal);
 
 #define CROSS_RATIO(n, d) ((fx32)(FX_DivFx64c(n, d) >> 5))
 

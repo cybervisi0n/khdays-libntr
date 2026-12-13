@@ -19,6 +19,8 @@ extern unsigned char *gSoundMgr;
 extern int RecentRing_Record(unsigned int a, unsigned int b);
 extern int ScriptPool_AllocSlot(void);
 
+#include "nnsys/snd/sndarc_player.h"
+
 extern void Sound_UpdateSpatial(int slot);
 
 typedef struct { unsigned int w[3]; } Blk3;
@@ -43,7 +45,7 @@ unsigned int Slot_Spawn(unsigned int param_1, unsigned int param_2, unsigned int
         *(unsigned short *)(slot + 0x14) |= 2;
     else
         *(unsigned short *)(slot + 0x14) &= ~2;
-    NNS_SndArcPlayerStartSeqArcEx((int *)(slot + 0x1c), *(short *)(slot + 0x16), -1, -1, param_1, param_2);
+    NNS_SndArcPlayerStartSeqArcEx((struct NNSSndHandle *)(slot + 0x1c), *(short *)(slot + 0x16), -1, -1, param_1, param_2);
     Sound_UpdateSpatial(slot);
     idx = slot - (int)(gSoundMgr + 0xb44e4);
     return ((idx / 32) << 24) | *(unsigned int *)(slot + 0x18);

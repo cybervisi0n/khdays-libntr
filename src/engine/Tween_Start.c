@@ -1,3 +1,5 @@
+#include "nitro/os/common/tick.h"
+
 /* Stamp llStartTick with GetTick64() and set flag bit 0, clearing bits 1 and 2. This is what makes
  * the object time-based: the elapsed time is measured against this stamp. */
 
