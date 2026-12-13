@@ -1,5 +1,7 @@
 
 
+#include "nnsys/g3d/kernel.h"
+
 /* Per-track anim object bound during a blend. BindAnimTrack sets +4 to
    FX32_ONE (0x1000) and +0 to 0 on this same kind of object ("speed"/"frame"
    there), but here +4 is also driven through a 0..0x1000 ramp while the
@@ -42,7 +44,7 @@ void Anim_StepCrossFade(BlendState *this_) {
     if (diff > this_->duration) {
         return;
     }
-    NNS_G3dRenderObjRemoveAnmObj((int *)((char *)this_ + 0x20), (int)out);
+    NNS_G3dRenderObjRemoveAnmObj((NNSG3dRenderObj *)((char *)this_ + 0x20), (NNSG3dAnmObj *)out);
     in->field_04 = 0x1000;
     this_->outTrack = in;
     this_->inTrack = 0;

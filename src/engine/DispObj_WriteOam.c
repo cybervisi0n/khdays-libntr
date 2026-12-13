@@ -8,11 +8,10 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_mtx22.h"
+#include "nitro/mi/memory.h"
+#include "nnsys/g2d/g2d_CellAnimation.h"
 
-typedef struct { fx32 _00, _01, _10, _11; } MtxFx22;
-typedef struct { fx32 x, y; } NNSG2dFVec2;
-typedef struct { u32 attr01; u16 attr2; u16 _3; } GXOamAttr;
-typedef struct NNSG2dCellData NNSG2dCellData;
 
 struct DispObjFlags { unsigned int visible : 1; };
 
@@ -29,14 +28,8 @@ typedef struct DispObj {
     fx32 scaleY;                        /* +0x88 */
 } DispObj;
 
-extern void MTX_Rot22_(MtxFx22 *pDst, fx32 sinVal, fx32 cosVal);
-extern void MI_CpuCopy8(const void *src, void *dest, u32 size);
-extern void MTX_ScaleApply22(const MtxFx22 *src, MtxFx22 *dst, fx32 x, fx32 y);
 
 extern int TableAppendRecord(void *base, MtxFx22 *pMtx);
-extern u16 func_020124e0(GXOamAttr *pDstOams, u16 numDstOam, const NNSG2dCellData *pCell,
-                         const MtxFx22 *pMtxSR, const NNSG2dFVec2 *pBaseTrans, u16 affineIndex,
-                         BOOL bDoubleAffine);   /* NNS_G2dMakeCellToOams */
 extern void DispObj_FinishOams(void *base, DispObj *obj, GXOamAttr *pOams, u16 numOams, int affineIndex);
 
 void DispObj_WriteOam(void *base, DispObj *obj)
@@ -67,7 +60,7 @@ void DispObj_WriteOam(void *base, DispObj *obj)
         bDouble = bAffine = 1;
     }
     if (bAffine) {
-        MTX_Rot22_(&mtxSR, obj->rotSin, obj->rotCos);
+        MTX_Rot22(&mtxSR, obj->rotSin, obj->rotCos);
         MI_CpuCopy8(&mtxSR, &mtxInv, sizeof(MtxFx22));
         MTX_ScaleApply22(&mtxSR, &mtxSR, sx, sy);
         MTX_ScaleApply22(&mtxInv, &mtxInv, FX_Inv(sx), FX_Inv(sy));
@@ -78,6 +71,6 @@ void DispObj_WriteOam(void *base, DispObj *obj)
         pMtx = 0;
     }
     DispObj_FinishOams(base, obj, oams,
-                  func_020124e0(oams, 128, obj->pCell, pMtx, &obj->pos, (u16)affineIndex, bDouble),
+                  NNS_G2dMakeCellToOams(oams, 128, obj->pCell, pMtx, &obj->pos, (u16)affineIndex, bDouble),
                   affineIndex);
 }

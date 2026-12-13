@@ -1,5 +1,6 @@
 
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_cp.h"
 
 
 extern const short data_0203d210[];

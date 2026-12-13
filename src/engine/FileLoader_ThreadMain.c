@@ -14,11 +14,11 @@
  * A failed read terminates the thread; every busy state yields (OS_RescheduleThread). */
 
 #include "nitro/types.h"
-
-typedef struct OSThreadQueue {
-    struct OSThread *head;
-    struct OSThread *tail;
-} OSThreadQueue;
+#include "nitro/fs/file.h"
+#include "nitro/os/common/printf.h"
+#include "nitro/os/common/thread.h"
+#include "nitro/os/common/message.h"
+#include "nnsys/snd/sndarc_loader.h"
 
 typedef struct LoaderRequest {
     struct LoaderRequest *next;         /* +0x00 */
@@ -97,7 +97,7 @@ void FileLoader_ThreadMain(void *arg)
                 OS_WakeupThread(&rd->idleQueue);
                 rd->request = 0;
             }
-            OS_ReceiveMessage(data_0204bc1c, &rd->request, 1);
+            OS_ReceiveMessage((OSMessageQueue *)data_0204bc1c, (OSMessage *)&rd->request, 1);
             if (rd->request == 0) {
                 return;
             }
@@ -106,11 +106,11 @@ void FileLoader_ThreadMain(void *arg)
             req = rd->request;
             switch (req->type) {
             case 0:
-                FS_OpenFileDirect(rd->file, req->u.file.archive, req->u.file.imageTop, req->u.file.imageBottom, 0);
+                FS_OpenFileDirect((FSFile *)rd->file, req->u.file.archive, req->u.file.imageTop, req->u.file.imageBottom, 0);
                 state = 4;
                 break;
             case 1:
-                FS_OpenFileDirect(rd->file, req->u.file.archive, req->u.file.imageTop, req->u.file.imageBottom, 0);
+                FS_OpenFileDirect((FSFile *)rd->file, req->u.file.archive, req->u.file.imageTop, req->u.file.imageBottom, 0);
                 state = 2;
                 break;
             case 2:
@@ -126,14 +126,14 @@ void FileLoader_ThreadMain(void *arg)
             rd->flags.prev = 1;
             rd->flags.first = 1;
             FSi_WaitForCardThread();
-            rd->len[rd->flags.cur] = FS_ReadFile(rd->file, rd->block[rd->flags.cur], 0x200);
+            rd->len[rd->flags.cur] = FS_ReadFile((FSFile *)rd->file, rd->block[rd->flags.cur], 0x200);
             state = 3;
             break;
         case 3:
             rd->flags.cur ^= 1;
             rd->flags.prev ^= 1;
             FSi_WaitForCardThread();
-            rd->len[rd->flags.cur] = FS_ReadFileAsync(rd->file, rd->block[rd->flags.cur], 0x200);
+            rd->len[rd->flags.cur] = FS_ReadFileAsync((FSFile *)rd->file, rd->block[rd->flags.cur], 0x200);
             if (rd->len[rd->flags.prev] == 0) {
                 break;
             }
@@ -150,23 +150,23 @@ void FileLoader_ThreadMain(void *arg)
                     rd->flags.first = 0;
                 }
                 if (func_02004484(req->uncomp, src, len) == 0) {
-                    FS_CloseFile(rd->file);
+                    FS_CloseFile((FSFile *)rd->file);
                     FlushLoaded(req->dest, req->size);
                     state = 7;
                 }
             }
-            FS_WaitAsync(rd->file);
+            FS_WaitAsync((FSFile *)rd->file);
             OS_RescheduleThread();
             break;
         case 4:
             FSi_WaitForCardThread();
-            rd->len[0] = FS_ReadFile(rd->file, req->dest + rd->len[1], 0x200);
+            rd->len[0] = FS_ReadFile((FSFile *)rd->file, req->dest + rd->len[1], 0x200);
             if (rd->len[0] == -1) {
                 OS_Terminate();
             } else {
                 rd->len[1] += rd->len[0];
                 if (rd->len[1] >= req->size) {
-                    FS_CloseFile(rd->file);
+                    FS_CloseFile((FSFile *)rd->file);
                     state = 7;
                 }
             }
@@ -174,16 +174,16 @@ void FileLoader_ThreadMain(void *arg)
             break;
         case 5:
             FSi_WaitForCardThread();
-            NNS_SndArcLoadSeq(req->u.snd.dataId, req->u.snd.heap);
+            NNS_SndArcLoadSeq(req->u.snd.dataId, (NNSSndHeapHandle)req->u.snd.heap);
             *req->u.snd.pState = 2;
             state = 7;
             OS_RescheduleThread();
             break;
         case 6:
             FSi_WaitForCardThread();
-            if (NNS_SndArcLoadSeqArc(req->u.snd.dataId, req->u.snd.heap) != 0) {
+            if (NNS_SndArcLoadSeqArc(req->u.snd.dataId, (NNSSndHeapHandle)req->u.snd.heap) != 0) {
                 FSi_WaitForCardThread();
-                *req->u.snd.pState = NNS_SndArcLoadBank(req->u.snd.waveId, req->u.snd.heap) ? 2 : 3;
+                *req->u.snd.pState = NNS_SndArcLoadBank(req->u.snd.waveId, (NNSSndHeapHandle)req->u.snd.heap) ? 2 : 3;
             } else {
                 *req->u.snd.pState = 3;
             }

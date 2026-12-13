@@ -1,6 +1,7 @@
 /* Resizes a memory block of a game heap's expanded heap (NNS_FndResizeForMBlockExpHeap). */
 
 #include "game/heap.h"
+#include <nnsys/fnd/expheap.h>
 
 
 

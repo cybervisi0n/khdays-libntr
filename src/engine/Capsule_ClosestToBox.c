@@ -5,6 +5,7 @@
  * the optional out pointers; the test's own result is returned. */
 
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
 
 typedef struct {
     VecFx32 pos;        /* 0x00 */

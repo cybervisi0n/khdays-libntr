@@ -8,16 +8,6 @@
 #include "nitro/types.h"
 #include "game/heap.h"
 
-typedef struct OSThreadQueue {
-    struct OSThread *head;
-    struct OSThread *tail;
-} OSThreadQueue;
-
-static inline void OS_InitThreadQueue(OSThreadQueue *queue)
-{
-    queue->head = queue->tail = 0;
-}
-
 typedef struct LoaderRequest {
     struct LoaderRequest *next;         /* +0x00 */
     char pad04[0x30 - 4];
@@ -40,7 +30,10 @@ extern void *data_0204bc1c;             /* request queue */
 extern void *data_0204bc3c[32];         /* request queue buffer */
 extern char data_0204bcbc[];            /* loader thread */
 extern char data_027e0350[];            /* loader thread stack top (DTCM) */
-extern void MI_CpuFill8(void *dest, int data, u32 size);
+#include "nitro/mi/memory.h"
+#include "nitro/fs/file.h"
+#include "nitro/os/common/message.h"
+#include "nitro/os/common/thread.h"
 
 extern void EnqueueGfxCmd0(void);
 extern void EnqueueGfxCmd1(void);
@@ -58,7 +51,7 @@ BOOL FileLoader_Init(void)
         MI_CpuFill8(gFileLoader.work, 0, 0x1800);
         gFileLoader.reader = ExpHeap_AllocOrDefault(0x420, 0x20, gMainHeap);
         gFileLoader.reader2 = ExpHeap_AllocOrDefault(0x460, 0x20, gMainHeap);
-        FS_InitFile(gFileLoader.reader2 + 0x400);
+        FS_InitFile((FSFile *)(gFileLoader.reader2 + 0x400));
         gFileLoader.pool = AllocFromExpHeapWrapper(0x600, gMainHeap);
         for (i = 0; i < 32; i++) {
             gFileLoader.pool[i].next = (i < 31) ? &gFileLoader.pool[i + 1] : 0;
@@ -66,10 +59,10 @@ BOOL FileLoader_Init(void)
         gFileLoader.freeList = gFileLoader.pool;
         gFileLoader.hookA = EnqueueGfxCmd0;
         gFileLoader.hookB = EnqueueGfxCmd1;
-        OS_InitMessageQueue(&data_0204bc1c, data_0204bc3c, 32);
+        OS_InitMessageQueue((OSMessageQueue *)&data_0204bc1c, (OSMessage *)data_0204bc3c, 32);
         OS_InitThreadQueue((OSThreadQueue *)(gFileLoader.reader2 + 0x44c));
-        OS_CreateThread(data_0204bcbc, FileLoader_ThreadMain, 0, data_027e0350, 0x240, 0x11);
-        OS_WakeupThreadDirect(data_0204bcbc);
+        OS_CreateThread((OSThread *)data_0204bcbc, FileLoader_ThreadMain, 0, data_027e0350, 0x240, 0x11);
+        OS_WakeupThreadDirect((OSThread *)data_0204bcbc);
     }
     return 1;
 }

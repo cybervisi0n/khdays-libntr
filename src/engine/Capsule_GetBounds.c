@@ -3,6 +3,7 @@
  * min x/y/z then max x/y/z. */
 
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
 
 typedef struct {
     VecFx32 pos;        /* 0x00 */

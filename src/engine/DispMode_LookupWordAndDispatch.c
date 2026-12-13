@@ -4,9 +4,10 @@
  * The table load must be written inline as `tbl[*reg & 7]`: bound to a `mode` local first,
  * mwcc schedules the load after the boolean materialisation and colours the flag one
  * register away from the ROM's r0. */
-extern void *GX_SetGraphicsMode();
+#include "nitro/gx/gx.h"
 
-void *DispMode_LookupWordAndDispatch(int *tbl) {
+void DispMode_LookupWordAndDispatch(void *tbl_) {
+    int *tbl = (int *)tbl_;
     volatile unsigned int *reg = (volatile unsigned int *)0x4000000;
     int v = tbl[*reg & 7];
     int on = (*reg & 8) != 0;
@@ -14,5 +15,5 @@ void *DispMode_LookupWordAndDispatch(int *tbl) {
     if (v >= 8) {
         v -= 8;
     }
-    return GX_SetGraphicsMode(1, v, b2);
+    GX_SetGraphicsMode((GXDispMode)1, (GXBGMode)v, (GXBG0As)b2);
 }

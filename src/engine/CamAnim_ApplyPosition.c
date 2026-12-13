@@ -1,13 +1,8 @@
 
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
 
-typedef struct MtxFx33 {
-    fx32 _00, _01, _02;
-    fx32 _10, _11, _12;
-    fx32 _20, _21, _22;
-} MtxFx33;
-
-extern void MTX_MultVec33(const VecFx32 *vec, const MtxFx33 *m, VecFx32 *dst);
 
 extern VecFx32 data_020420e8;
 
@@ -62,7 +57,7 @@ void CamAnim_ApplyPosition(Self *self, Src *src)
         self->field_2c = 0;
         MTX_MultVec33(&vec, &src->mtx, &self->field_3c);
         MTX_MultVec33((VecFx32 *)&self->field_24, &src->mtx, (VecFx32 *)&self->field_24);
-        VEC_Add((int *)&self->field_24, (int *)&self->field_30, (int *)&self->field_24);
+        VEC_Add((const VecFx32 *)&self->field_24, (const VecFx32 *)&self->field_30, (VecFx32 *)&self->field_24);
     } else {
         int c2 = src->field_0c;
         int b2 = src->field_08;
@@ -72,6 +67,6 @@ void CamAnim_ApplyPosition(Self *self, Src *src)
         MTX_MultVec33(&vec, &src->mtx, &self->field_3c);
     }
 
-    VEC_Add((int *)&self->field_24, (int *)&self->field_48, (int *)&self->field_24);
-    VEC_Add((int *)&self->field_30, (int *)&self->field_48, (int *)&self->field_30);
+    VEC_Add((const VecFx32 *)&self->field_24, (const VecFx32 *)&self->field_48, (VecFx32 *)&self->field_24);
+    VEC_Add((const VecFx32 *)&self->field_30, (const VecFx32 *)&self->field_48, (VecFx32 *)&self->field_30);
 }

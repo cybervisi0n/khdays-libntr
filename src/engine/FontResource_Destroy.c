@@ -2,6 +2,8 @@
 
 #include "game/heap.h"
 
+#include <nnsys/fnd/expheap.h>
+
 extern void NNSi_FndFreeFromDefaultHeap(void *);
 
 extern GameHeap *gSubHeap;

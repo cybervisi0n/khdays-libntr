@@ -3,6 +3,7 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_cp.h"
 
 typedef struct CollisionEdgePlane {
     s16 x;
@@ -61,7 +62,6 @@ typedef union CollisionObjectView {
 
 extern u32 Mem_CompareBytes(const void *, const void *, int);
 
-extern s64 FX_GetDivResultFx64c(void);
 
 #define CollisionEdgePlane_Evaluate(edge, px, pz) \
     ((s32)(((s64)(px) * (edge)->x + (s64)(pz) * (edge)->z + 0x800) >> 12))

@@ -7,8 +7,8 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct { fx32 _00, _01, _02, _10, _11, _12, _20, _21, _22, _30, _31, _32; } MtxFx43;
+#include "nitro/fx/fx_mtx43.h"
+#include "nitro/gx/g3imm.h"
 
 #define reg_G3_TEXCOORD       (*(REGType32v *)0x04000488)
 #define reg_G3_VTX_16         (*(REGType32v *)0x0400048c)
@@ -23,13 +23,13 @@ typedef struct { fx32 _00, _01, _02, _10, _11, _12, _20, _21, _22, _30, _31, _32
 #define GX_BEGIN_QUADS 1
 #define GX_CULL_NONE 3
 
-static inline void G3_Vtx(fx16 x, fx16 y, fx16 z)
+static inline void Billboard_Vtx(fx16 x, fx16 y, fx16 z)
 {
     reg_G3_VTX_16 = GX_FX16PAIR(x, y);
     reg_G3_VTX_16 = (u32)(u16)z;
 }
 
-static inline void G3_VtxXY(fx16 x, fx16 y)
+static inline void Billboard_VtxXY(fx16 x, fx16 y)
 {
     reg_G3_VTX_XY = GX_FX16PAIR(x, y);
 }
@@ -61,8 +61,6 @@ typedef struct Billboard {
 
 extern MtxFx43 data_020473e0;   /* view matrix */
 extern MtxFx43 data_020428e0;   /* billboard matrix */
-extern void MTX_MultVec43(const VecFx32 *vec, const MtxFx43 *m, VecFx32 *dst);
-extern void G3_LoadMtx43(const MtxFx43 *m);
 
 void Billboard_DrawList(Billboard **ppList)
 {
@@ -78,13 +76,13 @@ void Billboard_DrawList(Billboard **ppList)
         reg_G3_POLYGON_ATTR = (node->alpha << 16) | ((node->polygonId << 24) | (GX_CULL_NONE << 6));
         reg_G3_BEGIN_VTXS = GX_BEGIN_QUADS;
         G3_TexCoordPx(node->s0, node->t0);
-        G3_Vtx(-hw, node->height, 0);
+        Billboard_Vtx(-hw, node->height, 0);
         G3_TexCoordPx(node->s0, node->t1);
-        G3_VtxXY(-hw, 0);
+        Billboard_VtxXY(-hw, 0);
         G3_TexCoordPx(node->s1, node->t1);
-        G3_VtxXY(hw, 0);
+        Billboard_VtxXY(hw, 0);
         G3_TexCoordPx(node->s1, node->t0);
-        G3_VtxXY(hw, node->height);
+        Billboard_VtxXY(hw, node->height);
         reg_G3_END_VTXS = 0;
     }
 }

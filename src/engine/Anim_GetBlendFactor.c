@@ -16,7 +16,8 @@
  * is used here, so it is prototyped to return int.
  */
 
-#inlude "nitro/fx/fx.h"
+#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_cp.h"
 
 typedef struct {
     short sin;

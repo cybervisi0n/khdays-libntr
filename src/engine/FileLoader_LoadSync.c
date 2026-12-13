@@ -15,7 +15,9 @@ typedef struct FSFile FSFile;
 
 extern void FSi_WaitForCardThread(void);
 extern int Archive_OpenSubfileByHandle(void *file, u32 id);
-extern int strlen(const char *s);
+#include "nitro/fs/file.h"
+#include "nitro/os/common/printf.h"
+#include <string.h>
 extern char *Msg_BuildLangPath(char *name);
 
 extern void *Stream_StartUncomp(char *rd, FSFile *file, void *dest, int *pSize, int **heap, int unused,
@@ -29,7 +31,7 @@ extern int func_02004484(void *context, void *src, int len);
 extern char *gFileLoader[];
 extern const unsigned char data_02041c48[128];
 
-static inline int toupper(int c)
+static inline int LoadSync_ToUpper(int c)
 {
     return (c < 0 || c >= 128) ? c : data_02041c48[c];
 }
@@ -51,7 +53,7 @@ int FileLoader_LoadSync(const void *data, void *buffer, int size)
     int len;
     char *rd = gFileLoader[0];
 
-    FS_InitFile(file);
+    FS_InitFile((FSFile *)file);
     FSi_WaitForCardThread();
 
     if ((u32)data & 0x80000000) {
@@ -59,11 +61,11 @@ int FileLoader_LoadSync(const void *data, void *buffer, int size)
         flag = (int)Archive_SubfileIsCompressed((u32)data);
     } else {
         int nameLen = strlen((const char *)data);
-        FS_OpenFile(file, Msg_BuildLangPath((char *)data));
+        FS_OpenFile((FSFile *)file, Msg_BuildLangPath((char *)data));
 
         flag = 0;
         if (((const char *)data)[nameLen - 2] == '.' &&
-            toupper(((const char *)data)[nameLen - 1]) == 'Z') {
+            LoadSync_ToUpper(((const char *)data)[nameLen - 1]) == 'Z') {
             flag = 1;
         }
     }
@@ -75,9 +77,9 @@ int FileLoader_LoadSync(const void *data, void *buffer, int size)
             do {
                 *(unsigned char *)(rd + 0x414) ^= 1;
                 *(unsigned char *)(rd + 0x415) ^= 1;
-                FS_WaitAsync(file);
+                FS_WaitAsync((FSFile *)file);
                 ((int *)(rd + 0x418))[*(unsigned char *)(rd + 0x414)] =
-                    FS_ReadFileAsync(file, rd + (*(unsigned char *)(rd + 0x414) << 9), 0x200);
+                    FS_ReadFileAsync((FSFile *)file, rd + (*(unsigned char *)(rd + 0x414) << 9), 0x200);
                 if (((int *)(rd + 0x418))[*(unsigned char *)(rd + 0x415)] != 0 &&
                     ((int *)(rd + 0x418))[*(unsigned char *)(rd + 0x415)] == -1) {
                     OS_Terminate();
@@ -91,9 +93,9 @@ int FileLoader_LoadSync(const void *data, void *buffer, int size)
         if (len > size) {
             len = -1;
         } else {
-            FS_ReadFile(file, buffer, len);
+            FS_ReadFile((FSFile *)file, buffer, len);
         }
     }
-    FS_CloseFile(file);
+    FS_CloseFile((FSFile *)file);
     return len;
 }

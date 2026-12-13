@@ -1,6 +1,7 @@
 /* Feeds the active camera part's position and view direction to the sound listener. */
 
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
 #include "game/engine.h"
 
 

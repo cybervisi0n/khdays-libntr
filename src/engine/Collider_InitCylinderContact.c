@@ -5,7 +5,7 @@
 
 
 extern void func_01ffcfd0(VecFx32 *a, void *b);
-extern int  VEC_DotProductFx16(VecFx32 *a, void *b);
+#include "stubs.h"
 
 void Collider_InitCylinderContact(char *a, char *b, char *c) {
     VecFx32 tmp;
@@ -15,6 +15,6 @@ void Collider_InitCylinderContact(char *a, char *b, char *c) {
     VEC_Subtract(&tmp, (const VecFx32 *)(a + 0x2c), &diff);
     diff.y = 0;
     func_01ffcfd0(&diff, c + 0x14);
-    *(int *)(c + 0x1c) = VEC_DotProductFx16(&tmp, c + 0x14);
+    *(int *)(c + 0x1c) = VEC_DotProductFx16(&tmp, (const VecFx16 *)(c + 0x14));
     *(int *)(c + 0x80) = *(int *)(a + 0x24);
 }

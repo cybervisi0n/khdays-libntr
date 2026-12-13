@@ -1,6 +1,8 @@
 
 
 
+#include "nnsys/g3d/kernel.h"
+
 /* pAnim: per-track animation binding state, embeds an NNSG3dRenderObj at +0x20. */
 typedef struct {
     short field_00;
@@ -26,13 +28,13 @@ void BindAnimTrack(AnimState *anim, unsigned short nTrack, BlendTable *table, sh
         return;
 
     if (cur != 0)
-        NNS_G3dRenderObjRemoveAnmObj((int *)((char *)anim + 0x20), (int)cur);
+        NNS_G3dRenderObjRemoveAnmObj((NNSG3dRenderObj *)((char *)anim + 0x20), (NNSG3dAnmObj *)cur);
 
     anim->blend[nTrack] = nBlend;
     if (nBlend >= 0) {
         target = table->blendAnms[nTrack][nBlend];
         anim->boundAnm[nTrack] = target;
-        NNS_G3dRenderObjAddAnmObj((char *)anim + 0x20, target);
+        NNS_G3dRenderObjAddAnmObj((NNSG3dRenderObj *)((char *)anim + 0x20), (NNSG3dAnmObj *)target);
 
         *(int *)((char *)anim->boundAnm[nTrack] + 4) = 0x1000; /* speed = FX32_ONE */
         *(int *)anim->boundAnm[nTrack] = 0;                    /* frame = 0 */

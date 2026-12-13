@@ -1,8 +1,8 @@
 /* Binds the animation resource and fills the per-track index table from its track offsets. */
 
 #include "nitro/types.h"
+#include "nitro/mi/memory.h"
 
-extern void MIi_CpuClear16(u16 data, void *destp, u32 size);
 extern u32 data_02042498;
 
 struct A {

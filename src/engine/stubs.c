@@ -6,3 +6,9 @@ void *NNS_FndAllocFromDefaultExpHeapEx(unsigned int size, int alignment)
     (void)size; (void)alignment;
     return 0;
 }
+
+fx32 VEC_DotProductFx16(const VecFx32 *point, const VecFx16 *normal)
+{
+    (void)point; (void)normal;
+    return 0;
+}

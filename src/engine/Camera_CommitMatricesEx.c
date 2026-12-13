@@ -14,6 +14,8 @@
 /* Camera actor: near/far words then the look-at points. */
 
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_mtx44.h"
+#include "nitro/fx/fx_mtx43.h"
 
 typedef struct {
     char    _0[0xc];
@@ -36,11 +38,11 @@ extern char    data_020473e0[];   /* view (look-at) matrix output */
 
 void Camera_CommitMatricesEx(CamActor *param_1, int param_2, int param_3, int param_4, int param_5)
 {
-    MTX_OrthoW(param_2, param_3, param_4, param_5, param_1->fC, param_1->f10, 0x1000, data_0204739c);
+    MTX_OrthoW(param_2, param_3, param_4, param_5, param_1->fC, param_1->f10, 0x1000, (MtxFx44 *)data_0204739c);
     NNS_G3dGlb.flags &= ~0x50;
     data_020475ac = param_1->pos;
     data_020475b8 = param_1->up;
     data_020475c4 = param_1->target;
-    MTX_LookAt(&param_1->pos, &param_1->up, &param_1->target, data_020473e0);
+    MTX_LookAt(&param_1->pos, &param_1->up, &param_1->target, (MtxFx43 *)data_020473e0);
     NNS_G3dGlb.flags &= ~0xe8;
 }

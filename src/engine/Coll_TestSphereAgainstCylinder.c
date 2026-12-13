@@ -5,6 +5,7 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_cp.h"
 
 typedef struct CollisionObject {
  u8 pad00[0x2c]; VecFx32 position2c; s32 radius38,height3c;
@@ -15,7 +16,6 @@ typedef struct CollCastState {
  u8 pad60[0x74-0x60]; s32 nRadius,nNearestHit;
 } CollCastState;
 
-extern s64 FX_DivFx64c(s32,s32);
 #define MUL(a,b) ((s32)(((s64)(a)*(b)+0x800)>>12))
 s32 Coll_TestSphereAgainstCylinder(CollisionObject *object,CollCastState *query)
 {

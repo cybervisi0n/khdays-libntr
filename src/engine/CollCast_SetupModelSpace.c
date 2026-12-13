@@ -2,6 +2,7 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
 
 typedef struct CollCastState {
     s32 mode00;

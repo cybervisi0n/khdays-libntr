@@ -12,7 +12,9 @@ extern int *Loader_PopFreeRequest(void);
 
 extern void FSi_WaitForCardThread(void);
 extern int Archive_OpenSubfileByHandle(void *file, u32 id);
-extern int strlen(const char *s);
+#include "nitro/fs/file.h"
+#include "nitro/os/common/message.h"
+#include <string.h>
 extern char *Msg_BuildLangPath(char *name);
 
 extern void *Loader_SetupLZDecompress(char *self, void *file, void *existing, int maxSize, int **heap, int id);
@@ -21,7 +23,7 @@ extern void *Loader_SetupLZDecompress(char *self, void *file, void *existing, in
 extern char data_0204bc1c[];
 extern const unsigned char data_02041c48[128];
 
-static inline int toupper(int c)
+static inline int LoadInto_ToUpper(int c)
 {
     return (c < 0 || c >= 128) ? c : data_02041c48[c];
 }
@@ -37,7 +39,7 @@ int FileLoader_LoadInto(const void *data, void *buffer, int maxSize)
         return 0;
     }
 
-    FS_InitFile(file);
+    FS_InitFile((FSFile *)file);
     FSi_WaitForCardThread();
 
     if ((u32)data & 0x80000000) {
@@ -45,11 +47,11 @@ int FileLoader_LoadInto(const void *data, void *buffer, int maxSize)
         flag = (int)Archive_SubfileIsCompressed((u32)data);
     } else {
         int len = strlen((const char *)data);
-        FS_OpenFile(file, Msg_BuildLangPath((char *)data));
+        FS_OpenFile((FSFile *)file, Msg_BuildLangPath((char *)data));
 
         flag = 0;
         if (((const char *)data)[len - 2] == '.' &&
-            toupper(((const char *)data)[len - 1]) == 'Z') {
+            LoadInto_ToUpper(((const char *)data)[len - 1]) == 'Z') {
             flag = 1;
         }
     }
@@ -72,11 +74,11 @@ int FileLoader_LoadInto(const void *data, void *buffer, int maxSize)
         }
     }
 
-    FS_CloseFile((char *)file);
-    OS_SendMessage(data_0204bc1c, self, 1);
+    FS_CloseFile((FSFile *)file);
+    OS_SendMessage((OSMessageQueue *)data_0204bc1c, (OSMessage)self, 1);
     return self[11];
 
 fail:
-    FS_CloseFile((char *)file);
+    FS_CloseFile((FSFile *)file);
     return -1;
 }

@@ -27,6 +27,7 @@
 /* Camera actor: projection setup words at the top, then the look-at points. */
 
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_mtx43.h"
 
 typedef struct {
     int     projParams[4];  /* +0x00: perspective build inputs */
@@ -50,8 +51,6 @@ extern char data_0204739c[];   /* projection matrix output */
 extern char data_020473e0[];   /* view (look-at) matrix output */
 
 extern void Camera_BuildProjectionMtx(int a, int b, int c, int d, int e, int scale, void *projOut);
-extern void MTX_LookAt(const VecFx32 *pos, const VecFx32 *up, const VecFx32 *target,
-                          void *viewOut);
 
 void Camera_CommitMatrices(CamActor *cam)
 {
@@ -61,6 +60,6 @@ void Camera_CommitMatrices(CamActor *cam)
     NNS_G3dGlb.cachePos = cam->pos;
     NNS_G3dGlb.cacheUp = cam->up;
     NNS_G3dGlb.cacheTarget = cam->target;
-    MTX_LookAt(&cam->pos, &cam->up, &cam->target, data_020473e0);
+    MTX_LookAt(&cam->pos, &cam->up, &cam->target, (MtxFx43 *)data_020473e0);
     NNS_G3dGlb.flags &= ~0xe8;
 }

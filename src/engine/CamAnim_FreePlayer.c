@@ -1,6 +1,10 @@
 /* Frees the animation player to the default heap allocator. */
 
-extern int NNSi_FndGetAllocatorForDefaultHeap();
+#include <nitro/os/common/arena.h>
+#include <nitro/os/common/alloc.h>
+#include <nnsys/fnd/allocator.h>
+
+extern void *NNSi_FndGetAllocatorForDefaultHeap(int idx);
 
 
 void CamAnim_FreePlayer(void *ptr) {

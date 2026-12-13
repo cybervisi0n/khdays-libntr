@@ -2,8 +2,8 @@
  * heap when none is given. */
 
 #include "game/heap.h"
+#include "nnsys/fnd/expheap.h"
 
-extern void *NNS_FndAllocFromExpHeapEx(struct NNSiFndHeapHead *heap, u32 size, int alignment);
 extern GameHeap *gCurrentHeap;
 
 void *AllocFromExpHeapWrapper(u32 size, GameHeap *heap) {

@@ -2,8 +2,8 @@
  * the last frame. */
 
 #include "nitro/fx/fx.h"
-
-extern void MI_CpuCopy8(const void *src, void *dst, unsigned int size);
+#include "nitro/fx/fx_vec.h"
+#include "nitro/mi/memory.h"
 
 extern void DispatchWithReentrantScratch(void *a, void *b);
 

@@ -3,11 +3,12 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "nnsys/g3d/glbstate.h"
+#include "nnsys/g3d/kernel.h"
+#include "nnsys/g3d/sbc.h"
+#include "nnsys/g3d/util.h"
 
 typedef struct Quat { fx32 w, x, y, z; } Quat;
-typedef struct MtxFx33 { fx32 m[3][3]; } MtxFx33;
-typedef struct MtxFx43 { fx32 m[4][3]; } MtxFx43;
-typedef struct MtxFx44 { fx32 m[4][4]; } MtxFx44;
 
 typedef struct Flags5c {
     int bit0 : 1;
@@ -56,21 +57,9 @@ typedef struct Self {
     ObjList *objList;        /* +0x90 */
 } Self;
 
-typedef struct NNSG3dGlb {
-    u32 cmd0;
-    u32 mtxmode_proj;
-    MtxFx44 projMtx;
-    u32 mtxmode_posvec;
-    MtxFx43 cameraMtx;
-    u32 cmd1;
-    u8 pad80_d4[0x54];
-    u32 flag;
-} NNSG3dGlb;
-
 extern VecFx32 data_02047458;
 extern MtxFx33 data_02047428;
 extern VecFx32 data_0204744c;
-extern NNSG3dGlb NNS_G3dGlb;
 
 extern void Mtx33_FromQuat(MtxFx33 *mtx, const Quat *q);
 extern void Widget_SetTagWord(u16 *p, u16 v);
@@ -112,12 +101,12 @@ void Obj_RenderModel(Self *self, int region)
         }
     }
     Gfx_ApplyBaseTransform();
-    NNS_G3dDraw(&self->renderCtx->objFlags);
+    NNS_G3dDraw((NNSG3dRenderObj *)&self->renderCtx->objFlags);
 
     if (self->objList != 0) {
         node = (ObjNode *)List_First(self->objList);
         while (node != 0) {
-            if (NNS_G3dGetResultMtx(&self->renderCtx->objFlags, &pos, &nrm, node->nodeID)) {
+            if (NNS_G3dGetResultMtx((const NNSG3dRenderObj *)&self->renderCtx->objFlags, &pos, &nrm, node->nodeID)) {
                 SrtTransform_SetIdentity((char *)node + 4);
                 if (node->flags & 1) {
                     Srt_SetTranslation((char *)node + 4, &pos.m[3]);

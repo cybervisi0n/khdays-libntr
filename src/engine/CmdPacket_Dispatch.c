@@ -5,6 +5,7 @@
  * build keeps the empty check loop). The packet is then emptied and marked idle. */
 
 #include "nitro/types.h"
+#include "nitro/mi/memory.h"
 
 typedef struct {
     u16 flag : 1;
@@ -25,7 +26,6 @@ typedef struct {
 } EffectMgr;
 
 extern EffectMgr *data_0204c22c;
-extern void MI_CpuCopy8(const void *src, void *dst, unsigned int size);
 
 void CmdPacket_Dispatch(CmdPacket *pk)
 {

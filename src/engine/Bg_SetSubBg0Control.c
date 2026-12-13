@@ -1,8 +1,10 @@
 /* Program BG0CNT engine B (0x04001008) for a BG ext-palette slot. */
 
 
+#include "nitro/gx/gx_vramcnt.h"
+
 void Bg_SetSubBg0Control(int size, int colorMode, int screenBase, int charBase) {
-    int bank = GX_GetBankForBGExtPltt(size);
+    int bank = GX_GetBankForBGExtPltt();
     int extPal;
     if (bank == 0x20 || bank == 0x10 || bank == 0x60) {
         extPal = 0;

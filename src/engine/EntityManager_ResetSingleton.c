@@ -3,7 +3,7 @@
  * memset shape; refine if a caller shows more. */
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
-extern void MI_CpuFill8(void *dst, unsigned char val, unsigned int size);
+#include "nitro/mi/memory.h"
 
 extern void *gEntityMgr;
 

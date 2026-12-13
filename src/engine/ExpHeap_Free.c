@@ -2,11 +2,13 @@
  * given. */
 
 #include "game/heap.h"
+#include <nnsys/fnd/expheap.h>
 
 
 extern GameHeap *gCurrentHeap;
 
 int ExpHeap_Free(void *block, GameHeap *heap) {
     if (heap == 0) heap = gCurrentHeap;
-    return NNS_FndFreeToExpHeap(heap->handle, block);
+    NNS_FndFreeToExpHeap(heap->handle, block);
+    return 0;
 }

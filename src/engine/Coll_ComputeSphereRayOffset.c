@@ -3,6 +3,8 @@
  */
 
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
+#include "nitro/fx/fx_cp.h"
 
 
 

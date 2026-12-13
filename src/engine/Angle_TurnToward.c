@@ -6,6 +6,7 @@
 
 #include "game/engine.h"
 
+extern int Fx_Acos(int x);
 extern short data_0203d210[];
 
 #define ANG2IDX(a) ((unsigned short)(((long long)(a) * 0x28be60db9391LL + 0x80000000000LL) >> 44) >> 4)

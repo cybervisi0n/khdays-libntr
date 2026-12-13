@@ -36,17 +36,18 @@
  */
 
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
+#include "nitro/fx/fx_mtx43.h"
 
 extern short data_0203d210[];   /* global {s16 sin, s16 cos} angle table, 4 bytes per entry */
 extern int  Anim_GetBlendFactor(int curveId, int timerId, int timer);
 extern int  ArrayEntryPtrD0(int anchorIndex);
 extern int  Anim_InterpEased(int t, int target, int curve, int base);
 extern int  ScaleAroundPivot(int t, int base, int target);
+/* MTX_MakeRotXY43 is an engine-internal function (src/engine/MTX_MakeRotXY43.c), not in libntr. */
 extern void MTX_MakeRotXY43(int *dstMtx, unsigned angleX, unsigned angleY);
 
 
-
-extern void MTX_MultVec43(const void *v, const int *m, void *out);
 
 void Obj_StepMotionTransform(int *param_1, int *param_2, int *param_3, int *param_4, int *param_5)
 {
@@ -119,8 +120,8 @@ void Obj_StepMotionTransform(int *param_1, int *param_2, int *param_3, int *para
         } else {
             vPos = vScale;
         }
-        VEC_Subtract(&vPos, param_1 + 0x31, aiStack_30);
-        VEC_MultAdd(iVar2, aiStack_30, param_1 + 0x31, param_1 + 6);
+        VEC_Subtract(&vPos, (const VecFx32 *)(param_1 + 0x31), (VecFx32 *)aiStack_30);
+        VEC_MultAdd(iVar2, (const VecFx32 *)aiStack_30, (const VecFx32 *)(param_1 + 0x31), (VecFx32 *)(param_1 + 6));
         iVar3 = ScaleAroundPivot(iVar2, param_1[0x29], param_1[0x2f]);
         local_70 = -iVar3;
         iVar3 = ScaleAroundPivot(iVar2, param_1[0x28], param_1[0x2e]);
@@ -135,8 +136,8 @@ void Obj_StepMotionTransform(int *param_1, int *param_2, int *param_3, int *para
         param_1[9] = 0;
         param_1[10] = 0;
         param_1[0xb] = local_74;
-        MTX_MultVec43(param_1 + 9, aiStack_60, param_1 + 9);
-        VEC_Add(param_1 + 9, param_1 + 6, param_1 + 9);
+        MTX_MultVec43((const VecFx32 *)(param_1 + 9), (const MtxFx43 *)aiStack_60, (VecFx32 *)(param_1 + 9));
+        VEC_Add((const VecFx32 *)(param_1 + 9), (const VecFx32 *)(param_1 + 6), (VecFx32 *)(param_1 + 9));
         {
             int i2;
             param_1[0xc] = local_78;

@@ -3,7 +3,7 @@
 
 #include "game/heap.h"
 
-extern void *NNS_FndAllocFromExpHeapEx(struct NNSiFndHeapHead *heap, u32 size, int alignment);
+#include <nnsys/fnd/expheap.h>
 extern GameHeap *gCurrentHeap;
 
 void *ExpHeap_AllocOrDefault(u32 size, int alignment, GameHeap *heap) {

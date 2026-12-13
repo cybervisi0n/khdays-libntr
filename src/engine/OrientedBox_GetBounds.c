@@ -4,6 +4,7 @@
  * combination, and the per-component minimum and maximum over the corners are written out. */
 
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
 
 typedef struct OrientedBox {
     VecFx32 centre;                     /* +0x00 */

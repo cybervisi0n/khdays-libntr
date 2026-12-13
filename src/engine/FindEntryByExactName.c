@@ -24,7 +24,7 @@ typedef struct SymbolTable {
     SymbolEntry *pEntries;
 } SymbolTable;
 
-extern int strncmp(const char *a, const char *b, unsigned int n);
+#include <string.h>
 
 SymbolEntry *FindEntryByExactName(SymbolTable *pTable, const char *pName)
 {

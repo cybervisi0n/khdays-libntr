@@ -6,19 +6,8 @@
  * base[0x4634] and hands over to OamBuffer_Flush(base, arg). */
 
 #include "nitro/types.h"
+#include "nnsys/g2d/g2d_CellAnimation.h"
 
-#define REG_BLDALPHA    (*(vu16 *)0x04000052)
-#define REG_DB_BLDALPHA (*(vu16 *)0x04001052)
-
-static inline void G2_ChangeBlendAlpha(int eva, int evb)
-{
-    REG_BLDALPHA = (unsigned short)(eva | evb << 8);
-}
-
-static inline void G2S_ChangeBlendAlpha(int eva, int evb)
-{
-    REG_DB_BLDALPHA = (unsigned short)(eva | evb << 8);
-}
 struct Flags { unsigned f0 : 1, f1 : 1, f2 : 1; };
 extern void DispObj_WriteOam(int base, int entry);
 
@@ -40,7 +29,7 @@ void DispObjList_Update(int base, int arg)
             DispObj_WriteOam(base, node);
         }
         if (((struct Flags *)(node + 0x78))->f1) {
-            NNS_G2dTickCellAnimation((unsigned int *)(node + 0x14), 0x1000);
+            NNS_G2dTickCellAnimation((NNSG2dCellAnimation *)(node + 0x14), 0x1000);
         }
     }
     *(int *)(base + 0x4634) = 0;

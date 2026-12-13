@@ -1,10 +1,9 @@
 /* Looks a name up in the model's G3D resource dictionary (the name is padded to 16 bytes first);
  * returns its index or -1. */
 
-extern void MI_CpuFill8(void *dst, unsigned char val, unsigned int size);
-extern void MI_CpuCopy8(const void *src, void *dst, unsigned int size);
-extern int strlen(void *p);
-
+#include "nitro/mi/memory.h"
+#include <string.h>
+#include <nnsys/g3d/binres/res_struct_accessor.h>
 
 extern char data_0204ca98[];
 
@@ -23,7 +22,7 @@ int FindResourceIndexByName(void *a0, void *a1) {
     if (q == (void *)0) {
         r = -1;
     } else {
-        r = NNS_G3dGetResDictIdxByName(q, data_0204ca98);
+        r = NNS_G3dGetResDictIdxByName((const NNSG3dResDict *)q, (const NNSG3dResName *)data_0204ca98);
     }
     if (r < 0) r = -1;
     return r;

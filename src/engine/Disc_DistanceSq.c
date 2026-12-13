@@ -21,18 +21,12 @@ typedef struct Disc {
 
 
 
-extern fx64c FX_DivFx64c(fx32 numer, fx32 denom);     /* FX_DivFx64c */
+#include "nitro/fx/fx_vec.h"
+#include "nitro/fx/fx_cp.h"
 
-static inline fx32 FX_Mul(fx32 v1, fx32 v2)
+static inline fx32 Disc_Mul(fx32 v1, fx32 v2)
 {
     return (fx32)(((fx64)v1 * v2 + 0x800LL) >> 12);
-}
-
-static inline fx32 FX_Mul32x64c(fx32 v32, fx64c v64c)
-{
-    fx64 tmp = v64c * v32 + 0x80000000LL;
-
-    return (fx32)(tmp >> 32);
 }
 
 #define VEC_MAG_SQ(v) ((fx32)(((fx64)(v).x * (v).x + (fx64)(v).y * (v).y + (fx64)(v).z * (v).z + 0x800) >> 12))
@@ -54,9 +48,9 @@ fx32 Disc_DistanceSq(const VecFx32 *p, const Disc *disc)
     VEC_MultAdd(-h, &disc->normal, &d, &r);
     rr = VEC_MAG_SQ(r);
     if (disc->filled) {
-        if (rr <= FX_Mul(disc->radius, disc->radius)) {
+        if (rr <= Disc_Mul(disc->radius, disc->radius)) {
             VEC_Add(&disc->centre, &r, &c);
-            return FX_Mul(h, h);
+            return Disc_Mul(h, h);
         }
         k = FX_DivFx64c(disc->radius, FX_Sqrt(rr));
         r.x = FX_Mul32x64c(r.x, k);
@@ -75,5 +69,5 @@ fx32 Disc_DistanceSq(const VecFx32 *p, const Disc *disc)
         VEC_Subtract(p, &c, &diffB);
         return VEC_MAG_SQ(diffB);
     }
-    return FX_Mul(disc->radius, disc->radius) + FX_Mul(h, h);
+    return Disc_Mul(disc->radius, disc->radius) + Disc_Mul(h, h);
 }

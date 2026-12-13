@@ -3,8 +3,11 @@
 
 
 
+#include "nitro/gx/gx.h"
+#include "nitro/gx/gx_vramcnt.h"
+
 void Bg_SetMainBg1Control(int size, int colorMode, int screenBase, int charBase) {
-    int bank = GX_GetBankForBGExtPltt(size);
+    int bank = GX_GetBankForBGExtPltt();
     int extPal;
     if (bank == 0x20 || bank == 0x10 || bank == 0x60) {
         extPal = 0;

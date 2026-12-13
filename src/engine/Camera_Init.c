@@ -17,9 +17,7 @@
  * accesses share the index.
  */
 
-typedef struct {
-    int nX, nY, nZ;
-} VecFx32;
+#include "nitro/fx/fx.h"
 
 extern void CamAnim_Release(unsigned int *dst, unsigned int a, unsigned int b, unsigned int c);
 extern void Projection_LoadDefaults(unsigned int *proj);   /* Projection_LoadDefaults */

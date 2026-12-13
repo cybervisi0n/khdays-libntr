@@ -4,6 +4,8 @@
    established BlendTable in src/engine/BindAnimTrack.c. */
 
 #include "nitro/types.h"
+#include "nitro/fx/fx_cp.h"
+#include "nnsys/g3d/kernel.h"
 
 typedef struct {
     u16 numBlends[5];
@@ -44,7 +46,7 @@ void Anim_BlendToTrack(AnimState *anim, u16 nTrack, BlendTable *table, short nBl
     if (anim->flags & 4) {
         void *bound = anim->boundAnm[nTrack];
         if (bound != 0)
-            NNS_G3dRenderObjRemoveAnmObj((int *)((char *)anim + 0x20), (int)bound);
+            NNS_G3dRenderObjRemoveAnmObj((NNSG3dRenderObj *)((char *)anim + 0x20), (NNSG3dAnmObj *)bound);
         anim->blend[nTrack] = anim->pendingBlend[nTrack];
         anim->blendWeight = 0x1000;
         anim->pendingBlend[nTrack] = -1;
@@ -74,7 +76,7 @@ void Anim_BlendToTrack(AnimState *anim, u16 nTrack, BlendTable *table, short nBl
 
             anim->pendingTarget = table->blendAnms[nTrack][nBlend];
             *(int *)anim->pendingTarget = 0;
-            NNS_G3dRenderObjAddAnmObj((char *)anim + 0x20, anim->pendingTarget);
+            NNS_G3dRenderObjAddAnmObj((NNSG3dRenderObj *)((char *)anim + 0x20), (NNSG3dAnmObj *)anim->pendingTarget);
 
             *(int *)((char *)anim->boundAnm[nTrack] + 4) = anim->blendWeight;
             *(int *)((char *)anim->pendingTarget + 4) = 0x1000 - anim->blendWeight;

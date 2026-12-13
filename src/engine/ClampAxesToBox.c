@@ -3,6 +3,7 @@
  * clamp against halfExtent[] and is the nearest solved neighbour. */
 
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_cp.h"
 
 typedef struct Box {
     VecFx32 center;
@@ -16,7 +17,7 @@ typedef struct Box {
  * argument here drops a load the ROM performs. */
 
 
-static inline fx32 FX_Mul(fx32 a, fx32 b)
+static inline fx32 ClampAxes_Mul(fx32 a, fx32 b)
 {
     return (fx32)(((long long)a * b + 0x800) >> 12);
 }
@@ -47,11 +48,11 @@ void ClampAxesToBox(int axis0, int axis1, int axis2, fx32 *axisDist, fx32 *delta
         fx32 dist = axisDist[axis1];
         if (dist < -halfExtent) {
             fx32 pen = dist + halfExtent;
-            *penaltySum += FX_Mul(pen, pen);
+            *penaltySum += ClampAxes_Mul(pen, pen);
             axisDist[axis1] = -box->halfExtent[axis1];
         } else if (dist > halfExtent) {
             fx32 pen = dist - halfExtent;
-            *penaltySum += FX_Mul(pen, pen);
+            *penaltySum += ClampAxes_Mul(pen, pen);
             axisDist[axis1] = box->halfExtent[axis1];
         }
     }
@@ -61,11 +62,11 @@ void ClampAxesToBox(int axis0, int axis1, int axis2, fx32 *axisDist, fx32 *delta
         fx32 dist = axisDist[axis2];
         if (dist < -halfExtent) {
             fx32 pen = dist + halfExtent;
-            *penaltySum += FX_Mul(pen, pen);
+            *penaltySum += ClampAxes_Mul(pen, pen);
             axisDist[axis2] = -box->halfExtent[axis2];
         } else if (dist > halfExtent) {
             fx32 pen = dist - halfExtent;
-            *penaltySum += FX_Mul(pen, pen);
+            *penaltySum += ClampAxes_Mul(pen, pen);
             axisDist[axis2] = box->halfExtent[axis2];
         }
     }

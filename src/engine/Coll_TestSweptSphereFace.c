@@ -4,8 +4,9 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
+#include "nitro/fx/fx_cp.h"
 
-typedef struct VecFx16 { s16 x,y,z; } VecFx16;
 typedef struct CollisionPlane { VecFx16 normal; s16 pad06; s32 distance; } CollisionPlane;
 typedef struct CollisionFace84 {
  s32 minX00,minZ04,maxX08,maxZ0c;
@@ -28,9 +29,8 @@ typedef struct CollCastState {
  s32 nRadius,nNearestHit;
 } CollCastState;
 
-extern s64 FX_DivFx64c(s32,s32);
 extern void Vec3ScaleAddQ27(s32,const VecFx32*,const VecFx32*,VecFx32*);
-extern s32 VEC_DotProductFx16(const VecFx32*,const VecFx16*);
+#include "stubs.h"
 extern s32 PickCloserAlongEdge(const VecFx32*,const VecFx32*,const VecFx32*,VecFx32*);
 extern s32 Coll_ComputeSphereRayOffset(const VecFx32*,const VecFx32*,const VecFx32*,s32,VecFx32*);
 

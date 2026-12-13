@@ -3,6 +3,7 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
 
 typedef struct CollCastParams {
     VecFx32 *origin;
@@ -45,7 +46,8 @@ void CollCast_InitSphereState(CollCastState *state, CollCastParams *params)
     state->mode00 = params->directionIsUnit;
     state->origin28 = *params->origin;
     state->direction1c = *params->direction;
-    state->directionLength50 = VEC_Normalize(params->direction, &state->unitDirection44);
+    state->directionLength50 = VEC_Mag(params->direction);
+    VEC_Normalize(params->direction, &state->unitDirection44);
     state->nearestHit78 = 0x7fffffff;
     state->radius74 = params->radius;
     state->exclude84 = params->exclude;

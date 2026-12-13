@@ -1,7 +1,8 @@
 /* Clears the VBlank work, installs the VBlank handler and enables the VBlank IRQ. */
 
-extern void MI_CpuFill8(void *dst, unsigned char val, unsigned int size);
-
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/interrupt.h"
+#include "nitro/gx/gx.h"
 
 
 

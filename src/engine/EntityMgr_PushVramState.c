@@ -3,6 +3,9 @@
 
 
 
+#include "nitro/os/common/printf.h"
+#include "nnsys/gfd/VramManager/gfd_FrameTexVramMan.h"
+
 extern void GFXi_SaveStateTo(void *);
 
 typedef struct {
@@ -19,7 +22,7 @@ extern S *gEntityMgr;
 unsigned char EntityMgr_PushVramState(void) {
     S *s = gEntityMgr;
     if (s->counter < 0x10) {
-        NNS_GfdGetFrmTexVramState(&s->arr1[s->counter]);
+        NNS_GfdGetFrmTexVramState((NNSGfdFrmTexVramState *)(&s->arr1[s->counter]));
         GFXi_SaveStateTo(&s->arr2[s->counter]);
         s->counter++;
     } else {

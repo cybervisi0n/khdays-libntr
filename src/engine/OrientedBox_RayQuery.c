@@ -7,6 +7,7 @@
  * scaled axes and written to the optional out components; the returned value is the solver's. */
 
 #include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
 
 typedef struct OrientedBox {
     VecFx32 centre;                     /* +0x00 */

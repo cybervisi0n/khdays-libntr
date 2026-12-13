@@ -3,12 +3,8 @@
  * read from the header's tables. */
 
 #include "nitro/types.h"
+#include "nitro/fs/file.h"
 #include "game/archive.h"
-
-typedef struct FSArchive FSArchive;
-typedef struct FSFile FSFile;
-typedef struct FSFileID FSFileID;
-
 
 
 BOOL Archive_OpenSubfileByHandle(FSFile *file, u32 id)
@@ -22,5 +18,5 @@ BOOL Archive_OpenSubfileByHandle(FSFile *file, u32 id)
     s32 half = (s32)((*(u16 *)(p + 2) & (mask >> 15)) + 1) / 2;
     u8 *q = p + (u32)((u16)(half * 2)) * 2;
     u32 raw = *(u32 *)(q + idx * 4 + 0x10) & 0x7fffffff;
-    return FS_OpenFileDirect(file, arc, top, top + raw, (FSFileID *)0);
+    return FS_OpenFileDirect(file, arc, top, top + raw, 0);
 }

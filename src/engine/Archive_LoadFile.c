@@ -13,6 +13,8 @@
  */
 
 #include "nitro/types.h"
+#include "nitro/fs/file.h"
+#include "nitro/os/common/system.h"
 #include "game/engine.h"
 
 typedef struct {
@@ -31,7 +33,6 @@ extern const u8 data_02041c48[128];
 
 extern void FSi_WaitForCardThread(void);
 extern int Archive_OpenSubfileByHandle(FSFile *file, u32 id);
-extern int strlen(const char *s);
 extern char *Msg_BuildLangPath(char *name);
 
 extern void *Stream_StartUncomp(LoadStream *stream, FSFile *file, int a, u32 *outSize,
@@ -43,7 +44,7 @@ extern int func_02004484(void *state, void *src, int len);
 
 
 
-static inline int toupper(int c)
+static inline int Archive_ToUpper(int c)
 {
     return (c < 0 || c >= 128) ? c : data_02041c48[c];
 }
@@ -67,7 +68,7 @@ void *Archive_LoadFile(char *name, u32 kind)
         int len = strlen(name);
         opened = FS_OpenFile(&file, Msg_BuildLangPath(name));
         compressed = 0;
-        if (name[len - 2] == '.' && toupper(name[len - 1]) == 'Z') {
+        if (name[len - 2] == '.' && Archive_ToUpper(name[len - 1]) == 'Z') {
             compressed = 1;
         }
     }
@@ -96,7 +97,7 @@ void *Archive_LoadFile(char *name, u32 kind)
             DC_FlushRange(buf, size);
         }
     } else {
-        size = file.bottom - file.top;
+        size = file.prop.file.bottom - file.prop.file.top;
         buf = ExpHeap_AllocOrDefault(size, 0x20, (GameHeap *)gFileLoader[5]);
         if (buf != 0) {
             FS_ReadFile(&file, buf, size);

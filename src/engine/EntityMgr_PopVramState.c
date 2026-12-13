@@ -1,6 +1,10 @@
 
 
 
+#include "nitro/os/common/printf.h"
+#include "nnsys/gfd/VramManager/gfd_FrameTexVramMan.h"
+#include "nnsys/gfd/VramManager/gfd_FramePlttVramMan.h"
+
 extern void SNDi_ProcessEntry(unsigned short);
 extern void SNDi_ProcessEntryAlt(unsigned short);
 
@@ -47,6 +51,6 @@ void EntityMgr_PopVramState(void) {
     }
     new_counter = s->counter - 1;
     s->counter = (unsigned char)new_counter;
-    NNS_GfdSetFrmTexVramState(&s->arr1[new_counter & 0xff]);
-    NNS_GfdSetFrmPlttVramState(&s->arr2[s->counter]);
+    NNS_GfdSetFrmTexVramState((const NNSGfdFrmTexVramState *)(&s->arr1[new_counter & 0xff]));
+    NNS_GfdSetFrmPlttVramState((const NNSGfdFrmPlttVramState *)(&s->arr2[s->counter]));
 }
