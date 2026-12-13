@@ -1,0 +1,6 @@
+subdir('enemies')
+subdir('field')
+subdir('players')
+subdir('scenes')
+subdir('screens')
+subdir('system')

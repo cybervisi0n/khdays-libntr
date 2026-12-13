@@ -1,0 +1,17 @@
+khdays_srcs += files(
+    #'data/ov295_strings_020d4340.c',
+    #'Ov295_AiSlot2NoOp.c',
+    #'Ov295_ConfigHw60FlagsAndBeginAction4.c',
+    #'Ov295_CopyPoseBlockToTwoNodes.c',
+    #'Ov295_CreateNamedEntity.c',
+    #'Ov295_CreateRegistryEntryForActor.c',
+    #'Ov295_DispatchSubStateByte.c',
+    #'Ov295_InitEnemy.c',
+    #'Ov295_LatchStateAndRender.c',
+    #'Ov295_OnDespawn.c',
+    #'Ov295_RegisterEntityClass.c',
+    #'Ov295_SetupActorNodeAndStateSlots.c',
+    #'Ov295_stSetDispFlagsde.c',
+    #'Ov295_TickEnemyAi.c',
+    #'Ov295_TickStaggerAndFlipFacing.c',
+)
