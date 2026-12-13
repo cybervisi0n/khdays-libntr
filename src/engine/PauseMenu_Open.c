@@ -8,6 +8,7 @@
  * outside the mode-bit-1 case of data_0204c240 bit 2, plays sound 2 and queues "pause_refresh". */
 
 #include "nitro/types.h"
+#include "nitro/mi/memory.h"
 
 typedef struct {
     int debounce;                       /* +0x00 */
@@ -42,7 +43,6 @@ extern void PauseMenu_SetMode(int step);
 extern int LoadGlobalU16At0(void);
 extern void *G2_GetBG3ScrPtr(void);
 extern void *G2_GetBG2ScrPtr(void);
-extern void MIi_CpuClearFast(u32 value, void *dst, u32 size);
 extern void SubObject_SetupDrawsForMode(void);
 extern void SubObject_NudgeAndRedraw(void *panel, int index, int state);
 extern void func_02013408(int bg, const void *pScreenData, const void *pCharacterData, const void *pPaletteData,

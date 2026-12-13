@@ -2,6 +2,9 @@
  * id. */
 
 #include "nitro/fx/fx.h"
+#include <nnsys/g3d/glbstate.h>
+#include <nnsys/g3d/model.h>
+#include <nnsys/g3d/1mat1shp.h>
 
 typedef struct {
     fx32 w, x, y, z;
@@ -49,10 +52,10 @@ void InstancedModel_Draw(Obj_0203c304 *this) {
             Mtx33_FromQuat(data_02047428, &entry->orientation);
             NNS_G3dGlbSetBaseTrans(&entry->position);
             Gfx_ApplyBaseTransform();
-            NNS_G3dMdlSetMdlCullMode((int)this->modelHolder->model, 0, 3);
-            NNS_G3dMdlSetMdlAlpha((int)this->modelHolder->model, 0, (entry->field_04 * 31) >> 12);
-            NNS_G3dMdlSetMdlPolygonIDAll((unsigned char *)this->modelHolder->model, i % 0x3f);
-            NNS_G3dDraw1Mat1Shp(this->modelHolder->model, 0, 0, 1);
+            NNS_G3dMdlSetMdlCullMode((NNSG3dResMdl *)this->modelHolder->model, 0, 3);
+            NNS_G3dMdlSetMdlAlpha((NNSG3dResMdl *)this->modelHolder->model, 0, (entry->field_04 * 31) >> 12);
+            NNS_G3dMdlSetMdlPolygonIDAll((NNSG3dResMdl *)this->modelHolder->model, i % 0x3f);
+            NNS_G3dDraw1Mat1Shp((const NNSG3dResMdl *)this->modelHolder->model, 0, 0, 1);
         }
     }
 }

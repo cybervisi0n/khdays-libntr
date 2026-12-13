@@ -3,7 +3,7 @@ typedef struct {
     int field_30[16];
 } Obj30;
 
-extern long long FX_InvFx64c(int x);
+#include "nitro/fx/fx_cp.h"
 
 static inline int Q12Mul(int a, int b)
 {

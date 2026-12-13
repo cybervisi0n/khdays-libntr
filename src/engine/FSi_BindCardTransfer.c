@@ -9,6 +9,9 @@
  * `obj->uId` is its own address computation, where a single `*(unsigned int *)(obj + 0x9c)`
  * expression is one value mwcc is free to keep. */
 
+#include <nnsys/snd/heap.h>
+#include <nnsys/snd/sndarc_loader.h>
+
 extern long long FSi_WaitForCardThread(void);
 extern void SoundMgr_WaitLoaderIfState1(long long tick);
 
@@ -29,12 +32,12 @@ void FSi_BindCardTransfer(unsigned int id) {
     struct CardCtx *obj = gSoundMgr;
 
     if (obj->uId == id) {
-        NNS_SndHeapLoadState(obj->pList, obj->nCurSlot);
+        NNS_SndHeapLoadState((NNSSndHeapHandle)obj->pList, obj->nCurSlot);
         return;
     }
     obj->uId = id;
     SoundMgr_WaitLoaderIfState1(FSi_WaitForCardThread());
-    NNS_SndHeapLoadState(obj->pList, obj->nPrevSlot);
-    NNS_SndArcLoadSeqArc(id, obj->pList);
-    obj->nCurSlot = NNS_SndHeapSaveState(obj->pList);
+    NNS_SndHeapLoadState((NNSSndHeapHandle)obj->pList, obj->nPrevSlot);
+    NNS_SndArcLoadSeqArc(id, (NNSSndHeapHandle)obj->pList);
+    obj->nCurSlot = NNS_SndHeapSaveState((NNSSndHeapHandle)obj->pList);
 }

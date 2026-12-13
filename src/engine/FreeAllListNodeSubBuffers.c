@@ -1,6 +1,6 @@
 /* Frees every node of the object's list along with each node's buffer. */
 
-extern void *NNS_FndGetNextListObject(void *list, void *object);
+#include <nnsys/fnd/list.h>
 extern void NNSi_FndFreeFromDefaultHeap(void *p);
 
 typedef struct {
@@ -16,12 +16,12 @@ void FreeAllListNodeSubBuffers(Obj0202ffbc *self)
     void *obj;
     void *zero = 0;
 
-    obj = NNS_FndGetNextListObject(&self->list, 0);
+    obj = NNS_FndGetNextListObject((NNSFndList *)&self->list, 0);
     if (obj == 0)
         return;
 
     do {
-        next = NNS_FndGetNextListObject(&self->list, obj);
+        next = NNS_FndGetNextListObject((NNSFndList *)&self->list, obj);
 
         if (((Obj0202ffbc *)obj)->sub != 0) {
             NNSi_FndFreeFromDefaultHeap(((Obj0202ffbc *)obj)->sub);

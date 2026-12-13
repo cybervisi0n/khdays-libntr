@@ -10,9 +10,7 @@
  * and the high word taken -- the same idiom as Ov127_UpdateChaseFacing. */
 
 #include "nitro/types.h"
-
-
-extern s64 FX_DivFx64c(s32 num, s32 denom);
+#include "nitro/fx/fx_cp.h"
 extern unsigned char data_020420f4[3];
 
 void Quat_FromMtx33(s32 *dst, s32 m[3][3])

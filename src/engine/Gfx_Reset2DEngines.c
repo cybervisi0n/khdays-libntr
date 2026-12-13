@@ -8,8 +8,9 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct { fx32 _00, _01, _10, _11; } MtxFx22;
+#include "nitro/fx/fx_mtx22.h"
+#include "nitro/mi/memory.h"
+#include "nitro/gx/gx_vramcnt.h"
 
 #define reg_GX_DISPCNT      (*(vu32 *)0x04000000)
 #define reg_G2_BG0CNT       (*(vu16 *)0x04000008)
@@ -58,8 +59,6 @@ extern void DispCnt_ApplyPendingMode(void);                        /* GX_DispOn 
 
           /* GX_DisableBankForLCDC */
 
-extern void MIi_CpuClearFast(u32 data, void *dest, u32 size);
-extern void MTX_Identity22_(MtxFx22 *pDst);
 extern void G2x_SetBGyAffine_(vu16 *reg, const MtxFx22 *mtx, int centerX, int centerY, int x1, int y1);
 extern void G3X_SetClearColor(int rgb, int alpha, int depth, int polygonID, int fog);
 

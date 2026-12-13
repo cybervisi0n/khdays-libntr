@@ -7,6 +7,8 @@
  * mosaic off. */
 
 #include "nitro/types.h"
+#include "nitro/gx/gx.h"
+#include "nitro/gx/gx_vramcnt.h"
 
 #define reg_GX_DISPCNT      (*(REGType32v *)0x04000000)
 #define reg_GX_DISPCAPCNT   (*(REGType32v *)0x04000064)
@@ -50,17 +52,17 @@
 #define GX_BG_BMPSCRBASE_0x00000    0
 #define GX_BG_BMPSCRBASE_0x08000    2
 
-static inline void GX_SetDispSelect(int sel)
+static inline void GX_SetDispSelect_(int sel)
 {
     reg_GX_POWCNT = (u16)((reg_GX_POWCNT & ~REG_GX_POWCNT_DSEL_MASK) | (sel << REG_GX_POWCNT_DSEL_SHIFT));
 }
 
-static inline void GX_SetVisiblePlane(int plane)
+static inline void GX_SetVisiblePlane_(int plane)
 {
     reg_GX_DISPCNT = (u32)((reg_GX_DISPCNT & ~REG_GX_DISPCNT_DISPLAY_MASK) | (plane << REG_GX_DISPCNT_DISPLAY_SHIFT));
 }
 
-static inline void GXS_SetVisiblePlane(int plane)
+static inline void GXS_SetVisiblePlane_(int plane)
 {
     reg_GXS_DB_DISPCNT = (u32)((reg_GXS_DB_DISPCNT & ~REG_GXS_DB_DISPCNT_DISPLAY_MASK) |
                                (plane << REG_GXS_DB_DISPCNT_DISPLAY_SHIFT));
@@ -115,7 +117,7 @@ typedef struct {
 
 void Gfx_SetupSubScreenCapture(CaptureCfg *cfg)
 {
-    GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
+    GX_SetDispSelect_(GX_DISP_SELECT_MAIN_SUB);
     if (cfg->eva != 0x10) {
         GX_SetGraphicsMode(0xe, 4, 1);
     } else {
@@ -140,8 +142,8 @@ void Gfx_SetupSubScreenCapture(CaptureCfg *cfg)
         GX_SetCapture(GX_CAPTURE_SIZE_256x192, GX_CAPTURE_MODE_A, cfg->srcA, GX_CAPTURE_SRCB_VRAM_0x00000,
                       GX_CAPTURE_DEST_VRAM_D_0x00000, 0x10, 0);
     }
-    GX_SetVisiblePlane(cfg->layers);
-    GXS_SetVisiblePlane(GX_PLANEMASK_BG3);
+    GX_SetVisiblePlane_(cfg->layers);
+    GXS_SetVisiblePlane_(GX_PLANEMASK_BG3);
     if (cfg->flags & 1) {
         G2S_SetBG3ControlDCBmp(GX_BG_SCRSIZE_DCBMP_256x256, GX_BG_AREAOVER_XLU, GX_BG_BMPSCRBASE_0x00000);
     } else {

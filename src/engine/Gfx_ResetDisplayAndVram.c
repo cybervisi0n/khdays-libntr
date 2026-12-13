@@ -1,10 +1,11 @@
 #include "game/engine.h"
+#include "nitro/mi/memory.h"
+#include "nitro/gx/gx_vramcnt.h"
+#include <nnsys/gfd/VramManager/gfd_FrameTexVramMan.h>
 
 
 
 
-extern int GXS_SetGraphicsMode(int);
-extern void MIi_CpuClearFast(int value, void *dst, int size);
 
 
 extern char data_0204c214[];

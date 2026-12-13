@@ -1,6 +1,8 @@
 /* Starts a sound effect sequence from the sound archive unless the same sound was just played
  * (recent-sound ring). */
 
+#include <nnsys/snd/sndarc_player.h>
+
 extern unsigned char *gSoundMgr;
 extern int RecentRing_Record(void *ptr, int arg);
 
@@ -14,5 +16,5 @@ void PlaySoundChecked(void *ptr, int arg) {
         return;
     }
 
-    NNS_SndArcPlayerStartSeqArc(gSoundMgr + 0xb44c8, ptr, arg);
+    NNS_SndArcPlayerStartSeqArc((struct NNSSndHandle *)(gSoundMgr + 0xb44c8), (int)ptr, arg);
 }

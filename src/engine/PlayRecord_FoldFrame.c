@@ -19,13 +19,7 @@
  */
 
 #include "nitro/types.h"
-
-typedef struct {
-    void *pHead;
-    void *pTail;
-    u16 nObjects;
-    u16 nOffset;
-} NNSFndList;
+#include <nnsys/fnd/list.h>
 
 typedef struct {
     u16 nField00;               /* 0x00 */
@@ -79,7 +73,6 @@ extern u8 gPartyMembers[];
 extern u8 gPartyState[];
 extern u8 data_0204c67c[];
 
-extern void *NNS_FndGetNextListObject(NNSFndList *pList, void *pObject);
 extern void PartyMember_ClearLists(int nIdx);
 extern void PartyMember_Reset(int nIdx, int nKind, int nArg);
 extern void StoreBytePairKeepMin(int nIdx, int nSlot, unsigned int nArg, u8 *pPair);

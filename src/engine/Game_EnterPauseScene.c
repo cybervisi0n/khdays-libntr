@@ -10,6 +10,9 @@
  * PauseMenu_Open is queued as the next task. */
 
 #include "nitro/types.h"
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/tick.h"
+#include "nitro/gx/gx.h"
 
 #define REG_DISPCNT (*(volatile u32 *)0x04000000)
 
@@ -47,7 +50,6 @@ extern int SoundStrm_HasPlaybackPos(int slot);
 extern int SoundMgr_GetStreamNextPos(int slot);
 extern void Table_TailCallWithEntry(int slot, int a);
 extern void InvokeSubStructAndStampByte(int volume, int frames);
-extern void MI_CpuFill8(void *dest, int data, u32 size);
 extern void SetGameMode(int mode);
 extern void RegisterNamedTask(int nSlot, const char *pName, void (*pfnTask)(void));
 extern void PauseMenu_Open(void);

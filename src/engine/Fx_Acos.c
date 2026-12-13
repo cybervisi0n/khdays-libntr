@@ -2,7 +2,8 @@
  * below), via the angle of (sqrt(1 - x^2), x). */
 
 
-extern short FX_Atan2(int x, int y);
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_cp.h"
 
 int Fx_Acos(int x)
 {

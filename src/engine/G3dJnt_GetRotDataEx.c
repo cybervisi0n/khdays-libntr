@@ -3,12 +3,7 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct MtxFx33 {
-    fx32 _00, _01, _02;
-    fx32 _10, _11, _12;
-    fx32 _20, _21, _22;
-} MtxFx33;
+#include "nitro/fx/fx_vec.h"
 
 typedef struct NNSG3dResAnmHeader {
     u8 category0;

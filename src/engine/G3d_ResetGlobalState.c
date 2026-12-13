@@ -1,9 +1,13 @@
 /* Resets the global scale, rotation and translation, flushes the cached commands and sends the
  * default color. */
 
-typedef struct { int m[3][3]; } MtxFx33;
 
-extern void MTX_Identity33_(MtxFx33 *mtx);
+#include "nitro/fx/fx_mtx33.h"
+#include "stubs.h"
+// NNS_G3dGlbFlush and GXi_FlushCommandList are game-side; the SDK glbstate.h cannot be
+// included here because it declares NNS_G3dGlb with the SDK layout (conflicts with the
+// game-side GfxState below).
+extern void NNS_G3dGlbFlush(void);
 extern void GXi_FlushCommandList(void);
 
 
@@ -21,7 +25,7 @@ typedef struct {
 } GfxState;
 
 extern GfxState NNS_G3dGlb;
-extern MtxFx33  data_02047428;
+extern MtxFx33 data_02047428;
 
 void G3d_ResetGlobalState(void) {
     MtxFx33 m;

@@ -4,8 +4,7 @@
  * Each limit is `src[k] >= 0 ? (unsigned short)src[k] : default` -- the positive arm has
  * to be inline (that is the ROM's `blt` to the default) and the cast has to be a single
  * (unsigned short); a (short)(unsigned short) pair adds a second lsl/asr round trip. */
-extern void MI_CpuFill8(void *p, int v, unsigned int n);
-extern void MIi_CpuClear16(int v, void *p, unsigned int n);
+#include "nitro/mi/memory.h"
 
 int Header_InitWithLimits(short *o, short *src) {
     MI_CpuFill8(o, 0, 0x1a);

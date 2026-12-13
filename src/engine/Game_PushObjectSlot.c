@@ -18,7 +18,7 @@
 
 extern int  Archive_FindNameIndex(int desc, unsigned *operand);
 extern int  Archive_GetMember(int desc, int a, int b);
-extern void MI_CpuFill8(void *dst, int val, int n);
+#include "nitro/mi/memory.h"
 
 void Game_PushObjectSlot(int *param_1, int *param_2, int param_3, unsigned *param_4)
 {

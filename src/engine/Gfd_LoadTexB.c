@@ -1,3 +1,5 @@
+#include "nitro/gx/gx_load.h"
+
 /* Loads texture image data into texture VRAM (begin/load/end). */
 
 

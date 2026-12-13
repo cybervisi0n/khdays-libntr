@@ -7,7 +7,7 @@
 #include "nitro/types.h"
 
 extern s64 func_020201b8(s64 numerator, s64 denom);   /* 64-bit signed divide */
-extern void MI_CpuFill8(void *dest, unsigned char data, u32 size);
+#include "nitro/mi/memory.h"
 
 static inline void ReverseText(char *pText, int nLen)
 {

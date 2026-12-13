@@ -23,11 +23,11 @@
  * registers to 0x10. */
 
 #include "game/engine.h"
+#include "nitro/os/common/reset.h"
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
 extern void Ov105_WH_End(void);
 extern void Ov105_WH_Finalize(void);
-extern void GXx_SetMasterBrightness_(unsigned int reg, int value);
 extern unsigned short Ov105_WH_GetLastError(void);
 extern unsigned short Ov105_WH_GetDisconnectReason(void);
 
@@ -61,8 +61,8 @@ void Game_RunSceneLoop(void) {
             }
         } while (running != 0);
     }
-    GXx_SetMasterBrightness_(0x400006c, 0x10);
-    GXx_SetMasterBrightness_(0x400106c, 0x10);
+    GXx_SetMasterBrightness_((vu16 *)0x400006c, 0x10);
+    GXx_SetMasterBrightness_((vu16 *)0x400106c, 0x10);
     packed = Ov105_WH_GetLastError() << 16;
     packed |= Ov105_WH_GetDisconnectReason();
     Heap_SetCurrent(0);

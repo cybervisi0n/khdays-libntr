@@ -3,7 +3,8 @@
 
 
 
-extern int strncpy();
+#include "game/engine.h"
+#include "nitro/os/common/interrupt.h"
 
 extern int data_027e0088[];
 extern char data_027e0090[];
@@ -26,7 +27,7 @@ void RegisterNamedTask(int a, int b, int c, int d) {
         slot += 0x20;
     }
 
-    strncpy(slot + 4, b, 0x10);
+    strncpy(slot + 4, (char *)b, 0x10);
     *(int *)slot = 1;
     *(int *)(slot + 0x14) = c;
     *(int *)(slot + 0x18) = 0;

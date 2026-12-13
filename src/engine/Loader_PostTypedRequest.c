@@ -1,5 +1,8 @@
 /* Posts a type-3 request (two ids and two arguments) to the loader thread. */
 
+#include "game/engine.h"
+#include "nitro/os/common/message.h"
+
 extern void *Loader_PopFreeRequest(void);
 
 
@@ -26,5 +29,5 @@ void Loader_PostTypedRequest(unsigned short id0, unsigned short id1, int arg2, i
     msg->id1 = id1;
     msg->arg2 = arg2;
     msg->arg3 = arg3;
-    OS_SendMessage(&data_0204bc1c, msg, 1);
+    OS_SendMessage((OSMessageQueue *)&data_0204bc1c, (OSMessage)msg, 1);
 }

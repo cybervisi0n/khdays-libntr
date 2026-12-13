@@ -1,4 +1,6 @@
 #include "game/engine.h"
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
 
 typedef struct {
     int x;
@@ -8,8 +10,6 @@ typedef struct {
 } Quat;
 
 
-extern fx16 FX_Atan2(int x, int z);
-extern long long FX_InvFx64c(int x);
 extern short data_0203d210[];
 
 /*

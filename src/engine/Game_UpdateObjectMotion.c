@@ -18,12 +18,13 @@
  */
 
 #include "nitro/types.h"
+#include "nitro/mi/memory.h"
+#include "nitro/fx/fx_vec.h"
 
 extern void Camera_CommitMatrices(void *xform);
 extern void Obj_PrepAltTransform(int);
 extern void Obj_StepMotionTransform(void *obj, int a, int b, int c, int d);
 extern void CamAnim_EvalDelta(void *src, void *dst, int arg);
-extern void MI_CpuCopy8(void *src, void *dst, int n);
 
 
 void Game_UpdateObjectMotion(char *obj)
@@ -37,7 +38,7 @@ void Game_UpdateObjectMotion(char *obj)
         Camera_CommitMatrices(obj + 4);
         return;
     case 1:
-        Obj_PrepAltTransform(obj);
+        Obj_PrepAltTransform((int)obj);
         Camera_CommitMatrices(obj + 0x4c);
         return;
     default:
@@ -48,9 +49,9 @@ void Game_UpdateObjectMotion(char *obj)
         }
         CamAnim_EvalDelta(obj + 0x3c, &buf[0xe], *(int *)(obj + 0xec));
         MI_CpuCopy8(obj + 4, buf, 0x38);
-        VEC_Add(obj + 0x24, &buf[0x16], &buf[8]);
-        VEC_Add(obj + 0x18, &buf[0x13], &buf[5]);
-        VEC_Add(obj + 0x30, &buf[0x19], &buf[0xb]);
+        VEC_Add((const VecFx32 *)(obj + 0x24), (const VecFx32 *)&buf[0x16], (VecFx32 *)&buf[8]);
+        VEC_Add((const VecFx32 *)(obj + 0x18), (const VecFx32 *)&buf[0x13], (VecFx32 *)&buf[5]);
+        VEC_Add((const VecFx32 *)(obj + 0x30), (const VecFx32 *)&buf[0x19], (VecFx32 *)&buf[0xb]);
         buf[0] += buf[0xe];
         buf[1] += buf[0xf];
         Camera_CommitMatrices(buf);

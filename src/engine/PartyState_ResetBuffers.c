@@ -1,8 +1,8 @@
 /* Clears the four 0x104-byte and two 0x48-byte party buffers and their counters. */
 
 #include "game/engine.h"
+#include "nitro/mi/memory.h"
 
-extern void MI_CpuFill8(void *dst, unsigned char val, unsigned int size);
 
 extern unsigned char data_02042a1c[];
 extern unsigned char gPartyMembers[];

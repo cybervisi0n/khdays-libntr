@@ -26,6 +26,7 @@
  */
 
 #include "nitro/types.h"
+#include "nitro/fx/fx_cp.h"
 
 #define DIVCNT        (*(volatile u16 *)0x04000280)
 #define DIV_NUMER     (*(s64 *)0x04000290)
@@ -35,7 +36,7 @@
 
 
 
-static inline s32 FX_Mul(s32 a, s32 b)
+static inline s32 TweenMul(s32 a, s32 b)
 {
     return (s32)(((s64)a * b + 0x800) >> 12);
 }
@@ -90,14 +91,14 @@ s32 Fx_Tween(s32 start, s32 end, u32 elapsed, u32 duration, u32 curve)
         offsetFromMid = 0x1000 - (FX_Div(elapsed, duration) << 1);
 
         if (elapsed < (duration >> 1)) {
-            offsetSq = FX_Mul(offsetFromMid, offsetFromMid);
+            offsetSq = TweenMul(offsetFromMid, offsetFromMid);
             halfDiff = diff / 2;
-            eased = FX_Mul(halfDiff, 0x1000 - offsetSq);
+            eased = TweenMul(halfDiff, 0x1000 - offsetSq);
             return eased + start;
         } else {
-            offsetSq = FX_Mul(offsetFromMid, offsetFromMid);
+            offsetSq = TweenMul(offsetFromMid, offsetFromMid);
             halfDiff = diff / 2;
-            eased = FX_Mul(halfDiff, offsetSq);
+            eased = TweenMul(halfDiff, offsetSq);
             return start + halfDiff + eased;
         }
     }

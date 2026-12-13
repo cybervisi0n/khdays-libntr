@@ -41,7 +41,7 @@ extern void TabPanel_HandleUpDown(int *pIndex);
 extern int LoadGlobalU16At0(void);
 extern void setDualArrayEntry(int a, void (*step)(void), int b);
 extern void SubObject_SetupDrawsForMode(void);
-extern void MI_CpuFill8(void *dest, int data, unsigned int size);
+#include "nitro/mi/memory.h"
 extern void SubObject_NudgeAndRedraw(void *panel, int index, int state);
 extern void ForwardQuery64Result(void);
 extern void Input_DebounceSlot(int cursor);

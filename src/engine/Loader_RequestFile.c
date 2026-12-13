@@ -4,12 +4,13 @@
 
 #include "nitro/types.h"
 #include "game/engine.h"
+#include "nitro/fs/file.h"
+#include "nitro/os/common/message.h"
 
 extern int *Loader_PopFreeRequest(void);
 
 extern void FSi_WaitForCardThread(void);
 extern int Archive_OpenSubfileByHandle(void *file, u32 id);
-extern int strlen(const char *s);
 extern char *Msg_BuildLangPath(char *name);
 
 extern void *Loader_SetupLZDecompress(
@@ -20,7 +21,7 @@ extern int gFileLoader[];
 extern char data_0204bc1c[];
 extern const unsigned char data_02041c48[128];
 
-static inline int toupper(int c)
+static inline int Loader_ToUpper(int c)
 {
     return (c < 0 || c >= 128) ? c : data_02041c48[c];
 }
@@ -36,7 +37,7 @@ void *Loader_RequestFile(const void *data, int id)
         return 0;
     }
 
-    FS_InitFile(file);
+    FS_InitFile((FSFile *)file);
     FSi_WaitForCardThread();
 
     if ((u32)data & 0x80000000) {
@@ -44,11 +45,11 @@ void *Loader_RequestFile(const void *data, int id)
         flag = (int)Archive_SubfileIsCompressed((u32)data);
     } else {
         int len = strlen((const char *)data);
-        FS_OpenFile(file, Msg_BuildLangPath((char *)data));
+        FS_OpenFile((FSFile *)file, Msg_BuildLangPath((char *)data));
 
         flag = 0;
         if (((const char *)data)[len - 2] == '.' &&
-            toupper(((const char *)data)[len - 1]) == 'Z') {
+            Loader_ToUpper(((const char *)data)[len - 1]) == 'Z') {
             flag = 1;
         }
     }
@@ -67,7 +68,7 @@ void *Loader_RequestFile(const void *data, int id)
     }
 
     gFileLoader[5] = 0;
-    FS_CloseFile((char *)file);
-    OS_SendMessage(data_0204bc1c, self, 1);
+    FS_CloseFile((FSFile *)file);
+    OS_SendMessage((OSMessageQueue *)data_0204bc1c, (OSMessage)self, 1);
     return (void *)self[10];
 }

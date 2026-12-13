@@ -4,6 +4,7 @@
 #pragma thumb on
 
 #include "nitro/types.h"
+#include "nitro/os/common/printf.h"
 
 typedef struct {
     u16 f0;

@@ -1,5 +1,6 @@
 /* Length of a 4-component fixed-point vector (quaternion). */
 
+#include "nitro/fx/fx_cp.h"
 
 
 int Quat_Length(int *v)

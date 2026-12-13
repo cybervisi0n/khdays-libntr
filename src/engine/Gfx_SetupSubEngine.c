@@ -1,11 +1,10 @@
 #include "game/engine.h"
+#include "nitro/gx/gx_vramcnt.h"
+#include <nnsys/gfd/VramManager/gfd_FrameTexVramMan.h>
 
 
 
 
-
-
-extern int GXS_SetGraphicsMode(int);
 
 
 

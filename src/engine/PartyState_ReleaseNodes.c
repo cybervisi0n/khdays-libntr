@@ -5,9 +5,9 @@
 extern char data_0204c500;
 
 void PartyState_ReleaseNodes(void) {
-    register int index asm("r4") = 0;
-    register char *ptr asm("r5") = &data_0204c500;
-    register int zero asm("r6") = index;
+    int index = 0;
+    char *ptr = &data_0204c500;
+    int zero = index;
 
     for (; index < 2; index++) {
         if (*(int *)(ptr + 0x44) != 0) {

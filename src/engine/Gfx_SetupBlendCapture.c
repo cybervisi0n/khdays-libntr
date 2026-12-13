@@ -5,6 +5,8 @@
  * capture into bank +4. The main screen's layers take the +8 mask and the sub screen shows OBJ. */
 
 #include "nitro/types.h"
+#include "nitro/gx/gx.h"
+#include "nitro/gx/gx_vramcnt.h"
 
 typedef struct {
     u32 flags;          /* 0x00 */

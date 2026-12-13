@@ -8,17 +8,8 @@ typedef struct Quat {
     fx32 z;
 } Quat;
 
-static inline fx32 FX_Mul(fx32 a, fx32 b)
-{
-    return (fx32)(((long long)a * b + 0x800) >> 12);
-}
-
-
-
-
-
-
-extern long long FX_InvFx64c(int x);
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
 
 /*
  * Shortest-arc quaternion from `fwd` to `dir`: half = normalize(fwd + dir),
@@ -32,16 +23,16 @@ void Quat_FromTwoVectors(Quat *out, VecFx32 *fwd, VecFx32 *dir)
     VecFx32 half;
     fx32 w;
 
-    VEC_Add((int *)fwd, (int *)dir, (int *)&half);
-    VEC_Normalize(&half, &half);
+    VEC_Add((const VecFx32 *)fwd, (const VecFx32 *)dir, (VecFx32 *)&half);
+    VEC_Normalize((const VecFx32 *)&half, (VecFx32 *)&half);
 
-    w = VEC_DotProduct(fwd, &half);
+    w = VEC_DotProduct((const VecFx32 *)fwd, (const VecFx32 *)&half);
     out->w = w;
 
     if (w != 0) {
         VecFx32 axis;
 
-        VEC_CrossProduct(fwd, &half, &axis);
+        VEC_CrossProduct((const VecFx32 *)fwd, (const VecFx32 *)&half, (VecFx32 *)&axis);
         out->x = axis.x;
         out->y = axis.y;
         out->z = axis.z;
