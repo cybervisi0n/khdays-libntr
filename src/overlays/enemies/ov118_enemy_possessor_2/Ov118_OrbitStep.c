@@ -39,7 +39,7 @@ extern short data_0203d210[];
 extern Pair data_ov118_020d1868[];
 extern void Ov118_PublishLanding(void);
 
-static inline int FX_Mul(int a, int b) {
+static inline int OrbitStep_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -59,7 +59,7 @@ void Ov118_OrbitStep(int *self) {
     void (*notify)(int owner, Pair *event, int size);
 
     ctx->timer += *(int *)(self[0] + 0x2c);
-    index = (unsigned short)(((long long)FX_Mul(ctx->timer, 0x3244)
+    index = (unsigned short)(((long long)OrbitStep_Mul(ctx->timer, 0x3244)
                               * 0x28be60db9391LL
                               + 0x80000000000LL) >> 44) >> 4;
     y = ctx->baseY + data_0203d210[index * 2] * 3
@@ -68,9 +68,9 @@ void Ov118_OrbitStep(int *self) {
 
     angle = *(int *)(self[0] + 0x2c) * 30;
     SetVec3(&ctx->motion,
-            FX_Mul(ctx->direction.x, angle),
+            OrbitStep_Mul(ctx->direction.x, angle),
             y,
-            FX_Mul(ctx->direction.z, angle));
+            OrbitStep_Mul(ctx->direction.z, angle));
 
     if (ctx->direction.y < 0
         && Ov107_CollectSphereOverlaps(ctx->owner, ctx->owner + 0x74, &out) != 0) {

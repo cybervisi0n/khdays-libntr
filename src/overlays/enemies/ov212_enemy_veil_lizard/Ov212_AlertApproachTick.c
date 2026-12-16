@@ -5,6 +5,9 @@
  * the +4 item is idle (+0xad), bit 6 of the +0x60 flag high byte clears, the Ov212_FlagSlotsDirty pass
  * runs, animation 0xb (looped) plays, the timer resets and the tick hands off to Ov212_AiHoldTick. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -23,8 +26,9 @@ void Ov212_AlertApproachTick(int *node)
     VecFx32 dir;
     int len;
 
-    VEC_Subtract((void *)(*state + 0x5c0), (void *)(*(int *)(*state + 0x38c) + 0x40), &dir);
-    len = VEC_Normalize(&dir, &dir);
+    VEC_Subtract((const VecFx32 *)(*state + 0x5c0), (const VecFx32 *)(*(int *)(*state + 0x38c) + 0x40), (VecFx32 *)&dir);
+    len = VEC_Mag((const VecFx32 *)&dir);
+    VEC_Normalize((const VecFx32 *)&dir, (VecFx32 *)&dir);
     if (len > 0x300) {
         ScaleVec3Fx12(0x300, &dir, state + 4);
     } else {

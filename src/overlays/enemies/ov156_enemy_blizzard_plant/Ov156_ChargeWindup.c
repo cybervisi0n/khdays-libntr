@@ -7,13 +7,17 @@
  * random spread (RandNextScaled(0x1923) - 0xc91), the timer and flags reset (bit 1 of +0x39)
  * and the state advances to cdbd4. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 #include "game/engine.h"
 
 struct b8 { unsigned int b : 8; };
 extern int Ov107_FindNearestObject(int obj, int out);
 
-extern fx16 FX_Atan2(int x, int z);
 extern void Ov156_ProbeGroundBelowNode(int *state, int *p);
 extern long long FX_DivFx64c(int a, int b);
 extern void Ov156_GroundSweep(int *state, long long t, int *p);
@@ -26,7 +30,7 @@ void Ov156_ChargeWindup(int *self) {
     int t;
     state[6] = Ov107_FindNearestObject(*state, 0);
     if (state[6] != 0) {
-        VEC_Subtract((void *)(state[6] + 0x190), (void *)state[2], aim);
+        VEC_Subtract((const VecFx32 *)(state[6] + 0x190), (const VecFx32 *)state[2], (VecFx32 *)aim);
         state[5] = FX_Atan2(aim[0], aim[2]);
         state[0xc] = *(int *)(*self + 0x2c) * 0x1e / 10;
     }
@@ -47,7 +51,7 @@ void Ov156_ChargeWindup(int *self) {
     state[7] = RandNextScaled(3) + 1;
     Ov107_PostTagUpdate((Actor *)(*state), 5, 0);
     if (state[6] != 0) {
-        VEC_Subtract((void *)(state[6] + 0x190), (void *)state[2], aim2);
+        VEC_Subtract((const VecFx32 *)(state[6] + 0x190), (const VecFx32 *)state[2], (VecFx32 *)aim2);
         {
             int roll = RandNextScaled(0x1923) - 0xc91;
             int a = FX_Atan2(aim2[0], aim2[2]);

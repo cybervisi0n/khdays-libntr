@@ -6,6 +6,9 @@
  * Ov119_ChooseNextAttack ends the tick; beyond 5.0 the tick goes back to Ov119_CircleTick, and
  * beyond the owner's +0x2d8 leash sub-state 2 is requested. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -49,7 +52,8 @@ void Ov119_BackOffTick(int *node)
     VEC_Subtract((void *)state[0x13], (void *)(target + 0x74), &d);
     t = state[2];
     o = state[0];
-    gap = VEC_Normalize(&d, &d) - *(int *)(t + 0x80) - *(int *)(o + 0x80);
+    gap = VEC_Mag(&d) - *(int *)(t + 0x80) - *(int *)(o + 0x80);
+    VEC_Normalize(&d, &d);
     if (d.y < 0) {
         d.y = -d.y;
     }

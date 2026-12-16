@@ -5,6 +5,11 @@
  * scale it, and -- unless the abort byte is up -- start animation 3 and hand
  * over to the charge handler. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -13,7 +18,6 @@ extern int Ov107_FindNearestObject(int owner, int *out);
 extern void SetIndexedSlot(void *self, int index, void *handler);
 
 
-extern fx16 FX_Atan2(int dx, int dz);
 extern void ScaleVec3Fx12(int scale, void *dst, void *src);
 extern const int data_02042258[];
 extern void Ov182_ApproachTick(void);

@@ -16,6 +16,11 @@
  * Codegen: nLen is declared first and the hit flags before the two result pointers -- that is
  * the ROM's callee-saved assignment (nLen r6, nBest r7, bHit1 r8, r1/bHit2 r5, owner/r2 sb). */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+#include "twl/code16.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -76,7 +81,7 @@ extern int data_02042258;
 extern int data_02042240;
 extern Cmd14 data_ov126_020d401c;
 
-static inline int FX_Mul(int a, int b)
+static inline int BeamTick_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -144,7 +149,8 @@ void Ov126_BeamTick(int *node)
     if (r1 != 0 && r1->field08 == 0) {
         ScaleVec3Fixed27(r1->nAlong, &beam, &end);
         VEC_Add(&aim, &end, &sum);
-        nLen = VEC_Normalize(&end, &end);
+        nLen = VEC_Mag(&end);
+        VEC_Normalize(&end, &end);
         bHit1 = 1;
         normal.x = r1->pPlane->x;
         normal.y = r1->pPlane->y;
@@ -152,7 +158,7 @@ void Ov126_BeamTick(int *node)
         plane.n = normal;
         plane.d = r1->pPlane->d;
         nDist = VEC_DotProduct(&plane.n, &aim) - plane.d;
-        nBest = FX_Mul(nDist, nDist);
+        nBest = BeamTick_Mul(nDist, nDist);
     } else {
         bHit1 = 0;
     }
@@ -167,14 +173,15 @@ void Ov126_BeamTick(int *node)
         if (bHit1 != 0) {
             nDist = VEC_DotProduct(&plane.n, &aim) - plane.d;
             bHit2 = 0;
-            if (nBest < FX_Mul(nDist, nDist)) {
+            if (nBest < BeamTick_Mul(nDist, nDist)) {
                 goto scaled;
             }
         }
         {
             ScaleVec3Fixed27(r2->nAlong, &beam, &end);
             VEC_Add(&aim, &end, &sum);
-            nLen = VEC_Normalize(&end, &end);
+            nLen = VEC_Mag(&end);
+            VEC_Normalize(&end, &end);
             bHit2 = 1;
         }
     } else {
@@ -183,7 +190,7 @@ void Ov126_BeamTick(int *node)
         bHit2 = 0;
     }
 scaled:
-    Srt_SetScaleXYZ((void *)(state[1] + 4), 0x2000, FX_Mul(nLen, 0x3333), 0x2000);
+    Srt_SetScaleXYZ((void *)(state[1] + 4), 0x2000, BeamTick_Mul(nLen, 0x3333), 0x2000);
     if (bHit2 != 0 || bHit1 != 0) {
         ScaleVec3Fx12(0x200, &normal, &side);
         VEC_Add(&side, &sum, &side);

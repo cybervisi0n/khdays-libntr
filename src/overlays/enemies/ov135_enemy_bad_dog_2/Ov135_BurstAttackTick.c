@@ -18,6 +18,9 @@
  * counter is a signed char; the entity id at +0x1b4 is read unsigned.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/ai_task.h"

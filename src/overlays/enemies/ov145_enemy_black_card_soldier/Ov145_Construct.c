@@ -14,6 +14,9 @@
  * after the sub-state byte; the sub-item/list tail goes through the typed actor view, which
  * keeps the `orr r1` flag store ahead of the list call's argument setup. */
 
+#include "nnsys/g3d/kernel.h"
+
+
 #include "nitro/types.h"
 #include "game/archive.h"
 
@@ -106,7 +109,7 @@ void Ov145_Construct(char *self)
     RegisterSubscriberSlot(*(int *)(self + 0x9c), *(int *)(self + 0x384));
     *(char **)(*(int *)(*(int *)(self + 0x384) + 0x88) + 0x4c) = self;
     *(u16 *)(self + 0x3a0) = FindResourceIndexByName(*(int *)(self + 0x384), gOv145BoneHeadName);
-    NNS_G3dRenderObjSetCallBack(*(int *)(*(int *)(self + 0x384) + 0x88) + 0x20, Ov145_NodeMatrixCallback, 0, 6, 3);
+    NNS_G3dRenderObjSetCallBack((NNSG3dRenderObj *)(*(int *)(*(int *)(self + 0x384) + 0x88) + 0x20), (NNSG3dSbcCallBackFunc)Ov145_NodeMatrixCallback, 0, 6, 3);
     (*(void (**)(char *, int, int))(self + 0x1dc))(self, 0, 1);
     *(int *)(self + 0x394) = Ov107_CreateNamedResourceBinding(Ov107_PackTextureHandle((int)self, 1), gOv145MoveName);
     *(int *)(self + 0x388) = CreateSubitemInstance0xB4((void *)(ARCHIVE_HANDLE(Ov107_GetActorManager()[0x22], 7)));

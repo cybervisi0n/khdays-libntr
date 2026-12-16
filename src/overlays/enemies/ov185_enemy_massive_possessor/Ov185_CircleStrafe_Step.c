@@ -55,6 +55,10 @@ extern void SetIndexedSlot(void *node, int idx, void *value);
  * last test is written the way round that leaves the arc as the fall-through
  * and the end-of-action as the branch target.
  */
+
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
 void Ov185_CircleStrafe_Step(struct Ov185ActionNode *node)
 {
     int nDist;

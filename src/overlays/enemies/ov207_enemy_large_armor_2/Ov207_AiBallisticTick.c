@@ -2,9 +2,11 @@
  * heading angle (+0x44), step the parameter (+0x34) down by the fixed-point owner rate,
  * mirror the pose vector (+0x30 -> +0x14), and when the parameter underflows mark sub-state 0xb. */
 
+#include "nitro/fx/fx_trig.h"
+
+
 #include "nitro/fx/fx.h"
 
-extern fx16 FX_Atan2(int a, int b);
 void Ov207_AiBallisticTick(int param_1) {
     int child = *(int *)(param_1 + 4);
     int m;

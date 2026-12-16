@@ -34,6 +34,10 @@
  *    unconditionally and branches on it, which is what the single statement produces.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/actor.h"
@@ -75,7 +79,6 @@ extern struct Ov107LockTarget *Ov107_FindNearestObject(Actor *owner, int out);
 extern void SetIndexedSlot(void *node, int idx, void *value);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern void ScaleVec3Fx12(int scale, void *src, void *dst);
 
@@ -102,7 +105,8 @@ void Ov120_ChargeTowardTarget_Step(struct Ov120ActionNode *node)
     vAim.y = 0;
     target = state->pTarget;
     owner = state->pOwner;
-    gap = VEC_Normalize(&vAim, &vAim) - target->nRadius80 - owner->sphere.radius;
+    gap = VEC_Mag(&vAim) - target->nRadius80 - owner->sphere.radius;
+    VEC_Normalize(&vAim, &vAim);
     state->nHeading14 = FX_Atan2(vAim.x, vAim.z);
     if (gap > state->pOwner->range) {
         state->pOwner->nextState = 2;

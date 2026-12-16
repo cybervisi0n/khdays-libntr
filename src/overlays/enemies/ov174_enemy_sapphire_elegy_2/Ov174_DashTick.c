@@ -5,9 +5,12 @@
  * radius and a ray cast (each hit scales the velocity by the hit's +0xc fraction), drops the
  * target and advances to Ov174_EndDash. */
 
-#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
 
-typedef struct { int m[9]; } Mtx33;
+
+#include "nitro/fx/fx.h"
 
 struct CastHit {
     char pad00[0xc];
@@ -18,8 +21,6 @@ extern int RandNextScaled(int bound);
 
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(const VecFx32 *v, const Mtx33 *m, VecFx32 *out);
 
 extern struct CastHit *Collision_CastSphere(void *world, const VecFx32 *from, const VecFx32 *step, int radius);
 extern struct CastHit *Collision_CastRayEx(void *world, const VecFx32 *from, const VecFx32 *step, void *filter);
@@ -31,7 +32,7 @@ extern void Ov174_EndDash(void);
 void Ov174_DashTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 rot;
+    MtxFx33 rot;
     VecFx32 aim;
     VecFx32 dir;
     int angle;
@@ -54,8 +55,12 @@ void Ov174_DashTick(int *node)
         MTX_RotY33_(&rot, data_0203d210[(idx >> 4) << 1], data_0203d210[((idx >> 4) << 1) + 1]);
         MTX_MultVec33(&aim, &rot, (VecFx32 *)(state + 8));
         VEC_Add((VecFx32 *)(state + 8), &dir, (VecFx32 *)(state + 8));
-        if (VEC_Normalize((VecFx32 *)(state + 8), &aim) > 0x7800) {
-            ScaleVec3Fx12(0x7800, &aim, (VecFx32 *)(state + 8));
+        {
+            int mag = VEC_Mag((VecFx32 *)(state + 8));
+            VEC_Normalize((VecFx32 *)(state + 8), &aim);
+            if (mag > 0x7800) {
+                ScaleVec3Fx12(0x7800, &aim, (VecFx32 *)(state + 8));
+            }
         }
         hit = Collision_CastSphere(*(void **)(scene + 0x7c), (VecFx32 *)state[2], (VecFx32 *)(state + 8), *(int *)(*state + 0x80));
         if (hit != 0) {

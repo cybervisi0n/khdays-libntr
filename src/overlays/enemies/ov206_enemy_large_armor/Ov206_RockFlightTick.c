@@ -11,6 +11,10 @@
  * the point, animation 0x10 plays, reaction 0x116 mode 0x10 fires there and the tick hands over
  * to Ov206_ShockwaveTick. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -27,7 +31,6 @@ typedef struct { VecFx32 push; u8 b0c; u8 b0d; u8 pad[2]; int team; int mode; in
     ((u8 *)&(cmd))[(at) + 1] = (u8)((unsigned int)(dead).value >> 8);         \
     ((u8 *)&(cmd))[(at) + 2] = (u8)(dead).value
 
-extern fx16 FX_Atan2(int y, int x);
 
 extern int Ov107_CollectSphereOverlaps(int owner, Sphere *src, int *out);
 
@@ -47,7 +50,7 @@ extern const Cmd14 data_ov206_020d0620;
 extern const Cmd14 data_ov206_020d05b0;
 extern void Ov206_ShockwaveTick(int *node);
 
-static inline void VEC_Set(VecFx32 *v, int x, int y, int z)
+static inline void Local_VEC_Set(VecFx32 *v, int x, int y, int z)
 {
     v->x = x;
     v->y = y;
@@ -101,18 +104,19 @@ void Ov206_RockFlightTick(int *node)
     }
     *(VecFx32 *)(state + 5) = *(VecFx32 *)(state + 0xc);
     if (((struct { u8 b0 : 1, b1 : 1; } *)(*state + 0x17a))->b1) {
-        VEC_Set((VecFx32 *)(state + 5), -state[0xc], state[0xd], -state[0xe]);
+        Local_VEC_Set((VecFx32 *)(state + 5), -state[0xc], state[0xd], -state[0xe]);
     }
-    VEC_Add((VecFx32 *)state[1], (VecFx32 *)(state + 5), &sphere.c);
+    VEC_Add((const VecFx32 *)state[1], (const VecFx32 *)(state + 5), (VecFx32 *)&sphere.c);
     sphere.r = 0x1800;
     scan[k].nHits = Ov107_CollectSphereOverlaps(*state, &sphere, hits);
     for (i = 0; i < scan[k].nHits; i++) {
         if (((*(u8 *)((char *)state + 0x50) >> *(u8 *)(hits[i] + 0x1b4)) & 1) != 0) {
             continue;
         }
-        VEC_Subtract((void *)(hits[i] + 0x74), &sphere.c, &push);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&sphere.c, (VecFx32 *)&push);
         push.y = 0;
-        if (VEC_Normalize(&push, &push) == 0) {
+        if (VEC_Mag((const VecFx32 *)&push) == 0) {
+            VEC_Normalize((const VecFx32 *)&push, (VecFx32 *)&push);
             push = data_02042258;
         }
         ScaleVec3Fx12(0x1000, &push, &push);

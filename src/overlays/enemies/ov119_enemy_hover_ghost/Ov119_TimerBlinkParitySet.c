@@ -5,6 +5,9 @@
  * write its parity into bit1. While state[1] < 0x800 return. Once past: set bit1, hand off 0203c640.
  */
 
+#include "nitro/fx/fx_cp.h"
+
+
 extern void Task_MarkFinished(int self);
 
 void Ov119_TimerBlinkParitySet(int *self) {

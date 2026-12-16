@@ -8,6 +8,9 @@
  * mode 4 fires there. Once the +0x50 busy byte clears the +0x40 timer is re-armed at random
  * between the actor's +0x224 and +0x228, sub-state 2 is requested and the state ends. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"

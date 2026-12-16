@@ -7,6 +7,9 @@
  * +0x70/+0x50 clear, the facing is committed to +0xc and the tick hands over to
  * Ov119_SwipeHitWindow. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -49,7 +52,8 @@ void Ov119_TickApproachTarget(int *node)
     d.y = 0;
     t = state[2];
     o = state[0];
-    gap = VEC_Normalize(&d, &d) - *(int *)(t + 0x80) - *(int *)(o + 0x80);
+    gap = VEC_Mag(&d) - *(int *)(t + 0x80) - *(int *)(o + 0x80);
+    VEC_Normalize(&d, &d);
     speed = gap;
     if (gap < 0x2000) {
         speed = 0x80;

@@ -9,6 +9,10 @@
  * (0203c634 with the 020cdd78 continuation).
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -17,7 +21,6 @@ extern int  Ov107_FindNearestObject(int obj, int flag);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 
-extern fx16  FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
 
 extern void Ov207_FireAttackCOnIdle(void);

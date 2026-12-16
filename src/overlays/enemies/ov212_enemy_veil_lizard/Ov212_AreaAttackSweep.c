@@ -12,6 +12,9 @@
  * at 0 before the count test and the flag is set before spawned.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern int  Ov107_CollectSphereOverlaps(int obj, int kind, int *list);
@@ -24,9 +27,9 @@ extern int  Ov107_InvokeHitCallback(int node, int a, int b, unsigned char mode, 
 
 extern void func_ov107_020c0b90(int a, int b, VecFx32 v, int c);
 extern void Ov107_BuildAndSendUpdate(int a, int b, int c, int d);
-extern int  data_02042258;
+extern const VecFx32 data_02042258;
 
-void Ov212_AreaAttackSweep(int *self, int mode, int *targetPos) {
+void Ov212_AreaAttackSweep(int *self, int mode, VecFx32 *targetPos) {
     int nodes[4];
     VecFx32 dir;
     VecFx32 unit;
@@ -38,16 +41,19 @@ void Ov212_AreaAttackSweep(int *self, int mode, int *targetPos) {
     count = Ov107_CollectSphereOverlaps(*self, (int)targetPos, nodes);
     i = 0;
     if (count > 0) {
-        fallback = *(VecFx32 *)&data_02042258;
+        fallback = data_02042258;
         do {
             int bit = (1 << *(unsigned short *)(nodes[i] + 2)) & 0xff;
             if ((*(unsigned char *)((int)self + 0x5b) & bit) == 0) {
                 int len;
-                VEC_Subtract((void *)(nodes[i] + 0x74), targetPos, &dir);
-                len = VEC_Normalize(&dir, &unit);
+                VEC_Subtract((const VecFx32 *)(nodes[i] + 0x74), (const VecFx32 *)targetPos, (VecFx32 *)&dir);
+                len = VEC_Mag((const VecFx32 *)&dir);
+                VEC_Normalize((const VecFx32 *)&dir, (VecFx32 *)&unit);
                 dir.y = 0;
-                if (VEC_Normalize(&dir, &dir) == 0) {
+                if (VEC_Mag((const VecFx32 *)&dir) == 0) {
                     dir = fallback;
+                } else {
+                    VEC_Normalize((const VecFx32 *)&dir, (VecFx32 *)&dir);
                 }
                 switch (mode) {
                 case 1:
@@ -61,7 +67,7 @@ void Ov212_AreaAttackSweep(int *self, int mode, int *targetPos) {
                 }
                 if (Ov107_InvokeHitCallback(nodes[i], *self, *self, mode, &dir, 0) != 0) {
                     ScaleVec3Fx12(len, &unit, &unit);
-                    VEC_Add(&unit, targetPos, &unit);
+                    VEC_Add((const VecFx32 *)&unit, (const VecFx32 *)targetPos, (VecFx32 *)&unit);
                     func_ov107_020c0b90(*self, 3, unit, 0);
                     *(unsigned char *)((int)self + 0x5b) |= bit;
                     spawned = 1;

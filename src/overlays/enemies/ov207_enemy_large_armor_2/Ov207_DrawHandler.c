@@ -5,6 +5,10 @@
  * (64-bit ratios), and the +0xa0 pose is placed at the +0xb0 point plus that sum (c4ecc
  * afterwards). The base draw handler always runs. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -31,7 +35,7 @@ static inline void ScaleRatioVector(long long ratio, const VecFx32 *source, VecF
     destination->z = scale_by_ratio(ratio, source->z);
 }
 
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z)
+static inline void Local_VEC_Set(VecFx32 *vec, int x, int y, int z)
 {
     int *components = (int *)vec;
     components[0] = x;
@@ -59,7 +63,7 @@ void Ov207_DrawHandler(int self, int slot)
 
     Ov107_RefreshAndSelectChild(*(int *)(self + 0x3b4), slot);
     if (*(int *)(self + 0x50) == 1 && ((unsigned int)(*(unsigned short *)(self + 0x60) << 24) >> 24 & 4) == 0) {
-        VEC_Set(&direction, 0, 0, 0);
+        Local_VEC_Set(&direction, 0, 0, 0);
         collisionOwner = *(void **)(self + 4);
         sphere.pos = *(VecFx32 *)(*(int *)(self + 0x3dc) + 0x14);
         sphere.nRadius = 0x2b80;
@@ -67,10 +71,11 @@ void Ov207_DrawHandler(int self, int slot)
         count = Ov107_QuerySphereContacts(collisionOwner->collision, &sphere, list, &direction);
         if (count > 0) {
             total = 0;
-            VEC_Set(&sum, 0, 0, 0);
+            Local_VEC_Set(&sum, 0, 0, 0);
             for (i = 0; i < count; i++) {
-                VEC_Subtract(&sphere.pos, &list[i], &difference);
-                value = VEC_Normalize(&difference, &normalized[i]);
+                VEC_Subtract((const VecFx32 *)&sphere.pos, (const VecFx32 *)&list[i], (VecFx32 *)&difference);
+                value = VEC_Mag((const VecFx32 *)&difference);
+                VEC_Normalize((const VecFx32 *)&difference, (VecFx32 *)&normalized[i]);
                 distance[i] = sphere.nRadius - value;
                 ScaleVec3Fx12(distance[i], &normalized[i], &normalized[i]);
                 total += distance[i];
@@ -80,9 +85,9 @@ void Ov207_DrawHandler(int self, int slot)
             }
             for (i = 0; i < count; i++) {
                 ScaleRatioVector(ratio[i], &normalized[i], &weighted);
-                VEC_Add(&sum, &weighted, &sum);
+                VEC_Add((const VecFx32 *)&sum, (const VecFx32 *)&weighted, (VecFx32 *)&sum);
             }
-            VEC_Add((VecFx32 *)(self + 0xb0), &sum, &out);
+            VEC_Add((const VecFx32 *)(self + 0xb0), (const VecFx32 *)&sum, (VecFx32 *)&out);
             Srt_SetTranslation((void *)(self + 0xa0), &out);
             Ov107_UpdateCollisionSphere(self);
         }

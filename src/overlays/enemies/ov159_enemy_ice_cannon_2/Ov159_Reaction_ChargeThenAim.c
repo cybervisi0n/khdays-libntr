@@ -2,9 +2,12 @@
  * query Ov107_FindNearestObject; if non-null, aim: VEC_Subtract(result+0x74 - obj->f50)
  * and obj->f10=obj->fc=FX_Atan2(dx,dz). Clear owner hw60 hi bit 0x80,
  * Ov107_PostTagUpdate(owner,0,0), and dispatch via SetIndexedSlot. */
+
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
 extern int Ov107_FindNearestObject(int owner, int a);
 
-extern short FX_Atan2(int a, int b);
 extern void Ov107_PostTagUpdate(int owner, int a, int b);
 extern void SetIndexedSlot(int self, int index, void *cb);
 extern void Ov159_AiStep_QueueAction2OnAnimEnd(void);
@@ -19,7 +22,7 @@ void Ov159_Reaction_ChargeThenAim(int self) {
     }
     *(int *)(obj + 8) = Ov107_FindNearestObject(*(int *)obj, 0);
     if (*(int *)(obj + 8) != 0) {
-        VEC_Subtract((void *)(*(int *)(obj + 8) + 0x74), *(void **)(obj + 0x50), buf);
+        VEC_Subtract((const VecFx32 *)(*(int *)(obj + 8) + 0x74), (const VecFx32 *)(*(void **)(obj + 0x50)), (VecFx32 *)buf);
         *(int *)(obj + 0xc) = *(int *)(obj + 0x10) = FX_Atan2(buf[0], buf[2]);
     }
     ((struct hw60 *)(*(int *)obj + 0x60))->hi &= ~0x80;

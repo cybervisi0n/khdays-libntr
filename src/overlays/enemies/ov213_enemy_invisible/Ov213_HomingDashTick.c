@@ -5,10 +5,13 @@
  * target direction (floored at 0). Within 1.0 of the target, or once the timer passes 1.0, pose
  * request 0 is queued and the node dispatches null. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -37,12 +40,13 @@ void Ov213_HomingDashTick(int *node) {
     Quat_Slerp(state + 8, *(int *)(node[0] + 0x2c) * 30 / 2, state + 8, state + 0xc);
     Quat_FromTwoVectors((void *)(state + 0x10), &data_0204227c, &dir);
     VEC_Subtract((VecFx32 *)(state + 0x1c), (VecFx32 *)state[1], &dir);
-    dist = VEC_Normalize(&dir, &dir);
+    dist = VEC_Mag((const VecFx32 *)&dir);
+    VEC_Normalize((const VecFx32 *)&dir, (VecFx32 *)&dir);
     if (dist < state[7]) state[7] = dist;
     Vec3TransformViaTempMtx(&fwd, (void *)(state + 8), &data_02042258);
     align = VEC_DotProduct(&dir, &fwd);
     if (align < 0) align = 0;
-    state[7] = FX_Mul(align, 0xd00);
+    state[7] = Local_FX_Mul(align, 0xd00);
     ScaleVec3Fx12(state[7], &fwd, (VecFx32 *)(state + 3));
     if (dist >= 0x1000) {
         if (state[6] <= 0x1000) return;

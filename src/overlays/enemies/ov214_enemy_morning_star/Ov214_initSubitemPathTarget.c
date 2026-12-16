@@ -2,6 +2,10 @@
  * frame and its speed; when its animation ends, chains to the next phase or resets the tracked
  * vectors. */
 
+#include "nitro/fx/fx_vec.h"
+#include "nnsys/g3d/util.h"
+
+
 struct v3 { int x, y, z; };
 
 extern void Obj_RenderModel(int a, int b, int c, int d);

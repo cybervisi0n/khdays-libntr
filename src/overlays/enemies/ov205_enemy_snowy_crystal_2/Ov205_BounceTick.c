@@ -14,6 +14,9 @@
  * plays animation 0xa (looped); phase 1 plays animation 0xb once the speed drops below 0x200
  * and hands off to d2728. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -129,8 +132,8 @@ static inline void Reflect(struct Ov204BallState *state, VecFx32 *n, VecFx32 *ba
 {
     ScaleVec3Fx12(-0x1000, &state->vDir, back);
     ScaleVec3Fx12(VEC_DotProduct(back, n) << 1, n, refl);
-    VEC_Subtract(refl, back, refl);
-    VEC_Normalize(refl, &state->vDir);
+    VEC_Subtract((const VecFx32 *)refl, (const VecFx32 *)back, (VecFx32 *)refl);
+    VEC_Normalize((const VecFx32 *)refl, (VecFx32 *)&state->vDir);
 }
 
 /* Closest point of the capsule axis to `point`, into `out`. */
@@ -140,7 +143,7 @@ static inline void AxisPoint(void *point, Segment *seg, fx64 *t, VecFx32 *out)
     out->x = (int)((*t * seg->dir.x + 0x80000000LL) >> 32);
     out->y = (int)((*t * seg->dir.y + 0x80000000LL) >> 32);
     out->z = (int)((*t * seg->dir.z + 0x80000000LL) >> 32);
-    VEC_Add(&seg->p0, out, out);
+    VEC_Add((const VecFx32 *)&seg->p0, (const VecFx32 *)out, (VecFx32 *)out);
 }
 
 void Ov205_BounceTick(int *node)
@@ -168,7 +171,7 @@ void Ov205_BounceTick(int *node)
     if (((struct Bits17a *)((char *)state->pOwner + 0x17a))->bit1 != 0) {
         n = *(VecFx32 *)((char *)state->pOwner + 0x114);
         n.y = 0;
-        VEC_Normalize(&n, &n);
+        VEC_Normalize((const VecFx32 *)&n, (VecFx32 *)&n);
         Reflect(state, &n, &back, &refl);
         wallMsg = data_ov205_020d7276;
         SendPos(state, &wallMsg, state->pPos);
@@ -179,7 +182,8 @@ void Ov205_BounceTick(int *node)
     state->nTimer += *(int *)(*node + 0x2c);
     if (state->nTimer >= 0x198) {
         cap.seg.p0 = *state->pPos;
-        cap.seg.scale = VEC_Normalize(&state->vVelocity, &cap.seg.dir);
+        cap.seg.scale = VEC_Mag((const VecFx32 *)&state->vVelocity);
+        VEC_Normalize((const VecFx32 *)&state->vVelocity, (VecFx32 *)&cap.seg.dir);
         cap.radius = *(int *)((char *)state->pOwner + 0x80);
         sphere.pos = cap.seg.p0;
         sphere.radius = cap.radius;
@@ -188,15 +192,15 @@ void Ov205_BounceTick(int *node)
         if (nHits > 0) {
             do {
                 hit = hits[i];
-                VEC_Subtract((void *)(hit + 0x74), &cap.seg.p0, &push);
-                VEC_Normalize(&push, &push);
+                VEC_Subtract((const VecFx32 *)(hit + 0x74), (const VecFx32 *)&cap.seg.p0, (VecFx32 *)&push);
+                VEC_Normalize((const VecFx32 *)&push, (VecFx32 *)&push);
                 ScaleVec3Fx12(state->nSpeed, &push, &push);
                 if (Ov107_InvokeHitCallback(hits[i], state->pOwner, state->pOwner, 3, &push, 8) != 0) {
                     msg = data_ov205_020d7268;
                     AxisPoint((void *)(hit + 0x74), &cap.seg, &t, &closest);
-                    VEC_Subtract((void *)(hit + 0x74), &closest, &n);
+                    VEC_Subtract((const VecFx32 *)(hit + 0x74), (const VecFx32 *)&closest, (VecFx32 *)&n);
                     n.y = 0;
-                    VEC_Normalize(&n, &n);
+                    VEC_Normalize((const VecFx32 *)&n, (VecFx32 *)&n);
                     Reflect(state, &n, &back, &refl);
                     SendPos(state, &msg, (VecFx32 *)(hits[i] + 0x74));
                     Ov107_BuildAndSendUpdate(state->pOwner, 0x132, 4, state->pPos);
@@ -213,9 +217,9 @@ void Ov205_BounceTick(int *node)
                     if ((((struct w8 *)(shape + 2))->lo & 1) != 0 && Ov107_HitShape_TestSegment((void *)shape[0], &cap.seg, 0) != 0) {
                         struct HitPacket packet = {0};
                         AxisPoint((void *)(other + 0x74), &cap.seg, &t, &closest);
-                        VEC_Subtract((void *)(other + 0x74), &closest, &n);
+                        VEC_Subtract((const VecFx32 *)(other + 0x74), (const VecFx32 *)&closest, (VecFx32 *)&n);
                         n.y = 0;
-                        VEC_Normalize(&n, &n);
+                        VEC_Normalize((const VecFx32 *)&n, (VecFx32 *)&n);
                         ScaleVec3Fx12(state->nSpeed, &n, &push);
                         packet.flagsLo = 0x2004;
                         packet.flagsHi = 8;

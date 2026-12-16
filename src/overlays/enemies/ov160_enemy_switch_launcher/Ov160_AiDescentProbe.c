@@ -23,6 +23,10 @@
  * pair (counter declared before the count); the hit branches come first.
  */
 
+#include "nitro/fx/fx_vec.h"
+#include "twl/code16.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -69,7 +73,7 @@ extern void  Segment_ClosestPoint(void *pVolume, HitQuery *pQuery, fx64 *pDist);
 extern void  SetIndexedSlot(DropNode *pNode, int nSlot, void (*pfnCallback)(void)); /* SetIndexedSlot */
 extern void  Ov160_EnterGroundDrop(void);
 
-static inline fx32 FX_Mul(fx32 a, fx32 b)
+static inline fx32 AiDescentProbe_Mul(fx32 a, fx32 b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -107,7 +111,7 @@ void Ov160_AiDescentProbe(DropNode *pNode)
         pState->vTarget.y += 0x100;
         Srt_SetTranslation(pState->pSrtB + 4, &pState->vTarget);
     }
-    vStep.y = -FX_Mul(nStep, 0x800);
+    vStep.y = -AiDescentProbe_Mul(nStep, 0x800);
     if (Ov160_ProbeGround(pState, &vStep, &vNormal, vStep.y) != 0) {
         Quat_FromTwoVectors(&rotB, &data_02042264, &vNormal);
         Srt_SetRotationQuat(pState->pSrtC + 4, &rotB);
@@ -116,7 +120,8 @@ void Ov160_AiDescentProbe(DropNode *pNode)
         SetIndexedSlot(pNode, pNode->nSlot, Ov160_EnterGroundDrop);
     } else {
         query.vOrigin = pState->vPos;
-        query.nSpeed = VEC_Normalize(&vStep, &query.vDir);
+        query.nSpeed = VEC_Mag(&vStep);
+        VEC_Normalize(&vStep, &query.vDir);
         query.nRange = 0x400;
         nCount = Ov107_CollectSegmentOverlaps(pState->pSelf, &query, aResult);
         if (nCount != 0) {

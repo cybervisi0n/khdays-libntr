@@ -26,6 +26,12 @@
  * long long, casting its result, or folding the addend to a constant zero all drop
  * the instruction and land at 408 bytes. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+#include "twl/code16.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -34,11 +40,10 @@ extern int Ov107_FindNearestObject(int owner, int mode);
 
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(void *node, int idx, void *cb);
 extern void Ov141_PoseAdvanceUnlessField14AtLeast80(void);
 
-static inline int FX_Mul(int a, int b) {
+static inline int PickApproachHeading_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -64,7 +69,8 @@ void Ov141_PickApproachHeading(int *node)
     VEC_Subtract((const VecFx32 *)(target + 0x74),
                  (const VecFx32 *)state[0x10], &v);
     v.y = 0;
-    gap = VEC_Normalize(&v, &v);
+    gap = VEC_Mag(&v);
+    VEC_Normalize(&v, &v);
     gap = gap - *(int *)(state[1] + 0x80) - *(int *)(*state + 0x80);
 
     t = FX_Div(gap, 0xf000) * 2 - 0x1000;
@@ -81,7 +87,7 @@ void Ov141_PickApproachHeading(int *node)
         off = -off;
     }
     roll = RandNextScaled(off + 1) + (v.y - v.y);
-    off = FX_Mul(roll - spread, 0x3244);
+    off = PickApproachHeading_Mul(roll - spread, 0x3244);
 
     if (t > 0) {
         state[3] = (FX_Atan2(-v.x, -v.z) + 0x3244) - off;

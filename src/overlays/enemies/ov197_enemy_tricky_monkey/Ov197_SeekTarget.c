@@ -2,6 +2,9 @@
  * contacts or, in the alternate mode, a hit query with a hit command) and ends with an effect and
  * update 0x53; otherwise advances along its movement, ending when a ray cast hits the world. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/actor.h"

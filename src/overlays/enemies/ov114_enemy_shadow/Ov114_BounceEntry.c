@@ -4,6 +4,9 @@
  * 0..4.0) go to +0x1c and +0x28, the +4 position is copied to +0x34, a third random yaw to
  * +0x40 and +0x44 is cleared before the cd560 tick takes over. */
 
+#include "nitro/fx/fx_trig.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"

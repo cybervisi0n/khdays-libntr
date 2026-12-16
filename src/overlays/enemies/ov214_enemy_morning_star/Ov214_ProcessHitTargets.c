@@ -1,6 +1,9 @@
 /* Attack hit step: unless the actor is paused, collects the objects in its sphere (or touching its
  * disc) and hits each one once, pushing it away and playing the hit effect. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #pragma opt_dead_assignments off
 
 #include "nitro/types.h"

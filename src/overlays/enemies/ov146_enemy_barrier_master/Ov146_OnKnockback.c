@@ -2,11 +2,14 @@
  * outside move 1 launches it away along the attacker's heading (020ce694), pose 6 plays, +0x1c is set
  * and the next move is 1. Always returns 0. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void Ov146_Launch(int *state, VecFx32 dir);
 extern const short data_0203d210[];
 

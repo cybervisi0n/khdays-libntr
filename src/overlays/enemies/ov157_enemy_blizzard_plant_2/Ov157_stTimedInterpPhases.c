@@ -2,6 +2,9 @@
  * the active window sweeps the ground, pushing what it touches; when the model's animation ends
  * picks a random wait, queues action 2 and clears the step handler. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "game/engine.h"
 
 struct bf { unsigned b : 8; };

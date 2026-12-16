@@ -7,6 +7,11 @@
  * by up to 1.0 and the owner is announced there (ov107 c5c54). Once the +0xc idle byte clears,
  * sub-state 8 is requested and the action ends. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -14,7 +19,6 @@ extern void Ov210_BindOwnerAndAttach(int height, int a, int b);
 extern int Ov107_FindNearestObject(int owner, int flag);
 extern int Ov107_BuildAndSendUpdate(int a, int b, int c, int d);
 
-extern fx16 FX_Atan2(int x, int z);
 extern long long FX_DivFx64c(int num, int denom);
 extern void SetIndexedSlot(int self, int idx, int cb);
 

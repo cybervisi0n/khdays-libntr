@@ -7,6 +7,10 @@
  * otherwise +0x28 sinks by 30 frames * 0x80 per frame; with the latch clear bit 6 is set and the
  * counter reset. A set +0x3cc bit 0 on the actor ends the state with sub-state 8. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -54,7 +58,8 @@ void Ov161_RecoilTick(int *node)
         if (((struct Bits40 *)(obj + 0x40))->b1 && (((struct Flags60 *)(obj + 0x60))->lo & 1) != 0) {
             VEC_Subtract((VecFx32 *)(*state + 0x74), (VecFx32 *)(obj + 0x74), &dir);
             actor = *state;
-            dist = VEC_Normalize(&dir, &dir) - (*(int *)(obj + 0x80) + *(int *)(actor + 0x80));
+            dist = VEC_Mag(&dir) - (*(int *)(obj + 0x80) + *(int *)(actor + 0x80));
+            VEC_Normalize(&dir, &dir);
             if (dist <= 0xc000) {
                 t = FX_Div(dist, 0xc000);
                 if (t < 0) {

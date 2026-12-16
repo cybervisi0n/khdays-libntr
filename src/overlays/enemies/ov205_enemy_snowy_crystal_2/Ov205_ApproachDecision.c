@@ -7,18 +7,18 @@
  * +0x228, the overlay's probe offset is rotated by the target yaw and a 0..100 roll picks
  * sub-state 6 (below 40, when the probe finds nothing), 0xb (70 and up) or 7. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
-
-typedef struct { int m[9]; } Mtx33;
 
 extern int Ov107_FindNearestObject(int actor, int mode);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(VecFx32 *v, Mtx33 *m, VecFx32 *d);
 extern int Ov205_TestSubObjectHelperNonzero(int *node, VecFx32 *at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern short data_0203d210[];
@@ -38,7 +38,7 @@ void Ov205_ApproachDecision(int *node)
     int *state = (int *)node[1];
     VecFx32 dir;
     VecFx32 facing;
-    Mtx33 mtx;
+    MtxFx33 mtx;
     VecFx32 probe;
     int gap;
     int actor;
@@ -50,11 +50,12 @@ void Ov205_ApproachDecision(int *node)
     if (state[1] == 0) {
         return;
     }
-    VEC_Subtract((void *)(state[1] + 0x74), (void *)state[9], &dir);
+    VEC_Subtract((const VecFx32 *)(state[1] + 0x74), (const VecFx32 *)state[9], (VecFx32 *)&dir);
     dir.y = 0;
     actor = *state;
     target = state[1];
-    gap = VEC_Normalize(&dir, &dir) - (*(int *)(target + 0x80) + *(int *)(actor + 0x80));
+    gap = VEC_Mag((const VecFx32 *)&dir) - (*(int *)(target + 0x80) + *(int *)(actor + 0x80));
+    VEC_Normalize((const VecFx32 *)&dir, (VecFx32 *)&dir);
     state[0xe] = FX_Atan2(dir.x, dir.z);
     if (gap < 0x4000) {
         idx = ANG2IDX(state[0xd]);

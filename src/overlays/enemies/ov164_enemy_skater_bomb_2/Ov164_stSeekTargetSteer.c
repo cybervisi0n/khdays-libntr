@@ -2,13 +2,16 @@
  * reach, otherwise sets the heading and a speed along the facing, and once within 0x1000 posts pose
  * 9 and installs the attack step. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 
 extern void *Ov107_FindNearestObject(void *obj, int a);
 extern void SetIndexedSlot(void *node, int idx, void *value);
 
 
-extern fx16 FX_Atan2(int a, int b);
 
 extern void ScaleVec3Fx12(int scale, void *vec, void *out);
 extern void Ov164_PrepSubState9GuardField58(void);
@@ -33,13 +36,14 @@ void Ov164_stSeekTargetSteer(int *node)
         return;
     }
 
-    VEC_Subtract((char *)state[2] + 0x190, (char *)*state + 0xb0, vd);
+    VEC_Subtract((const VecFx32 *)((char *)state[2] + 0x190), (const VecFx32 *)((char *)*state + 0xb0), (VecFx32 *)vd);
     vd[1] = 0;
 
     {
         int *o = (int *)*state;
         int *h = (int *)state[2];
-        dist = VEC_Normalize(vd, vd) - (*(int *)((char *)h + 0x80) + *(int *)((char *)o + 0x80));
+        dist = VEC_Mag((VecFx32 *)vd) - (*(int *)((char *)h + 0x80) + *(int *)((char *)o + 0x80));
+        VEC_Normalize((const VecFx32 *)vd, (VecFx32 *)vd);
     }
     state[4] = FX_Atan2(vd[0], vd[2]);
 
@@ -51,7 +55,7 @@ void Ov164_stSeekTargetSteer(int *node)
     va[2] = tbl[angle * 2 + 1];
 
     {
-        int dot = VEC_DotProduct(va, vd);
+        int dot = VEC_DotProduct((const VecFx32 *)va, (const VecFx32 *)vd);
         if (dot < 0)
             dot = -dot;
         ScaleVec3Fx12((int)(((long long)dot * 0x300 + 0x800) >> 0xc), va, state + 6);

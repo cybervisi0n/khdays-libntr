@@ -9,6 +9,10 @@
  * else 5 (2 instead of 6/7 while +0x1c4 bit 2 is set). Otherwise the chooser takes over again once
  * the +0x13c attack window drops below 2.0. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern int Ov107_FindNearestObject(int obj, int kind);
@@ -28,7 +32,7 @@ extern void Ov201_AiChooseMoveSteering(void);
 extern char data_02042264[];
 extern char data_02042258[];
 
-static inline void VEC_Set(VecFx32 *v, int x, int y, int z)
+static inline void Local_VEC_Set(VecFx32 *v, int x, int y, int z)
 {
     v->x = x;
     v->y = y;
@@ -69,7 +73,8 @@ void Ov201_StrafeMove(int self)
     toTarget.y = 0;
     tgt = ctx[2];
     own2 = (int *)ctx[0];
-    gap = VEC_Normalize(&toTarget, &toTarget);
+    gap = VEC_Mag(&toTarget);
+    VEC_Normalize(&toTarget, &toTarget);
     gap = (gap - *(int *)(tgt + 0x80)) - own2[0x20];
     if (gap < 0) {
         gap = 0;
@@ -82,13 +87,13 @@ void Ov201_StrafeMove(int self)
         fac = 0x1000;
     }
     Vec3TransformViaTempMtx(&fwd, &ctx[0x25], data_02042258);
-    VEC_Set(&up, 0, ctx[0x29] << 12, 0);
+    Local_VEC_Set(&up, 0, ctx[0x29] << 12, 0);
     VEC_CrossProduct(&up, &toTarget, &side);
     ScaleVec3Fx12(0x1000 - (fac < 0 ? -fac : fac), &side, &side);
     ScaleVec3Fx12(-fac, &fwd, &dir);
     ScaleVec3Fx12(0x280, &side, &side);
     ScaleVec3Fx12(0x280, &dir, &dir);
-    VEC_Add(&side, &dir, &ctx[3]);
+    VEC_Add(&side, &dir, (VecFx32 *)(&ctx[3]));
     ctx[4] = -0x180;
 
     if (ctx[0x20] <= 0) {

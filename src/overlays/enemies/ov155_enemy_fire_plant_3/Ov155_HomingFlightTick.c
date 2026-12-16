@@ -19,6 +19,10 @@
  * table[(idx >> 4) << 1] and +1).
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/actor.h"
@@ -67,7 +71,6 @@ extern void SetIndexedSlot(int node, int slot, void *cb);
 extern struct Ov153Actor *Ov107_FindNearestObject(struct Ov153Actor *owner, int mode);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern const short data_0203d210[];
 extern const PosMsg data_ov155_020d58a8;

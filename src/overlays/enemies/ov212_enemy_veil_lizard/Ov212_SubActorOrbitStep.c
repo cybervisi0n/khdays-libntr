@@ -5,14 +5,15 @@
  * along with a 0.5 forward step scaled to the frame (rate / 0x88) whose z advances the phase,
  * clamped at the span while still below it. The velocity is published to the actor's +0xf0. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/fx/fx.h"
 
-typedef struct { int m[9]; } MtxFx33;
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern int func_02020400(int a, int b);
-extern void MTX_RotY33_(MtxFx33 *m, int s, int c);
-extern void MTX_MultVec33(const VecFx32 *v, const MtxFx33 *m, VecFx32 *out);
 
 extern const VecFx32 data_02041dc8;
 extern const short data_0203d210[];
@@ -43,12 +44,12 @@ void Ov212_SubActorOrbitStep(int *node)
         i = func_02020400(state[9] << 15, state[10]) >> 4;
         k = data_0203d210[i * 2 + 1] * (short)0x138c / 0x1000;
         idx = FX_RadToIdx(state[0xc] * k);
-        MTX_RotY33_(&m, data_0203d210[(idx >> 4) * 2], data_0203d210[(idx >> 4) * 2 + 1]);
-        MTX_MultVec33((VecFx32 *)(state + 2), &m, (VecFx32 *)(state + 2));
+        MTX_RotY33_((MtxFx33 *)&m, data_0203d210[(idx >> 4) * 2], data_0203d210[(idx >> 4) * 2 + 1]);
+        MTX_MultVec33((const VecFx32 *)(state + 2), (const MtxFx33 *)&m, (VecFx32 *)(state + 2));
         v.z = 0x800;
         v.x = 0;
         v.y = 0;
-        MTX_MultVec33(&v, &m, &v);
+        MTX_MultVec33((const VecFx32 *)&v, (const MtxFx33 *)&m, (VecFx32 *)&v);
         ScaleVec3Fx12(FX_Div(*(int *)(node[0] + 0x2c), 0x88), &v, &v);
         if (state[9] < state[10]) {
             state[9] += v.z;

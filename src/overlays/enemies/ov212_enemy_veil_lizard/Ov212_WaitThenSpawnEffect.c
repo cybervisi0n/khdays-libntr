@@ -13,6 +13,9 @@ extern void Ov212_AiWaitThenAnim3(void);
  * local offset {0, 10650, 6327}, rotate it by the owner's orientation matrix
  * (owner+0xa0) and add the anchor point (ctx1[2]) to get a world position; spawn
  * the effect there, kick the 0x48 animation, reset the timer and advance state. */
+
+#include "nitro/fx/fx_vec.h"
+
 void Ov212_WaitThenSpawnEffect(void *self) {
     int *c0 = ((int **)self)[0];
     int *c1 = ((int **)self)[1];

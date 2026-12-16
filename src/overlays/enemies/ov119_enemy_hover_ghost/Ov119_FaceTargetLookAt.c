@@ -7,6 +7,9 @@
  * Always hand off via 0203c634 to the 020cd8a8 state.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -15,7 +18,7 @@ struct q4 { int a, b, c, d; };
 
 
 extern void Quat_FromTwoVectors(void *out, void *fwd, void *dir);
-extern VecFx32 data_02042258;
+extern const VecFx32 data_02042258;
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern void Ov119_DecayOffsetGiveUpLatch(void);
 
@@ -29,9 +32,10 @@ void Ov119_FaceTargetLookAt(int *self) {
     if (target != 0) {
         VEC_Subtract((void *)(target + 0x190), (void *)state[0x12], &v);
         v.y = 0;
-        if (VEC_Normalize(&v, &v) == 0) {
+        if (VEC_Mag(&v) == 0) {
             v = data_02042258;
         }
+        VEC_Normalize(&v, &v);
         Quat_FromTwoVectors((void *)(state + 7), &data_02042258, &v);
         Vec4_Normalize((void *)(state + 7), (void *)(state + 7));
         *(struct q4 *)(state + 3) = *(struct q4 *)(state + 7);

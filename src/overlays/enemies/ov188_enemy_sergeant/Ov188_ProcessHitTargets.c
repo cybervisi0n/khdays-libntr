@@ -2,6 +2,9 @@
  * computes and scales a hit direction, publishes the impact position and emits the mode-specific
  * reaction effect. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -75,10 +78,11 @@ void *Ov188_ProcessHitTargets(struct Ov188HitReactionState *state, u32 mode,
         do {
             bit = (u8)(1 << candidates[i]->id02);
             if ((state->hitMask3d & bit) == 0) {
-                VEC_Subtract(&candidates[i]->position74,
-                             &state->owner->position74, &direction);
+                VEC_Subtract((const VecFx32 *)&candidates[i]->position74,
+                             (const VecFx32 *)&state->owner->position74, (VecFx32 *)&direction);
                 direction.y = 0;
-                if (VEC_Normalize(&direction, &direction) == 0) {
+                if (VEC_Mag(&direction) == 0) {
+                    VEC_Normalize(&direction, &direction);
                     direction = forward;
                 }
                 ScaleVec3Fx12(scale, &direction, &direction);
@@ -89,12 +93,12 @@ void *Ov188_ProcessHitTargets(struct Ov188HitReactionState *state, u32 mode,
                     if (position != 0) {
                         output = *position;
                     } else if (query != 0) {
-                        VEC_Subtract(&candidates[i]->position74,
-                                     &query->position, &output);
-                        VEC_Normalize(&output, &output);
+                        VEC_Subtract((const VecFx32 *)&candidates[i]->position74,
+                                     (const VecFx32 *)&query->position, (VecFx32 *)&output);
+                        VEC_Normalize((VecFx32 *)&output, (VecFx32 *)&output);
                         ScaleVec3Fx12(query->radius, &output, &output);
-                        VEC_Add(&output, &direction, &output);
-                        VEC_Add(&output, &query->position, &output);
+                        VEC_Add((const VecFx32 *)&output, (const VecFx32 *)&direction, (VecFx32 *)&output);
+                        VEC_Add((const VecFx32 *)&output, (const VecFx32 *)&query->position, (VecFx32 *)&output);
                     }
                     func_ov107_020c0b90(state->owner, 0, output, 0);
                     state->hitMask3d |= bit;

@@ -10,13 +10,16 @@
  *
  * One of four byte-identical siblings. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
 
 extern void SetIndexedSlot(void *node, int idx, void *cb);
 
-extern fx16 FX_Atan2(int x, int z);
 extern void Ov107_BuildAndSendUpdate(int obj, int a, int b, int c);
 extern void Ov184_AiSwingRecover(void);
 

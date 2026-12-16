@@ -5,6 +5,9 @@
  * child from the actor's +0xa0 rotation at (+0xb0, part height, +0xb8); the node's +0x24 word
  * and +0x92 byte are cleared. */
 
+#include "nnsys/g3d/util.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -26,7 +29,7 @@ void Ov145_NodeMatrixCallback(char *node)
     if (*(unsigned short *)(actor + 0x3a0) != key) {
         return;
     }
-    NNS_G3dGetCurrentMtx(&mtx, 0);
+    NNS_G3dGetCurrentMtx((MtxFx43 *)&mtx, 0);
     pos = mtx.t;
     *(VecFx32 *)(*(int *)(actor + 0x388) + 0x40) = pos;
     *(int *)(*(int *)(actor + 0x388) + 0x44) += 0x1000;

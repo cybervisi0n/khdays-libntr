@@ -5,13 +5,16 @@
  * the ground-plane heading (+0x2c); within reach (both radii plus 0.0234) the next move is 5, and once
  * the +0x44 timer is out it is 6. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
 extern int Ov107_FindNearestObject(int actor, int *distOut);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov146_SwoopTick(void);
@@ -37,7 +40,8 @@ void Ov146_ApproachTick(int *node)
         }
         VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x3b4) + 0x190), (VecFx32 *)(*state + 0xb0), &d);
         {
-            int range = VEC_Normalize(&d, &d);
+            int range = VEC_Mag(&d);
+            VEC_Normalize(&d, &d);
 
             if (range >= 0x6000) {
                 return;
@@ -52,9 +56,11 @@ void Ov146_ApproachTick(int *node)
     }
     reach = *(int *)(state[2] + 0x80) + 0x60 + *(int *)(*state + 0x80);
     VEC_Subtract((VecFx32 *)(state[2] + 0xb0), (VecFx32 *)(*state + 0xb0), &to);
-    dist = VEC_Normalize(&to, &unit);
+    dist = VEC_Mag(&to);
+    VEC_Normalize(&to, &unit);
     to.y = 0;
-    flat = VEC_Normalize(&to, &to);
+    flat = VEC_Mag(&to);
+    VEC_Normalize(&to, &to);
     state[0xb] = FX_Atan2(to.x, to.z);
     {
         int idx = ANG2IDX(state[0xb]) * 2;

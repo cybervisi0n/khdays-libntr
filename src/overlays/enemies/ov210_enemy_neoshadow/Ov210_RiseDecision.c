@@ -7,6 +7,9 @@
  * in the overlay's 14-byte message (data_ov210_020d46fc, flag 0) to the owner's +0x24 hook; the
  * +0x60 timer and +0x66 byte clear and the tick hands over to Ov210_RiseTick. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"

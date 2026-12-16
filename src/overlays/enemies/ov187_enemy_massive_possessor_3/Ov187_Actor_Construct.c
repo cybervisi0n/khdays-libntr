@@ -119,6 +119,9 @@ extern void *Ov187_CreateNamedEntity(void *spawner);
  * it is call setup and sits immediately before the branch, and as a field store
  * the scheduler is free to hoist it above the surrounding work.
  */
+
+#include "nnsys/g3d/model.h"
+
 void Ov187_Actor_Construct(struct Obj *self)
 {
     struct CameraWork work;

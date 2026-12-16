@@ -2,6 +2,9 @@
  * frame plus the damped push velocity; once the gate byte is clear and the actor touches ground or
  * a wall, queues action 2 and clears the step handler. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/engine.h"
 
 struct b1 { unsigned char b : 1; };

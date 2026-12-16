@@ -9,13 +9,17 @@
  * 0x150 mode 8 fires and the same hand-over happens; without, the +0x10 point tracks the +0x1c
  * x / +0x24 z while its y sinks by the probe and the +4 sub-object follows. */
 
+#include "nitro/fx/fx_vec.h"
+#include "twl/code16.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
 typedef struct { int q[4]; } Quat;
 typedef struct { VecFx32 origin; VecFx32 dir; int nLength; int nRadius; } Segment;
 
-static inline int FX_Mul(int a, int b) {
+static inline int DescentTick_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -60,7 +64,7 @@ void Ov158_DescentTick(int *node)
         state[8] += 0x100;
         Srt_SetTranslation((void *)(state[2] + 4), (VecFx32 *)(state + 7));
     }
-    down.y = -FX_Mul(step, 0x800);
+    down.y = -DescentTick_Mul(step, 0x800);
     if (Ov158_ProbeGround(state, &down, &hit) != 0) {
         Quat_FromTwoVectors(&q2, &data_02042264, &hit);
         Srt_SetRotationQuat((void *)(state[3] + 4), &q2);
@@ -71,7 +75,8 @@ void Ov158_DescentTick(int *node)
         return;
     }
     seg.origin = *(VecFx32 *)(state + 4);
-    seg.nLength = VEC_Normalize(&down, &seg.dir);
+    seg.nLength = VEC_Mag(&down);
+    VEC_Normalize(&down, &seg.dir);
     seg.nRadius = 0x400;
     n = Ov107_CollectSegmentOverlaps(*state, &seg, results);
     if (n != 0) {

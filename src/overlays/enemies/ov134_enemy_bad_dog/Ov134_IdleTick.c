@@ -6,6 +6,11 @@
  * [+0x224, +0x228] range and sub-state 6 is requested; above 0x6000 but still inside the +0x2d8
  * range sub-state 4 is requested. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -14,7 +19,6 @@ struct Flags42 { unsigned char bCharge : 1; };
 extern int Ov107_FindNearestObject(int actor, int *distSq);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 
 void Ov134_IdleTick(int *node)

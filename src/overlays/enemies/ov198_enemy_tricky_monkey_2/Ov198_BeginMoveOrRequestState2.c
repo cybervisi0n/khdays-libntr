@@ -21,6 +21,9 @@
  * matched code.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 #include "game/engine.h"
 
@@ -68,6 +71,6 @@ void Ov198_BeginMoveOrRequestState2(int *self) {
         range = -range;
     }
     obj[0x10] = lo + RandNextScaled(range + 1);
-    VEC_Subtract(*(int *)(*obj + 0x394) + 400, obj[3], obj + 10);
+    VEC_Subtract((const VecFx32 *)(*(int *)(*obj + 0x394) + 400), (const VecFx32 *)obj[3], (VecFx32 *)(obj + 10));
     SetIndexedSlot((int)self, *(signed char *)((int)self + 0x20), &Ov198_ApplyTransformThenReseedIfFree);
 }

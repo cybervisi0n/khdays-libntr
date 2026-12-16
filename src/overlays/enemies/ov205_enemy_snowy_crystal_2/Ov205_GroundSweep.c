@@ -5,6 +5,9 @@
  * (kind 2); on acceptance its +0x74 position is packed into the overlay's 14-byte template for
  * the actor's +0x24 message hook, reaction 0x132 mode 4 fires there and the kind bit is set. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

@@ -4,14 +4,17 @@
  * 0203bc78 handoff with (self, arg1).
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
 extern void Obj_RenderModel(int self, int arg1);
 
 void Ov200_PushTowardAnchorMidpoint(int *self, int arg1) {
     int *base = (int *)self[0x21];
-    int v[3];
+    VecFx32 v;
 
-    VEC_Add((void *)base[0x12], (void *)base[0x13], v);
-    ScaleVec3Fx12(0x800, v, v);
+    VEC_Add((const VecFx32 *)base[0x12], (const VecFx32 *)base[0x13], (VecFx32 *)&v);
+    ScaleVec3Fx12(0x800, &v, &v);
     Obj_RenderModel((int)self, arg1);
 }

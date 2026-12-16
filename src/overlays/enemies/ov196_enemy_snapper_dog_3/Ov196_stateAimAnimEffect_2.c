@@ -1,11 +1,14 @@
 /* State step: derives the speed from the owner's frame step, aims at the nearest target, posts a
  * pose, starts the effect animation and installs the spin-and-retreat step. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 
 extern int Ov107_FindNearestObject();
 
-extern fx16 FX_Atan2();
 extern void SetIndexedSlot(void *obj, int idx, void *value);
 extern void Ov196_TickSpinRetreat(void);
 void Ov196_stateAimAnimEffect_2(int *node) {
@@ -19,7 +22,7 @@ void Ov196_stateAimAnimEffect_2(int *node) {
         int t = Ov107_FindNearestObject(*state, 0);
         state[2] = t;
         if (t != 0) {
-            VEC_Subtract(t + 0x190, *state + 0xb0, buf);
+            VEC_Subtract((const VecFx32 *)(t + 0x190), (const VecFx32 *)(*state + 0xb0), (VecFx32 *)buf);
             state[4] = FX_Atan2(buf[0], buf[2]);
         }
     }

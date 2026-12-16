@@ -9,6 +9,10 @@
  * check quiet plays animation 5. When a sub-state was queued animation 0x10 plays, the sub-state
  * is remembered at +0x5d and cleared, and the tick hands off to 020d1124. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -20,7 +24,6 @@ extern int Ov107_FindNearestObject(int actor, int mode);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern int Ov212_IsState6cActive(int *state, int a);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 
@@ -57,7 +60,8 @@ void Ov212_DecisionTick(int *node)
     }
     VEC_Subtract((VecFx32 *)(target + 0x190), (VecFx32 *)(*state + 0x108 + 0x400), &aim);
     aim.y = 0;
-    len = VEC_Normalize(&aim, &aim);
+    len = VEC_Mag((const VecFx32 *)&aim);
+    VEC_Normalize((const VecFx32 *)&aim, (VecFx32 *)&aim);
     gap = len - *(int *)(*(int *)(*state + 0x5a8) + 0x80) - *(int *)(*state + 0x80);
     state[0xf] = FX_Atan2(aim.x, aim.z);
     idx = FX_RadToIdx(state[0xd]);
@@ -75,8 +79,8 @@ void Ov212_DecisionTick(int *node)
             if (((struct b2 *)(*state + 0x17a))->b1 != 0) {
                 state[0x18] ^= 1;
             }
-            VEC_CrossProduct(&data_02042264, &aim, &side);
-            VEC_Normalize(&side, &side);
+            VEC_CrossProduct((const VecFx32 *)&data_02042264, (const VecFx32 *)&aim, (VecFx32 *)&side);
+            VEC_Normalize((const VecFx32 *)&side, (VecFx32 *)&side);
             ScaleVec3Fx12(state[0x18] == 0 ? *(int *)(*state + 0x578) : -*(int *)(*state + 0x578), &side, (VecFx32 *)(state + 4));
         }
     } else {

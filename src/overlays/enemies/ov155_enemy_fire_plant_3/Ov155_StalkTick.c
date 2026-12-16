@@ -9,6 +9,11 @@
  * `+ (dist - dist)` is the documented copy artifact of RandNextScaled (`adds r0,r0,#0`); the
  * random rearm is the Ov178_CircleTick spelling. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -17,7 +22,6 @@ struct hw60 { unsigned short lo : 8, hi : 8; };
 extern int Ov107_FindNearestObject(int actor, int *distOut);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 
 extern void SetIndexedSlot(int node, int slot, void *cb);

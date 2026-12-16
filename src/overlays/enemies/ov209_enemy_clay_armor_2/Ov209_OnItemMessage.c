@@ -4,6 +4,9 @@
  * part's +4 point (kind 0x17, flag 1); slots 2/3 take the +0x394 part's +0xa0 transform moved
  * 2.0 along its forward axis. The base handler always runs. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"

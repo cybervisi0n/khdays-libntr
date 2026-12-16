@@ -2,6 +2,10 @@
  * from up to four sphere contacts, then cast vertically and settle pPosition at the returned
  * surface. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct SphereFx32 {
@@ -23,8 +27,6 @@ typedef struct Ov171CarryScene {
 
 extern int Ov107_QuerySphereContacts(void *collision, SphereFx32 *sphere,
                                VecFx32 *contacts, VecFx32 *direction);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b,
-                         VecFx32 *out);
 
 extern void ScaleVec3Fx12(int factor, const VecFx32 *source,
                           VecFx32 *destination);
@@ -48,7 +50,7 @@ static inline void ScaleRatioVector(long long ratio,
     destination->z = scale_by_ratio(ratio, source->z);
 }
 
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z)
+static inline void VEC_SetLocal(VecFx32 *vec, int x, int y, int z)
 {
     int *components = (int *)vec;
     components[0] = x;
@@ -74,17 +76,18 @@ void Ov171_SettleCarryPosition(Ov171CarryScene *pScene, VecFx32 *pPosition,
     int value;
     CollisionHit *hit;
 
-    VEC_Set(&direction, 0, 0, 0);
+    VEC_SetLocal(&direction, 0, 0, 0);
     sphere.center = *pPosition;
     sphere.radius = pBounds->radius;
     count = Ov107_QuerySphereContacts(pScene->pCollisionContext, &sphere,
                                  contacts, &direction);
     if (count > 0) {
         total = 0;
-        VEC_Set(&sum, 0, 0, 0);
+        VEC_SetLocal(&sum, 0, 0, 0);
         for (i = 0; i < count; i++) {
             VEC_Subtract(&sphere.center, &contacts[i], &difference);
-            value = VEC_Normalize(&difference, &normalized[i]);
+            value = VEC_Mag(&difference);
+            VEC_Normalize(&difference, &normalized[i]);
             distance[i] = sphere.radius - value;
             ScaleVec3Fx12(distance[i], &normalized[i], &normalized[i]);
             total += distance[i];

@@ -7,13 +7,16 @@
  * along that vector. Finally the byte behind +0xc (the item's +0xad) being clear ends the aim in
  * sub-state 2. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
 extern int Ov107_FindNearestObject(int actor, int mode);
 extern void SetIndexedSlot(int node, int slot, void *cb);
 
-extern fx16 FX_Atan2(int x, int z);
 extern void Ov107_BuildAndSendUpdate(int actor, int id, int mode, void *anchor);
 extern void Ov154_RelayoutAndStoreVec(int item, void *anchor, VecFx32 *dir);
 extern const VecFx32 data_02042258;

@@ -4,6 +4,9 @@
  * scale v by 0x800 (01ffa724); then the 0203bc78 handoff with (self, arg1).
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
 extern void Obj_RenderModel(int self, int arg1);
 
@@ -11,7 +14,7 @@ void Ov125_PushTowardAnchorMidpoint(int *self, int arg1) {
     char *base = *(char **)self[0x21];
     int v[3];
 
-    VEC_Add(*(char **)(base + 0x394) + 0x14, *(char **)(base + 0x398) + 0x14, v);
+    VEC_Add((const VecFx32 *)(*(char **)(base + 0x394) + 0x14), (const VecFx32 *)(*(char **)(base + 0x398) + 0x14), (VecFx32 *)v);
     ScaleVec3Fx12(0x800, v, v);
     Obj_RenderModel((int)self, arg1);
 }

@@ -7,6 +7,10 @@
  * Once idle: fire attack 0xc (020c9264, flag 0) and hand off to the 020cde58 continuation.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -14,7 +18,6 @@ extern int  Ov107_FindNearestObject(int obj, int flag);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 
-extern fx16  FX_Atan2(int x, int z);
 extern void Ov206_DecisionTick(void);
 
 void Ov206_FireAttackCOnIdle(int *self) {

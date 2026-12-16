@@ -9,7 +9,7 @@
  *
  * The step is where it differs: the node's own heading becomes a sin/cos direction, and that
  * direction is DOTTED with the (normalised) aim vector. The absolute value of that dot -- 0x1000
- * when already facing the target, 0 when perpendicular -- scales the step via FX_Mul(dot, 0x300).
+ * when already facing the target, 0 when perpendicular -- scales the step via Local_FX_Mul(dot, 0x300).
  * So it accelerates as it lines up. Then: gap at or past the owner's reach (owner+0x2d8) -> give
  * up (state 2); inside 0x1000 -> fire attack 9 (020c9264) and advance WITH a callback
  * (020cd4a0); otherwise keep closing.
@@ -28,16 +28,19 @@
  * were all along.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z) {
+static inline void Local_VEC_Set(VecFx32 *vec, int x, int y, int z) {
     vec->x = x;
     vec->y = y;
     vec->z = z;
 }
 
-static inline int FX_Mul(int v1, int v2) {
+static inline int Local_FX_Mul(int v1, int v2) {
     return (int)(((long long)v1 * v2 + 0x800LL) >> 12);
 }
 
@@ -45,7 +48,6 @@ extern int Ov107_FindNearestObject(int a, int b);
 extern void SetIndexedSlot(int self, int idx, void *cb);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern void ScaleVec3Fx12(int s, void *v, void *d);
 extern void Ov203_AdvanceNodeWhenGateClear(void);
@@ -68,19 +70,20 @@ void Ov203_CloseOnTarget(int self) {
         SetIndexedSlot(self, *(signed char *)(self + 0x20), 0);
         return;
     }
-    VEC_Subtract((void *)(state[1] + 0x190), (void *)(*state + 0xb0), &d);
+    VEC_Subtract((const VecFx32 *)(state[1] + 0x190), (const VecFx32 *)(*state + 0xb0), &d);
     d.y = 0;
     owner = state[0];
     target = state[1];
-    len = VEC_Normalize(&d, &d);
+    len = VEC_Mag(&d);
+    VEC_Normalize(&d, &d);
     gap = len - (*(int *)(target + 0x80) + *(int *)(owner + 0x80));
     state[3] = FX_Atan2(d.x, d.z);
     idx = (int)(((unsigned)(((long long)(int)(unsigned)state[2] * 0x28be60db9391LL +
                  0x80000000000LL) >> 0x20) << 4) >> 0x10) >> 4;
-    VEC_Set(&v, (int)data_0203d210[idx * 2], 0, (int)data_0203d210[idx * 2 + 1]);
+    Local_VEC_Set(&v, (int)data_0203d210[idx * 2], 0, (int)data_0203d210[idx * 2 + 1]);
     dot = VEC_DotProduct(&v, &d);
     if (dot < 0) { dot = -dot; }
-    ScaleVec3Fx12(FX_Mul(dot, 0x300), &v, (void *)(state + 5));
+    ScaleVec3Fx12(Local_FX_Mul(dot, 0x300), &v, (void *)(state + 5));
     if (gap >= *(int *)(*state + 0x2d8)) {
         *(char *)(*state + 0x1c7) = 2;
         SetIndexedSlot(self, *(signed char *)(self + 0x20), 0);

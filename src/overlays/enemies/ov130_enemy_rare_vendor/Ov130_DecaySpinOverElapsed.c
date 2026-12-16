@@ -6,7 +6,7 @@
  * the current magnitude.  ctx[7] carries the vertical component across from ctx[0xd].
  *
  * The decay loop consumes the caller's elapsed time in whole 0x88-tick steps, and for each
- * step multiplies the magnitude by `1.0 - FX_Mul(FX_Inv(min(rest, 0x88), 0x88), 0xe0)` --
+ * step multiplies the magnitude by `1.0 - DecaySpin_Mul(FX_Inv(min(rest, 0x88), 0x88), 0xe0)` --
  * so a full step costs 0xe0/0x1000, about 5.5%, and a partial remainder costs proportionally
  * less.  The vertical component is then debited by `elapsed * -0x50 / 0x88`, which the ROM
  * emits as a magic multiply by 0x78787879 with asr #6.
@@ -20,10 +20,14 @@
  * Tally family; inside straight-line arithmetic the compiler already does it.
  */
 
+#include "nitro/fx/fx_cp.h"
+#include "twl/code16.h"
+
+
 extern void ScaleVec3Fx12(int t, const int *src, int *dst);
 extern const short data_0203d210[];
 
-static inline int FX_Mul(int a, int b) {
+static inline int DecaySpin_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -44,7 +48,7 @@ void Ov130_DecaySpinOverElapsed(int *self) {
     if (n > 0) {
         do {
             t = FX_Div(n <= 0x88 ? n : 0x88, 0x88);
-            ctx[0xc] = FX_Mul(ctx[0xc], 0x1000 - FX_Mul(t, 0xe0));
+            ctx[0xc] = DecaySpin_Mul(ctx[0xc], 0x1000 - DecaySpin_Mul(t, 0xe0));
             n = n - 0x88;
         } while (n > 0);
     }

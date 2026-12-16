@@ -6,6 +6,9 @@
  * 1.0 outwards and 0.5 up gets the overlay's 14-byte message with its +0x74 position, its mask
  * bit and reaction 0/0x53 there. Once the +8 flag byte clears the next move is 6. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

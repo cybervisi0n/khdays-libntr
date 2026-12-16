@@ -1,6 +1,10 @@
 /* Orbit step: moves the actor around its target on the orbit axis, steering its orientation, and
  * emits the effect on its timer. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -10,10 +14,6 @@ typedef struct {
     int z;
     int w;
 } Quaternion;
-
-typedef struct {
-    int m[9];
-} MtxFx33;
 
 typedef struct {
     u16 a;
@@ -89,11 +89,10 @@ extern void Vec3TransformViaTempMtx(VecFx32 *dst, const Quaternion *q, const Vec
 extern void ScaleVec3Fx12(int scale, const VecFx32 *src, VecFx32 *dst);
 extern void Mtx33_LookAt(MtxFx33 *m, const VecFx32 *a, const VecFx32 *b, const VecFx32 *c);
 extern void Quat_FromMtx33(Quaternion *q, const MtxFx33 *m);
-extern fx16 FX_Atan2(int x, int z);
 extern void Ov107_InvokeHitCallback(int a, int b, int c, int d, const VecFx32 *e, int f);
 extern void Ov117_AiFallTick(void);
 extern VecFx32 data_020475ac;
-extern VecFx32 data_02042264;
+extern const VecFx32 data_02042264;
 extern VecFx32 data_02041dc8;
 extern Pair16 data_ov117_020cdc28[];
 
@@ -135,7 +134,8 @@ void Ov117_EmitAtOrbit(OrbitTask *self) {
 
     VEC_Subtract(&ctx->target->worldPosition,
                  ctx->position, &toTarget);
-    dist = VEC_Normalize(&toTarget, &toTarget);
+    dist = VEC_Mag(&toTarget);
+    VEC_Normalize(&toTarget, &toTarget);
 
     if (AffiliationsDiffer(ctx->target->affiliation, ctx->owner->affiliation) ||
         *(u16 *)(ctx->target->nestedState + 0x12) == 0 ||

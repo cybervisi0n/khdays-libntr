@@ -1,5 +1,8 @@
 /* Raises the actor out of the ground (its height scale, +0x394) over 0x555; then continues when the watched flag clears. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "game/engine.h"
 
 

@@ -5,6 +5,10 @@
  * leftover in r3. Passing it costs a callee-saved register and 32 B.
  * `target = obj[1] = f(...)` in that order: the ROM stores the raw r0. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/engine.h"
 
 extern int  Ov107_FindNearestObject(int obj, int *out);
@@ -46,7 +50,7 @@ void Ov187_ChaseTargetOrReposition(int self) {
     if (dist <= 0x2000) {
         Ov187_LookAtQuat_2((int)obj, obj + 6, dist);
         Vec3TransformViaTempMtx(obj + 0xb, obj + 2, data_02042258);
-        VEC_CrossProduct(obj + 0xb, data_02042264, obj + 0xb);
+        VEC_CrossProduct((const VecFx32 *)(obj + 0xb), (const VecFx32 *)&data_02042264, (VecFx32 *)(obj + 0xb));
         ScaleVec3Fx12(obj[0x17], obj + 0xb, obj + 0xb);
         return;
     }

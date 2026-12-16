@@ -1,10 +1,13 @@
 /* State step: posts pose 3, faces the target when one is set, starts the action resource's
  * animation and installs the projectile step. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(void *obj, int idx, void *value);
 extern void Ov149_stAdvanceProjectilePose(void);
 
@@ -16,7 +19,7 @@ void Ov149_stAimAngleToTarget(int *node) {
         int p = state[0xe];
         if (p != 0) {
             int r;
-            VEC_Subtract((void *)(p + 0x190), (void *)(*state + 0xb0), buf);
+            VEC_Subtract((const VecFx32 *)(p + 0x190), (const VecFx32 *)(*state + 0xb0), (VecFx32 *)buf);
             r = FX_Atan2(buf[0], buf[2]);
             state[3] = r;
             state[2] = r;

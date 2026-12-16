@@ -12,6 +12,10 @@
  * 24-bit values, byte 4 set above 1.0 + 0x100) goes to the +0x24 hook, reaction 0x151 mode 7
  * fires at the +4 point, the sub-state clears and the state ends. */
 
+#include "nitro/fx/fx_vec.h"
+#include "twl/code16.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -31,7 +35,7 @@ typedef struct {
 
 struct Ov160Contact { u8 bGrounded : 1, bBlocked : 1; };
 
-static inline int FX_Mul(int a, int b) {
+static inline int DashTick_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -101,7 +105,7 @@ void Ov160_DashTick(int *node)
         VEC_Normalize(&d, &d);
         Quat_FromTwoVectors(&q, &data_02042258, &d);
         if (VEC_DotProduct(&fwd, &d) >= 0) {
-            Quat_Slerp((Quat *)(state + 5), FX_Mul(*(int *)(node[0] + 0x2c) * 30, 0x100), (Quat *)(state + 5), &q);
+            Quat_Slerp((Quat *)(state + 5), DashTick_Mul(*(int *)(node[0] + 0x2c) * 30, 0x100), (Quat *)(state + 5), &q);
             Vec4_Normalize((Quat *)(state + 5), (Quat *)(state + 5));
         }
     }

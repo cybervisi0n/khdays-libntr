@@ -8,6 +8,9 @@
  * sub-state 2 and releases the slot. The bob index is the SDK macro verbatim (FX_RAD_TO_IDX)
  * and FX_SinIdx as table[(idx >> 4) << 1]. */
 
+#include "nitro/fx/fx_trig.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 

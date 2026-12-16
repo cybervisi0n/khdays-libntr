@@ -50,6 +50,10 @@ extern void ScaleVec3Fx12(int scale, void *src, void *dst);
  * untruncated, and the clear arm is the bitfield form, which carries the extra
  * halfword truncation.  The ROM has exactly that asymmetry.
  */
+
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
 void Ov186_ApproachTarget_Step(struct Ov120ActionNode *node)
 {
     int nDist;

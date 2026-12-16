@@ -17,6 +17,9 @@
  *  - the two radii are summed target-first.  Writing `owner + target` swaps the two
  *    loads and nothing else; it is the last byte in the function to come right.
  */
+
+#include "nitro/fx/fx_cp.h"
+
 extern int *Ov107_FindNearestObject(int *owner, int *outDistSq);
 
 extern void SetIndexedSlot(int *self, int action, void (*cb)(void));

@@ -6,6 +6,9 @@
  * +0x24 hook, reaction 0x116 mode 0xc fires there and the kind bit is set. Once the +0xc idle
  * byte clears sub-state 2 is requested and the state ends. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

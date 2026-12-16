@@ -4,6 +4,9 @@
  * the other way round.
  * Ov117_LookAtQuat takes THREE arguments; Ghidra shows a fourth (leftover in r3). */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "game/engine.h"
 
 extern int  Ov107_FindNearestObject(int obj, int *out);

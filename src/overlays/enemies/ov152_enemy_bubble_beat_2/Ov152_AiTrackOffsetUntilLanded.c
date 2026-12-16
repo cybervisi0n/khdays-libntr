@@ -1,6 +1,9 @@
 /* Follows the owner-relative offset with damped velocity; once grounded after the flag clears
  * queues action 2. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/engine.h"
 
 struct b1 { unsigned char b : 1; };

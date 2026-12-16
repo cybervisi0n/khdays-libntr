@@ -12,6 +12,9 @@
  * each byte triple (the ov122_020d12f4 spelling).
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"

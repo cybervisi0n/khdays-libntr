@@ -10,10 +10,13 @@
  *
  * Matched byte-exact 2026-07-23. One of four byte-identical siblings. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern void ScaleVec3Fx12(int a, void *b, void *c);
 extern void SetIndexedSlot(void *node, int idx, void *cb);
@@ -26,10 +29,11 @@ void Ov190_ReaimAndClose(int *node) {
     int mag;
     int gap;
 
-    VEC_Subtract((void *)(state[0] + 0x190), (void *)state[3], &d);
+    VEC_Subtract((const VecFx32 *)(state[0] + 0x190), (const VecFx32 *)state[3], (VecFx32 *)&d);
     state[5] = FX_Atan2(d.x, d.z);
     obj = (int *)state[0];
-    mag = VEC_Normalize(&d, &d);
+    mag = VEC_Mag(&d);
+    VEC_Normalize(&d, &d);
     gap = mag - obj[0x20];
     state[8] = data_0203d210[((int)(unsigned short)((unsigned int)(((long long)state[4] * 0x28be60db9391LL + 0x80000000000LL) >> 32) >> 12) >> 4) * 2];
     state[9] = 0;

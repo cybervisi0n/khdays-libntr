@@ -5,11 +5,13 @@
  * units (+0x3e8), the +0x10 size class (+0x3bc), the +0x3c vector (+0x3ac) and the five
  * +0x28/+0x14 pairs (+0x3c0/+0x3d4). */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
 extern void *CallocInstance(int size);
-extern void MI_CpuCopy8(const void *src, void *dst, unsigned int size);
 
 void Ov144_Configure(char *actor, int a, int *rec)
 {

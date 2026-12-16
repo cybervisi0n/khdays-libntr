@@ -5,6 +5,9 @@
  * reaction point and hands off to the bounce tick. The flattening store is written at the end
  * of both branches: the tail-merged block keeps it ahead of the normalise argument. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -40,13 +43,14 @@ void Ov205_EnterBounce(int *node)
 
     Ov107_PostTagUpdate((Actor *)state->actor, 9, 0);
     if (state->target != 0) {
-        VEC_Subtract(state->from, (VecFx32 *)(state->target + 0x190), &state->dir);
+        VEC_Subtract((const VecFx32 *)state->from, (const VecFx32 *)(state->target + 0x190), (VecFx32 *)&state->dir);
         state->dir.y = 0;
     } else {
         state->dir = state->defaultDir;
         state->dir.y = 0;
     }
-    if (VEC_Normalize(&state->dir, &state->dir) == 0) {
+    if (VEC_Mag((const VecFx32 *)&state->dir) == 0) {
+        VEC_Normalize((const VecFx32 *)&state->dir, (VecFx32 *)&state->dir);
         state->dir = data_02042258;
     }
     state->speed = 0x1000;

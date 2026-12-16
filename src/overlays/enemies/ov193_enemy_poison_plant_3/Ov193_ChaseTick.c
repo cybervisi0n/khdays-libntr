@@ -5,6 +5,11 @@
  * pending, closer than 0x2000 goes to sub-state 6, and any of the four +0x3a4 parts whose +0x60
  * low byte lacks bit 0 sends it to sub-state 4. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
@@ -12,7 +17,6 @@ struct hw60 { unsigned short lo : 8, hi : 8; };
 extern int Ov193_FindTarget(int obj, int *out);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int node, int slot, void *cb);
 
 void Ov193_ChaseTick(int node)

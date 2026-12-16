@@ -2,6 +2,10 @@
  * processes sphere hits from time zero, and ends the action at timer 0x1800. Requests actor state 2
  * when no target exists. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/actor.h"
@@ -52,7 +56,6 @@ static inline void VecFx32_Set(VecFx32 *vec, int x, int y, int z)
 extern Actor *Ov107_FindNearestObject(Actor *actor, int index);
 extern void SetIndexedSlot(Ov189ActionNode *node, int slot, void *callback);
 
-extern fx16 FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *src, VecFx32 *dst);
 extern void func_ov107_020c0b90();
 extern void *Ov189_ProcessHitTargets(Ov189ActionState *state, unsigned int mask,

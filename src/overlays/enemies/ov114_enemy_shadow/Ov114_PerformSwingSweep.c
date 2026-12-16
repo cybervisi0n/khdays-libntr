@@ -1,6 +1,9 @@
 /* Swing sweep for ov114: probe the forward volume, notify each accepted hit,
  * spawn reaction 0x112 at the target position, and report whether any hit was accepted. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

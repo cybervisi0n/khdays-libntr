@@ -13,11 +13,14 @@
  * requested a state, it notifies instead of taking a slot.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
 
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z) {
+static inline void Local_VEC_Set(VecFx32 *vec, int x, int y, int z) {
     vec->x = x;
     vec->y = y;
     vec->z = z;

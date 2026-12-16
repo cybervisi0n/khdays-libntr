@@ -1,10 +1,13 @@
 /* State step: posts a pose and, when a target is set, turns the heading toward it; installs the
  * eased-pose step. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 
 
-extern fx16 FX_Atan2();
 extern void SetIndexedSlot(void *obj, int idx, void *value);
 extern void Ov181_stEasePoseCheckFlags(void);
 void Ov181_stateAnimAimAtTarget(int *node) {
@@ -13,7 +16,7 @@ void Ov181_stateAnimAimAtTarget(int *node) {
     if (state[9] != 0) {
         int buf[3];
         int a;
-        VEC_Subtract(state[9] + 0x190, state[1], buf);
+        VEC_Subtract((const VecFx32 *)(state[9] + 0x190), (const VecFx32 *)state[1], (VecFx32 *)buf);
         a = FX_Atan2(buf[0], buf[2]);
         state[6] = a;
         state[5] = a;

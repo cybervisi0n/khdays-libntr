@@ -24,9 +24,13 @@
  *    out by the null-return and the counter branch; the buffers are always the stack slots.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z) {
+static inline void Local_VEC_Set(VecFx32 *vec, int x, int y, int z) {
     vec->x = x;
     vec->y = y;
     vec->z = z;
@@ -36,7 +40,6 @@ extern int Ov107_FindNearestObject(int obj, int out);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern short data_0203d210[];
 
@@ -59,7 +62,8 @@ void Ov120_AimPickMeleeReaction(int *self) {
     aim.y = 0;
     tgt = state[2];
     own = *state;
-    gap = (VEC_Normalize(&aim, &aim) - *(int *)(tgt + 0x80)) - *(int *)(own + 0x80);
+    gap = (VEC_Mag(&aim) - *(int *)(tgt + 0x80)) - *(int *)(own + 0x80);
+    VEC_Normalize(&aim, &aim);
     state[5] = FX_Atan2(aim.x, aim.z);
     if (gap > *(int *)(*state + 0x2d8)) {
         return;
@@ -69,7 +73,7 @@ void Ov120_AimPickMeleeReaction(int *self) {
     if (c <= 0) {
         idx = (int)(((unsigned)(((long long)(int)(unsigned)state[4] * 0x28be60db9391LL +
                      0x80000000000LL) >> 0x20) << 4) >> 0x10) >> 4;
-        VEC_Set(&dir, (int)data_0203d210[idx * 2], 0, (int)data_0203d210[idx * 2 + 1]);
+        Local_VEC_Set(&dir, (int)data_0203d210[idx * 2], 0, (int)data_0203d210[idx * 2 + 1]);
         if (gap > 0x3000 || VEC_DotProduct(&dir, &aim) <= 0x800) {
             *(char *)(*state + 0x1c7) = 4;
         } else if (gap <= 0xa00) {

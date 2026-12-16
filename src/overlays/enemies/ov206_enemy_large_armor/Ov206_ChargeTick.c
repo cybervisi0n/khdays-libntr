@@ -10,6 +10,9 @@
  * mode 5 at 10 (wrapping), and the +0x24 timer, fed by the owner's rate, ends the charge the
  * same way past 3.0 or once the owner reports a wall (+0x17a bit 1). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"

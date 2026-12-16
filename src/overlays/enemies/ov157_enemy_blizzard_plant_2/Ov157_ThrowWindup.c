@@ -7,6 +7,10 @@
  * goes idle the +0x34 cooldown is rolled between the actor's +0x224/+0x228 bounds, sub-state 2
  * is requested and the state ends. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -14,7 +18,6 @@ struct hw60 { unsigned short lo : 8, hi : 8; };
 
 extern int Ov107_FindNearestObject(int actor, int mode);
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern void Ov107_BuildAndSendUpdate(int actor, int id, int mode, void *anchor);
 extern void Ov157_RelayoutAndStoreVec(int item, void *from, VecFx32 *dir);

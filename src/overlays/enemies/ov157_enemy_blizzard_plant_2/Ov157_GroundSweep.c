@@ -6,6 +6,9 @@
  * for the actor's +0x24 message hook, reaction 0x13d mode 5 fires there and the kind bit is
  * set. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

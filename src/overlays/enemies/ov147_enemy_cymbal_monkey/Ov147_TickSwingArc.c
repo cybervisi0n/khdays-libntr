@@ -12,6 +12,10 @@
  * the restart flag, so the next sample starts a fresh arc rather than differencing across the
  * discontinuity. */
 
+#include "nitro/fx/fx_vec.h"
+#include "nnsys/g3d/util.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern void Obj_RenderModel();
@@ -33,12 +37,12 @@ void Ov147_TickSwingArc(int self, int a, int b, int c)
 
     Obj_RenderModel(self, a, b, c);
 
-    if (NNS_G3dGetResultMtx(*(int *)(self + 0x88) + 0x20, buf, 0,
+    if (NNS_G3dGetResultMtx((const NNSG3dRenderObj *)(*(int *)(self + 0x88) + 0x20), (MtxFx43 *)buf, 0,
                       *(unsigned int *)(o + 0x3d0)) != 0) {
         tmp = *(VecFx32 *)&buf[9];
 
         if (*(int *)(o + 0x3e4) == 0) {
-            VEC_Subtract(&tmp, o + 0x3a4, o + 0x3b0);
+            VEC_Subtract(&tmp, (const VecFx32 *)(o + 0x3a4), (VecFx32 *)(o + 0x3b0));
         }
 
         *(VecFx32 *)(o + 0x3a4) = tmp;
@@ -54,9 +58,10 @@ void Ov147_TickSwingArc(int self, int a, int b, int c)
 
         if (*(int *)(o + 0x3e8) != 0) {
             if (*(int *)(o + 0x394) != 0) {
-                VEC_Subtract(*(int *)(o + 0x394) + 400, o + 0xb0, &dir);
+                VEC_Subtract((const VecFx32 *)(*(int *)(o + 0x394) + 400), (const VecFx32 *)(o + 0xb0), &dir);
 
-                if (VEC_Normalize(&dir, &dir) <= 0x4800) {
+                if (VEC_Mag(&dir) <= 0x4800) {
+                    VEC_Normalize(&dir, &dir);
                     *(int *)(o + 0x3bc) = *(int *)(o + 0x3bc) > 0 ? 0x244d : -0x244d;
                 } else {
                     *(int *)(o + 0x3bc) = *(int *)(o + 0x3bc) > 0 ? 0x10c1 : -0x10c1;

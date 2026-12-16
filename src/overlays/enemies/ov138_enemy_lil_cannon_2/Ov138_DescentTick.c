@@ -5,12 +5,15 @@
  * and places the +4 sub-object; the +0x28 timer accumulates the rate and past 1.0 resets with
  * the +0x30 hit mask before handing over to Ov138_AiDescentProbe. */
 
+#include "twl/code16.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
 typedef struct { int q[4]; } Quat;
 
-static inline int FX_Mul(int a, int b) {
+static inline int DescentTick_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -44,7 +47,7 @@ void Ov138_DescentTick(int *node)
         Srt_SetTranslation((void *)(state[2] + 4), (VecFx32 *)(state + 7));
     }
     state[4] = *(int *)(*(int *)(*state + 0x398) + 0x14);
-    state[5] += FX_Mul(step, 0x800);
+    state[5] += DescentTick_Mul(step, 0x800);
     state[6] = *(int *)(*(int *)(*state + 0x398) + 0x1c);
     Srt_SetTranslation((void *)(state[1] + 4), (VecFx32 *)(state + 4));
     state[0xa] += *(int *)(node[0] + 0x2c);

@@ -2,12 +2,15 @@
  * starts animation 5 and installs the tick callback when the sub-node is idle.
  * The algebraic zero preserves the dependency needed for retail scheduling. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 
 extern int Ov107_FindNearestObject(int obj, int out);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
-extern fx16 FX_Atan2(int x, int z);
 extern int Ov195_SwingTick;
 
 void Ov195_BeginSwing(int *self) {
@@ -20,7 +23,7 @@ void Ov195_BeginSwing(int *self) {
     target = Ov107_FindNearestObject(*state, 0);
     state[2] = target;
     if (target != 0) {
-        VEC_Subtract((void *)(target + 0x74), (void *)state[0x10], aim);
+        VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)state[0x10], (VecFx32 *)aim);
         state[4] = FX_Atan2(aim[0], aim[2]);
     }
     if (*(unsigned char *)(state[1] + 0xad) == 0) {

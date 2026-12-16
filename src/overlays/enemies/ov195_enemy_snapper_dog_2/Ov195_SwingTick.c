@@ -15,6 +15,9 @@
  * Fx32 wrapper copies (ov122_020d12f4 idiom) -- the three unread word stores at the frame
  * bottom are the ROM's; the ca918 push is the zero vector. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"

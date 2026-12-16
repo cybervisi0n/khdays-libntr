@@ -17,6 +17,9 @@
  * 12 of the 24 orders match, all of them with `target` declared after `owner`.
  */
 
+#include "nitro/fx/fx_cp.h"
+
+
 extern int Ov107_FindNearestObject(int owner, int *distSq);
 
 extern void SetIndexedSlot(int self, int action, int arg);

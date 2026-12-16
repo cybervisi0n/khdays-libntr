@@ -7,6 +7,9 @@
  * (020ccaa0) requests sub-state 8, else 5, and the slot is cleared unless the sub-state stayed
  * idle. `+ (dist - dist)` is the documented copy artifact of RandNextScaled. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 

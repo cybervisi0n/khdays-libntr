@@ -2,6 +2,9 @@
  * (its handle goes to +0x1a4), install the ov119_020cc02c callback (+0x18c) and init via
  * ov107_020c6624. Return the object. */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "game/enemy_common.h"
 #include "game/enemy_id.h"
 

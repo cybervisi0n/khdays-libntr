@@ -5,6 +5,9 @@
  * position with mode 1, fires reaction 0x142 mode 7 and ends the same way; else the +0x20 travel
  * accumulates the +8 velocity's length and ends the dash once it passes 0x15000. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -36,7 +39,7 @@ void Ov177_DashTick(int *node)
     i = 0;
     if (n > 0) {
         do {
-            VEC_Subtract((char *)hits[i] + 0x74, (void *)(*state + 0x74), &push);
+            VEC_Subtract((const VecFx32 *)((char *)hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), (VecFx32 *)&push);
             push.y = 0;
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x800, &push, &push);

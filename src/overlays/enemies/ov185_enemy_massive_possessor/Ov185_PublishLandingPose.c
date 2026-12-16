@@ -10,11 +10,14 @@
  *
  * One of three byte-identical siblings. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
-static inline void VEC_Set(VecFx32 *v, int x, int y, int z) {
+static inline void Local_VEC_Set(VecFx32 *v, int x, int y, int z) {
     v->x = x;
     v->y = y;
     v->z = z;
@@ -30,7 +33,7 @@ void Ov185_PublishLandingPose(int *self) {
         return;
     }
     { VecFx32 *p = (VecFx32 *)state[0x11];
-      VEC_Set(&v, p->x, p->y + 0xc00, p->z); }
+      Local_VEC_Set(&v, p->x, p->y + 0xc00, p->z); }
     Ov107_MoveNodeAndRelayout((Actor *)(*state), &v);
     *(char *)(*state + 0x1c7) = *(signed char *)(*state + 0x1c9);
     SetIndexedSlot((int)self, *(signed char *)((int)self + 0x20), 0);

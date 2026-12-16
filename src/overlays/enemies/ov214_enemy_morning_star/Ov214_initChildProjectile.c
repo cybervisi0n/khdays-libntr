@@ -2,6 +2,9 @@
  * registers its sequence, resets its slot rows, starts its first animation and refreshes its
  * callbacks. */
 
+#include "nnsys/g3d/kernel.h"
+
+
 extern void FreeAllResourceTables(void *p);
 
 extern void Snd_RegisterSeqAndBind(void *a, void *b, int c, int d);

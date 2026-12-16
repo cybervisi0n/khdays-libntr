@@ -6,6 +6,9 @@
  * radius 0.625) is copied to the +0x3b4 body's and the first +0x3b0 body's +0x58, and the base
  * update (ov107 7ca4) runs. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct { VecFx32 p0; VecFx32 dir; int nLength; int nRadius; } Segment;
@@ -41,8 +44,9 @@ void Ov211_Update(char *self)
     }
     seg.nRadius = 0xa00;
     seg.p0 = *(VecFx32 *)(*(int *)(self + 0x3bc) + 0x14);
-    VEC_Subtract((VecFx32 *)(*(int *)(self + 0x3c4) + 0x14), &seg.p0, &seg.dir);
-    seg.nLength = VEC_Normalize(&seg.dir, &seg.dir);
+    VEC_Subtract((const VecFx32 *)(*(int *)(self + 0x3c4) + 0x14), (const VecFx32 *)&seg.p0, (VecFx32 *)&seg.dir);
+    seg.nLength = VEC_Mag((const VecFx32 *)&seg.dir);
+    VEC_Normalize((const VecFx32 *)&seg.dir, (VecFx32 *)&seg.dir);
     ((struct Body *)*(int *)(self + 0x3b4))->seg = seg;
     ((struct Body *)**(int **)(self + 0x3b0))->seg = seg;
     Ov107_AiState_PostTickBase(self);

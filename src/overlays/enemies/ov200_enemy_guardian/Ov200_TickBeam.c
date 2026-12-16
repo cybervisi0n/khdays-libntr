@@ -11,6 +11,9 @@
  * activation (64-bit +0x3c mask). The end point shows the impact and glow models (hidden when
  * nothing was hit). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -159,7 +162,8 @@ void Ov200_TickBeam(int *node, int len, int bTest)
     if (hit != 0 && hit->nBlocked == 0) {
         ScaleVec3Fixed27(hit->nAlong, &ray, &d);
         VEC_Add(&pos, &d, &hitPos);
-        len = VEC_Normalize(&d, &d);
+        len = VEC_Mag(&d);
+        VEC_Normalize(&d, &d);
         bSphere = 1;
         normal.x = hit->pPlane->x;
         normal.y = hit->pPlane->y;
@@ -190,7 +194,8 @@ void Ov200_TickBeam(int *node, int len, int bTest)
         }
         ScaleVec3Fixed27(hit->nAlong, &ray, &d);
         VEC_Add(&pos, &d, &hitPos);
-        len = VEC_Normalize(&d, &d);
+        len = VEC_Mag(&d);
+        VEC_Normalize(&d, &d);
         bRay = 1;
         Ov200_RingBufferFillSlot(state->pRing, &hitPos, &normal);
     } else {
@@ -207,7 +212,8 @@ scaled:
             query.nLength = len;
         } else {
             VEC_Subtract(&hitPos, &pos, &tmp);
-            query.nLength = VEC_Normalize(&tmp, &tmp);
+            query.nLength = VEC_Mag(&tmp);
+            VEC_Normalize(&tmp, &tmp);
         }
         query.nRadius = state->bCharged == 0 ? 0x1000 : 0x300;
         n = Ov107_CollectSegmentOverlaps(state->pOwner, &query, hits);

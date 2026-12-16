@@ -2,13 +2,16 @@
  * nearest target and faces it, clears flags 0x82 in the high byte of the actor's flags, posts pose
  * 0 and installs the next step. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 
 struct hw { unsigned short lo:8, hi:8; };
 
 extern int Ov107_FindNearestObject(int a, int b);
 
-extern fx16 FX_Atan2(int a, int b);
 extern void SetIndexedSlot(int node, int slot, void *cb);
 extern void Ov162_AiRollTimerQueue2(void);
 
@@ -23,7 +26,7 @@ void Ov162_stAdvanceTimerAimTarget(int *param_1) {
         state[2] = target;
         if (target != 0) {
             int angle;
-            VEC_Subtract((void *)(target + 0x74), (void *)state[0x11], sp);
+            VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)state[0x11], (VecFx32 *)sp);
             angle = FX_Atan2(sp[0], sp[2]);
             state[4] = angle;
             state[3] = angle;

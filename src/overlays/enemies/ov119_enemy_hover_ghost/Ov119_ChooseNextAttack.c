@@ -9,6 +9,9 @@
  * low bound survives as the `add r1,r0,#0` copy of the roll. The target and owner pointers are
  * read between the two vector calls and kept callee-saved for the gap. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/engine.h"
 
 
@@ -27,10 +30,11 @@ int Ov119_ChooseNextAttack(int *self) {
     int mag, gap, roll;
     int target, owner;
 
-    VEC_Subtract((void *)(state[2] + 0x74), (void *)state[0x13], v);
+    VEC_Subtract((const VecFx32 *)(state[2] + 0x74), (const VecFx32 *)state[0x13], (VecFx32 *)v);
     target = state[2];
     owner = state[0];
-    mag = VEC_Normalize(v, v);
+    mag = VEC_Mag((const VecFx32 *)v);
+    VEC_Normalize((const VecFx32 *)v, (VecFx32 *)v);
     gap = mag - *(int *)(target + 0x80) - *(int *)(owner + 0x80);
     state[0x14] -= *(int *)(*self + 0x2c);
     if (state[0x14] < 0) {

@@ -31,8 +31,7 @@
  */
 
 #include "game/archive.h"
-
-typedef struct { int nX, nY, nZ; } VecFx32;
+#include "nitro/fx/fx_vec.h"
 
 struct SpawnVolume {
     VecFx32 vPos;

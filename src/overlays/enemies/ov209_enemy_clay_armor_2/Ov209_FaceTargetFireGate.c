@@ -8,6 +8,10 @@
  * 0xf00 fire attack 3 and go to the 020d215c state; else fire attack 9 and go to 020d2024.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -15,7 +19,6 @@ extern int  Ov209_PickBestFacingNode(int obj, void *p);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 
-extern fx16  FX_Atan2(int x, int z);
 
 extern void Ov209_FireRangedShot(void);
 extern void Ov209_FaceTargetFireReady(void);

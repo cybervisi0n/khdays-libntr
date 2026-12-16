@@ -5,11 +5,14 @@
  * Always hand off to the 020cdb28 state.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 #include "game/engine.h"
 
 
-extern fx16  FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern void Ov125_AimedAttackTick(void);
 extern int  data_02042264;
@@ -21,7 +24,7 @@ void Ov125_EnterAimedAttack(int *self) {
     state[0xf] = *(int *)(self[0] + 0x2c) * 0x1e / 5;
     Ov107_PostTagUpdate((Actor *)(*state), 2, 0);
     if (state[0xc] != 0) {
-        VEC_Subtract((void *)(state[0xc] + 0x190), (void *)(*state + 0xb0), v);
+        VEC_Subtract((const VecFx32 *)(state[0xc] + 0x190), (const VecFx32 *)(*state + 0xb0), (VecFx32 *)v);
         QuatFromAxisAngle((void *)(state + 0x1a), &data_02042264, FX_Atan2(v[0], v[2]));
     }
     SetIndexedSlot((int)self, *(signed char *)((int)self + 0x20), (int)&Ov125_AimedAttackTick);

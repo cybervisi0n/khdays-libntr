@@ -15,6 +15,9 @@
  * clear and plays animation 0xa (looped); phase 1 plays animation 0xb once the speed drops
  * below 0x300 and hands off to ceae8. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -182,7 +185,8 @@ void Ov139_RushTick(int *node)
     state->nSpeed = state->nSpeed * 995 / 1000;
     if (state->nTimer >= 0x330) {
         cap.seg.p0 = *state->pPos;
-        cap.seg.scale = VEC_Normalize(&state->vVelocity, &cap.seg.dir) + VEC_Mag(&state->vVelocity);
+        cap.seg.scale = VEC_Mag(&state->vVelocity);
+        VEC_Normalize(&state->vVelocity, &cap.seg.dir);
         cap.radius = *(int *)((char *)state->pOwner + 0x80);
         nHits = Ov107_CollectSegmentOverlaps(state->pOwner, &cap, hits);
         i = 0;

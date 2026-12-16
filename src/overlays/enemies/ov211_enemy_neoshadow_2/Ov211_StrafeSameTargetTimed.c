@@ -7,21 +7,24 @@
  * state.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 
 extern int  Ov107_FindNearestObject(int obj, int flag);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 
-extern fx16  FX_Atan2(int x, int z);
 
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
-extern int  data_02042264;
+extern VecFx32 data_02042264;
 extern void Ov211_AimPerpStrafe(void);
 
 void Ov211_StrafeSameTargetTimed(int *self) {
     int *state = (int *)self[1];
-    int v[3];
+    VecFx32 v;
     int target = Ov107_FindNearestObject(*state, 0);
 
     if (state[4] != target) {
@@ -29,11 +32,11 @@ void Ov211_StrafeSameTargetTimed(int *self) {
         SetIndexedSlot((int)self, *(signed char *)((int)self + 0x20), 0);
         return;
     }
-    VEC_Subtract((void *)(state[4] + 0x190), (void *)state[1], v);
-    v[1] = 0;
-    VEC_Normalize(v, v);
-    state[0xa] = FX_Atan2(v[0], v[2]);
-    VEC_CrossProduct(&data_02042264, v, (void *)(state + 5));
+    VEC_Subtract((const VecFx32 *)(state[4] + 0x190), (const VecFx32 *)state[1], (VecFx32 *)&v);
+    v.y = 0;
+    VEC_Normalize((const VecFx32 *)&v, (VecFx32 *)&v);
+    state[0xa] = FX_Atan2(v.x, v.z);
+    VEC_CrossProduct((const VecFx32 *)&data_02042264, (const VecFx32 *)&v, (VecFx32 *)(state + 5));
     ScaleVec3Fx12(0x100, (void *)(state + 5), (void *)(state + 5));
     state[0xb] += *(int *)(*self + 0x2c);
     if (state[0xb] < state[0xc]) {

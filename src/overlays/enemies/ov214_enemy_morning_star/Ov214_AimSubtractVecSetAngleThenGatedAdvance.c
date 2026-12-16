@@ -1,11 +1,14 @@
 /* AI step: acquires the nearest target, or queues action 2 and ends the step without one; faces it,
  * and depending on the countdown (Ov214_AiCountdownQueue6) ends the step or queues action 4. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 extern int Ov107_FindNearestObject(int node, int flag);
 extern int SetIndexedSlot();
 
 
-extern short FX_Atan2();
 extern int Ov214_AiCountdownQueue6(int this_, int x);
 
 void Ov214_AimSubtractVecSetAngleThenGatedAdvance(int this_) {

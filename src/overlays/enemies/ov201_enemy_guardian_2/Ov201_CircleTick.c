@@ -9,6 +9,9 @@
  * +0x390/+0x394/+0x398 aim nodes are all idle (ov200 055c), 7 when only the last two are.
  * `+ (dist - dist)` is the documented copy artifact of RandNextScaled (`add r5,r0,#0`). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern int Ov107_FindNearestObject(int obj, int b);
@@ -49,7 +52,8 @@ void Ov201_CircleTick(int *node)
     }
     actor = *state;
     VEC_Subtract((VecFx32 *)(target + 0x74), (VecFx32 *)(actor + 0x74), &dir);
-    len = VEC_Normalize(&dir, &dir);
+    len = VEC_Mag(&dir);
+    VEC_Normalize(&dir, &dir);
     sum = *(int *)(target + 0x80) + *(int *)(actor + 0x80) + 0x800;
     dist = len > sum ? len - sum : 0;
     Mtx33_LookAt(buf, (void *)(target + 0x74), (void *)(actor + 0x74), &data_02042264);
@@ -58,10 +62,10 @@ void Ov201_CircleTick(int *node)
         dist = 0x400;
     }
     ScaleVec3Fx12(dist, &dir, (VecFx32 *)(state + 3));
-    VEC_CrossProduct((VecFx32 *)&data_02042264, &dir, &side);
-    VEC_Normalize(&side, &side);
+    VEC_CrossProduct((const VecFx32 *)&data_02042264, (const VecFx32 *)&dir, (VecFx32 *)&side);
+    VEC_Normalize((const VecFx32 *)&side, (VecFx32 *)&side);
     ScaleVec3Fx12(state[0x29] << 10, &side, &side);
-    VEC_Add((VecFx32 *)(state + 3), &side, (VecFx32 *)(state + 3));
+    VEC_Add((const VecFx32 *)(state + 3), (const VecFx32 *)&side, (VecFx32 *)(state + 3));
     b = *(int *)(actor + 0x78);
     a = *(int *)(target + 0x78);
     diff = a - b;

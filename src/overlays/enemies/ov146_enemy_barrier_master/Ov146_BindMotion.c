@@ -2,6 +2,9 @@
  * +0x384 item's model (+0x88, 02014b5c on its +0x20 with +0x78), attaches the pool resource
  * `index + 1` to the track (0202a388, slot 0xc), hooks the track onto the item (0203b9ac), starts
  * channel 0 with the given flag (0203b9fc) and halts the item's motion (0203c7ac). */
+
+#include "nnsys/g3d/kernel.h"
+
 struct Ov146Model { char pad[0x20]; char anim[0x58]; int pool78; };
 
 extern void FreeAllResourceTables(void *track);
@@ -16,7 +19,7 @@ void Ov146_BindMotion(int self, int index, int flag) {
     struct Ov146Model *model = *(struct Ov146Model **)(*(int *)(self + 0x384) + 0x88);
 
     FreeAllResourceTables((void *)(self + 0x388));
-    NNS_G3dRenderObjInit(model->anim, model->pool78);
+    NNS_G3dRenderObjInit((NNSG3dRenderObj *)model->anim, (NNSG3dResMdl *)model->pool78);
     Snd_RegisterSeqAndBind((void *)(self + 0x388), model, Ov107_PackTextureHandle(self, index + 1), 0xc);
     MainBlob_ResetSlotRows(*(int *)(self + 0x384), (void *)(self + 0x388));
     SetSubitemState(*(int *)(self + 0x384), 0, 0, flag);

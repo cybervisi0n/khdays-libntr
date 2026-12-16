@@ -12,6 +12,9 @@
  * Codegen as in ov143: coordinates are packed through Fx32 wrapper copies whose unread scratch
  * words are nine separate values declared z, y, x per site. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/actor.h"
@@ -117,7 +120,7 @@ void Ov126_SpinStrikeTick(struct Ov125Node *node)
         i = 0;
         if (n > 0) {
             do {
-                VEC_Subtract((char *)results[i] + 0x74, &(*((struct Ov125PoolEntry **)state->pActor->base.pPoolEntry))->x, &dir);
+                VEC_Subtract((const VecFx32 *)((char *)results[i] + 0x74), (const VecFx32 *)(&(*((struct Ov125PoolEntry **)state->pActor->base.pPoolEntry))->x), &dir);
                 dir.y = 0;
                 VEC_Normalize(&dir, &dir);
                 ScaleVec3Fx12(0x800, &dir, &dir);

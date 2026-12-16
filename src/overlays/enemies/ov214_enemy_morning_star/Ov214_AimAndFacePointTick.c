@@ -10,6 +10,10 @@
  * matches. One of a 5-member family (ov215/216/217/264, byte-identical).
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 static inline void VEC_Set(VecFx32 *vec, int x, int y, int z) {
@@ -19,7 +23,6 @@ static inline void VEC_Set(VecFx32 *vec, int x, int y, int z) {
 }
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern void ScaleVec3Fx12(int s, void *v, void *d);
 extern void SetIndexedSlot(int self, int idx, int cb);

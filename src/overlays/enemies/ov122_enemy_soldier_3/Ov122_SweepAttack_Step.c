@@ -95,6 +95,9 @@ extern void SetIndexedSlot(void *node, int idx, void *value);
  * a struct copy, which mwcc keeps, and that is the ROM's unread stack copy of
  * the contact point.
  */
+
+#include "nitro/fx/fx_vec.h"
+
 void Ov122_SweepAttack_Step(struct Ov120ActionNode *node)
 {
     struct Ov107SweepEntity *aResults[4];
@@ -117,8 +120,8 @@ void Ov122_SweepAttack_Step(struct Ov120ActionNode *node)
     scale = Ov107_ActionResource_GetOffsetAndScale(state->pOwner->pActionResource3a0, &vLocalOffset);
     Vec3TransformViaTempMtx(&state->vVelocity, &state->pOwner->xfm, &vLocalOffset);
     ScaleVec3Fx12(scale, &state->vVelocity, &state->vVelocity);
-    VEC_Add(&state->pOwner->aBones390[1]->vPos14, &state->vVelocity, &aPoints[0]);
-    VEC_Add(&state->pOwner->aBones390[2]->vPos14, &state->vVelocity, &aPoints[1]);
+    VEC_Add((const VecFx32 *)&state->pOwner->aBones390[1]->vPos14, (const VecFx32 *)&state->vVelocity, (VecFx32 *)&aPoints[0]);
+    VEC_Add((const VecFx32 *)&state->pOwner->aBones390[2]->vPos14, (const VecFx32 *)&state->vVelocity, (VecFx32 *)&aPoints[1]);
     state->nElapsed40 += ((struct SceneFrameClock *)node->pList)->nDelta2c;
     if (state->bOneShot4c == 0 && state->nElapsed40 >= 0x2a8) {
         state->bOneShot4c = 1;

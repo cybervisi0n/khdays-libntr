@@ -1,6 +1,12 @@
 /* Bounce step: moves the actor, casts a sphere against the world and, on contact, reflects its
  * direction off the contact normal, turning and slowing; tracks grounding and bounces. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/ai_task.h"
@@ -81,11 +87,8 @@ extern void ScaleVec3Fx12(int scale, VecFx32 *source, VecFx32 *destination);
 
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern int Ov107_FindNearestObject(struct Ov214Actor *actor, int kind);
 
-extern void MTX_RotY33_(struct MtxFx33 *matrix, int sine, int cosine);
-extern void MTX_MultVec33(VecFx32 *vector, struct MtxFx33 *matrix, VecFx32 *out);
 extern int func_02020400(int a, int b);
 extern void SetIndexedSlot(struct Ov214Task *task, int slot, void *callback);
 extern void Ov214_ProcessHitTargets(struct Ov214State *state, unsigned int kind,

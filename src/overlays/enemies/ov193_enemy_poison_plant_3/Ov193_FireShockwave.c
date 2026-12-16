@@ -8,6 +8,9 @@
  *
  * One of three byte-identical siblings. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 

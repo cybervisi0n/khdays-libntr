@@ -20,33 +20,36 @@
  *  - `mtx` declared BEFORE `aim` so the frame is aim=sp+0, mtx above it.
  */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/engine.h"
 
 
-extern fx16 FX_Atan2(int x, int z);
 
-extern void MTX_RotY33_(void *mtx, int sin, int cos);
-extern void MTX_MultVec33(void *a, void *mtx, void *d);
 extern short data_0203d210[];
 
 int Ov198_BuildHeadingRotation(int *self, VecFx32 v, int flag) {
-    int mtx[9];
-    int aim[3];
+    MtxFx33 mtx;
+    VecFx32 aim;
     int mag;
     int idx;
 
     if (*(int *)(*self + 0x394) != 0) {
-        VEC_Subtract((void *)(*(int *)(*self + 0x394) + 0x190), (void *)self[3], aim);
-        self[0xe] = FX_Atan2(aim[0], aim[2]);
+        VEC_Subtract((const VecFx32 *)(*(int *)(*self + 0x394) + 0x190), (const VecFx32 *)self[3], (VecFx32 *)&aim);
+        self[0xe] = FX_Atan2(aim.x, aim.z);
     }
     {
     VecFx32 *pv = &v;
-    mag = VEC_Normalize(pv, pv);
+    mag = VEC_Mag(pv);
+    VEC_Normalize(pv, pv);
     idx = (int)(((unsigned)(((long long)(int)(unsigned)FX_Atan2(pv->x, pv->z) * 0x28be60db9391LL +
                  0x80000000000LL) >> 0x20) << 4) >> 0x10) >> 4;
-    MTX_RotY33_(mtx, (int)data_0203d210[idx * 2], (int)data_0203d210[idx * 2 + 1]);
+    MTX_RotY33_(&mtx, (int)data_0203d210[idx * 2], (int)data_0203d210[idx * 2 + 1]);
     }
-    MTX_MultVec33((void *)(*self + 0x3b0), mtx, (void *)(self + 4));
+    MTX_MultVec33((const VecFx32 *)(*self + 0x3b0), &mtx, (VecFx32 *)(self + 4));
     if (flag != 0) {
         Vec3TransformViaTempMtx((void *)(self + 4), (void *)(*self + 0x3c0), (void *)(self + 4));
     }

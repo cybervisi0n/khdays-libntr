@@ -17,6 +17,9 @@
  * it to a local pointer and copying THROUGH that pointer makes it live from the top of the block.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 

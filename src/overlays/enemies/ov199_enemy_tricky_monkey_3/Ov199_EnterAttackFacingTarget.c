@@ -5,6 +5,10 @@
  *  - the `&= ~1` at +8 is a BYTE field, so it needs a real bitfield type;
  *  - func_ov107_020c0b90 takes the vec BY VALUE. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct { unsigned short lo : 8, hi : 8; } Hw60;
@@ -14,7 +18,6 @@ extern void Ov107_BuildAndSendUpdate();
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 v, int flag);
 extern int  Ov107_FindNearestObject(int obj, int flag);
 
-extern fx16  FX_Atan2(int a, int b);
 extern void SetIndexedSlot(int self, int index, void *cb);
 extern VecFx32 data_02041dc8;
 extern void Ov199_ClearMoveTimerAndFire(void);
@@ -37,7 +40,7 @@ void Ov199_EnterAttackFacingTarget(int self) {
     *(int *)(*obj + 0x394) = Ov107_FindNearestObject(*obj, 0);
     target = *(int *)(*obj + 0x394);
     if (target != 0) {
-        VEC_Subtract(target + 0x74, *obj + 0x74, v);
+        VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)(*obj + 0x74), (VecFx32 *)v);
         obj[0xe] = FX_Atan2(v[0], v[2]);
         obj[0xd] = obj[0xe];
     }

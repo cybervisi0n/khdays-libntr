@@ -3,6 +3,9 @@
  * marked (+0x1c5 bit 4); when the effect state changes to off the marks clear. The +0x38c state is
  * remembered in +0x390 and the base update runs. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -31,7 +34,8 @@ void Ov146_Update(char *self, int arg)
                 if (e != owner && e != *(char **)(owner + 0x3b8) && (((flags16 *)(e + 0x60))->lo & 1) &&
                     !(*(u16 *)(e + 0x1ac) & 6)) {
                     VEC_Subtract((VecFx32 *)(owner + 0x74), (VecFx32 *)(e + 0x74), &d);
-                    if (VEC_Normalize(&d, &d) <= 0x30000) {
+                    if (VEC_Mag(&d) <= 0x30000) {
+                        VEC_Normalize(&d, &d);
                         *(u8 *)(e + 0x1c5) |= 0x10;
                     }
                 }

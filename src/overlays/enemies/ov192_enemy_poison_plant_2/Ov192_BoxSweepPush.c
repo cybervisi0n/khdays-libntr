@@ -12,6 +12,9 @@
  * volatile VecFx32 (the stores survive and sink under the next load, x lands in lr); `n = 0` under
  * opt_dead_assignments off only orders the counter/count webs (i -> r4, n -> r5).
  */
+
+#include "nitro/fx/fx_vec.h"
+
 #pragma opt_dead_assignments off
 
 #include "nitro/types.h"

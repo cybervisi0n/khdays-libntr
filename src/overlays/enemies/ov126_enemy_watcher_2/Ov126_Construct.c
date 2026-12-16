@@ -8,6 +8,9 @@
  * the camera key, allocates the +0x390 projectile entry and the two +0x3a0 sub-entries, and
  * requests resource 0x11b. */
 
+#include "nnsys/g3d/model.h"
+
+
 #include "nitro/types.h"
 
 typedef struct { int id[9]; } IdTable;
@@ -82,10 +85,10 @@ void Ov126_Construct(char *self)
     Ov107_Actor_SetAttachSlot(self, 1, 1, 0, 0x2000);
     Ov107_Actor_SetAttachSlot(self, 2, 1, 0, 0x2000);
     Ov107_Actor_SetAttachSlot(self, 4, 1, 0, 0x2000);
-    NNS_G3dMdlSetMdlPolygonIDAll(*(int *)(*(int *)((*(Slot **)(self + 0x39c))[2].subitem + 0x88) + 0x78), 0xa);
-    NNS_G3dMdlSetMdlPolygonIDAll(*(int *)(*(int *)((*(Slot **)(self + 0x39c))[3].subitem + 0x88) + 0x78), 0xb);
-    NNS_G3dMdlSetMdlPolygonIDAll(*(int *)(*(int *)((*(Slot **)(self + 0x39c))[4].subitem + 0x88) + 0x78), 0xa);
-    NNS_G3dMdlSetMdlPolygonIDAll(*(int *)(*(int *)((*(Slot **)(self + 0x39c))[8].subitem + 0x88) + 0x78), 0xa);
+    NNS_G3dMdlSetMdlPolygonIDAll(*(void **)(*(int *)((*(Slot **)(self + 0x39c))[2].subitem + 0x88) + 0x78), 0xa);
+    NNS_G3dMdlSetMdlPolygonIDAll(*(void **)(*(int *)((*(Slot **)(self + 0x39c))[3].subitem + 0x88) + 0x78), 0xb);
+    NNS_G3dMdlSetMdlPolygonIDAll(*(void **)(*(int *)((*(Slot **)(self + 0x39c))[4].subitem + 0x88) + 0x78), 0xa);
+    NNS_G3dMdlSetMdlPolygonIDAll(*(void **)(*(int *)((*(Slot **)(self + 0x39c))[8].subitem + 0x88) + 0x78), 0xa);
     *(int **)(self + 0x388) = List_InsertSorted(self + 0x22c, 0x10, 100);
     **(int **)(self + 0x388) = Ov107_CloneResourceTransform(self + 0x64);
     slot = List_InsertSorted(self + 0x144, 4, 100);

@@ -13,6 +13,10 @@
  * Codegen: the position packs go through Fx32 wrapper copies (ov122_020d12f4 idiom); the hit
  * position is a stack copy with y raised in place; the point counter is a signed char. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -32,7 +36,6 @@ struct Ov269Owner {
 
 extern void Ov107_BuildAndSendUpdate(struct Ov269Owner *owner, int a, int id, void *at);
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern int Ov107_CollectSphereOverlaps(struct Ov269Owner *owner, Sphere *sphere, int *out);
 
@@ -79,7 +82,7 @@ void Ov195_ChargeTick(int *node)
     state[0xc] += *(int *)(*node + 0x2c);
     if (*(u8 *)((char *)state + 0x50) == 0 && state[0xc] >= 0x999) {
         msg20 = data_ov195_020d2be0;
-        VEC_Subtract((char *)*(int *)(*state + 0x398) + 0x14, (void *)state[0xf], &d);
+        VEC_Subtract((const VecFx32 *)((char *)*(int *)(*state + 0x398) + 0x14), (const VecFx32 *)state[0xf], (VecFx32 *)&d);
         msg20.w[4] = FX_Atan2(d.x, d.z);
         pPos = (VecFx32 *)state[0xf];
         vStart.x = *(Fx32 *)&pPos->x;

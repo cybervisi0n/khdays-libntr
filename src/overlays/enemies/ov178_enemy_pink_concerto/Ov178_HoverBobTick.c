@@ -9,6 +9,9 @@
  * `>> 44` into a u16) and `FX_SinIdx` as `table[(idx >> 4) << 1]`; the ov117 `>> 32` spelling
  * swaps the chain's registers here. */
 
+#include "nitro/fx/fx_trig.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 

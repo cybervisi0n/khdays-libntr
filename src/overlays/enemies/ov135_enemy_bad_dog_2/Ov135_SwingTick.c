@@ -10,6 +10,9 @@
  * component is packed through an Fx32 wrapper copy taken right before its bytes (the three
  * unread word stores are the ROM's); this is what puts x/y+0x800/z in r1/r2/ip. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/ai_task.h"
@@ -88,7 +91,7 @@ void Ov135_SwingTick(struct Node *node)
     speed = Ov107_ActionResource_GetOffsetAndScale(*(void **)((char *)st->pActor + 0x3a0), &vLocal);
     Vec3TransformViaTempMtx(&st->vVelocity, (char *)st->pActor + 0xa0, &vLocal);
     ScaleVec3Fx12(speed, &st->vVelocity, &st->vVelocity);
-    VEC_Add((FxVec *)((char *)*(void **)((char *)st->pActor + 0x394) + 0x14), &st->vVelocity, &shape.centre);
+    VEC_Add((VecFx32 *)((char *)*(void **)((char *)st->pActor + 0x394) + 0x14), (const VecFx32 *)&st->vVelocity, (VecFx32 *)&shape.centre);
     shape.radius = 0x800;
     nHits = Ov107_CollectSphereOverlaps(st->pActor, &shape, aVictims);
     i = 0;

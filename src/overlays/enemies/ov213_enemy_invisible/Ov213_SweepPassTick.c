@@ -7,9 +7,11 @@
  * any other clears the +0x84 byte and moves to 020d0f14. Otherwise the common 020d1364 step
  * runs. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/engine.h"
 
-struct v3 { int x, y, z; };
 struct m4 { int w[4]; };
 extern void Quat_Slerp(void *a, int s, void *b, void *m);
 extern void ScaleVec3Fx12(int s, void *v, void *d);
@@ -18,26 +20,26 @@ extern void ScaleVec3Fx12(int s, void *v, void *d);
 
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern void Ov213_SweepPassHitTest(int *state);
-extern struct v3 data_02042258;
+extern VecFx32 data_02042258;
 extern void Ov213_HomingTurnTick(void);
 extern void Ov213_SweepTurnTick(void);
 
 void Ov213_SweepPassTick(int *self) {
     int *state = (int *)self[1];
-    struct v3 dir;
-    struct v3 fwd;
+    VecFx32 dir;
+    VecFx32 fwd;
 
     Quat_Slerp(state + 8, *(int *)(self[0] + 0x2c) * 30 / 40, state + 8, state + 0xc);
     *(struct m4 *)(state + 0x10) = *(struct m4 *)(state + 8);
     Vec3TransformViaTempMtx(&fwd, state + 8, &data_02042258);
     ScaleVec3Fx12(state[7], &fwd, state + 3);
-    VEC_Subtract(state + 0x1c, (void *)state[1], &dir);
+    VEC_Subtract((const VecFx32 *)(state + 0x1c), (const VecFx32 *)state[1], (VecFx32 *)&dir);
     VEC_Normalize(&dir, &dir);
     state[0x1f] += *(int *)(self[0] + 0x2c);
     if (VEC_DotProduct(&fwd, &dir) < 0 || state[0x1f] > 0x5000) {
         state[6] += state[7];
         if (state[6] > 0x6000) {
-            *(struct v3 *)(state + 0x19) = *(struct v3 *)(state + 3);
+            *(VecFx32 *)(state + 0x19) = *(VecFx32 *)(state + 3);
             state[6] = 0;
             state[0x20]++;
             if (state[0x20] == 5) {

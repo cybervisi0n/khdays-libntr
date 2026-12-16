@@ -9,6 +9,10 @@
  * attack 2 and hand off to 020d10e8.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -16,7 +20,6 @@
 struct b17a { unsigned char b0 : 1; };
 
 
-extern fx16  FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern void Ov211_AiLandPickNext(void);
 extern int  data_02042258;

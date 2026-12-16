@@ -5,6 +5,11 @@
  * requests sub-state 6 and ends the state; otherwise the first of the two +0x3a4 items whose
  * +0x60 low bit is clear requests sub-state 4 and ends the state. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
@@ -12,7 +17,6 @@ struct hw60 { unsigned short lo : 8, hi : 8; };
 extern int Ov107_FindNearestObject(int actor, int *distSq);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 
 void Ov157_ApproachDecision(int *node)

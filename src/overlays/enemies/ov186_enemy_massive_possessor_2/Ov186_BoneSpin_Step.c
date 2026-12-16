@@ -54,6 +54,9 @@ extern void SetIndexedSlot(void *node, int idx, void *value);
  * can prove it never goes negative, folds the division into the loop induction
  * and drops the rounding entirely; the cast is what keeps the real division.
  */
+
+#include "nitro/fx/fx_vec.h"
+
 void Ov186_BoneSpin_Step(struct Ov185ActionNode *node)
 {
     VecFx32 vPos;

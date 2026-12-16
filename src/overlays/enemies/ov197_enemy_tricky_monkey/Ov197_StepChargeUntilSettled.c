@@ -17,6 +17,9 @@
  * `*ctx` load out of the loop by itself; doing it by hand is not needed.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 

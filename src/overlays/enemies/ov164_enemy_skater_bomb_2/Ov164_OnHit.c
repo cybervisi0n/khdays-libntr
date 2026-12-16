@@ -1,5 +1,8 @@
 /* Ov164_OnHit: hit handler of the ov163 enemy (x3), ported from the matched ov131 sibling; the health always drops here, and a kind-4 hit in sub-state 7 flattens and normalises the impact direction (falling back to the anchor-to-source direction when it is vertical). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -97,7 +100,8 @@ int Ov164_OnHit(char *actor, int source, struct HitMsg *msg)
                     VEC_Normalize(&hs->vPoint, &hs->vPoint);
                     flat = hs->vPoint;
                     flat.y = 0;
-                    if (VEC_Normalize(&flat, &flat) == 0) {
+                    if (VEC_Mag(&flat) == 0) {
+                        VEC_Normalize(&flat, &flat);
                         VEC_Subtract(hs->pAnchor50, (VecFx32 *)(source + 0x190), &away);
                         away.y = 0;
                         VEC_Normalize(&away, &hs->vPoint);

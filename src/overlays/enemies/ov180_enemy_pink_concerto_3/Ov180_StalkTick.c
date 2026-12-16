@@ -6,6 +6,10 @@
  * distance a 1-in-3 roll decides: 35 % with a free target (020ccb8c) go to sub-state 9, the rest
  * to 2; otherwise the +0x48 phase advances and at 0x3000 sub-state 6 follows. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -13,7 +17,6 @@ extern int Ov107_FindNearestObject(int obj, int b);
 extern void SetIndexedSlot(int node, int slot, void *cb);
 
 
-extern fx16 FX_Atan2(int y, int x);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern int Ov180_IsChildInactive(int node);
 extern int data_02042264;
@@ -38,7 +41,8 @@ void Ov180_StalkTick(int node)
     d.y = 0;
     target = state[3];
     obj = *state;
-    dist = VEC_Normalize(&d, &d) - *(int *)(target + 0x80) - *(int *)(obj + 0x80);
+    dist = VEC_Mag(&d) - *(int *)(target + 0x80) - *(int *)(obj + 0x80);
+    VEC_Normalize(&d, &d);
     QuatFromAxisAngle(state + 0x1d, &data_02042264, FX_Atan2(d.x, d.z));
     ScaleVec3Fx12(0x400, &d, (VecFx32 *)(state + 8));
     if (state[0x22] != 0) {

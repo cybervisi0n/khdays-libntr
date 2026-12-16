@@ -1,11 +1,14 @@
 /* Face tick of the ov146 actor: the +0x2c heading turns toward its partner (+8) on the ground plane;
  * once the partner holds no queued move the next move is 4 and the node ends. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 
 void Ov146_FaceTick(int *node)

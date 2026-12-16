@@ -17,6 +17,10 @@
  * twelve-byte stack copy of the anchor position.
  */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/ai_task.h"
@@ -25,7 +29,6 @@ typedef struct { int value; } Fx32;
 typedef struct { Fx32 x, y, z; } FxVec;
 
 struct Ov142Cmd { u16 h[7]; };
-struct Ov142Mtx33 { int m[9]; };
 struct Ov142Quat { int q[4]; };
 struct Ov142Hw60 { u16 lo : 8, hi : 8; };
 struct Ov142PoolEntry { int value; int pad04; unsigned int flags : 8; };
@@ -70,11 +73,7 @@ extern void Ov142_StepSlamStrike(void);
 extern void Quat_FromTwoVectors(struct Ov142Quat *out, const VecFx32 *from,
                           const VecFx32 *to);
 extern void Srt_SetRotationQuat(void *srt, const struct Ov142Quat *rot);
-extern fx16 FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *src, VecFx32 *dst);
-extern void MTX_RotY33_(struct Ov142Mtx33 *m, int sine, int cosine);
-extern void MTX_MultVec33(const VecFx32 *v, const struct Ov142Mtx33 *m,
-                          VecFx32 *out);
 extern void *Collision_CastSphere(void *collision, const VecFx32 *origin,
                            const VecFx32 *dir, int radius);
 extern void SetIndexedSlot(struct Ov142StepNode *node, int slot, void *value);
@@ -86,7 +85,7 @@ void Ov142_StepSlamProbe(struct Ov142StepNode *node)
 {
     struct Ov142StepState *state = node->pState;
     struct Ov142Quat rot;
-    struct Ov142Mtx33 mtx;
+    MtxFx33 mtx;
     VecFx32 probe;
     struct Ov142Cmd cmd;
     FxVec vDead;

@@ -20,12 +20,16 @@
  *    non-encodable constants do not appear here.)
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 struct Bit0 { unsigned char b : 1; };
 
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z) {
+static inline void Local_VEC_Set(VecFx32 *vec, int x, int y, int z) {
     vec->x = x;
     vec->y = y;
     vec->z = z;
@@ -35,7 +39,6 @@ extern int Ov107_FindNearestObject(int obj, int out);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern void ScaleVec3Fx12(int s, void *v, void *d);
 extern short data_0203d210[];
@@ -54,13 +57,13 @@ void Ov136_AimSpinPickAttack(int self) {
         SetIndexedSlot(self, *(signed char *)(self + 0x20), 0);
         return;
     }
-    VEC_Subtract((void *)(target + 0x190), (void *)(*state + 0xb0), &aim);
+    VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)(*state + 0xb0), (VecFx32 *)&aim);
     aim.y = 0;
     VEC_Normalize(&aim, &aim);
     state[4] = FX_Atan2(aim.x, aim.z);
     idx = (int)(((unsigned)(((long long)(int)(unsigned)state[3] * 0x28be60db9391LL +
                  0x80000000000LL) >> 0x20) << 4) >> 0x10) >> 4;
-    VEC_Set(&dir, (int)data_0203d210[idx * 2], 0, (int)data_0203d210[idx * 2 + 1]);
+    Local_VEC_Set(&dir, (int)data_0203d210[idx * 2], 0, (int)data_0203d210[idx * 2 + 1]);
     VEC_DotProduct(&dir, &aim);
     ScaleVec3Fx12(Ov107_ActionResource_GetOffsetAndScale(*(int *)(*state + 0x3a0), 0), &dir, (void *)(state + 6));
     if (*(unsigned char *)(state[1] + 0xad) == 0) {

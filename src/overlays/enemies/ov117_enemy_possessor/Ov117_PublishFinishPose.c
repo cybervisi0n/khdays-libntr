@@ -8,13 +8,16 @@
  * that mwcc groups into one ldm, and the inline body is three separate stores. Byte-identical to
  * Ov185/186/187/118_PublishFinishPose. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 typedef struct { int a, b, c, d; } Ov117Quad;
 
 extern Ov117Quad data_020420f8;
-static inline void VEC_Set(VecFx32 *v, int x, int y, int z) {
+static inline void Local_VEC_Set(VecFx32 *v, int x, int y, int z) {
     v->x = x;
     v->y = y;
     v->z = z;
@@ -34,7 +37,7 @@ void Ov117_PublishFinishPose(int *node) {
     *(Ov117Quad *)(state + 6) = data_020420f8;
     *(Ov117Quad *)(state + 2) = *(Ov117Quad *)(state + 6);
     { VecFx32 *p = (VecFx32 *)state[0x11];
-      VEC_Set(&v, p->x, p->y + 0xa00, p->z); }
+      Local_VEC_Set(&v, p->x, p->y + 0xa00, p->z); }
     Ov107_MoveNodeAndRelayout((Actor *)state[0], &v);
     *(char *)(state[0] + 0x1c7) = *(signed char *)(state[0] + 0x1c9);
     SetIndexedSlot(node, *(signed char *)((int)node + 0x20), 0);

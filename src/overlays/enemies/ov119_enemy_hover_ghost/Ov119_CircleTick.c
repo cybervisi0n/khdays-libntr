@@ -6,6 +6,9 @@
  * tick; beyond 14.0 the tick goes back to Ov119_StalkTick, within 3.0 on to
  * Ov119_BackOffTick, and beyond the owner's +0x2d8 leash sub-state 2 is requested. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 struct Bits40 { int b0 : 1, b1 : 1; };
@@ -50,7 +53,8 @@ void Ov119_CircleTick(int *node)
     VEC_Subtract((void *)(target + 0x74), (void *)state[0x13], &d);
     t = state[2];
     o = state[0];
-    gap = VEC_Normalize(&d, &d) - *(int *)(t + 0x80) - *(int *)(o + 0x80);
+    gap = VEC_Mag(&d) - *(int *)(t + 0x80) - *(int *)(o + 0x80);
+    VEC_Normalize(&d, &d);
     state[0x17] += *(int *)(*node + 0x2c);
     if (state[0x17] > 0x2000) {
         state[0x17] -= 0x4000;

@@ -6,6 +6,10 @@
  * [0x6000, +0x2d8] band, clearing the +0xa8 byte of the +4 sub-item and advancing to
  * Ov136_AimSpinPickAttack. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -15,7 +19,6 @@ extern int Ov107_FindNearestObject(int actor, int mode);
 extern void SetIndexedSlot(int node, int slot, void *cb);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void Ov136_AimSpinPickAttack(void);
 extern const short data_0203d210[];
@@ -42,7 +45,8 @@ void Ov136_ChaseTick(int node)
     d.y = 0;
     actor = *state;
     target = state[2];
-    dist = VEC_Normalize(&d, &d) - (*(int *)(target + 0x80) + *(int *)(actor + 0x80));
+    dist = VEC_Mag(&d) - (*(int *)(target + 0x80) + *(int *)(actor + 0x80));
+    VEC_Normalize(&d, &d);
     state[4] = FX_Atan2(d.x, d.z);
     idx = (unsigned short)((0x28BE60DB9391LL * state[3] + 0x80000000000LL) >> 44);   /* FX_RAD_TO_IDX */
     fwd.x = data_0203d210[(idx >> 4) << 1];                                              /* FX_SinIdx */

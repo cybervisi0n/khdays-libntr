@@ -1,6 +1,8 @@
 #include "game/actor.h"
 #include "game/ai_task.h"
 
+#include "nitro/fx/fx_cp.h"
+
 typedef struct {
     Actor *pSelf;            /* +0x00 */
     Actor *pTarget;          /* +0x04 */

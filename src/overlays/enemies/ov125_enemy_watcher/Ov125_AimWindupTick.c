@@ -9,6 +9,10 @@
  * the aim point; the timer is cleared and the 020ceb74 state registered.
  */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -51,7 +55,7 @@ void Ov125_AimWindupTick(int *self) {
     Srt_SetScaleXYZ((void *)(state[2] + 4), 0x4000, 0x4000, 0x1000);
     Vec3TransformViaTempMtx(&pose, (char *)*state + 0xa0, &data_02042258);
     ScaleVec3Fx12(0, &pose, state + 6);
-    VEC_Add(&v, state + 6, state + 6);
+    VEC_Add((const VecFx32 *)&v, (const VecFx32 *)(state + 6), (VecFx32 *)(state + 6));
     *(VecFx32 *)(state + 9) = *(VecFx32 *)(state + 6);
     *(int *)(state[1] + 0x5c) &= ~2;
     Srt_SetScaleXYZ((void *)(state[1] + 4), 0x2000, 0, 0x2000);

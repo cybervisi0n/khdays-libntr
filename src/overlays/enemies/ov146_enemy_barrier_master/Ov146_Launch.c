@@ -1,6 +1,9 @@
 /* Launch the ov146 actor along `dir`: the +0xc velocity is its unit vector at 0.5 with a 0.625 lift,
  * +0x1c clears and the next move is 1. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 

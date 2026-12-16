@@ -9,9 +9,13 @@
  * the 020cd27c state takes over once the +0x13c height drops under 0x2000.
  * `+ (v - v)` is the documented copy artifact of RandNextScaled (`add r4,r0,#0`). */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
-static inline void VEC_Set(VecFx32 *v, int x, int y, int z) {
+static inline void Local_VEC_Set(VecFx32 *v, int x, int y, int z) {
     v->x = x;
     v->y = y;
     v->z = z;
@@ -66,7 +70,7 @@ void Ov125_DiveTick(int *node)
     if (t < -0x1000) t = -0x1000;
     if (t > 0x1000) t = 0x1000;
     Vec3TransformViaTempMtx(&fwd, state + 0x1a, &data_02042258);
-    VEC_Set(&up, 0, state[0x1e] << 12, 0);
+    Local_VEC_Set(&up, 0, state[0x1e] << 12, 0);
     VEC_CrossProduct(&up, &fwd, &sideN);
     ScaleVec3Fx12(0x1000 - (t < 0 ? -t : t), &sideN, &sideN);
     ScaleVec3Fx12(-t, &fwd, &side);

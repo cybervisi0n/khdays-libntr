@@ -6,6 +6,10 @@
  * yaws face the target, the lure flag is set and sub-state 7 is requested, otherwise the +0x1c9
  * fallback sub-state; the tick then hands off to a null callback. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -13,7 +17,6 @@ struct hw60 { unsigned short lo : 8, hi : 8; };
 
 extern int Ov145_LureToPiece(int *state, int flag);
 
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 
 void Ov145_SpawnReadyTick(int *node)
@@ -42,7 +45,7 @@ void Ov145_SpawnReadyTick(int *node)
     }
     Ov107_MoveNodeAndRelayout((Actor *)(*state), (VecFx32 *)(*state + 0x3ac));
     if (Ov145_LureToPiece(state, 0) != 0) {
-        VEC_Subtract(state + 3, (void *)state[2], &d);
+        VEC_Subtract((const VecFx32 *)(state + 3), (const VecFx32 *)state[2], &d);
         state[0xc] = state[0xd] = FX_Atan2(d.x, d.z);
         state[0x13] = 1;
         *(unsigned char *)(*state + 0x1c7) = 7;

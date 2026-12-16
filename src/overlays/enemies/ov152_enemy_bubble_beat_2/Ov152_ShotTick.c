@@ -11,6 +11,9 @@
  * released. Past 0xf000 on the clock the end message goes out with reaction 0x14f mode 6,
  * sub-state 0 and the slot released. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -151,7 +154,7 @@ void Ov152_ShotTick(int *node)
     owner = state->pOwner;
     n = Ov107_CollectSphereOverlaps(*(void **)((char *)owner + 0x38c), (VecFx32 *)((char *)owner + 0x74), hits);
     for (i = 0; i < n; i++) {
-        VEC_Subtract((void *)(hits[i] + 0x74), (char *)owner + 0x74, &push);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)((char *)owner + 0x74), &push);
         VEC_Normalize(&push, &push);
         ScaleVec3Fx12(0x1000, &push, &push);
         if (Ov107_InvokeHitCallback(hits[i], state->pOwner, *(void **)((char *)state->pOwner + 0x38c), 0, &push, 0) != 0) {

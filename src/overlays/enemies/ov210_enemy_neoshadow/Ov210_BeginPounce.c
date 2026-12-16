@@ -9,19 +9,22 @@
  *
  * One of three byte-identical siblings. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 
 struct pt { unsigned short a, b; };
 extern int  Ov107_FindNearestObject(int obj, void *out);
 
-extern fx16  FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern struct pt data_ov210_020d46ec[];
 extern void Ov210_DoubleClawTick(void);
 
 void Ov210_BeginPounce(int *self) {
     int *state = (int *)self[1];
-    int v[3];
+    VecFx32 v;
     struct pt pt;
     struct pt *pp;
     void (*fp)(int, void *, int);
@@ -31,8 +34,8 @@ void Ov210_BeginPounce(int *self) {
     target = Ov107_FindNearestObject(*state, 0);
     state[4] = target;
     if (target != 0) {
-        VEC_Subtract((void *)(target + 0x190), (void *)state[1], v);
-        state[0xa] = FX_Atan2(v[0], v[2]);
+        VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)state[1], (VecFx32 *)&v);
+        state[0xa] = FX_Atan2(v.x, v.z);
     }
     state[0xb] = 0;
     state[0x14] = 0x6000;

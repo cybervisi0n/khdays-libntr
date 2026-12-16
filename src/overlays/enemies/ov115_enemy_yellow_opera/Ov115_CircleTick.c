@@ -1,5 +1,8 @@
 /* Ov115_CircleTick: circle tick of the ov115 enemy (x2), variant of the matched ov175 sibling (pull capped at 0x100, height steps of 0x40, rolls 9 (<0x28) or 8 (<0x3c) when the target check passes, else 5). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/engine.h"
 
 /*
@@ -41,7 +44,7 @@ extern void ScaleVec3Fx12(int s, void *v, void *d);
 
 
 extern int Ov115_IsHeldSlotEmpty(int self);
-extern int data_02042264;
+extern const VecFx32 data_02042264;
 
 void Ov115_CircleTick(int *self) {
     int *state = (int *)self[1];
@@ -64,10 +67,10 @@ void Ov115_CircleTick(int *self) {
         mag = 0x100;
     }
     ScaleVec3Fx12(mag, v1, (void *)(state + 8));
-    VEC_CrossProduct(&data_02042264, v1, v2);
-    VEC_Normalize(v2, v2);
+    VEC_CrossProduct((const VecFx32 *)&data_02042264, (const VecFx32 *)v1, (VecFx32 *)v2);
+    VEC_Normalize((const VecFx32 *)v2, (VecFx32 *)v2);
     ScaleVec3Fx12(state[0x18] * 0x180, v2, v2);
-    VEC_Add((void *)(state + 8), v2, (void *)(state + 8));
+    VEC_Add((const VecFx32 *)(state + 8), (const VecFx32 *)v2, (VecFx32 *)(state + 8));
     {
         int a = *(int *)(state[3] + 0x78);
         int b = *(int *)(state[2] + 4);

@@ -52,6 +52,9 @@ extern void ScaleVec3Fx12(int scale, void *src, void *dst);
  * the stores: that is what keeps both loads ahead of the write-back, which is
  * the order the ROM uses.
  */
+
+#include "nitro/fx/fx_vec.h"
+
 void Ov187_AimAtTarget(struct Ov120ActionNode *node)
 {
     VecFx32 vDelta;
@@ -68,7 +71,8 @@ void Ov187_AimAtTarget(struct Ov120ActionNode *node)
         return;
     }
     VEC_Subtract(&state->pTarget->vChaseTarget, &state->pOwner->srt.translation, &vDelta);
-    nLen = VEC_Normalize(&vDelta, &vDelta);
+    nLen = VEC_Mag(&vDelta);
+    VEC_Normalize(&vDelta, &vDelta);
     if (nLen > 0x8000) {
         nLen = 0x8000;
     }

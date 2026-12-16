@@ -6,6 +6,10 @@
  * hook and reaction 0/0x53 fires there. Once the +0xc idle byte clears, the +0x6c think timer is
  * re-armed between the actor's +0x224 and +0x228, sub-state 2 is requested and the action ends. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"

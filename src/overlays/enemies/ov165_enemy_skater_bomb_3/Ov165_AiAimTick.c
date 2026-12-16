@@ -30,9 +30,13 @@
  *    pre-load swap). Block-scoping the two pointers is the only thing that reassigns them.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z) {
+static inline void VEC_SetLocal(VecFx32 *vec, int x, int y, int z) {
     vec->x = x;
     vec->y = y;
     vec->z = z;
@@ -42,7 +46,6 @@ extern int Ov107_FindNearestObject(int obj, int out);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern void ScaleVec3Fx12(int s, void *v, void *d);
 extern int RandNextScaled();
@@ -63,13 +66,14 @@ void Ov165_AiAimTick(int *self) {
         SetIndexedSlot((int)self, *(signed char *)((int)self + 0x20), 0);
         return;
     }
-    VEC_Subtract((void *)(state[2] + 0x190), (void *)(*state + 0xb0), &aim);
+    VEC_Subtract((const VecFx32 *)(state[2] + 0x190), (const VecFx32 *)(*state + 0xb0), &aim);
     aim.y = 0;
     {
         int *o = (int *)*state;
         int *h = (int *)state[2];
-        gap = VEC_Normalize(&aim, &aim) -
+        gap = VEC_Mag(&aim) -
               (*(int *)((char *)h + 0x80) + *(int *)((char *)o + 0x80));
+        VEC_Normalize(&aim, &aim);
     }
     state[4] = FX_Atan2(aim.x, aim.z);
 

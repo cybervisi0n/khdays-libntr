@@ -1,6 +1,9 @@
 /* State step: aims away from the target at half speed, posts pose 6, sends a state update, sets the
  * flight distance and queues action 0xb; clears the step handler. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 
 
@@ -16,10 +19,10 @@ void Ov173_ConfigAimVecThenAction8(int *node) {
     int *state = (int *)node[1];
     *(struct vec3 *)(state + 0xb) = data_02041dc8;
     if (state[4] != 0) {
-        VEC_Subtract((void *)(*state + 0x74), (void *)(state[4] + 0x74), state + 0xb);
+        VEC_Subtract((const VecFx32 *)(*state + 0x74), (const VecFx32 *)(state[4] + 0x74), (VecFx32 *)(state + 0xb));
         state[0xc] = 0;
     }
-    VEC_Normalize(state + 0xb, state + 0xb);
+    VEC_Normalize((const VecFx32 *)(state + 0xb), (VecFx32 *)(state + 0xb));
     ScaleVec3Fx12(0x800, state + 0xb, state + 0xb);
     Ov107_PostTagUpdate((Actor *)(*state), 6, 0);
     Ov107_BuildAndSendUpdate(*state, 0x141, 8, state[2]);

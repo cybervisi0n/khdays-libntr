@@ -11,13 +11,16 @@
  *
  * One of three byte-identical siblings (ov114/ov244/ov277). */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 typedef struct { unsigned short a, b; } Ov114Pair;
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(void *node, int idx, void *cb);
 extern void Ov114_AiSwingRecover(void);
 extern Ov114Pair data_ov114_020cdfbc;

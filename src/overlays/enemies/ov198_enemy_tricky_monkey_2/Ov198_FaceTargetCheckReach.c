@@ -18,6 +18,9 @@
  *    holds owner across the call and re-reads, so the C must too.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 
@@ -31,10 +34,11 @@ void Ov198_FaceTargetCheckReach(int self) {
     int dist;
     int owner;
 
-    VEC_Subtract((void *)(*state + 0x190), (void *)state[3], &aim);
+    VEC_Subtract((const VecFx32 *)(*state + 0x190), (const VecFx32 *)state[3], (VecFx32 *)&aim);
     Ov198_BuildHeadingRotation(state, aim, 0);
     owner = *state;
-    dist = VEC_Normalize(&aim, &aim);
+    dist = VEC_Mag(&aim);
+    VEC_Normalize(&aim, &aim);
     if (dist - *(int *)(owner + 0x80) < 0x2000) {
         *(char *)(*state + 0x1c7) = 2;
         SetIndexedSlot(self, *(signed char *)(self + 0x20), 0);

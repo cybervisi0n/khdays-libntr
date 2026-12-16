@@ -10,6 +10,9 @@
  *
  * One of three byte-identical siblings. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *out);

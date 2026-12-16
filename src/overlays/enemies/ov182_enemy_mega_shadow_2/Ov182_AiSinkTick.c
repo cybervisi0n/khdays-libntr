@@ -2,6 +2,9 @@
  * floor of 0xcc); when the
  * timer runs out queues action 0xc and clears the step handler. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 
 extern void SetIndexedSlot();
 

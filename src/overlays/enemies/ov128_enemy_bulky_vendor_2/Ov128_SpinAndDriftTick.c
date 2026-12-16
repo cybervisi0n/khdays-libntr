@@ -25,8 +25,8 @@ struct hw60 { unsigned short lo : 8, hi : 8; };
 extern void Quat_FromTwoVectors(void *out, void *a, void *b);
 extern void Quat_Multiply(void *out, void *a, void *b);
 extern void Srt_SetRotationQuat(void *a, void *b);
-extern VecFx32 data_02041dc8;
-extern int data_02042264[];
+extern const VecFx32 data_02041dc8;
+extern const VecFx32 data_02042264;
 
 void Ov128_SpinAndDriftTick(int *self, int p2, int p3, int p4) {
     int *ctx = (int *)self[1];
@@ -35,8 +35,8 @@ void Ov128_SpinAndDriftTick(int *self, int p2, int p3, int p4) {
     int t;
 
     ctx[9] = Angle_TurnToward(ctx[9], ctx[10], *(int *)(self[0] + 0x2c), 0);
-    QuatFromAxisAngle(q, data_02042264, ctx[9]);
-    Quat_FromTwoVectors(m, data_02042264, (void *)(*ctx + 0x124));
+    QuatFromAxisAngle(q, &data_02042264, ctx[9]);
+    Quat_FromTwoVectors(m, &data_02042264, (void *)(*ctx + 0x124));
     Quat_Multiply(m, m, q);
     Srt_SetRotationQuat((void *)(*ctx + 0xa0), m);
     { VecFx32 *v = (VecFx32 *)(ctx + 6);

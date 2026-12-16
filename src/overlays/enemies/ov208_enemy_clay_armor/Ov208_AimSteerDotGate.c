@@ -8,13 +8,16 @@
  * hand off to the 020d1afc state.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/engine.h"
 
 extern int  Ov208_PickBestFacingNode(int obj, int flag);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 
-extern fx16  FX_Atan2(int x, int z);
 extern int  Ov107_ActionResource_GetOffsetAndScale(int obj, void *out);
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
 
@@ -35,18 +38,18 @@ void Ov208_AimSteerDotGate(int *self) {
         SetIndexedSlot((int)self, *(signed char *)((int)self + 0x20), 0);
         return;
     }
-    VEC_Subtract((void *)(target + 0x190), (void *)state[2], v);
-    VEC_Normalize(v, v);
+    VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)state[2], (VecFx32 *)v);
+    VEC_Normalize((const VecFx32 *)v, (VecFx32 *)v);
     state[0xd] = FX_Atan2(v[0], v[2]);
     factor = Ov107_ActionResource_GetOffsetAndScale(*(int *)(*state + 0x3ac), w);
     Vec3TransformViaTempMtx((void *)(state + 5), (void *)(*state + 0xa0), w);
     ScaleVec3Fx12(factor, (void *)(state + 5), (void *)(state + 5));
-    VEC_Normalize((void *)(state + 5), w);
+    VEC_Normalize((const VecFx32 *)(state + 5), (VecFx32 *)w);
     state[0xf] -= *(int *)(*self + 0x2c);
     if (state[0xf] > 0) {
         return;
     }
-    if (VEC_DotProduct(v, w) <= 0) {
+    if (VEC_DotProduct((const VecFx32 *)v, (const VecFx32 *)w) <= 0) {
         return;
     }
     *(char *)(state[1] + 0xa8) = 0;

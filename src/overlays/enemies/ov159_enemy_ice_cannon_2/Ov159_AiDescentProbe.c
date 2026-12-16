@@ -8,7 +8,7 @@
  * pushed into the sub-object at ctx[2]+4, whose height at +0x20 also creeps up by 0x100 a tick.
  *
  * The position at ctx+0x10 is rebuilt every tick from *(ctx[0]+0x398): x and z are copied
- * straight over (+0x14 / +0x1c of that block) and y advances by FX_Mul(delta * 30, 0x800) --
+ * straight over (+0x14 / +0x1c of that block) and y advances by AiDescentProbe_Mul(delta * 30, 0x800) --
  * half of it, kept unfolded because that is the multiply-then-shift the ROM emits.
  *
  * The timer at +0x28 runs to 0x1000, then resets and hands off to Ov159_DescentTick.
@@ -17,6 +17,9 @@
  * aggregate initialiser so its address is materialised into a register (see codegen-cracks.md);
  * ctx and delta take declaration-initialisers so they are read before the zeroing, as the ROM
  * does. */
+
+#include "twl/code16.h"
+
 
 #include "nitro/fx/fx.h"
 
@@ -37,7 +40,7 @@ extern void SetIndexedSlot(int self, int action, void *cb);
 extern void Ov159_DescentTick(void);
 extern VecFx32 data_02042264;
 
-static inline int FX_Mul(int a, int b) {
+static inline int AiDescentProbe_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -63,7 +66,7 @@ void Ov159_AiDescentProbe(int self) {
     }
 
     ctx[4] = *(int *)(*(int *)(ctx[0] + 0x398) + 0x14);
-    ctx[5] += FX_Mul(delta, 0x800);
+    ctx[5] += AiDescentProbe_Mul(delta, 0x800);
     ctx[6] = *(int *)(*(int *)(ctx[0] + 0x398) + 0x1c);
     Srt_SetTranslation(ctx[1] + 4, (const VecFx32 *)((char *)ctx + 0x10));
 

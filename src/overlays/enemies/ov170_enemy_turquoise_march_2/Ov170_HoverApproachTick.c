@@ -7,6 +7,10 @@
  * with a free target (020ccaa0) or 2; otherwise the +0x48 timer grows and past 3.0 requests
  * sub-state 6. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -14,7 +18,6 @@ extern int Ov107_FindNearestObject(int actor, int mode);
 extern void SetIndexedSlot(int node, int slot, void *cb);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern int Ov170_IsChildInactive(int node);
 extern int data_02042264;
@@ -39,7 +42,8 @@ void Ov170_HoverApproachTick(int node)
     dir.y = 0;
     obj = *state;
     target = state[3];
-    dist = VEC_Normalize(&dir, &dir) - *(int *)(target + 0x80) - *(int *)(obj + 0x80);
+    dist = VEC_Mag(&dir) - *(int *)(target + 0x80) - *(int *)(obj + 0x80);
+    VEC_Normalize(&dir, &dir);
     QuatFromAxisAngle(state + 0x1d, &data_02042264, FX_Atan2(dir.x, dir.z));
     ScaleVec3Fx12(0x300, &dir, (VecFx32 *)(state + 8));
     h = state[0x22] != 0 ? state[6] : *(int *)(state[3] + 0x78) + 0x3c00;

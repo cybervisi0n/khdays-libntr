@@ -7,6 +7,11 @@
  * sub-state 5; otherwise beyond 7.0 a second 1/257 roll (or an expired +0x74 timer) requests
  * sub-state 4, and inside 7.0 an expired timer requests 9 (beyond 3.0), 8 (beyond 1.0) or 7. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -15,7 +20,6 @@ extern int Ov107_FindNearestObject(int actor, int *distOut);
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 
-extern fx16 FX_Atan2(int x, int z);
 
 
 extern void SetIndexedSlot(int node, int slot, void *cb);

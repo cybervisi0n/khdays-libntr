@@ -12,6 +12,9 @@
  * hits carrying both flag 8 and flag 0x80; an emptied timer ends in sub-state 3.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"

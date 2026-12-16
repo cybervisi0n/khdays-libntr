@@ -7,6 +7,10 @@
  * the curve, on landing (+0x17a bit 1) or after a hit, the landing template carries the owner's
  * position to the hook, reaction 0x122 mode 0xd fires when nothing was hit, and sub-state 0 follows. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -111,13 +115,13 @@ void Ov213_LeapTick(int *node)
     VEC_Add(&pos, &term, &pos);
     VEC_Subtract(&pos, state->pPos, &state->vStep);
     sphere = *(Sphere *)(state->pOwner + 0x74);
-    VEC_Add(&sphere, &state->vStep, (VecFx32 *)&sphere);
+    VEC_Add((const VecFx32 *)&sphere.pos, (const VecFx32 *)&state->vStep, (VecFx32 *)&sphere.pos);
     n = Ov107_CollectSphereOverlaps(state->pOwner, &sphere, hits);
     i = 0;
     if (n > 0) {
         tmpl = data_ov213_020d2f44;
         do {
-            VEC_Subtract((void *)(hits[i] + 0x74), &sphere, &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&sphere.pos, (VecFx32 *)&push);
             if (push.y < 0) {
                 push.y = 0;
             }

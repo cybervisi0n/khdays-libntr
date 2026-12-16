@@ -9,6 +9,9 @@
  * idle aim node) or 7; otherwise past 0x2000 sub-state 4 is queued.
  * `+ (dist - dist)` is the documented copy artifact of RandNextScaled (`add r5,r0,#0`). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern int Ov107_FindNearestObject(int obj, int b);
@@ -50,7 +53,8 @@ void Ov126_CircleTick(int *node)
     }
     actor = *state;
     VEC_Subtract((VecFx32 *)(target + 0x74), (VecFx32 *)(actor + 0x74), &dir);
-    len = VEC_Normalize(&dir, &dir);
+    len = VEC_Mag(&dir);
+    VEC_Normalize(&dir, &dir);
     sum = *(int *)(target + 0x80) + *(int *)(actor + 0x80) + 0x800;
     dist = len > sum ? len - sum : 0;
     Mtx33_LookAt(buf, (void *)(target + 0x74), (void *)(actor + 0x74), &data_02042264);

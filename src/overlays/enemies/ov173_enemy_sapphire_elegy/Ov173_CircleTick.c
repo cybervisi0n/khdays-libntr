@@ -1,5 +1,8 @@
 /* Ov173_CircleTick: circle tick of the ov173 enemy (x2), variant of the matched ov175 sibling (pull 0x300 capped, height steps of 0xc0, rolls 9 or 5). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/engine.h"
 
 /*
@@ -64,10 +67,10 @@ void Ov173_CircleTick(int *self) {
         mag = 0x300;
     }
     ScaleVec3Fx12(mag, v1, (void *)(state + 8));
-    VEC_CrossProduct(&data_02042264, v1, v2);
-    VEC_Normalize(v2, v2);
+    VEC_CrossProduct((const VecFx32 *)&data_02042264, (const VecFx32 *)v1, (VecFx32 *)v2);
+    VEC_Normalize((const VecFx32 *)v2, (VecFx32 *)v2);
     ScaleVec3Fx12(state[0x18] * 0x180, v2, v2);
-    VEC_Add((void *)(state + 8), v2, (void *)(state + 8));
+    VEC_Add((const VecFx32 *)(state + 8), (const VecFx32 *)v2, (VecFx32 *)(state + 8));
     {
         int a = *(int *)(state[3] + 0x78);
         int b = *(int *)(state[2] + 4);

@@ -4,6 +4,11 @@
  * rate is the step over 0x3000 capped at 0x200 and the +0x2c travel grows by the step. Once the
  * +0x28 busy byte clears the actor plays animation 0x12 and the tick hands off to d30e0. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -13,7 +18,6 @@ extern void ScaleVec3Fx12(int scale, void *v, void *d);
 extern void Ov205_ChargeSweep(int *state);
 extern int Ov107_FindNearestObject(int actor, int mode);
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern void Ov107_PostTagUpdate(int actor, int anim, int flag);
 extern void SetIndexedSlot(int *node, int slot, void *cb);

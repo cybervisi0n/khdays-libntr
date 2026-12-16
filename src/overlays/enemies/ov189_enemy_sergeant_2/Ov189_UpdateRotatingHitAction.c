@@ -2,6 +2,9 @@
  * once, tests the actor sphere for hits, and advances the node when its asynchronous substate ends.
  */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/ai_task.h"
@@ -11,10 +14,6 @@ typedef struct {
     VecFx32 center;
     int radius;
 } Sphere;
-
-typedef struct {
-    int m[9];
-} MtxFx33;
 
 typedef struct {
     char pad00[0x74];
@@ -54,8 +53,6 @@ typedef struct {
 
 extern short data_0203d210[];
 extern const VecFx32 data_02041dc8;
-extern void MTX_RotY33_(MtxFx33 *mtx, int sinVal, int cosVal);
-extern void MTX_MultVec33(const VecFx32 *v, const MtxFx33 *m, VecFx32 *dst);
 extern void func_ov107_020c0b90();
 extern void Ov107_BuildAndSendUpdate(Ov189Actor *actor, int effect, int mode, int context);
 extern void *Ov189_ProcessHitTargets(Ov189ActionState *state, unsigned int mask,

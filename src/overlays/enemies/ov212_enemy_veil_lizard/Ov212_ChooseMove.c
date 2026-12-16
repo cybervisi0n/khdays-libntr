@@ -51,6 +51,9 @@
  *  - `v.x / v.y / v.z` in that order even though the ROM stores y first. mwcc reorders these
  *    freely; writing them in store order permutes the registers instead. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* Only used for the queued-move slot in the validation pass, where the SAME address is both read
  * (ldrsb, which must split 0x1c7 into a base + 0xc7) and written. Spelled as a cast the address
  * becomes a common subexpression and mwcc builds a second partial base for the store; as a struct

@@ -5,6 +5,9 @@
  * data_ov213_020d2f2c carries its +0x74 point to the actor's +0x24 hook, its bit is set and the
  * rider's reaction 0x122 mode 7 fires at the +4 point. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

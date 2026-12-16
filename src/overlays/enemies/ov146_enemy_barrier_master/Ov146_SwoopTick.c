@@ -6,19 +6,20 @@
  * heading and stops the sway. The +0x10 velocity is the heading times the climb, turned by the swing
  * angle, and the distance advances by the swung forward step of the frame. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
-typedef struct { int m[9]; } Mtx33;
 struct Bits17a { unsigned char bit0 : 1, bit1 : 1; };
 
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern int func_02020400(int num, int den);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern short data_0203d210[];
 
@@ -29,7 +30,7 @@ void Ov146_SwoopTick(int *node)
 {
     int *state = (int *)node[1];
     VecFx32 d;
-    Mtx33 mtx;
+    MtxFx33 mtx;
     VecFx32 v;
     VecFx32 n;
     VecFx32 neg;

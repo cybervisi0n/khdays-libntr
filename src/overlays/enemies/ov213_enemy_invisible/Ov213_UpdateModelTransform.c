@@ -3,6 +3,9 @@
  * transform at the actor's +0xb0 position lowered by 0x2000 and pushed 0x2000 towards the
  * camera's +0x88 focus. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 

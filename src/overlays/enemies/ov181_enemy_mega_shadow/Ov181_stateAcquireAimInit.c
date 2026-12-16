@@ -2,12 +2,15 @@
  * (+0x394) to its minimum, sets bit 0 of +0x1ae, clears bit 0 of the model's flag byte, clears the timer and
  * installs the slow rise step. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 
 struct bf { unsigned b : 8; };
 extern int Ov107_FindNearestObject();
 
-extern fx16 FX_Atan2();
 extern void SetIndexedSlot(void *obj, int idx, void *value);
 extern void Ov181_AiRiseSlowTick(void);
 void Ov181_stateAcquireAimInit(int *node) {
@@ -17,7 +20,7 @@ void Ov181_stateAcquireAimInit(int *node) {
     if (t != 0) {
         int buf[3];
         int a;
-        VEC_Subtract(t + 0x190, state[1], buf);
+        VEC_Subtract((const VecFx32 *)(t + 0x190), (const VecFx32 *)state[1], (VecFx32 *)buf);
         a = FX_Atan2(buf[0], buf[2]);
         state[6] = a;
         state[5] = a;

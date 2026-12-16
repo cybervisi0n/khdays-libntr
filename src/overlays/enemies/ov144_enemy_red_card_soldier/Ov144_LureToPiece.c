@@ -3,6 +3,9 @@
  * by 0x800 becomes the +0x18 goal and the +0xc target (reporting 1) when its flat distance from
  * the actor's +0x74 position is within the range. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern int Ov002_List_GetMode(void);
@@ -28,7 +31,7 @@ int Ov144_LureToPiece(int *state, int flag)
             goal.y += 0x800;
             VEC_Subtract(&goal, (void *)(*state + 0x74), &dir);
             dir.y = 0;
-            if (VEC_Normalize(&dir, &dir) <= range) {
+            if (VEC_Mag(&dir) <= range) {
                 *(VecFx32 *)(state + 6) = goal;
                 *(VecFx32 *)(state + 3) = *(VecFx32 *)(state + 6);
                 return 1;

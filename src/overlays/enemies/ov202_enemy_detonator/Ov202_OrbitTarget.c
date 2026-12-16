@@ -30,9 +30,13 @@
  *    -- the LAST declared gets the lowest slot.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z) {
+static inline void Local_VEC_Set(VecFx32 *vec, int x, int y, int z) {
     vec->x = x;
     vec->y = y;
     vec->z = z;
@@ -42,7 +46,6 @@ extern int Ov107_FindNearestObject(int a, int b);
 extern void SetIndexedSlot(int self, int idx, void *cb);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern void ScaleVec3Fx12(int s, void *v, void *d);
 extern int RandNextScaled();
@@ -68,17 +71,18 @@ void Ov202_OrbitTarget(int self) {
         SetIndexedSlot(self, *(signed char *)(self + 0x20), 0);
         return;
     }
-    VEC_Subtract((void *)(state[1] + 0x190), (void *)(*state + 0xb0), &d);
+    VEC_Subtract((const VecFx32 *)(state[1] + 0x190), (const VecFx32 *)(*state + 0xb0), &d);
     d.y = 0;
     owner = state[0];
     target = state[1];
-    len = VEC_Normalize(&d, &d);
+    len = VEC_Mag(&d);
+    VEC_Normalize(&d, &d);
     gap = len - (*(int *)(target + 0x80) + *(int *)(owner + 0x80));
     state[3] = FX_Atan2(d.x, d.z);
-    VEC_Set(&up, 0, (int)*(signed char *)((int)state + 0x58) << 12, 0);
+    Local_VEC_Set(&up, 0, (int)*(signed char *)((int)state + 0x58) << 12, 0);
     idx = (int)(((unsigned)(((long long)(int)(unsigned)state[2] * 0x28be60db9391LL +
                  0x80000000000LL) >> 0x20) << 4) >> 0x10) >> 4;
-    VEC_Set(&v, (int)data_0203d210[idx * 2], 0, (int)data_0203d210[idx * 2 + 1]);
+    Local_VEC_Set(&v, (int)data_0203d210[idx * 2], 0, (int)data_0203d210[idx * 2 + 1]);
     VEC_CrossProduct(&v, &up, &v);
     ScaleVec3Fx12(state[0xe], &v, (void *)(state + 5));
     if (state[0xc] <= 0) {

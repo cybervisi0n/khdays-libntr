@@ -39,6 +39,9 @@
  *    that is the ROM's unread stack copy of the body position.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/ai_task.h"
@@ -129,9 +132,9 @@ void Ov120_AreaAttack_Broadcast(struct Ov120ActionNode *node)
             pair.aTemplate = data_ov120_020cdef4;
             do {
                 if ((state->bHitMask4d & (1 << *(u16 *)(results[i] + 2))) == 0) {
-                    VEC_Subtract((void *)(results[i] + 0x74), state->pEventAnchor, &dir);
+                    VEC_Subtract((const VecFx32 *)(results[i] + 0x74), (const VecFx32 *)state->pEventAnchor, &dir);
                     dir.y = 0;
-                    if (VEC_Normalize(&dir, &dir) == 0) {
+                    if (VEC_Mag(&dir) == 0) {
                         dir = fwd;
                     }
                     ScaleVec3Fx12(0x800, &dir, &dir);

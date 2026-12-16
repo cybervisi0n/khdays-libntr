@@ -1,5 +1,8 @@
 /* Ov203_ThrowReleaseTick: ported from a matched sibling family (same shape, constants and offsets adjusted). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /*
  * Coordinates are held in a one-value wrapper type (Fx32), a tentative
  * reconstruction of the original's coordinate type. Copying a wrapped value is
@@ -133,14 +136,14 @@ static inline void ov131_scanVictims(struct State *st, struct Sphere *shape,
         do {
             id = *(u16 *)((char *)aVictims[i] + 2);
             if ((st->uMask4c >> id & 1) == 0) {
-                VEC_Subtract((FxVec *)((char *)aVictims[i] + 0x74), &shape->centre, vDir);
-                VEC_Normalize(vDir, vDir);
+                VEC_Subtract((const VecFx32 *)((char *)aVictims[i] + 0x74), (const VecFx32 *)&shape->centre, (VecFx32 *)vDir);
+                VEC_Normalize((const VecFx32 *)vDir, (VecFx32 *)vDir);
                 ScaleVec3Fx12(0x800, vDir, vPush);
                 if (Ov107_InvokeHitCallback(aVictims[i], st->pActor, st->pActor, 1,
                                         vPush, 0) != 0) {
                     *msgA = tmplA;
                     ScaleVec3Fx12(shape->radius, vDir, vImpact);
-                    VEC_Add(&shape->centre, vImpact, vImpact);
+                    VEC_Add((const VecFx32 *)&shape->centre, (const VecFx32 *)vImpact, (VecFx32 *)vImpact);
                     ov131_packImpact(msgA, vImpact);
                     pfnHook = *(void (**)(char *, struct Msg *, int))(st->pActor + 0x24);
                     if (pfnHook != 0) {
@@ -193,8 +196,8 @@ void Ov203_ThrowReleaseTick(struct Node *node)
                 if ((part->lo08 & 1) != 0 &&
                     Ov107_HitShape_TestSphere(part->item, &shape, 0) != 0) {
                     struct HitPacket packet = {0};
-                    VEC_Subtract((FxVec *)(obj + 0x74), &shape.centre, &vDir);
-                    VEC_Normalize(&vDir, &vDir);
+                    VEC_Subtract((const VecFx32 *)(obj + 0x74), (const VecFx32 *)&shape.centre, (VecFx32 *)&vDir);
+                    VEC_Normalize((const VecFx32 *)&vDir, (VecFx32 *)&vDir);
                     ScaleVec3Fx12(0x800, &vDir, &vPush);
                     packet.flags00 = (u16)(packet.flags00 & 0xffff0000 | 4 |
                                           0x2000) | 0x800000;
@@ -231,8 +234,8 @@ void Ov203_ThrowReleaseTick(struct Node *node)
             struct Msg msgB;
             struct Msg tmplB;
             tmplB = data_ov203_020d67ec;
-            VEC_Subtract((FxVec *)((char *)aChildren[i] + 0x2c), &shape.centre, &vDir2);
-            VEC_Normalize(&vDir2, &vDir2);
+            VEC_Subtract((const VecFx32 *)((char *)aChildren[i] + 0x2c), (const VecFx32 *)&shape.centre, (VecFx32 *)&vDir2);
+            VEC_Normalize((const VecFx32 *)&vDir2, (VecFx32 *)&vDir2);
             ScaleVec3Fx12(0x800, &vDir2, &push.push);
             push.bKind0c = 0xff;
             push.bKind0d = 2;
@@ -243,7 +246,7 @@ void Ov203_ThrowReleaseTick(struct Node *node)
                                     &push) != 0) {
                 msgB = tmplB;
                 ScaleVec3Fx12(shape.radius, &vDir2, &vImpact2);
-                VEC_Add(&shape.centre, &vImpact2, &vImpact2);
+                VEC_Add((const VecFx32 *)&shape.centre, (const VecFx32 *)&vImpact2, (VecFx32 *)&vImpact2);
                 ov131_emitChildEvent(&msgB, &vImpact2);
                 pfnHook = *(void (**)(char *, struct Msg *, int))(st->pActor + 0x24);
                 if (pfnHook != 0) {

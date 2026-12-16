@@ -23,6 +23,10 @@
  * forward speed decays, both inside that same arm.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/ai_task.h"
@@ -59,7 +63,6 @@ struct Node {
 
 
 extern void ScaleVec3Fx12(int scale, VecFx32 *in, VecFx32 *out);
-extern fx16 FX_Atan2(int x, int z);
 extern void *Ov107_FindNearestObject(void *actor, int mode);
 extern int Ov107_CollectSphereOverlaps(void *a, VecFx32 *at, void **out);
 extern int Ov107_InvokeHitCallback(void *victim, void *actor, void *owner, int mode,

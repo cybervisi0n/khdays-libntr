@@ -8,6 +8,9 @@
  * +0x24 hook, where reaction 0x116 mode 0xa fires. Once the +0xc idle byte clears sub-state 2
  * is requested and the state ends. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

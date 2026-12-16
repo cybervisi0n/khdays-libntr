@@ -9,13 +9,16 @@
  * the 020ce328 continuation); otherwise keep waiting.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern int  Ov107_FindNearestObject(int obj, int flag);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 
-extern fx16  FX_Atan2(int x, int z);
 
 extern void Ov207_AiSpawnEffectOnIdle(void);
 extern short data_0203d210;

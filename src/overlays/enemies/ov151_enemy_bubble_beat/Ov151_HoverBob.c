@@ -3,6 +3,9 @@
  * lifts the +0x10 height; the +0xc offset is handed to the actor's +0xf0 vector and reset to
  * the zero vector. */
 
+#include "nitro/fx/fx_trig.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern const short data_0203d210[];

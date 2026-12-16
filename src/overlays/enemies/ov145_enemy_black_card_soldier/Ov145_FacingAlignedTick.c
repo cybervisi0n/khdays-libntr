@@ -2,6 +2,9 @@
  * 0x1ac of the +0x34 target yaw (angle between them through the cosine of the difference), the
  * actor's +0x3f4 flag is raised and the tick hands off to cd5b8. */
 
+#include "nitro/fx/fx.h"
+
+
 #include "game/engine.h"
 
 extern void SetIndexedSlot(int *node, int slot, void *cb);

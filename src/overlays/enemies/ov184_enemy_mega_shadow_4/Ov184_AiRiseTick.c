@@ -2,6 +2,9 @@
  * with the timer up to 1.0); once the gate byte clears, sets the full height, picks a random range between the limits at +0x224/+0x228, queues
  * action 2 and clears the step handler. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "game/actor.h"
 #include "game/ai_task.h"
 #include "game/engine.h"

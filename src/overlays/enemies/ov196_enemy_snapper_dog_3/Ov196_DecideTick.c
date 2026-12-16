@@ -9,13 +9,17 @@
  * timer expired: inside 3.0 request 6, else arm the +0x44 timer (1 if not positive) and
  * request 4. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
 extern int Ov107_FindNearestObject(int actor, int *distOut);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int node, int slot, void *cb);
 
 

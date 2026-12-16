@@ -6,6 +6,10 @@
  * stored at *(*state+0x3ac).
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern int  Ov107_FindNearestObject(int obj, int flag);
@@ -13,7 +17,6 @@ extern int  Ov107_FindNearestObject(int obj, int flag);
 
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
 
-extern fx16  FX_Atan2(int x, int z);
 
 void Ov200_AimLeadTarget(int *self) {
     int *state = (int *)self[1];
@@ -22,13 +25,13 @@ void Ov200_AimLeadTarget(int *self) {
     int target = Ov107_FindNearestObject(*state, 0);
 
     state[2] = target;
-    VEC_Subtract((void *)(target + 0x74), (void *)state[0x13], (void *)(state + 0xf));
-    VEC_Normalize((void *)(state + 0xf), (void *)(state + 0xf));
+    VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)state[0x13], (VecFx32 *)(state + 0xf));
+    VEC_Normalize((const VecFx32 *)(state + 0xf), (VecFx32 *)(state + 0xf));
     ScaleVec3Fx12(0x800, (void *)(state + 0xf), (void *)(state + 9));
     v = *(VecFx32 *)(*state + 0xb0);
-    VEC_Add(&v, (void *)(state + 9), &v);
+    VEC_Add(&v, (const VecFx32 *)(state + 9), &v);
     *(VecFx32 *)(state + 0xc) = v;
     state[0xd] = *(int *)(*state + 0x78) - *(int *)(*state + 0x80);
-    VEC_Subtract((void *)(state + 0xc), (void *)(*state + 0xb0), w);
+    VEC_Subtract((const VecFx32 *)(state + 0xc), (const VecFx32 *)(*state + 0xb0), (VecFx32 *)w);
     *(int *)(*state + 0x3ac) = FX_Atan2(w[0], w[2]);
 }

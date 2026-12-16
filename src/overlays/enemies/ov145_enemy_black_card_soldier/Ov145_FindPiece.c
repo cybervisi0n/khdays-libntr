@@ -5,6 +5,9 @@
  * line of sight past its +0x80 margin; a piece whose +0x1b4 entry has flag 0x10000 set is not
  * a candidate but is reported to the actor's +0x3a8 hook instead. Returns the piece or 0. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -61,11 +64,14 @@ int Ov145_FindPiece(int *node)
             at = *(VecFx32 *)(piece + 0x74);
             VEC_Subtract(&at, (void *)(*state + 0x74), &dir);
             dir.y = 0;
-            dist = VEC_Normalize(&dir, &dir);
+            dist = VEC_Mag(&dir);
+            VEC_Normalize(&dir, &dir);
             VEC_Subtract(&at, &behind, &dir);
             dir.y = 0;
-            if (VEC_Normalize(&dir, &dir) == 0) {
+            if (VEC_Mag(&dir) == 0) {
                 dir = fwd;
+            } else {
+                VEC_Normalize(&dir, &dir);
             }
             if (dist <= 0x2800 || (range > 0 && dist <= range && VEC_DotProduct(&dir, &facing) >= 0xf74)) {
                 if (Ov145_HasLineOfSight(state, at, *(int *)(piece + 0x80)) != 0) {

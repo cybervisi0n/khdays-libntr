@@ -43,6 +43,9 @@
  * the `!= 0 ? -1 : 1` ternary, and inverted guards so their bodies land out of line at the end.
  */
 
+#include "nitro/fx/fx_cp.h"
+
+
 /* The ROM loads both of these with one `ldm` -- they are adjacent fields, not two
  * independent dereferences of `self`. */
 

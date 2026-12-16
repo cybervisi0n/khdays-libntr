@@ -19,13 +19,16 @@
  * The state byte is `char` (strb), the counter test is `> 0`.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/engine.h"
 
 extern int Ov107_FindNearestObject(int obj, int out);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 void Ov189_AimPickAttack(int *self) {
     int *state = (int *)self[1];
@@ -42,8 +45,9 @@ void Ov189_AimPickAttack(int *self) {
         SetIndexedSlot((int)self, *(signed char *)((int)self + 0x20), 0);
         return;
     }
-    VEC_Subtract((void *)(target + 0x190), (void *)(*state + 0xb0), aim);
-    dist = VEC_Normalize(aim, aim);
+    VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)(*state + 0xb0), (VecFx32 *)aim);
+    dist = VEC_Mag((const VecFx32 *)aim);
+    VEC_Normalize((VecFx32 *)aim, (VecFx32 *)aim);
     state[5] = FX_Atan2(aim[0], aim[2]);
     if (dist > 0x4000) {
         *(char *)(*state + 0x1c7) = 4;

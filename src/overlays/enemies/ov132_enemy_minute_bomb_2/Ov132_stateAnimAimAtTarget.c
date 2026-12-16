@@ -1,9 +1,12 @@
 /* State step: posts pose 3, faces the target when one is set and installs the decelerate step. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 
 
-extern fx16 FX_Atan2();
 extern void SetIndexedSlot(void *obj, int idx, void *value);
 extern void Ov132_AiDecelUntilFlagClear(void);
 void Ov132_stateAnimAimAtTarget(int *node) {
@@ -12,7 +15,7 @@ void Ov132_stateAnimAimAtTarget(int *node) {
     if (state[0xe] != 0) {
         int buf[3];
         int a;
-        VEC_Subtract(state[0xe] + 0x190, *state + 0xb0, buf);
+        VEC_Subtract((const VecFx32 *)(state[0xe] + 0x190), (const VecFx32 *)(*state + 0xb0), (VecFx32 *)buf);
         a = FX_Atan2(buf[0], buf[2]);
         state[4] = a;
         state[3] = a;

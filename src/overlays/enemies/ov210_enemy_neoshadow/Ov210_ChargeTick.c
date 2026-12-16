@@ -8,6 +8,9 @@
  * timer reaches 1.0, bit 6 of the +0x60 high byte clears, animation 9 plays and the tick hands
  * over to Ov210_AiRetarget. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

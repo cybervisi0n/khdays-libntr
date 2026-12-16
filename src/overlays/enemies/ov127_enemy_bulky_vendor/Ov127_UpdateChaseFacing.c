@@ -5,7 +5,10 @@
    run the node already is, and stores the atan2 of the blended direction as
    the new facing angle. */
 
-typedef struct { int nX, nY, nZ; } VecFx32;
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
 
 struct ChaseNode {
     char *pSelf;        /* 0x00 */
@@ -27,7 +30,6 @@ extern char *Ov107_FindNearestObject(char *pSelf, int nFlags);
 
 extern long long FX_DivFx64c(int nNum, int nDen);
 
-extern short FX_Atan2(int nX, int nZ);
 
 void Ov127_UpdateChaseFacing(struct SpinState *pState)
 {
@@ -47,21 +49,23 @@ void Ov127_UpdateChaseFacing(struct SpinState *pState)
     }
 
     VEC_Subtract(nd->pPos, (const VecFx32 *)(nd->pTarget + 0x74), &vToTarget);
-    nNear = VEC_Normalize(&vToTarget, &vToTarget);
+    nNear = VEC_Mag(&vToTarget);
+    VEC_Normalize(&vToTarget, &vToTarget);
     VEC_Subtract((const VecFx32 *)(nd->pSelf + 0x190), nd->pPos, &vFromAnchor);
-    nFar = VEC_Normalize(&vFromAnchor, &vFromAnchor);
+    nFar = VEC_Mag(&vFromAnchor);
+    VEC_Normalize(&vFromAnchor, &vFromAnchor);
 
     qNear = FX_DivFx64c(nNear, nNear + nFar);
     qFar = 0x100000000LL - qNear;
 
-    vToTarget.nX = (int)(((qNear * (long long)vToTarget.nX) + 0x80000000LL) >> 32);
-    vToTarget.nY = (int)(((qNear * (long long)vToTarget.nY) + 0x80000000LL) >> 32);
-    vToTarget.nZ = (int)(((qNear * (long long)vToTarget.nZ) + 0x80000000LL) >> 32);
-    vFromAnchor.nX = (int)(((qFar * (long long)vFromAnchor.nX) + 0x80000000LL) >> 32);
-    vFromAnchor.nY = (int)(((qFar * (long long)vFromAnchor.nY) + 0x80000000LL) >> 32);
-    vFromAnchor.nZ = (int)(((qFar * (long long)vFromAnchor.nZ) + 0x80000000LL) >> 32);
+    vToTarget.x = (int)(((qNear * (long long)vToTarget.x) + 0x80000000LL) >> 32);
+    vToTarget.y = (int)(((qNear * (long long)vToTarget.y) + 0x80000000LL) >> 32);
+    vToTarget.z = (int)(((qNear * (long long)vToTarget.z) + 0x80000000LL) >> 32);
+    vFromAnchor.x = (int)(((qFar * (long long)vFromAnchor.x) + 0x80000000LL) >> 32);
+    vFromAnchor.y = (int)(((qFar * (long long)vFromAnchor.y) + 0x80000000LL) >> 32);
+    vFromAnchor.z = (int)(((qFar * (long long)vFromAnchor.z) + 0x80000000LL) >> 32);
 
     VEC_Add(&vToTarget, &vFromAnchor, &vBlend);
     VEC_Normalize(&vBlend, &vBlend);
-    nd->nFacing28 = FX_Atan2(vBlend.nX, vBlend.nZ);
+    nd->nFacing28 = FX_Atan2(vBlend.x, vBlend.z);
 }

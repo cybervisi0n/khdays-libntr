@@ -13,6 +13,10 @@
  * spelling); `pMsg = &msg` taken after the template copy keeps the message address in r8 across
  * the side test, and the command byte is spelled `flip == 0 ? 0 : 2`. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

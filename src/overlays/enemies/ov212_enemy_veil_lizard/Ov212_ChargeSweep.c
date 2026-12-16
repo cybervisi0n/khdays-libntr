@@ -5,6 +5,9 @@
  * copied to +0x5b4 -- and its bit is added. Then, unless the +0x5d8 flag is set, the segment is
  * cast against the world (a thin ray, then a swept sphere of 0x100) and a blocking hit sets it. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct { VecFx32 v; int r; } Sphere;
@@ -30,8 +33,8 @@ void Ov212_ChargeSweep(int *node)
     int *hit;
     char *owner;
 
-    VEC_Subtract((void *)*(int *)(state + 4), state + 8, &dir);
-    VEC_Normalize(&dir, &seg);
+    VEC_Subtract((const VecFx32 *)*(int *)(state + 4), (const VecFx32 *)(state + 8), (VecFx32 *)&dir);
+    VEC_Normalize((const VecFx32 *)&dir, (VecFx32 *)&seg);
     ScaleVec3Fx12(0x800, &seg, &seg);
     sphere = *(Sphere *)(*(int *)state + 0x74);
     n = Ov107_CollectSphereOverlaps(*(int *)(*(int *)state + 0x384), &sphere, results);

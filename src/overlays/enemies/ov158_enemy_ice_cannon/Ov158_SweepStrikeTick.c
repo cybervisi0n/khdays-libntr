@@ -12,6 +12,9 @@
  * advances by the length and the action ends (reaction 0x150 mode 7) once the object reports
  * contact or the distance passes 30.0. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

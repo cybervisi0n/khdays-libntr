@@ -28,6 +28,10 @@
  *    it is written as a bare statement.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 static inline void VEC_Set(VecFx32 *vec, int x, int y, int z) {
@@ -40,7 +44,6 @@ extern int Ov107_FindNearestObject(int obj, int out);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern void ScaleVec3Fx12(int s, void *v, void *d);
 extern int Ov214_AiCountdownQueue6(int *self, int dist);

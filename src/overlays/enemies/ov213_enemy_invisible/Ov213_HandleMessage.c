@@ -9,6 +9,9 @@
  * rig's +0x30; 6 plays pair 2 at the unpacked point; 7 / 9 / 8 register effect 0x122 (modes
  * 0xc / 5 / 0xa) on the +0xa0 pose into +0x424 / +0x428 / +0x42c. The base handler always runs. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -36,7 +39,7 @@ extern const VecFx32 data_02042240;
 #define PAIRS (*(struct Pair **)(self + 0x430))
 #define ANG2IDX(a) ((unsigned short)(((long long)(a) * 0x28be60db9391LL + 0x80000000000LL) >> 44) >> 4)
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -100,9 +103,9 @@ void Ov213_HandleMessage(char *self, u8 *msg, int arg)
                 if (*(signed char *)((*(int **)(self + 0x3e4))[i] + 0x1c6) != 0) {
                     continue;
                 }
-                pos.x = *(int *)(self + 0xb0) + FX_Mul(data_0203d210[ANG2IDX(((int *)(msg + 4))[i]) * 2], ((int *)(msg + 0x24))[i]);
+                pos.x = *(int *)(self + 0xb0) + Local_FX_Mul(data_0203d210[ANG2IDX(((int *)(msg + 4))[i]) * 2], ((int *)(msg + 0x24))[i]);
                 pos.y = *(int *)(self + 0xb4) + 0x8000;
-                pos.z = *(int *)(self + 0xb8) + FX_Mul(data_0203d210[ANG2IDX(((int *)(msg + 4))[i]) * 2 + 1], ((int *)(msg + 0x24))[i]);
+                pos.z = *(int *)(self + 0xb8) + Local_FX_Mul(data_0203d210[ANG2IDX(((int *)(msg + 4))[i]) * 2 + 1], ((int *)(msg + 0x24))[i]);
                 ScaleVec3Fx12(0x10000, &data_02042240, &ray);
                 hit = Collision_CastRay(*(int *)(actor + 0x7c), &pos, &ray);
                 if (hit == 0 || *(int *)(hit + 8) != 0) {

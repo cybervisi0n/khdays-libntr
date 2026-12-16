@@ -7,6 +7,10 @@
  * direction is scaled by a twenty-fifth of the length; y then becomes 1.0, +0x34 takes the heading
  * of the direction and the tick hands over to Ov208_AdvanceAimGiveUp. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -21,7 +25,6 @@ extern int Ov107_FindNearestObject(int owner, int flag);
 
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const VecFx32 data_02041dc8;
 extern const short data_0203d210[];
@@ -50,7 +53,8 @@ void Ov208_LeapWindUpTick(int *node)
     if (state[4] != 0) {
         VEC_Subtract((VecFx32 *)(state[4] + 0x190), (VecFx32 *)state[2], &d);
         d.y = 0;
-        len = VEC_Normalize(&d, (VecFx32 *)(state + 0x15));
+        len = VEC_Mag((const VecFx32 *)&d);
+        VEC_Normalize((const VecFx32 *)&d, (VecFx32 *)(state + 0x15));
         if (len == 0) {
             idx = FX_RadToIdx(state[0xc]);
             state[0x15] = data_0203d210[(idx >> 4) * 2];

@@ -5,6 +5,11 @@
  * the gap is within the actor's +0x2d8 range but beyond 0x3000, the +0x384 item's +0xa8 byte
  * clears and the tick hands off to cd224. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -13,7 +18,6 @@ extern int Ov107_FindNearestObject(int actor, int *dist);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern int Ov107_ActionResource_GetOffsetAndScale(void *part, VecFx32 *out);
 extern void ScaleVec3Fx12(int scale, void *v, void *d);
 extern void Ov140_AcquireTargetTransformScaleThenAdvance(int *node);

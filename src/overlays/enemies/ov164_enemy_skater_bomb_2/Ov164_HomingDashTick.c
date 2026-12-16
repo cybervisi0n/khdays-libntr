@@ -1,5 +1,9 @@
 /* Ov164_HomingDashTick: ported from a matched sibling family (same shape, constants and offsets adjusted). */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 /*
  * Coordinates are held in a one-value wrapper type (Fx32), a tentative
  * reconstruction of the original's coordinate type. Copying a wrapped value is
@@ -65,7 +69,6 @@ struct Node {
 extern void ScaleVec3Fx12(int scale, FxVec *in, FxVec *out);
 extern void Quat_FromTwoVectors(Quat *out, const FxVec *a, FxVec *b);
 extern void Quat_Slerp(Quat *out, int t, Quat *a, Quat *b);
-extern fx16 FX_Atan2(int x, int z);
 extern void Srt_SetRotationQuat(void *srt, Quat *q);
 extern void *Ov107_FindNearestObject(void *actor, int mode);
 extern int Ov107_CollectSphereOverlaps(void *actor, struct Sphere *shape, void **out);
@@ -113,13 +116,13 @@ void Ov164_HomingDashTick(struct Node *node)
 
     quat = *(Quat *)((char *)st->pActor + 0xa0);
     Vec3TransformViaTempMtx(&vFwd, &quat, &data_02042258);
-    VEC_Normalize(&vFwd, &vFwd);
-    VEC_Subtract((FxVec *)((char *)*(void **)((char *)st->pTarget + 0x1d8) + 4),
-                 (FxVec *)((char *)*(void **)((char *)st->pActor + 0x38c) + 4),
-                 &vToTarget);
-    VEC_Normalize(&vToTarget, &vToTarget);
+    VEC_Normalize((const VecFx32 *)&vFwd, (VecFx32 *)&vFwd);
+    VEC_Subtract((const VecFx32 *)((char *)*(void **)((char *)st->pTarget + 0x1d8) + 4),
+                 (const VecFx32 *)((char *)*(void **)((char *)st->pActor + 0x38c) + 4),
+                 (VecFx32 *)&vToTarget);
+    VEC_Normalize((const VecFx32 *)&vToTarget, (VecFx32 *)&vToTarget);
     Quat_FromTwoVectors(&delta, &data_02042258, &vToTarget);
-    if (VEC_DotProduct(&vFwd, &vToTarget) >= -0xa00) {
+    if (VEC_DotProduct((const VecFx32 *)&vFwd, (const VecFx32 *)&vToTarget) >= -0xa00) {
         Quat_Slerp(&quat, (int)((((long long)(*(int *)((char *)node->pList + 0x2c) * 0x1e) << 27) + 0x80000000) >> 32),
                       &quat, &delta);
         Vec4_Normalize(&quat, &quat);
@@ -127,28 +130,28 @@ void Ov164_HomingDashTick(struct Node *node)
     }
 
     Vec3TransformViaTempMtx(&st->vStep, (Quat *)((char *)st->pActor + 0xa0), &data_02042258);
-    VEC_Normalize(&st->vStep, &st->vStep);
+    VEC_Normalize((const VecFx32 *)&st->vStep, (VecFx32 *)&st->vStep);
     ScaleVec3Fx12(st->nSpeed4c, &st->vStep, &st->vStep);
     st->nDistance64 = st->nDistance64 + st->nSpeed4c;
 
     shape.centre = *(FxVec *)((char *)*(void **)((char *)st->pActor + 0x38c) + 4);
-    VEC_Add(&shape.centre, &st->vStep, &shape.centre);
+    VEC_Add((const VecFx32 *)&shape.centre, (const VecFx32 *)&st->vStep, (VecFx32 *)&shape.centre);
     shape.radius = 0x1000;
     nHits = Ov107_CollectSphereOverlaps(st->pActor, &shape, aVictims);
     i = 0;
     if (nHits > 0) {
         tmpl = data_ov164_020d2c9e;
         do {
-            VEC_Subtract((FxVec *)((char *)*(void **)((char *)aVictims[i] + 0x1d8) + 4),
-                         &shape.centre, &vPush);
+            VEC_Subtract((const VecFx32 *)((char *)*(void **)((char *)aVictims[i] + 0x1d8) + 4),
+                         (const VecFx32 *)&shape.centre, (VecFx32 *)&vPush);
             vPush.y.value = 0;
-            VEC_Normalize(&vPush, &vPush);
+            VEC_Normalize((const VecFx32 *)&vPush, (VecFx32 *)&vPush);
             ScaleVec3Fx12(0x800, &vPush, &vPush);
             if (Ov107_InvokeHitCallback(aVictims[i], st->pActor, st->pActor, 2,
                                     &vPush, 0) != 0) {
                 msg = tmpl;
                 ScaleVec3Fx12(shape.radius, &vToTarget, &vImpact);
-                VEC_Add(&shape.centre, &vImpact, &vImpact);
+                VEC_Add((const VecFx32 *)&shape.centre, (const VecFx32 *)&vImpact, (VecFx32 *)&vImpact);
                 raw.x = vImpact.x;
                 raw.y = vImpact.y;
                 raw.z = vImpact.z;
@@ -183,7 +186,8 @@ void Ov164_HomingDashTick(struct Node *node)
 
     Vec3TransformViaTempMtx(&vFacing, &quat, &data_02042258);
     vFacing.y.value = 0;
-    if (VEC_Normalize(&vFacing, &vFacing) == 0) {
+    if (VEC_Mag((const VecFx32 *)&vFacing) == 0) {
+        VEC_Normalize((const VecFx32 *)&vFacing, (VecFx32 *)&vFacing);
         vFacing = data_02042258;
     }
     angle = st->nAngle10 = FX_Atan2(vFacing.x.value, vFacing.z.value);

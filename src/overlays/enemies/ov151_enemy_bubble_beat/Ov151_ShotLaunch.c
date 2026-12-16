@@ -7,6 +7,9 @@
  * mode 6 fires there, sub-state 0 is requested and the state ends; otherwise the shot tick
  * (cd3ac) takes over. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"

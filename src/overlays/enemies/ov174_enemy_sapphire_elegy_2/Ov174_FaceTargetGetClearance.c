@@ -1,6 +1,9 @@
 /* Distance between the two context nodes minus both radii (clamped at 0); orients the context
  * towards the target and optionally returns the delta. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 
 
 extern int Mtx33_LookAt();
@@ -45,8 +48,9 @@ int Ov174_FaceTargetGetClearance(Obj *obj, Vec3 *out)
     }
     na = inner->n0;
 
-    VEC_Subtract(nb->sub, na->sub, &localA);
-    diff = VEC_Normalize(&localA, &localA) - nb->v80 - na->v80;
+    VEC_Subtract((const VecFx32 *)nb->sub, (const VecFx32 *)na->sub, (VecFx32 *)&localA);
+    diff = VEC_Mag((VecFx32 *)&localA) - nb->v80 - na->v80;
+    VEC_Normalize((const VecFx32 *)&localA, (VecFx32 *)&localA);
     if (diff < 0) {
         diff = 0;
     }

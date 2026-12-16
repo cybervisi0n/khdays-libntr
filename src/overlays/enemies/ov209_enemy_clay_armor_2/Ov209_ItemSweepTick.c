@@ -8,6 +8,9 @@
  * spawn at the origin, reaction 0x154 mode 0xe fires at the +8 point, the timer restarts and
  * the tick hands over to Ov209_TimerFlagFirePushTwice. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

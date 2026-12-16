@@ -11,6 +11,9 @@
  * +0x3b8 (0.76), +0x3c0 (1.0) and +0x3c4/+0x3c8 (1.43); spawns the item into +0x3b0 and loads
  * sound 0x154. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -57,7 +60,7 @@ extern void Ov208_MessageMapTableForward(void);
 extern void Ov208_SnapshotNudgeMatrix(void);
 
 typedef void (*Callback)();
-static inline void VEC_Set(VecFx32 *v, int x, int y, int z)
+static inline void Local_VEC_Set(VecFx32 *v, int x, int y, int z)
 {
     v->x = x;
     v->y = y;
@@ -95,7 +98,7 @@ void Ov208_EnemyConstruct(char *self)
     *(Callback *)(self + 0x1dc) = Ov208_MessageMapTableForward;
     *(Bounds *)(self + 0x1fc) = box;
     *(int *)(self + 0x70) = 0x25b3;
-    VEC_Set((VecFx32 *)(self + 0x64), 0, *(int *)(self + 0x70), 0);
+    Local_VEC_Set((VecFx32 *)(self + 0x64), 0, *(int *)(self + 0x70), 0);
     *(u16 *)(self + 0x1ae) |= 8;
     *(int *)(self + 0x384) = CreateSubitemInstance0xB4(Ov107_PackTextureHandle(self, 0));
     *(void **)(*(int *)(self + 0x384) + 0x74) = (void *)Ov208_SnapshotNudgeMatrix;

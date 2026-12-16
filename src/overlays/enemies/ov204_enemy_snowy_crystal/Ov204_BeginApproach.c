@@ -4,6 +4,10 @@
  * along the +0x34 yaw's (sin, 0, cos) and, once the +0x28 busy byte clears, the +0x390 part
  * restarts action 0, animation 3 (looped) plays and the tick hands off to the approach tick. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -11,7 +15,6 @@ extern int Ov107_FindNearestObject(int actor, int mode);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, void *v, void *d);
 extern void Ov107_StartAnim(void *part, int a, int b);
 extern void Ov107_PostTagUpdate(int actor, int anim, int flag);

@@ -8,6 +8,10 @@
  * farther the same test gives sub-state 5 or a second roll (under 50: 0xa, else 9). Every
  * decision ends the state. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -16,7 +20,6 @@ extern int Ov107_FindNearestObject(int owner, int flag);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 static inline int RandRange(int lo, int hi) { return (int)RandNextScaled(hi - lo + 1) + lo; }
 
@@ -41,13 +44,14 @@ void Ov206_DecisionTick(int *node)
     VEC_Subtract((VecFx32 *)(state[4] + 0x190), (VecFx32 *)state[1], &dir);
     target = state[4];
     owner = *state;
-    gap = VEC_Normalize(&dir, &dir) - (*(int *)(owner + 0x80) + *(int *)(target + 0x80));
+    gap = VEC_Mag((const VecFx32 *)&dir) - (*(int *)(owner + 0x80) + *(int *)(target + 0x80));
+    VEC_Normalize((const VecFx32 *)&dir, (VecFx32 *)&dir);
     state[0xf] = *(int *)(node[0] + 0x2c) * 30 / 30;
     state[0x11] = FX_Atan2(dir.x, dir.z);
     reach = Ov107_ActionResource_GetOffsetAndScale(*(int *)(*state + 0x3b4), &aim);
     Vec3TransformViaTempMtx((VecFx32 *)(state + 5), (char *)*state + 0xa0, &aim);
     ScaleVec3Fx12(reach, (VecFx32 *)(state + 5), (VecFx32 *)(state + 5));
-    VEC_Normalize((VecFx32 *)(state + 5), &aim);
+    VEC_Normalize((const VecFx32 *)(state + 5), (VecFx32 *)&aim);
     if (*(unsigned char *)state[3] != 0) {
         return;
     }
@@ -63,14 +67,14 @@ void Ov206_DecisionTick(int *node)
         return;
     }
     if (gap < 0x4000) {
-        if (VEC_DotProduct(&dir, &aim) <= 0x200) {
+        if (VEC_DotProduct((const VecFx32 *)&dir, (const VecFx32 *)&aim) <= 0x200) {
             return;
         }
         *(unsigned char *)(*state + 0x1c7) = 6;
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), 0);
         return;
     }
-    if (VEC_DotProduct(&dir, &aim) > 0x200) {
+    if (VEC_DotProduct((const VecFx32 *)&dir, (const VecFx32 *)&aim) > 0x200) {
         *(unsigned char *)(*state + 0x1c7) = 5;
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), 0);
         return;

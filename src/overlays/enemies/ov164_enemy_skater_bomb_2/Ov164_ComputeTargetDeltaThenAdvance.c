@@ -1,11 +1,14 @@
 /* AI step: posts pose 3 and, when a target is set, points the heading at it (angle of the target's
  * position minus the actor's); installs the damped-move step. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 
 struct v3 { int x, y, z; };
 
-extern fx16 FX_Atan2(int a, int b);
 extern void SetIndexedSlot(void *node, int idx, void *value);
 extern void Ov164_CopyScaleVec3GuardedThenAdvance(void);
 
@@ -15,7 +18,7 @@ void Ov164_ComputeTargetDeltaThenAdvance(int *node) {
     Ov107_PostTagUpdate((Actor *)(*state), 3, 0);
     int obj = state[0x12];
     if (obj != 0) {
-        VEC_Subtract((const void *)(obj + 0x190), (const void *)(*state + 0xb0), &buf);
+        VEC_Subtract((const VecFx32 *)(obj + 0x190), (const VecFx32 *)(*state + 0xb0), (VecFx32 *)&buf);
         state[3] = state[4] = FX_Atan2(buf.x, buf.z);
     }
     SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), Ov164_CopyScaleVec3GuardedThenAdvance);

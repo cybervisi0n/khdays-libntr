@@ -7,6 +7,9 @@
  * data_ov213_020d2eac carries its +0x74 point to the owner's +0x24 hook, its bit is set and
  * reaction 0x122 mode 7 fires there. Once the +8 idle byte clears, pose 5 is requested. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"

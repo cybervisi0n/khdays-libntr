@@ -32,6 +32,10 @@
  * 0x28be60db9391 is 65536/(2*pi) in .32, the +0x800<<32 is rounding, and the (unsigned short) cast
  * is what makes the shifts come out as lsl#4/lsr#16/asr#4. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/engine.h"
 
 extern int Ov208_PickBestFacingNode(int obj, int kind);
@@ -39,7 +43,6 @@ extern void SetIndexedSlot(int self, int slot, void (*cb)(void));
 
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern int Ov107_ActionResource_GetOffsetAndScale(int a, int *out);
 extern void ScaleVec3Fx12(int scale, const int *src, int *dst);
 extern short data_0203d210[];
@@ -67,11 +70,12 @@ void Ov208_AiChooseAttack(int self) {
         return;
     }
 
-    VEC_Subtract((const int *)(target + 0x190), (const int *)ctx[2], toTarget);
+    VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)ctx[2], (VecFx32 *)toTarget);
     toTarget[1] = 0;
     tgt = ctx[4];
     owner = (int *)ctx[0];
-    gap = VEC_Normalize(toTarget, toTarget);
+    gap = VEC_Mag((const VecFx32 *)toTarget);
+    VEC_Normalize((const VecFx32 *)toTarget, (VecFx32 *)toTarget);
     gap -= owner[0x20] + *(int *)(tgt + 0x80);
     ctx[0xd] = FX_Atan2(toTarget[0], toTarget[2]);
 
@@ -100,14 +104,14 @@ void Ov208_AiChooseAttack(int self) {
     }
 
     if (gap < 0x5333) {
-        if (VEC_DotProduct(toTarget, forward) > 0x800) {
+        if (VEC_DotProduct((const VecFx32 *)toTarget, (const VecFx32 *)forward) > 0x800) {
             *(signed char *)(ctx[0] + 0x1c7) = 6;
             SetIndexedSlot(self, *(signed char *)(self + 0x20), 0);
         }
         return;
     }
 
-    if (VEC_DotProduct(toTarget, forward) > 0x800) {
+    if (VEC_DotProduct((const VecFx32 *)toTarget, (const VecFx32 *)forward) > 0x800) {
         *(signed char *)(ctx[0] + 0x1c7) = 5;
         SetIndexedSlot(self, *(signed char *)(self + 0x20), 0);
         return;

@@ -8,6 +8,9 @@
  * components of the flattened delta are read into locals before any of the stores: that is what
  * keeps both loads ahead of the write-back, which is the order the ROM uses. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/actor.h"
 
 typedef struct { unsigned char b0 : 1; } Bit0;
@@ -32,8 +35,9 @@ void Ov117_AimAtTarget(int self) {
         SetIndexedSlot(self, *(signed char *)(self + 0x20), 0);
         return;
     }
-    VEC_Subtract(target + 400, *obj + 0xb0, v);
-    n = VEC_Normalize(v, v);
+    VEC_Subtract((const VecFx32 *)(target + 400), (const VecFx32 *)(*obj + 0xb0), (VecFx32 *)v);
+    n = VEC_Mag((const VecFx32 *)v);
+    VEC_Normalize((const VecFx32 *)v, (VecFx32 *)v);
     if (n > 0x8000) {
         n = 0x8000;
     }
@@ -45,7 +49,7 @@ void Ov117_AimAtTarget(int self) {
         state->camera[0] = v[0];
         state->camera[1] = 0;
         state->camera[2] = z;
-        VEC_Normalize(obj + 0x19, obj + 0x19);
+        VEC_Normalize((const VecFx32 *)(obj + 0x19), (VecFx32 *)(obj + 0x19));
         ScaleVec3Fx12(n / 30, obj + 0x19, obj + 0x19);
         obj[0x18] = 0;
         obj[0x1c] = *(int *)(obj[0x11] + 4);

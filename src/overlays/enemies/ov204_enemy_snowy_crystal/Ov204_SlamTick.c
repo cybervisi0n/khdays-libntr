@@ -11,6 +11,10 @@
  * fires there. Once the +0x28 busy byte clears with bit 0 of +0x17a or +0x17c set, sub-state 2 is
  * requested and the tick hands off to a null callback. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"

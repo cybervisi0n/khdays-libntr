@@ -2,12 +2,15 @@
  * target and faces it, clears flags 0x82 in the high byte of the actor's flags, posts pose 0 and
  * installs the random-delay step. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
 extern int Ov192_FindTarget(void *obj, int flag);
 
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(void *obj, int idx, void *value);
 extern void Ov192_stRandDelayInRange(void);
 
@@ -19,10 +22,10 @@ void Ov192_stTickAimTimerB(int *node) {
     state[0xb] = v;
     if (v < 0x6ee) return;
     {
-        int r = Ov192_FindTarget(*state, 0);
+        int r = Ov192_FindTarget((void *)*state, 0);
         state[6] = r;
         if (r != 0) {
-            VEC_Subtract((void *)(r + 0x74), (void *)(*state + 0x74), buf);
+            VEC_Subtract((const VecFx32 *)(r + 0x74), (const VecFx32 *)(*state + 0x74), (VecFx32 *)buf);
             state[4] = FX_Atan2(buf[0], buf[2]);
         }
     }

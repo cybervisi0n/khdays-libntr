@@ -2,6 +2,9 @@
  * formatted class name, installs the class initialiser as the state callback (+0x18c) and hands the
  * object to the shared enemy framework. */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "game/enemy_common.h"
 #include "game/enemy_id.h"
 

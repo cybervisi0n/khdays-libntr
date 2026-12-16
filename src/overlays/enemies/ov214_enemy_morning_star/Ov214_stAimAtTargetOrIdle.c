@@ -1,12 +1,15 @@
 /* State step: without a target queues action 2 and ends the step; otherwise faces it (recording the
  * distance), posts pose 3, sends a state update and installs the next step. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 
 extern void SetIndexedSlot(void *obj, int idx, void *value);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void Ov107_BuildAndSendUpdate();
 extern void Ov214_stEnterSetFlag40(void);
 

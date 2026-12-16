@@ -1,5 +1,8 @@
 /* Binds to the leader once, then follows its position. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 

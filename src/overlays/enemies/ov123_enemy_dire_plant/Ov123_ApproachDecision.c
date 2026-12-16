@@ -6,6 +6,11 @@
  * +0x228 and sub-state 4 is requested; otherwise the timer counts down and, once spent, does the
  * same -- both only while the +0x394 item's +0x60 low bit is clear. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -14,7 +19,6 @@ struct hw60 { unsigned short lo : 8, hi : 8; };
 extern int Ov123_FindTarget(int actor, int *distOut);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 
 extern void SetIndexedSlot(int node, int slot, void *cb);

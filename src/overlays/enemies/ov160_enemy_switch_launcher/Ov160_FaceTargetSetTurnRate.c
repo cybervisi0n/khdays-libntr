@@ -5,11 +5,14 @@
  * dir = normalise(flatten_y(target(+0x190) - state[0x13])); state[4] = atan2(dir.x, dir.z). Set the
  * turn rate state[5] = owner_delta * 30 / 5, then hand off to the 020cd7e8 state.
  */
+
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
 extern int  Ov107_FindNearestObject(int obj, int flag);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 
-extern short  FX_Atan2(int x, int z);
 extern void Ov160_ArmMovePhase2(void);
 
 void Ov160_FaceTargetSetTurnRate(int *self) {
@@ -25,9 +28,9 @@ void Ov160_FaceTargetSetTurnRate(int *self) {
         return;
     }
     *(unsigned short *)(*state + 0x1b0) |= 0xc;
-    VEC_Subtract((void *)(state[2] + 0x190), (void *)state[0x13], v);
+    VEC_Subtract((const VecFx32 *)(state[2] + 0x190), (const VecFx32 *)state[0x13], (VecFx32 *)v);
     v[1] = 0;
-    VEC_Normalize(v, v);
+    VEC_Normalize((VecFx32 *)v, (VecFx32 *)v);
     state[4] = FX_Atan2(v[0], v[2]);
     *(unsigned short *)(*state + 0x1ae) |= 8;
     state[5] = *(int *)(*self + 0x2c) * 0x1e / 5;

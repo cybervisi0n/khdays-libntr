@@ -2,10 +2,12 @@
  * and dispatch null. Otherwise fetch the aim vector (Ov138_PickApproachDir), store the angle
  * obj[4]=atan2(dx,dz), set owner hw60 hi bit 0x40, compute obj[5] = self->f0->f2c*30/10,
  * and dispatch via SetIndexedSlot. */
+
+#include "nitro/fx/fx_trig.h"
+
 extern int Ov107_FindNearestObject(int owner, int a);
 extern void SetIndexedSlot(int self, int index, void *cb);
 extern void Ov138_PickApproachDir(int *obj, int *out);
-extern short FX_Atan2(int dx, int dz);
 extern void Ov138_StartLeapMotion(void);
 void Ov138_AimAtTargetAndDispatch(int self) {
     int *obj = *(int **)(self + 4);

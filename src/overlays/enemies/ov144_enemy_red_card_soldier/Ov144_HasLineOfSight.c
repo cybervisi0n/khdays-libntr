@@ -2,6 +2,9 @@
  * the actor's +0x74 position towards the target point, stopping the margin short (at least one
  * unit), and reports 1 when nothing is in the way. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 
@@ -19,7 +22,8 @@ int Ov144_HasLineOfSight(int *state, VecFx32 target, int margin)
     scene = *(int *)(*state + 4);
     pos = *(VecFx32 *)(*state + 0x74);
     VEC_Subtract(&target, &pos, &step);
-    len = VEC_Normalize(&step, &step) - margin;
+    len = VEC_Mag(&step) - margin;
+    VEC_Normalize(&step, &step);
     if (len <= 0) {
         len = 1;
     }

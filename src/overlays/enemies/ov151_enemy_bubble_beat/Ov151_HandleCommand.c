@@ -7,6 +7,9 @@
  * their stagger timer when this enemy is in mode 1, firing reaction 0x11e at each,
  * and handing the collected list to Ov151_bindSubitemsByTypeId. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/actor.h"
@@ -61,8 +64,6 @@ extern int Ov107_CreateSpawnTask(struct Ov151Self *self, int id, int kind, int e
                                void *transform);
 extern void **List_First(void *list);
 extern void **List_Next(void *list);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b,
-                         VecFx32 *dst);
 
 extern void Ov107_BuildAndSendUpdate(struct Ov151Self *self, int id, int kind,
                                 VecFx32 *at);

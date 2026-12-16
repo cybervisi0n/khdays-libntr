@@ -7,6 +7,9 @@
  * segment from the +0x39c bone's +0x14 to the +0x3a0 bone's +0x14 (unit direction, length, radius
  * 0x240) is written into the +0x38c item's and the +0x388 part's +0x58 and the base tick runs. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -68,8 +71,9 @@ void Ov119_Tick(int self)
     }
     seg.nRadius = 0x240;
     seg.origin = *(VecFx32 *)(*(int *)(self + 0x39c) + 0x14);
-    VEC_Subtract((VecFx32 *)(*(int *)(self + 0x3a0) + 0x14), &seg.origin, &seg.dir);
-    seg.nLength = VEC_Normalize(&seg.dir, &seg.dir);
+    VEC_Subtract((const VecFx32 *)(*(int *)(self + 0x3a0) + 0x14), &seg.origin, &seg.dir);
+    seg.nLength = VEC_Mag(&seg.dir);
+    VEC_Normalize(&seg.dir, &seg.dir);
     (*(Ov119Item **)(self + 0x38c))->seg = seg;
     (**(Ov119Item ***)(self + 0x388))->seg = seg;
     Ov107_AiState_PostTickBase(self);

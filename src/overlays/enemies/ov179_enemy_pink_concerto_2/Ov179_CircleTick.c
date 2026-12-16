@@ -8,6 +8,9 @@
  * else 5, and the slot is cleared unless the sub-state stayed idle.
  * `+ (dist - dist)` is the documented copy artifact of RandNextScaled (`add r6,r0,#0`). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 

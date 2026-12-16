@@ -8,9 +8,10 @@
  * BEFORE `state` to colour r4/r5 the way the ROM does, and the 0x24-byte matrix has to be
  * declared before the 3-word vector so the frame comes out as sp+0xc / sp+0. */
 
-#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
 
-typedef struct { int m[9]; } MtxFx33;
+
+#include "nitro/fx/fx.h"
 
 extern void Mtx33_LookAt(void *out, void *a, int b, VecFx32 *c);
 extern void Quat_FromMtx33(void *dst, void *src);

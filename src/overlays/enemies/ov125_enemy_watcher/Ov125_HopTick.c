@@ -16,7 +16,7 @@ extern int func_02020400(int a, int b);
 extern void Quat_Multiply(void *out, void *a, void *b);
 extern void Ov125_LaunchTick(void);
 
-static inline int FX_Mul(int a, int b)
+static inline int HopTick_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -43,7 +43,7 @@ void Ov125_HopTick(int *self) {
             }
         }
     }
-    QuatFromAxisAngle(m, state + 0x10, func_02020400(FX_Mul(*(int *)(self[0] + 0x2c) * 0x1e, 0x3244), state[0x13]));
+    QuatFromAxisAngle(m, state + 0x10, func_02020400(HopTick_Mul(*(int *)(self[0] + 0x2c) * 0x1e, 0x3244), state[0x13]));
     Quat_Multiply(state + 0x1a, state + 0x1a, m);
     Vec4_Normalize(state + 0x1a, state + 0x1a);
 }

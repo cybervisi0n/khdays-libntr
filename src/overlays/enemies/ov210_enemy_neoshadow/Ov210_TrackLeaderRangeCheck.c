@@ -7,6 +7,9 @@
  * 0x10 (too far); if no target, next-state 0x10. Hand off via 0203c634 (cb=0).
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -18,7 +21,7 @@ extern void SetIndexedSlot(int self, int idx, int cb);
 void Ov210_TrackLeaderRangeCheck(int *self) {
     int *state = (int *)self[1];
     VecFx32 w;
-    int v[3];
+    VecFx32 v;
     int dist;
     int target;
     int c;
@@ -34,9 +37,9 @@ void Ov210_TrackLeaderRangeCheck(int *self) {
     target = Ov107_FindNearestObject(*state, &dist);
     state[4] = target;
     if (target != 0) {
-        VEC_Subtract((void *)(target + 0x74), (void *)(*state + 0x74), v);
-        v[1] = 0;
-        dist = VEC_Mag(v);
+        VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)(*state + 0x74), (VecFx32 *)&v);
+        v.y = 0;
+        dist = VEC_Mag((const VecFx32 *)&v);
         if (dist > 0x4000) {
             *(char *)(*state + 0x1c7) = 7;
         } else {

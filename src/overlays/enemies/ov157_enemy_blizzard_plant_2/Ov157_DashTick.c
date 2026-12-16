@@ -19,6 +19,10 @@
  * stack, `const` on the sine table lets both table loads precede the direction stores, and the
  * hit packet is zeroed as a whole before its fields are filled. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/actor.h"
@@ -110,7 +114,6 @@ extern void Ov107_BuildAndSendUpdate(struct Ov156Actor *owner, u16 a, u16 id, Ve
 extern void SetIndexedSlot(int node, int slot, void *cb);
 extern struct Ov156Actor *Ov107_FindNearestObject(struct Ov156Actor *owner, int mode);
 
-extern fx16 FX_Atan2(int x, int z);
 extern char *Ov107_FindEntityHitBySphere(struct Ov156Actor *owner, VecFx32 *pos, int *shape);
 extern int Ov107_AiState_ApplyHit(char *other, int source, struct HitPacket *packet);
 extern struct CollisionResult *Collision_CastSphereEx(void *collision, VecFx32 *position, VecFx32 *direction, int radius, void *ignore);

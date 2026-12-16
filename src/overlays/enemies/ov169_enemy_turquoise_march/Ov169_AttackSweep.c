@@ -5,6 +5,9 @@
  * published to the item (mode 2), reaction 0/0x53 fires there and the bit is recorded. When
  * anything was hit reaction 0x13f mode 6 fires and 1 is returned. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

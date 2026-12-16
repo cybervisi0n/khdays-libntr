@@ -4,6 +4,9 @@
  * offset from the +0xc point, gets effect 0; sound 0/0x48 plays at the actor, +0x3c clears and the node
  * moves on to 020ccfe8. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"

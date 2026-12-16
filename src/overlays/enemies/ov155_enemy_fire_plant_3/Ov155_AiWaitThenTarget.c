@@ -4,12 +4,15 @@
  *
  * Matched byte-exact 2026-07-23, first compile. One of three byte-identical siblings. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 extern void *Ov107_FindNearestObject(void *obj, int a);
 
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(void *node, int idx, void *cb);
 extern void Ov155_AiStep_QueueAction2OnFlag0cClear(void);
 

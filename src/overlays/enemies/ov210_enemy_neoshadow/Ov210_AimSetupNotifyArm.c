@@ -8,6 +8,9 @@
  * off to the 020d1c04 state.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -24,7 +27,7 @@ extern void Ov210_ChargeTick(void);
 void Ov210_AimSetupNotifyArm(int *self) {
     int *state = (int *)self[1];
     struct h2 scratch;
-    int v[3];
+    VecFx32 v;
     void (*cb)(int, void *, int);
     int target = Ov107_FindNearestObject(*state, 0);
 
@@ -32,10 +35,12 @@ void Ov210_AimSetupNotifyArm(int *self) {
     if (target == 0) {
         *(VecFx32 *)(state + 0x11) = data_02042258;
     } else {
-        VEC_Subtract((void *)(target + 0x190), (void *)state[1], v);
-        v[1] = 0;
-        if (VEC_Normalize(v, (void *)(state + 0x11)) == 0) {
+        VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)state[1], (VecFx32 *)&v);
+        v.y = 0;
+        if (VEC_Mag((const VecFx32 *)&v) == 0) {
             *(VecFx32 *)(state + 0x11) = data_02042258;
+        } else {
+            VEC_Normalize((const VecFx32 *)&v, (VecFx32 *)(state + 0x11));
         }
     }
     scratch = data_ov210_020d46ec;

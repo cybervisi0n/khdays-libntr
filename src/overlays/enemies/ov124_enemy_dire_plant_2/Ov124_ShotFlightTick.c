@@ -10,6 +10,9 @@
  * +0x28 distance: a wall or floor contact (bits 0/1 of +0x17a) ends the flight with reaction
  * 0x115 mode 6, and past 0x14000 the end message goes out (sub-state 0, slot released). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/actor.h"
@@ -122,7 +125,7 @@ void Ov124_ShotFlightTick(int node)
     if (state->pTarget == 0) {
         n = Ov107_CollectSphereOverlaps(state->pOwner->pItem38c, &sphere, hits);
         for (i = 0; i < n; i++) {
-            VEC_Subtract(&hits[i]->base.sphere, &state->pOwner->base.sphere, &push);
+            VEC_Subtract((const VecFx32 *)&hits[i]->base.sphere, (const VecFx32 *)&state->pOwner->base.sphere, &push);
             push.y = 0;
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x800, &push, &push);

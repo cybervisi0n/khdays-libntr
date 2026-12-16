@@ -1,6 +1,9 @@
 /* Turns toward the heading at the turn rate, composes it with the surface-normal tilt and applies
  * it. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 

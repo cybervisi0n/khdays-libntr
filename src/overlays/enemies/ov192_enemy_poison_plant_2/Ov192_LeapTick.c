@@ -8,6 +8,11 @@
  * re-aimed at the target with a random +-0xc90 spread, the phase and latch reset, bit 1 of
  * +0x39 cleared and the follow-up handler (020d190c) installed. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -16,7 +21,6 @@ struct bf { unsigned b : 8; };
 
 extern int Ov192_FindTarget(int obj, int *out);
 
-extern fx16 FX_Atan2(int x, int z);
 extern void Ov192_ProbeGroundBelowNode(int *node, VecFx32 *out);
 extern long long FX_DivFx64c(int num, int denom);
 extern void Ov192_BoxSweepPush(int *node, long long t, VecFx32 *at);

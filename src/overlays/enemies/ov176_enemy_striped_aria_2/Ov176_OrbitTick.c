@@ -6,6 +6,10 @@
  * 0x3000. Past half the +0x2d8 range sub-state 4 is requested; inside it the +0x5c timer counts
  * down and then rolls sub-state 4 (1/120 or too far) or 5 (1/20). */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 

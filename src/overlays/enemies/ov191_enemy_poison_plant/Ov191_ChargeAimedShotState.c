@@ -36,6 +36,11 @@
  * test is `<= 0`.
  */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 #include "game/engine.h"
 
@@ -45,7 +50,6 @@ extern void Ov191_BoxSweepPush(int *state, long long t, int *p);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern int Ov191_FindTarget(int obj, int out);
 
-extern fx16 FX_Atan2(int x, int z);
 extern int Ov191_stTimedInterpPhases;
 
 void Ov191_ChargeAimedShotState(int *self) {
@@ -85,7 +89,7 @@ void Ov191_ChargeAimedShotState(int *self) {
     if (target == 0) {
         return;
     }
-    VEC_Subtract((void *)(target + 0x190), (void *)state[2], aim);
+    VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)state[2], (VecFx32 *)aim);
     {
         int roll = RandNextScaled(0x1923) - 0xc91;
         int a = FX_Atan2(aim[0], aim[2]);

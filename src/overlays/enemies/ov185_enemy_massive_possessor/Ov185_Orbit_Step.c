@@ -10,10 +10,6 @@ typedef struct {
 } Quaternion;
 
 typedef struct {
-    int m[9];
-} MtxFx33;
-
-typedef struct {
     u16 a;
     u16 b;
 } Pair16;
@@ -87,7 +83,6 @@ extern void Vec3TransformViaTempMtx(VecFx32 *dst, const Quaternion *q, const Vec
 extern void ScaleVec3Fx12(int scale, const VecFx32 *src, VecFx32 *dst);
 extern void Mtx33_LookAt(MtxFx33 *m, const VecFx32 *a, const VecFx32 *b, const VecFx32 *c);
 extern void Quat_FromMtx33(Quaternion *q, const MtxFx33 *m);
-extern fx16 FX_Atan2(int x, int z);
 extern void Ov107_InvokeHitCallback(int a, int b, int c, int d, const VecFx32 *e, int f);
 extern void Ov185_AiFallTick(void);
 extern VecFx32 data_020475ac;
@@ -140,6 +135,10 @@ static inline int AffiliationsDiffer(int targetAffiliation, int ownerAffiliation
  * The source is that twin with those two symbols substituted, and the local type
  * names are kept as the twin has them so the shared shape stays visible.
  */
+
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
 void Ov185_Orbit_Step(OrbitTask *self) {
     OrbitContext *ctx = self->orbitContext;
     VecFx32 offset;
@@ -155,7 +154,8 @@ void Ov185_Orbit_Step(OrbitTask *self) {
 
     VEC_Subtract(&ctx->target->worldPosition,
                  ctx->position, &toTarget);
-    dist = VEC_Normalize(&toTarget, &toTarget);
+    dist = VEC_Mag(&toTarget);
+    VEC_Normalize(&toTarget, &toTarget);
 
     if (AffiliationsDiffer(ctx->target->affiliation, ctx->owner->affiliation) ||
         *(u16 *)(ctx->target->nestedState + 0x12) == 0 ||

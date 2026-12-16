@@ -1,6 +1,9 @@
 /* AI step: posts pose 9, aims the rush at the target (or along its stored direction), sends the
  * rush update (0x11f, mode 8) and continues with the rush tick. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -34,16 +37,18 @@ void Ov140_InitRush(int *node)
 
     Ov107_PostTagUpdate((Actor *)*state, 9, 0);
     if (state[0x11] != 0) {
-        VEC_Subtract((void *)state[0x12],
-                     (void *)(state[0x11] + 0x190),
-                     state + 0xb);
+        VEC_Subtract((const VecFx32 *)state[0x12],
+                     (const VecFx32 *)(state[0x11] + 0x190),
+                     (VecFx32 *)(state + 0xb));
         state[0xc] = 0;
     } else {
         *(VecFx32 *)(state + 0xb) = *(VecFx32 *)(state + 8);
         state[0xc] = 0;
     }
-    if (VEC_Normalize(state + 0xb, state + 0xb) == 0) {
+    if (VEC_Mag((VecFx32 *)(state + 0xb)) == 0) {
         *(VecFx32 *)(state + 0xb) = data_02042258;
+    } else {
+        VEC_Normalize((VecFx32 *)(state + 0xb), (VecFx32 *)(state + 0xb));
     }
     state[0xe] = 0x800;
     *(u8 *)((char *)state + 0x54) = 0;

@@ -7,13 +7,16 @@
  * hand off to the 020d1be0 state.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 
 extern int  Ov209_PickBestFacingNode(int obj, int flag);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 
-extern fx16  FX_Atan2(int x, int z);
 extern void Ov209_AiChooseAttack(void);
 
 void Ov209_FaceTargetFireReadyC(int *self) {
@@ -29,8 +32,8 @@ void Ov209_FaceTargetFireReadyC(int *self) {
         SetIndexedSlot((int)self, *(signed char *)((int)self + 0x20), 0);
         return;
     }
-    VEC_Subtract((void *)(target + 0x190), (void *)state[2], v);
-    VEC_Normalize(v, v);
+    VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)state[2], (VecFx32 *)v);
+    VEC_Normalize((const VecFx32 *)v, (VecFx32 *)v);
     state[0xd] = FX_Atan2(v[0], v[2]);
     if (*(unsigned char *)(state[1] + 0xad) != 0) {
         return;

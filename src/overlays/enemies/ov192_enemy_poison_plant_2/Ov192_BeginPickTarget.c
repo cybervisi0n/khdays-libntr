@@ -7,6 +7,10 @@
  * The candidate array is a block-scoped `int found[4] = {0, 0, 0, 0}` opened after the notify
  * call: the initialiser is what zeroes it through one base register, at that position. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -16,7 +20,6 @@ extern int *List_First(void *list);
 extern int *List_Next(void *list);
 extern int RandNextScaled(int bound);
 
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int node, int slot, void *cb);
 extern Pair data_ov192_020d4b90;
 extern void Ov192_FireShockwave(void);

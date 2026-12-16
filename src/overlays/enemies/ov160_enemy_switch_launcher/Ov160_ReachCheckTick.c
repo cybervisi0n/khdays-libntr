@@ -2,6 +2,9 @@
  * distance; with one, the gap is that distance's root less both +0x80 radii (else the gap is
  * "infinite"). While the +0x44 delay is positive and the gap is at least half the owner's
  * +0x2d8 reach nothing happens; otherwise sub-state 4 is queued and the state ends. */
+
+#include "nitro/fx/fx_cp.h"
+
 extern int Ov107_FindNearestObject(int owner, int *outDist);
 
 extern void SetIndexedSlot(int *node, int slot, void *cb);

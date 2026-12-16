@@ -6,9 +6,11 @@
  * floored at 0) is measured. Once the gap exceeds 0x4000 or the timer passes 0x3000, pose 0x14
  * plays and the node moves to 020ce5d0. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 
-struct v3 { int x, y, z; };
 extern int  Ov107_FindNearestObject(int obj, int flag);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern void Mtx33_LookAt(void *out, int a, int b, void *c);
@@ -16,8 +18,8 @@ extern void Quat_FromMtx33(void *quat, void *mtx);
 
 
 extern void ScaleVec3Fx12(int s, void *v, void *d);
-extern int  data_02042264;
-extern struct v3 data_02042258;
+extern VecFx32 data_02042264;
+extern VecFx32 data_02042258;
 extern void Ov213_ApproachDecisionTick(void);
 
 void Ov213_BackOffTick(int *self) {
@@ -25,7 +27,7 @@ void Ov213_BackOffTick(int *self) {
     int target;
     int *state = (int *)self[1];
     int mtx[9];
-    struct v3 v;
+    VecFx32 v;
     int dist;
 
     state[7] += *(int *)(self[0] + 0x2c);
@@ -40,7 +42,8 @@ void Ov213_BackOffTick(int *self) {
     Mtx33_LookAt(mtx, target + 0x74, actor + 0x74, &data_02042264);
     Quat_FromMtx33((void *)(state + 0xe), mtx);
     VEC_Subtract((void *)(actor + 0x74), (void *)(target + 0x74), &v);
-    dist = VEC_Normalize(&v, &v);
+    dist = VEC_Mag((const VecFx32 *)&v);
+    VEC_Normalize((const VecFx32 *)&v, (VecFx32 *)&v);
     if (dist == 0) {
         v = data_02042258;
     }
@@ -51,7 +54,7 @@ void Ov213_BackOffTick(int *self) {
     dist -= *(int *)(target + 0x80) + *(int *)(actor + 0x80);
     if (dist < 0) dist = 0;
     ScaleVec3Fx12(0x800, &v, state + 0x14);
-    *(struct v3 *)(state + 3) = *(struct v3 *)(state + 0x14);
+    *(VecFx32 *)(state + 3) = *(VecFx32 *)(state + 0x14);
     if (dist <= 0x4000) {
         if (state[7] < 0x3000) return;
     }

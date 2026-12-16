@@ -1,4 +1,7 @@
 /* Ov171_HoverBobTick: hover-bob tick of the ov171 enemy (x2), variant of the matched ov175 sibling (0x180 pull, height 0x15d9, bob by sin/2, ends below 0x4000). */
+
+#include "nitro/fx/fx_trig.h"
+
 /* Hover-bob tick of the ov171 enemy (and its byte-identical twins), the Ov178_HoverBobTick shape:
  * acquires a target (+0xc; none requests sub-state 2), steps 0x300 along the direction from
  * 020cca08 into +0x20 and zeroes the +0x24 climb; the +0x50 bob phase advances by 30 x dt and

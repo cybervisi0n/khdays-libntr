@@ -9,6 +9,10 @@
  * position with mode 1, fires reaction 0x13e mode 7 and ends; else the +0x28 travel accumulates
  * the velocity's length and ends the dash (mode 1, no reaction) once it passes 0x20000. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -26,7 +30,6 @@ extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern int Ov107_FindNearestObject(int actor, int mode);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern const short data_0203d210[];
 
@@ -51,7 +54,7 @@ void Ov168_DashTick(int *node)
     i = 0;
     if (n > 0) {
         do {
-            VEC_Subtract((char *)hits[i] + 0x74, (void *)(actor + 0x74), &push);
+            VEC_Subtract((const VecFx32 *)((char *)hits[i] + 0x74), (const VecFx32 *)(actor + 0x74), (VecFx32 *)&push);
             push.y = 0;
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x800, &push, &push);

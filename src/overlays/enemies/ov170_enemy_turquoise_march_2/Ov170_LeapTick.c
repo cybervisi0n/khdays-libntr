@@ -10,6 +10,12 @@
  * a blocked sphere cast (0x300) or an item with any of bits 1/3 set at +0x1c4 publishes mode 1
  * (the reaction only when those bits are clear) and ends with sub-state 0. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+#include "twl/code16.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -31,7 +37,7 @@ extern struct CastHit *Collision_CastSphereEx(void *world, void *from, void *ste
 extern const short data_0203d210[];
 extern void Ov170_SweepStep(int *node);
 
-static inline int FX_Mul(int a, int b)
+static inline int LeapTick_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -62,21 +68,21 @@ void Ov170_LeapTick(int *node)
         if (time != 0) {
             /* guard written positively: the other way round the scheduler fills the umull slot
              * with the rounding add (adds before mla) */
-            idx = (unsigned short)((0x28BE60DB9391LL * FX_Mul(FX_Div(state[0xc], time), 0x3244) + 0x80000000000LL) >> 44);   /* FX_RAD_TO_IDX */
+            idx = (unsigned short)((0x28BE60DB9391LL * LeapTick_Mul(FX_Div(state[0xc], time), 0x3244) + 0x80000000000LL) >> 44);   /* FX_RAD_TO_IDX */
             sine = data_0203d210[(idx >> 4) << 1];                                                                     /* FX_SinIdx */
         } else {
             sine = 0;
         }
-        state[4] = state[0x10] + FX_Mul(state[0xf] + 0x1800, sine - state[0xe]);
+        state[4] = state[0x10] + LeapTick_Mul(state[0xf] + 0x1800, sine - state[0xe]);
         state[0xe] = sine;
         state[0xc] = *(int *)(*node + 0x2c) * 0x1e + state[0xc];
     }
-    VEC_Subtract((void *)state[2], (void *)(state + 9), &step);
+    VEC_Subtract((const VecFx32 *)state[2], (const VecFx32 *)(state + 9), &step);
     *(VecFx32 *)(state + 9) = *(VecFx32 *)state[2];
     hit = Collision_CastRay(*(void **)(scene + 0x7c), (void *)state[2], &step);
     if (hit != 0) {
         ScaleVec3Fixed27(hit->nFraction, &step, &step);
-        VEC_Add(&step, (void *)state[2], &at);
+        VEC_Add(&step, (const VecFx32 *)state[2], &at);
         Ov107_MoveNodeAndRelayout((Actor *)(*state), &at);
         func_ov107_020c0b90(*(void **)(*state + 0x38c), 7, *(VecFx32 *)state[2], 0);
         Ov107_BuildAndSendUpdate(*state, 0x13f, 7, (void *)state[2]);

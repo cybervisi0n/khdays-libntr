@@ -5,6 +5,9 @@
  * a landed hit spawns effect 2 at the sphere, records the kind bit and fires reaction 0 mode 0x50
  * at the point. Once the owner's +0xad busy byte is clear, sub-state 8 is requested. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct { VecFx32 c; int r; } Sphere;
@@ -39,9 +42,10 @@ void Ov119_SwipeHitWindow(int *node)
             if ((*(unsigned char *)((char *)state + 0x70) & (1 << *(unsigned short *)(hits[i] + 2))) != 0) {
                 continue;
             }
-            VEC_Subtract((void *)(hits[i] + 0x74), (void *)state[0x13], &dir);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)state[0x13], &dir);
+            VEC_Normalize(&dir, &dir);
             dir.y = 0;
-            if (VEC_Normalize(&dir, &dir) == 0) {
+            if (VEC_Mag(&dir) == 0) {
                 dir = data_02042258;
             }
             ScaleVec3Fx12(0x1000, &dir, &dir);

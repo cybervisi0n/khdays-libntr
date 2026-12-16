@@ -12,6 +12,9 @@
  * reaction 0x140 mode 7 and ends; else the +0x48 travel accumulates the step length and ends the
  * dash past 0x15000. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -56,7 +59,7 @@ void Ov171_CarryDashTick(int *node)
     actor = *state;
     target = Ov107_FindNearestObject(actor, 0);
     if (target != 0) {
-        VEC_Subtract((void *)(target + 0x190), (void *)state[2], &step);
+        VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)state[2], &step);
         VEC_Normalize(&step, &step);
         Quat_FromTwoVectors(&turn, &data_02042258, &step);
         Quat_Slerp((struct Quat *)(state + 8), *(int *)(*node + 0x2c) * 300 / 100, (struct Quat *)(state + 8), &turn);
@@ -69,7 +72,7 @@ void Ov171_CarryDashTick(int *node)
     i = 0;
     if (n > 0) {
         do {
-            VEC_Subtract((char *)hits[i] + 0x74, (void *)(actor + 0x74), &push);
+            VEC_Subtract((const VecFx32 *)((char *)hits[i] + 0x74), (const VecFx32 *)(actor + 0x74), (VecFx32 *)&push);
             push.y = 0;
             VEC_Normalize(&push, &push);
             if (Ov107_InvokeHitCallback(hits[i], *state, *(void **)(*state + 0x38c), 0, &push, 0x200) != 0) {
@@ -92,7 +95,7 @@ void Ov171_CarryDashTick(int *node)
             i++;
         } while (i < n);
     }
-    VEC_Subtract((void *)state[2], state + 0xf, &step);
+    VEC_Subtract((const VecFx32 *)state[2], (const VecFx32 *)(state + 0xf), &step);
     actor = *state;
     wall = hit = 1;
     if (((struct Flags17a *)(actor + 0x17a))->b0 == 0 && ((struct Flags17a *)(actor + 0x17a))->b1 == 0) {

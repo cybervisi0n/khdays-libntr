@@ -1,11 +1,14 @@
 /* AI step: steers toward the target's centre and advances the timer by the owner's frame step; when
  * it passes 0x1188 fires the three-way spread and installs the wait-for-animation step. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 
 
-extern fx16 FX_Atan2(int a, int b);
 extern void Ov148_FireThreeWaySpread(int *s, int b, int c);
 extern void SetIndexedSlot(int *self, int idx, void *cb);
 extern void Ov148_AiStep_QueueAction2OnAnimEnd(void);
@@ -21,7 +24,7 @@ void Ov148_SteerTrailThenAdvance(int *self) {
     if (p != 0) {
         v = *(VecFx32 *)(p + 0x74);
         v.y += *(int *)(*(int *)(*s + 0x398) + 0x80);
-        VEC_Subtract(&v, *s + 0x3d8, &v);
+        VEC_Subtract(&v, (const VecFx32 *)(*s + 0x3d8), &v);
         VEC_Normalize(&v, &v);
         s[0xe] = FX_Atan2(v.x, v.z);
     }

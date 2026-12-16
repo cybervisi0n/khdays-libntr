@@ -1,8 +1,10 @@
 /* Quad-tree query: walks the node's object list and then its four child quadrants, collecting up to
  * four objects whose bounding sphere overlaps the given sphere. */
 
-struct v3 { int x, y, z; };
-struct nodeinfo { struct v3 pos; int radius; };
+#include "nitro/fx/fx_vec.h"
+
+
+struct nodeinfo { VecFx32 pos; int radius; };
 struct pair { int x, y; };
 struct tbl8 { struct pair p[4]; };
 
@@ -17,7 +19,7 @@ void Ov209_collectObjectsInSphereRec(int *param_1, int param_2, int param_3, int
     int scale2, half;
     int newcenter[2];
     struct nodeinfo ni;
-    int diff[3];
+    VecFx32 diff;
     struct tbl8 dir;
     struct tbl8 outer;
 
@@ -28,10 +30,11 @@ void Ov209_collectObjectsInSphereRec(int *param_1, int param_2, int param_3, int
             if (obj != 0 && *(int *)(obj + 0x158) != 0 &&
                 (*(unsigned short *)(node + 0x22) & 0xff) == 0) {
                 int dist;
-                ni.pos = *(struct v3 *)(node + 0x2c);
+                ni.pos = *(VecFx32 *)(node + 0x2c);
                 ni.radius = *(int *)(node + 0x38);
-                VEC_Subtract(&ni.pos, param_5, diff);
-                dist = VEC_Normalize(diff, diff);
+                VEC_Subtract((const VecFx32 *)&ni.pos, (const VecFx32 *)param_5, (VecFx32 *)&diff);
+                dist = VEC_Mag((const VecFx32 *)&diff);
+                VEC_Normalize((const VecFx32 *)&diff, (VecFx32 *)&diff);
                 if (dist < param_5[3] + ni.radius) {
                     ((int *)param_8)[*param_7] = node;
                     *param_7 += 1;

@@ -1,8 +1,10 @@
 /* Play the anim (ov107 mode 8), compute a value from +0x5c/+0x64 (via FX_Atan2) offset by
  * 0x3244, store it to +0x18/+0x14 and register the handler. */
 
+#include "nitro/fx/fx_trig.h"
+
+
 extern void Ov107_PostTagUpdate();
-extern short FX_Atan2();
 extern void SetIndexedSlot();
 extern void Ov114_AiBrakeUntilGrounded();
 

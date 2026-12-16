@@ -3,13 +3,16 @@
  * effect stops. With a target (+0x54) both headings turn to it; +0x48 clears and the node moves on to
  * 020cdd74. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 extern int Ov146_Rider_LaunchIfReady(int partner, VecFx32 at);
 extern int Ov146_Mount_SetStateIfReady(int param_1, int param_2);
 
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov146_HopTick(void);
 

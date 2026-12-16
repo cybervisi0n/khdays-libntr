@@ -8,6 +8,9 @@
  *    the other way round.
  * tmp[9], not tmp[8], is what makes the frame 0x2c. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 struct quat { int x, y, z, w; };
@@ -43,8 +46,8 @@ void Ov179_TrackTargetUntilCharge(int self) {
     if (t < 0x219a) {
         return;
     }
-    VEC_Subtract(target + 0x74, obj[2], (int)obj + 0x38);
-    VEC_Normalize((int)obj + 0x38, (int)obj + 0x38);
+    VEC_Subtract((VecFx32 *)(target + 0x74), (VecFx32 *)obj[2], (VecFx32 *)((int)obj + 0x38));
+    VEC_Normalize((const VecFx32 *)((int)obj + 0x38), (VecFx32 *)((int)obj + 0x38));
     ScaleVec3Fx12(0x300, (int)obj + 0x38, (int)obj + 0x38);
     func_ov107_020c0b90(*obj, 8, data_02041dc8, 1);
     *(signed char *)((int)obj + 0x86) = 0;

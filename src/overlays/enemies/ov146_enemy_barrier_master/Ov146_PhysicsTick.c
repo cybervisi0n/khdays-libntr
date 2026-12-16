@@ -2,6 +2,9 @@
  * mirrored to the actor's +0xf0 and then damped for the frame in 0x88-sized slices, by 0.08 per slice
  * on the ground (+0x17a bit 0) and 0.02 in the air. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

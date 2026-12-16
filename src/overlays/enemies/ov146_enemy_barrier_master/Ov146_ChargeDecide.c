@@ -4,6 +4,9 @@
  * partner is grabbed (020ce2b4), effect 4 plays at the actor, sound 0x125/4 at its +0xc point and the
  * node moves on to 020cdaa4. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -35,7 +38,8 @@ void Ov146_ChargeDecide(int *node)
         if (e != (char *)*state && e != (char *)state[2] && (((flags16 *)(e + 0x60))->lo & 1) &&
             !(*(u16 *)(e + 0x1ac) & 6)) {
             VEC_Subtract((VecFx32 *)(*state + 0x74), (VecFx32 *)(e + 0x74), &d);
-            if (VEC_Normalize(&d, &d) <= 0x30000) {
+            if (VEC_Mag(&d) <= 0x30000) {
+                VEC_Normalize(&d, &d);
                 found = 1;
                 break;
             }

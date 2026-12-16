@@ -18,6 +18,9 @@
  *    callee-saved registers come out swapped.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 

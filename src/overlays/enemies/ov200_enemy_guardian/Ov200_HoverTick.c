@@ -4,9 +4,10 @@
  * Then the target is re-acquired (020cab14) into +8; with one, the gap between the two +0x74
  * positions (from the +0x4c point) less both radii decides whether to stay or, within the
  * owner's reach (+0x2d8), queue pose 4. */
-struct v3 { int x, y, z; };
 
-static inline int FX_Mul(int a, int b) {
+#include "nitro/fx/fx_vec.h"
+
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 static inline unsigned short FX_RadToIdx(int rad) {
@@ -22,7 +23,7 @@ extern short data_0203d210[];
 void Ov200_HoverTick(int *self) {
     int owner;
     int *state = (int *)self[1];
-    struct v3 dir;
+    VecFx32 dir;
     int target;
     int actor;
     int d;
@@ -32,7 +33,7 @@ void Ov200_HoverTick(int *self) {
     state[0x17] += *(int *)(self[0] + 0x2c) * 30;
     if (state[0x17] >= 0x78000) state[0x17] = 0;
     {
-        unsigned short idx = FX_RadToIdx(FX_Mul(state[0x17], 0x6488) / 120);
+        unsigned short idx = FX_RadToIdx(Local_FX_Mul(state[0x17], 0x6488) / 120);
         int h = data_0203d210[(idx >> 4) << 1] / 2 + 0x2000;
         if (*(int *)(owner + 0x13c) != zero - 0x80000001) {
             state[4] += (h - *(int *)(owner + 0x13c)) / 10;
@@ -42,10 +43,11 @@ void Ov200_HoverTick(int *self) {
     if (state[2] == 0) {
         return;
     }
-    VEC_Subtract((void *)(state[2] + 0x74), (void *)state[0x13], &dir);
+    VEC_Subtract((const VecFx32 *)(state[2] + 0x74), (const VecFx32 *)state[0x13], (VecFx32 *)&dir);
     target = state[2];
     actor = *state;
-    d = VEC_Normalize(&dir, &dir) - *(int *)(target + 0x80) - *(int *)(actor + 0x80);
+    d = VEC_Mag(&dir) - *(int *)(target + 0x80) - *(int *)(actor + 0x80);
+    VEC_Normalize(&dir, &dir);
     if (d > *(int *)(*state + 0x2d8)) {
         return;
     }

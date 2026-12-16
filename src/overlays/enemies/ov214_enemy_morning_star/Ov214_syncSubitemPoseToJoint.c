@@ -13,6 +13,10 @@
  * which is why it sits outside the guard.
  */
 
+#include "nitro/fx/fx_vec.h"
+#include "nnsys/g3d/util.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 

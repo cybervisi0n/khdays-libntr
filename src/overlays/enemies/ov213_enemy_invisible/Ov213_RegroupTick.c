@@ -7,9 +7,11 @@
  *
  * Coordinates are held in a one-value wrapper type (Fx32): copying a wrapped value is a struct
  * copy, which mwcc keeps, and that is the ROM's unread stack copy of the position. */
+
+#include "nitro/fx/fx_vec.h"
+
 typedef struct { int value; } Fx32;
 typedef struct { Fx32 x, y, z; } FxVec;
-struct v3 { int x, y, z; };
 struct Msg { unsigned short h[7]; };
 struct Flags394 { int b0 : 1; int b1 : 1; int b2 : 1; };
 extern struct Msg data_ov213_020d2eba;
@@ -23,7 +25,7 @@ extern void Ov213_PairUpWaitTick(void);
 void Ov213_RegroupTick(int *node) {
     int *state = (int *)node[1];
     struct Msg m;
-    struct v3 dir;
+    VecFx32 dir;
     FxVec v;
     FxVec *pos;
     void (*cb)(int, struct Msg *, int);
@@ -61,7 +63,8 @@ void Ov213_RegroupTick(int *node) {
     target = state[9] = Ov107_FindNearestObject(*state, 0);
     if (target == 0) return;
     VEC_Subtract((void *)(target + 0x74), (void *)state[1], &dir);
-    dist = VEC_Normalize(&dir, &dir);
+    dist = VEC_Mag((const VecFx32 *)&dir);
+    VEC_Normalize((const VecFx32 *)&dir, (VecFx32 *)&dir);
     if (dist > 0x4000) dist = 0x4000;
     ScaleVec3Fx12(dist, &dir, state + 3);
 }

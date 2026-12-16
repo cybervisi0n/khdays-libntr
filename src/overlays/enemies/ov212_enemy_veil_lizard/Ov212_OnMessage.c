@@ -9,6 +9,9 @@
  * effect 0x15 on the +0x54c pose (looping in slot 2), slot 5 effect 5 there, slots 6/9 effect 5 on
  * the +0x520 pose. The base hook always runs. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"

@@ -5,6 +5,9 @@
  * 0x53 at the anchor and marks its bit. The state ends once the +0xc sub-object goes idle
  * (+0xad). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"

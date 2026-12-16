@@ -1,4 +1,8 @@
 /* Ov172_HoverApproachTick: hover-approach tick of the ov171 enemy (x2), variant of the matched ov175 sibling (0x200 then x0x1a00 speed, height 0x20c5, leaves beyond 0x6000). */
+
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
 /* Hover-approach tick of the ov171 enemy (and its byte-identical twins): acquires a target (+0xc; none
  * requests sub-state 2); the flattened, normalised offset from the target's +0x74 to the +8
  * position gives the surface distance (length minus both +0x80 radii) and the heading, which
@@ -15,7 +19,6 @@ extern int Ov107_FindNearestObject(int actor, int mode);
 extern void SetIndexedSlot(int node, int slot, void *cb);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern int Ov172_IsChildInactive(int node);
 extern int data_02042264;
@@ -40,7 +43,8 @@ void Ov172_HoverApproachTick(int node)
     dir.y = 0;
     obj = *state;
     target = state[3];
-    dist = VEC_Normalize(&dir, &dir) - *(int *)(target + 0x80) - *(int *)(obj + 0x80);
+    dist = VEC_Mag(&dir) - *(int *)(target + 0x80) - *(int *)(obj + 0x80);
+    VEC_Normalize(&dir, &dir);
     QuatFromAxisAngle(state + 0x1d, &data_02042264, FX_Atan2(dir.x, dir.z));
     ScaleVec3Fx12(0x200, &dir, (VecFx32 *)(state + 8));
     ScaleVec3Fx12(0x1a00, (VecFx32 *)(state + 8), (VecFx32 *)(state + 8));

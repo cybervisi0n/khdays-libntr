@@ -97,6 +97,9 @@ extern void func_ov107_020c0b90(Actor *owner, int mode, VecFx32 v,
  * flag, the sweep's own owner and the scene rotate by one.  The declaration
  * order then settles which of those three gets which register.
  */
+
+#include "nitro/fx/fx_vec.h"
+
 void Ov187_Sweep_Step(struct Ov185ActionNode *node)
 {
     int nAngle;
@@ -131,8 +134,9 @@ void Ov187_Sweep_Step(struct Ov185ActionNode *node)
             while (target != 0) {
                 if (target->flags40.bSolid
                     && (((struct Hw60 *)&target->hw60)->lo & 1) != 0) {
-                    VEC_Subtract(&target->vPos74, &owner->sphere.center, &vDelta);
-                    nDist = VEC_Normalize(&vDelta, &vDelta);
+                    VEC_Subtract((const VecFx32 *)&target->vPos74, (const VecFx32 *)&owner->sphere.center, (VecFx32 *)&vDelta);
+                    nDist = VEC_Mag(&vDelta);
+                    VEC_Normalize(&vDelta, &vDelta);
                     if (nDist - (owner->sphere.radius + target->nRadius80) <= 0xc00) {
                         Ov107_InvokeHitCallback(target, state->pOwner, state->pOwner, 0,
                                             &data_02041dc8, 0x10);

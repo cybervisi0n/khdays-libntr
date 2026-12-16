@@ -8,16 +8,17 @@
  * BEFORE `state` to colour r4/r5 the way the ROM does, and the 0x24-byte matrix has to be
  * declared before the 3-word vector so the frame comes out as sp+0xc / sp+0. */
 
-#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
 
-typedef struct { int m[9]; } MtxFx33;
+
+#include "nitro/fx/fx.h"
 
 extern void Mtx33_LookAt(void *out, void *a, int b, VecFx32 *c);
 extern void Quat_FromMtx33(void *dst, void *src);
 
 
 extern void SetIndexedSlot(void *node, int idx, void *cb);
-extern VecFx32 data_02042264;
+extern const VecFx32 data_02042264;
 
 void Ov116_SteerCircleAttack(int *node) {
     int *sub;
@@ -37,8 +38,8 @@ void Ov116_SteerCircleAttack(int *node) {
     }
     Mtx33_LookAt(&m, (void *)((int)sub + 0x74), state[2], &data_02042264);
     Quat_FromMtx33(state + 0x1d, &m);
-    VEC_Subtract((void *)((int)sub + 0x74), (void *)(*(int *)(state[0] + 0x390) + 0x14), &d);
-    VEC_Normalize(&d, &d);
+    VEC_Subtract((const VecFx32 *)((int)sub + 0x74), (const VecFx32 *)(*(int *)(state[0] + 0x390) + 0x14), (VecFx32 *)&d);
+    VEC_Normalize((const VecFx32 *)&d, (VecFx32 *)&d);
     state[0x12] = state[0x12] + *(int *)(node[0] + 0x2c);
     if (*(unsigned char *)(state[1] + 0xad) != 0) {
         return;

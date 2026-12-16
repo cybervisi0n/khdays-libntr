@@ -1,6 +1,9 @@
 /* Initialises the enemy actor: installs its handlers, camera and flags, creates its models and
  * attach slots, and requests its resources. */
 
+#include "nnsys/g3d/model.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -94,8 +97,6 @@ extern void Ov117_PlayAnimPair(struct Obj *self);
 
 extern void *Ov107_PackTextureHandle(struct Obj *self, int index);
 extern struct CreatedItem *CreateSubitemInstance0xB4(void *item);
-extern void NNS_G3dMdlSetMdlPolygonID(void *config, unsigned int index,
-                          unsigned int variant);
 extern void Ov107_Actor_SetAttachSlot(struct Obj *, int, unsigned int, struct Vec4 *);
 extern int Ov107_CloneResourceTransform(void *camera);
 

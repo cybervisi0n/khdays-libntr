@@ -7,6 +7,9 @@
  * accumulates the speed; past 16.0 animation 6 plays and the tick hands over to the retreat tick
  * Ov213_RetreatTick. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -52,7 +55,7 @@ void Ov213_LungeTick(int *node)
     Vec3TransformViaTempMtx(&dir, state + 0xe, &data_02042258);
     VEC_Normalize(&dir, &dir);
     ScaleVec3Fx12(state[0x17], &dir, state + 3);
-    VEC_Add((void *)(*(int *)(*state + 0x3ec) + 0x14), state + 3, &sphere.center);
+    VEC_Add((const VecFx32 *)(*(int *)(*state + 0x3ec) + 0x14), (const VecFx32 *)(state + 3), (VecFx32 *)&sphere.center);
     sphere.nRadius = 0x2000;
     n = Ov107_CollectSphereOverlaps(*state, &sphere, hits);
     for (i = 0; i < n; i++) {

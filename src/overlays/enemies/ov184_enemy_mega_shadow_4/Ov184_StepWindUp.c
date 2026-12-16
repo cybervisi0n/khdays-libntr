@@ -16,6 +16,7 @@
  * the ROM did.
  */
 
+
 #include "game/engine.h"
 
 extern void ScaleVec3Fx12(int t, const int *src, int *dst);
@@ -23,7 +24,7 @@ extern void Ov184_SwingSweep(int *ctx, int kind);
 extern void SetIndexedSlot(int *self, int action, void *cb);
 extern const short data_0203d210[];
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -38,7 +39,7 @@ void Ov184_StepWindUp(int *self) {
     ctx[0x17] = data_0203d210[idx * 2 + 1];
     ScaleVec3Fx12(ctx[0x1c], &ctx[0x15], &ctx[0x15]);
 
-    ctx[0x1c] = ctx[0x1c] - FX_Mul(*(int *)(self[0] + 0x2c) * 0x1e, 0x10);
+    ctx[0x1c] = ctx[0x1c] - Local_FX_Mul(*(int *)(self[0] + 0x2c) * 0x1e, 0x10);
 
     ctx[7] = ctx[7] + *(int *)(self[0] + 0x2c);
     if (ctx[7] >= 0x1000 && *(unsigned char *)((char *)ctx + 0x50) == 0) {

@@ -107,6 +107,9 @@ extern int Ov107_CloneResourceTransform(void *camera);
  * twice.  Written as an argument instead, the compiler treats it as call setup,
  * delays it, and the whole surrounding window comes out permuted.
  */
+
+#include "nnsys/g3d/model.h"
+
 void Ov185_Actor_Construct_2(struct Obj *self)
 {
     struct OutgoingFrame frame;

@@ -4,6 +4,9 @@
  * phase * 0x6488 / 40, halved and scaled by 0x200. When the +4 sub-item's +0xad byte is clear
  * animation 8 plays (looping) and the state advances to Ov174_FlightStep3. */
 
+#include "nitro/fx/fx_trig.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 

@@ -1,6 +1,10 @@
 /* Waits for the action-0x48 windup timer, faces the current target when present, clears actor
  * flags60 high-byte mask 0x82, starts reaction 0x12f mode 6 and advances the action node. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/ai_task.h"
@@ -38,7 +42,6 @@ struct ActorFlags60 {
 
 extern struct Actor *Ov107_FindNearestObject(struct Actor *actor, int mode);
 
-extern fx16 FX_Atan2(int x, int z);
 extern void Ov107_PostTagUpdate(struct Actor *actor, int arg1, int arg2);
 extern void Ov107_BuildAndSendUpdate(struct Actor *actor, int reactionId,
                                 int reactionMode, int context);

@@ -8,6 +8,11 @@
  * bit 0 of the high byte, the +0x388 item's +8 low byte sets bit 0, the +0x24 origin copies the
  * +8 position and the tick hands off to the leap state. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+#include "twl/code16.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -26,7 +31,7 @@ extern void Ov107_BuildAndSendUpdate(int actor, int a, int id, void *at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov169_LeapTick(int *node);
 
-static inline int FX_Mul(int a, int b)
+static inline int BeginLeap_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -46,14 +51,15 @@ void Ov169_BeginLeap(int *node)
         state[0xe] = 0;
         state[0xc] = 0;
         VEC_Subtract((void *)(target + 0x74), (void *)state[2], &dir);
-        state[0xd] = VEC_Normalize(&dir, &dir) / 0x666;
+        state[0xd] = VEC_Mag(&dir) / 0x666;
+        VEC_Normalize(&dir, &dir);
         ScaleVec3Fx12(0x666, &dir, (void *)(state + 3));
         state[0x10] = state[4];
         state[0xf] = 0;
         i = 0;
         step = 0;
         for (; i < state[0xd] / 2; i++) {
-            step += FX_Mul(FX_Inv(*(int *)(Ov107_GetActorManager() + 0x40)), -0x100);
+            step += BeginLeap_Mul(FX_Inv(*(int *)(Ov107_GetActorManager() + 0x40)), -0x100);
             state[0xf] -= step;
         }
         state[0xd] <<= 12;

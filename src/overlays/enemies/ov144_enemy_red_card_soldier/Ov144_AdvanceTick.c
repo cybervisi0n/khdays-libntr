@@ -7,13 +7,16 @@
  * requests sub-state 6; otherwise, within range, the next +0x39c path node (modulo the +0x3b8
  * count) becomes the point while its +0xc charge stays at or below 0x100, else sub-state 2. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern int Ov144_LureToPiece(int *state, int flag);
 extern int Ov107_ActionResource_GetOffsetAndScale(void *item, int mode);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
@@ -44,9 +47,10 @@ void Ov144_AdvanceTick(int *node)
     facing.x = data_0203d210[idx * 2];
     facing.y = 0;
     facing.z = data_0203d210[idx * 2 + 1];
-    VEC_Subtract(state + 3, (void *)state[2], &dir);
+    VEC_Subtract((const VecFx32 *)(state + 3), (const VecFx32 *)state[2], &dir);
     dir.y = 0;
-    len = VEC_Normalize(&dir, &dir);
+    len = VEC_Mag(&dir);
+    VEC_Normalize(&dir, &dir);
     if (len == 0) {
         dir = facing;
     }

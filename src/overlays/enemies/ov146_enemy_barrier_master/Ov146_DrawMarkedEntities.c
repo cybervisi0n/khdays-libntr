@@ -3,6 +3,9 @@
  * the model's +0x78 animation takes frame n % 28 + 3, and the model is scaled to twice the entity's
  * radius and placed on its +0x74 point before the draw (0203bc78). */
 
+#include "nnsys/g3d/model.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -33,7 +36,7 @@ void Ov146_DrawMarkedEntities(char *model, int arg)
     e = it == 0 ? 0 : (char *)*it;
     while (e != 0) {
         if (*(u8 *)(e + 0x1c4) & 0x10) {
-            NNS_G3dMdlSetMdlPolygonID(*(int *)(*(int *)(*(int *)(owner + 0x384) + 0x88) + 0x78), 0, n % 28 + 3);
+            NNS_G3dMdlSetMdlPolygonID((NNSG3dResMdl *)(*(int *)(*(int *)(*(int *)(owner + 0x384) + 0x88) + 0x78)), 0, n % 28 + 3);
             Srt_SetScaleUniform(model + 0x30, *(int *)(e + 0x80) * 2);
             Srt_SetTranslation(model + 0x30, (VecFx32 *)(e + 0x74));
             Obj_RenderModel(model, arg);

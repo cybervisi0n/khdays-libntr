@@ -7,6 +7,9 @@
  * hook, where reaction 0x116 mode 0xc fires. Once the +0xc idle byte clears sub-state 0xa is
  * requested and the state ends. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -80,12 +83,12 @@ static inline void SweepFoot(struct Ov206State *state, int nFoot, PosMsg tmpl, i
     i = 0;
     if (n > 0) {
         do {
-            VEC_Subtract((void *)(hits[i] + 0x74), (char *)*(int *)(state->pOwner + nFoot) + 4, &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)((char *)*(int *)(state->pOwner + nFoot) + 4), (VecFx32 *)&push);
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x1000, &push, &push);
             if (Ov107_InvokeHitCallback(hits[i], state->pOwner, state->pOwner, 3, &push, 0) != 0) {
                 msg = tmpl;
-                VEC_Add((void *)(hits[i] + 0x74), (char *)*(int *)(state->pOwner + nFoot) + 4, &at);
+                VEC_Add((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)((char *)*(int *)(state->pOwner + nFoot) + 4), (VecFx32 *)&at);
                 ScaleVec3Fx12(0x800, &at, &at);
                 SendPos(state, &msg, &at);
                 Ov107_BuildAndSendUpdate(state->pOwner, 0x116, 0xc, &at);

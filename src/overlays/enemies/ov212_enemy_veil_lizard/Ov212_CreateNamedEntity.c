@@ -1,6 +1,9 @@
 /* Construct a named object: allocate 0x65c bytes, open the resource pack Ms/<id>.p of Veil Lizard
  * (its handle goes to +0x1a4), install the 020cc628 callback (+0x18c) and init. Return it. */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "game/enemy_common.h"
 #include "game/enemy_id.h"
 

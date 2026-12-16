@@ -5,6 +5,9 @@
  * reaction 0x154 mode 9 fires there and the kind bit is set. Once the +0x50 idle byte clears
  * sub-state 2 is requested and the state ends. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

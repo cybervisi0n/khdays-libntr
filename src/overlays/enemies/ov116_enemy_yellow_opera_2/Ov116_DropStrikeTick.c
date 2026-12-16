@@ -9,6 +9,9 @@
  * message with the point raised by 0x1000, reaction 0x114 mode 6, and the task is released.
  * Otherwise the task is released once the actor's +0xad flag is clear. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -68,7 +71,7 @@ typedef struct { int value; } Fx32;
     (dst).mid = (u32)(scratch).value >> 8;                                         \
     (dst).lo = (scratch).value
 
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z)
+static inline void Local_VEC_Set(VecFx32 *vec, int x, int y, int z)
 {
     int *components = (int *)vec;
     components[0] = x;
@@ -104,7 +107,7 @@ void Ov116_DropStrikeTick(int *node)
     *(u32 *)(state->pActor + 0x5c) &= ~2;
     state->nTimer += *(int *)(*node + 0x2c);
     if (state->nPhase == 0 && state->nTimer >= 0x2a8f) {
-        VEC_Set(&ray, 0, 0, 0);
+        Local_VEC_Set(&ray, 0, 0, 0);
         scene = *(int *)((char *)state->pOwner + 4);
         ray.y = -0x10000;
         SetPoint(state, state->pTarget != 0 ? *(VecFx32 *)(state->pTarget + 0x190) : *(VecFx32 *)((char *)state->pOwner + 0x74));

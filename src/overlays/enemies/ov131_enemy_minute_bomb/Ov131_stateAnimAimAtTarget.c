@@ -1,9 +1,12 @@
 /* AI step: posts pose 3, turns towards the target and continues with decelerating. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(void *obj, int idx, void *value);
 extern void Ov131_AiDecelUntilFlagClear(void);
 
@@ -13,7 +16,7 @@ void Ov131_stateAnimAimAtTarget(char *obj) {
     Ov107_PostTagUpdate((Actor *)(*state), 3, 0);
     if (state[0xe] != 0) {
         int a;
-        VEC_Subtract((void *)(state[0xe] + 0x190), (void *)(*state + 0xb0), v);
+        VEC_Subtract((const VecFx32 *)(state[0xe] + 0x190), (const VecFx32 *)(*state + 0xb0), (VecFx32 *)v);
         a = FX_Atan2(v[0], v[2]);
         state[4] = a;
         state[3] = a;
