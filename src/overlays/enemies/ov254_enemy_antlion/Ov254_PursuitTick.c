@@ -11,10 +11,16 @@
  * flight extras) into 020cee30; otherwise pose +0x75+1 plays and, with the rig idle, rig motion
  * +0x76+1 follows (the climb resets while flying). */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
-typedef struct { int m[9]; } Mtx33;
 typedef struct { VecFx32 pos; int nRadius; } Sphere;
 struct Ov254 {
     char pad000[0x4ac];
@@ -24,12 +30,9 @@ struct Ov254 {
 extern void Ov254_ChooseWaypoint(int *state, int a, int b);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 
 
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(VecFx32 *v, Mtx33 *m, VecFx32 *d);
 extern void Ov254_PickRoutePoint(int *state);
 
 extern void Ov254_InvokeHookAndRearm2_2(int shard, VecFx32 *at);
@@ -58,7 +61,7 @@ void Ov254_PursuitTick(int *node)
 {
     int *state = (int *)node[1];
     VecFx32 aim;
-    Mtx33 mtx;
+    MtxFx33 mtx;
     VecFx32 d;
     Sphere sph;
     int hits[12];
@@ -81,7 +84,7 @@ void Ov254_PursuitTick(int *node)
 
         aim = *(VecFx32 *)(*(int *)(*state + 0x3dc) + 0x190);
         aim.y += 0x7b31;
-        VEC_Subtract(&aim, (void *)state[2], &aim);
+        VEC_Subtract(&aim, (const VecFx32 *)state[2], &aim);
         VEC_Normalize(&aim, &aim);
         state[0xd] = FX_Atan2(aim.x, aim.z);
         ScaleVec3Fx12(0x400, &aim, (VecFx32 *)(state + 3));
@@ -99,9 +102,9 @@ void Ov254_PursuitTick(int *node)
     } else {
         int f;
 
-        VEC_Subtract((VecFx32 *)(state + 6), (void *)state[2], &d);
+        VEC_Subtract((const VecFx32 *)(state + 6), (const VecFx32 *)state[2], &d);
         d.y = 0;
-        dist = VEC_Normalize(&d, &d);
+        dist = VEC_NormalizeRet(&d, &d);
         state[0xd] = FX_Atan2(d.x, d.z);
         f = FX_Div(dist, 0xa000);
         if (f > 0x1000) {
@@ -112,7 +115,7 @@ void Ov254_PursuitTick(int *node)
         speed = FX_MUL(f, 0xc00);
         idx = ANG2IDX(state[0xd]);
         MTX_RotY33_(&mtx, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
-        MTX_MultVec33((VecFx32 *)(*(int *)(*state + 0x430) + 0x2c), &mtx, (VecFx32 *)(state + 3));
+        MTX_MultVec33((const VecFx32 *)((VecFx32 *)(*(int *)(*state + 0x430) + 0x2c)), &mtx, (VecFx32 *)(state + 3));
         if (state[0x1e] != 0) {
             int climb;
 
@@ -142,7 +145,7 @@ void Ov254_PursuitTick(int *node)
                     v.y = 0;
                     v.z = data_0203d210[idx * 2 + 1];
                     ScaleVec3Fx12(0x7b31, &v, &v);
-                    VEC_Add(&v, (void *)state[2], &v);
+                    VEC_Add(&v, (const VecFx32 *)state[2], &v);
                     Ov254_InvokeHookAndRearm2_2(((struct Ov254 *)*state)->debris[i], &v);
                     break;
                 }
@@ -153,11 +156,11 @@ void Ov254_PursuitTick(int *node)
         for (rem = *(int *)(node[0] + 0x2c); rem > 0; rem -= 0x88) {
             state[0x18] = FX_MUL(state[0x18], 0xf00);
         }
-        VEC_Add((void *)(*(int *)(*state + 0x408) + 0x14), (VecFx32 *)(state + 3), &sph.pos);
+        VEC_Add((const VecFx32 *)(*(int *)(*state + 0x408) + 0x14), (const VecFx32 *)(state + 3), (VecFx32 *)&sph.pos);
         sph.nRadius = 0x7b31;
         v = data_02041dc8;
         if (Ov107_QuerySphereContacts(*(int *)(world + 0x7c), &sph, hits, &v) > 0) {
-            state[0x18] = VEC_Mag((VecFx32 *)(state + 3));
+            state[0x18] = VEC_Mag((const VecFx32 *)(state + 3));
             state[3] = state[5] = 0;
         }
     }

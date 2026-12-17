@@ -6,6 +6,9 @@
  * BITFIELD read (`lsl #0x1f / lsrs #0x1f`), not `& 1`, which mwcc renders as `tst`. And the flag
  * has to be set with the compound form `flags |= 1`: written as `flags = flags | 1` mwcc constant
  * -folds it to `mov #1` and drops the 16-bit truncation the ROM keeps. */
+
+#include "nitro/fx/fx_vec.h"
+
 struct Bit0 { unsigned char b0 : 1; };
 
 extern int Session_GetLocalPlayerIndex(void);
@@ -20,7 +23,7 @@ void Ov022_NotifyPeerHit(unsigned int *param_1, int *param_2, unsigned int param
     }
     if (*(unsigned char *)(param_1 + 2) == Session_GetLocalPlayerIndex() &&
         (*param_1 & 0x10000) == 0 &&
-        VEC_Distance((int *)(param_1 + 0x123), param_2) <= 0x2000) {
+        VEC_Distance((const VecFx32 *)((int *)(param_1 + 0x123)), (const VecFx32 *)param_2) <= 0x2000) {
         uVar3 |= 1;
     }
     Slot_Spawn(param_3, param_4, param_2, uVar3);

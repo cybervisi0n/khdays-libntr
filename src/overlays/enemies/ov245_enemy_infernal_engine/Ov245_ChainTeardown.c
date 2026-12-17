@@ -4,7 +4,11 @@
  * offset from there to the next anchor's +0x14 into +0x64 and keeps the length at +0x70;
  * then the base teardown (020c7ca4). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { int m[11]; } Pose44;
 struct Ov245Item { char pad[0x10]; Pose44 pose; };
@@ -29,8 +33,8 @@ void Ov245_ChainTeardown(int self) {
     for (i = 0; i < 3; i++) {
         int part = ((struct Ov245Chain *)self)->parts[i];
         *(VecFx32 *)(part + 0x58) = *(VecFx32 *)(((struct Ov245Chain *)self)->anchors[i] + 0x14);
-        VEC_Subtract((VecFx32 *)(((struct Ov245Chain *)self)->anchors[i + 1] + 0x14), (VecFx32 *)(part + 0x58), &d);
-        *(int *)(part + 0x70) = VEC_Normalize(&d, (VecFx32 *)(part + 0x64));
+        VEC_Subtract((const VecFx32 *)(((struct Ov245Chain *)self)->anchors[i + 1] + 0x14), (const VecFx32 *)(part + 0x58), &d);
+        *(int *)(part + 0x70) = VEC_NormalizeRet(&d, (VecFx32 *)(part + 0x64));
     }
     Ov107_AiState_PostTickBase(self);
 }

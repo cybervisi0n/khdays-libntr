@@ -12,15 +12,15 @@
  * between them. The last argument picks which way round that direction runs.
  */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-extern void VEC_Subtract(const VecFx32 *pA, const VecFx32 *pB,
-                         VecFx32 *pOut);
 
 
-extern void VEC_MultAdd(int nFactor, const VecFx32 *pStep,
-                        const VecFx32 *pFrom, VecFx32 *pOut);
 /* the tree's name for the fixed-point divide; it takes the numerator and the
  * denominator, not a single value to invert */
 

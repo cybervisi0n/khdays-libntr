@@ -1,5 +1,8 @@
 /* Snaps next to the target when one is held, plays anim 0x13 and installs the charge tick. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 
 extern void ScaleVec3Fx12();
@@ -18,7 +21,7 @@ void Ov229_AiEnterCharge(int *node) {
         vec[1] = 0;
         vec[2] = (int)data_0203d210[angle * 2 + 1];
         ScaleVec3Fx12(*(int *)(*state + 0x4a0), vec, vec);
-        VEC_Subtract(state[2] + 0x190, vec, vec);
+        VEC_Subtract((const VecFx32 *)(state[2] + 0x190), (const VecFx32 *)vec, (VecFx32 *)vec);
         Ov107_MoveNodeAndRelayout((Actor *)(*state), (VecFx32 *)vec);
         state[2] = 0;
     }

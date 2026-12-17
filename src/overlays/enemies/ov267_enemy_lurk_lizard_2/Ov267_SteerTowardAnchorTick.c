@@ -17,13 +17,17 @@
  * One of a 3-member family (family).
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
 
 extern void Ov267_ReactionCueTick(void *self, int a, int b);
 
-extern fx16 FX_Atan2(int a, int b);
 
 extern void ScaleVec3Fx12(int s, VecFx32 *v, VecFx32 *out);
 extern void SetIndexedSlot(void *self, int idx, void *cb);
@@ -38,10 +42,10 @@ void Ov267_SteerTowardAnchorTick(void *self) {
     if (((struct hw60 *)(*ctx + 0x60))->lo & 1) {
         Ov267_ReactionCueTick(self, *ctx, ctx[2]);
     }
-    VEC_Subtract((void *)(*ctx + 0x190), (void *)ctx[2], &d);
+    VEC_Subtract((const VecFx32 *)(*ctx + 0x190), (const VecFx32 *)ctx[2], &d);
     ctx[0xf] = FX_Atan2(d.x, d.z);
     { int node = *ctx;
-    dist = VEC_Normalize(&d, &d) - *(int *)(node + 0x80); }
+    dist = VEC_NormalizeRet(&d, &d) - *(int *)(node + 0x80); }
     idx = (unsigned short)(((long long)ctx[0xf] * 0x28be60db9391LL + 0x80000000000LL) >> 44) >> 4;
     ctx[4] = data_0203d210[idx * 2];
     ctx[5] = 0;

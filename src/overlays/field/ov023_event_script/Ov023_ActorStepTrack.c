@@ -7,12 +7,13 @@
  * heading's change since the last offset (+0x15a8) and pushes it onto the entity, and the
  * heading, negated when the entry's third word is not negative, becomes the new offset. */
 
+#include "nitro/fx/fx_mtx43.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct MtxFx43 {
-    int  a[12];               /* 0x00 */
-} MtxFx43;
 
 typedef struct Ov023Entity {
     int  nFlags;              /* 0x00 */
@@ -51,9 +52,6 @@ typedef struct Ov023Actor {
 
 extern void  Ov023_ActorSampleTrack(Ov023Actor *pActor, VecFx32 *pOut); /* Ov023_ActorSampleTrack */
 
-extern void  MTX_Identity43_(MtxFx43 *pMtx);
-extern void  MTX_RotY43_(MtxFx43 *pMtx, int nSin, int nCos);
-extern void  MTX_MultVec43(const VecFx32 *pVec, const MtxFx43 *pMtx, VecFx32 *pOut);
                                /* FX_AcosIdx */
 extern const short data_0203d210[];                                 /* FX_SinCosTable_: sin, cos pairs */
 
@@ -75,7 +73,7 @@ void Ov023_ActorStepTrack(Ov023Actor *pActor, VecFx32 *pOut)
 
     nHeading = pActor->pEntity->nAngle;
     Ov023_ActorSampleTrack(pActor, &vPos);
-    VEC_Subtract(&vPos, &pActor->vTrackPos, pOut);
+    VEC_Subtract(&vPos, (const VecFx32 *)&pActor->vTrackPos, pOut);
     MTX_Identity43_(&mtx);
     MTX_RotY43_(&mtx, data_0203d210[(nHeading >> 4) * 2], data_0203d210[(nHeading >> 4) * 2 + 1]);
     MTX_MultVec43(pOut, &mtx, pOut);

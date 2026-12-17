@@ -2,6 +2,9 @@
  * Ov302_FreeWorkBuffers(o), NNS_FndRemoveListObject, and if nonzero NNSi_FndFreeFromDefaultHeap(o).
  */
 
+#include "nnsys/fnd/list.h"
+
+
 extern void *NNS_FndGetNextListObject(void *list, void *object);
 
 extern void Ov302_FreeWorkBuffers(void *object);

@@ -16,6 +16,9 @@
  * flags2 bit 23 (unless getting up) and the step scratch.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -166,7 +169,7 @@ int Ov022_StepAnchorReadyState(struct Actor *pActor)
         if (pVel->x != 0 || pVel->z != 0) {
             bLocked = 1;
         } else {
-            VEC_Add(pVel, &pGround->vec, &pGround->vec);
+            VEC_Add(pVel, (const VecFx32 *)&pGround->vec, (VecFx32 *)&pGround->vec);
         }
     }
     Actor_SetVecAndSyncChild(pActor->pNode, &pGround->vec);
@@ -238,7 +241,7 @@ int Ov022_StepAnchorReadyState(struct Actor *pActor)
             pActor->vecMotion.x = -data_0203d210[nIndex * 2];
             pActor->vecMotion.y = 0;
             pActor->vecMotion.z = -data_0203d210[nIndex * 2 + 1];
-            VEC_Normalize(&pActor->vecMotion, &pActor->vecMotion);
+            VEC_Normalize((const VecFx32 *)&pActor->vecMotion, (VecFx32 *)&pActor->vecMotion);
             ScaleVec3Fx12(NUDGE_SCALE, &pActor->vecMotion, &pActor->vecMotion);
             if (nRet == 0) {
                 nRet = Ov022_ActorSetState(pActor, STATE_STAGGER);

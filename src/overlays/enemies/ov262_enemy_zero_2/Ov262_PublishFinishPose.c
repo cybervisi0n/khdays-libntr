@@ -8,18 +8,15 @@
  * that mwcc groups into one ldm, and the inline body is three separate stores. Byte-identical to
  * Ov185/186/187/118_PublishFinishPose. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 typedef struct { int a, b, c, d; } Ov261Quad;
 
 extern Ov261Quad data_020420f8;
-static inline void VEC_Set(VecFx32 *v, int x, int y, int z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
 extern void SetIndexedSlot(void *node, int idx, void *cb);
 
 struct hw60 { unsigned short lo : 8, hi : 8; };

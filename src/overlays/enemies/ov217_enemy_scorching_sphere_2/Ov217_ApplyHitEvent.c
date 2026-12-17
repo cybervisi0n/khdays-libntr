@@ -1,5 +1,9 @@
 /* Ov217_ApplyHitEvent: ported from a matched sibling family (same shape, constants and offsets adjusted). */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -11,7 +15,6 @@ typedef struct { unsigned int lo : 16; unsigned int hi : 16; } EvtWord;
 extern int Ov107_CalcHitDamage(void *self, unsigned int *evt);
 extern void Ov107_BuildAndSendUpdate(void *self, int id, u8 kind, void *owner);
 
-extern fx16 FX_Atan2(int x, int z);
 extern u8 data_ov217_020d285c[];
 extern const s16 data_0203d210[];
 

@@ -6,6 +6,9 @@
  * y raised by 0x800) through the +0x394 target's +0x24 hook, reaction 0x166/0xd at that point and
  * its mask bit. Once the +0x24 flag byte clears the next move is 9. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -66,7 +69,7 @@ void Ov278_StompLandingTick(int *node)
             tmpl = data_ov278_020d63b8;
             do {
                 if (((*(u8 *)((char *)state + 0x74) >> *(u8 *)(hits[i] + 0x1b4)) & 1) == 0) {
-                    VEC_Subtract((void *)(hits[i] + 0x74), &box.center, &d);
+                    VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&box.center, &d);
                     VEC_Normalize(&d, &d);
                     ScaleVec3Fx12(0x400, &d, &d);
                     if (Ov107_InvokeHitCallback(hits[i], *state, *(int *)(*state + 0x394), 0, &d, 0) != 0) {

@@ -29,6 +29,9 @@
  *    add to the index instead.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -96,8 +99,8 @@ int Ov287_Actor_ResolveHit(struct Actor *actor, void *other, struct HitEvent *ev
         st->vToTarget = event->vPoint;
         event->result24 = event->result24 & 0xffff0000 | 6;
         if (st->pTarget != 0) {
-            VEC_Subtract((VecFx32 *)((char *)st->pOwner + 0xb0),
-                         (VecFx32 *)((char *)st->pTarget + 0x190), &st->vToTarget);
+            VEC_Subtract((const VecFx32 *)((char *)st->pOwner + 0xb0),
+                         (const VecFx32 *)((char *)st->pTarget + 0x190), (VecFx32 *)&st->vToTarget);
             st->vToTarget.y = 0;
         }
     } else {

@@ -9,6 +9,9 @@
  * does not have to unbias it again.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -37,8 +40,6 @@ struct Actor {
 /* kFxSinCosTable, walked as one flat array of halfwords */
 extern s16 data_0203d210[];
 
-extern void VEC_Add(const VecFx32 *pA, const VecFx32 *pB,
-                    VecFx32 *pOut);
 /* Ov022_MarshalNetworkRecord */
 extern void Ov022_MarshalNetworkRecord(struct Actor *pActor, int nKind, VecFx32 *pAt, int nScale,
                                        unsigned int nAngle, int nArg);

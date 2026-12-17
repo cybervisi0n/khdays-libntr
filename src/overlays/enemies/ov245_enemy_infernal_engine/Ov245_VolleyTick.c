@@ -6,6 +6,10 @@
  * the actor's +0x3c4 to -0.375. Unless the scene's +0xad flag is set, shots left restart the
  * timer on 020d2714, otherwise pose 2 and 020d27b4. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -14,7 +18,6 @@ struct Ov245Actor { char pad[0x390]; int slots[10]; };
 extern int Ov107_FindNearestObject(int actor, int a);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern void Ov245_HitReact3(int self, void *anchor, VecFx32 *pos, int angle, int flag);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
@@ -31,7 +34,7 @@ void Ov245_VolleyTick(int *node) {
 
     target = Ov107_FindNearestObject(*state, 0);
     if (target != 0) {
-        VEC_Subtract((VecFx32 *)(target + 0x190), (VecFx32 *)(*state + 0xb0), &d);
+        VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)(*state + 0xb0), &d);
         VEC_Normalize(&d, &d);
         state[5] = FX_Atan2(d.x, d.z);
         state[7] += *(int *)(node[0] + 0x2c);
@@ -42,7 +45,7 @@ void Ov245_VolleyTick(int *node) {
                     d.x = data_0203d210[(idx >> 4) << 1];
                     d.y = 0;
                     d.z = data_0203d210[((idx >> 4) << 1) + 1];
-                    VEC_Add((VecFx32 *)(target + 0x190), &d, &d);
+                    VEC_Add((const VecFx32 *)(target + 0x190), &d, &d);
                     Ov245_HitReact3(((struct Ov245Actor *)*state)->slots[i], (void *)(*(int *)(*state + 0x3b8) + 0x14), &d, state[4], 1);
                     state[6]--;
                     *((unsigned char *)state + 0x20) = 1;

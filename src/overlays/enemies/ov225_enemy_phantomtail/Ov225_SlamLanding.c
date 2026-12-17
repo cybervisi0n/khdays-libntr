@@ -4,6 +4,9 @@
  * the owner as mode 5, reaction 0x14b mode 0x12 fires there, sub-state 2 is requested and the
  * action ends. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -24,7 +27,7 @@ void Ov225_SlamLanding(int *node)
     v.y = 0x30a4;
     v.z = 0;
     Vec3TransformViaTempMtx(&v, (const void *)(*state + 0xa0), &v);
-    VEC_Add(&v, (VecFx32 *)state[2], &v);
+    VEC_Add(&v, (const VecFx32 *)state[2], &v);
     *(VecFx32 *)(state + 5) = data_02041dc8;
     if (state[4] != 0) {
         state[0x17] = 0;

@@ -8,6 +8,10 @@
  * the owner's +0x60 high byte is raised, reaction +0x3c8 mode 0xf fires at the +4 point and the
  * tick hands over to Ov235_AimTick. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -19,7 +23,6 @@ typedef struct { u16 lo; u16 hi; } Cmd4;
 extern const Cmd4 data_ov235_020d24d0[];
 extern int Ov107_FindNearestObject(int obj, int kind);
 
-extern fx16 FX_Atan2(int y, int x);
 
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
@@ -39,7 +42,7 @@ void Ov235_CirclingTick(int *node)
     state[0x10] = *(int *)(node[0] + 0x2c) * 30 / 10;
     state[0x17] = Ov107_FindNearestObject(*state, 0);
     if (state[0x17] != 0) {
-        VEC_Subtract((void *)(state[0x17] + 0x74), (void *)(*state + 0x74), &d);
+        VEC_Subtract((const VecFx32 *)(state[0x17] + 0x74), (const VecFx32 *)(*state + 0x74), &d);
         QuatFromAxisAngle((Quat *)(state + 0xb), &data_02042264, FX_Atan2(d.x, d.z));
         VEC_CrossProduct(&data_02042264, &d, &v);
         VEC_Normalize(&v, &v);

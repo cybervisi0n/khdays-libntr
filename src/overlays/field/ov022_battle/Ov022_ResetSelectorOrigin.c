@@ -1,6 +1,9 @@
 /* Resets the lock-on selector's origin from the current selection (the selected candidate part,
  * entry or fixed target) and the local actor's position and heading. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -104,7 +107,7 @@ void Ov022_ResetSelectorOrigin(void)
     switch (context->type) {
     case 1: {
         int distance = VEC_Distance(
-            (VecFx32 *)((char *)context->node->item + 4), origin);
+            (const VecFx32 *)((char *)context->node->item + 4), origin);
 
         if ((((Ov022LowByte32 *)&context->node->flags8)->lowByte & 2) != 0 ||
             (((Ov022LowByte32 *)&context->node->flags8)->lowByte & 1) == 0) {
@@ -139,9 +142,9 @@ void Ov022_ResetSelectorOrigin(void)
             break;
         }
         distance = VEC_Distance(
-            &((Ov022TypeTwoTarget *)targetValue)->position, origin);
+            (const VecFx32 *)(&((Ov022TypeTwoTarget *)targetValue)->position), origin);
         VEC_Subtract(
-            &((Ov022TypeTwoTarget *)targetValue)->position, origin,
+            (const VecFx32 *)(&((Ov022TypeTwoTarget *)targetValue)->position), origin,
             &direction);
         if (VEC_Mag(&direction) != 0) {
             VEC_Normalize(&direction, &direction);

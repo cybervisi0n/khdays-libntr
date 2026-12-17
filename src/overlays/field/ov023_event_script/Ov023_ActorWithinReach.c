@@ -3,6 +3,9 @@
  * (VEC_MultAdd-like: nScale * step + pos).  With flag bit 4 (+0x1a28) the height is ignored.
  * Returns 1 when the remaining distance (VEC_Mag) is below 0x19a. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -25,7 +28,7 @@ int Ov023_ActorWithinReach(Ov023Actor *pActor, VecFx32 *pPos, VecFx32 *pStep, in
 
     ScaleVec3Fx12(nScale, pStep, &vDelta);
     VEC_Add(pPos, &vDelta, &vNext);
-    VEC_Subtract(&pActor->vTarget, &vNext, &vDelta);
+    VEC_Subtract((const VecFx32 *)&pActor->vTarget, &vNext, &vDelta);
     if (pActor->nFlags & 0x10) {
         vDelta.y = 0;
     }

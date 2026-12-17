@@ -6,10 +6,11 @@
  * +0x38c item at (x, actor +0xb4, z), copies its placement to the first +0x390 item, and clears
  * the joint's +0x24 word and +0x92 byte. */
 
-#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_trig.h"
+#include "nnsys/g3d/util.h"
 
-typedef struct { int m[9]; } MtxFx33;
-typedef struct { int m[9]; VecFx32 t; } MtxFx43;
+
+#include "nitro/fx/fx.h"
 typedef struct { int a, b, c, d; } Quat;
 
 
@@ -18,7 +19,6 @@ extern void SrtTransform_SetIdentity(void *transform);
 extern void Srt_SetTranslation(void *transform, const VecFx32 *translation);
 extern void Srt_SetRotationQuat(void *transform, Quat *rotation);
 extern void Vec3TransformViaTempMtx(VecFx32 *out, Quat *rotation, const VecFx32 *in);
-extern fx16 FX_Atan2(int x, int z);
 extern void QuatFromAxisAngle(Quat *out, const VecFx32 *axis, int angle);
 extern const VecFx32 data_02042258;
 extern const VecFx32 data_02042264;
@@ -49,7 +49,7 @@ void Ov291_HeadBoneCallback(char *joint)
     tilt = data_ov291_020cd604;
     NNS_G3dGetCurrentMtx(&m43, &m33);
     Quat_FromMtx33(&rot, &m33);
-    at = m43.t;
+    at = *(VecFx32 *)&m43.m[3][0];
     *(int *)(*(char **)(actor + 0x9c) + 0x44) += 0x200;
     at.y = *(int *)(*(char **)(actor + 0x9c) + 0x44);
     Quat_Multiply(&rot, &rot, &tilt);

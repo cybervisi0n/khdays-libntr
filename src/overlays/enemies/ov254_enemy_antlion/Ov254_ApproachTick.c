@@ -4,9 +4,13 @@
  * +0x44 timer clears, the +0x50 start takes the track's +4 and +0x54 the distance to route point
  * 5; the +0x70 flag clears and the node moves to 020cf4e8. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 
 
@@ -15,7 +19,7 @@ extern int Ov254_PanelYForPhase(int *state, int a);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov254_DropTick(void);
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -25,16 +29,16 @@ void Ov254_ApproachTick(int *node)
     VecFx32 d;
     int dist;
 
-    VEC_Subtract(state + 6, (void *)state[2], &d);
+    VEC_Subtract((const VecFx32 *)(state + 6), (const VecFx32 *)state[2], &d);
     d.y = 0;
-    dist = VEC_Normalize(&d, &d);
+    dist = VEC_NormalizeRet(&d, &d);
     if (Ov254_TrackTargetFlatDistance(node) != 0) {
         state[0xc] = state[0xd];
     }
     state[4] = Ov254_PanelYForPhase(state, 0xb) - *(int *)(state[2] + 4);
     state[4] = state[4] > 0x7fff ? 0x7fff : (state[4] < -0x7fff ? -0x7fff : state[4]);
-    state[3] = FX_Mul(d.x, 0x400);
-    state[5] = FX_Mul(d.z, 0x400);
+    state[3] = Local_FX_Mul(d.x, 0x400);
+    state[5] = Local_FX_Mul(d.z, 0x400);
     if (dist > 0xa000) {
         return;
     }

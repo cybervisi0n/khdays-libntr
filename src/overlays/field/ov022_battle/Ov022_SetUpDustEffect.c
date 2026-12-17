@@ -12,6 +12,10 @@
  * the second. The table is released again, the effect is switched on and its
  * counter cleared.
  */
+#include "nitro/fx/fx.h"
+
+
+
 
 #include "nitro/types.h"
 #include "game/engine.h"

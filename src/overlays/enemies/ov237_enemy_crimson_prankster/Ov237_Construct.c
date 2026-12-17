@@ -12,6 +12,9 @@
  * (+0x3e8). The first one built also creates its partner ("Ms/40", +0x4a4, +0x4ac / +0x4b0 set), then
  * loads sound 0x12d. */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

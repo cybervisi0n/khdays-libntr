@@ -4,12 +4,17 @@
  * +0x70 and the +0x7b flag clear and the node moves on to 020cf2d4. Until then the +0x70 timer runs
  * and the cue fires once at 0xcc0 (020cd04c 2). */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 
-extern fx16 FX_Atan2(int x, int y);
 
 
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
@@ -36,10 +41,10 @@ void Ov260_HopTick(int *node)
 
         Ov107_PostTagUpdate((Actor *)(*state), 0x1a, 0);
         Ov107_StartAnim(*(int *)(*state + 0x428), 0xf, 0);
-        VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x420) + 0x190), (VecFx32 *)state[4], &d);
+        VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x420) + 0x190), (const VecFx32 *)state[4], &d);
         state[0x19] = state[0x1a] = FX_Atan2(d.x, d.z);
         d.y = 0;
-        t = FX_Div(VEC_Normalize(&d, &d), *(int *)(*state + 0x80));
+        t = FX_Div(VEC_NormalizeRet(&d, &d), *(int *)(*state + 0x80));
         if (t > 0x1000) {
             t = 0x1000;
         }

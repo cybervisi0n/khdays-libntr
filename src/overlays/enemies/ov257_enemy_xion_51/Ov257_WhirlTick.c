@@ -8,6 +8,9 @@
  * set and reaction +0x408 mode 9 fires there. Once the +0xc idle byte clears, the +0x4c delay is
  * drawn from the owner's [+0x224, +0x228] range and sub-state 2 is requested. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -44,7 +47,7 @@ static inline int RandRange(int lo, int hi)
     return lo + RandNextScaled(d + 1);
 }
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -70,7 +73,7 @@ void Ov257_WhirlTick(int *node)
     }
     state[0x10] = 0;
     Ov257_SteerToTarget(state, state[0x18], &dir, &speed);
-    ScaleVec3Fx12(speed, &dir, (VecFx32 *)(state + 4));
+    ScaleVec3Fx12((int)speed, &dir, (VecFx32 *)(state + 4));
     state[0x11] += *(int *)(node[0] + 0x2c);
     n = state[0x11];
     if (n > 0x555 && n < 0xd55) {
@@ -79,8 +82,8 @@ void Ov257_WhirlTick(int *node)
             Segment seg;
 
             seg = *(Segment *)(((int *)*state)[0xf0 + part] + 0x78);
-            VEC_Add(&seg.p0, state + 4, &seg.p0);
-            seg.nRadius = FX_Mul(seg.nRadius, 0x1800);
+            VEC_Add((const VecFx32 *)&seg.p0, (const VecFx32 *)(state + 4), (VecFx32 *)&seg.p0);
+            seg.nRadius = Local_FX_Mul(seg.nRadius, 0x1800);
             n = Ov107_CollectSegmentOverlaps(*state, &seg, hits);
             i = 0;
             if (i < n) {
@@ -91,7 +94,7 @@ void Ov257_WhirlTick(int *node)
 
                     obj = pHits[i];
                     if ((*((u8 *)state + 0x73) & (1 << *(u16 *)(obj + 2))) == 0) {
-                        VEC_Subtract((void *)(obj + 0x74), &seg.p0, &push);
+                        VEC_Subtract((const VecFx32 *)(obj + 0x74), (const VecFx32 *)&seg.p0, &push);
                         VEC_Normalize(&push, &push);
                         ScaleVec3Fx12(0x1000, &push, &push);
                         if (Ov107_InvokeHitCallback(pHits[i], *state, *state, 3, &push, 0) != 0) {

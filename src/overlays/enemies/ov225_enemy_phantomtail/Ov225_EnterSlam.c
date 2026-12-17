@@ -3,6 +3,9 @@
  * bits 1 and 7 of the +0x60 high byte and bit 0 of +0x1ae are raised, the +0x5c timer clears
  * and the tick hands over to Ov225_SlamAimTick. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -23,7 +26,7 @@ void Ov225_EnterSlam(int *node)
     v.y = 0x30a4;
     v.z = 0;
     Vec3TransformViaTempMtx(&v, (const void *)(*state + 0xa0), &v);
-    VEC_Add(&v, (VecFx32 *)state[2], &v);
+    VEC_Add(&v, (const VecFx32 *)state[2], &v);
     func_ov107_020c0b90(*state, 5, v, 0);
     Ov107_BuildAndSendUpdate(*state, 0x14b, 0x12, &v);
     flags = *(u16 *)(*state + 0x60);

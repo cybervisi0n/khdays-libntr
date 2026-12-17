@@ -17,4 +17,8 @@ extern void NNS_FndAppendDoubleListObject(void *list, void *object);
 // Not found in libntr: GX_SendFifoWords
 extern void GX_SendFifoWords(unsigned int command, const void *src, unsigned int words);
 
+// libntr's VEC_Normalize returns void, while the SDK one returned the source magnitude: code that
+// consumes the return value uses this wrapper, which reads the magnitude before normalising.
+extern fx32 VEC_NormalizeRet(const VecFx32 *src, VecFx32 *dst);
+
 #endif

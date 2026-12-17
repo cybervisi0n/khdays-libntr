@@ -12,6 +12,9 @@
  * 0x1a scaled by 0.5 and the power, raising the same flag bit on each.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* the damage-over-time record after the actor body */
 
 #include "nitro/types.h"
@@ -82,8 +85,6 @@ extern int func_ov022_020882f8(void);
 extern int Ov022_GetEntryField66(int nOwner);
 extern VecFx32 *func_ov022_020881f8(int nOwner);
 extern struct Actor *GetEntryField20ByIndex(int nOwner);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b,
-                         VecFx32 *pOut);
 
 
 static inline int FxMul(int nScale, int nValue)
@@ -147,7 +148,7 @@ void Ov022_ApplyReactionHit(struct ReactionCtx *pCtx, struct ActorSlot *pSlot)
     }
     do {
         if (pSlot->nSlotIndex == Ov022_GetEntryField66(nOwner)) {
-            VEC_Subtract(func_ov022_020881f8(nOwner), &vecAim, &vecDelta);
+            VEC_Subtract((const VecFx32 *)(func_ov022_020881f8(nOwner)), &vecAim, &vecDelta);
             if (VEC_Mag(&vecDelta) <= pSlot->nRadius) {
                 pTarget = GetEntryField20ByIndex(nOwner);
                 if (pTarget->nHp != 0) {

@@ -4,6 +4,10 @@
  * bit 1 and when the +0x2c run time is out the actor requests move 0xb. With a free rider the +0x24
  * timer runs down instead and at its end the actor requests move 9. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -12,7 +16,6 @@ struct PartFlags { unsigned int lo : 8; };
 extern int Ov107_FindNearestObject(int owner, int a);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern void ScaleVec3Fx12(int scale, void *v, void *out);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
@@ -34,11 +37,11 @@ void Ov236_ChargeTick(int *node)
         return;
     }
     if (frontFree == 0 && rearFree == 0) {
-        VEC_Subtract((void *)(target + 0x74), (void *)(*state + 0x74), &d);
+        VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)(*state + 0x74), &d);
         d.y = 0;
         VEC_Normalize(&d, &d);
         state[4] = FX_Atan2(d.x, d.z);
-        VEC_CrossProduct(&data_02042264, &d, state + 6);
+        VEC_CrossProduct(&data_02042264, &d, (VecFx32 *)(state + 6));
         ScaleVec3Fx12(state[0xc] << 9, state + 6, state + 6);
         ((struct PartFlags *)(*(int *)(*state + 0x3a8) + 8))->lo &= ~2;
         state[0xb] -= *(int *)(node[0] + 0x2c);

@@ -5,6 +5,9 @@
  * Once past: clear state[0xe] bits 0xf0, state[0x14] = 0, hand off via 0203c634 (cb=0).
  */
 
+#include "nitro/fx/fx_cp.h"
+
+
 extern void Srt_SetScaleXYZ(int p, int a, int b, int c);
 extern void SetIndexedSlot(int self, int idx, int cb);
 

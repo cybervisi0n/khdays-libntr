@@ -17,12 +17,6 @@ typedef struct {
     unsigned char hasLanding : 1;
 } LandingFlag;
 
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z) {
-    vec->x = x;
-    vec->y = y;
-    vec->z = z;
-}
-
 extern void ScaleVec3Fx12(int scale, void *v, void *dst);
 
 extern void func_ov107_020c0b90(int obj, int a, VecFx32 v, int b);
@@ -43,7 +37,7 @@ void Ov214_StepChargeLaunch(int *self) {
     kind = *(short *)(*(int *)(*(int *)(*state + 0x420) + 0x88) + 2);
     VEC_Set(&dir, (int)data_0203d210[idx * 2], 0, (int)data_0203d210[idx * 2 + 1]);
     ScaleVec3Fx12(state[0x12] / 40, &dir, state + 8);
-    VEC_Add(state + 8, (void *)(*state + 0x424), state + 8);
+    VEC_Add((const VecFx32 *)(state + 8), (const VecFx32 *)(*state + 0x424), (VecFx32 *)(state + 8));
     if (kind != 3) {
         return;
     }

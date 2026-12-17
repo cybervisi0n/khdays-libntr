@@ -7,7 +7,11 @@
  * survives; the counter is bumped AFTER the second call (mwcc hoists it above the bl
  * otherwise); and `i` must be declared last so it lands in r4 and the context in r5. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 
 
@@ -21,8 +25,8 @@ void Ov284_UpdateSegmentDirections(int unused, char **arg) {
     do {
         e = ctx[i + 0xe6] + 0x58;
         *(VecFx32 *)e = *(VecFx32 *)(ctx[i + 0xe2] + 0x14);
-        VEC_Subtract((VecFx32 *)(ctx[i + 0xe3] + 0x14), (VecFx32 *)e, (VecFx32 *)(e + 0xc));
-        *(int *)(e + 0x18) = VEC_Normalize((VecFx32 *)(e + 0xc), (VecFx32 *)(e + 0xc));
+        VEC_Subtract((const VecFx32 *)(ctx[i + 0xe3] + 0x14), (const VecFx32 *)e, (VecFx32 *)(e + 0xc));
+        *(int *)(e + 0x18) = VEC_NormalizeRet((const VecFx32 *)(e + 0xc), (VecFx32 *)(e + 0xc));
         i = i + 1;
     } while (i < 3);
 }

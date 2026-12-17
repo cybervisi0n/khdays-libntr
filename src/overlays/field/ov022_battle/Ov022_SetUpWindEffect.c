@@ -9,6 +9,9 @@
  * hook, so the walker calls Ov022_PlaceWindNode while drawing the model.
  */
 
+#include "nnsys/g3d/kernel.h"
+
+
 /* One row of the pose table: the pair the wind strength selects. */
 
 #include "nitro/types.h"
@@ -70,7 +73,6 @@ extern void ZeroHalfThenFree(void *pContainer);
 extern void BindAnimTrack(struct Anim *pAnim, int nTrack, void *pBind,
                           int nGroup);
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);
-extern void NNS_G3dRenderObjSetCallBack(void *pObj, void *pfnHook, int nA, int nCommand,
                           int nTiming);
 
 void Ov022_SetUpWindEffect(struct WindEffect *pEffect, int nCount,
@@ -107,7 +109,7 @@ void Ov022_SetUpWindEffect(struct WindEffect *pEffect, int nCount,
     pEffect->pose = *pRow;
     NNSi_FndFreeFromDefaultHeap(pTable);
     pEffect->anim.obj.pOwner = pEffect;
-    NNS_G3dRenderObjSetCallBack(&pEffect->anim.obj, (void *)Ov022_PlaceWindNode, 0, 6, 3);
+    NNS_G3dRenderObjSetCallBack((NNSG3dRenderObj *)&pEffect->anim.obj, (NNSG3dSbcCallBackFunc)((void *)Ov022_PlaceWindNode), 0, 6, 3);
     pEffect->nFlags |= 1;
     pEffect->nField170 = 0;
     pEffect->nField174 = 0;

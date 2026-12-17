@@ -5,6 +5,9 @@
  * owner back at its position (mode 0xb), plays sound 0x172/7 at the +8 point and is marked; entities
  * no longer touched are forgotten. The +0xc velocity then clears. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

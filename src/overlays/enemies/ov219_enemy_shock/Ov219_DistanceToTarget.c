@@ -1,12 +1,15 @@
 /* Ov219_DistanceToTarget: ported from a matched sibling family (same shape, constants and offsets adjusted). */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/actor.h"
 
 extern int Ov107_FindNearestObject();
 
 
-extern fx16 FX_Atan2();
 
 typedef struct {
     char pad0[0x80];
@@ -55,8 +58,9 @@ int Ov219_DistanceToTarget(Param *param)
         }
     }
 
-    VEC_Subtract(&p3bc->v190, &obj->base.srt.translation, &local);
-    diff = VEC_Normalize(&local, &local);
+    VEC_Subtract((const VecFx32 *)&p3bc->v190, (const VecFx32 *)&obj->base.srt.translation, &local);
+    diff = VEC_Mag(&local);
+    VEC_Normalize(&local, &local);
     obj = wrap->obj;
     diff = diff - (obj->p3bc->v80 + obj->base.sphere.radius);
     if (diff < 0) {

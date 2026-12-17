@@ -11,6 +11,9 @@
  * contact itself, and only if that handle exists.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

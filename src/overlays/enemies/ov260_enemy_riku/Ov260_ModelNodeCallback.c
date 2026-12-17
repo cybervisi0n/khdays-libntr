@@ -3,11 +3,11 @@
  * rotation at the current matrix's translation; a match on the +0x410 slot does the same for the
  * +0x3b8 transform. */
 
+#include "nnsys/g3d/util.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-struct MtxFx43 { int m[9]; VecFx32 t; };
-
 
 extern void SrtTransform_SetIdentity(void *transform);
 extern void Srt_SetRotationQuat(void *transform, void *quat);
@@ -16,13 +16,13 @@ extern void Srt_SetTranslation(void *transform, VecFx32 *pos);
 void Ov260_ModelNodeCallback(char *node)
 {
     char *actor = *(char **)(*(int *)(node + 4) + 0x2c);
-    struct MtxFx43 mtx;
+    MtxFx43 mtx;
 
     if (*(u32 *)(actor + 0x414) == ((*(u32 *)(node + 8) & 0x10) ? *(u8 *)(node + 0xae) : 0xffffffff)) {
         NNS_G3dGetCurrentMtx(&mtx, 0);
         SrtTransform_SetIdentity(actor + 0x3e4);
         Srt_SetRotationQuat(actor + 0x3e4, actor + 0xa0);
-        Srt_SetTranslation(actor + 0x3e4, &mtx.t);
+        Srt_SetTranslation(actor + 0x3e4, (const VecFx32 *)&mtx.m[3][0]);
         return;
     }
     if (*(u32 *)(actor + 0x410) != ((*(u32 *)(node + 8) & 0x10) ? *(u8 *)(node + 0xae) : 0xffffffff)) {
@@ -31,5 +31,5 @@ void Ov260_ModelNodeCallback(char *node)
     NNS_G3dGetCurrentMtx(&mtx, 0);
     SrtTransform_SetIdentity(actor + 0x3b8);
     Srt_SetRotationQuat(actor + 0x3b8, actor + 0xa0);
-    Srt_SetTranslation(actor + 0x3b8, &mtx.t);
+    Srt_SetTranslation(actor + 0x3b8, (const VecFx32 *)&mtx.m[3][0]);
 }

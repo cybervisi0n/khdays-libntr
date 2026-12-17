@@ -5,10 +5,14 @@
  * towards +0x58 (0203d040) by rate x 40 / 100 (or 0 when the target is closer than 0x2400; x 300
  * without a target). */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
-typedef struct { int m[9]; } Mtx33;
 struct Bit0 { unsigned char bit0 : 1; };
 
 static inline unsigned short FX_RadToIdx(int rad) {
@@ -16,18 +20,15 @@ static inline unsigned short FX_RadToIdx(int rad) {
 }
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void MTX_RotY33_(Mtx33 *m, int s, int c);
-extern void MTX_MultVec33(const VecFx32 *v, const Mtx33 *m, VecFx32 *out);
 
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern const short data_0203d210[];
 
 void Ov222_Steer(int *node, int rad)
 {
     int *state = (int *)node[1];
-    Mtx33 m;
+    MtxFx33 m;
     VecFx32 d;
     unsigned short idx;
     int len;
@@ -42,12 +43,13 @@ void Ov222_Steer(int *node, int rad)
     } else {
         idx = FX_RadToIdx(rad);
         MTX_RotY33_(&m, data_0203d210[(idx >> 4) * 2], data_0203d210[(idx >> 4) * 2 + 1]);
-        MTX_MultVec33((VecFx32 *)(*(int *)(*state + 0x3fc) + 0x2c), &m, (VecFx32 *)(state + 5));
+        MTX_MultVec33((const VecFx32 *)((VecFx32 *)(*(int *)(*state + 0x3fc) + 0x2c)), &m, (VecFx32 *)(state + 5));
     }
-    VEC_Add((VecFx32 *)state[2], (VecFx32 *)(state + 5), &d);
-    VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x3e8) + 0x190), &d, &d);
+    VEC_Add((const VecFx32 *)state[2], (const VecFx32 *)(state + 5), &d);
+    VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x3e8) + 0x190), &d, &d);
     d.y = 0;
-    len = VEC_Normalize(&d, &d);
+    len = VEC_Mag(&d);
+    VEC_Normalize(&d,&d);
     state[0x16] = FX_Atan2(d.x, d.z);
     if (((struct Bit0 *)(*state + 0x17a))->bit0 != 0) {
         return;

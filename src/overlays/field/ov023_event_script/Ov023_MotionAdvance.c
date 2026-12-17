@@ -4,6 +4,9 @@
  * slots (+0x42c, an index into the 0x58-byte tracks at +0x58 or -1) are scanned for the first
  * whose track position has a y of 0xcd or more; its slot index is returned, else -1. */
 
+#include "nnsys/g3d/sbc.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -35,7 +38,7 @@ int Ov023_MotionAdvance(Ov023MotionState *pState, int nStep)
     nResult = -1;
     Sequence_UpdateTracks(pState->sequence, nStep);
     pState->nAnimControl |= 1;
-    NNS_G3dDraw(&pState->nAnimControl);
+    NNS_G3dDraw((NNSG3dRenderObj *)&pState->nAnimControl);
     for (i = 0; i < 9; i++) {
         vPos.x = vPos.y = vPos.z = 0;
         nTrack = pState->aTrackIndex[i];

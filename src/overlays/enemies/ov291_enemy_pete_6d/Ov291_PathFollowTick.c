@@ -9,10 +9,15 @@
  * flag and hands off to cd100, 3 clears bit 0 of the +0x60 high byte and requests sub-state 0
  * (slot released), otherwise the index advances modulo the path's count. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
 
@@ -26,7 +31,6 @@ struct PathEntry {
 extern void Ov107_BuildAndSendUpdate(int actor, int id, int mode, void *anchor);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
@@ -68,8 +72,8 @@ void Ov291_PathFollowTick(int *node)
         }
     }
     point = *(VecFx32 *)(*(int *)(*state + 0x3a0) + state[9] * 0x10 + 0x10);
-    VEC_Subtract(&point, (VecFx32 *)state[3], &dir);
-    len = VEC_Normalize(&dir, &dir);
+    VEC_Subtract(&point, (const VecFx32 *)state[3], &dir);
+    len = VEC_NormalizeRet(&dir, &dir);
     if (len < speed) {
         speed = len >> 1;
     }

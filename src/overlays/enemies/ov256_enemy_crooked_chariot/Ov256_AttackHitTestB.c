@@ -1,5 +1,8 @@
 /* d1400 */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -29,7 +32,7 @@ int Ov256_AttackHitTestB(int *node, int bMask, u16 kind)
         if (bMask != 0 && (*((u8 *)state + 0x6c) & bit) != 0) {
             continue;
         }
-        VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x74), &push);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
         VEC_Normalize(&push, &push);
         if (Ov107_InvokeHitCallback(hits[i], *state, *(int *)(*state + 0x3ac), kind, &push, 0) == 0) {
             continue;

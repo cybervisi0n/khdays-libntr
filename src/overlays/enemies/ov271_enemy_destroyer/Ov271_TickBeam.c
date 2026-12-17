@@ -11,8 +11,12 @@
  * activation (64-bit +0x3c mask). The end point shows the impact and glow models (hidden when
  * nothing was hit). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct Quat { int x, y, z, w; } Quat;
 typedef struct Segment { VecFx32 p0; VecFx32 dir; int scale; } Segment;
@@ -110,7 +114,7 @@ static inline void AxisPoint(void *point, Segment *seg, fx64 *t, VecFx32 *out)
     out->x = (int)((*t * seg->dir.x + 0x80000000LL) >> 32);
     out->y = (int)((*t * seg->dir.y + 0x80000000LL) >> 32);
     out->z = (int)((*t * seg->dir.z + 0x80000000LL) >> 32);
-    VEC_Add(&seg->p0, out, out);
+    VEC_Add((const VecFx32 *)&seg->p0, out, out);
 }
 
 void Ov271_TickBeam(int *node, int len, int bTest)
@@ -146,7 +150,7 @@ void Ov271_TickBeam(int *node, int len, int bTest)
     int i;
 
     width = state->bCharged == 0 ? 0x1800 : 0x1000;
-    VEC_Add(state->pFrom, state->pTo, &pos);
+    VEC_Add((const VecFx32 *)state->pFrom, (const VecFx32 *)state->pTo, &pos);
     ScaleVec3Fx12(0x800, &pos, &pos);
     Srt_SetTranslation(state->pEmitter + 4, &pos);
     Vec3TransformViaTempMtx(&fwd, (void *)(state->pOwner + 0xa0), &data_02042258);
@@ -159,7 +163,7 @@ void Ov271_TickBeam(int *node, int len, int bTest)
     if (hit != 0 && hit->nBlocked == 0) {
         ScaleVec3Fixed27(hit->nAlong, &ray, &d);
         VEC_Add(&pos, &d, &hitPos);
-        len = VEC_Normalize(&d, &d);
+        len = VEC_NormalizeRet(&d, &d);
         bSphere = 1;
         normal.x = hit->pPlane->x;
         normal.y = hit->pPlane->y;
@@ -168,7 +172,7 @@ void Ov271_TickBeam(int *node, int len, int bTest)
         plane.n = normal;
         plane.d = hit->pPlane->d;
         {
-            int dist = VEC_DotProduct(&plane.n, &pos) - plane.d;
+            int dist = VEC_DotProduct((const VecFx32 *)&plane.n, &pos) - plane.d;
             dist2 = (int)(((long long)dist * dist + 0x800) >> 12);
         }
     } else {
@@ -182,7 +186,7 @@ void Ov271_TickBeam(int *node, int len, int bTest)
         plane.n = normal;
         plane.d = hit->pPlane->d;
         if (bSphere) {
-            int dist = VEC_DotProduct(&plane.n, &pos) - plane.d;
+            int dist = VEC_DotProduct((const VecFx32 *)&plane.n, &pos) - plane.d;
             bRay = 0;
             if (dist2 < (int)(((long long)dist * dist + 0x800) >> 12)) {
                 goto scaled;
@@ -190,7 +194,7 @@ void Ov271_TickBeam(int *node, int len, int bTest)
         }
         ScaleVec3Fixed27(hit->nAlong, &ray, &d);
         VEC_Add(&pos, &d, &hitPos);
-        len = VEC_Normalize(&d, &d);
+        len = VEC_NormalizeRet(&d, &d);
         bRay = 1;
         Ov271_RingBufferFillSlot(state->pRing, &hitPos, &normal);
     } else {
@@ -207,7 +211,7 @@ scaled:
             query.nLength = len;
         } else {
             VEC_Subtract(&hitPos, &pos, &tmp);
-            query.nLength = VEC_Normalize(&tmp, &tmp);
+            query.nLength = VEC_NormalizeRet(&tmp, &tmp);
         }
         query.nRadius = state->bCharged == 0 ? 0x1000 : 0x300;
         n = Ov107_CollectSegmentOverlaps(state->pOwner, &query, hits);
@@ -216,14 +220,14 @@ scaled:
             int front = 0;
 
             FacingXZ(&dirH, state->pOwner);
-            VEC_Subtract((VecFx32 *)(hits[i] + 0x74), (VecFx32 *)(state->pOwner + 0x74), &toHit);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(state->pOwner + 0x74), &toHit);
             VEC_Normalize(&toHit, &toHit);
             if (VEC_DotProduct(&dirH, &toHit) >= 0) {
                 front = 1;
             }
             if (front && (state->nHitKinds & bit) == 0) {
                 AxisPoint((void *)(hits[i] + 0x74), &seg, &t, &closest);
-                VEC_Subtract((VecFx32 *)(hits[i] + 0x74), &closest, &push);
+                VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), &closest, &push);
                 VEC_Normalize(&push, &push);
                 ScaleVec3Fx12(0x800, &push, &push);
                 push.y = 0x800;

@@ -12,13 +12,17 @@
  * the point index modulo the lap count, and walks the point list to the new
  * index. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern long long func_02020400(int num, int den);
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
@@ -39,7 +43,7 @@ void Ov292_StepSteering(char *state)
     VecFx32 *point;
 
     actor = *(char **)state;
-    VEC_Subtract((VecFx32 *)(state + 0x1c), *(VecFx32 **)(state + 8),
+    VEC_Subtract((const VecFx32 *)(state + 0x1c), (const VecFx32 *)(*(VecFx32 **)(state + 8)),
                  &vToTarget);
     VEC_Normalize(&vToTarget, &vToTarget);
     QuatFromAxisAngle(state + 0x48, &data_02042264,
@@ -77,14 +81,14 @@ void Ov292_StepSteering(char *state)
         return;
     }
 
-    VEC_Subtract((VecFx32 *)(state + 0x1c), *(VecFx32 **)(state + 8),
+    VEC_Subtract((const VecFx32 *)(state + 0x1c), (const VecFx32 *)(*(VecFx32 **)(state + 8)),
                  &vFlat);
     vFlat.y = 0;
-    if (VEC_Normalize(&vFlat, &vFlat) >= nSpeed) {
+    if (VEC_NormalizeRet(&vFlat, &vFlat) >= nSpeed) {
         return;
     }
 
-    VEC_Subtract((VecFx32 *)(state + 0x1c), *(VecFx32 **)(state + 8),
+    VEC_Subtract((const VecFx32 *)(state + 0x1c), (const VecFx32 *)(*(VecFx32 **)(state + 8)),
                  (VecFx32 *)(state + 0x10));
     *(int *)(state + 0x34) = (int)((u64)func_02020400(*(int *)(state + 0x34) + 1,
                                                       *(int *)(*(char **)state + 0x3b4)) >> 32);

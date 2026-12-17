@@ -9,6 +9,9 @@
  * idle byte clears, the +0x4c delay is drawn from the owner's [+0x224, +0x228] range and sub-state
  * 2 is requested. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -47,7 +50,7 @@ static inline int RandRange(int lo, int hi)
     return lo + RandNextScaled(d + 1);
 }
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -86,8 +89,8 @@ void Ov257_ThirdBiteTick(int *node)
     if (state[0x11] > 0x1000 && state[0x11] < 0x18ff) {
         for (k = 0; k < 4; k++) {
             seg = *(Segment *)(((int *)*state)[0xf0 + k] + 0x78);
-            VEC_Add(&seg.p0, state + 4, &seg.p0);
-            seg.nRadius = FX_Mul(seg.nRadius, 0x2000);
+            VEC_Add((const VecFx32 *)&seg.p0, (const VecFx32 *)(state + 4), (VecFx32 *)&seg.p0);
+            seg.nRadius = Local_FX_Mul(seg.nRadius, 0x2000);
             n = Ov107_CollectSegmentOverlaps(*state, &seg, hits);
             i = 0;
             if (i < n) {

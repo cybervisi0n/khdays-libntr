@@ -2,6 +2,9 @@
  * a local buffer, seed the entry from *(owner+0x88), query the ov107 pose (buffer indexed
  * by +0x310), append the result, then re-init and finalize the owner list (flag from bit 0
  * of +0x311). */
+
+#include "nnsys/g3d/kernel.h"
+
 extern void FreeAllResourceTables(int a);
 
 extern int Ov107_PackTextureHandle(int a, int b);
@@ -16,7 +19,7 @@ void Ov228_RebindClip(int param_1) {
     struct Buf_020ce7fc buf = data_ov228_020d2c54;
     int owner = *(int *)(*(int *)(param_1 + 0x3a8) + 0x88);
     FreeAllResourceTables(param_1 + 0x384);
-    NNS_G3dRenderObjInit(owner + 0x20, *(int *)(owner + 0x78));
+    NNS_G3dRenderObjInit((NNSG3dRenderObj *)(owner + 0x20), (NNSG3dResMdl *)(*(int *)(owner + 0x78)));
     Snd_RegisterSeqAndBind(param_1 + 0x384, owner,
                   Ov107_PackTextureHandle(param_1, buf.w[*(signed char *)(param_1 + 0x310)]), 0xc);
     MainBlob_ResetSlotRows(*(int *)(param_1 + 0x3a8), param_1 + 0x384);

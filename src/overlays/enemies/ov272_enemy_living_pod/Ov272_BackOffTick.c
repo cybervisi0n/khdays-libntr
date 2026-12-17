@@ -6,8 +6,12 @@
  * Ov272_DecideAttackByDistanceRoll ends the tick; beyond 5.0 the tick goes back to Ov272_CircleTick, and
  * beyond the owner's +0x2d8 leash sub-state 2 is requested. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 struct Bits40 { int b0 : 1, b1 : 1; };
 struct hw60 { unsigned short lo : 8, hi : 8; };
@@ -46,10 +50,10 @@ void Ov272_BackOffTick(int *node)
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), 0);
         return;
     }
-    VEC_Subtract((void *)state[0x13], (void *)(target + 0x74), &d);
+    VEC_Subtract((const VecFx32 *)state[0x13], (const VecFx32 *)(target + 0x74), &d);
     t = state[2];
     o = state[0];
-    gap = VEC_Normalize(&d, &d) - *(int *)(t + 0x80) - *(int *)(o + 0x80);
+    gap = VEC_NormalizeRet(&d, &d) - *(int *)(t + 0x80) - *(int *)(o + 0x80);
     if (d.y < 0) {
         d.y = -d.y;
     }

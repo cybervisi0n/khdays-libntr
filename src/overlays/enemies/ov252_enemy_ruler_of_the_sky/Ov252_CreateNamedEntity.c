@@ -1,6 +1,9 @@
 /* Construct a named object: allocate 0x7c4 bytes, open the resource pack Ms/<id>.p of Ruler of the
  * Sky (its handle goes to +0x1a4), install the 020cc1a0 callback (+0x18c) and init. Return it. */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "game/enemy_common.h"
 #include "game/enemy_id.h"
 

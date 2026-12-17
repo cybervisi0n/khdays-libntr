@@ -3,14 +3,18 @@
  * clamped to +-0x7fff. Within 10.0 of the track the next move is 8 when aggressive (+0x78) and the
  * +0x21a stock is at most 60 % of +0x218, else 4. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 
 
 extern int Ov254_PanelYForPhase(int *state, int a);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -20,13 +24,13 @@ void Ov254_PatrolTick(int *node)
     VecFx32 d;
     int dist;
 
-    VEC_Subtract(state + 6, (void *)state[2], &d);
+    VEC_Subtract((const VecFx32 *)(state + 6), (const VecFx32 *)state[2], &d);
     d.y = 0;
-    dist = VEC_Normalize(&d, &d);
+    dist = VEC_NormalizeRet(&d, &d);
     state[4] = Ov254_PanelYForPhase(state, -1) - *(int *)(state[2] + 4);
     state[4] = state[4] > 0x7fff ? 0x7fff : (state[4] < -0x7fff ? -0x7fff : state[4]);
-    state[3] = FX_Mul(d.x, 0x400);
-    state[5] = FX_Mul(d.z, 0x400);
+    state[3] = Local_FX_Mul(d.x, 0x400);
+    state[5] = Local_FX_Mul(d.z, 0x400);
     if (dist > 0xa000) {
         return;
     }

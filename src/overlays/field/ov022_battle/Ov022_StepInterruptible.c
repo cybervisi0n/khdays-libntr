@@ -22,6 +22,9 @@
  * three separate grounds rather than one.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -107,8 +110,6 @@ extern void func_ov022_0209c700(struct Actor *pActor);
 extern int Anim_GetFrame(u16 *pAnimFlags, int nArg);
 /* SceneNode_Enable */
 extern void SceneNode_Enable(u16 *pAnimFlags);
-extern void VEC_Add(const VecFx32 *pA, const VecFx32 *pB,
-                    VecFx32 *pOut);
 
 int Ov022_StepInterruptible(struct Actor *pActor)
 {
@@ -141,7 +142,7 @@ int Ov022_StepInterruptible(struct Actor *pActor)
         }
         vecMove = vecDrift;
         vecMove.y = 0;
-        VEC_Add(&pActor->vecStep, &vecMove, &pActor->vecStep);
+        VEC_Add((const VecFx32 *)&pActor->vecStep, &vecMove, (VecFx32 *)&pActor->vecStep);
         if (Ov022_GetByte2770(pActor) != MODE_SECOND) {
             if (pActor->nRecoil < RECOIL_FLOOR) {
                 pActor->nRecoil = RECOIL_FLOOR;

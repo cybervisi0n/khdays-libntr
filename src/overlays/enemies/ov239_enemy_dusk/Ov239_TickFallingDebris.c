@@ -27,13 +27,10 @@
  *  - The flags at node+0x32 and sub-node+0xad are `ldrb` = UNSIGNED. Each cost a byte.
  */
 
-#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
 
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z) {
-    vec->x = x;
-    vec->y = y;
-    vec->z = z;
-}
+
+#include "nitro/fx/fx.h"
 
 extern void Ov107_BuildAndSendUpdate(int a, int b, int c, int d);
 extern int Vec3TransformViaTempMtx(void *a, int m, void *d);
@@ -54,7 +51,7 @@ void Ov239_TickFallingDebris(int *self) {
         b.w = *(int *)(*node + 0x80);
         VEC_Set(&b.v, 0, 0x100, 0x1350);
         Vec3TransformViaTempMtx(&b.v, *node + 0xa0, &b.v);
-        VEC_Add(&b.v, *node + 0x74, &b.v);
+        VEC_Add((const VecFx32 *)&b.v, (const VecFx32 *)(*node + 0x74), (VecFx32 *)&b.v);
         Ov239_ContactSweep(node, 0, &b.v);
     }
     if (*(unsigned char *)(node[1] + 0xad) == 0) {

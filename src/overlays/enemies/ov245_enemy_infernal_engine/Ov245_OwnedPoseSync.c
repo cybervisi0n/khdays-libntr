@@ -3,6 +3,9 @@
  * the owner is notified (020c5c54), the base sync (020c6980) runs, then the placement is copied
  * into the +0x38c item's +0x10 and that one's +0x10 into the +0x388 target's +0x10. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -17,7 +20,7 @@ void Ov245_OwnedPoseSync(int self, int a) {
     VecFx32 pos;
 
     Srt_SetRotationQuat(self + 0xa0, (void *)(*(int *)(*(int *)(self + 0x3dc) + 0x448) + 4));
-    VEC_Add((VecFx32 *)(*(int *)(*(int *)(self + 0x3dc) + 0x448) + 0x14), (VecFx32 *)(self + 0x3d0), &pos);
+    VEC_Add((const VecFx32 *)(*(int *)(*(int *)(self + 0x3dc) + 0x448) + 0x14), (const VecFx32 *)(self + 0x3d0), &pos);
     Ov107_MoveNodeAndRelayout((Actor *)self, &pos);
     Ov107_ProcessObjectTick(self, a);
     ((struct Ov245Item *)*(int *)(self + 0x38c))->pose = *(Pose44 *)(self + 0xa0);

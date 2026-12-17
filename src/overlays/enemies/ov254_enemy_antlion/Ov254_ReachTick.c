@@ -7,9 +7,13 @@
  * full reach +0x18 takes the tip, the owner is knocked back there (mode 0) and it latches.
  * Latched, for 0xdd0 more (+0x28) a sphere at +0x18 grows to 10.0 and is tested instead. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 typedef struct { int m[4]; VecFx32 trans; int pad[4]; } Srt;
 typedef struct { VecFx32 a; VecFx32 d; int len; int r; } Capsule;
@@ -55,7 +59,7 @@ void Ov254_ReachTick(int *node)
     state[9] = state[9] > 0x7f8 ? 0x7f8 : (state[9] < 0 ? 0 : state[9]);
     ((struct Hw60 *)(*state + 0x60))->hi &= ~0x80;
     Ov107_MoveNodeAndRelayout((Actor *)(*state), &anchor);
-    VEC_Subtract((VecFx32 *)(*(int *)(*(int *)(*state + 0x38c) + 0x3dc) + 0x190), &anchor, &dir);
+    VEC_Subtract((const VecFx32 *)(*(int *)(*(int *)(*state + 0x38c) + 0x3dc) + 0x190), &anchor, &dir);
     VEC_Normalize(&dir, &dir);
     if (dir.y < -0x92d) {
         VecSet(&dir, 0, -0x92d, 0xd1b);
@@ -63,7 +67,7 @@ void Ov254_ReachTick(int *node)
         VecSet(&dir, 0, 0x92d, 0xd1b);
     } else {
         VecSet(&flat, dir.x, 0, dir.z);
-        VecSet(&dir, 0, dir.y, VEC_Normalize(&flat, &flat));
+        VecSet(&dir, 0, dir.y, VEC_NormalizeRet(&flat, &flat));
     }
     Vec3TransformViaTempMtx((VecFx32 *)(state + 3), (Srt *)(*(int *)(*state + 0x38c) + 0xa0), &dir);
     cap.a = anchor;
@@ -74,7 +78,7 @@ void Ov254_ReachTick(int *node)
     if (*((unsigned char *)state + 0x2d) == 0) {
         ScaleVec3Fx12(cap.len, &cap.d, &tip);
         if (state[9] >= 0x7f8) {
-            VEC_Add(&cap.a, &tip, (VecFx32 *)(state + 6));
+            VEC_Add((const VecFx32 *)&cap.a, &tip, (VecFx32 *)(state + 6));
             func_ov107_020c0b90(*state, 0, *(VecFx32 *)(state + 6), 0);
             *((unsigned char *)state + 0x2d) = 1;
             return;
@@ -83,7 +87,7 @@ void Ov254_ReachTick(int *node)
         hit = Collision_CastRay(*(void **)(item + 0x7c), &cap.a, &tip);
         if (hit != 0 && hit->c == 0) {
             ScaleVec3Fixed27(hit->d, &tip, &tip);
-            VEC_Add(&cap.a, &tip, (VecFx32 *)(state + 6));
+            VEC_Add((const VecFx32 *)&cap.a, &tip, (VecFx32 *)(state + 6));
             func_ov107_020c0b90(*state, 0, *(VecFx32 *)(state + 6), 0);
             *((unsigned char *)state + 0x2d) = 1;
             return;
@@ -96,7 +100,7 @@ void Ov254_ReachTick(int *node)
             return;
         }
         ScaleVec3Fixed27(hit->d, &tip, &tip);
-        VEC_Add(&cap.a, &tip, (VecFx32 *)(state + 6));
+        VEC_Add((const VecFx32 *)&cap.a, &tip, (VecFx32 *)(state + 6));
         func_ov107_020c0b90(*state, 0, *(VecFx32 *)(state + 6), 0);
         *((unsigned char *)state + 0x2d) = 1;
         return;

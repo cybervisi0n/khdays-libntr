@@ -8,6 +8,9 @@
  * container goes back as soon as the slot exists.
  */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "nitro/types.h"
 
 #define CONTAINER_HEAP 6

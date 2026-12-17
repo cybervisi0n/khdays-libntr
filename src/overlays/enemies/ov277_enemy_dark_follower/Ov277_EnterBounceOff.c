@@ -4,6 +4,9 @@
  * anchor to the +0x384 item's +0x3bc target's +0x14 point, +0x2c clears and the node moves to
  * 020ce09c. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -26,7 +29,7 @@ void Ov277_EnterBounceOff(int *node) {
     *(VecFx32 *)(state + 0x10) = data_02042240;
     ScaleVec3Fx12(0x20000, (VecFx32 *)(state + 0x10), (VecFx32 *)(state + 0x10));
     *(VecFx32 *)(state + 0x13) = *(VecFx32 *)state[7];
-    VEC_Subtract((VecFx32 *)(*(int *)(*(int *)(*state + 0x384) + 0x3bc) + 0x14), (VecFx32 *)state[7], &d);
+    VEC_Subtract((const VecFx32 *)(*(int *)(*(int *)(*state + 0x384) + 0x3bc) + 0x14), (const VecFx32 *)state[7], &d);
     state[0xc] = VEC_Mag(&d) / 8;
     state[0xb] = 0;
     SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), Ov277_LeapToCoreTick);

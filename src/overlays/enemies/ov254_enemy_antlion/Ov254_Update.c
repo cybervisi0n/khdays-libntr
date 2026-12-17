@@ -7,6 +7,8 @@
  * zero it. The velocity goes to the actor's +0xf0 with x / z cleared and +0x24 takes the +8
  * track position. */
 
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -16,7 +18,7 @@ extern void Srt_SetRotationQuat(int a, void *b);
 extern int Ov254_PanelYForPhase(int *state, int a);
 extern const VecFx32 data_02042264;
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -30,13 +32,13 @@ void Ov254_Update(int *node)
     case 2:
     case 4:
     case 0xb:
-        rate = FX_Mul(*(int *)(node[0] + 0x2c), 0x800);
+        rate = Local_FX_Mul(*(int *)(node[0] + 0x2c), 0x800);
         break;
     case 5:
-        rate = FX_Mul(*(int *)(node[0] + 0x2c), state[0x20] != 0 ? 0x1000 : 0x1800);
+        rate = Local_FX_Mul(*(int *)(node[0] + 0x2c), state[0x20] != 0 ? 0x1000 : 0x1800);
         break;
     case 7:
-        rate = FX_Mul(*(int *)(node[0] + 0x2c), 0x1000);
+        rate = Local_FX_Mul(*(int *)(node[0] + 0x2c), 0x1000);
         break;
     }
     state[0xc] = Angle_TurnToward(state[0xc], state[0xd], rate, 0);
@@ -60,16 +62,16 @@ void Ov254_Update(int *node)
         }
         state[4] = Ov254_PanelYForPhase(state, -1) - *(int *)(state[2] + 4);
         if (state[0x1e] != 0) {
-            state[4] = FX_Mul(state[4] + state[0x18], 0x80);
+            state[4] = Local_FX_Mul(state[4] + state[0x18], 0x80);
         } else if (state[4] >= 0 && state[0x18] >= state[4]) {
             state[0x18] = 0;
         } else {
-            state[4] = state[0x18] + FX_Mul(state[4], 0x80);
+            state[4] = state[0x18] + Local_FX_Mul(state[4], 0x80);
         }
         break;
     case 2:
     case 7:
-        state[4] = FX_Mul(Ov254_PanelYForPhase(state, -1) - *(int *)(state[2] + 4), 0x80);
+        state[4] = Local_FX_Mul(Ov254_PanelYForPhase(state, -1) - *(int *)(state[2] + 4), 0x80);
         break;
     case 5:
     case 6:

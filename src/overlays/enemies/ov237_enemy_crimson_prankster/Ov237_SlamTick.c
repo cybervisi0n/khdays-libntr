@@ -5,14 +5,15 @@
  * The +0x3c aim point follows the +0x3d8 partner (020cdb50); once the +4 rig is idle bit 6 of the +0x60
  * high byte clears and the next move is 2. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-typedef struct { int m[9]; } Mtx33;
 typedef struct { VecFx32 pos; VecFx32 axis[3]; int ext[3]; } Box;
 
-extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
 
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern void Ov107_BuildAndSendUpdate(int actor, int bank, int variant, int at);
@@ -33,7 +34,7 @@ void Ov237_SlamTick(int *node)
     int *state = (int *)node[1];
     VecFx32 hand;
     VecFx32 off;
-    Mtx33 rot;
+    MtxFx33 rot;
     Box box;
     VecFx32 push;
 
@@ -46,7 +47,7 @@ void Ov237_SlamTick(int *node)
 
             MTX_RotY33_(&rot, data_0203d210[idx], data_0203d210[idx + 1]);
         }
-        MTX_MultVec33(&off, &rot, &off);
+        MTX_MultVec33((const VecFx32 *)&off, &rot, (VecFx32 *)&off);
         VEC_Add(&hand, &off, &hand);
         state[0xd]--;
         func_ov107_020c0b90(*state, 3, hand, 0);

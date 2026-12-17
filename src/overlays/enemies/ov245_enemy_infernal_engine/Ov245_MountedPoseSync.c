@@ -3,6 +3,9 @@
  * added to the +0x3a0 position, then the anchor's +0x14 position is added; the owner is notified
  * (020c5c54), the seat's motion runs (020c9ec8) and the base sync (020c6980) finishes. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -16,8 +19,8 @@ void Ov245_MountedPoseSync(int self, int a) {
 
     Srt_SetRotationQuat(self + 0xa0, (void *)(*(int *)(*(int *)(self + 0x398) + 0x44c) + 4));
     Vec3TransformViaTempMtx(&off, (void *)(self + 0xa0), (VecFx32 *)(*(int *)(self + 0x39c) + 0x2c));
-    VEC_Add((VecFx32 *)(self + 0x3a0), &off, (VecFx32 *)(self + 0x3a0));
-    VEC_Add((VecFx32 *)(self + 0x3a0), (VecFx32 *)(*(int *)(*(int *)(self + 0x398) + 0x44c) + 0x14), &off);
+    VEC_Add((const VecFx32 *)(self + 0x3a0), &off, (VecFx32 *)(self + 0x3a0));
+    VEC_Add((const VecFx32 *)(self + 0x3a0), (const VecFx32 *)(*(int *)(*(int *)(self + 0x398) + 0x44c) + 0x14), &off);
     Ov107_MoveNodeAndRelayout((Actor *)self, &off);
     Ov107_RefreshAndSelectChild(*(int *)(self + 0x39c), a);
     Ov107_ProcessObjectTick(self, a);

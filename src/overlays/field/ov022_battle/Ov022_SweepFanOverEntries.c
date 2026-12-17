@@ -15,6 +15,9 @@
  * written into the first free slot of the hit-id list.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022FanQuery */
 
 #include "nitro/types.h"
@@ -109,7 +112,7 @@ int Ov022_SweepFanOverEntries(struct Actor *pActor, struct FanQuery *pFan, struc
                 pEntry = func_ov022_0209ee54(pActor, nEntry, pFan->nGroup, pFan->pHitIds);
                 if (pEntry != 0) {
                     func_ov022_020ad44c(&vecPoint, pEntry);
-                    VEC_Add(&pFan->vecOrigin, &pFan->vecDir, &vecTip);
+                    VEC_Add((const VecFx32 *)&pFan->vecOrigin, (const VecFx32 *)&pFan->vecDir, &vecTip);
                     if (VEC_Distance(&vecPoint, &vecTip) <= pFan->nRadius + pEntry->nReach) {
                         VEC_Subtract(&vecPoint, &vecTip, &vecToPoint);
                         if (VEC_Mag(&vecToPoint) != 0) {

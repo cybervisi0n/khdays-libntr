@@ -18,7 +18,7 @@
  *
  *     spread = 0x1000 - |t|                    -- widest at t == 0, zero at either extreme
  *     off    = rand(|spread * 2| + 1) - spread -- uniform in [-spread, +spread]
- *     off    = FX_Mul(off, PI)                 -- Q12 turns -> Q12 radians
+ *     off    = Local_FX_Mul((int)off, PI)                 -- Q12 turns -> Q12 radians
  *
  * i.e. at mid-range the heading is scattered across the full +/-PI circle, and as the target
  * approaches either end of the band the scatter collapses onto the exact bearing. The sign of t
@@ -34,17 +34,22 @@
  * returns long long, so mwcc materialises -spread and adds it. Same mechanism as the `+ (v - v)`
  * copy artifact (deferred-ties.md) -- here the addend is real, so no dummy is needed. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern VecFx32 data_02042258;
 extern const short data_0203d210[];
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -65,7 +70,7 @@ void Ov247_PickApproachDir(int *ctx, VecFx32 *out) {
 
     VEC_Subtract((const VecFx32 *)(ctx[2] + 0x74), (const VecFx32 *)ctx[0x14], &v);
     v.y = 0;
-    gap = VEC_Normalize(&v, &v);
+    gap = VEC_NormalizeRet(&v, &v);
     gap = gap - *(int *)(ctx[2] + 0x80) - *(int *)(ctx[0] + 0x80);
     reach = *(int *)(ctx[0] + 0x2d8);
     if (reach < 0x1000) {
@@ -85,7 +90,7 @@ void Ov247_PickApproachDir(int *ctx, VecFx32 *out) {
     if (off < 0) {
         off = -off;
     }
-    off = FX_Mul(RandNextScaled(off + 1) + (-spread), 0x3244);
+    off = Local_FX_Mul(RandNextScaled(off + 1) + (-spread), 0x3244);
 
     if (t > 0) {
         rad = (FX_Atan2(-v.x, -v.z) + 0x3244) - off;

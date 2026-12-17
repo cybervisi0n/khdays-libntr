@@ -10,6 +10,9 @@
  * raised in place; the second walk reuses the distance temporary as its index and keeps its
  * entry pointer block-scoped. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -74,7 +77,7 @@ int Ov015_SpotDefFindNearestFreeEntry(Ov015Spot *pSpot, Ov015SpotDef *pDef, VecF
             if (pEntry->nKind == 2) {
                 pPickup = pEntry->u.pPickup;
                 if ((u16)(((u32)GameState_GetField(pPickup->nStateField, pPickup->nStateBit) & 0xfffe) >> 1) == 0) {
-                    nDist = VEC_Distance(pFrom, Ov002_Element_CallHook2C(pPickup));
+                    nDist = VEC_Distance(pFrom, (const VecFx32 *)(Ov002_Element_CallHook2C(pPickup)));
                     if (nBest > nDist) {
                         nBest = nDist;
                         nId = pEntry->nId;

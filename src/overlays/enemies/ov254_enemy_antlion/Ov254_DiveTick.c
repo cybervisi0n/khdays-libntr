@@ -4,6 +4,8 @@
  * reaction 0x16d/0x12 fires at the track (+0x70 bit 1). Once the +4 item's +0xad byte clears the
  * next move is 0xb. */
 
+
+
 #include "nitro/types.h"
 
 extern void Ov254_KnockbackAtFeet(int actor, int side);
@@ -13,7 +15,7 @@ extern const short data_0203d210[];
 
 #define ANG2IDX(a) ((unsigned short)(((long long)(a) * 0x28be60db9391LL + 0x80000000000LL) >> 44) >> 4)
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -25,7 +27,7 @@ void Ov254_DiveTick(int *node)
     state[0x11] += *(int *)(node[0] + 0x2c);
     t = state[0x11] > 0x1650 ? 0x1650 : (state[0x11] < 0 ? 0 : state[0x11]);
     if (t >= 0x660) {
-        state[4] = FX_Mul(data_0203d210[ANG2IDX((t - 0x660) * 0x1922 / 0xff0) * 2], state[0x15]) -
+        state[4] = Local_FX_Mul(data_0203d210[ANG2IDX((t - 0x660) * 0x1922 / 0xff0) * 2], state[0x15]) -
                    (*(int *)(state[2] + 4) - state[0x14]);
     }
     if ((*((u8 *)state + 0x70) & 1) == 0 && state[0x11] >= 0) {

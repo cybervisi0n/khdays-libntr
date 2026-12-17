@@ -8,6 +8,9 @@
  * 0x3d98), in which case the other; +0x18 becomes that point. The node then moves on to
  * 020cf3a4. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -26,7 +29,7 @@ extern const VecFx32 data_02041dc8;
 
 #define ANG2IDX(a) ((unsigned short)(((long long)(a) * 0x28be60db9391LL + 0x80000000000LL) >> 44) >> 4)
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -48,10 +51,10 @@ void Ov254_RerouteTick(int *node)
     } else if (t < 0) {
         t = 0;
     }
-    state[4] = FX_Mul(data_0203d210[ANG2IDX(t * 0x1922 / 0x2a80) * 2], state[0x15]) -
+    state[4] = Local_FX_Mul(data_0203d210[ANG2IDX(t * 0x1922 / 0x2a80) * 2], state[0x15]) -
                (*(int *)(state[2] + 4) - state[0x14]);
-    state[3] = FX_Mul(data_0203d210[ANG2IDX(state[0xc]) * 2], 0x200);
-    state[5] = FX_Mul(data_0203d210[ANG2IDX(state[0xc]) * 2 + 1], 0x200);
+    state[3] = Local_FX_Mul(data_0203d210[ANG2IDX(state[0xc]) * 2], 0x200);
+    state[5] = Local_FX_Mul(data_0203d210[ANG2IDX(state[0xc]) * 2 + 1], 0x200);
     if ((*((u8 *)state + 0x70) & 1) == 0 && state[0x11] >= 0) {
         *((u8 *)state + 0x70) |= 1;
         Ov254_KnockbackAtFeet(*state, -1);
@@ -73,19 +76,19 @@ void Ov254_RerouteTick(int *node)
             }
         }
         for (i = 0; i < 2; i++) {
-            VEC_Subtract(&pts[i], (VecFx32 *)state[2], &pts[i]);
+            VEC_Subtract(&pts[i], (const VecFx32 *)state[2], &pts[i]);
             pts[i].y = 0;
         }
         pick = VEC_Mag(&pts[0]) <= VEC_Mag(&pts[1]) ? 1 : 0;
         *(int *)(*state + 0x3dc) = Ov107_FindNearestObject(*state, 0);
         if (*(int *)(*state + 0x3dc) != 0) {
             item = *(int *)(*state + 4);
-            VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x3dc) + 0x190), &pts[pick], &d);
+            VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x3dc) + 0x190), &pts[pick], &d);
             if (Collision_CastSphere(*(void **)(item + 0x7c), &pts[pick], &d, 0x3d98) != 0) {
                 pick ^= 1;
             }
         }
-        VEC_Add(&pts[pick], (VecFx32 *)state[2], (VecFx32 *)(state + 6));
+        VEC_Add(&pts[pick], (const VecFx32 *)state[2], (VecFx32 *)(state + 6));
     }
     SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), Ov254_ApproachTick);
 }

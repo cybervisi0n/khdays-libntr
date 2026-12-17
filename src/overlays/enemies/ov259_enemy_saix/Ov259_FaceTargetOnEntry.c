@@ -2,7 +2,10 @@
  * the heading to it (atan2 of the flattened owner->target vector) into node[0x1f]/[0x1e]; then
  * register the think callback. */
 
-extern short FX_Atan2(int x, int z);
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 extern void SetIndexedSlot(int self, int idx, void *cb);
 extern void Ov259_EnterLunge(void);
 
@@ -12,7 +15,7 @@ void Ov259_FaceTargetOnEntry(int param_1) {
     *(char *)((char *)node + 0xac) = 0;
     if (node[3] != 0) {
         int heading;
-        VEC_Subtract((void *)(node[3] + 0x190), (void *)(*node + 0xb0), aim);
+        VEC_Subtract((const VecFx32 *)(node[3] + 0x190), (const VecFx32 *)(*node + 0xb0), (VecFx32 *)aim);
         heading = FX_Atan2(aim[0], aim[2]);
         node[0x1f] = heading;
         node[0x1e] = heading;

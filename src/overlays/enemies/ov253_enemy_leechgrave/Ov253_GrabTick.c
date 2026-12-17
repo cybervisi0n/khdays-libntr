@@ -10,9 +10,14 @@
  * timer clears and the tick hands over to Ov253_CarryHoldTick; without one, pose 7 plays and the tick
  * hands over to Ov253_EnterReaction. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 typedef struct { int value; } Fx32;
 typedef struct { Fx32 x, y, z; } FxVec;
@@ -71,8 +76,8 @@ void Ov253_GrabTick(int *node)
             while (other != 0) {
                 if (((struct Bits40 *)(other + 0x40))->bit1 && (((struct hw60 *)(other + 0x60))->lo & 1) != 0
                     && (*(u64 **)(other + 0x18c) == 0 || (**(u64 **)(other + 0x18c) & 0x2000) == 0)) {
-                    VEC_Subtract((void *)(other + 0x74), &sphere.center, &d);
-                    if (VEC_Normalize(&d, &d) <= *(int *)(other + 0x80) + sphere.nRadius
+                    VEC_Subtract((const VecFx32 *)(other + 0x74), (const VecFx32 *)&sphere.center, &d);
+                    if (VEC_NormalizeRet(&d, &d) <= *(int *)(other + 0x80) + sphere.nRadius
                         && Ov107_InvokeHitCallback(other, *state, *(int *)(*state + 0x384), 6, &data_02041dc8, 0) != 0) {
                         *(int *)(*state + 0x3bc) = other;
                         break;
@@ -85,12 +90,12 @@ void Ov253_GrabTick(int *node)
         if (*(int *)(*state + 0x3bc) != 0) {
             long long t;
 
-            VEC_Subtract(&sphere.center, (void *)(*(int *)(*state + 0x3bc) + 0x74), &d);
+            VEC_Subtract((const VecFx32 *)&sphere.center, (const VecFx32 *)(*(int *)(*state + 0x3bc) + 0x74), &d);
             t = func_020201b8(q * 2, 3);
             push.x = (int)((t * d.x + 0x80000000LL) >> 32);
             push.y = (int)((t * d.y + 0x80000000LL) >> 32);
             push.z = (int)((t * d.z + 0x80000000LL) >> 32);
-            VEC_Add((void *)(*(int *)(*state + 0x3bc) + 0xe4), &push, (void *)(*(int *)(*state + 0x3bc) + 0xe4));
+            VEC_Add((const VecFx32 *)(*(int *)(*state + 0x3bc) + 0xe4), &push, (VecFx32 *)(*(int *)(*state + 0x3bc) + 0xe4));
         }
     }
     if (*(u8 *)state[2] != 0) {

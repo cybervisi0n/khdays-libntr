@@ -1,6 +1,7 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct QuerySphere {
     VecFx32 position;
@@ -39,6 +40,9 @@ extern void Ov107_BuildAndSendUpdate(struct Actor *owner, int reactionId,
                                 int reactionMode, int context);
 
 /* Apply a scaled area hit once per actor and emit the corresponding reaction effect. */
+
+#include "nitro/fx/fx_vec.h"
+
 void *Ov281_ApplyAreaHit(struct Ov281HitReactionState *state, u32 mode,
                           QuerySphere *query, VecFx32 *position, int scale)
 {
@@ -73,10 +77,10 @@ void *Ov281_ApplyAreaHit(struct Ov281HitReactionState *state, u32 mode,
         do {
             bit = (u8)(1 << candidates[i]->id02);
             if ((state->hitMask3d & bit) == 0) {
-                VEC_Subtract(&candidates[i]->position74,
-                             &state->owner->position74, &direction);
+                VEC_Subtract((const VecFx32 *)&candidates[i]->position74,
+                             (const VecFx32 *)&state->owner->position74, &direction);
                 direction.y = 0;
-                if (VEC_Normalize(&direction, &direction) == 0) {
+                if (VEC_NormalizeRet(&direction, &direction) == 0) {
                     direction = forward;
                 }
                 ScaleVec3Fx12(scale, &direction, &direction);
@@ -87,12 +91,12 @@ void *Ov281_ApplyAreaHit(struct Ov281HitReactionState *state, u32 mode,
                     if (position != 0) {
                         output = *position;
                     } else if (query != 0) {
-                        VEC_Subtract(&candidates[i]->position74,
-                                     &query->position, &output);
+                        VEC_Subtract((const VecFx32 *)&candidates[i]->position74,
+                                     (const VecFx32 *)&query->position, &output);
                         VEC_Normalize(&output, &output);
                         ScaleVec3Fx12(query->radius, &output, &output);
                         VEC_Add(&output, &direction, &output);
-                        VEC_Add(&output, &query->position, &output);
+                        VEC_Add(&output, (const VecFx32 *)&query->position, &output);
                     }
                     func_ov107_020c0b90(state->owner, 0, output, 0);
                     state->hitMask3d |= bit;

@@ -8,6 +8,10 @@
  * in. The low bit of the template's ninth word decides whether the halfword
  * near the top of the tail is left at zero or set to half a step.
  */
+#include "nitro/fx/fx.h"
+
+
+
 
 #include "nitro/types.h"
 

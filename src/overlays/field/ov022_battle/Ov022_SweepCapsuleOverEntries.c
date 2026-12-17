@@ -12,6 +12,9 @@
  * written into the first free slot of the capsule's hit-id list.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022Capsule (with the list this variant carries) */
 
 #include "nitro/types.h"
@@ -88,7 +91,7 @@ int Ov022_SweepCapsuleOverEntries(struct Actor *pActor, struct Capsule *pCap, st
     } else if ((pCtx->nOwnerFlags & HIT_OPEN) == 0 && (pActor->nFlags & FLAG_BIT12) == 0) {
         return 0;
     }
-    VEC_Subtract(&pCap->vecB, &pCap->vecA, &vecDir);
+    VEC_Subtract((const VecFx32 *)&pCap->vecB, (const VecFx32 *)&pCap->vecA, &vecDir);
     nEntry = 0;
     if (func_ov022_020882f8() > 0) {
         do {

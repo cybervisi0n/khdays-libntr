@@ -1,4 +1,9 @@
 /* MWCC opt_dead_assignments must stay off: its default pass changes the post-call register/store schedule. */
+
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
 #pragma opt_dead_assignments off
 /* Ov022_RunContactMode0 -- sweep a scaled contact slot's fan and fire.
  *
@@ -13,16 +18,6 @@
  */
 
 #include "nitro/types.h"
-
-typedef struct {
-    int x;
-    volatile int y;
-    int z;
-} VecFx32;
-
-typedef struct {
-    int m[3][3];
-} MtxFx33;
 
 /* Ov022ScaledFanSlot: a contact slot whose fan offset / radius / spread follow the actor's scale */
 struct ScaledFanSlot {
@@ -144,8 +139,6 @@ struct Actor {
 
 extern short data_0203d210[];            /* sin, cos pairs by angle >> 4 */
 
-extern void MTX_RotY33_(MtxFx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(VecFx32 *pVec, MtxFx33 *pMtx, VecFx32 *pOut);
 extern void Ov022_ApplyScaleControl(void *pControl, VecFx32 *pVec, int *pRadius, int *pSpread,
                                 int nScale);                   /* Ov022_ApplySlotScale */
 
@@ -155,7 +148,6 @@ extern int Ov022_ComputeStrengthDamage(struct Actor *pActor, int fxDamageFactor,
 extern int Slot_EvalPackedParam(int nId, int nRule);
 extern int Ov022_RunCommandHandlers(struct Actor *pActor, struct FanQuery *pFan,
                                struct SweepHit *pCtx);          /* Ov022_RunCommandHandlers */
-extern int FX_Atan2Idx(int x, int z);
 extern void Ov022_EmitEventBlocks(struct Actor *pActor, int nKind, u32 nAngle,
                                 VecFx32 *pAt);                 /* Ov022_EmitEventBlocks */
 extern void Ov022_FireChargeRelease(struct Actor *pActor);
@@ -190,7 +182,7 @@ void Ov022_RunContactMode0(struct Actor *pActor, struct ScaledFanSlot *pSlot, sh
     vecDir.x = -data_0203d210[nTrig];
     vecDir.z = -data_0203d210[nTrig + 1];
     MTX_RotY33_(&mtx, vecDir.x, vecDir.z);
-    MTX_MultVec33(&pSlot->vecOffset, &mtx, &vecOff);
+    MTX_MultVec33((const VecFx32 *)&pSlot->vecOffset, &mtx, (VecFx32 *)&vecOff);
     fan.vecDir = vecDir;
     fan.nRadius = pSlot->nRadius;
     fan.nGroup = pActor->nSlotIndex;
@@ -198,7 +190,7 @@ void Ov022_RunContactMode0(struct Actor *pActor, struct ScaledFanSlot *pSlot, sh
     fan.nFlags = 0;
     fan.pHitIds = pHitIds;
     Ov022_ApplyScaleControl(&pSlot->vecOffset, &vecOff, &fan.nRadius, &fan.nCosSpread, pBody->nScale);
-    VEC_Add(&pActor->vecAim, &vecOff, &fan.vecOrigin);
+    VEC_Add((const VecFx32 *)&pActor->vecAim, &vecOff, (VecFx32 *)&fan.vecOrigin);
     ctx.nMatchMask = HIT_MATCH_ANY;
     ctx.nAmount = 0;
     ctx.bMatched = Ov022_SearchMatchingRow(pActor, bFull, &ctx.nMatchMask, &ctx.nAmount);

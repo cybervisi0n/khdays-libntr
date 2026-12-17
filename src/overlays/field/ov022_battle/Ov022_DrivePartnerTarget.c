@@ -29,6 +29,10 @@
  * for the desc's rest time.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ActorNode */
 
 #include "nitro/types.h"
@@ -211,12 +215,12 @@ extern struct Actor *GetEntryField20ByIndex(int nIndex);                        
 extern int Ov022_SteerPartnerToPoint(struct Actor *pSelf, struct Actor *pLeader, VecFx32 *pPoint, int bNoClimb);   /* Ov022_SteerPartnerToPoint */
 extern int Ov022_IsState9Or6WithFlag200(u32 *pRun);                                      /* ov022_IsState9Or6WithFlag200 */
 extern int Ov022_IsActionBlocked(u32 *pRun);                                      /* Ov022_IsActionBlocked */
-extern short FX_Atan2Idx(int y, int x);
 
 #define CLAMP(v, lo, hi) ((v) > (hi) ? (hi) : ((v) < (lo) ? (lo) : (v)))
 
 void Ov022_DrivePartnerTarget(struct Actor *pActor, struct Actor *pLeader, VecFx32 *pPoint)
 {
+    int dist;
     VecFx32 vecDir;
     VecFx32 vecFoot;
     VecFx32 vecOther;
@@ -314,7 +318,7 @@ void Ov022_DrivePartnerTarget(struct Actor *pActor, struct Actor *pLeader, VecFx
             }
             if (!bSkip) {
                 if (pSlot->nState == SLOT_ENGAGED && (pSlot->pDesc->nMode30 != 0 || pSlot->pDesc->nMode34 != 0)) {
-                    nDist = VEC_Distance(pPoint, &pActor->vecAim);
+                    nDist = VEC_Distance(pPoint, (const VecFx32 *)&pActor->vecAim);
                     bInRange = 1;
                     if (pActor->pRefItem != 0) {
                         bInRange = func_ov022_020afd38(pActor, pActor->pRefItem->pPlace->vecPos.y);
@@ -338,7 +342,7 @@ void Ov022_DrivePartnerTarget(struct Actor *pActor, struct Actor *pLeader, VecFx
                     pActor->pick.nIndex = pick.nIndex;
                     Ov022_ResolveTargetPick(pActor);
                     nInv = func_ov022_020afd78(pActor);
-                    nDist = VEC_Distance(&pActor->pRefItem->pPlace->vecPos, pPoint);
+                    nDist = VEC_Distance((const VecFx32 *)&pActor->pRefItem->pPlace->vecPos, pPoint);
                     if (nInv + (pSlot->pDesc->nReachOuter + pSlot->nReachBonus) > nDist && pActor->pRefEntity->nState != NODE_STATE_GONE
                         && func_ov022_020afd38(pActor, pActor->pRefItem->pPlace->vecPos.y) != 0) {
                         nState = SLOT_ENGAGED;
@@ -351,8 +355,9 @@ void Ov022_DrivePartnerTarget(struct Actor *pActor, struct Actor *pLeader, VecFx
                 if (nActive >= 0 && nSlotIdx >= 0) {
                     vecFoot = pActor->vecAim;
                     vecFoot.y += FOOT_RAISE;
-                    VEC_Subtract(&pActor->pRefItem->pPlace->vecPos, &vecFoot, &vecDir);
-                    nLen = VEC_Normalize(&vecDir, &vecDir);
+                    VEC_Subtract((const VecFx32 *)&pActor->pRefItem->pPlace->vecPos, &vecFoot, &vecDir);
+                    nLen = VEC_Mag(&vecDir);
+                    VEC_Normalize(&vecDir,&vecDir);
                     nLen = CLAMP(nLen - CAST_SHORTEN - func_ov022_020afd78(pActor), 0, nLen);
                     ScaleVec3Fx12(nLen, &vecDir, &vecDir);
                     pHit = EntityMgr_RunSphereCast((u16)nSlotIdx, &vecFoot, &vecDir, CAST_RADIUS, pActor->pNode);
@@ -407,9 +412,11 @@ void Ov022_DrivePartnerTarget(struct Actor *pActor, struct Actor *pLeader, VecFx
                 pActor->nFlags &= ~FLAG_BIT44;
                 if (pActor->nModelId == MODEL_PARTNER) {
                     if (Ov022_IsState9Or6WithFlag200(pActor->run) != 0 && pActor->pRefItem != 0) {
-                        VEC_Subtract(&pActor->pRefItem->pPlace->vecPos, &pActor->vecAim, &vecFace);
+                        VEC_Subtract((const VecFx32 *)&pActor->pRefItem->pPlace->vecPos, (const VecFx32 *)&pActor->vecAim, &vecFace);
                         vecFace.y = 0;
-                        if (VEC_Normalize(&vecFace, &vecFace) != 0) {
+                        dist = VEC_Mag(&vecFace);
+                        VEC_Normalize(&vecFace, &vecFace);
+                        if (dist != 0) {
                             pActor->nAngleBias = FX_Atan2Idx(-vecFace.x, -vecFace.z);
                             pActor->nButtons2 |= BUTTON2_FACE;
                         }

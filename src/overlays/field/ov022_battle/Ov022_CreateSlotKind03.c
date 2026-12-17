@@ -11,6 +11,10 @@
  * different factor, and carries two extra fields past the tail: a level byte and
  * one more template word.
  */
+#include "nitro/fx/fx.h"
+
+
+
 
 #include "nitro/types.h"
 

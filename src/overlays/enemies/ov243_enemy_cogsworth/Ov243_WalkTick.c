@@ -6,14 +6,18 @@
  * min(1.5 x speed, dist / 2) times the (clamped) dot with the offset; +0x28 is 30 x dt / 25.
  * Arriving inside the actor's +0x80 radius requests sub-state 2 and releases the slot. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 extern void Ov107_BuildAndSendUpdate(int actor, int id, int mode, void *anchor);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void SetIndexedSlot(int node, int slot, void *cb);
@@ -46,8 +50,8 @@ void Ov243_WalkTick(int node)
     speed = Ov107_ActionResource_GetOffsetAndScale(*(int *)(*state + 0x390), &fwd);
     limit = (int)(((long long)speed * 0x1800 + 0x800) >> 12);
     Vec3TransformViaTempMtx(&fwd, (void *)(*state + 0xa0), &fwd);
-    VEC_Subtract((VecFx32 *)state[7], (VecFx32 *)state[3], &d);
-    dist = VEC_Normalize(&d, &d);
+    VEC_Subtract((const VecFx32 *)state[7], (const VecFx32 *)state[3], &d);
+    dist = VEC_NormalizeRet(&d, &d);
     if (dist < limit) {
         limit = dist >> 1;
     }

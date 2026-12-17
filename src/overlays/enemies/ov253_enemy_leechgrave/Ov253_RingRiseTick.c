@@ -6,6 +6,10 @@
  * the body accepts (020cceb0) gets a kind-3 hit of strength 0x10. Once the height falls below the
  * body's +0xb4 floor plus 1.0 the +0x14 clock resets and brain slot +0x20 runs 020d372c. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct { VecFx32 pos; VecFx32 axis[3]; int radius; int flag; } Cylinder;
@@ -28,7 +32,7 @@ extern const VecFx32 data_02041dc8;
 
 #define FX_MUL(a, b) ((int)(((long long)(a) * (b) + 0x800) >> 12))
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -57,10 +61,10 @@ void Ov253_RingRiseTick(int *node)
     for (i = 0; i < *(int *)(state[1] + 0x8c); i++) {
         entry = *(char **)(state[1] + 0x90) + i * 0x38;
         idx = FX_RadToIdx(func_02020400(i * 0x6488, *(int *)(state[1] + 0x8c)));
-        *(int *)(entry + 0x2c) = state[2] + FX_Mul(data_0203d210[(idx >> 4) << 1], state[6]);
+        *(int *)(entry + 0x2c) = state[2] + Local_FX_Mul(data_0203d210[(idx >> 4) << 1], state[6]);
         *(int *)(entry + 0x30) = state[3];
         idx = FX_RadToIdx(func_02020400(i * 0x6488, *(int *)(state[1] + 0x8c)));
-        *(int *)(entry + 0x34) = state[4] + FX_Mul(data_0203d210[((idx >> 4) << 1) + 1], state[6]);
+        *(int *)(entry + 0x34) = state[4] + Local_FX_Mul(data_0203d210[((idx >> 4) << 1) + 1], state[6]);
         *(int *)entry = inv;
     }
     if (*(int *)(*state + 0x50) == 1) {
@@ -77,7 +81,7 @@ void Ov253_RingRiseTick(int *node)
         n = Ov107_CollectEntitiesTouchingDisc(*(int *)(*state + 0x388), &cyl, hits);
         for (i = 0; i < n; i++) {
             if (Ov253_IdIsFree(*(int *)(*state + 0x388), hits[i]) != 0) {
-                VEC_Subtract((VecFx32 *)(hits[i] + 0x74), &cyl.pos, &d);
+                VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&cyl.pos, &d);
                 d.y = 0;
                 VEC_Normalize(&d, &d);
                 ScaleVec3Fx12(0x1000, &d, &d);

@@ -5,8 +5,12 @@
  * entity's bit joins the result. The hits are added to the mask and, if any, reaction 0 mode 0x50
  * fires at the +8 point. Returns the new hit bits. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { VecFx32 p0; VecFx32 dir; int nLength; int nRadius; } Segment;
 
@@ -44,10 +48,10 @@ u8 Ov254_ReboundHitTest(int *state, int kind, VecFx32 *sphere, Segment *seg)
         if ((*((u8 *)state + 0x71) & bit) != 0) {
             continue;
         }
-        VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x74), &push);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
         VEC_Normalize(&push, &dir);
         push.y = 0;
-        if (VEC_Normalize(&push, &push) == 0) {
+        if (VEC_NormalizeRet(&push, &push) == 0) {
             push = data_02042258;
         }
         if (kind == 3) {
@@ -63,7 +67,7 @@ u8 Ov254_ReboundHitTest(int *state, int kind, VecFx32 *sphere, Segment *seg)
             VEC_Add(&dir, sphere, &dir);
         } else {
             ScaleVec3Fx12(seg->nLength, &seg->dir, &end);
-            VEC_Add(&end, seg, &end);
+            VEC_Add(&end, (const VecFx32 *)seg, &end);
             VEC_Add(&dir, &end, &dir);
         }
         VEC_Add(&dir, &push, &dir);

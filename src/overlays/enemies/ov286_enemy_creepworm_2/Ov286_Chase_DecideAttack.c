@@ -7,6 +7,9 @@ struct State {
     char *pActor;
     char pad04[0x14];
     void *pTarget;      /* 0x18 */
+
+#include "nitro/fx/fx_cp.h"
+
     char pad1c[0xc];
     int nElapsed28;
 };

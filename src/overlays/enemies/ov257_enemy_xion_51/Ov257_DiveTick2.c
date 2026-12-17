@@ -19,7 +19,7 @@ void Ov257_DiveTick2(int *node)
 
     state[0x10] = *(int *)(node[0] + 0x2c) * 30 / 2;
     Ov257_SteerToTarget(state, state[0x18], &dir, &speed);
-    ScaleVec3Fx12(speed, &dir, (VecFx32 *)(state + 4));
+    ScaleVec3Fx12((int)speed, &dir, (VecFx32 *)(state + 4));
     if (*(unsigned char *)state[3] != 0) {
         return;
     }

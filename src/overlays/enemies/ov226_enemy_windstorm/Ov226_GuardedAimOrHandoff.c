@@ -4,12 +4,15 @@
  * null, otherwise latch owner+0x1c7=2 and dispatch null. If the flag is set, hand the angle
  * to Ov226_Steer. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern int Ov226_MeasureTargetGap(int self, int a);
 extern void SetIndexedSlot(int self, int index, void *cb);
 
-extern fx16 FX_Atan2(int dx, int dz);
 extern int Ov226_ChooseMove(int self, int r);
 extern void Ov226_Steer(int self, int arg);
 void Ov226_GuardedAimOrHandoff(int self) {
@@ -20,7 +23,7 @@ void Ov226_GuardedAimOrHandoff(int self) {
         SetIndexedSlot(self, *(signed char *)(self + 0x20), 0);
         return;
     }
-    VEC_Subtract(obj + 0xe, (int *)obj[2], &buf);
+    VEC_Subtract((const VecFx32 *)(obj + 0xe), (const VecFx32 *)((int *)obj[2]), &buf);
     obj[0x16] = FX_Atan2(buf.x, buf.z);
     if (*(unsigned char *)(*(int *)(*obj + 0x384) + 0xad) == 0) {
         if (Ov226_ChooseMove(self, r) != 0) {

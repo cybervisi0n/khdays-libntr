@@ -5,8 +5,12 @@
  * bone's +0x14 (unit direction, length, radius 0x1800) is written into the +0x38c item's +0x58
  * and the base tick runs. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { VecFx32 origin; VecFx32 dir; int nLength; int nRadius; } Segment;
 typedef struct { char pad[0x58]; Segment seg; } Ov246Item;
@@ -57,8 +61,8 @@ void Ov247_TickHandler(int self)
     }
     seg.nRadius = 0x1800;
     seg.origin = *(VecFx32 *)(*(int *)(self + 0x394) + 0x14);
-    VEC_Subtract((VecFx32 *)(*(int *)(self + 0x398) + 0x14), &seg.origin, &seg.dir);
-    seg.nLength = VEC_Normalize(&seg.dir, &seg.dir);
+    VEC_Subtract((const VecFx32 *)(*(int *)(self + 0x398) + 0x14), (const VecFx32 *)&seg.origin, (VecFx32 *)&seg.dir);
+    seg.nLength = VEC_NormalizeRet((const VecFx32 *)&seg.dir, (VecFx32 *)&seg.dir);
     (*(Ov246Item **)(self + 0x38c))->seg = seg;
     Ov107_AiState_PostTickBase(self);
 }

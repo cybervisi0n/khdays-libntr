@@ -1,8 +1,9 @@
 /* Moves along the heading; queues action 2 when the animation ends. */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 extern int SetIndexedSlot();
-extern int MTX_RotY33_();
-extern int MTX_MultVec33();
 
 extern short data_0203d210[];
 
@@ -36,6 +37,6 @@ void Ov233_AiMoveUntilAnimEnd(unsigned char *obj) {
     s4 = (int)(((long long)*(int *)(mid + 0x40) * 0x28be60db9391LL + (0x800LL << 32)) >> 32);
     s4 = (int)((unsigned)(s4 << 4) >> 16) >> 4;
 
-    MTX_RotY33_(&local, data_0203d210[s4 * 2], data_0203d210[s4 * 2 + 1]);
-    MTX_MultVec33(*(unsigned char **)((unsigned char *)*(Inner **)mid + 0x490) + 0x2c, &local, mid + 0x10);
+    MTX_RotY33_((MtxFx33 *)&local, data_0203d210[s4 * 2], data_0203d210[s4 * 2 + 1]);
+    MTX_MultVec33((const VecFx32 *)(*(unsigned char **)((unsigned char *)*(Inner **)mid + 0x490) + 0x2c), (const MtxFx33 *)&local, (VecFx32 *)(mid + 0x10));
 }

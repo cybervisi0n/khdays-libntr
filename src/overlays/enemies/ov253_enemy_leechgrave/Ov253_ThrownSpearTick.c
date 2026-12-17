@@ -8,8 +8,11 @@
  * Past 45.0, or once blocked/grounded (+0x17a bits 0, 1, 3), the owner's reaction mode 7 fires and
  * pose 2 is requested. */
 
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { VecFx32 p0; VecFx32 dir; int nLength; int nRadius; } Segment;
 typedef struct { VecFx32 p0; VecFx32 dir; int nLength; } Ray;
@@ -28,7 +31,7 @@ extern int *List_First(void *list);
 extern int *List_Next(void *list);
 extern int Ov107_HitShape_IntersectSegment(int shape, Ray *ray, VecFx32 *out);
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -41,11 +44,11 @@ void Ov253_ThrownSpearTick(int *node)
     int i;
     int n;
 
-    state[9] += FX_Mul(state[8], *(int *)(node[0] + 0x2c) * 30);
+    state[9] += Local_FX_Mul(state[8], *(int *)(node[0] + 0x2c) * 30);
     ScaleVec3Fx12(state[8], (VecFx32 *)(state + 5), (VecFx32 *)(state + 2));
     if (state[0x11] == 0) {
         seg.p0 = *(VecFx32 *)state[1];
-        seg.nLength = VEC_Normalize((VecFx32 *)(state + 2), &seg.dir);
+        seg.nLength = VEC_NormalizeRet((const VecFx32 *)(state + 2), (VecFx32 *)&seg.dir);
         seg.nRadius = 0x200;
         n = Ov107_CollectSegmentOverlaps(*(int *)(*state + 0x388), &seg, hits);
         for (i = 0; i < n; i++) {
@@ -54,7 +57,7 @@ void Ov253_ThrownSpearTick(int *node)
             if (Ov253_IdIsFree(*(int *)(*state + 0x388), hits[i]) == 0) {
                 continue;
             }
-            VEC_Normalize((VecFx32 *)(state + 2), &push);
+            VEC_NormalizeRet((const VecFx32 *)(state + 2), &push);
             ScaleVec3Fx12(0x100, &push, &push);
             if (Ov107_InvokeHitCallback(hits[i], *state, *(int *)(*state + 0x388), 2, &push, 0) == 0) {
                 continue;
@@ -75,7 +78,7 @@ void Ov253_ThrownSpearTick(int *node)
 
         grid = *(int *)(*state + 4);
         ray.p0 = *(VecFx32 *)state[1];
-        ray.nLength = VEC_Normalize((VecFx32 *)(state + 2), &ray.dir);
+        ray.nLength = VEC_NormalizeRet((const VecFx32 *)(state + 2), (VecFx32 *)&ray.dir);
         for (link = List_First((void *)(grid + 0x80)); link != 0; link = List_Next((void *)(grid + 0x80))) {
             obj = *link;
             if ((((Hw60 *)(obj + 0x60))->lo & 1) == 0 || (((Hw60 *)(obj + 0x60))->lo & 0x80) != 0

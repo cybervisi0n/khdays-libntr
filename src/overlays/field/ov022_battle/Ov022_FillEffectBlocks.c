@@ -11,6 +11,9 @@
  * word, a count of one, and the caller's own point.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -64,7 +67,6 @@ struct EffectRequest {
 extern const s16 data_0203d210[];
 
 extern void func_ov022_020ad44c(VecFx32 *pOut, struct Actor *pActor);
-extern void MI_CpuFill8(void *pDst, u8 nByte, u32 nSize);
 
 void Ov022_FillEffectBlocks(struct Actor *pActor, VecFx32 *pAt,
                          struct EffectPlace *pPlace,

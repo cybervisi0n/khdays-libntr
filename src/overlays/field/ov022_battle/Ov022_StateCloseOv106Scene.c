@@ -10,6 +10,10 @@
  * Written as a plain `0x6a` the function is 4 bytes short -- the pool word disappears.
  */
 
+#include "nitro/fs/file.h"
+#include "nitro/fs/overlay.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

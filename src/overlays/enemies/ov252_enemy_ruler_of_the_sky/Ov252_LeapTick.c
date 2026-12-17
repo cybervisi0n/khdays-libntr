@@ -9,9 +9,14 @@
  * hits kind-2 targets with sound 0/0x53. Once grounded, idle, past 1.49 and with the +0x17a bit 3 set,
  * pose 0x19 plays, the velocity rests and the node moves on to 020d1350. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 typedef struct { VecFx32 center; int nRadius; } Sphere;
 typedef struct { unsigned f : 8; } B8;
@@ -21,7 +26,6 @@ struct Ov252Armour { char pad[0x4e8]; int shapes[16]; };
 
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern fx16 FX_Atan2(int x, int z);
 extern VecFx32 Ov252_PickLandingSpot(int *node);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern void Ov107_BuildAndSendUpdate(int actor, int bank, int variant, void *at);
@@ -47,10 +51,10 @@ void Ov252_LeapTick(int *node)
 
     state[0x19] += *(int *)(node[0] + 0x2c);
     if (*((u8 *)state + 0x88) != 0) {
-        VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x4e4) + 0x190), (VecFx32 *)state[2], &to);
+        VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x4e4) + 0x190), (const VecFx32 *)state[2], &to);
         to.y = 0;
         VEC_Normalize(&to, (VecFx32 *)(state + 0xf));
-        if (VEC_Normalize(&to, &v) > 0x680) {
+        if (VEC_NormalizeRet(&to, &v) > 0x680) {
             ScaleVec3Fx12(0x680, &v, &to);
         }
         state[0x16] = FX_Atan2(state[0xf], state[0x11]);

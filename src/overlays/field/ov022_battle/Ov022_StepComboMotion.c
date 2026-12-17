@@ -19,6 +19,10 @@
  * that same pair and keeps the delta.
  */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ComboRecord */
 
 #include "nitro/types.h"
@@ -172,7 +176,7 @@ void Ov022_StepComboMotion(struct Actor *pActor)
     }
     vecFlat = vecDelta;
     vecFlat.y = 0;
-    VEC_Add(&pActor->vecStep, &vecFlat, &pActor->vecStep);
+    VEC_Add((const VecFx32 *)&pActor->vecStep, &vecFlat, (VecFx32 *)&pActor->vecStep);
 done:
     if ((pActor->nFlags & FLAG_BIT36) != 0 && (pActor->nFlags2 & FLAG2_BIT7) != 0) {
         pActor->nFlags |= FLAG_BIT46;

@@ -4,13 +4,16 @@
  * a fresh 16-entry order buffer (depth limit 0x3e7), the +0x49 order table and a depth counter;
  * returns the search result, 0 for an invalid id. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
 
 extern int Ov261_FindGrabPath(int *state, int slot, u16 *order, unsigned int id, u8 depth, u16 *out, int *limit);
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -33,7 +36,7 @@ int Ov261_FindGrabSlotPath(int *state, unsigned int id)
     list = *(int *)(*state + 0x3a0);
     for (i = 0; i < *(int *)(list + 0x14); i++) {
         *(unsigned int *)(list + 0x18 + i * 0x24) &= 0xff00ffff;
-        VEC_Subtract((void *)(*(int *)(*state + 0x3a0) + 0x2c + i * 0x24), (void *)state[1], &d);
+        VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x3a0) + 0x2c + i * 0x24), (const VecFx32 *)state[1], &d);
         dist = (int)(((long long)d.x * d.x + (long long)d.y * d.y + (long long)d.z * d.z + 0x800) >> 12);
         if (dist < best) {
             *(u8 *)(state + 0x12) = (u8)i;

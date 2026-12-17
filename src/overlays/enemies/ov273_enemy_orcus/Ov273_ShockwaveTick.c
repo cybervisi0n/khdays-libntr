@@ -6,6 +6,9 @@
  * 1.0 outwards and 0.5 up gets the overlay's 14-byte message with its +0x74 position, its mask
  * bit and reaction 0/0x53 there. Once the +8 flag byte clears the next move is 6. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -87,7 +90,7 @@ void Ov273_ShockwaveTick(int *node)
             tmpl = data_ov273_020d6ade;
             do {
                 if ((*((u8 *)state + 0x69) & (1 << *(u16 *)(hits[i] + 2))) == 0) {
-                    VEC_Subtract((void *)(hits[i] + 0x74), &cyl.pos, &push);
+                    VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&cyl.pos, &push);
                     push.y = 0;
                     VEC_Normalize(&push, &push);
                     ScaleVec3Fx12(0x1000, &push, &push);

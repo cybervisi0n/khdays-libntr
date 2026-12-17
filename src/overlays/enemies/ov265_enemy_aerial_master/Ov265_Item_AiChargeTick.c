@@ -24,6 +24,11 @@
  * nCount, nMask, nBit.
  */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/actor.h"
@@ -75,8 +80,6 @@ typedef struct ChargeNode {
 extern short data_0203d210[];                                          /* Q12 sin / cos table */
 extern void  ScaleVec3Fx12(int nScale, const VecFx32 *pSrc, VecFx32 *pDst);   /* ScaleVec3Fx12 */
 extern long long func_02020400(int nNum, int nDen);                    /* _s32_div_f */
-extern void  MTX_RotY33_(Mtx33 *pMtx, fx32 nSin, fx32 nCos);
-extern void  MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
                             /* fx32 divide */
 extern int   Ov107_CollectSphereOverlaps(int hWorld, ActorSphere *pVolume, HitEntry **apHit);
 extern int   Ov107_InvokeHitCallback(HitEntry *pHit, ChargeActor *pSelf, int hWorld, int nMode, VecFx32 *pDir, int nFlag);
@@ -85,7 +88,7 @@ extern void  Ov107_BuildAndSendUpdate(ChargeActor *pSelf, int nId, int nReaction
 
 extern void  SetIndexedSlot(ChargeNode *pNode, int nSlot, void *pValue); /* SetIndexedSlot */
 
-static inline fx32 FX_Mul(fx32 a, fx32 b)
+static inline fx32 Local_FX_Mul(fx32 a, fx32 b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -123,18 +126,18 @@ void Ov265_Item_AiChargeTick(ChargeNode *pNode)
     nDuration = pState->nDuration;
     if (pState->nProgress <= nDuration) {
         nAngle = pState->pSelf->nTurn
-               * FX_Mul(data_0203d210[Ai_AngleIndex((int)func_02020400(pState->nProgress * FX32_PI, nDuration)) * 2 + 1], FX32_DEG50);
+               * Local_FX_Mul(data_0203d210[Ai_AngleIndex((int)func_02020400(pState->nProgress * FX32_PI, nDuration)) * 2 + 1], FX32_DEG50);
     } else {
         nAngle = -pState->pSelf->nTurn * 0x4e8a4 / 90;
     }
     if (nDuration != 0) {
         nIndex = Ai_AngleIndex(nAngle);
-        MTX_RotY33_(&mtx, data_0203d210[nIndex * 2], data_0203d210[nIndex * 2 + 1]);
-        MTX_MultVec33(&pState->vVel, &mtx, &pState->vVel);
-        vLocal.z = FX_Mul(FX_Div(pNode->pClock[0x2c / 4], 0x88), CHARGE_SPEED);
+        MTX_RotY33_((MtxFx33 *)&mtx, data_0203d210[nIndex * 2], data_0203d210[nIndex * 2 + 1]);
+        MTX_MultVec33((const VecFx32 *)&pState->vVel, (const MtxFx33 *)&mtx, (VecFx32 *)&pState->vVel);
+        vLocal.z = Local_FX_Mul(FX_Div(pNode->pClock[0x2c / 4], 0x88), CHARGE_SPEED);
         vLocal.x = 0;
         vLocal.y = 0;
-        MTX_MultVec33(&vLocal, &mtx, &vLocal);
+        MTX_MultVec33((const VecFx32 *)&vLocal, (const MtxFx33 *)&mtx, (VecFx32 *)&vLocal);
         if (pState->nProgress < pState->nDuration) {
             pState->nProgress += vLocal.z;
             if (pState->nProgress > pState->nDuration) {
@@ -157,7 +160,7 @@ void Ov265_Item_AiChargeTick(ChargeNode *pNode)
         }
     }
     pState->nHitMask &= nMask;
-    pState->nTravel += VEC_Mag(&pState->vVel);
+    pState->nTravel += VEC_Mag((const VecFx32 *)&pState->vVel);
     pActor = pState->pSelf;
     if (pActor->base.contact17a.bits.bit0 == 0 && pActor->base.contact17a.bits.bit1 == 0 && pState->nTravel < CHARGE_RANGE) {
         return;

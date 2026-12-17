@@ -7,6 +7,9 @@
  * the bit toggles, the owner spawns effect 0 at the shot, the slot's +0x640 entry clears and the
  * node is released (0203c640). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -37,13 +40,13 @@ void Ov252_ShotFlightTick(int *node)
 
     *(int *)(*state + 0x5c) &= ~2;
     state[8] += *(int *)(node[0] + 0x2c);
-    VEC_Add(state + 2, state + 5, state + 2);
+    VEC_Add((const VecFx32 *)(state + 2), (const VecFx32 *)(state + 5), (VecFx32 *)(state + 2));
     if (*(int *)(state[1] + 0x50) == 1) {
         sphere.center = *(VecFx32 *)(state + 2);
         sphere.nRadius = 0xc00;
         n = Ov107_CollectSphereOverlaps(state[1], &sphere, hits);
         for (i = 0; i < n; i++) {
-            VEC_Subtract((void *)(hits[i] + 0x190), state + 2, &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x190), (const VecFx32 *)(state + 2), &push);
             push.y = 0;
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x800, &push, &push);

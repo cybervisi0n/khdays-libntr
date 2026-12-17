@@ -2,10 +2,13 @@
  * +0x28 velocity is the +0xc yaw's direction at speed 0.375, and once the anchor is within 2.0
  * (beyond the actor's +0x80 radius) the next move is 2. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
@@ -21,10 +24,11 @@ void Ov218_ApproachTick(int *node)
     int owner;
     unsigned int idx;
 
-    VEC_Subtract((void *)(*state + 0x190), (void *)state[2], &d);
+    VEC_Subtract((const VecFx32 *)(*state + 0x190), (const VecFx32 *)state[2], &d);
     state[4] = FX_Atan2(d.x, d.z);
     owner = *state;
-    dist = VEC_Normalize(&d, &d) - *(int *)(owner + 0x80);
+    dist = VEC_Mag(&d) - *(int *)(owner + 0x80);
+    VEC_Normalize(&d, &d);
     idx = ANG2IDX(state[3]);
     state[0xa] = data_0203d210[idx * 2];
     state[0xb] = 0;

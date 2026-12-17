@@ -8,6 +8,10 @@
  * message 1 / 0 and sound 0x11; after 5.0 it expires with message 0. Otherwise +0x1c keeps the
  * position. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -68,7 +72,7 @@ void Ov260_HomingShotTick(int *node)
     state[0xe] = speed;
     n = Ov107_CollectSphereOverlaps(*(int *)(*state + 0x38c), (void *)(owner + 0x74), hits);
     for (i = 0; i < n; i++) {
-        VEC_Subtract((void *)(hits[i] + 0x74), (void *)(owner + 0x74), &push);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(owner + 0x74), &push);
         push.y = 0;
         VEC_Normalize(&push, &push);
         ScaleVec3Fx12(0x800, &push, &push);
@@ -86,7 +90,7 @@ void Ov260_HomingShotTick(int *node)
     if (state[0xd] > 0x800) {
         target = Ov107_FindNearestObject(*state, 0);
         if (target != 0) {
-            VEC_Subtract((void *)(target + 0x74), (void *)state[6], &to);
+            VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)state[6], &to);
             VEC_Normalize(&to, &to);
             Quat_FromTwoVectors(&q, &data_02042258, &to);
             if (VEC_DotProduct(&fwd, &to) >= -0xe00) {
@@ -103,7 +107,7 @@ void Ov260_HomingShotTick(int *node)
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), 0);
         return;
     }
-    VEC_Subtract((void *)state[6], (void *)(state + 7), &to);
+    VEC_Subtract((const VecFx32 *)state[6], (const VecFx32 *)(state + 7), &to);
     if (Collision_CastSphereEx(*(int *)(world + 0x7c), (VecFx32 *)(state + 7), &to, *(int *)(owner + 0x80) / 2, 0) != 0) {
         func_ov107_020c0b90(*state, 0, *(VecFx32 *)state[6], 0);
         Ov260_PlaySound(*(int *)(*state + 0x38c), 0x11, state[6]);

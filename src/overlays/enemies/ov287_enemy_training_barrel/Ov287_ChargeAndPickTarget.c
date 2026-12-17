@@ -6,6 +6,9 @@
  * byte goes up and the action byte becomes 1.
  *
  * Matched byte-exact 2026-07-23, first compile. One of three byte-identical siblings. */
+
+#include "nitro/fx/fx_cp.h"
+
 extern void Ov107_MoveNodeAndRelayout(int obj, void *p);
 extern int RandNextScaled(int n);
 extern void *List_First(void *list);

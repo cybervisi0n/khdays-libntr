@@ -4,13 +4,16 @@
  * d100 below 30 requests move 0x10, the move chooser (Ov227_ChooseMove) may queue another, and
  * otherwise sub-state 2 is requested. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
 extern int Ov227_MeasureTargetGap(int *node, VecFx32 *dir);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 
-extern fx16 FX_Atan2(int y, int x);
 extern int Ov227_ChooseMove(int *node, int dist);
 extern void Ov227_Steer(int *node, int rad);
 
@@ -25,7 +28,7 @@ void Ov227_WalkTick(int *node)
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), 0);
         return;
     }
-    VEC_Subtract((void *)(state + 0xe), (void *)state[2], &d);
+    VEC_Subtract((const VecFx32 *)(state + 0xe), (const VecFx32 *)state[2], &d);
     state[0x16] = FX_Atan2(d.x, d.z);
     if (*(unsigned char *)(*(int *)(*state + 0x384) + 0xad) == 0) {
         if (RandNextScaled(100) < 0x1e) {

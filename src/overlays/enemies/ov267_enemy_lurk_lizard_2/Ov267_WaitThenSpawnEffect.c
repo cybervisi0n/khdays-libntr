@@ -13,6 +13,9 @@ extern void Ov267_AiWaitThenAnim3(void);
  * local offset {0, 10650, 6327}, rotate it by the owner's orientation matrix
  * (owner+0xa0) and add the anchor point (ctx1[2]) to get a world position; spawn
  * the effect there, kick the 0x48 animation, reset the timer and advance state. */
+
+#include "nitro/fx/fx_vec.h"
+
 void Ov267_WaitThenSpawnEffect(void *self) {
     int *c0 = ((int **)self)[0];
     int *c1 = ((int **)self)[1];
@@ -27,7 +30,7 @@ void Ov267_WaitThenSpawnEffect(void *self) {
     v.y = 10650;
     v.z = 6327;
     Vec3TransformViaTempMtx(&v, (const void *)(c1[0] + 0xa0), &v);
-    VEC_Add(&v, (VecFx32 *)c1[2], &v);
+    VEC_Add(&v, (const VecFx32 *)c1[2], &v);
     func_ov107_020c0b90(c1[0], 0, v, 0);
     Ov107_BuildAndSendUpdate(c1[0], 0, 0x48, (void *)(c1[0] + 0x74));
     c1[0x10] = 0;

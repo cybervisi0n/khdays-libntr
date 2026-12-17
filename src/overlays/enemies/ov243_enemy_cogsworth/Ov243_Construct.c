@@ -7,6 +7,9 @@
  * handle (+0x390), creates an effect node (+0x394, subscribed, bit 0) hosting the kind-2 item
  * (+0x388), a placement on the +0x144 list (+0x38c) and loads sound 0x13b. */
 
+#include "nnsys/g3d/kernel.h"
+
+
 #include "nitro/types.h"
 
 struct Bit0 {
@@ -70,7 +73,7 @@ void Ov243_Construct(char *self)
         }
     }
     *(char **)(*(int *)(*(int *)(self + 0x384) + 0x88) + 0x4c) = self;
-    NNS_G3dRenderObjSetCallBack(*(int *)(*(int *)(self + 0x384) + 0x88) + 0x20, Ov243_JointCallback, 0, 6, 3);
+    NNS_G3dRenderObjSetCallBack((NNSG3dRenderObj *)(*(int *)(*(int *)(self + 0x384) + 0x88) + 0x20), (NNSG3dSbcCallBackFunc)Ov243_JointCallback, 0, 6, 3);
     Srt_SetTranslationXYZ((void *)(*(int *)(self + 0x384) + 4), 0, 0x200, 0);
     *(int *)(self + 0x390) = Ov107_CreateNamedResourceBinding(Ov107_PackTextureHandle((int)self, 1), gOv243MoveName);
     *(int *)(self + 0x394) = ModelNode_New();

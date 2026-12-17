@@ -9,8 +9,13 @@
  * check quiet plays animation 5. When a sub-state was queued animation 0x10 plays, the sub-state
  * is remembered at +0x5d and cleared, and the tick hands off to 020d1124. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 struct Hw60 { unsigned short lo : 8, hi : 8; };
 struct b2 { unsigned char b0 : 1, b1 : 1; };
@@ -20,7 +25,6 @@ extern int Ov107_FindNearestObject(int actor, int mode);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern int Ov267_IsState6cActive(int *state, int a);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 
@@ -55,9 +59,9 @@ void Ov267_DecisionTick(int *node)
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), 0);
         return;
     }
-    VEC_Subtract((VecFx32 *)(target + 0x190), (VecFx32 *)(*state + 0x108 + 0x400), &aim);
+    VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)(*state + 0x108 + 0x400), &aim);
     aim.y = 0;
-    len = VEC_Normalize(&aim, &aim);
+    len = VEC_NormalizeRet(&aim, &aim);
     gap = len - *(int *)(*(int *)(*state + 0x5a8) + 0x80) - *(int *)(*state + 0x80);
     state[0xf] = FX_Atan2(aim.x, aim.z);
     idx = FX_RadToIdx(state[0xd]);

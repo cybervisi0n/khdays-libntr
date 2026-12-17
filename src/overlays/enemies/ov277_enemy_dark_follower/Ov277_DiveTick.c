@@ -9,6 +9,9 @@
  * data_ov277_020d3674, flag 0x10, with the point of its +0x80 radius towards the actor, reaction
  * 0x165 mode 0xf fires and pose 0 is requested. Past 20.0 the dive gives up (pose 0). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -42,7 +45,7 @@ extern int Ov107_InvokeHitCallback(int hit, int owner, int item, int kind, void 
 extern const Cmd14 data_ov277_020d3682;
 extern const Cmd14 data_ov277_020d3674;
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -76,10 +79,10 @@ void Ov277_DiveTick(int *node)
         if (state[5] == 0) {
             *(int *)(*state + 0x390) = Ov277_PickNearestMate(*(int *)(*state + 0x384));
             if (*(int *)(*state + 0x390) != 0) {
-                VEC_Subtract((void *)(*(int *)(*state + 0x390) + 0x74), (void *)state[7], &toTarget);
+                VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x390) + 0x74), (const VecFx32 *)state[7], &toTarget);
                 VEC_Normalize(&toTarget, &toTarget);
                 Quat_FromTwoVectors(&turn, &data_02042270, &toTarget);
-                Quat_Slerp(state + 1, FX_Mul(*(int *)(node[0] + 0x2c) * 30, 0x266), state + 1, &turn);
+                Quat_Slerp(state + 1, Local_FX_Mul(*(int *)(node[0] + 0x2c) * 30, 0x266), state + 1, &turn);
                 Vec4_Normalize(state + 1, state + 1);
             }
         }
@@ -99,7 +102,7 @@ void Ov277_DiveTick(int *node)
             return;
         }
     }
-    VEC_Add((void *)state[7], state + 8, &sphere.center);
+    VEC_Add((const VecFx32 *)state[7], (const VecFx32 *)(state + 8), (VecFx32 *)&sphere.center);
     sphere.nRadius = 0x800;
     n = Ov107_CollectSphereOverlaps(*(int *)(*state + 0x384), &sphere, hits);
     for (i = 0; i < n; i++) {
@@ -107,10 +110,10 @@ void Ov277_DiveTick(int *node)
             continue;
         }
         msg = data_ov277_020d3674;
-        VEC_Subtract((void *)state[7], (void *)(hits[i] + 0x74), &point);
+        VEC_Subtract((const VecFx32 *)state[7], (const VecFx32 *)(hits[i] + 0x74), &point);
         VEC_Normalize(&point, &point);
         ScaleVec3Fx12(*(int *)(hits[i] + 0x80), &point, &point);
-        VEC_Add((void *)(hits[i] + 0x74), &point, &point);
+        VEC_Add((const VecFx32 *)(hits[i] + 0x74), &point, &point);
         PACK(msg, scratch2X, *(Fx32 *)&point.x, 5);
         PACK(msg, scratch2Y, *(Fx32 *)&point.y, 8);
         PACK(msg, scratch2Z, *(Fx32 *)&point.z, 11);

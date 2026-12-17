@@ -5,6 +5,8 @@
  * flag 1), the +0x3e4 shape loses bit 1 and the +0x3e0 one gains it, the +0x44 timer clears and
  * the node moves to 020d1384. */
 
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -18,7 +20,7 @@ extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const VecFx32 data_02041dc8;
 extern void Ov254_AiSettleTick(void);
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -26,7 +28,7 @@ void Ov254_RouteLandingTick(int *node)
 {
     int *state = (int *)node[1];
 
-    state[4] = FX_Mul(Ov254_PanelYForPhase(state, -1) - *(int *)(state[2] + 4), 0x80);
+    state[4] = Local_FX_Mul(Ov254_PanelYForPhase(state, -1) - *(int *)(state[2] + 4), 0x80);
     if ((*((u8 *)state + 0x70) & 1) == 0 && state[0x1e] == 0 &&
         *(int *)(state[2] + 4) < *(int *)(*state + 0x4d4) + 0xf662) {
         *((u8 *)state + 0x70) |= 1;

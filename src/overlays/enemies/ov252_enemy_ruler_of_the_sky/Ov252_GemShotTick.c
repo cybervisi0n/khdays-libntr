@@ -8,6 +8,9 @@
  * the bit flips, +0x3c is set and effect 1 plays. With the bit clear the layers fade and the node moves
  * on to 020d38e8. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -53,7 +56,7 @@ void Ov252_GemShotTick(int *node)
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), Ov252_GemFinishTick);
         return;
     }
-    VEC_Subtract((VecFx32 *)(state[2] + 0x190), (VecFx32 *)(state + 3), &aim);
+    VEC_Subtract((const VecFx32 *)(state[2] + 0x190), (const VecFx32 *)(state + 3), &aim);
     VEC_Normalize(&aim, &aim);
     if (state[0xc] < 0xd00 || *((u8 *)state + 0x35) == 0) {
         *(VecFx32 *)(state + 6) = aim;
@@ -63,13 +66,13 @@ void Ov252_GemShotTick(int *node)
     }
     speed = *((u8 *)state + 0x35) == 1 ? 0x1000 : (state[0xe] != 0 ? 0x600 : 0x300);
     ScaleVec3Fx12(speed, (VecFx32 *)(state + 6), (VecFx32 *)(state + 6));
-    VEC_Add((VecFx32 *)(state + 3), (VecFx32 *)(state + 6), (VecFx32 *)(state + 3));
+    VEC_Add((const VecFx32 *)(state + 3), (const VecFx32 *)(state + 6), (VecFx32 *)(state + 3));
     if (*(int *)(state[1] + 0x50) == 1) {
         sphere.center = *(VecFx32 *)(state + 3);
         sphere.nRadius = 0x2000;
         n = Ov107_CollectSphereOverlaps(state[1], &sphere, hits);
         for (i = 0; i < n; i++) {
-            VEC_Subtract((VecFx32 *)(hits[i] + 0x190), (VecFx32 *)(state + 3), &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x190), (const VecFx32 *)(state + 3), &push);
             push.y = 0;
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x800, &push, &push);

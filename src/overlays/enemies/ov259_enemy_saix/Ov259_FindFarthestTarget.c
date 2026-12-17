@@ -1,6 +1,9 @@
 /* Pick the live, targetable (+0x40 bit 1, +0x60 bit 0) entity of the actor's +4 manager list that
  * lies FARTHEST from it, measured as squared centre distance minus both squared radii (+0x80),
  * clamped at 0; the distance goes to `pDistSq` when both exist. Mirror of ov107 020cab14. */
+
+#include "nitro/fx/fx_vec.h"
+
 extern int *List_First(int list);
 extern int *List_Next(int list);
 
@@ -30,7 +33,7 @@ char *Ov259_FindFarthestTarget(char *actor, int *pDistSq)
             int delta[3];
             int diff;
 
-            VEC_Subtract((int *)(e + 0x74), (int *)(actor + 0x74), delta);
+            VEC_Subtract((const VecFx32 *)((int *)(e + 0x74)), (const VecFx32 *)((int *)(actor + 0x74)), (VecFx32 *)delta);
             diff = FX_SqSum3(delta[0], delta[1], delta[2]) - (FX_Sq(*(int *)(actor + 0x80)) + FX_Sq(*(int *)(e + 0x80)));
             if (diff < 0) diff = 0;
             if (diff >= bestDiff) {

@@ -23,13 +23,12 @@
  * sub's +0x14 hook runs with 1; the node is submitted for rendering.
  */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct {
-    int aM[9];
-} MtxFx33;
-
 /* Ov022ActorNode */
 struct ActorNode {
     u32 nFlags;                  /* 0x000 */
@@ -131,10 +130,6 @@ extern void Ov022_ResetActorAfterPlace(struct Actor *pActor);                   
 extern u16 QueryActiveStateOrDelegate(void);                                                 /* QueryActiveStateOrDelegate */
 extern VecFx32 *func_ov022_020881f8(int nIndex);                                /* GetEntryPtr48cOrDefault */
 extern short func_ov022_02088254(int nIndex);                                   /* GetEntryField80Biased */
-extern void MTX_Identity33_(MtxFx33 *pMtx);
-extern void MTX_RotY33_(MtxFx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(VecFx32 *pVec, MtxFx33 *pMtx, VecFx32 *pOut);
-extern void MTX_Concat33(MtxFx33 *pA, MtxFx33 *pB, MtxFx33 *pOut);
 
 extern void ScaleVec3Fx12(int nScale, VecFx32 *pIn, VecFx32 *pOut);             /* ScaleVec3Fx12 */
 extern int EntityMgr_RunSphereCast(int nSlot, VecFx32 *pFrom, VecFx32 *pDir, int nRadius, struct ActorNode *pNode);   /* sphere cast */
@@ -145,13 +140,6 @@ extern void func_ov022_0209a68c(struct Actor *pActor, int nOn);                 
 extern int Ov022_ActorSetState(struct Actor *pActor, int nState);               /* Ov022_ActorSetState */
 extern void Entity_SubmitRenderNode(int nVoice, int nSlot, int nArg, VecFx32 *pPos);      /* Render_SubmitNode by voice */
 int Ov022_StepStuckRespawnState(struct Actor *pActor);
-
-static inline void VEC_Set(VecFx32 *pVec, int x, int y, int z)
-{
-    pVec->x = x;
-    pVec->y = y;
-    pVec->z = z;
-}
 
 int Ov022_StepStuckRespawnState(struct Actor *pActor)
 {
@@ -220,7 +208,7 @@ respawn:
         vecOffset = data_ov022_020b26f4[pActor->nId];
         MTX_Identity33_(&mtx);
         MTX_RotY33_(&mtx, data_0203d210[(nLeaderAngle >> 4) * 2], data_0203d210[(nLeaderAngle >> 4) * 2 + 1]);
-        MTX_MultVec33(&vecOffset, &mtx, &vecOffset);
+        MTX_MultVec33((const VecFx32 *)&vecOffset, &mtx, (VecFx32 *)&vecOffset);
         VEC_Add(&vecOffset, pLeaderPos, &vecSpawn);
         nTry = 0;
         do {
@@ -262,7 +250,7 @@ respawn:
                 }
                 MTX_Concat33(&mtx, &mtxTurn, &mtx);
                 vecOffset = data_ov022_020b26f4[pActor->nId];
-                MTX_MultVec33(&vecOffset, &mtx, &vecOffset);
+                MTX_MultVec33((const VecFx32 *)&vecOffset, &mtx, (VecFx32 *)&vecOffset);
                 VEC_Add(&vecOffset, pLeaderPos, &vecSpawn);
             }
             nTry++;

@@ -1,6 +1,9 @@
 /* Moves the lock-on selector to a new target: validates the candidate (alive, visible, not
  * excluded), walks the candidate lists to the next one, and updates the selection state. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -134,7 +137,7 @@ int Ov022_MoveSelectorTo(int selectorId, const VecFx32 *requestedPosition)
 
     origin = func_ov022_020881f8(QueryActiveStateOrDelegate());
     currentCandidate = GetEntryField20ByIndex(QueryActiveStateOrDelegate());
-    VEC_Subtract(origin, Ov002_GetWordAt0x20Plus0x20(func_ov022_02083f0c()), &basis);
+    VEC_Subtract(origin, (const VecFx32 *)(Ov002_GetWordAt0x20Plus0x20(func_ov022_02083f0c())), &basis);
 
     if (requestedPosition != 0) {
         testPosition = *requestedPosition;
@@ -157,7 +160,7 @@ int Ov022_MoveSelectorTo(int selectorId, const VecFx32 *requestedPosition)
         callbackPosition = Ov002_TriggerEntryActive(entryCandidate);
 
         if (callbackPosition != 0 && (entryCandidate->flags12 & 8) != 0) {
-            distance = VEC_Distance((VecFx32 *)callbackPosition, origin);
+            distance = VEC_Distance((const VecFx32 *)callbackPosition, origin);
             if (distance <= Ov002_TriggerEntrySecondary(entryCandidate) &&
                 distance <= 0x1e000 &&
                 Ov022_TestSelectorTurn((VecFx32 *)callbackPosition, &basis, turn, bound,

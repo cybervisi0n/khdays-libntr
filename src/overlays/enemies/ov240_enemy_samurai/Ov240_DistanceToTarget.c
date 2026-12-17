@@ -2,12 +2,16 @@
  * requests sub-state 2 and returns -1), aims the +0x10 yaw from the +8 position at the
  * target's +0x190 point and returns the flat distance. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 extern int Ov107_FindNearestObject(int actor, int mode);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 int Ov240_DistanceToTarget(int *node)
 {
@@ -22,9 +26,9 @@ int Ov240_DistanceToTarget(int *node)
             return -1;
         }
     }
-    VEC_Subtract((void *)(*(int *)(*state + 0x394) + 0x190), (void *)state[2], &d);
+    VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x394) + 0x190), (const VecFx32 *)state[2], &d);
     d.y = 0;
-    len = VEC_Normalize(&d, &d);
+    len = VEC_NormalizeRet(&d, &d);
     state[4] = FX_Atan2(d.x, d.z);
     return len;
 }

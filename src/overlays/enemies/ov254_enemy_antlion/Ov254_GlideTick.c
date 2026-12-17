@@ -7,13 +7,12 @@
  * pose 2 / motion 1 play, the timers and flags reset, +0x38 takes the +0x30 yaw, the +0x58 /
  * +0x5c scales return to 1.0 and the node moves on to 020cff0c. */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-typedef struct { int m[9]; } Mtx33;
-
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
 extern void Ov254_KnockbackAtFeet(int actor, int side);
@@ -26,14 +25,14 @@ extern const short data_0203d210[];
 
 #define ANG2IDX(a) ((unsigned short)(((long long)(a) * 0x28be60db9391LL + 0x80000000000LL) >> 44) >> 4)
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
 void Ov254_GlideTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 m;
+    MtxFx33 m;
     int t;
     unsigned int idx;
 
@@ -45,9 +44,9 @@ void Ov254_GlideTick(int *node)
     }
     idx = ANG2IDX(state[0xc]);
     MTX_RotY33_(&m, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
-    MTX_MultVec33((VecFx32 *)(*(int *)(*state + 0x430) + 0x2c), &m, (VecFx32 *)(state + 3));
+    MTX_MultVec33((const VecFx32 *)((VecFx32 *)(*(int *)(*state + 0x430) + 0x2c)), &m, (VecFx32 *)(state + 3));
     ScaleVec3Fx12(0x1000, (VecFx32 *)(state + 3), (VecFx32 *)(state + 3));
-    state[4] = FX_Mul(data_0203d210[ANG2IDX(t * 0x1922 / 0x1540) * 2], state[0x15]) -
+    state[4] = Local_FX_Mul(data_0203d210[ANG2IDX(t * 0x1922 / 0x1540) * 2], state[0x15]) -
                (*(int *)(state[2] + 4) - state[0x14]);
     if ((*((u8 *)state + 0x70) & 1) == 0 && state[0x11] >= 0x440) {
         *((u8 *)state + 0x70) |= 1;

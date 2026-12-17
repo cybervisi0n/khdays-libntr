@@ -9,6 +9,9 @@
  * each reserved in the +0x22c pool (kept in +0x3ac) and the +0x144 pool (kept in +0x3c0), raises
  * bit 1 of the second one, creates the ten +0x3ec helpers (020d3e0c) and loads sound 0x14d. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -63,13 +66,6 @@ extern const char gOv227MoveName[];
 extern const VecFx32 data_02041dc8;
 
 #define FX_MUL(a, b) ((int)(((long long)(a) * (b) + 0x800) >> 12))
-
-static inline void VEC_Set(VecFx32 *v, int x, int y, int z)
-{
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
 
 void Ov227_EnemyInit(char *self)
 {

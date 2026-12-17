@@ -2,12 +2,15 @@
  * high-byte mask 0x82, stops the current action, starts resource 0x169 mode 6, and advances the
  * node. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 extern int Ov107_FindNearestObject(int actor, int mode);
 
-extern fx16 FX_Atan2(int x, int z);
 extern void Ov107_BuildAndSendUpdate(int actor, int resource, int mode, int position);
 extern void SetIndexedSlot(void *node, int index, void *next);
 extern void Ov281_AiStep_QueueAction2OnAnimEnd(void);
@@ -33,7 +36,7 @@ void Ov281_CompleteAction48Windup(int *node)
 
     state[2] = Ov107_FindNearestObject(state[0], 0);
     if (state[2] != 0) {
-        VEC_Subtract((void *)(state[2] + 0x74), (void *)(state[0] + 0x74), &delta);
+        VEC_Subtract((const VecFx32 *)(state[2] + 0x74), (const VecFx32 *)(state[0] + 0x74), &delta);
         heading = FX_Atan2(delta.x, delta.z);
         state[5] = heading;
         state[4] = heading;

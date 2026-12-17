@@ -34,12 +34,6 @@
 
 #include "nitro/fx/fx.h"
 
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z) {
-    vec->x = x;
-    vec->y = y;
-    vec->z = z;
-}
-
 extern int Ov107_FindNearestObject(int obj, int out);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
@@ -64,11 +58,12 @@ void Ov214_SteerTowardTarget(int *self) {
         SetIndexedSlot((int)self, *(signed char *)((int)self + 0x20), 0);
         return;
     }
-    VEC_Subtract((void *)(target + 0x190), (void *)(*state + 0xb0), &aim);
+    VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)(*state + 0xb0), (VecFx32 *)&aim);
     aim.x = -aim.x;
     aim.y = 0;
     aim.z = -aim.z;
-    dist = VEC_Normalize(&aim, &aim);
+    dist = VEC_Mag((const VecFx32 *)&aim);
+    VEC_Normalize((const VecFx32 *)&aim, (VecFx32 *)&aim);
     state[0x13] = FX_Atan2(aim.x, aim.z);
     idx = (int)(((unsigned)(((long long)(int)(unsigned)state[0x11] * 0x28be60db9391LL +
                  0x80000000000LL) >> 0x20) << 4) >> 0x10) >> 4;

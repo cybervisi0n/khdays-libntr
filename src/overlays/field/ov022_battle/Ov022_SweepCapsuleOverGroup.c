@@ -9,6 +9,9 @@
  * into a hit record and handed on, and the actor keeps the contact point.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -71,7 +74,7 @@ int Ov022_SweepCapsuleOverGroup(struct Actor *pActor, struct Capsule *pCap, void
     if ((pActor->nFlags & ACTOR_NO_CONTACT) != 0) {
         return 0;
     }
-    VEC_Subtract(&pCap->vecB, &pCap->vecA, &vecDir);
+    VEC_Subtract((const VecFx32 *)&pCap->vecB, (const VecFx32 *)&pCap->vecA, &vecDir);
     pMember = Ov002_List_GetWord((u16)Ov002_GetSlotTableByte(pCap->nGroup));
     if (pMember != 0) {
         do {

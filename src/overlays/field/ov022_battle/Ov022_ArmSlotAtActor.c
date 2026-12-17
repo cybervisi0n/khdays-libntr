@@ -10,13 +10,13 @@
  * then has its key released once and its animations bound.
  */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-struct MtxFx33 {
-    int m[9];
-};
-
 /* Ov022ActorNode */
 struct ActorNode {
     u8 pad00[0x80];
@@ -93,21 +93,11 @@ extern short data_0203d210[];
 extern void Ov022_BindBlockAnimations(struct ReactionCtx *pCtx, void *pTarget,
                                 u16 *pFlags, int nArg3);
 extern VecFx32 *func_ov022_0208a96c(struct ReactionCtx *pCtx);
-extern void MTX_RotY33_(struct MtxFx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(VecFx32 *pIn, struct MtxFx33 *pMtx,
-                          VecFx32 *pOut);
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB,
-                    VecFx32 *pOut);
 extern int Ov022_ClampReactionForKind10(int nKind, int nArg1);
 extern void func_ov022_0208acdc(struct ReactionCtx *pCtx, VecFx32 *pAt,
                                 int nReaction);
 extern int Ov022_ValidateTargetRef(struct Actor *pActor);
 extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB,
-                         VecFx32 *pOut);
-extern int FX_Atan2Idx(int x, int z);
-extern void VEC_MultAdd(int nScale, VecFx32 *pVec,
-                        VecFx32 *pAdd, VecFx32 *pDst);
 extern void func_ov022_020b15a4(u8 *pLevelAnim, u16 *pBinding);
 
 #define HALF_TURN 0x8000
@@ -118,7 +108,7 @@ extern void func_ov022_020b15a4(u8 *pLevelAnim, u16 *pBinding);
 
 void Ov022_ArmSlotAtActor(struct ReactionCtx *pCtx)
 {
-    struct MtxFx33 mtx;
+    MtxFx33 mtx;
     VecFx32 vecAim;
     VecFx32 vecDir;
     VecFx32 vecToTarget;
@@ -143,8 +133,8 @@ void Ov022_ArmSlotAtActor(struct ReactionCtx *pCtx)
     nIndex = nFacing >> 4;
     vecAim = *pOffset;
     MTX_RotY33_(&mtx, data_0203d210[nIndex * 2], data_0203d210[nIndex * 2 + 1]);
-    MTX_MultVec33(&vecAim, &mtx, &vecAim);
-    VEC_Add(&vecAim, &pActor->vecAim, &vecAim);
+    MTX_MultVec33((const VecFx32 *)&vecAim, &mtx, (VecFx32 *)&vecAim);
+    VEC_Add(&vecAim, (const VecFx32 *)&pActor->vecAim, &vecAim);
     Ov022_BindBlockAnimations(pCtx, pCtx->pLevelAnim + 4, &pSlot->nSlotFlags, 0);
     nReaction = Ov022_ClampReactionForKind10(pSlot->nKind, 0);
     func_ov022_0208acdc(pCtx, &vecAim, nReaction);
@@ -157,7 +147,7 @@ void Ov022_ArmSlotAtActor(struct ReactionCtx *pCtx)
     pStamp->nArmed = 0;
     pStamp->nMarkNext = 0;
     if (Ov022_ValidateTargetRef(pActor) != 0) {
-        VEC_Subtract(func_ov022_020ad0c0(pActor), &pActor->vecAim,
+        VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(pActor)), (const VecFx32 *)&pActor->vecAim,
                      &vecToTarget);
         nFacing = FX_Atan2Idx(vecToTarget.x, vecToTarget.z);
     }

@@ -10,19 +10,15 @@
  * 2 -> (9, 7), 3 -> (6, 5) -- and then continues into Ov229_AiStanceMoveTick. Any other stance
  * parks 2 in ctx[0]+0x1c7 and re-enters with no callback, i.e. gives up. */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
-
-typedef struct {
-    int m[9];
-} MtxFx33;
-
 extern int Ov229_MeasureTargetGap(int self);
 extern void SetIndexedSlot(int self, int action, void *cb);
 extern void Ov229_startAnim(int owner, int a);
 extern void Ov229_AiStanceMoveTick(void);
-extern void MTX_RotY33_(MtxFx33 *mtx, int sinVal, int cosVal);
-extern void MTX_MultVec33(const VecFx32 *v, const MtxFx33 *m, VecFx32 *dst);
 extern short data_0203d210[];
 
 void Ov229_AiPickStanceReaction(int self) {

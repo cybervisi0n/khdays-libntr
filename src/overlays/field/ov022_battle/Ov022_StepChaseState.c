@@ -16,6 +16,10 @@
  * into state 2.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ActorNode */
 
 #include "nitro/types.h"
@@ -128,7 +132,6 @@ extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);                      
 
                         /* VEC_Normalize */
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc, VecFx32 *pDst);          /* ScaleVec3Fx12 */
-extern int FX_Atan2Idx(int y, int x);
 
 extern void SceneNode_Enable(u16 *pAnimFlags);                                     /* SceneNode_Enable */
 extern int Session_GetLocalPlayerIndex(void);                                                 /* Session_GetLocalPlayerIndex */
@@ -172,7 +175,7 @@ int Ov022_StepChaseState(struct Actor *pActor)
         nReach = pActor->nChaseReach;
         bChase = 1;
         pTarget = func_ov022_020ad0c0(pActor);
-        VEC_Subtract(pTarget, &pActor->vecAim, &vecDelta);
+        VEC_Subtract(pTarget, (const VecFx32 *)&pActor->vecAim, &vecDelta);
         if ((int)pActor->nStateTimer > TIME_CHASE) {
             bChase = 0;
         }
@@ -199,7 +202,7 @@ int Ov022_StepChaseState(struct Actor *pActor)
     }
     vecFlat = pActor->vecMotion;
     vecFlat.y = 0;
-    VEC_Add(&pActor->vecStep, &vecFlat, &pActor->vecStep);
+    VEC_Add((const VecFx32 *)&pActor->vecStep, &vecFlat, (VecFx32 *)&pActor->vecStep);
     pActor->bStateOver = pActor->pfnPostDraw(pActor);
     if (pActor->bStateOver != 0) {
         pActor->nFlags |= FLAG_BIT49;

@@ -7,6 +7,9 @@
  * (gPartyMembers rows of 0x104 bytes, +0xe), kind 7 (def class 0x1b) or 3, strength 100 and
  * the chest as owner, then marks the seat's bit. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -66,8 +69,8 @@ void Ov015_ChestPushNearbyPlayers(Ov015Chest *pChest, int nRange)
     for (i = 0; i < func_ov022_020882f8(); i++) {
         if (Ov022_GetEntryField66(i) >= 0 && (pChest->nPushedMask & (1 << i)) == 0) {
             if (pChest->nKind == Ov002_GetSlotTableByte(Ov022_GetEntryField66(i))) {
-                if (nRange >= VEC_Distance(&pChest->position, func_ov022_020881f8(i))) {
-                    VEC_Subtract(func_ov022_020881f8(i), &pChest->position, &direction);
+                if (nRange >= VEC_Distance((const VecFx32 *)&pChest->position, (const VecFx32 *)(func_ov022_020881f8(i)))) {
+                    VEC_Subtract((const VecFx32 *)(func_ov022_020881f8(i)), (const VecFx32 *)&pChest->position, &direction);
                     VEC_Normalize(&direction, &direction);
                     ScaleVec3Fx12(0x266, &direction, &request.vecOffset);
                     request.nDamage = (gPartyMembers[i].wRecordedValue * 0x19a) >> 12;

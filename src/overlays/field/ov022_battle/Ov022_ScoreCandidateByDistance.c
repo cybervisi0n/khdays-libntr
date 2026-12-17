@@ -1,6 +1,9 @@
 /* Scores the other players of the same group within range as lock-on candidates (visible, in line
  * of sight); returns the best distance. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"

@@ -5,12 +5,13 @@
  * 4: sine eased, 5: cosine -- exactly as Anim_GetBlendFactor (0202136c) does, and the angles
  * are start + (target - start) * factor; at 0 they are the target.  Returns pOut. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct MtxFx33 {
-    int  a[9];                /* 0x00 */
-} MtxFx33;
 
 typedef struct FxSinCos {
     short nSin;               /* 0x00 */
@@ -83,7 +84,7 @@ MtxFx33 *Ov023_RotTweenStep(Ov023RotTween *pTween, MtxFx33 *pOut)
         nY = pTween->vTarget.y;
         nZ = pTween->vTarget.z;
     } else {
-        VEC_Subtract(&pTween->vTarget, &pTween->vFrom, &vDelta);
+        VEC_Subtract((const VecFx32 *)&pTween->vTarget, (const VecFx32 *)&pTween->vFrom, &vDelta);
         nX = pTween->vFrom.x + (int)(((long long)vDelta.x * nFactor + 0x800) >> 12);
         nY = pTween->vFrom.y + (int)(((long long)vDelta.y * nFactor + 0x800) >> 12);
         nZ = pTween->vFrom.z + (int)(((long long)vDelta.z * nFactor + 0x800) >> 12);

@@ -4,6 +4,10 @@
  * copied down to +0x28, pose 0xa plays on the actor, flag 0x80 clears in its +0x60 high byte,
  * pose 2 plays on the partner and the node moves to 020cee0c. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -13,7 +17,6 @@ struct Flags394 { int b0 : 1; int b1 : 1; };
 extern void Ov107_PostTagUpdate(int a, int b, int c);
 
 
-extern fx16  FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern void Ov273_EnterFaceTarget(void);
 extern int  data_02042264;
@@ -28,9 +31,9 @@ void Ov273_PairUpWaitTick(int *self) {
     if (((struct Flags394 *)(partner + 0x394))->b1 == 0) {
         if (state[7] < 0x1aaa) return;
     }
-    VEC_Subtract((void *)(partner + 0x74), (void *)(*state + 0x74), v);
+    VEC_Subtract((const VecFx32 *)(partner + 0x74), (const VecFx32 *)(*state + 0x74), (VecFx32 *)v);
     v[1] = 0;
-    VEC_Normalize(v, v);
+    VEC_Normalize((const VecFx32 *)v, (VecFx32 *)v);
     QuatFromAxisAngle((void *)(state + 0xe), &data_02042264, FX_Atan2(v[0], v[2]));
     ((struct S213 *)state)->dst = ((struct S213 *)state)->src;
     Ov107_PostTagUpdate(*state, 0xa, 0);

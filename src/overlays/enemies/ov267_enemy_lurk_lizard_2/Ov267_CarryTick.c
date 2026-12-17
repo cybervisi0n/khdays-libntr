@@ -8,6 +8,10 @@
  * enemy runs the pass, queues sub-state 2 and ends. Otherwise the speed decays per 0x88 slice of
  * the frame by 1.0 - 0x140 x (slice / 0x88). */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 struct Flags464 { char pad[0x464]; unsigned long long flags; };
@@ -21,7 +25,7 @@ extern void Ov267_FlagSlotsDirty(int *state);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -83,6 +87,6 @@ void Ov267_CarryTick(int *node)
 decay:
     for (rem = *(int *)(node[0] + 0x2c); rem > 0; rem -= 0x88) {
         step = rem <= 0x88 ? rem : 0x88;
-        *(int *)(*state + 0x57c) = FX_Mul(*(int *)(*state + 0x57c), 0x1000 - FX_Mul(FX_Div(step, 0x88), 0x140));
+        *(int *)(*state + 0x57c) = Local_FX_Mul(*(int *)(*state + 0x57c), 0x1000 - Local_FX_Mul(FX_Div(step, 0x88), 0x140));
     }
 }

@@ -10,7 +10,6 @@
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-typedef struct { int m[9]; } Mtx33;
 typedef struct { int w[4]; } Quat;
 typedef struct { int value; } Fx32;
 typedef struct { Fx32 x, y, z; } FxVec;
@@ -27,8 +26,8 @@ struct Ov213Actor {
 
 extern int Ov107_FindNearestObject(int obj, int flag);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-extern void Mtx33_LookAt(Mtx33 *out, const void *from, const void *to, const VecFx32 *up);
-extern void Quat_FromMtx33(void *q, const Mtx33 *m);
+extern void Mtx33_LookAt(MtxFx33 *out, const void *from, const void *to, const VecFx32 *up);
+extern void Quat_FromMtx33(void *q, const MtxFx33 *m);
 extern void Ov107_PostTagUpdate(int actor, int pose, int flag);
 extern const VecFx32 data_02042264;
 extern const struct Msg14 data_ov273_020d6b08;
@@ -42,7 +41,7 @@ extern void Ov273_EnterAlert(void);
 void Ov273_LockOnEntry(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 mtx;
+    MtxFx33 mtx;
     struct Msg14 msg;
     FxVec vAt;
     VecFx32 *pPos;

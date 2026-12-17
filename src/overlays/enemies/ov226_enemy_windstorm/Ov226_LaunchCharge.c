@@ -5,6 +5,9 @@
  * point that hits sends the point raised 1.49 to the owner as mode 0, requests sub-state 0 and
  * ends the action; a clear cast hands the tick over to Ov226_FlightTick. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -37,7 +40,7 @@ void Ov226_LaunchCharge(int *node)
     state[0xf] = RandNextScaled(0x10001) + 0x10000;
     state[0x10] = RandNextScaled(0x501) + 0x200;
     coll = *(char **)(*state + 4);
-    VEC_Subtract((VecFx32 *)state[2], (VecFx32 *)(*(int *)(*state + 0x390) + 0xb0), &dir);
+    VEC_Subtract((const VecFx32 *)state[2], (const VecFx32 *)(*(int *)(*state + 0x390) + 0xb0), &dir);
     if (Collision_CastSphere(*(void **)(coll + 0x7c), (void *)(*(int *)(*state + 0x390) + 0xb0), &dir, 0x1000) != 0) {
         at = *(VecFx32 *)state[2];
         at.y += 0x17cc;

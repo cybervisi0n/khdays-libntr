@@ -6,6 +6,9 @@
  * evidently read it before anything else reuses the stack. Kept as-is deliberately; do not
  * "fix" it into a static buffer, that would change the bytes. */
 
+#include "nitro/os/common/printf.h"
+
+
 extern char gOv023Chair0Fmt[];
 extern char gOv023ChairFmt[];
 

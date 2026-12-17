@@ -9,18 +9,20 @@
  * accumulates in +0x20 until 21.0. Ending: effect 0 (flag 1) at the owner, animation 2, the length
  * restarts and the tick hands over to Ov233_AiScanReactTick. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
-typedef struct { int m[9]; } Mtx33;
 struct Bits17a { unsigned char b0 : 1, b1 : 1; };
 
 #define ANG2IDX(a) ((unsigned short)(((long long)(a) * 0x28be60db9391LL + 0x80000000000LL) >> 44) >> 4)
 
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(const VecFx32 *v, const Mtx33 *m, VecFx32 *out);
 
 extern int Ov233_ScanNearbyEntitiesReact(int *state);
 extern void func_ov107_020c0b90(int actor, int a, VecFx32 v, int b);
@@ -35,7 +37,7 @@ void Ov233_DashTick(int *node)
 {
     int *state = (int *)node[1];
     VecFx32 weave;
-    Mtx33 mtx;
+    MtxFx33 mtx;
     int step;
     int speed;
     int item;
@@ -79,8 +81,8 @@ void Ov233_DashTick(int *node)
     weave.y = 0;
     weave.z = 0;
     MTX_RotY33_(&mtx, data_0203d210[ANG2IDX(state[0xa]) * 2], data_0203d210[ANG2IDX(state[0xa]) * 2 + 1]);
-    MTX_MultVec33(&weave, &mtx, &weave);
-    VEC_Add((VecFx32 *)(state + 2), &weave, (VecFx32 *)(state + 2));
+    MTX_MultVec33((const VecFx32 *)&weave, &mtx, (VecFx32 *)&weave);
+    VEC_Add((const VecFx32 *)(state + 2), &weave, (VecFx32 *)(state + 2));
     if (Ov233_ScanNearbyEntitiesReact(state) != 0) {
         item = *state;
         func_ov107_020c0b90(*(int *)(item + 0x38c), 8, *(VecFx32 *)(item + 0x74), 0);
@@ -89,7 +91,7 @@ void Ov233_DashTick(int *node)
         Ov107_BuildAndSendUpdate(*state, 0x164, 0xe, (void *)state[1]);
         *(VecFx32 *)(state + 2) = data_02041dc8;
     } else {
-        state[8] += VEC_Mag((VecFx32 *)(state + 2));
+        state[8] += VEC_Mag((const VecFx32 *)(state + 2));
         if (state[8] < 0x15000) {
             return;
         }

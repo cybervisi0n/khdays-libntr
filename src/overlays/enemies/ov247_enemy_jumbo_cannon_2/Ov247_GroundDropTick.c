@@ -5,13 +5,16 @@
  * 0x53 at the anchor and marks its bit. The state ends once the +0xc sub-object goes idle
  * (+0xad). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
 typedef struct { VecFx32 pos; int nRadius; } Sphere;
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -35,10 +38,10 @@ void Ov247_GroundDropTick(int *node)
         state[0xa] += *(int *)(node[0] + 0x2c);
         if (state[0xa] <= 0xe00) {
             query.pos = *(VecFx32 *)(state + 4);
-            query.nRadius = FX_Mul(state[0xa], 0x24cc);
+            query.nRadius = Local_FX_Mul(state[0xa], 0x24cc);
             n = Ov107_CollectSphereOverlaps(*state, &query, results);
             for (i = 0; i < n; i++) {
-                VEC_Subtract((VecFx32 *)(results[i] + 0x74), &query.pos, &dir);
+                VEC_Subtract((const VecFx32 *)(results[i] + 0x74), (const VecFx32 *)&query.pos, &dir);
                 VEC_Normalize(&dir, &dir);
                 ScaleVec3Fx12(0x800, &dir, &dir);
                 if (((*(u8 *)((char *)state + 0x30) >> *(u8 *)(results[i] + 0x1b4)) & 1) == 0

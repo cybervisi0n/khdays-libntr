@@ -5,13 +5,15 @@
  * state (+0x20 = 0, +0x24 = 0xc0, +0x2c = 0, +0x30 = 0x700, +0x38 = 1, +0x34 = 0) is armed before
  * the tick hands over to Ov228_AiDashWindup. */
 
+#include "nitro/fx/fx_trig.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
 typedef struct { unsigned int lo : 8, rest : 24; } Byte8;
 
-extern fx16 FX_Atan2(int x, int z);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
 extern void func_ov107_020c0b90(int actor, int a, VecFx32 v, int b);
 extern void SetIndexedSlot(int *node, int slot, void *cb);

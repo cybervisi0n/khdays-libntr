@@ -5,6 +5,8 @@
  * the +0x3e4 shape loses bit 1, the +0x44 timer, +0x40, +0x58 and the +0x70 flags clear and the
  * node moves on to 020cf684. */
 
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -20,7 +22,7 @@ extern const VecFx32 data_02041dc8;
 
 #define ANG2IDX(a) ((unsigned short)(((long long)(a) * 0x28be60db9391LL + 0x80000000000LL) >> 44) >> 4)
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -36,7 +38,7 @@ void Ov254_DropTick(int *node)
         Ov254_KnockbackAtFeet(*state, 1);
         func_ov107_020c0b90(*state, 0xa, data_02041dc8, 0);
     }
-    state[4] = FX_Mul(data_0203d210[ANG2IDX(t * 0x1922 / 0x1540) * 2], state[0x15]) -
+    state[4] = Local_FX_Mul(data_0203d210[ANG2IDX(t * 0x1922 / 0x1540) * 2], state[0x15]) -
                (*(int *)(state[2] + 4) - state[0x14]);
     if (*(u8 *)(state[1] + 0xad) != 0) {
         return;

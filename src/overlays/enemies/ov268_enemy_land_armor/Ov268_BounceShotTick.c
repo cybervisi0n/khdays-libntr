@@ -10,9 +10,14 @@
  * effect 5 and reaction 0x15f mode 0xc at the end point unless the owner is flagged (+0x1c4 & 0xa),
  * and the tick hands over to Ov268_ShockwaveTick. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 typedef struct { int value; } Fx32;
 typedef struct { u16 id; u8 kind; u8 cmd; u8 flag; u8 pos[9]; } Cmd14;
@@ -29,7 +34,6 @@ typedef struct { VecFx32 push; u8 nPower; u8 nType; int nSe; int nKind; int nMas
 struct Bits17a { unsigned char b0 : 1, b1 : 1; };
 
 extern const VecFx32 data_02042258;
-extern fx16 FX_Atan2(int y, int x);
 
 extern int Ov107_CollectSphereOverlaps(int owner, Sphere *sphere, int *hits);
 
@@ -46,7 +50,7 @@ extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const Cmd14 data_ov268_020d4808;
 extern void Ov268_ShockwaveTick(int *node);
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -76,7 +80,7 @@ void Ov268_BounceShotTick(int *node)
     state[0xd] = n;
     state[0xb] += *(int *)(node[0] + 0x2c);
     grid = *(int *)(*state + 4);
-    state[0x16] -= FX_Mul(*(int *)(node[0] + 0x2c) * 30, 0x100);
+    state[0x16] -= Local_FX_Mul(*(int *)(node[0] + 0x2c) * 30, 0x100);
     if (state[0x16] < -0x1000) {
         state[0x16] = -0x1000;
     }
@@ -90,23 +94,23 @@ void Ov268_BounceShotTick(int *node)
         state[6] = y;
         state[7] = -z;
     }
-    VEC_Add((void *)state[2], state + 5, &sphere.center);
+    VEC_Add((const VecFx32 *)state[2], (const VecFx32 *)(state + 5), (VecFx32 *)&sphere.center);
     sphere.nRadius = 0x155c;
     n = Ov107_CollectSphereOverlaps(*state, &sphere, hits);
     for (i = 0; i < n; i++) {
         if (((*((u8 *)state + 0x4e) >> *(u8 *)(hits[i] + 0x1b4)) & 1) != 0) {
             continue;
         }
-        VEC_Subtract((void *)(hits[i] + 0x74), &sphere.center, &push);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&sphere.center, &push);
         push.y = 0;
-        if (VEC_Normalize(&push, &push) == 0) {
+        if (VEC_NormalizeRet(&push, &push) == 0) {
             push = data_02042258;
         }
         ScaleVec3Fx12(0x1000, &push, &push);
         if (Ov107_InvokeHitCallback(hits[i], *state, *state, 1, &push, 0) == 0) {
             continue;
         }
-        VEC_Add((void *)(hits[i] + 0x74), &sphere.center, &pt);
+        VEC_Add((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&sphere.center, &pt);
         func_ov107_020c0b90(*state, 1, pt, 0);
         Ov107_BuildAndSendUpdate(*state, 0x15f, 9, &pt);
         *((u8 *)state + 0x4e) |= 1 << *(u8 *)(hits[i] + 0x1b4);
@@ -118,7 +122,7 @@ void Ov268_BounceShotTick(int *node)
         VecFx32 pt2;
         Cmd14 msg;
 
-        VEC_Subtract((void *)(list[i] + 0x2c), &sphere.center, &dir);
+        VEC_Subtract((const VecFx32 *)(list[i] + 0x2c), (const VecFx32 *)&sphere.center, &dir);
         VEC_Normalize(&dir, &dir);
         ScaleVec3Fx12(0x800, &dir, &info.push);
         info.nPower = 0xff;
@@ -134,7 +138,7 @@ void Ov268_BounceShotTick(int *node)
         }
         msg = data_ov268_020d4808;
         ScaleVec3Fx12(sphere.nRadius, &dir, &pt2);
-        VEC_Add(&sphere.center, &pt2, &pt2);
+        VEC_Add((const VecFx32 *)&sphere.center, &pt2, &pt2);
         PACK(msg, scratchX, *(Fx32 *)&pt2.x, 5);
         PACK(msg, scratchY, *(Fx32 *)&pt2.y, 8);
         PACK(msg, scratchZ, *(Fx32 *)&pt2.z, 11);
@@ -148,7 +152,7 @@ void Ov268_BounceShotTick(int *node)
 
         refl = *(VecFx32 *)(state + 5);
         ScaleVec3Fixed27(*(int *)(hit + 0xc), &refl, &refl);
-        VEC_Add(&refl, (void *)state[2], state + 8);
+        VEC_Add(&refl, (const VecFx32 *)state[2], (VecFx32 *)(state + 8));
         done = 1;
     } else if (falling != 0) {
         *(VecFx32 *)(state + 8) = *(VecFx32 *)state[2];

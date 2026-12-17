@@ -3,7 +3,11 @@
  * vector when degenerate), with its vertical component clamped to [-0x800, 0x800] and
  * renormalised, through the zero-origin look-at matrix. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 
 
@@ -20,7 +24,7 @@ void Ov261_SetFacingAnchor(int *anchor, VecFx32 *target, VecFx32 *pos)
     int y;
 
     VEC_Subtract(target, pos, &dir);
-    if (VEC_Normalize(&dir, &dir) == 0) {
+    if (VEC_NormalizeRet(&dir, &dir) == 0) {
         dir = data_02042258;
     }
     y = dir.y;

@@ -4,12 +4,16 @@
  * +0x14 at the target (atan2), requests sub-state 4 beyond 3.0, or counts the +0x40 timer down
  * and then requests 6 (within 0.5) or 7, releasing the node's slot either way. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 extern int Ov107_FindNearestObject(int actor, int mode);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 
 void Ov245_ApproachTick(int *node) {
@@ -23,10 +27,10 @@ void Ov245_ApproachTick(int *node) {
     if (state[2] == 0) {
         return;
     }
-    VEC_Subtract((VecFx32 *)(state[2] + 0x190), (VecFx32 *)(*state + 0xb0), &d);
+    VEC_Subtract((const VecFx32 *)(state[2] + 0x190), (const VecFx32 *)(*state + 0xb0), &d);
     target = state[2];
     actor = *state;
-    gap = VEC_Normalize(&d, &d) - *(int *)(target + 0x80) - *(int *)(actor + 0x80);
+    gap = VEC_NormalizeRet(&d, &d) - *(int *)(target + 0x80) - *(int *)(actor + 0x80);
     if (gap > *(int *)(*state + 0x2d8)) {
         return;
     }

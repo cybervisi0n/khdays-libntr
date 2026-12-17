@@ -8,20 +8,21 @@
  * idle, 50 shots end in a follow-up (020cd2cc, without a +0x38 delay) or move 2; before that the rig
  * replays pose 0xc (first shot) or 0. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
-
-typedef struct { int m[9]; } Mtx33;
+#include "stubs.h"
 
 extern int Ov258_AcquireTarget(int *node, int face);
 extern void Ov258_StepCue(int *node, int step, int phase, unsigned int variant);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern void Ov107_BuildAndSendUpdate(int actor, int bank, u16 variant, void *at);
-extern fx16 FX_Atan2(int x, int z);
-extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
 
 
 
@@ -46,7 +47,7 @@ void Ov258_TickBarrage(int *node)
     VecFx32 at;
     VecFx32 at2;
     VecFx32 pos;
-    Mtx33 rot;
+    MtxFx33 rot;
     VecFx32 off;
     VecFx32 target;
     VecFx32 d;
@@ -116,7 +117,7 @@ void Ov258_TickBarrage(int *node)
 
                 MTX_RotY33_(&rot, data_0203d210[idx], data_0203d210[idx + 1]);
             }
-            MTX_MultVec33(&off, &rot, &off);
+            MTX_MultVec33((const VecFx32 *)&off, &rot, (VecFx32 *)&off);
             VEC_Add(&pos, &off, &pos);
             break;
         }
@@ -144,7 +145,7 @@ void Ov258_TickBarrage(int *node)
         d.y = 0;
         target.y = 0;
         VEC_Subtract(&d, &target, &d);
-        if (VEC_Normalize(&d, &d) < 0x6000) {
+        if (VEC_NormalizeRet(&d, &d) < 0x6000) {
             ScaleVec3Fx12(0x4800, &d, &d);
             pos = d;
         }

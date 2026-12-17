@@ -5,6 +5,9 @@
  * plus a random 0..10.0 and flat, clears the +0x14 timer, +0x78 word and +0x7c stage and
  * moves the node to 020d528c. */
 
+#include "nitro/fx/fx_trig.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"

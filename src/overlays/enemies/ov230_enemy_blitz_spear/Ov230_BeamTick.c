@@ -5,6 +5,9 @@
  * point, reaction 0 mode 0x53 fires at the +8 point and pose 0 is requested. Otherwise, once the +4
  * part's rig is idle (+0xad), pose 0 is requested. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -41,7 +44,7 @@ void Ov230_BeamTick(int *node)
         seg.nRadius = *(int *)(*state + 0x80);
         n = Ov107_CollectSegmentOverlaps(*(int *)(*state + 0x388), &seg, hits);
         for (i = 0; i < n; i++) {
-            VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x74), &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
             push.y = 0;
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x800, &push, &push);

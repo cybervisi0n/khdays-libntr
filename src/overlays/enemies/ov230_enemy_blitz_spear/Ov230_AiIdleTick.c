@@ -20,6 +20,9 @@
  * Written with gotos because the ROM has two shared tails (the stance dispatch and the reset) that
  * several branches jump into; expressing them as nested ifs duplicates the code. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -52,7 +55,8 @@ void Ov230_AiIdleTick(int self) {
                  &d);
     /* Split from the subtraction below on purpose: as one expression, mwcc evaluates the ctx[0]
      * operand first and hoists that load above the call into a callee-saved register. */
-    range = VEC_Normalize(&d, &d);
+    range = VEC_Mag(&d);
+    VEC_Normalize(&d,&d);
     range -= *(int *)(ctx[0] + 0x4a0) + *(int *)(*(int *)(ctx[0] + 0x3bc) + 0x80);
 
     if (ctx[0x15] <= 0) {

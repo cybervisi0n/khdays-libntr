@@ -6,6 +6,9 @@
  * Once the +0x30 idle byte clears, animation 2 plays once, +0x12, +0x1c and +0x20 clear and the
  * tick hands over to Ov244_SummonTick. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -48,10 +51,10 @@ void Ov244_LungeBiteTick(int *node)
     state[7] += *(int *)(node[0] + 0x2c);
     n = state[7];
     if (n >= 0x2aaa && n < 0x3000) {
-        VEC_Subtract((void *)(*(int *)(*state + 0x3cc) + 0x14), state + 9, &step);
+        VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x3cc) + 0x14), (const VecFx32 *)(state + 9), &step);
         VEC_Normalize(&step, &dir);
         ScaleVec3Fx12(0x1800, &dir, &dir);
-        VEC_Add((void *)(*(int *)(*state + 0x3cc) + 0x14), &dir, &sphere.center);
+        VEC_Add((const VecFx32 *)(*(int *)(*state + 0x3cc) + 0x14), &dir, (VecFx32 *)&sphere.center);
         sphere.nRadius = 0x1800;
         n = Ov107_CollectSphereOverlaps(*state, &sphere, hits);
         for (i = 0; i < n; i++) {
@@ -61,10 +64,10 @@ void Ov244_LungeBiteTick(int *node)
                 continue;
             }
             msg = data_ov244_020d3754;
-            VEC_Subtract((void *)(hits[i] + 0x74), &sphere.center, &point);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&sphere.center, &point);
             VEC_Normalize(&point, &point);
             ScaleVec3Fx12(sphere.nRadius, &point, &point);
-            VEC_Add(&sphere.center, &point, &point);
+            VEC_Add((const VecFx32 *)&sphere.center, &point, &point);
             PACK(msg, scratchX, *(Fx32 *)&point.x, 5);
             PACK(msg, scratchY, *(Fx32 *)&point.y, 8);
             PACK(msg, scratchZ, *(Fx32 *)&point.z, 11);

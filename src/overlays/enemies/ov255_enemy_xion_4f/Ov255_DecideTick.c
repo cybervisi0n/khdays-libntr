@@ -7,15 +7,19 @@
  * with the partner active. Otherwise a target 8.0 away brings 4, and within 2.0 a 1-in-11 chance
  * picks one of 5, 6 and 7. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 typedef struct { int w[4]; } Quat;
 struct Bits5c { int b0 : 1, b1 : 1; };
 
 extern int Ov107_FindNearestObject(int obj, int kind);
 
-extern fx16 FX_Atan2(int y, int x);
 
 extern int func_02020400(int num, int den);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
@@ -50,9 +54,9 @@ void Ov255_DecideTick(int *node)
     {
         owner = *state;
         state[0x10] = *(int *)(node[0] + 0x2c) * 30 / 30;
-        VEC_Subtract((void *)(target + 0x74), (void *)(owner + 0x74), &d);
+        VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)(owner + 0x74), &d);
         QuatFromAxisAngle((Quat *)(state + 0xb), &data_02042264, FX_Atan2(d.x, d.z));
-        gap = VEC_Normalize(&d, &d) - *(int *)(owner + 0x80) - *(int *)(target + 0x80);
+        gap = VEC_NormalizeRet(&d, &d) - *(int *)(owner + 0x80) - *(int *)(target + 0x80);
     }
     if (state[0x1c] < 0x3000) {
         state[0x1c] += *(int *)(node[0] + 0x2c);

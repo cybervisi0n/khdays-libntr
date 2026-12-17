@@ -17,5 +17,5 @@ void Ov215_stTimerSetFlag80ClearBit0(int *param_1) {
     }
     ((struct hw *)(*state + 0x60))->hi &= ~1;
     *(char *)(*state + 0x1c7) = 0;
-    SetIndexedSlot(param_1, *(signed char *)(param_1 + 8), 0);
+    SetIndexedSlot((int)param_1, *(signed char *)(param_1 + 8), 0);
 }

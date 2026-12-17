@@ -8,13 +8,16 @@
  * *(*state+0x1c7)=2 and hand off via 0203c634 (cb=0).
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/engine.h"
 
 extern int  Ov107_FindNearestObject(int obj, int flag);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 
-extern fx16  FX_Atan2(int x, int z);
 extern int  Ov107_ActionResource_GetOffsetAndScale(int obj, void *out);
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
 
@@ -31,9 +34,9 @@ void Ov282_AimGiveUpOnFree(int *self) {
         SetIndexedSlot((int)self, *(signed char *)((int)self + 0x20), 0);
         return;
     }
-    VEC_Subtract((void *)(target + 0x190), (void *)state[1], v);
+    VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)state[1], (VecFx32 *)v);
     v[1] = 0;
-    VEC_Normalize(v, v);
+    VEC_Normalize((const VecFx32 *)v, (VecFx32 *)v);
     state[0xa] = FX_Atan2(v[0], v[2]);
     factor = Ov107_ActionResource_GetOffsetAndScale(*(int *)(*state + 0x3b8), w);
     Vec3TransformViaTempMtx((void *)(state + 5), (void *)(*state + 0xa0), w);

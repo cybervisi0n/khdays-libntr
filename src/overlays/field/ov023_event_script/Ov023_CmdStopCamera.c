@@ -8,6 +8,9 @@
  * +0xac -> +0x94, +0xe4 -> +0xdc, the angles once more, +0xe8 -> +0xe0) and the duration
  * (+0xf0) cleared.  Returns 1. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -73,7 +76,7 @@ int Ov023_CmdStopCamera(Ov023ScriptCtx *pCtx, void *pOperand)
         }
         if (pCamera->nTargetActor != 0x40) {
             vActor = ArrayEntryPtrD0((u16)pCamera->nTargetActor)->vPos;
-            VEC_Add(&pCamera->vPos, &vActor, &pCamera->vPos);
+            VEC_Add((const VecFx32 *)&pCamera->vPos, &vActor, (VecFx32 *)&pCamera->vPos);
             pCamera->nTargetActor = 0x40;
         }
         pCamera->vAngle = pCamera->vAngleFrom;

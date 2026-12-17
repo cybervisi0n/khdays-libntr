@@ -9,7 +9,11 @@
  *
  * Codegen: the pose copies go through typed members (src=lr / dst=ip); a raw cast swaps them. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { int w[4]; } Quat;
 typedef struct { int w[11]; } Pose;
@@ -27,7 +31,7 @@ extern void Srt_SetRotationQuat(void *pose, const Quat *q);
 extern void Ov107_AiState_PostTickBase(char *self);
 extern const Quat data_ov244_020d3628;
 
-#define SET_SEG(seg, from, to)                                           ((Seg *)(seg))->p0 = *(VecFx32 *)((from) + 0x14);                        VEC_Subtract((to) + 0x14, &((Seg *)(seg))->p0, &((Seg *)(seg))->dir);     ((Seg *)(seg))->len = VEC_Normalize(&((Seg *)(seg))->dir, &((Seg *)(seg))->dir)
+#define SET_SEG(seg, from, to)                                           ((Seg *)(seg))->p0 = *(VecFx32 *)((from) + 0x14);                        VEC_Subtract((const VecFx32 *)((to) + 0x14), (const VecFx32 *)(&((Seg *)(seg))->p0), (VecFx32 *)(&((Seg *)(seg))->dir));     ((Seg *)(seg))->len = VEC_NormalizeRet((const VecFx32 *)(&((Seg *)(seg))->dir), (VecFx32 *)(&((Seg *)(seg))->dir))
 
 void Ov244_Update(char *self)
 {

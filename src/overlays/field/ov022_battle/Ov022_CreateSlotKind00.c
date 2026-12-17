@@ -11,6 +11,10 @@
  * fixed pair of ranges, a step and a count, and a pair of hundreds. Only the
  * level, one range and three carried words come from the template.
  */
+#include "nitro/fx/fx.h"
+
+
+
 
 #include "nitro/types.h"
 

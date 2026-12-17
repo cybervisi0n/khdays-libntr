@@ -2,6 +2,9 @@
  * report 0. Anything else reports 1, and additionally fires the 0xe cue when the global mode
  * (LoadGlobalU16At0) is 4. */
 
+#include "nitro/gx/gx.h"
+
+
 #include "game/engine.h"
 
 extern void Ov023_Teardown(void);

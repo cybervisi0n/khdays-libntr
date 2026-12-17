@@ -7,11 +7,14 @@
  * loop) keeps the two loop tests apart (`cmp i,#15; popge; cmp thrown,#3; blt`); a `return` after the
  * loop lets mwcc merge them into `cmp; cmplt`. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
-typedef struct { int m[9]; } Mtx33;
 struct Ov260Shards { char pad[0x434]; int shards[15]; };
 struct BoxQuery {
     VecFx32 vCenter;
@@ -24,8 +27,6 @@ struct BoxQuery {
 
 extern void Ov260_MapHeldItemKindToAnim(int actor, int flag);
 extern void Ov260_AttackSweep(int *state, int kind, void *sphere, void *cyl, void *seg);
-extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
 
 extern void Ov260_InvokeHookAndRearm2(int shard, VecFx32 *at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
@@ -40,7 +41,7 @@ void Ov260_StompTick(int *node)
 {
     int *state = (int *)node[1];
     struct BoxQuery box;
-    Mtx33 rot;
+    MtxFx33 rot;
     VecFx32 v;
 
     state[0x1c] += *(int *)(node[0] + 0x2c);
@@ -71,8 +72,8 @@ void Ov260_StompTick(int *node)
                 v.z = RandNextScaled(0x2000) + 0x2000;
                 v.x = 0;
                 v.y = 0;
-                MTX_MultVec33(&v, &rot, &v);
-                VEC_Add(&v, &box.vCenter, &v);
+                MTX_MultVec33((const VecFx32 *)&v, &rot, (VecFx32 *)&v);
+                VEC_Add(&v, (const VecFx32 *)&box.vCenter, &v);
                 Ov260_InvokeHookAndRearm2(((struct Ov260Shards *)*state)->shards[i], &v);
                 thrown++;
             }

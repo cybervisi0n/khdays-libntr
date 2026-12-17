@@ -7,9 +7,14 @@
  * direction is scaled by a twenty-fifth of the length; y then becomes 1.0, +0x34 takes the heading
  * of the direction and the tick hands over to Ov268_AdvanceAimGiveUp. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 static inline unsigned short FX_RadToIdx(int rad) {
     return (unsigned short)((0x28BE60DB9391LL * rad + 0x80000000000LL) >> 44);
@@ -21,7 +26,6 @@ extern int Ov107_FindNearestObject(int owner, int flag);
 
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const VecFx32 data_02041dc8;
 extern const short data_0203d210[];
@@ -48,9 +52,9 @@ void Ov268_LeapWindUpTick(int *node)
     *(VecFx32 *)(state + 0x15) = data_02041dc8;
     state[4] = Ov107_FindNearestObject(*state, 0);
     if (state[4] != 0) {
-        VEC_Subtract((VecFx32 *)(state[4] + 0x190), (VecFx32 *)state[2], &d);
+        VEC_Subtract((const VecFx32 *)(state[4] + 0x190), (const VecFx32 *)state[2], &d);
         d.y = 0;
-        len = VEC_Normalize(&d, (VecFx32 *)(state + 0x15));
+        len = VEC_NormalizeRet(&d, (VecFx32 *)(state + 0x15));
         if (len == 0) {
             idx = FX_RadToIdx(state[0xc]);
             state[0x15] = data_0203d210[(idx >> 4) * 2];

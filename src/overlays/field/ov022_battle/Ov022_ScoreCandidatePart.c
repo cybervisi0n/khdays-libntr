@@ -1,6 +1,9 @@
 /* Scores the hit parts of a candidate as lock-on targets (enabled, within range, reachable and in
  * line of sight); returns whether one was selected. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -63,7 +66,7 @@ int Ov022_ScoreCandidatePart(u32 *selectionFlags, int index,
             (((Ov022LowByte32 *)&node->flags8)->lowByte & 1) != 0) {
             if (candidate->special179 != 1) {
                 if (VEC_Distance(
-                        (VecFx32 *)((char *)node->item + 4), origin) >
+                        (const VecFx32 *)((char *)node->item + 4), origin) >
                     bestDistance) {
                     goto next_node;
                 }

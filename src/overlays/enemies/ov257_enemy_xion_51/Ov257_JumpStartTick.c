@@ -6,6 +6,9 @@
  * without a target just 1/16 up. Animation 0x1d and the +0x3d0 part's motion 0x1a play looped and
  * the tick hands over to Ov257_JumpTick. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -30,7 +33,7 @@ void Ov257_JumpStartTick(int *node)
     state[0x10] = *(int *)(node[0] + 0x2c) * 30 / 10;
     state[0x18] = Ov107_FindNearestObject(*state, &found);
     Ov257_SteerToTarget(state, state[0x18], &dir, &speed);
-    ScaleVec3Fx12(speed, &dir, (VecFx32 *)(state + 4));
+    ScaleVec3Fx12((int)speed, &dir, (VecFx32 *)(state + 4));
     state[0x15] += *(int *)(node[0] + 0x2c);
     if (*((unsigned char *)state + 0x76) == 0 && state[0x15] >= 0x555) {
         Ov107_BuildAndSendUpdate(state[0], (short)*(int *)(*state + 0x408), 0x1b, (void *)state[1]);
@@ -40,7 +43,7 @@ void Ov257_JumpStartTick(int *node)
         return;
     }
     if (state[0x18] != 0) {
-        VEC_Subtract((void *)(state[0x18] + 0x74), (void *)(*state + 0x74), &d);
+        VEC_Subtract((const VecFx32 *)(state[0x18] + 0x74), (const VecFx32 *)(*state + 0x74), &d);
         d.y = 0;
         VEC_Normalize(&d, (VecFx32 *)(state + 0x19));
         ScaleVec3Fx12(VEC_Mag(&d) / 50, (VecFx32 *)(state + 0x19), (VecFx32 *)(state + 0x19));

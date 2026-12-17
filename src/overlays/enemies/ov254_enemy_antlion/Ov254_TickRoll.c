@@ -9,9 +9,13 @@
  * 12.0 or when landed with +0x48 set, the ball bursts: a doubled sphere hits everything once more,
  * the velocity stops and the node moves back to state 0. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 typedef struct Sphere { VecFx32 pos; int radius; } Sphere;
 struct hw60 { unsigned short lo : 8, hi : 8; };
@@ -68,7 +72,7 @@ extern int Ov107_AiState_ApplyHit(int other, int source, struct HitPacket *packe
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const VecFx32 data_02041dc8;
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -93,7 +97,7 @@ void Ov254_TickRoll(int *node)
     } else {
         bLanded = 0;
     }
-    mag = VEC_Mag(&state->vel);
+    mag = VEC_Mag((const VecFx32 *)&state->vel);
     if (mag >= 0x100) {
         world = *(int *)(state->pOwner + 4);
         shape = 0;
@@ -107,7 +111,7 @@ void Ov254_TickRoll(int *node)
                         VecFx32 push;
 
                         *(u64 *)state->aHitMask |= (u64)1 << kind;
-                        VEC_Subtract((VecFx32 *)(hits[i] + 0x74), (VecFx32 *)(state->pOwner + 0x74), &push);
+                        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(state->pOwner + 0x74), &push);
                         push.y = 0;
                         VEC_Normalize(&push, &push);
                         ScaleVec3Fx12(0x800, &push, &push);
@@ -146,8 +150,8 @@ void Ov254_TickRoll(int *node)
                     if (state->bRedirected == 0 && state->pTarget != 0) {
                         int len;
 
-                        VEC_Subtract((VecFx32 *)(*(int *)(state->pOwner + 0x394) + 0x74), (VecFx32 *)(state->pOwner + 0x74), &state->vel);
-                        len = VEC_Normalize(&state->vel, &state->vel);
+                        VEC_Subtract((const VecFx32 *)(*(int *)(state->pOwner + 0x394) + 0x74), (const VecFx32 *)(state->pOwner + 0x74), (VecFx32 *)&state->vel);
+                        len = VEC_NormalizeRet((const VecFx32 *)&state->vel, (VecFx32 *)&state->vel);
                         ScaleVec3Fx12(0x1000, &state->vel, &state->vel);
                         for (; len > 0; len -= 0x1000) {
                             state->vel.y += 0xd0;
@@ -166,8 +170,8 @@ void Ov254_TickRoll(int *node)
                         packet.field_10 = *(u16 *)(state->pOwner + 2);
                     }
                     if (ok != 0) {
-                        VEC_Subtract((VecFx32 *)(other + 0x74), (VecFx32 *)(state->pOwner + 0x74), &packet.normal);
-                        VEC_Normalize(&packet.normal, &packet.normal);
+                        VEC_Subtract((const VecFx32 *)(other + 0x74), (const VecFx32 *)(state->pOwner + 0x74), (VecFx32 *)&packet.normal);
+                        VEC_Normalize((const VecFx32 *)&packet.normal, (VecFx32 *)&packet.normal);
                         packet.flagsLo = 0x2004;
                         packet.field_14 = *(int *)(state->pOwner + 0x258);
                         packet.field_18 = shape;
@@ -191,11 +195,11 @@ void Ov254_TickRoll(int *node)
             int len;
 
             n = *(VecFx32 *)(state->pOwner + 0x114);
-            len = VEC_Normalize(&state->vel, &back);
+            len = VEC_NormalizeRet((const VecFx32 *)&state->vel, &back);
             ScaleVec3Fx12(-0x1000, &back, &back);
             ScaleVec3Fx12(VEC_DotProduct(&back, &n) << 1, &n, &refl);
             VEC_Subtract(&refl, &back, &refl);
-            ScaleVec3Fx12(FX_Mul(len, 0xa00), &refl, &state->vel);
+            ScaleVec3Fx12(Local_FX_Mul(len, 0xa00), &refl, &state->vel);
             state->bSkipTarget = 0;
         }
     } else {
@@ -221,7 +225,7 @@ void Ov254_TickRoll(int *node)
     for (i = 0; i < n; i++) {
         VecFx32 push;
 
-        VEC_Subtract((VecFx32 *)(hits[i] + 0x74), (VecFx32 *)(state->pOwner + 0x74), &push);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(state->pOwner + 0x74), &push);
         push.y = 0;
         VEC_Normalize(&push, &push);
         ScaleVec3Fx12(0x800, &push, &push);

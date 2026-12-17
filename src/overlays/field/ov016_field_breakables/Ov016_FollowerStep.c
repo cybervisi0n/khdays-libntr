@@ -10,6 +10,9 @@
  * timer passes the duration (+0x1b0) the player's bit is set and, if that completes all four
  * bits, Ov016_FollowerComplete (020803b4) fires.  Always returns 0. */
 
+#include "nitro/fx/fx_trig.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -36,7 +39,7 @@ typedef struct Ov016Follower {
     u8  nPlayer;              /* 0x1c6 */
 } Ov016Follower;
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -94,9 +97,9 @@ int Ov016_FollowerStep(Ov016Follower *pSelf)
     }
     nAngle = pSelf->nAngle & 0xffff;
     pSelf->nAngle = nAngle;
-    target.x = pos.x - FX_Mul(data_0203d210[((u16)(nAngle + 0x8000) >> 4) * 2], 0x1800);
+    target.x = pos.x - Local_FX_Mul(data_0203d210[((u16)(nAngle + 0x8000) >> 4) * 2], 0x1800);
     target.y = pos.y;
-    target.z = pos.z - FX_Mul(data_0203d210[((u16)(pSelf->nAngle + 0x8000) >> 4) * 2 + 1], 0x1800);
+    target.z = pos.z - Local_FX_Mul(data_0203d210[((u16)(pSelf->nAngle + 0x8000) >> 4) * 2 + 1], 0x1800);
     Actor_SetVecAndSyncChild(&pSelf->nNodeFlagsA, &pos);
     nNodeFacing = pSelf->nAngle + 0x8000;
     if ((pSelf->nNodeFlagsA & 0x20) == 0) {

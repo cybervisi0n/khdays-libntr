@@ -16,12 +16,16 @@
  * position is a stack copy with y raised in place; the point counter is a signed char and the
  * ca918 call's trailing zero is a local set before each hit loop (it lives in fp). */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
 typedef struct { VecFx32 pos; int radius; } Sphere;
-typedef struct { int m[9]; } Mtx33;
 typedef struct { int value; } Fx32;
 typedef struct { Fx32 x, y, z; } FxVec;
 struct Msg14 { u16 h[7]; };
@@ -34,9 +38,6 @@ struct Ov269Owner {
 
 extern void Ov107_BuildAndSendUpdate(struct Ov269Owner *owner, int a, int id, void *at);
 
-extern fx16 FX_Atan2(int x, int z);
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
 
 extern int Ov107_CollectSphereOverlaps(struct Ov269Owner *owner, Sphere *sphere, int *out);
 
@@ -70,7 +71,7 @@ void Ov270_ComboTick(int *node)
     struct Msg20 msg20;
     int hits[4];
     Sphere sphere;
-    Mtx33 mtx;
+    MtxFx33 mtx;
     VecFx32 off;
     VecFx32 push;
     VecFx32 raw;
@@ -99,7 +100,7 @@ void Ov270_ComboTick(int *node)
         (*(u8 *)((char *)state + 0x50) == 2 && state[0xc] >= 0xfff) ||
         (*(u8 *)((char *)state + 0x50) == 3 && state[0xc] >= 0x14cc)) {
         msg20 = data_ov270_020d68a8;
-        VEC_Subtract((char *)*(int *)(*state + 0x398) + 0x14, (void *)state[0xf], &d);
+        VEC_Subtract((const VecFx32 *)((char *)*(int *)(*state + 0x398) + 0x14), (const VecFx32 *)state[0xf], &d);
         msg20.w[4] = FX_Atan2(d.x, d.z);
         pPos = (VecFx32 *)state[0xf];
         vStart.x = *(Fx32 *)&pPos->x;
@@ -125,8 +126,8 @@ void Ov270_ComboTick(int *node)
                 off = offBase;
                 idx = ANG2IDX(state[3]);
                 MTX_RotY33_(&mtx, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
-                MTX_MultVec33(&off, &mtx, &off);
-                VEC_Add(&sphere.pos, &off, &sphere.pos);
+                MTX_MultVec33((const VecFx32 *)&off, &mtx, (VecFx32 *)&off);
+                VEC_Add((const VecFx32 *)&sphere.pos, &off, (VecFx32 *)&sphere.pos);
                 sphere.radius = 0x1600;
             }
             nHits = Ov107_CollectSphereOverlaps((struct Ov269Owner *)*state, &sphere, hits);
@@ -135,7 +136,7 @@ void Ov270_ComboTick(int *node)
             if (nHits > 0) {
                 do {
                     if (((*(u8 *)((char *)state + 0x51) >> *(u8 *)(hits[i] + 0x1b4)) & 1) == 0) {
-                        VEC_Subtract((void *)(hits[i] + 0x74), (void *)state[0x10], &push);
+                        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)state[0x10], &push);
                         push.y = 0;
                         VEC_Normalize(&push, &push);
                         ScaleVec3Fx12(0x300, &push, &push);

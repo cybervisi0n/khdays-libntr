@@ -7,8 +7,12 @@
  * the shot plays pose 1, sends message 0 (flagged unless grounded) and reaction 0x135 mode 6 at the
  * +8 target, clears +0x34 and the velocity and hands over to 020cecb8. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 struct Bit17a { unsigned char b0 : 1, b1 : 1; };
 struct W8 { unsigned int lo : 8; };
@@ -53,7 +57,9 @@ void Ov218_ShotBounceTick(int *node)
         dir = *(VecFx32 *)(state + 7);
         dir.y = 0;
         best = 0x800;
-        if (VEC_Normalize(&dir, &dir) == 0) {
+        if (VEC_Mag(&dir) != 0) {
+            VEC_Normalize(&dir, &dir);
+        } else {
             dir = data_02042258;
         }
         ScaleVec3Fx12(0x800, &dir, (VecFx32 *)(state + 4));
@@ -62,7 +68,7 @@ void Ov218_ShotBounceTick(int *node)
         while (obj != 0) {
             if (obj != *state && (((struct Hw60 *)(obj + 0x60))->lo & 1) != 0 &&
                 (*(unsigned short *)(obj + 0x100 + 0xac) & 7) == 0) {
-                VEC_Subtract((void *)(obj + 0x74), (void *)(*state + 0x74), &d);
+                VEC_Subtract((const VecFx32 *)(obj + 0x74), (const VecFx32 *)(*state + 0x74), &d);
                 d.y = 0;
                 VEC_Normalize(&d, &d);
                 dot = VEC_DotProduct(&dir, &d);
@@ -78,10 +84,11 @@ void Ov218_ShotBounceTick(int *node)
         state[5] = 0x200;
         state[0x11] = 1;
         state[3] = 0;
-    } else if (VEC_Normalize((VecFx32 *)(state + 4), &tmp) >= 0x100) {
+    } else if ((VEC_NormalizeRet((const VecFx32 *)((VecFx32 *)(state + 4)), &tmp), VEC_Mag((const VecFx32 *)((VecFx32 *)(state + 4)))) >= 0x100) {
         if (((struct Bit17a *)(*state + 0x17a))->b1 != 0) {
             n = *(VecFx32 *)(*state + 0x114);
-            len = VEC_Normalize((VecFx32 *)(state + 4), &u);
+            len = VEC_Mag((const VecFx32 *)((VecFx32 *)(state + 4)));
+            VEC_Normalize((const VecFx32 *)((VecFx32 *)(state + 4)), &u);
             ScaleVec3Fx12(-0x1000, &u, &u);
             ScaleVec3Fx12(VEC_DotProduct(&u, &n) << 1, &n, &r);
             VEC_Subtract(&r, &u, &r);

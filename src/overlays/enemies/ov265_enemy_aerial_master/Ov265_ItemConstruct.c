@@ -5,6 +5,10 @@
  * sub-item is subscribed to +0x9c, uniformly scaled by 0x1ec6/0x1119, its channels 0 and 2 are
  * enabled and it is reset. */
 
+#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_cp.h"
+
+
 #include "nitro/types.h"
 
 #define FX_MUL(a, b) ((int)(((long long)(a) * (b) + 0x800) >> 12))

@@ -8,6 +8,9 @@
  * +0xc position; once the +4 item's +0xad byte clears sub-state 2 is requested and the state
  * ends. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -66,7 +69,7 @@ void Ov228_SpinAttackTick(int *node)
         ahead.y = 0;
         ahead.z = data_0203d210[idx * 2 + 1];
         ScaleVec3Fx12(sphere.radius, &ahead, &ahead);
-        VEC_Add(&ahead, &sphere.pos, &sphere.pos);
+        VEC_Add(&ahead, (const VecFx32 *)&sphere.pos, (VecFx32 *)&sphere.pos);
         Ov228_ContactSweep(state, 5, &sphere, 0);
     }
     if ((*(u8 *)((char *)state + 0x61) & 1) == 0 && state[0x13] >= 0xbb0) {

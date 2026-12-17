@@ -7,9 +7,13 @@
  * +0xc idle byte clears, the +0x6c delay is drawn from the owner's [+0x224, +0x228] range and
  * sub-state 2 is requested. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 typedef struct { int value; } Fx32;
 typedef struct { u16 id; u8 kind; u8 cmd; u8 flagLo : 4; u8 flagHi : 4; u8 pos[9]; } Cmd14;
@@ -78,9 +82,9 @@ void Ov282_DoubleClawTick(int *node)
         for (i = 0; i < n; i++) {
             VecFx32 *at;
 
-            VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x74), &push1);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push1);
             push1.y = 0;
-            if (VEC_Normalize(&push1, &push1) == 0) {
+            if (VEC_NormalizeRet(&push1, &push1) == 0) {
                 push1 = data_02042258;
             }
             ScaleVec3Fx12(0x1000, &push1, &push1);
@@ -105,9 +109,9 @@ void Ov282_DoubleClawTick(int *node)
         for (i = 0; i < n; i++) {
             VecFx32 *at;
 
-            VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x74), &push2);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push2);
             push2.y = 0;
-            if (VEC_Normalize(&push2, &push2) == 0) {
+            if (VEC_NormalizeRet(&push2, &push2) == 0) {
                 push2 = data_02042258;
             }
             ScaleVec3Fx12(0x1000, &push2, &push2);

@@ -8,6 +8,9 @@
  * data_ov278_020d63e4 goes to the actor's hook and reaction mode 0xb fires at foot 0; at frame 33 it
  * falls and, with foot 1 alive, note 3 goes out and mode 0xc fires at foot 1. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -65,7 +68,7 @@ void Ov278_StampWalkTick(int *node)
         for (i = 0; i < n; i++) {
             Cmd14 msg;
 
-            VEC_Subtract((void *)(hits[i] + 0x74), &sphere.center, &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&sphere.center, &push);
             push.y = 0;
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x600, &push, &push);

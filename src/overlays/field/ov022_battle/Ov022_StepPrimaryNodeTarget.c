@@ -1,6 +1,10 @@
 /* Replay step for the primary node: resolves its target pick from the recorded input, turns it
  * towards the target, and runs its hit callback, actor update and sub-object chain. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct Ov022Node {
@@ -49,7 +53,6 @@ extern int Ov022_GetGlobalPlus14(void);
 extern void Ov022_ResolveTargetPick(Ov022Node *node, int value);
 extern VecFx32 *Ov002_GetWordAt0x20Plus0x20(int actor);
 
-extern short FX_Atan2Idx(int x, int y);
 extern void func_ov022_020a0678(Ov022Node *node, int isPrimary);
 extern void func_ov022_020ad474(Ov022Node *node);
 extern void Ov022_RunPendingHitCallback(Ov022Node *node);
@@ -91,7 +94,7 @@ void Ov022_StepPrimaryNodeTarget(int unused)
     Ov022_ResolveTargetPick(node, node->packedBit2_4f4);
 
     target = *Ov002_GetWordAt0x20Plus0x20(actor);
-    VEC_Subtract(&target, &node->position48c, &delta);
+    VEC_Subtract(&target, (const VecFx32 *)&node->position48c, &delta);
     node->facing478 = FX_Atan2Idx(delta.x, delta.z);
 
     if ((node->flags & 0x1000000ULL) != 0) {

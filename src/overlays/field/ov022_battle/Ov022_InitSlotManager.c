@@ -9,6 +9,9 @@
  * free, which start out the same.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 #define ENTRY_SIZE 0x50
@@ -32,7 +35,6 @@ struct Manager {
 };
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(u32 nSize);
-extern void MI_CpuCopy8(const void *pSrc, void *pDst, u32 nSize);
 extern void Ov022_SpawnShot(void);
 extern void Ov022_RunSlotHandlers(void);
 extern void func_ov022_02090ec4(void);

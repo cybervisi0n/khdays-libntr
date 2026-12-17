@@ -1,13 +1,12 @@
 /* Spawns the effect (once at a time) just behind the origin along a direction, at the actor's
  * height, scaled up and oriented along the direction. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct {
-    int m[9];
-} MtxFx33;
-
 typedef struct {
     u16 flags;
     char padding02[0x7e];
@@ -31,10 +30,6 @@ extern void func_ov022_020ad44c(VecFx32 *out, Ov013Context *ctx);
 
 extern int Ov022_DispatchSpawnRecord(int subsystem, const VecFx32 *position, int zero);
 extern Ov013SpawnedSlot *Ov022_IndexedRecordAddr0x114(int subsystem, int index);
-extern void MTX_Identity33_(MtxFx33 *m);
-extern void MTX_RotY33_(MtxFx33 *m, int sinValue, int cosValue);
-extern void MTX_Concat33(const MtxFx33 *a, const MtxFx33 *b, MtxFx33 *out);
-extern void MTX_RotX33_(MtxFx33 *m, int sinValue, int cosValue);
 
 void Ov013_SpawnAtOrientedOffset(Ov013Context *ctx, const VecFx32 *direction) {
     VecFx32 position;
@@ -69,7 +64,7 @@ void Ov013_SpawnAtOrientedOffset(Ov013Context *ctx, const VecFx32 *direction) {
     MTX_RotY33_(&rotY, direction->x, direction->z);
     MTX_Concat33(&rotY, &identity, &identity);
     MTX_RotX33_(&rotX, 0x1000, 0);
-    MTX_Concat33(&rotX, &identity, &slot->orientation);
+    MTX_Concat33(&rotX, &identity, (MtxFx33 *)&slot->orientation);
     slot->flags &= ~0x20;
 }
 

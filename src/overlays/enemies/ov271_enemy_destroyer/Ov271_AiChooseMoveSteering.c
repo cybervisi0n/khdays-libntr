@@ -42,7 +42,12 @@
  * FX_Div in NitroSDK terms. The name is kept because the symbol table says so.
  */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 extern int Ov107_FindNearestObject(int obj, int kind);
 extern void SetIndexedSlot(int self, int slot, void (*cb)(void));
@@ -90,7 +95,7 @@ void Ov271_AiChooseMoveSteering(int self) {
     VEC_Subtract((const VecFx32 *)ctx[0x13], (const VecFx32 *)(target + 0x74), &toTarget);
     tgt = ctx[2];
     own2 = (int *)ctx[0];
-    gap = VEC_Normalize(&toTarget, &toTarget);
+    gap = VEC_NormalizeRet(&toTarget, &toTarget);
     gap = (gap - *(int *)(tgt + 0x80)) - own2[0x20];
     if (gap < 0) {
         gap = 0;

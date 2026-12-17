@@ -1,6 +1,9 @@
 /* Construct a named object: allocate 0x3bc bytes, open the resource pack Ms/<id>.p of Destroyer
  * (its handle goes to +0x1a4), install the 020cfc04 callback (+0x18c) and init. Return it. */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "game/enemy_common.h"
 #include "game/enemy_id.h"
 

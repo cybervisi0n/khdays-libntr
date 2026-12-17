@@ -6,6 +6,9 @@
  * self[0]+0x74)) and run the reaction check 020ca918(result, self[0], *(self[0]+0x38c), 3, dir, 0);
  * if it succeeds, set the bit in self[0x34] and remember that something fired. Return that flag.
  */
+
+#include "nitro/fx/fx_vec.h"
+
 struct v4 { int w[4]; };
 extern int  Ov107_CollectSphereOverlaps(int list, void *pos, void *results);
 
@@ -24,9 +27,9 @@ int Ov229_ScanNearbyEntitiesReact(int self) {
     for (i = 0; i < count; i++) {
         int bit = (1 << *(unsigned short *)(results[i] + 2)) & 0xff;
         if (!(*(unsigned char *)(self + 0x34) & bit)) {
-            VEC_Subtract((void *)(results[i] + 0x74), (void *)(*(int *)self + 0x74), v);
+            VEC_Subtract((const VecFx32 *)(results[i] + 0x74), (const VecFx32 *)(*(int *)self + 0x74), (VecFx32 *)v);
             v[1] = 0;
-            VEC_Normalize(v, v);
+            VEC_Normalize((const VecFx32 *)v, (VecFx32 *)v);
             if (Ov107_InvokeHitCallback(results[i], *(int *)self, *(int *)(*(int *)self + 0x38c), 3, v, 0)
                 != 0) {
                 *(unsigned char *)(self + 0x34) |= bit;

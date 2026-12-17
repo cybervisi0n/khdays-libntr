@@ -11,6 +11,10 @@
  * reaction 3 dispatches frame 0x10000. A negative recoil is scaled by 5/8.
  */
 
+#include "nitro/fx/fx_vec.h"
+#include "twl/code32.h"
+
+
 /* Ov022ActorNode */
 
 #include "nitro/types.h"
@@ -147,7 +151,7 @@ int Ov022_StepWalkState(struct Actor *pActor)
     pActor->vecMotion.z = vecMove.z;
     vecFlat = pActor->vecMotion;
     vecFlat.y = 0;
-    VEC_Add(&pActor->vecStep, &vecFlat, &pActor->vecStep);
+    VEC_Add((const VecFx32 *)&pActor->vecStep, &vecFlat, (VecFx32 *)&pActor->vecStep);
     pActor->bStateOver = pActor->pfnPostDraw(pActor);
     if (pActor->bStateOver != 0 && pActor->nHitReaction == HIT_REACTION_3) {
         func_ov022_02097038(pActor, FRAME_DISPATCH);

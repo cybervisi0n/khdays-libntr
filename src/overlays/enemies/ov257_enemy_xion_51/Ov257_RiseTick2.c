@@ -21,7 +21,7 @@ void Ov257_RiseTick2(int *node)
 
     state[0x15] += *(int *)(node[0] + 0x2c);
     Ov257_SteerToTarget(state, state[0x18], &dir, &speed);
-    ScaleVec3Fx12(speed, &dir, (VecFx32 *)(state + 4));
+    ScaleVec3Fx12((int)speed, &dir, (VecFx32 *)(state + 4));
     if (((struct Bits4 *)(*(int *)(*state + 0x3d0) + 4))->b1 == 0) {
         return;
     }

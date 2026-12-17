@@ -5,6 +5,7 @@
  * units) as the coordinates, then END_VTXS (GX_SendFifoWords 01ff9f00). */
 
 #include "nitro/types.h"
+#include "stubs.h"
 
 typedef struct Fx32Pair {
     int  x;                   /* 0x00 */

@@ -7,6 +7,9 @@
  * (-0x80 * step / 0x88) accumulates in y. The horizontal velocity is the +0x18 direction
  * scaled by the speed. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"

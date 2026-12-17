@@ -4,13 +4,17 @@
  * the +4 anchor to the target's +0x74 position (data_02042258 when degenerate); then moves the
  * node to 020cf768. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 extern int  Ov107_FindNearestObject(int obj, int flag);
 
 
-extern fx16  FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern void Ov273_WindupTickA(void);
 extern int  data_02042258;
@@ -29,9 +33,9 @@ void Ov273_EnterAttack(int *self) {
     target = Ov107_FindNearestObject(*state, 0);
     state[9] = target;
     if (target != 0) {
-        VEC_Subtract((void *)(target + 0x74), (void *)state[1], &v);
+        VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)state[1], (VecFx32 *)&v);
         v.b = 0;
-        if (VEC_Normalize(&v, &v) == 0) {
+        if (VEC_NormalizeRet((const VecFx32 *)&v, (VecFx32 *)&v) == 0) {
             v = *(struct v3 *)&data_02042258;
         }
         QuatFromAxisAngle((void *)(state + 0xe), &data_02042264, FX_Atan2(v.a, v.c));

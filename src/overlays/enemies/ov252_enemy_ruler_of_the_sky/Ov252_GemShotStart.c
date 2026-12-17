@@ -5,6 +5,9 @@
  * 5 at the origin, a target below 10.0 sets +0x38, the +0x18 heading (and its +0x24 copy) points from
  * the +0xc point to the target, +0x30 clears and the node moves on to 020d346c. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -48,8 +51,8 @@ void Ov252_GemShotStart(int *node)
         if (*(int *)(state[2] + 0x194) < 0xa000) {
             state[0xe] = 1;
         }
-        VEC_Subtract((VecFx32 *)(state[2] + 0x190), (VecFx32 *)(state + 3), (VecFx32 *)(state + 6));
-        VEC_Normalize((VecFx32 *)(state + 6), (VecFx32 *)(state + 6));
+        VEC_Subtract((const VecFx32 *)(state[2] + 0x190), (const VecFx32 *)(state + 3), (VecFx32 *)(state + 6));
+        VEC_Normalize((const VecFx32 *)(state + 6), (VecFx32 *)(state + 6));
         *(VecFx32 *)(state + 9) = *(VecFx32 *)(state + 6);
         state[0xc] = 0;
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), Ov252_GemShotTick);

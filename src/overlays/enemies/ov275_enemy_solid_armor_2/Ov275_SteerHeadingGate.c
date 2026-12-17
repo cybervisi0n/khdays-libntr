@@ -9,6 +9,10 @@
  * (0203c634 with the 020cdd78 continuation).
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -17,7 +21,6 @@ extern int  Ov107_FindNearestObject(int obj, int flag);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 
-extern fx16  FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
 
 extern void Ov275_FireAttackCOnIdle(void);
@@ -37,14 +40,14 @@ void Ov275_SteerHeadingGate(int *self) {
         SetIndexedSlot((int)self, *(signed char *)((int)self + 0x20), 0);
         return;
     }
-    VEC_Subtract((void *)(target + 0x190), (void *)state[1], &v);
+    VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)state[1], &v);
     VEC_Normalize(&v, &v);
     state[0xf] = *(int *)(*self + 0x2c) * 30 / 30;
     state[0x11] = FX_Atan2(v.x, v.z);
     factor = Ov107_ActionResource_GetOffsetAndScale(*(int *)(*state + 0x3b4), &w);
     Vec3TransformViaTempMtx((void *)(state + 5), (void *)(*state + 0xa0), &w);
     ScaleVec3Fx12(factor, (void *)(state + 5), (void *)(state + 5));
-    VEC_Normalize((void *)(state + 5), &w);
+    VEC_Normalize((const VecFx32 *)(state + 5), &w);
     t = state[0xb] - *(int *)(*self + 0x2c);
     state[0xb] = t;
     if (t > 0) {

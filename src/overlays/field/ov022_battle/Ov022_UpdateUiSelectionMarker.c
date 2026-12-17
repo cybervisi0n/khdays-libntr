@@ -94,5 +94,5 @@ void Ov022_UpdateUiSelectionMarker(Ov022UiSubsystem *subsystem,
         break;
     }
     }
-    Ov002_ReaimActor(object, 0);
+    Ov002_ReaimActor((int)object, 0);
 }

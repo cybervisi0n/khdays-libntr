@@ -1,5 +1,8 @@
 /* d0bbc */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -33,7 +36,7 @@ void Ov258_RiseBurstTick(int *node)
         for (i = 0; i < n; i++) {
             bit = 1 << *(u16 *)(hits[i] + 2);
 
-            VEC_Subtract((void *)(hits[i] + 0x190), state + 2, &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x190), (const VecFx32 *)(state + 2), &push);
             VEC_Normalize(&push, &push);
             if (push.y != 0) {
                 int half = push.y / 2;

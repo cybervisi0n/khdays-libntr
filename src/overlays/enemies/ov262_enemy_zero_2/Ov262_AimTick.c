@@ -5,6 +5,9 @@
  * Codegen: the partner position is held as a pointer variable (`pos`); a plain `int part` local
  * leaves the /15 quotient in ip instead of the ROM's r6. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -42,7 +45,7 @@ void Ov262_AimTick(int *node)
     pos = (VecFx32 *)(*(int *)(state->actor + 0x3a8) + 0x74);
     Ov262_SetFacingAnchor(&state->anchor, pos, state->pos);
     Vec3TransformViaTempMtx(&fwd, &state->orient, &data_02042258);
-    VEC_Subtract(pos, state->pos, &dir);
+    VEC_Subtract(pos, (const VecFx32 *)state->pos, &dir);
     VEC_Normalize(&dir, &dir);
     if (VEC_DotProduct(&fwd, &dir) > 0xf00) {
         state->clock = 0;

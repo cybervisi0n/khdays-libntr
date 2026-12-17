@@ -7,6 +7,9 @@
  * that row's own resource. The container goes back once the rows are done.
  */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "nitro/types.h"
 
 #define ROW_COUNT 0x10

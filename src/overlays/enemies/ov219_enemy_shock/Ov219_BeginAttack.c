@@ -4,6 +4,10 @@
  * (from the actor's +0xb0 point to the target's +0x190 point). The target is cleared and the
  * tick hands off to the attack tick. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -13,7 +17,6 @@ struct b8 { unsigned f : 8; };
 extern void Ov219_startAnim(int actor, int anim);
 extern void Ov107_BuildAndSendUpdate(int actor, int a, int id, void *at);
 
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov219_AttackTick(int *node);
 
@@ -32,7 +35,7 @@ void Ov219_BeginAttack(int *node)
             ((struct b8 *)(*(int *)(actor + 0x388) + 8))->f |= 2;
         }
         if (state[0x10] != 0) {
-            VEC_Subtract((void *)(state[0x10] + 0x190), (void *)(*state + 0xb0), &dir);
+            VEC_Subtract((const VecFx32 *)(state[0x10] + 0x190), (const VecFx32 *)(*state + 0xb0), &dir);
             state[3] = state[4] = FX_Atan2(dir.x, dir.z);
         }
     }

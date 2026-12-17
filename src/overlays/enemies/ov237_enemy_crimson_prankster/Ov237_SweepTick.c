@@ -6,18 +6,20 @@
  * a box 3.5 out along the direction (0.27 / 0.27 / 3.5) hit once each (effect 1, kind 2) and the +0x55
  * hold drops. Once the +4 rig is idle +0x58 is set and the next move is 2. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 typedef struct { int x, y, z, w; } Quat;
-typedef struct { int m[9]; } Mtx33;
 typedef struct { VecFx32 pos; int radius; } Sphere;
 typedef struct { VecFx32 pos; VecFx32 axis[3]; int ext[3]; } Box;
 
 
-extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 
 extern int Ov237_AttackHitTest(int *node, void *sphere, void *box, void *segment, VecFx32 *push, int once, unsigned short effect, int kind);
@@ -37,7 +39,7 @@ void Ov237_SweepTick(int *node)
     int *state = (int *)node[1];
     VecFx32 dir;
     VecFx32 push;
-    Mtx33 rot;
+    MtxFx33 rot;
     Sphere sphere;
     Box box;
     VecFx32 reach;
@@ -66,16 +68,16 @@ void Ov237_SweepTick(int *node)
             state[5] = state[6];
             dir.x = 0x550 - (state[0xc] - 0x1a90) / 3;
         }
-        VEC_Normalize(&dir, &dir);
+        VEC_NormalizeRet(&dir, &dir);
         {
             int idx = ANG2IDX(state[4]) * 2;
 
             MTX_RotY33_(&rot, data_0203d210[idx], data_0203d210[idx + 1]);
         }
-        MTX_MultVec33(&dir, &rot, &dir);
-        MTX_MultVec33(&push, &rot, &push);
+        MTX_MultVec33((const VecFx32 *)&dir, &rot, (VecFx32 *)&dir);
+        MTX_MultVec33((const VecFx32 *)&push, &rot, (VecFx32 *)&push);
         ScaleVec3Fx12(0x6800, &dir, &sphere.pos);
-        VEC_Add(&sphere.pos, (VecFx32 *)(*(int *)(*state + 0x444) + 0x14), &sphere.pos);
+        VEC_Add((const VecFx32 *)&sphere.pos, (const VecFx32 *)(*(int *)(*state + 0x444) + 0x14), (VecFx32 *)&sphere.pos);
         sphere.radius = 0x1000;
         Ov237_AttackHitTest(node, &sphere, 0, 0, &push, 1, 1, 2);
         reach = dir;
@@ -84,7 +86,7 @@ void Ov237_SweepTick(int *node)
         Vec3TransformViaTempMtx(&ay, &q, &data_02042264);
         Vec3TransformViaTempMtx(&az, &q, &data_02042258);
         ScaleVec3Fx12(0x3800, &reach, &reach);
-        VEC_Add((VecFx32 *)(*(int *)(*state + 0x444) + 0x14), &reach, &box.pos);
+        VEC_Add((const VecFx32 *)(*(int *)(*state + 0x444) + 0x14), &reach, (VecFx32 *)&box.pos);
         box.axis[0] = ax;
         box.axis[1] = ay;
         box.axis[2] = az;

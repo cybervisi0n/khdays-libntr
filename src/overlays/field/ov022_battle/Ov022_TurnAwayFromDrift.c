@@ -10,6 +10,10 @@
  * actor is put back through its state entry.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -41,7 +45,6 @@ struct Actor {
 
 
 
-extern short FX_Atan2Idx(int x, int y);
 extern int Session_RandNextScaled(int nRange);
 extern void func_ov022_02097038(struct Actor *pActor, int nArg);
 

@@ -10,6 +10,9 @@
  * is handed to the mover with.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022AnimBlock */
 
 #include "nitro/types.h"
@@ -86,10 +89,6 @@ extern short data_0203d210[];
 
 extern void Ov022_LaunchSlotPart(struct ReactionCtx *pCtx, void *pRow,
                                 int nArg2, int nArg3);
-extern void VEC_MultAdd(int nScale, VecFx32 *pA, VecFx32 *pB,
-                        VecFx32 *pOut);
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB,
-                         VecFx32 *pOut);
 extern void Ov022_MovePartTo(struct ReactionCtx *pCtx, struct SlotPart *pPart,
                                 VecFx32 *pAt, VecFx32 *pDir);
 
@@ -148,6 +147,6 @@ void Ov022_EnterReactionAlongFacing(struct ReactionCtx *pCtx, int nUnused, int n
     vecDir.y = 0;
     vecDir.z = data_0203d210[nIndex * 2 + 1];
     VEC_MultAdd(AIM_PUSH, &vecDir, &vecAt, &vecAt);
-    VEC_Subtract(&pPart->anim.vecAt, &vecAt, &vecDir);
+    VEC_Subtract((const VecFx32 *)&pPart->anim.vecAt, &vecAt, &vecDir);
     Ov022_MovePartTo(pCtx, pPart, &vecAt, &vecDir);
 }

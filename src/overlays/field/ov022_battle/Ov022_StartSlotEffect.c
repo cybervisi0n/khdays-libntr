@@ -8,6 +8,9 @@
  * running for the finisher that follows in the same tick.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

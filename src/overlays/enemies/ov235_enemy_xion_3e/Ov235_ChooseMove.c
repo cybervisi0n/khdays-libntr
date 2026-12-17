@@ -54,11 +54,15 @@
  *    the size to 928). Note this is a SECOND local holding ctx[0] alongside `owner`: `owner` is a
  *    snapshot taken earlier, so the two are not interchangeable to the compiler. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/engine.h"
+#include "stubs.h"
 
 extern int Ov107_FindNearestObject(int obj, int kind);
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern int func_02020400(int a, int b);
 extern void SetIndexedSlot(int self, int slot, void (*cb)(void));
@@ -90,9 +94,10 @@ void Ov235_ChooseMove(int self) {
 
     owner = (int *)ctx[0];
     ctx[0x10] = *(int *)(*(int *)self + 0x2c) * 30 / 15;
-    VEC_Subtract((const int *)(target + 0x74), (const int *)((int)owner + 0x74), toTarget);
+    VEC_Subtract((const VecFx32 *)((const int *)(target + 0x74)), (const VecFx32 *)((const int *)((int)owner + 0x74)), (VecFx32 *)toTarget);
     QuatFromAxisAngle(&ctx[0xb], data_02042264, FX_Atan2(toTarget[0], toTarget[2]));
-    gap = VEC_Normalize(toTarget, toTarget) - owner[0x20] - *(int *)(target + 0x80);
+    gap = VEC_Mag((const VecFx32 *)toTarget) - owner[0x20] - *(int *)(target + 0x80);
+    VEC_Normalize((const VecFx32 *)toTarget,(VecFx32 *)toTarget);
 
     if (ctx[0x22] != 0) {
         node = ctx[0];
@@ -126,11 +131,11 @@ void Ov235_ChooseMove(int self) {
                 *(signed char *)(ctx[0] + 0x1c7) = 9;
             }
         } else {
-            VEC_Subtract(data_02041dc8, (const int *)ctx[1], anchorDir);
+            VEC_Subtract((const VecFx32 *)data_02041dc8, (const VecFx32 *)((const int *)ctx[1]), (VecFx32 *)anchorDir);
             anchorDir[1] = 0;
-            if (VEC_Normalize(anchorDir, anchorDir) < 0x8000) {
+            if ((VEC_NormalizeRet((const VecFx32 *)anchorDir, (VecFx32 *)anchorDir), VEC_Mag((const VecFx32 *)anchorDir)) < 0x8000) {
                 Vec3TransformViaTempMtx(forward, &ctx[7], data_02042258);
-                if (VEC_DotProduct(forward, anchorDir) > 0x400) {
+                if (VEC_DotProduct((const VecFx32 *)forward, (const VecFx32 *)anchorDir) > 0x400) {
                     *(signed char *)(ctx[0] + 0x1c7) = 9;
                     SetIndexedSlot(self, *(signed char *)(self + 0x20), 0);
                     return;
@@ -147,13 +152,13 @@ void Ov235_ChooseMove(int self) {
         return;
     }
 
-    VEC_Subtract(data_02041dc8, (const int *)(target + 0x74), targetDir);
+    VEC_Subtract((const VecFx32 *)data_02041dc8, (const VecFx32 *)((const int *)(target + 0x74)), (VecFx32 *)targetDir);
     targetDir[1] = 0;
-    VEC_Normalize(targetDir, targetDir);
-    VEC_Subtract(data_02041dc8, (const int *)((int)owner + 0x74), ownerDir);
+    VEC_Normalize((const VecFx32 *)targetDir, (VecFx32 *)targetDir);
+    VEC_Subtract((const VecFx32 *)data_02041dc8, (const VecFx32 *)((const int *)((int)owner + 0x74)), (VecFx32 *)ownerDir);
     ownerDir[1] = 0;
-    VEC_Normalize(ownerDir, ownerDir);
-    dot = VEC_DotProduct(targetDir, ownerDir);
+    VEC_Normalize((const VecFx32 *)ownerDir, (VecFx32 *)ownerDir);
+    dot = VEC_DotProduct((const VecFx32 *)targetDir, (const VecFx32 *)ownerDir);
     if (gap >= 0x8000 || dot < -0x400) {
         *(signed char *)(ctx[0] + 0x1c7) = 4;
         SetIndexedSlot(self, *(signed char *)(self + 0x20), 0);

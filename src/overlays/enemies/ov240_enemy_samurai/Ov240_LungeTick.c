@@ -4,6 +4,9 @@
  * world (scaled to the first hit's +0xc fraction), the actor is placed at the +8 point plus the
  * lunge, animation 5 plays, effect 4 spawns there and the tick hands off to cf208. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -42,7 +45,7 @@ void Ov240_LungeTick(int *node)
     if (cast != 0) {
         ScaleVec3Fixed27(cast->nFraction, (VecFx32 *)(state + 8), (VecFx32 *)(state + 8));
     }
-    VEC_Add((void *)state[2], state + 8, &at);
+    VEC_Add((const VecFx32 *)state[2], (const VecFx32 *)(state + 8), &at);
     Ov107_MoveNodeAndRelayout((Actor *)(*state), &at);
     Ov107_PostTagUpdate((Actor *)(*state), 5, 0);
     func_ov107_020c0b90(*state, 4, at, 0);

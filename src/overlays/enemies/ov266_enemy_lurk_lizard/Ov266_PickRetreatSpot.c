@@ -29,9 +29,13 @@
  * computes r7 = target_r + own_r before the two calls and keeps it in a callee-saved register).
  * Same rule, opposite conclusion -- read the ROM, do not apply the crack by reflex. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 extern int Ov107_FindNearestObject(int obj, int kind);
 
@@ -54,14 +58,14 @@ void Ov266_PickRetreatSpot(int self) {
         radii = *(int *)(*(int *)(ctx[0] + 0x5a8) + 0x80) + *(int *)(ctx[0] + 0x80);
         VEC_Subtract((const VecFx32 *)(*(int *)(ctx[0] + 0x5a8) + 0x190),
                      (const VecFx32 *)(ctx[0] + 0x508), &v);
-        if (VEC_Normalize(&v, &v) - radii < 0x10000 && *(int *)(ctx[0] + 0x604) > 0) {
+        if (VEC_NormalizeRet(&v, &v) - radii < 0x10000 && *(int *)(ctx[0] + 0x604) > 0) {
             n = RandNextScaled(*(int *)(ctx[0] + 0x604));
             best = *(VecFx32 *)ctx[2];
             it = List_First((void *)(ctx[0] + 0x5e4));
             i = 0;
             while (it != 0) {
                 VEC_Subtract((const VecFx32 *)(*(int *)(ctx[0] + 0x5a8) + 0x190), it, &v);
-                if (VEC_Normalize(&v, &v) - radii >= 0x10000) {
+                if (VEC_NormalizeRet(&v, &v) - radii >= 0x10000) {
                     best = *it;
                     if (i >= n) {
                         break;

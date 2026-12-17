@@ -15,6 +15,9 @@
  * strength.
  */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 
 #define RUMBLE_TICKS_PER_STEP  0x01ff6210u

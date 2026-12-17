@@ -1,11 +1,14 @@
 /* Face the ov259 actor's +8 target: +0x7c becomes the heading of the flattened offset from the
  * actor's +0xb0 position to the target's +0x190 point. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 
 
-extern fx16 FX_Atan2(int x, int y);
 
 void Ov259_FaceTarget(int *node)
 {
@@ -15,7 +18,7 @@ void Ov259_FaceTarget(int *node)
     if (state[2] == 0) {
         return;
     }
-    VEC_Subtract((VecFx32 *)(state[2] + 0x190), (VecFx32 *)(*state + 0xb0), &d);
+    VEC_Subtract((const VecFx32 *)(state[2] + 0x190), (const VecFx32 *)(*state + 0xb0), &d);
     VEC_Normalize(&d, &d);
     state[0x1f] = FX_Atan2(d.x, d.z);
 }

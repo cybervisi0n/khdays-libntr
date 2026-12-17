@@ -13,16 +13,12 @@
  * which is why it sits outside the guard; the copy is then rescaled to 0x199a (1.6).
  */
 
+#include "nitro/fx/fx_vec.h"
+#include "nnsys/g3d/util.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
-
-typedef struct { int m[9]; } MtxFx33;
-
-typedef struct {
-    MtxFx33 rotation;
-    VecFx32 translation;
-} MtxFx43;
-
 typedef struct { int w[11]; } PoseBlock;
 
 
@@ -38,9 +34,9 @@ void Ov217_SyncSubitemPoseToJoint(int *scene, char *self)
     VecFx32 position;
     VecFx32 cameraOffset;
 
-    if (NNS_G3dGetResultMtx((char *)scene[0x22] + 0x20, &jointXfm, 0,
+    if (NNS_G3dGetResultMtx((const NNSG3dRenderObj *)((char *)scene[0x22] + 0x20), (MtxFx43 *)&jointXfm, (MtxFx33 *)0,
                       *(unsigned int *)(self + 0x438)) != 0) {
-        position = jointXfm.translation;
+        position = *(VecFx32 *)&jointXfm.m[3][0];
         SrtTransform_SetIdentity(self + 0x3f4);
         ScaleVec3Fx12(-0x1800,
                       (const VecFx32 *)(*(char **)Ov107_GetActorManager() + 0x7c),
@@ -48,8 +44,8 @@ void Ov217_SyncSubitemPoseToJoint(int *scene, char *self)
         VEC_Add(&position, &cameraOffset, &position);
         Srt_SetTranslation(self + 0x3f4, &position);
         Srt_SetScaleUniform(self + 0x3f4, 0x1400);
-        Srt_SetTranslation(*(char **)*(char **)(self + 0x3ac) + 0x10, &jointXfm.translation);
-        Srt_SetTranslation(*(char **)(self + 0x3b0) + 0x10, &jointXfm.translation);
+        Srt_SetTranslation(*(char **)*(char **)(self + 0x3ac) + 0x10, (const VecFx32 *)&jointXfm.m[3][0]);
+        Srt_SetTranslation(*(char **)(self + 0x3b0) + 0x10, (const VecFx32 *)&jointXfm.m[3][0]);
     }
     *(PoseBlock *)(self + 0x3c8) = *(PoseBlock *)(self + 0xa0);
     Srt_SetScaleUniform(self + 0x3c8, 0x199a);

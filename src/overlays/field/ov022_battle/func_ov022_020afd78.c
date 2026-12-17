@@ -1,5 +1,8 @@
 /* Returns the actor's target's height by its shape kind (-1.0 without a target, 2.0 by default). */
 
+#include "nitro/fx/fx_cp.h"
+
+
 
 
 struct hdr_020afd78 {

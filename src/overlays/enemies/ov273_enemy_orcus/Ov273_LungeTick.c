@@ -7,10 +7,14 @@
  * accumulates the speed; past 16.0 animation 6 plays and the tick hands over to the retreat tick
  * Ov273_RetreatTick. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 typedef struct { int value; } Fx32;
 typedef struct { u16 id; u8 kind; u8 cmd; u8 flag; u8 pos[9]; } Cmd14;
@@ -52,7 +56,7 @@ void Ov273_LungeTick(int *node)
     Vec3TransformViaTempMtx(&dir, state + 0xe, &data_02042258);
     VEC_Normalize(&dir, &dir);
     ScaleVec3Fx12(state[0x17], &dir, state + 3);
-    VEC_Add((void *)(*(int *)(*state + 0x3ec) + 0x14), state + 3, &sphere.center);
+    VEC_Add((const VecFx32 *)(*(int *)(*state + 0x3ec) + 0x14), (const VecFx32 *)(state + 3), (VecFx32 *)&sphere.center);
     sphere.nRadius = 0x2000;
     n = Ov107_CollectSphereOverlaps(*state, &sphere, hits);
     for (i = 0; i < n; i++) {
@@ -61,11 +65,11 @@ void Ov273_LungeTick(int *node)
         if ((*((u8 *)state + 0x69) & (1 << *(u16 *)(hits[i] + 2))) != 0) {
             continue;
         }
-        VEC_Subtract((void *)(hits[i] + 0x74), &sphere.center, &push);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&sphere.center, &push);
         if (push.y < 0) {
             push.y = 0;
         }
-        VEC_Normalize(&push, &push);
+        VEC_NormalizeRet(&push, &push);
         ScaleVec3Fx12(0x1000, &push, &push);
         if (Ov107_InvokeHitCallback(hits[i], *state, *state, 1, &push, 0) == 0) {
             continue;

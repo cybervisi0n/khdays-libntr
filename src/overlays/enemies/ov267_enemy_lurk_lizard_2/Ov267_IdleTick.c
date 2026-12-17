@@ -26,9 +26,13 @@
  * uninitialised there, which is fine -- the expression is dead by construction and only exists to
  * stop the addend folding away. See deferred-ties.md. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 extern int Ov267_IsState6cActive(int *ctx, int a);
 extern int Ov267_CheckState6c(int *ctx, int a);
@@ -68,7 +72,7 @@ void Ov267_IdleTick(int self) {
             /* Two statements, not one: `f() - expr` makes mwcc evaluate the non-call operand
              * FIRST, which hoists the ctx[0] load above the call and parks it in a callee-saved
              * register. The ROM re-reads ctx[0] after the call. See codegen-cracks.md. */
-            gap = VEC_Normalize(&v, &v);
+            gap = VEC_NormalizeRet(&v, &v);
             gap = gap - *(int *)(*(int *)(ctx[0] + 0x5a8) + 0x80) - *(int *)(ctx[0] + 0x80);
             if (Ov267_ChooseMove(self, gap) != 0) {
                 SetIndexedSlot(self, *(signed char *)(self + 0x20), 0);

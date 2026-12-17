@@ -1,8 +1,10 @@
 /* When the object is active, starts a rotation about the Y axis by the angle around the given
  * point. */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 struct MtxFx33_02092b60 { int m[3][3]; };
-extern void MTX_RotY33_(struct MtxFx33_02092b60 *a, int b, int c);
 extern const short data_0203d210[];
 
 struct vec3_02092b60 { int a; int b; int c; };
@@ -43,7 +45,7 @@ void Ov022_RotateAboutAxis(struct Ov022TransformContext *param_1, const struct v
         self->tail168.value168 = 0xa000;
         self->tail168.value16c = 0;
         self->tail168.value174 = 0;
-        MTX_RotY33_(&self->transform144,
+        MTX_RotY33_((MtxFx33 *)&self->transform144,
                     -(int)trigFirst, -(int)trigSecond);
         tmp = *param_2;
         self->active135 = 1;

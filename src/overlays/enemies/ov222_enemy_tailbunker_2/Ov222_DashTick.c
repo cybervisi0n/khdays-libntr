@@ -7,12 +7,16 @@
  * sub-state 6 ends the state. While busy, a step shorter than 0x80 does nothing; otherwise
  * sub-action 2 (target) or 4 runs (Ov222_StrikeSweepEntities). */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 struct Bit0 { unsigned char bit0 : 1; };
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -34,7 +38,7 @@ void Ov222_DashTick(int *node)
 
     for (rem = *(int *)(node[0] + 0x2c); rem > 0; rem -= 0x88) {
         step = rem <= 0x88 ? rem : 0x88;
-        ScaleVec3Fx12(0x1000 - FX_Mul(FX_Div(step, 0x88), 0x500), (VecFx32 *)(state + 8), (VecFx32 *)(state + 8));
+        ScaleVec3Fx12(0x1000 - Local_FX_Mul(FX_Div(step, 0x88), 0x500), (VecFx32 *)(state + 8), (VecFx32 *)(state + 8));
     }
     *(VecFx32 *)(state + 5) = *(VecFx32 *)(state + 8);
     state[0x17] += *(int *)(node[0] + 0x2c);
@@ -60,7 +64,7 @@ void Ov222_DashTick(int *node)
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), 0);
         return;
     }
-    if (VEC_Mag((VecFx32 *)(state + 5)) < 0x80) {
+    if (VEC_Mag((const VecFx32 *)(state + 5)) < 0x80) {
         return;
     }
     Ov222_StrikeSweepEntities(state, state[0x1e] != 0 ? 2 : 4, 0);

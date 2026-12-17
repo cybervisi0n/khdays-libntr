@@ -6,7 +6,12 @@
  * the 0xf74 cosine of the heading, and that Ov242_IsPathToTargetClear accepts with its position and
  * +0x80 radius. Returns the best actor or 0. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 struct flags40 { int bit0 : 1, bit1 : 1; };
 struct hw60 { unsigned short lo : 8, hi : 8; };
@@ -44,24 +49,24 @@ int Ov242_FindTarget(int node)
     fwd.z = data_0203d210[((idx >> 4) << 1) + 1];                                    /* FX_CosIdx */
     fwd.y = 0;
     ScaleVec3Fx12(-0x1800, &fwd, &origin);
-    VEC_Add(&origin, (VecFx32 *)(*state + 0x74), &origin);
+    VEC_Add(&origin, (const VecFx32 *)(*state + 0x74), &origin);
     pNode = List_First((void *)(owner + 0xa8));
     actor = pNode == 0 ? 0 : *pNode;
     while (actor != 0) {
         if (((struct flags40 *)(actor + 0x40))->bit1 && (((struct hw60 *)(actor + 0x60))->lo & 1) != 0) {
             pos = *(VecFx32 *)(actor + 0x74);
-            VEC_Subtract(&pos, (VecFx32 *)(*state + 0x74), &d);
+            VEC_Subtract(&pos, (const VecFx32 *)(*state + 0x74), &d);
             dy = d.y;
             if (dy < 0) {
                 dy = -dy;
             }
             if (dy <= 0x1e000) {
                 d.y = 0;
-                dist = VEC_Normalize(&d, &d);
+                dist = VEC_NormalizeRet(&d, &d);
                 if (dist < bestDist) {
                     VEC_Subtract(&pos, &origin, &d);
                     d.y = 0;
-                    if (VEC_Normalize(&d, &d) == 0) {
+                    if (VEC_NormalizeRet(&d, &d) == 0) {
                         d = data_02042258;
                     }
                     if (dist <= 0x1800 || (dist <= 0xf000 && VEC_DotProduct(&d, &fwd) >= 0xf74)) {

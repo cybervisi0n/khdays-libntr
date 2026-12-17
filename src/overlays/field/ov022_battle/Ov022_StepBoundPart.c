@@ -1,6 +1,9 @@
 
 /* The shot block of a slot, which the ROM addresses through its own base. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"

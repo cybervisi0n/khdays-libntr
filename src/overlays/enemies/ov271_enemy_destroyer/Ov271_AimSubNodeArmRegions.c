@@ -6,6 +6,9 @@
  * flag, then hand off to the 020d0878 state.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
 extern void Srt_SetTranslation(int p, void *v);
 extern void SetSubitemState(int a, int b, int c, int d);
@@ -16,7 +19,7 @@ void Ov271_AimSubNodeArmRegions(int *self) {
     int *state = (int *)self[1];
     int v[3];
 
-    VEC_Add((void *)state[0x12], (void *)state[0x13], v);
+    VEC_Add((const VecFx32 *)state[0x12], (const VecFx32 *)state[0x13], (VecFx32 *)v);
     ScaleVec3Fx12(0x800, v, v);
     *(int *)(state[3] + 0x5c) &= ~2;
     Srt_SetTranslation(state[3] + 4, v);

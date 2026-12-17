@@ -10,13 +10,16 @@
  *
  * One of four byte-identical siblings. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
 
 extern void SetIndexedSlot(void *node, int idx, void *cb);
 
-extern fx16 FX_Atan2(int x, int z);
 extern void Ov107_BuildAndSendUpdate(int obj, int a, int b, int c);
 extern void Ov251_AiSwingRecover(void);
 
@@ -39,7 +42,7 @@ void Ov251_BeginApproach(int *node) {
         return;
     }
     Ov107_PostTagUpdate((Actor *)state[0], 0xc, 0);
-    VEC_Subtract((void *)(state[4] + 0x190), (void *)state[1], &v);
+    VEC_Subtract((const VecFx32 *)(state[4] + 0x190), (const VecFx32 *)state[1], &v);
     h = FX_Atan2(v.x, v.z);
     state[6] = h;
     state[5] = h;

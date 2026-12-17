@@ -22,24 +22,18 @@
  * 0x26b0 reach turned to it and added to the wall point gives the target.
  */
 
-#include "nitro/types.h"
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
 
-typedef struct {
-    int x;
-    int y;
-    int z;
-} VecFx32;
+
+#include "nitro/types.h"
 
 typedef struct {
     short x;
     short y;
     short z;
 } VecS16;
-
-typedef struct {
-    int aM[9];
-} MtxFx33;
-
 /* Ov022ActorNode */
 struct ActorNode {
     u8 pad00[0x80];
@@ -171,11 +165,8 @@ extern void Vec3ScaleAddQ27(int nT, VecFx32 *pDir, VecFx32 *pFrom, VecFx32 *pOut
                          /* VEC_Normalize */
 extern struct Hit *Ov022_FindGroundUnder(int nSlot, VecFx32 *pPos, VecFx32 *pOut, struct Hit **ppHit);   /* Ov022_FindGroundUnder */
 extern struct CollSurfaceAttr *Actor_GetRecord(struct Hit *pHit, int nTag);
-extern void MTX_RotY33_(MtxFx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(VecFx32 *pVec, MtxFx33 *pMtx, VecFx32 *pOut);
 extern struct Hit *EntityMgr_SphereCastWithParams(int nSlot, struct CollCastParams *pParams);    /* CollCast (sphere) */
 extern struct Hit *EntityMgr_RayCastWithParams(int nSlot, struct CollCastParams *pParams);    /* CollCast (ray) */
-extern short FX_Atan2Idx(int y, int x);
 
 
 /* Keep the signed 16-bit return and explicit inline: changing the return to
@@ -284,7 +275,7 @@ int Ov022_FindClimbTarget(struct Actor *pActor)
         for (i = 0; i < pHit->pInfo->nEdgeCount; i++) {
             VecFx32FromVecS16(pHit->pModel, &pHit->pInfo->aEdges[i].vecNormal, &vecEdge);
             if (vecEdge.y <= -EDGE_TILT && vecEdge.y >= EDGE_TILT) {
-                VEC_Subtract(&vecFrom, &pHit->pInfo->aPoints[i], &vecDelta);
+                VEC_Subtract(&vecFrom, (const VecFx32 *)&pHit->pInfo->aPoints[i], &vecDelta);
                 if (VEC_DotProduct(&vecEdge, &vecDelta) <= 0) {
                     return 0;
                 }
@@ -337,13 +328,13 @@ int Ov022_FindClimbTarget(struct Actor *pActor)
                 nCosC = Ov022_ClimbReadTrig16(data_0203d210, 1);
                 nSinC = Ov022_ClimbReadTrig16(data_0203d210, 0);
                 MTX_RotY33_(&mtx, nSinC, nCosC);
-                MTX_MultVec33(&vecClimb, &mtx, &vecRot);
+                MTX_MultVec33((const VecFx32 *)&vecClimb, &mtx, (VecFx32 *)&vecRot);
                 ScaleVec3Fx12(PROBE_RADIUS, &vecRot, &vecRot);
                 vecProbe.x -= vecRot.x;
                 vecProbe.z -= vecRot.z;
                 break;
             }
-            MTX_MultVec33(&vecClimb, &mtx, &vecRot);
+            MTX_MultVec33((const VecFx32 *)&vecClimb, &mtx, (VecFx32 *)&vecRot);
             ScaleVec3Fx12(PROBE_RADIUS, &vecRot, &vecRot);
             if (EntityMgr_SphereCastWithParams((u16)pActor->nSlotIndex, &params) != 0) {
                 apHit[0] = 0;
@@ -395,8 +386,8 @@ int Ov022_FindClimbTarget(struct Actor *pActor)
             vecOff.x = pActor->nClimbReach;
             vecOff.y = 0;
             vecOff.z = 0;
-            MTX_MultVec33(&vecOff, &mtx, &vecOff);
-            VEC_Add(&vecTo, &vecOff, &pActor->ground.vec);
+            MTX_MultVec33((const VecFx32 *)&vecOff, &mtx, (VecFx32 *)&vecOff);
+            VEC_Add(&vecTo, &vecOff, (VecFx32 *)&pActor->ground.vec);
             return 1;
         }
     }

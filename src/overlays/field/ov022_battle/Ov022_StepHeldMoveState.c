@@ -21,6 +21,10 @@
  * flag.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ActorNode */
 
 #include "nitro/types.h"
@@ -103,7 +107,6 @@ extern int Session_GetLocalPlayerIndex(void);                                   
 extern int Ov022_ValidateTargetRef(struct Actor *pActor);                           /* Ov022_ValidateTargetRef */
 extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);                      /* Ov022_GetTargetPos */
 
-extern int FX_Atan2Idx(int y, int x);
 extern int Ov022_IsEnabledAndFlag100Set(u16 *pCtx);                                      /* Ov022_IsEnabledAndFlag100Set */
 extern void func_ov022_02097038(struct Actor *pActor, int nFrame);              /* SetField7b0AndDispatch */
 extern void Ov022_StepAnchorDelta(struct Actor *pActor, VecFx32 *pOut);           /* Ov022_StepAnchorDelta */
@@ -135,7 +138,7 @@ int Ov022_StepHeldMoveState(struct Actor *pActor)
     }
     if (pActor->nAnimFrame == FRAME_FACE && Ov022_ValidateTargetRef(pActor) != 0) {
         pTarget = func_ov022_020ad0c0(pActor);
-        VEC_Subtract(pTarget, &pActor->vecAim, &vecToTarget);
+        VEC_Subtract(pTarget, (const VecFx32 *)&pActor->vecAim, &vecToTarget);
         vecToTarget.y = 0;
         nAngle = FX_Atan2Idx(-vecToTarget.x, -vecToTarget.z);
         pNode = pActor->pNode;
@@ -154,7 +157,7 @@ int Ov022_StepHeldMoveState(struct Actor *pActor)
         } else {
             vecFlatA = vecDelta;
             vecFlatA.y = 0;
-            VEC_Add(&pActor->vecStep, &vecFlatA, &pActor->vecStep);
+            VEC_Add((const VecFx32 *)&pActor->vecStep, &vecFlatA, (VecFx32 *)&pActor->vecStep);
         }
     } else {
         if ((pActor->nFlags & FLAG_BIT10) != 0) {
@@ -164,7 +167,7 @@ int Ov022_StepHeldMoveState(struct Actor *pActor)
             pActor->nRecoil = vecDelta.y;
             vecFlatB = vecDelta;
             vecFlatB.y = 0;
-            VEC_Add(&pActor->vecStep, &vecFlatB, &pActor->vecStep);
+            VEC_Add((const VecFx32 *)&pActor->vecStep, &vecFlatB, (VecFx32 *)&pActor->vecStep);
         } else {
             pActor->nStateTimer = pActor->nAnimFrame;
             pActor->nRecoil = 0;

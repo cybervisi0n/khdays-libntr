@@ -11,6 +11,9 @@
  * +0x3b8 (0.83), +0x3c0 (1.10) and +0x3c4/+0x3c8 (1.57); spawns the item into +0x3b0 and loads
  * sound 0x15f. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -57,13 +60,6 @@ extern void Ov268_MessageMapTableForward(void);
 extern void Ov268_SnapshotNudgeMatrix(void);
 
 typedef void (*Callback)();
-static inline void VEC_Set(VecFx32 *v, int x, int y, int z)
-{
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
 void Ov268_EnemyConstruct(char *self)
 {
     PoseTable poses;

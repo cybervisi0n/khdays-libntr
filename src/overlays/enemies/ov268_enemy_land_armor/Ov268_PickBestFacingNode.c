@@ -5,6 +5,9 @@
  * dot(dir, fwd); keep the highest. Return the best node (0 if none); if out != 0, write the best score
  * to *out.
  */
+
+#include "nitro/fx/fx_vec.h"
+
 struct hw60 { unsigned short lo : 8, hi : 8; };
 extern void Vec3TransformViaTempMtx(void *out, void *src, void *w);
 extern int  List_First(int list);
@@ -28,9 +31,9 @@ int Ov268_PickBestFacingNode(int self, int *out) {
     while (node != 0) {
         if (((struct hw60 *)(node + 0x60))->lo & 1) {
             int dot;
-            VEC_Subtract((void *)(node + 0xb0), (void *)(self + 0xb0), v);
-            VEC_Normalize(v, v);
-            dot = VEC_DotProduct(v, fwd);
+            VEC_Subtract((const VecFx32 *)(node + 0xb0), (const VecFx32 *)(self + 0xb0), (VecFx32 *)v);
+            VEC_Normalize((const VecFx32 *)v, (VecFx32 *)v);
+            dot = VEC_DotProduct((const VecFx32 *)v, (const VecFx32 *)fwd);
             if (dot > best) {
                 best = dot;
                 bestnode = node;

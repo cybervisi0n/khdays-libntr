@@ -5,6 +5,9 @@
  * unflattened direction plus the push) is published with mode 0 and the id bit is set. Reaction
  * 0x137 mode 5 fires at the +8 position when anything was hit; returns whether it did. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -44,17 +47,19 @@ int Ov220_AttackSweep(int *state, int kind)
         do {
             mask = (u8)(1 << *(u16 *)(hits[i] + 2));
             if ((*(u8 *)((char *)state + 0x3c) & mask) == 0) {
-                VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x74), &push);
+                VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
                 VEC_Normalize(&push, &out);
                 push.y = 0;
-                if (VEC_Normalize(&push, &push) == 0) {
+                if (VEC_Mag(&push) != 0) {
+                    VEC_Normalize(&push, &push);
+                } else {
                     push = fwd;
                 }
                 ScaleVec3Fx12(0x800, &push, &push);
                 if (Ov107_InvokeHitCallback(hits[i], *state, *state, kind, &push, 0) != 0) {
                     ScaleVec3Fx12(sphere.radius, &out, &out);
                     VEC_Add(&out, &push, &out);
-                    VEC_Add(&out, &sphere.pos, &out);
+                    VEC_Add(&out, (const VecFx32 *)&sphere.pos, &out);
                     func_ov107_020c0b90(*state, 0, out, 0);
                     *(u8 *)((char *)state + 0x3c) |= mask;
                     hit = 1;

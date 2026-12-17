@@ -2,11 +2,13 @@
  * (GX_SetGraphicsMode), map VRAM bank 8 to the LCDC, wipe 0xa4000 bytes of it from 0x06800000, and
  * release the sound mutex. Then drop the scene request (StoreToGlobalPtr4FieldE4IfSet(0)). */
 
+#include "nitro/gx/gx.h"
+#include "nitro/gx/gx_vramcnt.h"
+#include "nitro/mi/memory.h"
+
+
 #include "game/engine.h"
 
-
-
-extern void MIi_CpuClearFast(int value, void *dst, int size);
 
 
 void Ov023_Teardown(void) {

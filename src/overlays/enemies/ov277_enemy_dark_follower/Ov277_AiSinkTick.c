@@ -6,6 +6,9 @@
  *
  * Matched byte-exact 2026-07-23. One of three byte-identical siblings. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 extern void SetIndexedSlot(void *node, int idx, void *cb);
 
 void Ov277_AiSinkTick(int *node) {

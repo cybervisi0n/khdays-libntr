@@ -16,6 +16,9 @@
  * entity's position.  Bit 7 runs the effect timing (Ov023_ActorStepEffects 02087bc8) and the
  * step is reset to the zero vector (data_02041dc8) for the next frame. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -130,7 +133,7 @@ void Ov023_ActorStep(Ov023Actor *pActor)
     Ov023_EntitySetAngle(pActor->pEntity, nAngle);
     if (pActor->nFlags & 0x40) {
         Ov023_ActorStepTrack(pActor, &vStep);
-        VEC_Add(&vStep, &pActor->vVelocity, &vStep);
+        VEC_Add(&vStep, (const VecFx32 *)&pActor->vVelocity, &vStep);
         if (VEC_Mag(&vStep) <= 0x10) {
             vStep.x = vStep.y = vStep.z = 0;
         }
@@ -144,7 +147,7 @@ void Ov023_ActorStep(Ov023Actor *pActor)
         Ov023_ActorWalkStep(pActor);
     }
     if (pActor->nFlags & 0x10) {
-        if (VEC_Mag(&pActor->vVelocity) != 0 || VEC_Mag(&vStep) != 0) {
+        if (VEC_Mag((const VecFx32 *)&pActor->vVelocity) != 0 || VEC_Mag(&vStep) != 0) {
             Mover_StepActor(&pActor->pEntity, 0);
             if (pActor->nEntityFlags & 4) {
                 vPos = pActor->pEntity->vPos;
@@ -153,12 +156,12 @@ void Ov023_ActorStep(Ov023Actor *pActor)
             }
         }
     } else {
-        if (VEC_Mag(&pActor->vVelocity) != 0 || VEC_Mag(&vStep) != 0) {
+        if (VEC_Mag((const VecFx32 *)&pActor->vVelocity) != 0 || VEC_Mag(&vStep) != 0) {
             vPos = pActor->pEntity->vPos;
             if (VEC_Mag(&vStep) != 0) {
                 VEC_Add(&vPos, &vStep, &vPos);
             } else {
-                VEC_Add(&vPos, &pActor->vVelocity, &vPos);
+                VEC_Add(&vPos, (const VecFx32 *)&pActor->vVelocity, &vPos);
             }
             Actor_SetVecAndSyncChild(pActor->pEntity, &vPos);
         }

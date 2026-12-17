@@ -3,6 +3,9 @@
  * again and return the position of the actor's current track (+0x15b0 into the 0x58-byte
  * track entries at +0xac4, position at +0x24). */
 
+#include "nnsys/g3d/sbc.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -31,7 +34,7 @@ void Ov023_ActorSampleTrack(Ov023Actor *pActor, VecFx32 *pOut)
 {
     pActor->pEntity->nAnimControl |= 1;
     pActor->pEntity->nAnimControl |= 2;
-    NNS_G3dDraw(&pActor->pEntity->nAnimControl);
+    NNS_G3dDraw((NNSG3dRenderObj *)&pActor->pEntity->nAnimControl);
     pActor->pEntity->nAnimControl &= ~2;
     *pOut = pActor->aTrack[pActor->nTrack].vPos;
 }

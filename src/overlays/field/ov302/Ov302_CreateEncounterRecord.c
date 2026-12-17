@@ -1,10 +1,12 @@
 extern void *NNSi_FndAllocFromDefaultExpHeap(int size);
-extern void MI_CpuFill8(void *dst, int val, int n);
 extern void *Ov302_DupWideString(void *out, void *cur);
 
 /* Allocate and populate a 0x58-byte runtime record from the packed source
  * template at `param_1`, then link four sub-lists parsed sequentially out of
  * `param_2` via Ov302_DupWideString. Returns the new record. */
+
+#include "nitro/mi/memory.h"
+
 void *Ov302_CreateEncounterRecord(int param_1, void *param_2) {
     unsigned int *p = (unsigned int *)NNSi_FndAllocFromDefaultExpHeap(0x58);
     char *cp = (char *)p;

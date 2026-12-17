@@ -9,6 +9,9 @@
  * owner is sent mode 3 (4 without a target) with the zero vector, +0x60 keeps the timer and
  * the tick hands over to Ov227_ChargeTimerThenFire. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -59,7 +62,7 @@ void Ov227_ChargeWindupTick(int *node)
         return;
     }
     Ov107_PostTagUpdate((Actor *)(*state), state[0x1e] != 0 ? 9 : 0xd, 1);
-    VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x3e8) + 0x190), (VecFx32 *)state[2], &d);
+    VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x3e8) + 0x190), (const VecFx32 *)state[2], &d);
     VEC_Normalize(&d, &d);
     idx = FX_RadToIdx(state[0x14]);
     state[8] = data_0203d210[(idx >> 4) * 2];

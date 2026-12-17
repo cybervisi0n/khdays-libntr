@@ -9,6 +9,9 @@
  * 0x11a/5 at the centre. Once the +4 item's animation is free (+0xad) the direction is copied
  * to +0x28 and the node moves to 020d6c78. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -42,8 +45,8 @@ void Ov245_DoubleStrikeTick(int *node) {
     speed = Ov107_ActionResource_GetOffsetAndScale(*(int *)(*state + 0x3a0), &fwd);
     Vec3TransformViaTempMtx((VecFx32 *)(state + 7), (void *)(*state + 0xa0), &fwd);
     ScaleVec3Fx12(speed, (VecFx32 *)(state + 7), (VecFx32 *)(state + 7));
-    VEC_Add((VecFx32 *)(*(int *)(*state + 0x394) + 0x14), (VecFx32 *)(state + 7), &centres[0]);
-    VEC_Add((VecFx32 *)(*(int *)(*state + 0x398) + 0x14), (VecFx32 *)(state + 7), &centres[1]);
+    VEC_Add((const VecFx32 *)(*(int *)(*state + 0x394) + 0x14), (const VecFx32 *)(state + 7), &centres[0]);
+    VEC_Add((const VecFx32 *)(*(int *)(*state + 0x398) + 0x14), (const VecFx32 *)(state + 7), &centres[1]);
     state[0x10] += *(int *)(node[0] + 0x2c);
     if (*((unsigned char *)state + 0x48) == 0 && state[0x10] >= 0x2a8) {
         *((unsigned char *)state + 0x48) = 1;

@@ -7,6 +7,9 @@
  * the end weight is applied at once (Ov023_ScreenBlendDone 02085258) and 1 returned, else the
  * command is re-queued (020219b4) for Ov023_CmdStepScreenBlend (02085310) and 0 returned. */
 
+#include "nitro/gx/gx_vramcnt.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

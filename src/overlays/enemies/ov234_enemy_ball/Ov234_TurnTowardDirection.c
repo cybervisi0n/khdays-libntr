@@ -1,6 +1,10 @@
 /* Turns the enemy towards its target direction at a limited rate (or snaps), updates its rotation
  * and moves its node along the new facing. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -80,10 +84,7 @@ extern const short data_0203d210[];
 extern void Srt_SetRotationQuat(VecFx32 *, VecFx32 *);
 
 extern void ScaleVec3Fx12(int, VecFx32 *, VecFx32 *);
-extern void VEC_Subtract(VecFx32 *, VecFx32 *,
-                         VecFx32 *);
 
-extern fx16 FX_Atan2(int, int);
 extern void Ov107_BuildAndSendUpdate(struct Ov234Object *, int, int, int);
 
 void Ov234_TurnTowardDirection(struct Ov234Node *node)
@@ -96,6 +97,7 @@ void Ov234_TurnTowardDirection(struct Ov234Node *node)
     VecFx32 oldDirection;
     VecFx32 newDirection;
     int turnStep;
+    int directionMag;
     int angleIndex;
 
     turnStep = node->object->frameDelta2c * 90 / 10;
@@ -133,9 +135,9 @@ void Ov234_TurnTowardDirection(struct Ov234Node *node)
         state->computedAngle3c = FX_Atan2(projected.x, projected.z);
 
         oldDirection = state->direction10;
-        ScaleVec3Fx12(VEC_Normalize(&state->direction10,
-                                    &state->direction10),
-                      &projected, &newDirection);
+        directionMag = VEC_Mag((const VecFx32 *)&state->direction10);
+        VEC_Normalize((const VecFx32 *)&state->direction10, (VecFx32 *)&state->direction10);
+        ScaleVec3Fx12(directionMag, &projected, &newDirection);
         state->direction10.x = newDirection.x;
         state->direction10.y = oldDirection.y;
         state->direction10.z = newDirection.z;

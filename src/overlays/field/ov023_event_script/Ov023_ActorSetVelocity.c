@@ -4,6 +4,10 @@
  * FX_Atan2Idx of z / x), as a u16.  The horizontal step (+0x15e8 x, +0x15ec 0, +0x15f0 z) is the
  * velocity, or zero when it is no longer than 0x10 (VEC_Mag). */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -20,7 +24,6 @@ typedef struct Ov023Actor {
 } Ov023Actor;
 
       /* VEC_Normalize */
-extern u16  FX_Atan2Idx(int nY, int nX);
 
 
 void Ov023_ActorSetVelocity(Ov023Actor *pActor, VecFx32 *pVelocity)
@@ -35,7 +38,7 @@ void Ov023_ActorSetVelocity(Ov023Actor *pActor, VecFx32 *pVelocity)
     } else {
         pActor->vVelocity = *pVelocity;
         if (pActor->nFlags & 4) {
-            VEC_Normalize(&pActor->vVelocity, &vDir);
+            VEC_Normalize((const VecFx32 *)&pActor->vVelocity, &vDir);
             pActor->nAngleTarget = (u16)(0x13fff - FX_Atan2Idx(vDir.z, vDir.x));
         }
     }

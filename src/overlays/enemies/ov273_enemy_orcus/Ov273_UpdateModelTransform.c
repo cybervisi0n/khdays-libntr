@@ -3,6 +3,9 @@
  * transform at the actor's +0xb0 position lowered by 0x2000 and pushed 0x2000 towards the
  * camera's +0x88 focus. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -29,7 +32,7 @@ void Ov273_UpdateModelTransform(int self, int delta) {
     }
     at = *(VecFx32 *)(self + 0xb0);
     at.y -= 0x2000;
-    VEC_Subtract((VecFx32 *)(*(char **)Ov107_GetActorManager() + 0x88), &at, &dir);
+    VEC_Subtract((const VecFx32 *)(*(char **)Ov107_GetActorManager() + 0x88), &at, &dir);
     VEC_Normalize(&dir, &dir);
     ScaleVec3Fx12(0x2000, &dir, &dir);
     VEC_Add(&at, &dir, &at);

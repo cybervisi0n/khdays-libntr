@@ -11,6 +11,8 @@
  * caller keeps the bank reset step.
  */
 
+#include "nitro/mi/memory.h"
+
 /* Ov022SyncRequest */
 
 #include "nitro/types.h"
@@ -54,7 +56,6 @@ extern void Ov022_MarkSlotSeen(u8 *pId);                                      /*
 extern int func_ov022_020882f8(void);
 extern int LoadGlobalU16At0(void);
 extern void *NNSi_FndAllocFromDefaultExpHeap(u32 nSize);
-extern void MIi_CpuClearFast(u32 nValue, void *pDst, u32 nSize);
 extern void Ov022_ConfigureGridSlotMode(int nId, int nMode);                            /* Ov022_SplitSlotVram */
 extern int Ov022_ResetVoiceBanks(void);                                           /* Ov022_ResetSyncBanks */
 

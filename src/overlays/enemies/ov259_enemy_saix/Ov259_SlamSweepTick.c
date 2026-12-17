@@ -6,6 +6,9 @@
  * touched are forgotten. Past 0xaa0, once the partner holds no queued move, +0x54 clears, the next
  * move is 2 when grounded (+0x17a bit 0) else 0xc, and the node ends. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

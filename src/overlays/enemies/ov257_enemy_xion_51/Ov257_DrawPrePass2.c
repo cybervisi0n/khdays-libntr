@@ -4,6 +4,9 @@
  * (+0x1c6) is not 0xc a running pair-6 effect is stopped; then the common draw handler runs. The
  * bone arrays are indexed as ((int *)self)[base + i] for the ROM's addressing. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -33,7 +36,7 @@ void Ov257_DrawPrePass2(char *self)
     (*(struct Part **)(self + 0x3bc))->pose = (*(struct Rig **)(self + 0x3d8))->srt;
     for (i = 0; i < 4; i++) {
         SrtTransform_SetIdentity(&srt);
-        VEC_Subtract((void *)(((int *)self)[0xfb + i] + 0x14), (void *)(((int *)self)[0xf7 + i] + 0x14), &d);
+        VEC_Subtract((const VecFx32 *)(((int *)self)[0xfb + i] + 0x14), (const VecFx32 *)(((int *)self)[0xf7 + i] + 0x14), &d);
         VEC_Normalize(&d, &d);
         Quat_FromTwoVectors(&q, &data_02042258, &d);
         Srt_SetTranslation(&srt, (void *)(((int *)self)[0xf7 + i] + 0x14));

@@ -8,6 +8,9 @@
  * mode 4 (when in +0x40), 0x218, and marked in +0x42. Once the +4 item's animation is free
  * (+0xad) the owner is released (020d4870), sub-state 2 set and the node slot freed. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 struct Ov245Query { VecFx32 pos; int w[12]; };
@@ -43,7 +46,7 @@ void Ov245_LandingTick(int *node) {
     if (state[5] < 0) {
         query = *(struct Ov245Query *)(*state + 0x3bc);
         any = 0;
-        VEC_Add(&query.pos, (VecFx32 *)(state + 3), &query.pos);
+        VEC_Add((const VecFx32 *)&query.pos, (const VecFx32 *)(state + 3), (VecFx32 *)&query.pos);
         push.x = 0;
         push.y = 0x1000;
         push.z = -0x5000;

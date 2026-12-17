@@ -23,9 +23,13 @@
  * pair (counter declared before the count); the hit branches come first.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 typedef struct Quat {
     fx32 q[4];
@@ -69,7 +73,7 @@ extern void  Segment_ClosestPoint(void *pVolume, HitQuery *pQuery, fx64 *pDist);
 extern void  SetIndexedSlot(DropNode *pNode, int nSlot, void (*pfnCallback)(void)); /* SetIndexedSlot */
 extern void  Ov247_EnterGroundDrop(void);
 
-static inline fx32 FX_Mul(fx32 a, fx32 b)
+static inline fx32 Local_FX_Mul(fx32 a, fx32 b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -107,7 +111,7 @@ void Ov247_AiDescentProbe(DropNode *pNode)
         pState->vTarget.y += 0x100;
         Srt_SetTranslation(pState->pSrtB + 4, &pState->vTarget);
     }
-    vStep.y = -FX_Mul(nStep, 0x800);
+    vStep.y = -Local_FX_Mul(nStep, 0x800);
     if (Ov247_ProbeGround(pState, &vStep, &vNormal, vStep.y) != 0) {
         Quat_FromTwoVectors(&rotB, &data_02042264, &vNormal);
         Srt_SetRotationQuat(pState->pSrtC + 4, &rotB);
@@ -116,7 +120,7 @@ void Ov247_AiDescentProbe(DropNode *pNode)
         SetIndexedSlot(pNode, pNode->nSlot, Ov247_EnterGroundDrop);
     } else {
         query.vOrigin = pState->vPos;
-        query.nSpeed = VEC_Normalize(&vStep, &query.vDir);
+        query.nSpeed = VEC_NormalizeRet(&vStep, (VecFx32 *)&query.vDir);
         query.nRange = 0x400;
         nCount = Ov107_CollectSegmentOverlaps(pState->pSelf, &query, aResult);
         if (nCount != 0) {
@@ -130,7 +134,7 @@ void Ov247_AiDescentProbe(DropNode *pNode)
             pState->vPos.x = FX_MulHigh64(nMin, query.vDir.x);
             pState->vPos.y = FX_MulHigh64(nMin, query.vDir.y);
             pState->vPos.z = FX_MulHigh64(nMin, query.vDir.z);
-            VEC_Add(&query.vOrigin, &pState->vPos, &pState->vPos);
+            VEC_Add((const VecFx32 *)&query.vOrigin, (const VecFx32 *)&pState->vPos, (VecFx32 *)&pState->vPos);
             Srt_SetTranslation(pState->pSrtC + 4, &pState->vPos);
             pState->nTimer = 0;
             SetIndexedSlot(pNode, pNode->nSlot, Ov247_EnterGroundDrop);

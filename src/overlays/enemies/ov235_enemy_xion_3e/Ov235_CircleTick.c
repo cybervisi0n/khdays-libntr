@@ -4,6 +4,10 @@
  * clears, a coin flip picks the +0x58 circling direction, animation 0x1b plays, the +0x7c duration
  * is rolled in [0x100, 0x300] and the tick hands over to Ov235_CirclingTick. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -12,7 +16,6 @@ typedef struct { int w[4]; } Quat;
 
 extern int Ov107_FindNearestObject(int obj, int kind);
 
-extern fx16 FX_Atan2(int y, int x);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov235_CirclingTick(int *node);
@@ -38,7 +41,7 @@ void Ov235_CircleTick(int *node)
     state[0x10] = *(int *)(node[0] + 0x2c) * 30 / 20;
     state[0x17] = Ov107_FindNearestObject(*state, 0);
     if (state[0x17] != 0) {
-        VEC_Subtract((void *)(state[0x17] + 0x74), (void *)(*state + 0x74), &d);
+        VEC_Subtract((const VecFx32 *)(state[0x17] + 0x74), (const VecFx32 *)(*state + 0x74), &d);
         QuatFromAxisAngle((Quat *)(state + 0xb), &data_02042264, FX_Atan2(d.x, d.z));
         speed = Ov107_ActionResource_GetOffsetAndScale(*(int *)(*state + 0x3a8), &v);
         Vec3TransformViaTempMtx(&v, (Quat *)(state + 7), &v);

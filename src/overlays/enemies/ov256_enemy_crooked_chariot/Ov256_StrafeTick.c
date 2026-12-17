@@ -5,12 +5,11 @@
  * partner's +0x3c item's +0xad byte clears, or the partner's +0x3a0 request is empty, the request
  * clears and the next move is 1. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
-
-typedef struct { int m[9]; } Mtx33;
-
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
 
 extern int Ov256_HelperOrbitHeading(int *node);
 extern void Ov256_AttackHitTestB(int *node, int a, int b);
@@ -23,7 +22,7 @@ extern const VecFx32 data_ov256_020d2648;
 void Ov256_StrafeTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 m;
+    MtxFx33 m;
     VecFx32 side = data_ov256_020d2648;
     signed char dir;
     unsigned int idx;
@@ -31,11 +30,11 @@ void Ov256_StrafeTick(int *node)
     dir = *(unsigned char *)(*state + 0x394) == 0 ? -1 : 1;
     idx = ANG2IDX(state[0x15]);
     MTX_RotY33_(&m, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
-    MTX_MultVec33((VecFx32 *)(*(int *)(*state + 0x390) + 0x2c), &m, (VecFx32 *)(state + 4));
+    MTX_MultVec33((const VecFx32 *)((VecFx32 *)(*(int *)(*state + 0x390) + 0x2c)), &m, (VecFx32 *)(state + 4));
     if (state[0x18] > 0xbb0 && state[0x18] < 0xff0) {
         side.x *= dir;
-        MTX_MultVec33(&side, &m, &side);
-        VEC_Add((VecFx32 *)(state + 4), &side, (VecFx32 *)(state + 4));
+        MTX_MultVec33((const VecFx32 *)&side, &m, (VecFx32 *)&side);
+        VEC_Add((const VecFx32 *)(state + 4), &side, (VecFx32 *)(state + 4));
     }
     state[0x14] = Ov256_HelperOrbitHeading(node);
     *(VecFx32 *)(state + 0xd) = *(VecFx32 *)state[3];

@@ -3,7 +3,12 @@
  * radius less its distance, the unit directions away from the contacts scaled by those weights
  * are summed by their share of the total (64-bit ratios) and the point is moved by that sum. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { VecFx32 pos; int nRadius; } Sphere;
 
@@ -24,14 +29,6 @@ static inline void ScaleRatioVector(long long ratio, const VecFx32 *source, VecF
     destination->x = scale_by_ratio(ratio, source->x);
     destination->y = scale_by_ratio(ratio, source->y);
     destination->z = scale_by_ratio(ratio, source->z);
-}
-
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z)
-{
-    int *components = (int *)vec;
-    components[0] = x;
-    components[1] = y;
-    components[2] = z;
 }
 
 void Ov279_PushOutOfWorld(char *owner, VecFx32 *point, int unused, int radius)
@@ -60,8 +57,8 @@ void Ov279_PushOutOfWorld(char *owner, VecFx32 *point, int unused, int radius)
     total = 0;
     VEC_Set(&sum, 0, 0, 0);
     for (i = 0; i < count; i++) {
-        VEC_Subtract(&sphere.pos, &list[i], &difference);
-        value = VEC_Normalize(&difference, &normalized[i]);
+        VEC_Subtract((const VecFx32 *)&sphere.pos, &list[i], &difference);
+        value = VEC_NormalizeRet(&difference, &normalized[i]);
         distance[i] = sphere.nRadius - value;
         ScaleVec3Fx12(distance[i], &normalized[i], &normalized[i]);
         total += distance[i];

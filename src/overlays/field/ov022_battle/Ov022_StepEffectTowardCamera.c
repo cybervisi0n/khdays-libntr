@@ -12,6 +12,9 @@
  * A slot that is still running is stepped instead of being re-placed.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -35,10 +38,6 @@ extern int Ov022_DispatchSpawnRecord(int nContext, VecFx32 *pAt,
                                int nValue);
 extern void Ov022_StoreVToBase101418IfNonNeg(int nContext, int nSlot, int nValue);
 extern void func_ov022_020894cc(int nContext, int nSlot, int nValue);
-extern void VEC_Subtract(const VecFx32 *pA, const VecFx32 *pB,
-                         VecFx32 *pOut);
-extern void VEC_MultAdd(int nFactor, const VecFx32 *pStep,
-                        const VecFx32 *pFrom, VecFx32 *pOut);
 /* VEC_Normalize */
 
 

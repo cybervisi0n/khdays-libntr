@@ -5,6 +5,9 @@
  * it by rate x the channel speed (+0x94[i]), forward or backward (+0xb2 bit 0), and at the end
  * wraps when looping (+0xa8[i]) or clamps and stops. */
 
+#include "nitro/fx/fx.h"
+
+
 #include "nitro/types.h"
 
 struct Flags5c { int b0 : 1; int b1 : 1; };

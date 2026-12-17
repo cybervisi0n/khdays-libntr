@@ -1,11 +1,12 @@
 /* Script command: formats a message with the player names and two counters from the game state, and
  * shows it in the panel. */
 
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/printf.h"
+
 extern char *ByteCode_ResolveOperand(int a, unsigned short *b);
 extern int ScriptVm_ReadOperandInt(int a, unsigned short *b);
-extern void MIi_CpuClear16(int val, void *buf, int n);
 extern void Utf8_ToUcs2(void *src, unsigned short *dst);
-extern void MI_CpuFill8(void *buf, int val, int n);
 extern int GameState_GetField(int key, int kind);
 
 extern void Ov002_SetSeatFlag(int a, int b);

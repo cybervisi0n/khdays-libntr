@@ -10,6 +10,9 @@
  *
  * One of three byte-identical siblings. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *out);
@@ -33,7 +36,7 @@ void Ov268_FireRangedShot(int *node) {
         dir.y = 0;
         dir.z = (int)data_0203d210[a * 2 + 1];
         ScaleVec3Fx12(0x2000, &dir, &pos);
-        VEC_Add(&pos, (VecFx32 *)state[2], &pos);
+        VEC_Add(&pos, (const VecFx32 *)state[2], &pos);
         Ov268_NodeUpdateApplyMotion(*(int *)(state[0] + 0x3b0), pos, dir);
         *(unsigned char *)((int)state + 0x49) = 1;
     }

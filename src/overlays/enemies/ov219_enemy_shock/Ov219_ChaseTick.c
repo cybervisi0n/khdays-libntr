@@ -3,6 +3,9 @@
  * +0x17a flags the attack sweep runs (kind 0); otherwise the actor plays animation 5, publishes
  * a zero vector with mode 4 (flag 1) and hands off to the next chase state. */
 
+#include "nitro/fx/fx_trig.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"

@@ -2,11 +2,14 @@
  * records its horizontal angle at +0x34 and returns the flattened distance.  0 when there
  * is no target. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern char *Ov107_FindNearestObject(char *o, int a);
 
-extern fx16 FX_Atan2(int a, int b);
 
 
 int Ov254_TrackTargetFlatDistance(char *self) {
@@ -18,7 +21,7 @@ int Ov254_TrackTargetFlatDistance(char *self) {
     if (t == 0) {
         return 0;
     }
-    VEC_Subtract((VecFx32 *)(t + 0x190), *(VecFx32 **)(ctx + 8), &d);
+    VEC_Subtract((const VecFx32 *)(t + 0x190), (const VecFx32 *)(*(VecFx32 **)(ctx + 8)), &d);
     *(int *)(ctx + 0x34) = FX_Atan2(d.x, d.z);
     d.y = 0;
     return VEC_Mag(&d);

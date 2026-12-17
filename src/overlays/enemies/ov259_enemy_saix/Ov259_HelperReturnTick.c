@@ -3,6 +3,9 @@
  * the +8 point and the node moves on to 020d2498. In flight the +0xc velocity heads for the +0x38c
  * anchor's first point at 0.875 and the flight step runs (020d1cc4). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -29,8 +32,8 @@ void Ov259_HelperReturnTick(int *node)
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), Ov259_HelperSweepTick);
         return;
     }
-    VEC_Subtract((VecFx32 *)(**(int **)(*state + 0x38c) + 4), (VecFx32 *)(*state + 0x74), (VecFx32 *)(state + 3));
-    VEC_Normalize((VecFx32 *)(state + 3), (VecFx32 *)(state + 3));
+    VEC_Subtract((const VecFx32 *)(**(int **)(*state + 0x38c) + 4), (const VecFx32 *)(*state + 0x74), (VecFx32 *)(state + 3));
+    VEC_Normalize((const VecFx32 *)(state + 3), (VecFx32 *)(state + 3));
     ScaleVec3Fx12(0xe00, (VecFx32 *)(state + 3), (VecFx32 *)(state + 3));
     Ov259_HelperFlightStep(node);
 }

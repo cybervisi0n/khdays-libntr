@@ -4,6 +4,9 @@
  * 0xf plays, the +0x3d0 part plays motion 0xe, +0x44, +0x73 and +0x76 clear and the tick hands over
  * to Ov257_ThirdBiteTick. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -33,7 +36,7 @@ extern const VecFx32 data_02042258;
 
 extern void Ov257_ThirdBiteTick(int *node);
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -70,13 +73,13 @@ void Ov257_SecondBiteTick(int *node)
     if (n < speed) {
         speed = n;
     }
-    ScaleVec3Fx12(speed, &dir, (VecFx32 *)(state + 4));
+    ScaleVec3Fx12((int)speed, &dir, (VecFx32 *)(state + 4));
     state[0x11] += *(int *)(node[0] + 0x2c);
     if (state[0x11] > 0x444 && state[0x11] < 0xbbb) {
         for (k = 0; k < 4; k++) {
             seg = *(Segment *)(((int *)*state)[0xf0 + k] + 0x78);
-            VEC_Add(&seg.p0, state + 4, &seg.p0);
-            seg.nRadius = FX_Mul(seg.nRadius, 0x2000);
+            VEC_Add((const VecFx32 *)&seg.p0, (const VecFx32 *)(state + 4), (VecFx32 *)&seg.p0);
+            seg.nRadius = Local_FX_Mul(seg.nRadius, 0x2000);
             n = Ov107_CollectSegmentOverlaps(*state, &seg, hits);
             i = 0;
             if (i < n) {

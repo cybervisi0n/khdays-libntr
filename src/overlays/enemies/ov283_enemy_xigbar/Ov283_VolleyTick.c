@@ -4,6 +4,9 @@
  * its step (2 then 5 x 0x88): a launch (020cc9e0) that finds no free helper ends in 020ce918,
  * otherwise the volley counts; past 0x440 the clock resets and the actor recovers. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -38,7 +41,7 @@ void Ov283_VolleyTick(int *node)
     lift.x = 0;
     lift.y = 0x600;
     lift.z = 0;
-    VEC_Add((VecFx32 *)(state + 4), &lift, (VecFx32 *)(state + 4));
+    VEC_Add((const VecFx32 *)(state + 4), &lift, (VecFx32 *)(state + 4));
     if ((unsigned int)state[0x1a] >= 2) {
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), Ov283_AiLandWithItem);
         return;

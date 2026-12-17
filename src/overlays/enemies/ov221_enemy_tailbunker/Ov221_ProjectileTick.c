@@ -8,6 +8,9 @@
  * the velocity's length; past the +0x4c range plus the +0x390 pool's +0x80 it bursts (flag 0,
  * no reaction), else the velocity moves the point. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct { VecFx32 pos; int nRadius; } Sphere;
@@ -43,7 +46,7 @@ void Ov221_ProjectileTick(int *node, int bStrike, int bBurst)
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), 0);
         return;
     }
-    VEC_Subtract((VecFx32 *)state[2], (VecFx32 *)(state + 3), &next);
+    VEC_Subtract((const VecFx32 *)state[2], (const VecFx32 *)(state + 3), &next);
     sphere = *(Sphere *)(*state + 0x74);
     sphere.nRadius = 0x1500;
     hit = Collision_CastRay(*(void **)(coll + 0x7c), (VecFx32 *)state[2], &next);

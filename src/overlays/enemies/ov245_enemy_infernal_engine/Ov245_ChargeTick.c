@@ -6,6 +6,10 @@
  * cleared, +0x3c0 zeroed, the goal copied to +0xc, pose 1 set (flag 1), the timer cleared and
  * the node moved to 020d0330. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -42,7 +46,7 @@ void Ov245_ChargeTick(int *node) {
     }
     zero = data_02041dc8;
     func_ov107_020c0b90(*state, 2, data_02041dc8, 0);
-    VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x390) + 0x190), (VecFx32 *)state[2], &d);
+    VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x390) + 0x190), (const VecFx32 *)state[2], &d);
     sum = 0;
     d.y = 0;
     rest = *(int *)(node[0] + 0x2c);
@@ -53,7 +57,7 @@ void Ov245_ChargeTick(int *node) {
         rest -= 0x88;
     }
     ScaleVec3Fx12(sum, &d, &d);
-    VEC_Add(&d, (VecFx32 *)state[2], (VecFx32 *)(*state + 0x3b4));
+    VEC_Add(&d, (const VecFx32 *)state[2], (VecFx32 *)(*state + 0x3b4));
     *(int *)(*state + 0x3b8) = 0;
     *(VecFx32 *)(*state + 0x3c0) = zero;
     *(VecFx32 *)(state + 3) = *(VecFx32 *)(*state + 0x3b4);

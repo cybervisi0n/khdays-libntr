@@ -7,7 +7,11 @@
  * FX_Mul must be the SDK-style static inline, not a macro: the macro puts the radius first in the
  * smull and every register after it rotates. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 extern int  Ov107_FindNearestObject(int actor, int n);
 
@@ -18,7 +22,7 @@ extern void Ov279_EnterPounce(int *node);
 extern const short data_0203d210[];
 
 #define ANG2IDX(a) ((unsigned short)(((long long)(a) * 0x28be60db9391LL + 0x80000000000LL) >> 44) >> 4)
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -39,11 +43,11 @@ void Ov279_TickOrbitTarget(int *node)
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), (void *)Ov279_EnterPounce);
         return;
     }
-    aim.x = *(int *)(target + 0x74) + FX_Mul(data_0203d210[ANG2IDX(state[0x19]) * 2], state[0x1a]);
+    aim.x = *(int *)(target + 0x74) + Local_FX_Mul(data_0203d210[ANG2IDX(state[0x19]) * 2], state[0x1a]);
     aim.y = *(int *)(target + 0x78) + 0x3000;
-    aim.z = *(int *)(target + 0x7c) + FX_Mul(data_0203d210[ANG2IDX(state[0x19]) * 2 + 1], state[0x1a]);
-    VEC_Subtract(&aim, (VecFx32 *)state[0x13], (VecFx32 *)(state + 0xc));
-    len = VEC_Normalize((VecFx32 *)(state + 0xc), (VecFx32 *)(state + 0xc));
+    aim.z = *(int *)(target + 0x7c) + Local_FX_Mul(data_0203d210[ANG2IDX(state[0x19]) * 2 + 1], state[0x1a]);
+    VEC_Subtract(&aim, (const VecFx32 *)state[0x13], (VecFx32 *)(state + 0xc));
+    len = VEC_NormalizeRet((const VecFx32 *)(state + 0xc), (VecFx32 *)(state + 0xc));
     if (len > 0x1000) {
         len = 0x1000;
     }
@@ -52,7 +56,7 @@ void Ov279_TickOrbitTarget(int *node)
     if (state[0x17] > 0x2000) {
         state[0x17] -= 0x4000;
     }
-    half = FX_Mul(state[0x17], 0x3244) / 2;
+    half = Local_FX_Mul(state[0x17], 0x3244) / 2;
     height = data_0203d210[ANG2IDX(half) * 2] / 2 + 0x4000;
     state[0x18] = height;
     state[0xd] = nLimit > height ? -0x80 : 0x80;

@@ -5,6 +5,9 @@
  * ends (pose 0x14, effect 0x11 unless held, then 020cfe70); otherwise a step is spent and pose 0x13
  * replays (effect 0x10 unless held). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -30,7 +33,7 @@ void Ov237_ChargeHitTick(int *node)
 
     push = data_ov237_020d1b64;
     if (state[0xd] < 3) {
-        VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x3dc) + 0x190), (VecFx32 *)(*state + 0xb0), &dir);
+        VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x3dc) + 0x190), (const VecFx32 *)(*state + 0xb0), &dir);
         dir.y = 0;
         VEC_Normalize(&dir, &dir);
         ScaleVec3Fx12(0x300, &dir, &dir);

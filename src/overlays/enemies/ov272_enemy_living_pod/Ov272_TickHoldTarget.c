@@ -6,6 +6,9 @@
  * reaches 1.0, it releases the target: plays animation 5, clears the grab bits, spawns effect
  * 0x167 at the anchor, hands the rider to 020ad8e0 and moves on to Ov272_HoldTick. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -56,7 +59,7 @@ void Ov272_TickHoldTarget(int *node)
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), 0);
         return;
     }
-    VEC_Subtract((VecFx32 *)(state + 0x1d), tpos, &d);
+    VEC_Subtract((const VecFx32 *)(state + 0x1d), tpos, &d);
     if (VEC_Mag(&d) > 0x1800 || (*(unsigned int *)(state[2] + 0x1e4) & 0x20)
         || ((rider = *(int *)(state[2] + 0x18c)) != 0
             && ((((Rider *)rider)->flags & 0x8000) != 0 || *(unsigned short *)(rider + 0x12) == 0))) {

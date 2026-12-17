@@ -6,9 +6,13 @@
  * above the +0x13c height. Within 0x1000 of the point the slot becomes the +0x48 current one,
  * the index advances and, past the +0x70 count, the tick hands off to the release decision. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 
 
@@ -20,7 +24,7 @@ extern const VecFx32 data_02041dc8;
 extern const VecFx32 data_02042258;
 extern void Ov262_HoverReleaseDecision(int *node);
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -40,16 +44,16 @@ void Ov262_GrabWalk(int *node)
     list = *(int *)(*state + 0x3a0);
     state[0xf] = len;
     goal = *(VecFx32 *)(list + *(u8 *)((char *)state + state[0x1b] + 0x49) * 0x24 + 0x2c);
-    VEC_Subtract(&goal, (void *)state[1], &dir);
+    VEC_Subtract(&goal, (const VecFx32 *)state[1], &dir);
     dir.y = 0;
-    len = VEC_Normalize(&dir, &dir);
+    len = VEC_NormalizeRet(&dir, &dir);
     Ov262_SetFacingAnchor(state + 7, &dir, &data_02041dc8);
     Vec3TransformViaTempMtx(&fwd, state + 3, &data_02042258);
     speed = VEC_DotProduct(&fwd, &dir);
     if (speed < 0) {
         speed = 0;
     }
-    speed = FX_Mul(speed, 0x200);
+    speed = Local_FX_Mul(speed, 0x200);
     if (len < speed) {
         speed = len;
     }

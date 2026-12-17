@@ -10,13 +10,13 @@
  * number.
  */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+#include "nnsys/g3d/model.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-struct MtxFx33 {
-    int m[9];
-};
-
 /* Ov022ActorNode */
 struct ActorNode {
     u8 pad00[0x80];
@@ -75,11 +75,6 @@ extern short data_0203d210[];
 extern void Ov022_BindBlockAnimations(struct ReactionCtx *pCtx, void *pTarget,
                                 u16 *pFlags, int nArg3);
 extern VecFx32 *func_ov022_0208a96c(struct ReactionCtx *pCtx);
-extern void MTX_RotY33_(struct MtxFx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(VecFx32 *pIn, struct MtxFx33 *pMtx,
-                          VecFx32 *pOut);
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB,
-                    VecFx32 *pOut);
 extern int Ov022_ClampReactionForKind10(int nKind, int nArg1);
 extern void func_ov022_0208acdc(struct ReactionCtx *pCtx, VecFx32 *pAt,
                                 int nReaction);
@@ -92,7 +87,7 @@ extern void func_ov022_0208acdc(struct ReactionCtx *pCtx, VecFx32 *pAt,
 
 void Ov022_EnterReactionAtOffset(struct ReactionCtx *pCtx)
 {
-    struct MtxFx33 mtx;
+    MtxFx33 mtx;
     VecFx32 vecAim;
     struct Actor *pActor;
     struct ActorSlot *pSlot;
@@ -113,8 +108,8 @@ void Ov022_EnterReactionAtOffset(struct ReactionCtx *pCtx)
     nIndex = nFacing >> 4;
     vecAim = *pOffset;
     MTX_RotY33_(&mtx, data_0203d210[nIndex * 2], data_0203d210[nIndex * 2 + 1]);
-    MTX_MultVec33(&vecAim, &mtx, &vecAim);
-    VEC_Add(&vecAim, &pActor->vecAim, &vecAim);
+    MTX_MultVec33((const VecFx32 *)&vecAim, &mtx, (VecFx32 *)&vecAim);
+    VEC_Add(&vecAim, (const VecFx32 *)&pActor->vecAim, &vecAim);
     nReaction = Ov022_ClampReactionForKind10(pSlot->nKind, 0);
     func_ov022_0208acdc(pCtx, &vecAim, nReaction);
     pSlot->vecAim = vecAim;
@@ -125,5 +120,5 @@ void Ov022_EnterReactionAtOffset(struct ReactionCtx *pCtx)
     pSlot->nState = SLOT_ARMED;
     pSlot->nTimer = 0;
     pSlot->nInterval = SLOT_SPEED;
-    NNS_G3dMdlSetMdlAlphaAll(pSlot->nModel, pSlot->nInterval >> 12);
+    NNS_G3dMdlSetMdlAlphaAll((NNSG3dResMdl *)pSlot->nModel, pSlot->nInterval >> 12);
 }

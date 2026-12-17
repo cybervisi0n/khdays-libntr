@@ -1,5 +1,8 @@
 /* Returns the gauge rate for a count out of a total, scaled by the frame-rate mode. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 
 extern int gObjSystem;
 

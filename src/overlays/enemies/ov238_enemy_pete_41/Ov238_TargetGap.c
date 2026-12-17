@@ -3,12 +3,15 @@
  * +0x190 point and the owner's +0xb0 point less both +0x80 radii (never negative) is returned and
  * the heading to it (020050b4) is stored in +0x14. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern int Ov107_FindNearestObject(int a, int b);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 int Ov238_TargetGap(int this_) {
     int *state = (int *)(*(int *)(this_ + 4));
@@ -21,9 +24,10 @@ int Ov238_TargetGap(int this_) {
         *(signed char *)(*state + 0x1c7) = 2;
         return -1;
     }
-    VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x3e4) + 0x190),
-                 (VecFx32 *)(*state + 0xb0), &delta);
-    dist = VEC_Normalize(&delta, &delta);
+    VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x3e4) + 0x190),
+                 (const VecFx32 *)(*state + 0xb0), &delta);
+    dist = VEC_Mag(&delta);
+    VEC_Normalize(&delta,&delta);
     radiusSum = *(int *)(*(int *)(*state + 0x3e4) + 0x80) + *(int *)(*state + 0x80);
     dist -= radiusSum;
     if (dist < 0) dist = 0;

@@ -12,7 +12,11 @@
  *   - `hi &= ~0x8c` DOES have the trunc pair -> the bitfield form.
  * Reading the pair off the disassembly is the whole trick; do not guess from the operator. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct {
     unsigned short lo : 8;
@@ -41,7 +45,7 @@ void Ov265_Item_AiEnterCharge(int self) {
     }
 
     VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)(ctx[0] + 0xb0), &d);
-    ctx[5] = VEC_Normalize(&d, &d);
+    ctx[5] = VEC_NormalizeRet(&d, &d);
     ctx[8] = 0;
     ctx[7] = 0;
 

@@ -6,6 +6,10 @@
  * anchor towards the player goes out through the actor's +0x24 hook, reaction 0x113/0xf fires at
  * the arrival point, the move request clears and the owner's +0x420 level goes up by one. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -37,7 +41,7 @@ struct Ov244Actor {
     void (*pfnMessage)(struct Ov244Actor *self, void *msg, int size);
 };
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -73,8 +77,8 @@ void Ov244_LeapToCoreTick(int *node)
     target = *(VecFx32 *)(*(int *)(*(int *)(*state + 0x384) + 0x3bc) + 0x14);
     state[0xb] += *(int *)(node[0] + 0x2c);
     t = FX_Div(state[0xb], state[0xc]);
-    t2 = FX_Mul(t, t);
-    t3 = FX_Mul(t2, t);
+    t2 = Local_FX_Mul(t, t);
+    t3 = Local_FX_Mul(t2, t);
     t2x3 = 3 * t2;
     ScaleVec3Fx12(2 * t3 - t2x3 + 0x1000, (VecFx32 *)(state + 0x13), &acc);
     ScaleVec3Fx12(-(t3 + t3) + t2x3, &target, &tmp);
@@ -102,10 +106,10 @@ void Ov244_LeapToCoreTick(int *node)
     struct Msg14 msg;
     FxVec vContact;
     msg = data_ov244_020d36f8;
-    VEC_Subtract((void *)(*Ov107_GetActorManager() + 0x88), (void *)state[7], &d);
+    VEC_Subtract((const VecFx32 *)(*Ov107_GetActorManager() + 0x88), (const VecFx32 *)state[7], &d);
     VEC_Normalize(&d, &d);
     ScaleVec3Fx12(0x3000, &d, &d);
-    VEC_Add((void *)state[7], &d, &c);
+    VEC_Add((const VecFx32 *)state[7], &d, &c);
     vContact.x = *(Fx32 *)&c.x;
     PACK3(&msg, 5, vContact.x.value);
     vContact.y = *(Fx32 *)&c.y;

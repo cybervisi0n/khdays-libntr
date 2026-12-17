@@ -6,6 +6,10 @@
  * own constants: it starts in state 2, has the largest spawn scale of the four,
  * and its two hundreds are three rather than one.
  */
+#include "nitro/fx/fx.h"
+
+
+
 
 #include "nitro/types.h"
 

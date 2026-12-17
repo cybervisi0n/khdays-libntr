@@ -8,6 +8,9 @@
  * actor (+0xfc = 0x40), has unit zoom (+0xec = 0x1000) and remembers whether it was kept
  * (+0x100).  Returns 1. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/archive.h"
 
@@ -36,7 +39,6 @@ typedef struct Ov023ScriptCtx {
 
 extern int   ScriptVm_ReadOperandInt(Ov023ScriptCtx *pCtx, void *pOperand);  /* ScriptVm_ReadOperandInt */
 extern void  CamAnim_Release(void *pPlayer);                          /* CameraPlayer_Stop */
-extern void  MI_CpuFill8(void *pDst, u32 nValue, u32 nSize);
 extern void *Msg_OpenContainerAndReadHeader(const char *pszName, int nHeap);         /* open a text container */
 extern void  CamAnim_Start(void *pPlayer, u32 nDescriptor);         /* CameraPlayer_Bind */
 extern void  ZeroHalfThenFree(void *pContainer);                       /* close a text container */

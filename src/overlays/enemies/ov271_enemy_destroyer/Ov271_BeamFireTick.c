@@ -5,6 +5,10 @@
  * The +4 node is scaled by 4 x (1.5 without a +0x14 target, 1.0 with) on x/z and 0.1 of the
  * length on y, and the beam runs through Ov271_TickBeam with the length and mode 1. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 #define FX_MUL(a, b) ((int)(((long long)(a) * (b) + 0x800) >> 12))
@@ -27,7 +31,7 @@ void Ov271_BeamFireTick(int *self) {
     nScale = state[5] == 0 ? 0x1800 : 0x1000;
     state[0xd] += *(int *)(self[0] + 0x2c);
     t = FX_Div(state[0xd], 0x2000);
-    VEC_Add((void *)state[0x12], (void *)state[0x13], &aim);
+    VEC_Add((const VecFx32 *)state[0x12], (const VecFx32 *)state[0x13], &aim);
     ScaleVec3Fx12(0x800, &aim, &aim);
     Srt_SetTranslation((void *)(state[3] + 4), &aim);
     Srt_SetScaleXYZ((void *)(state[3] + 4), t * 2 + 0x1200, t * 2 + 0x2000, 0x1000);

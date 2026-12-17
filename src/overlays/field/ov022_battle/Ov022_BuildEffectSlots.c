@@ -12,6 +12,9 @@
  * kind 1). The track count is cleared and the charge started.
  */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "nitro/types.h"
 
 #define FLAG_BIT16 (1 << 16)

@@ -3,6 +3,9 @@
  * actor's pool (0202a388) and attached to the item, which starts on channel 0 (looping per bit 0 of
  * the actor's +0x311) and is re-initialised. */
 
+#include "nnsys/g3d/kernel.h"
+
+
 #include "nitro/types.h"
 
 struct Flag311 { u8 loop : 1; };
@@ -20,7 +23,7 @@ void Ov259_BindAnimation(char *self, int item, void *work, int poseIndex)
     int anim = *(int *)(item + 0x88);
 
     FreeAllResourceTables(work);
-    NNS_G3dRenderObjInit(anim + 0x20, *(int *)(anim + 0x78));
+    NNS_G3dRenderObjInit((NNSG3dRenderObj *)(anim + 0x20), (NNSG3dResMdl *)(*(int *)(anim + 0x78)));
     Snd_RegisterSeqAndBind(work, anim, Ov107_PackTextureHandle(self, poseIndex), 0xc);
     MainBlob_ResetSlotRows(item, work);
     SetSubitemState(item, 0, 0, ((struct Flag311 *)(self + 0x311))->loop);

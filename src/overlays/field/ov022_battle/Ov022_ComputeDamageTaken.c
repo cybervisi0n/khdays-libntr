@@ -22,6 +22,9 @@
  * it.
  */
 
+#include "nitro/fx/fx_cp.h"
+
+
 /* Ov022HitRequest */
 
 #include "nitro/types.h"

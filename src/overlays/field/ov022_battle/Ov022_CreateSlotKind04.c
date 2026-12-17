@@ -6,6 +6,10 @@
  * constants: it starts in state 4, scales its spawn value the way kind 3 does,
  * and takes four of the template's words rather than three.
  */
+#include "nitro/fx/fx.h"
+
+
+
 
 #include "nitro/types.h"
 

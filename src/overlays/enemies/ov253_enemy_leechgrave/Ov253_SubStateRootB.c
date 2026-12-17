@@ -4,11 +4,13 @@
  * +8 low byte, raises bits 1, 2 and 4 of the +0x60 high byte and installs the three sub-nodes
  * (slot 1: 020cd5a8, slot 0: 020cd2a4, slot 2: 020cd484). */
 
+#include "nitro/fx/fx_trig.h"
+
+
 #include "nitro/types.h"
 
 struct w8 { unsigned int lo : 8, rest : 24; };
 
-extern short FX_Atan2(int y, int x);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov253_HoldEnter(void);
 extern void Ov253_SubStateDispatchB(void);

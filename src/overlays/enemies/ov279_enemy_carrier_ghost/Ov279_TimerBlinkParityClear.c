@@ -5,6 +5,9 @@
  * While state[1] < 0x800 return. Once past: clear that bit1 and hand off via 0203c640(self).
  */
 
+#include "nitro/fx/fx_cp.h"
+
+
 extern void Task_MarkFinished(int self);
 
 void Ov279_TimerBlinkParityClear(int *self) {

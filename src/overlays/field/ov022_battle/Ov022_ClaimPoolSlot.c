@@ -44,13 +44,6 @@ extern int data_ov022_020b2ea0;
 
 extern void Ov022_BindAnimationTracks(u8 *pAnim, int nArg);
 
-/* Compile-time layout checks for the ARM32 target. */
-typedef char Ov022Arm32Layout[
-    sizeof(void *) == 4 && sizeof(int) == 4 && sizeof(VecFx32) == 12 &&
-    sizeof(struct Ov022AnimationSlot) == 0x114 &&
-    sizeof(struct Ov022RootHeap) == 0x10 &&
-    sizeof(struct Ov022PoolOwner) == 0x24 ? 1 : -1];
-
 #pragma push
 #pragma opt_optimizecontrolflow off
 int Ov022_ClaimPoolSlot(struct Ov022PoolOwner *pActor, const VecFx32 *pvecPos)

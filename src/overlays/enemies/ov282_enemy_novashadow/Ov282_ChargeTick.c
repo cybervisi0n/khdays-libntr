@@ -8,6 +8,9 @@
  * timer reaches 1.0, bit 6 of the +0x60 high byte clears, animation 9 plays and the tick hands
  * over to Ov282_AiRetarget. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -54,14 +57,14 @@ void Ov282_ChargeTick(int *node)
 
     ScaleVec3Fx12(0xd00, (VecFx32 *)(state + 0x11), (VecFx32 *)(state + 5));
     seg = *(Segment *)(*(int *)(*state + 0x3b4) + 0x78);
-    VEC_Add(&seg.p0, (VecFx32 *)(state + 5), &seg.p0);
+    VEC_Add((const VecFx32 *)&seg.p0, (const VecFx32 *)(state + 5), (VecFx32 *)&seg.p0);
     n = Ov107_CollectSegmentOverlaps(*state, &seg, hits);
     i = 0;
     if (n > 0) {
         tmpl = data_ov282_020d4756;
         do {
             if (((*(u8 *)((char *)state + 0x67) >> *(u8 *)(hits[i] + 0x1b4)) & 1) == 0) {
-                VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*(int *)(*state + 0x3b4) + 4), &push);
+                VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*(int *)(*state + 0x3b4) + 4), &push);
                 push.y = 0;
                 VEC_Normalize(&push, &push);
                 ScaleVec3Fx12(0x800, &push, &push);

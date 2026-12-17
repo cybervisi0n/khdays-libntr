@@ -1,6 +1,9 @@
 /* Replaces the object's data with a copy of the source and installs the four action request
  * callbacks. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "game/engine.h"
 
 typedef void (*Callback261)(void);
@@ -20,7 +23,6 @@ typedef struct {
 } Obj261;
 
 extern void *CallocInstance(int size);
-extern void MI_CpuCopy8(void *src, void *dst, int size);
 extern void Ov261_RequestAction2(void);
 extern void Ov261_RequestAction3WithParams(void);
 extern void Ov261_RequestAction4WithParams(void);

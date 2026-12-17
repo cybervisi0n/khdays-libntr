@@ -8,6 +8,9 @@
  * 020d1ff4 (two vec3s by value). Re-arm via 0203c634 with the 020d1c14 continuation.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
@@ -45,7 +48,7 @@ void Ov233_EmitChildOnRing(int *self, int p2, int p3, int p4) {
             vec.y = 0;
             vec.z = (&data_0203d210)[idx * 2 + 1];
             ScaleVec3Fx12(state[0x12] * 0x18000 / 8 + 0x2000, &vec, &out);
-            VEC_Add(&out, (void *)state[3], &out);
+            VEC_Add(&out, (const VecFx32 *)state[3], &out);
             Ov233_SetTwoVecsAndFlag(*(int *)(*state + i * 4 + 0x3c0), out, vec);
             break;
         }

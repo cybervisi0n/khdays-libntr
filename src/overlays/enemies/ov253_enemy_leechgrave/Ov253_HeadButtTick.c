@@ -8,6 +8,11 @@
  * +0x24 hook, the slot bit is set and reaction 0x16c mode 5 fires there. Once the +8 idle byte
  * clears, animation 7 plays and the tick hands over to Ov253_WaitTick. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -25,7 +30,6 @@ typedef struct { VecFx32 center; int nRadius; } Sphere;
 
 extern int Ov107_FindNearestObject(int obj, int kind);
 
-extern fx16 FX_Atan2(int y, int x);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
 extern long long FX_DivFx64c(int num, int den);
 extern int Ov107_CollectSphereOverlaps(int owner, Sphere *sphere, int *hits);
@@ -54,7 +58,7 @@ void Ov253_HeadButtTick(int *node)
     state[6] = *(int *)(node[0] + 0x2c) * 30 / 5;
     state[3] = Ov107_FindNearestObject(*state, 0);
     if (state[3] != 0) {
-        VEC_Subtract((void *)(state[3] + 0x190), (void *)state[1], &d);
+        VEC_Subtract((const VecFx32 *)(state[3] + 0x190), (const VecFx32 *)state[1], &d);
         state[5] = FX_Atan2(d.x, d.z);
     }
     state[7] += *(int *)(node[0] + 0x2c);
@@ -81,7 +85,7 @@ void Ov253_HeadButtTick(int *node)
             if (Ov253_IdIsFree(*(int *)(*state + 0x384), hits[i]) == 0) {
                 continue;
             }
-            VEC_Subtract((void *)(hits[i] + 0x190), (void *)state[1], &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x190), (const VecFx32 *)state[1], &push);
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x1000, &push, &push);
             if (Ov107_InvokeHitCallback(hits[i], *state, *(int *)(*state + 0x384), 4, &push, 0) == 0) {

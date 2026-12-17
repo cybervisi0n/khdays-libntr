@@ -6,17 +6,17 @@
  * advances by 24 turns per second (wrapped to 16 bits), the +0xc/+0x10 yaws follow the velocity
  * and, after 0x1000 of the +0x14 clock, the tick hands off to the wander state and runs it. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+
+
 #include "nitro/fx/fx.h"
 
-typedef struct { int m[9]; } Mtx33;
 struct Bits17a { unsigned char bit0 : 1, bit1 : 1; };
 
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern int Ov219_DistanceToTarget(int *node);
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
-extern fx16 FX_Atan2(int x, int z);
 extern void Ov219_WanderTick(int *node);
 extern short data_0203d210[];
 extern const VecFx32 data_02042258;
@@ -26,7 +26,7 @@ extern const VecFx32 data_02042258;
 void Ov219_ApproachTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 mtx;
+    MtxFx33 mtx;
     int deg;
     int angle;
     int bob;

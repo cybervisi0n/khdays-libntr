@@ -9,6 +9,9 @@
  * whatever it finds. With no floor under it the lift is simply taken back.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

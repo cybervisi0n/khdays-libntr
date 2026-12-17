@@ -5,6 +5,9 @@
  * five body parts (+0x388..+0x398, slots +0x430..+0x4c0) take their level poses (020cd5a8) below 0x2f
  * (only the first at 0x2e). */
 
+#include "nnsys/g3d/kernel.h"
+
+
 #include "nitro/types.h"
 
 typedef struct { u8 b0 : 1; } Bit0;
@@ -48,7 +51,7 @@ void Ov252_RebuildArmour(char *actor, int level)
             FreeAllResourceTables(&((struct Ov252Rig *)actor)->slots[i]);
         }
     }
-    NNS_G3dRenderObjInit(bank + 0x20, *(int *)(bank + 0x78));
+    NNS_G3dRenderObjInit((NNSG3dRenderObj *)(bank + 0x20), (NNSG3dResMdl *)(*(int *)(bank + 0x78)));
     for (i = 0; i < 4; i++) {
         k = *(signed char *)(actor + i + 0x39c);
         if (k >= 0) {

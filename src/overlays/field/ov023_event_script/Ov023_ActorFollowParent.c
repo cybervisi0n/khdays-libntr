@@ -5,13 +5,13 @@
  * MTX_RotY43_ / MTX_MultVec43) and added, with the actor's height offset (+0x15ac) on y.
  * The position is then applied to the actor's entity (0202b450). */
 
+#include "nitro/fx/fx_mtx43.h"
+#include "nitro/fx/fx_trig.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
-
-typedef struct MtxFx43 {
-    int  a[12];               /* 0x00 */
-} MtxFx43;
 
 typedef struct Ov023Entity {
     int  nFlags;              /* 0x00 */
@@ -32,9 +32,6 @@ typedef struct Ov023Actor {
 } Ov023Actor;
 
 extern void  Ov023_ActorSampleTrack(Ov023Actor *pActor, VecFx32 *pOut); /* Ov023_ActorSampleTrack */
-extern void  MTX_Identity43_(MtxFx43 *pMtx);
-extern void  MTX_RotY43_(MtxFx43 *pMtx, int nSin, int nCos);
-extern void  MTX_MultVec43(const VecFx32 *pVec, const MtxFx43 *pMtx, VecFx32 *pOut);
 extern const short data_0203d210[];                                 /* FX_SinCosTable_: sin, cos pairs */
 
 /* Give an entity a heading unless it is locked (bit 5 of its flags). */

@@ -1,5 +1,8 @@
 /* d0e14 */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -35,9 +38,9 @@ int Ov260_AttackHitTest(int *state, void *sphere, void *cyl)
             continue;
         }
         if (cyl != 0) {
-            VEC_Subtract((void *)(hits[i] + 0x74), cyl, &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)cyl, &push);
         } else {
-            VEC_Subtract((void *)(hits[i] + 0x74), sphere, &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)sphere, &push);
         }
         push.y = 0;
         VEC_Normalize(&push, &push);

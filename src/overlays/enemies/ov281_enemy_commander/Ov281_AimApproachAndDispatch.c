@@ -33,19 +33,17 @@
  *    access in the function is off -- it looks catastrophic and is one line.
  */
 
-#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
 
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z) {
-    vec->x = x;
-    vec->y = y;
-    vec->z = z;
-}
+
+#include "nitro/fx/fx.h"
+#include "stubs.h"
 
 extern int Ov107_FindNearestObject(int a, int b);
 extern void SetIndexedSlot(void *obj, int idx, int v);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int s, void *v, void *d);
 extern short data_0203d210[];
 
@@ -64,9 +62,9 @@ void Ov281_AimApproachAndDispatch(int *self) {
         SetIndexedSlot(self, *(signed char *)(self + 8), 0);
         return;
     }
-    VEC_Subtract((void *)(state[2] + 0x190), (void *)(*state + 0xb0), &d);
+    VEC_Subtract((const VecFx32 *)(state[2] + 0x190), (const VecFx32 *)(*state + 0xb0), &d);
     d.y = 0;
-    len = VEC_Normalize(&d, &d);
+    len = VEC_NormalizeRet(&d, &d);
     state[5] = FX_Atan2(d.x, d.z);
     idx = (int)(((unsigned)(((long long)(int)(unsigned)state[4] * 0x28be60db9391LL +
                  0x80000000000LL) >> 0x20) << 4) >> 0x10) >> 4;

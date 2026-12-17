@@ -10,6 +10,9 @@ extern char *ArrayEntryPtrD0(int index);
 
 /* Script command: zeroes the Y component of the entity node's offset vector and restarts its
  * animation. */
+
+#include "nnsys/g3d/model.h"
+
 int Ov023_Cmd_ClearEntityOffsetY(int ctx, int args) {
     char *node = ArrayEntryPtrD0((unsigned short)ScriptVm_ResolveActorIndex(ctx, ScriptVm_ReadOperandInt(ctx, (void *)args)));
     VecFx32 v;
@@ -17,7 +20,7 @@ int Ov023_Cmd_ClearEntityOffsetY(int ctx, int args) {
     v.y = 0;
     v.z = *(int *)(node + 0xbc);
     *(VecFx32 *)(node + 0xb4) = v;
-    NNS_G3dMdlSetMdlAlphaAll(*(int *)(node + 0x7c), 8);
-    NNS_G3dMdlSetMdlPolygonIDAll(*(int *)(node + 0x7c), 0x3f);
+    NNS_G3dMdlSetMdlAlphaAll((NNSG3dResMdl *)(*(int *)(node + 0x7c)), 8);
+    NNS_G3dMdlSetMdlPolygonIDAll((NNSG3dResMdl *)(*(int *)(node + 0x7c)), 0x3f);
     return 1;
 }

@@ -6,15 +6,14 @@
  * motion turned by the +0x10 yaw; once the +4 item's +0xad byte clears sub-state 2 is
  * requested and the state ends. */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-typedef struct { int m[9]; } Mtx33;
-
 extern void Ov107_BuildAndSendUpdate(int actor, int a, int id, void *at);
 extern void Ov240_ContactSweep(int *state, int kind);
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern short data_0203d210[];
 
@@ -23,7 +22,7 @@ extern short data_0203d210[];
 void Ov240_SpinTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 mtx;
+    MtxFx33 mtx;
     int t;
     unsigned int idx;
 
@@ -62,7 +61,7 @@ void Ov240_SpinTick(int *node)
     }
     idx = ANG2IDX(state[4]);
     MTX_RotY33_(&mtx, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
-    MTX_MultVec33((VecFx32 *)(*(int *)(*state + 0x398) + 0x2c), &mtx, (VecFx32 *)(state + 5));
+    MTX_MultVec33((const VecFx32 *)((VecFx32 *)(*(int *)(*state + 0x398) + 0x2c)), &mtx, (VecFx32 *)(state + 5));
     if (*(u8 *)(state[1] + 0xad) == 0) {
         *(u8 *)(*state + 0x1c7) = 2;
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), 0);

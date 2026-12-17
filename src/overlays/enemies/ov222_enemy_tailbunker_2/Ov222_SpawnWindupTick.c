@@ -12,6 +12,9 @@
  * fires at the +8 point. Otherwise, once the +4 owner's +0xad byte clears, sub-state 2 is
  * requested and the action ends. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -75,7 +78,7 @@ void Ov222_SpawnWindupTick(int *node)
         vAt.z = 0x1000;
         ScaleVec3Fx12(0xc00, &vAt, &vAt);
         Vec3TransformViaTempMtx(&vAt, &qHeading, &vAt);
-        VEC_Add(&vAt, (VecFx32 *)(*(int *)(*(int *)(*state + 0x3ac)) + 0x20), &vAt);
+        VEC_Add(&vAt, (const VecFx32 *)(*(int *)(*(int *)(*state + 0x3ac)) + 0x20), &vAt);
         if (bNoTarget == 0) {
             vDir.x = 0;
             vDir.y = 0x1000;
@@ -89,7 +92,7 @@ void Ov222_SpawnWindupTick(int *node)
             Vec3TransformViaTempMtx(&vDir, &qSpread, &data_02042258);
             QuatFromAxisAngle(&qSpread, &data_02042264, -0xdf6);
             if (*(int *)(*state + 0x3e8) != 0) {
-                VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x3e8) + 0x190), &vAt, &vToTarget);
+                VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x3e8) + 0x190), &vAt, &vToTarget);
                 VEC_Normalize(&vToTarget, &vToTarget);
                 vDir.y = vToTarget.y;
                 vFacing.y = vToTarget.y;

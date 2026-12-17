@@ -1,11 +1,12 @@
 /* Pushes the position away (in view space) from every active animation slot within the radius. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct MtxFx33 {
-    int value[9];
-} MtxFx33;
 
 typedef struct Ov022AnimationSlot {
     u8 active00;
@@ -28,12 +29,9 @@ typedef struct Ov022DispatchContext {
 extern MtxFx33 data_020473e0;
 extern s16 data_0203d210[];
 
-extern void MI_Copy36B(const void *source, void *destination);
 
 extern int Rand16NextScaled(u32 range);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *source, VecFx32 *destination);
-extern void MTX_MultVec33(const VecFx32 *source, const MtxFx33 *matrix,
-                          VecFx32 *destination);
 
 
 void Ov022_AvoidAnimationSlots(Ov022DispatchContext *context,
@@ -63,7 +61,7 @@ void Ov022_AvoidAnimationSlots(Ov022DispatchContext *context,
             slots = root->slots0c;
             if (*(u8 *)((char *)slots + offset) != 0 &&
                 VEC_Distance(&result,
-                    (VecFx32 *)((char *)slots + offset + 0xa8)) < radius) {
+                    (const VecFx32 *)((char *)slots + offset + 0xa8)) < radius) {
                 int angle;
 
                 angle = Rand16NextScaled(0x8000) >> 4;
@@ -74,7 +72,7 @@ void Ov022_AvoidAnimationSlots(Ov022DispatchContext *context,
                     displacement.y = displacement.y * minusOne;
                 }
                 ScaleVec3Fx12(radius, &displacement, &displacement);
-                MTX_MultVec33(&displacement, &viewMatrix, &displacement);
+                MTX_MultVec33((const VecFx32 *)&displacement, &viewMatrix, (VecFx32 *)&displacement);
                 VEC_Add(&displacement, &result, &result);
             }
             index++;

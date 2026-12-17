@@ -5,6 +5,9 @@
  * uninitialised scratch vectors there, whose result is unused). Otherwise the +0x24 timer
  * accumulates the frame rate and past 0.6, or once blocked (+0x17a bit 1), pose 0 is requested. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -39,7 +42,7 @@ void Ov259_TailLashTick(int *node)
     seg.nLength += 0x2900;
     n = Ov107_CollectSegmentOverlaps(*(int *)(*state + 0x38c), &seg, hits);
     for (i = 0; i < n; i++) {
-        VEC_Subtract((void *)(hits[i] + 0x74), (void *)(**(int **)(*state + 0x384) + 4), &push);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(**(int **)(*state + 0x384) + 4), &push);
         VEC_Normalize(&push, &push);
         ScaleVec3Fx12(0x200, &push, &push);
         push.y = 0x600;

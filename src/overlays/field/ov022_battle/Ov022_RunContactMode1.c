@@ -17,13 +17,13 @@
  * 1 at the apex with the axis angle and the slot's event kind.
  */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct {
-    int m[3][3];
-} MtxFx33;
-
 /* Ov022ComboSlot */
 struct ComboSlot {
     int nFace;                   /* 0x00 */
@@ -126,9 +126,7 @@ extern short data_0203d210[];            /* sin, cos pairs by angle >> 4 */
 
 extern int Ov022_IsIndexedRecordBit0Set(struct Actor *pActor, int nSide);      /* side record armed */
 extern void Ov022_GetSlotPos(struct Actor *pActor, int nSlot, VecFx32 *pOut);   /* Ov022_GetSlotPos */
-extern void MTX_RotY33_(MtxFx33 *pMtx, int nSin, int nCos);
 
-extern void MTX_MultVec33(VecFx32 *pVec, MtxFx33 *pMtx, VecFx32 *pOut);
 
 extern int Ov022_SearchMatchingRow(struct Actor *pActor, int bFull, int *pMatchMask,
                                u8 *pAmount);                   /* Ov022_SearchMatchingRow */
@@ -136,7 +134,6 @@ extern int Ov022_ComputeStrengthDamage(struct Actor *pActor, int nFace, int nMat
 extern int Slot_EvalPackedParam(int nId, int nRule);
 extern int Ov022_RunCommandHandlers(struct Actor *pActor, struct FanQuery *pFan,
                                struct SweepHit *pCtx);          /* Ov022_RunCommandHandlers */
-extern int FX_Atan2Idx(int x, int z);
        /* VEC_Normalize */
 extern void Ov022_EmitEventBlocks(struct Actor *pActor, int nKind, u32 nAngle,
                                 VecFx32 *pAt);                 /* Ov022_EmitEventBlocks */
@@ -194,8 +191,8 @@ void Ov022_RunContactMode1(struct Actor *pActor, struct ComboSlot *pSlot, short 
     MTX_RotY33_(&mtx, nSinNeg, nCosNeg);
     Ov022_GetSlotPos(pActor, nSlot, &vecOff);
     VEC_Subtract(&vecOff, &vecSpare, &vecOff);
-    MTX_MultVec33(&vecOff, &mtx, &vecOff);
-    VEC_Add(&vecOff, &pActor->vecAim, &fan.vecOrigin);
+    MTX_MultVec33((const VecFx32 *)&vecOff, &mtx, (VecFx32 *)&vecOff);
+    VEC_Add(&vecOff, (const VecFx32 *)&pActor->vecAim, (VecFx32 *)&fan.vecOrigin);
     fan.vecDir.x = nSinNeg;
     fan.vecDir.z = nCosNeg;
     fan.vecDir.y = 0;
@@ -231,9 +228,9 @@ void Ov022_RunContactMode1(struct Actor *pActor, struct ComboSlot *pSlot, short 
     }
     if (nHit != 0) {
         nAxis = FX_Atan2Idx(fan.vecDir.x, fan.vecDir.z);
-        VEC_Subtract(&fan.vecOrigin, &pActor->contact.vec, &vecToApex);
+        VEC_Subtract((const VecFx32 *)&fan.vecOrigin, (const VecFx32 *)&pActor->contact.vec, &vecToApex);
         VEC_Normalize(&vecToApex, &vecToApex);
-        VEC_Add(&vecToApex, &pActor->contact.vec, &vecAt);
+        VEC_Add(&vecToApex, (const VecFx32 *)&pActor->contact.vec, &vecAt);
         nKind = pSlot->nEventKind21;
         if (bFull) {
             nKind++;

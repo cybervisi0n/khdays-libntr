@@ -1,7 +1,10 @@
 /* Initialises an encounter query: sets up its list and resource record, loads its table and runs
  * the query for the selector. */
 
-extern void MI_CpuFill8(void *dst, int value, int size);
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
+
+
 
 extern void Ov002_InitResourceRecord(void *this_, void *vtable);
 extern int Archive_LoadFile(int arg0, int arg1);
@@ -14,5 +17,5 @@ void Ov302_InitObjectWithList(int this_, int *init) {
     Ov002_InitResourceRecord((void *)this_, gOv302UiCmStrWorldIdTextPath);
     *(int *)(this_ + 0xc) = init[2];
     *(int *)(this_ + 0x14) = Archive_LoadFile(init[0], 0xe);
-    Ov302_QueryFieldBySelector(this_, init[2], init[1]);
+    Ov302_QueryFieldBySelector((int)this_, init[2], init[1]);
 }

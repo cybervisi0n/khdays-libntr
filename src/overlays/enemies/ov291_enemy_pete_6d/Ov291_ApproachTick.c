@@ -7,8 +7,13 @@
  * once the +0x20 busy byte clears, animation 3 plays, the part runs action 2, the phase resets
  * and the tick hands off to cd2d0. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 extern void Ov107_BuildAndSendUpdate(int actor, int id, int mode, void *anchor);
 extern int Ov107_ActionResource_GetOffsetAndScale(int resource, VecFx32 *out);
@@ -17,7 +22,6 @@ extern int Ov107_ActionResource_GetOffsetAndScale(int resource, VecFx32 *out);
 extern void Ov107_PostTagUpdate(int actor, int anim, int flag);
 extern void Ov107_StartAnim(void *part, int a, int b);
 extern void Ov291_AiSpinTick(void);
-extern fx16 FX_Atan2(int x, int z);
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void SetIndexedSlot(int node, int slot, void *cb);
@@ -51,8 +55,8 @@ void Ov291_ApproachTick(int node)
         }
     }
     at = *(VecFx32 *)(*(int *)(*state + 0x3a0) + (state[9] << 4) + 0x10);
-    VEC_Subtract(&at, (VecFx32 *)state[3], &d);
-    dist = VEC_Normalize(&d, &d);
+    VEC_Subtract(&at, (const VecFx32 *)state[3], &d);
+    dist = VEC_NormalizeRet(&d, &d);
     limit = speed;
     if (dist < limit) {
         limit = dist >> 1;

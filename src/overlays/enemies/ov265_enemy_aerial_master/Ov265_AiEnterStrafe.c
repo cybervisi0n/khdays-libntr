@@ -23,6 +23,9 @@
  * FX_Mul is inlined by the ROM (no FX_ reloc), hence the static inline; -inline on,noauto only
  * inlines what is marked. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern void Ov265_AcquireTarget(int self);
@@ -37,7 +40,7 @@ extern void Ov265_UpdateAimPoint(void);
 extern VecFx32 data_ov265_020d3698;
 extern VecFx32 data_02042258;
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -89,7 +92,7 @@ void Ov265_AiEnterStrafe(int self) {
         VEC_DotProduct((const VecFx32 *)((char *)ctx + 0x3c), &out);
 
         *(signed char *)((char *)ctx + 0x4f) =
-            FX_Mul(ctx[0xf], out.z) - FX_Mul(ctx[0x11], out.x) < 0 ? 1 : -1;
+            Local_FX_Mul(ctx[0xf], out.z) - Local_FX_Mul(ctx[0x11], out.x) < 0 ? 1 : -1;
         ctx[7] -= *(signed char *)((char *)ctx + 0x4f) * 0x1922;
     }
 

@@ -7,6 +7,11 @@
  * is within the actor's +0x2d8 range or beyond 2.0, the +0x384 item's +0xa8 byte is cleared and
  * handler 020cd458 takes over. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -14,7 +19,6 @@ extern int Ov107_FindNearestObject(int actor, int *distOut);
 extern void SetIndexedSlot(int node, int slot, void *cb);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void Ov250_BeginLunge(void);
 extern const VecFx32 data_02042258;
@@ -37,7 +41,7 @@ void Ov250_ApproachTick(int node)
     obj = *state;
     dist = FX_Sqrt(dist) - (*(int *)(target + 0x80) + *(int *)(obj + 0x80));
     state[8] = *(int *)(*(int *)node + 0x2c) * 30 / 20;
-    VEC_Subtract((VecFx32 *)(state[4] + 0x74), (VecFx32 *)state[2], &d);
+    VEC_Subtract((const VecFx32 *)(state[4] + 0x74), (const VecFx32 *)state[2], &d);
     state[6] = FX_Atan2(d.x, d.z);
     Vec3TransformViaTempMtx((VecFx32 *)(state + 0x15), (void *)(*state + 0xa0), &data_02042258);
     ScaleVec3Fx12(0x300, (VecFx32 *)(state + 0x15), (VecFx32 *)(state + 0x15));

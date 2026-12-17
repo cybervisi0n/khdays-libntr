@@ -36,16 +36,13 @@
  * block, mwcc hoists the load above the strb and parks it in lr.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 struct hw60 { unsigned short lo : 8; unsigned short hi : 8; };
-
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z) {
-    vec->x = x;
-    vec->y = y;
-    vec->z = z;
-}
 
 extern int SetIndexedSlot(void *obj, int slot, int arg);
 

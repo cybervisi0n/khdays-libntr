@@ -1,13 +1,15 @@
 /* Heads for the target (direct or rotated preset velocity); queues action 2 once within 0x2000. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/ai_task.h"
 
 
-extern short FX_Atan2();
 
 extern int ScaleVec3Fx12();
-extern int MTX_RotY33_();
-extern int MTX_MultVec33();
 extern int SetIndexedSlot();
 extern short data_0203d210[];
 
@@ -45,15 +47,16 @@ void Ov227_AiApproachTick(struct top *a)
 {
     struct mid *r4 = a->pState;
     int s24[3];
-    int s0[9];
+    MtxFx33 s0;
     int diff;
 
     struct sub *sub0;
 
-    VEC_Subtract((char *)r4->f0 + 0x190, r4->f8, s24);
+    VEC_Subtract((const VecFx32 *)((char *)r4->f0 + 0x190), (const VecFx32 *)r4->f8, (VecFx32 *)s24);
     r4->f58 = FX_Atan2(s24[0], s24[2]);
     sub0 = r4->f0;
-    diff = VEC_Normalize(s24, s24) - sub0->f80;
+    diff = VEC_Mag((const VecFx32 *)s24) - sub0->f80;
+    VEC_Normalize((const VecFx32 *)s24,(VecFx32 *)s24);
 
     if (r4->f78 != 0) {
         ScaleVec3Fx12(0x100, s24, r4->f14);
@@ -61,8 +64,8 @@ void Ov227_AiApproachTick(struct top *a)
         long long p = (long long)r4->f58 * 0x28be60db9391LL + 0x80000000000LL;
         int h = (int)(p >> 32);
         int idx = (int)((unsigned)h << 4 >> 16) >> 4;
-        MTX_RotY33_(s0, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
-        MTX_MultVec33(r4->f0->f3fc + 0x2c, s0, r4->f14);
+        MTX_RotY33_(&s0, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
+        MTX_MultVec33((const VecFx32 *)(r4->f0->f3fc + 0x2c), &s0, (VecFx32 *)r4->f14);
     }
 
     if (diff < 0x2000) {

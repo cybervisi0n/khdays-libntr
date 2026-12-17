@@ -15,12 +15,15 @@
  * /5 of ov142 which ties). `tmp` before `aim` for the frame; the counter's <= 0 arm first.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/engine.h"
 
 extern int Ov107_FindNearestObject(int obj, int out);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
-extern fx16 FX_Atan2(int x, int z);
 extern int Ov107_ActionResource_GetOffsetAndScale(int a, void *out);
 extern void ScaleVec3Fx12(int s, void *v, void *d);
 
@@ -36,7 +39,7 @@ void Ov270_TickSpinRetreatB(int *self) {
     target = Ov107_FindNearestObject(*state, 0);
     state[2] = target;
     if (target != 0) {
-        VEC_Subtract((void *)(target + 0x190), (void *)(*state + 0xb0), aim);
+        VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)(*state + 0xb0), (VecFx32 *)aim);
         state[4] = FX_Atan2(aim[0], aim[2]);
     }
     scale = Ov107_ActionResource_GetOffsetAndScale(*(int *)(*state + 0x3d0), tmp);

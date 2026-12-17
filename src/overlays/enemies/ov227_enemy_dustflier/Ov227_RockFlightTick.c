@@ -7,6 +7,10 @@
  * hands over to 020d4a94. On landing (+0x17a bit 1) or after 5.0 the rock breaks the same way as a
  * touch (landing also fires reaction 0x14d). */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -38,7 +42,7 @@ void Ov227_RockFlightTick(int *node)
     int rem;
     int owner;
 
-    if (VEC_Mag((VecFx32 *)(state + 3)) < 0x1800) {
+    if (VEC_Mag((const VecFx32 *)(state + 3)) < 0x1800) {
         for (rem = *(int *)(node[0] + 0x2c); rem > 0; rem -= 0x88) {
             ScaleVec3Fx12(FX_MUL(FX_Div(rem <= 0x88 ? rem : 0x88, 0x88), 0xcd) + 0x1000,
                           (VecFx32 *)(state + 3), (VecFx32 *)(state + 3));
@@ -55,7 +59,7 @@ void Ov227_RockFlightTick(int *node)
     hit = Collision_CastRay(*(void **)(world + 0x7c), (VecFx32 *)state[1], &step);
     if (hit != 0) {
         ScaleVec3Fixed27(hit->nAlong, &step, &step);
-        VEC_Add(&step, (VecFx32 *)state[1], (VecFx32 *)(state + 6));
+        VEC_Add(&step, (const VecFx32 *)state[1], (VecFx32 *)(state + 6));
         func_ov107_020c0b90(*state, 1, *(VecFx32 *)(state + 6), 0);
         func_ov107_020c0b90(*state, 0, *(VecFx32 *)(state + 6), 1);
         zero = data_02041dc8;

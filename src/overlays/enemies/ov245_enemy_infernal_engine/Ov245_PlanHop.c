@@ -3,8 +3,12 @@
  * landing height stays above the target's +4 height, aims the +0x18 direction at the target (normalised, its length kept at +0x30 as a
  * 64-bit value) and divides that length by the number of hops (64-bit divide). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 
 
@@ -22,7 +26,7 @@ void Ov245_PlanHop(int *state, VecFx32 *target, int step) {
         goal.y += step;
         hops++;
     }
-    VEC_Subtract(target, (VecFx32 *)state[2], (VecFx32 *)(state + 6));
-    *(s64 *)(state + 0xc) = VEC_Normalize((VecFx32 *)(state + 6), (VecFx32 *)(state + 6));
+    VEC_Subtract(target, (const VecFx32 *)state[2], (VecFx32 *)(state + 6));
+    *(s64 *)(state + 0xc) = VEC_NormalizeRet((const VecFx32 *)(state + 6), (VecFx32 *)(state + 6));
     *(s64 *)(state + 0xc) = func_020201b8(*(s64 *)(state + 0xc) << 20, hops);
 }

@@ -10,6 +10,10 @@
  *
  * Same shape as ov122_020d12f4: Fx32-wrapped coordinates, `long` counters, two point cursors. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/ai_task.h"
@@ -67,7 +71,6 @@ extern struct Ov293AreaMsg data_ov293_020d3608;
 extern void Ov293_DecayCopyPosFireOnHitFlag(void);
 extern int Ov107_FindNearestObject(struct Ov293Actor *actor, int mode);
 
-extern fx16 FX_Atan2(int x, int z);
 extern int Ov107_ActionResource_GetOffsetAndScale(void *resource, VecFx32 *out);
 extern void ScaleVec3Fx12(int scale, void *src, void *dst);
 
@@ -100,14 +103,14 @@ void Ov293_SwingTick(struct Ov293ActionNode *node)
     state->nTurnStep14 = ((struct SceneFrameClock *)node->pList)->nDelta2c * 30 / 10;
     state->pTarget04 = Ov107_FindNearestObject(state->pOwner, 0);
     if (state->pTarget04 != 0) {
-        VEC_Subtract((char *)state->pTarget04 + 0x190, (char *)state->pOwner + 0xb0, &vToTarget);
+        VEC_Subtract((const VecFx32 *)((char *)state->pTarget04 + 0x190), (const VecFx32 *)((char *)state->pOwner + 0xb0), &vToTarget);
         state->nHeading10 = FX_Atan2(vToTarget.x, vToTarget.z);
     }
     scale = Ov107_ActionResource_GetOffsetAndScale(state->pOwner->pActionResource39c, &vLocalOffset);
     Vec3TransformViaTempMtx(&state->vVelocity, &state->pOwner->xfm, &vLocalOffset);
     ScaleVec3Fx12(scale, &state->vVelocity, &state->vVelocity);
-    VEC_Add(&state->pOwner->aBones394[0]->vPos14, &state->vVelocity, &aPoints[0]);
-    VEC_Add(&state->pOwner->aBones394[1]->vPos14, &state->vVelocity, &aPoints[1]);
+    VEC_Add((const VecFx32 *)&state->pOwner->aBones394[0]->vPos14, (const VecFx32 *)&state->vVelocity, (VecFx32 *)&aPoints[0]);
+    VEC_Add((const VecFx32 *)&state->pOwner->aBones394[1]->vPos14, (const VecFx32 *)&state->vVelocity, (VecFx32 *)&aPoints[1]);
     state->nElapsed40 += ((struct SceneFrameClock *)node->pList)->nDelta2c;
     if (state->nElapsed40 <= 0xc44) {
         pSweepPoint = aPoints;

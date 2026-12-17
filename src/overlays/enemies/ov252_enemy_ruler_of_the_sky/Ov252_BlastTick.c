@@ -5,6 +5,9 @@
  * +0x54 angle) grows from 4.5 to 14.5 and strikes (020ce0a8, kind 3). Once the +4 item's +0xad
  * byte clears poses 0x33 / 0x37 loop and the next move is 0xb (+0xac set, +0xa0 cleared) or 0xd. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -44,7 +47,7 @@ void Ov252_BlastTick(int *node)
         VecFx32 fwd = data_ov252_020d438c;
 
         fwd = Ov252_TurnVecY(state[0x15], &fwd);
-        VEC_Add((VecFx32 *)(*state + 0xb0), &fwd, &blast.pos);
+        VEC_Add((const VecFx32 *)(*state + 0xb0), &fwd, (VecFx32 *)&blast.pos);
         blast.radius = 0x4800;
         blast.radius = (state[0x19] - 0x990) * 0xa000 / 0x1c28 + 0x4800;
         Ov252_ReboundHitTest(state, 3, &blast, 0, 0);

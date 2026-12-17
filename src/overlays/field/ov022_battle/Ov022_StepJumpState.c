@@ -32,6 +32,9 @@
  * an aim, the pre-draw hook with 1 and state 0.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ActorNode */
 
 #include "nitro/types.h"
@@ -283,7 +286,7 @@ int Ov022_StepJumpState(struct Actor *pActor)
     pActor->pNode->nStep = NODE_STEP_MOVE;
     vecFlat = pActor->vecMotion;
     vecFlat.y = 0;
-    VEC_Add(&pActor->vecStep, &vecFlat, &pActor->vecStep);
+    VEC_Add((const VecFx32 *)&pActor->vecStep, &vecFlat, (VecFx32 *)&pActor->vecStep);
     pActor->bStateOver = (u8)pActor->pfnPostDraw(pActor);
     switch (pAim->nAimMode) {
     case 0:

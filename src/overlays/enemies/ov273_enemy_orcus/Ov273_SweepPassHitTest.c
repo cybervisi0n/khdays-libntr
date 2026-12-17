@@ -5,8 +5,12 @@
  * data_ov273_020d6b6c carries its +0x74 point to the actor's +0x24 hook, its bit is set and the
  * rider's reaction 0x162 mode 7 fires at the +4 point. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { int value; } Fx32;
 typedef struct { u16 id; u8 kind; u8 cmd; u8 flag; u8 pos[9]; } Cmd14;
@@ -61,12 +65,12 @@ void Ov273_SweepPassHitTest(int *state)
         point.x = FX_MulHigh64(dist, seg.dir.x);
         point.y = FX_MulHigh64(dist, seg.dir.y);
         point.z = FX_MulHigh64(dist, seg.dir.z);
-        VEC_Add(&seg.p0, &point, &point);
-        VEC_Subtract((void *)(obj + 0x74), &point, &push);
+        VEC_Add((const VecFx32 *)&seg.p0, &point, &point);
+        VEC_Subtract((const VecFx32 *)(obj + 0x74), &point, &push);
         if (push.y < 0) {
             push.y = 0;
         }
-        VEC_Normalize(&push, &push);
+        VEC_NormalizeRet(&push, &push);
         ScaleVec3Fx12(0x600, &push, &push);
         if (Ov107_InvokeHitCallback(hits[i], *state, *(int *)(*state + 0x384), 2, &push, 0) == 0) {
             continue;

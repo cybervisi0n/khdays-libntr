@@ -7,8 +7,12 @@
  * chain (+0x41c, from the +0x44c joint for the first) and takes its joint's transform; the +0x45c
  * transform copies the actor's, the +0x470 clock advances by 2.5 and the base update runs. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { int w[11]; } SrtTransform;
 typedef struct { int w[8]; } Pose32;
@@ -53,8 +57,9 @@ void Ov237_Update(char *self)
     {
         int part = *(int *)(self + 0x3f0);
 
-        VEC_Subtract((VecFx32 *)(*(int *)(self + 0x44c) + 0x14), (VecFx32 *)(*(int *)(self + 0x448) + 0x14), &d);
-        *(int *)(part + 0x70) = VEC_Normalize(&d, (VecFx32 *)(part + 0x64));
+        VEC_Subtract((const VecFx32 *)(*(int *)(self + 0x44c) + 0x14), (const VecFx32 *)(*(int *)(self + 0x448) + 0x14), &d);
+        *(int *)(part + 0x70) = VEC_Mag(&d);
+        VEC_Normalize(&d, (VecFx32 *)(part + 0x64));
         ((struct Pose58 *)**(int **)(self + 0x48c))->pose = ((struct Pose58 *)part)->pose;
     }
     ((struct Xf10 *)(*(int *)(self + 0x3f0)))->srt = *(SrtTransform *)(self + 0xa0);
@@ -73,13 +78,13 @@ void Ov237_Update(char *self)
         for (m = 0; m < 5; m++) {
             part = ((struct Ov237Body *)self)->arms[k][m];
             if (m == 0) {
-                VEC_Subtract((VecFx32 *)(*(int *)(self + 0x44c) + 0x14),
-                             (VecFx32 *)(((struct Ov237Body *)self)->joints[k][m] + 0x14), &e);
+                VEC_Subtract((const VecFx32 *)(*(int *)(self + 0x44c) + 0x14),
+                             (const VecFx32 *)(((struct Ov237Body *)self)->joints[k][m] + 0x14), &e);
             } else {
-                VEC_Subtract((VecFx32 *)(((struct Ov237Body *)self)->joints[k][m - 1] + 0x14),
-                             (VecFx32 *)(((struct Ov237Body *)self)->joints[k][m] + 0x14), &e);
+                VEC_Subtract((const VecFx32 *)(((struct Ov237Body *)self)->joints[k][m - 1] + 0x14),
+                             (const VecFx32 *)(((struct Ov237Body *)self)->joints[k][m] + 0x14), &e);
             }
-            VEC_Normalize(&e, &e);
+            VEC_NormalizeRet(&e, &e);
             *(VecFx32 *)(part + 0x64) = e;
             *(int *)(part + 0x70) = 0x1000;
             ((struct Xf10 *)(((struct Ov237Body *)self)->arms[k][m]))->srt =

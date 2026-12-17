@@ -7,8 +7,12 @@
  * With the bit clear the layers fade (mode 4), the spawner plays effect 6 at the gem and the node moves
  * on to 020d4204. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { VecFx32 center; VecFx32 axisX; VecFx32 axisY; VecFx32 axisZ; int nExtentX; int nExtentY; int nExtentZ; } Box;
 struct BombPair { int obj; int active; };
@@ -63,7 +67,7 @@ void Ov252_GemTick(int *node)
         box.nExtentZ = 0x1800;
         n = Ov107_CollectCapsuleOverlaps(state[1], &box, hits);
         for (i = 0; i < n; i++) {
-            VEC_Subtract((VecFx32 *)(hits[i] + 0x190), (VecFx32 *)(state + 2), &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x190), (const VecFx32 *)(state + 2), &push);
             push.y = 0;
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x800, &push, &push);
@@ -78,16 +82,16 @@ void Ov252_GemTick(int *node)
         if (((struct Ov252Spawner *)state[1])->pair[j].active != 0) {
             other = *(VecFx32 *)(((struct Ov252Spawner *)state[1])->pair[j].obj + 0x14);
             other.y = state[3];
-            VEC_Subtract(&other, (VecFx32 *)(state + 2), &diff);
-            if (VEC_Normalize(&diff, &diff) < 0x1800) {
+            VEC_Subtract(&other, (const VecFx32 *)(state + 2), &diff);
+            if (VEC_NormalizeRet(&diff, &diff) < 0x1800) {
                 *(u16 *)(state[1] + 0x57e) ^= 1 << *((signed char *)state + 0x24);
             }
         }
     }
     me = *(VecFx32 *)(state + 2);
     me.y = *(int *)(state[1] + 0xb4);
-    VEC_Subtract((VecFx32 *)(state[1] + 0xb0), &me, &d);
-    dist = VEC_Normalize(&d, &d);
+    VEC_Subtract((const VecFx32 *)(state[1] + 0xb0), &me, &d);
+    dist = VEC_NormalizeRet(&d, &d);
     if (state[8] >= 0x10000 || dist < 0xa000) {
         *(u16 *)(state[1] + 0x57e) ^= 1 << *((signed char *)state + 0x24);
     }

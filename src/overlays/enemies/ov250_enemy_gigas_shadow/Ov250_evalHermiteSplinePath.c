@@ -2,6 +2,10 @@
  * target, capping the per-frame step at 0x800 and facing the target; at the end of the curve posts
  * pose 7 and installs the rise step. Without a target it queues action 2 instead. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 
 struct hw60 { unsigned short lo:8, hi:8; };
@@ -12,7 +16,6 @@ extern void ScaleVec3Fx12(int scale, void *src, void *dst);
 
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void Ov250_AiRiseTick(void);
 extern short data_0203d210[];
 
@@ -34,7 +37,7 @@ void Ov250_evalHermiteSplinePath(int *param_1) {
         local_28[1] = state[0x11];
         local_28[0] = data_0203d210[angle * 2] << 1;
         local_28[2] = data_0203d210[angle * 2 + 1] << 1;
-        VEC_Add(local_28, (void *)(state[4] + 400), local_28);
+        VEC_Add((const VecFx32 *)local_28, (const VecFx32 *)(state[4] + 400), (VecFx32 *)local_28);
         t = state[7] + *(int *)(*param_1 + 0x2c);
         t2 = (int)(((long long)t * t + 0x800) >> 12);
         t3 = (int)(((long long)t2 * t + 0x800) >> 12);
@@ -46,19 +49,19 @@ void Ov250_evalHermiteSplinePath(int *param_1) {
             h01 += t2x3;
             ScaleVec3Fx12(h01, local_28, l40);
         }
-        VEC_Add(s34, l40, s34);
+        VEC_Add((const VecFx32 *)s34, (const VecFx32 *)l40, (VecFx32 *)s34);
         ScaleVec3Fx12(t + (t3 - 2 * t2), state + 10, l40);
-        VEC_Add(s34, l40, s34);
+        VEC_Add((const VecFx32 *)s34, (const VecFx32 *)l40, (VecFx32 *)s34);
         ScaleVec3Fx12(t3 - t2, state + 0xd, l40);
-        VEC_Add(s34, l40, s34);
-        VEC_Subtract(s34, (void *)state[1], state + 0x15);
+        VEC_Add((const VecFx32 *)s34, (const VecFx32 *)l40, (VecFx32 *)s34);
+        VEC_Subtract((const VecFx32 *)s34, (const VecFx32 *)state[1], (VecFx32 *)(state + 0x15));
         state[0x16] = 0;
-        mag = VEC_Mag(state + 0x15);
+        mag = VEC_Mag((const VecFx32 *)(state + 0x15));
         if (mag > 0x800) {
-            VEC_Normalize(state + 0x15, state + 0x15);
+            VEC_Normalize((const VecFx32 *)(state + 0x15), (VecFx32 *)(state + 0x15));
             ScaleVec3Fx12(0x800, state + 0x15, state + 0x15);
         }
-        VEC_Subtract((void *)(state[4] + 400), (void *)state[1], l40);
+        VEC_Subtract((const VecFx32 *)(state[4] + 400), (const VecFx32 *)state[1], (VecFx32 *)l40);
         state[6] = FX_Atan2(l40[0], l40[2]);
         if (state[7] >= 0x1000) {
             Ov107_PostTagUpdate((Actor *)(*state), 7, 0);

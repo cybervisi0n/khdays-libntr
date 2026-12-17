@@ -16,6 +16,10 @@
  * moved less than 0x1000, it ends into state 0.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ActorNode */
 
 #include "nitro/types.h"
@@ -94,7 +98,6 @@ extern int Ov022_GetGlobal34(void);                                           /*
 extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);                      /* Ov022_GetTargetPos */
 
 
-extern int FX_Atan2Idx(int y, int x);
 extern int Ov022_ClampAngleTowardTarget(struct Actor *pActor, u32 nAngle);               /* Ov022_ClampAngleTowardTarget */
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc, VecFx32 *pDst);          /* ScaleVec3Fx12 */
 
@@ -171,7 +174,7 @@ int Ov022_StepRushState(struct Actor *pActor)
                 }
                 vecFlat = vecMove;
                 vecFlat.y = 0;
-                VEC_Add(&pActor->vecStep, &vecFlat, &pActor->vecStep);
+                VEC_Add((const VecFx32 *)&pActor->vecStep, &vecFlat, (VecFx32 *)&pActor->vecStep);
                 pActor->pfnPostDraw(pActor);
                 if ((pActor->nInputMask & INPUT_BIT2) == 0) {
                     pActor->vecMotion = vecMove;

@@ -9,13 +9,12 @@
  * and flag bit 22 raised, and its answer is the result.
  */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct {
-    int m[3][3];
-} MtxFx33;
-
 /* Ov022ComboSlot */
 struct ComboSlot {
     u8 pad00[4];
@@ -77,9 +76,7 @@ struct Actor {
 extern short data_0203d210[];            /* sin, cos pairs by angle >> 4 */
 
 extern void Ov022_GetSlotPos(struct Actor *pActor, int nSlot, VecFx32 *pOut);   /* Ov022_GetSlotPos */
-extern void MTX_RotY33_(MtxFx33 *pMtx, int nSin, int nCos);
 
-extern void MTX_MultVec33(VecFx32 *pVec, MtxFx33 *pMtx, VecFx32 *pOut);
 
 
 int Ov022_RunContactMode2(struct Actor *pActor, struct ComboSlot *pSlot, int bFull)
@@ -126,13 +123,13 @@ int Ov022_RunContactMode2(struct Actor *pActor, struct ComboSlot *pSlot, int bFu
         MTX_RotY33_(&mtx, -data_0203d210[nTrig], -data_0203d210[nTrig + 1]);
         Ov022_GetSlotPos(pActor, nSlot, &vecOff);
         VEC_Subtract(&vecOff, &vecSpare, &vecOff);
-        MTX_MultVec33(&vecOff, &mtx, &vecOff);
+        MTX_MultVec33((const VecFx32 *)&vecOff, &mtx, (VecFx32 *)&vecOff);
     } else {
         vecOff.z = 0;
         vecOff.y = 0;
         vecOff.x = 0;
     }
-    VEC_Add(&vecOff, &pActor->vecAim, &vecPos);
+    VEC_Add(&vecOff, (const VecFx32 *)&pActor->vecAim, &vecPos);
     pSlot->f.bits.bFired = 1;
     nRet = pActor->pfnContact(pActor, &vecPos, pSlot, bFull);
     pActor->nFlags |= FLAG_BIT22;

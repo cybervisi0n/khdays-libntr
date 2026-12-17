@@ -10,16 +10,11 @@
  * matches. One of a 5-member family (ov215/216/217/264, byte-identical).
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
-
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z) {
-    vec->x = x;
-    vec->y = y;
-    vec->z = z;
-}
-
-
-extern fx16 FX_Atan2(int x, int z);
 
 extern void ScaleVec3Fx12(int s, void *v, void *d);
 extern void SetIndexedSlot(int self, int idx, int cb);
@@ -32,10 +27,11 @@ void Ov220_AimAndFaceTick(int self) {
     int idx;
     int owner;
 
-    VEC_Subtract((void *)(*state + 0x190), (void *)state[2], &aim);
+    VEC_Subtract((const VecFx32 *)(*state + 0x190), (const VecFx32 *)state[2], &aim);
     state[4] = FX_Atan2(aim.x, aim.z);
     owner = *state;
-    dist = VEC_Normalize(&aim, &aim);
+    dist = VEC_Mag(&aim);
+    VEC_Normalize(&aim,&aim);
     idx = (int)(((unsigned)(((long long)(int)(unsigned)state[3] * 0x28be60db9391LL +
                  0x80000000000LL) >> 0x20) << 4) >> 0x10) >> 4;
     dist = dist - *(int *)(owner + 0x80);

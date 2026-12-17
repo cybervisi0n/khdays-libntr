@@ -7,16 +7,16 @@
  * Once the +4 rig is idle, a pending +0x2d hand-over runs 020d2020, otherwise the clock resets,
  * +0x31 becomes 2 and message 7 / phase 7 follow. */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/fx/fx.h"
 
-typedef struct { int m[9]; } Mtx33;
 typedef struct { VecFx32 pos; int nRadius; } Sphere;
 struct b2 { unsigned char b0 : 1, b1 : 1; };
 
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern void Ov238_TimedCue(int *node, int ticks, int cue, int variant);
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(VecFx32 *v, Mtx33 *m, VecFx32 *d);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern int Ov238_AttackHitTest(int *node, Sphere *sphere, int a, VecFx32 *push, int b, int c, int d);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
@@ -36,7 +36,7 @@ void Ov238_SpinTick(int *node)
     Sphere sphere;
     VecFx32 push;
     VecFx32 offset = data_ov238_020d36d8;
-    Mtx33 mtx;
+    MtxFx33 mtx;
     unsigned int idx;
 
     state[8] += *(int *)(node[0] + 0x2c);
@@ -48,7 +48,7 @@ void Ov238_SpinTick(int *node)
     Ov238_TimedCue(node, 0xf, 1, 4);
     idx = ANG2IDX(state[6]);
     MTX_RotY33_(&mtx, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
-    MTX_MultVec33(&offset, &mtx, &offset);
+    MTX_MultVec33((const VecFx32 *)&offset, &mtx, (VecFx32 *)&offset);
     push.x = data_0203d210[ANG2IDX(state[6]) * 2];
     push.y = 0;
     push.z = data_0203d210[ANG2IDX(state[6]) * 2 + 1];

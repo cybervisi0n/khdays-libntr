@@ -49,7 +49,7 @@ void Ov255_WindUpTick(int *node)
         return;
     }
     dist = Ov255_SteerToTarget(state, state[0x17], &dir, &speed);
-    ScaleVec3Fx12(speed, &dir, (VecFx32 *)(state + 4));
+    ScaleVec3Fx12((int)speed, &dir, (VecFx32 *)(state + 4));
     if (dist > 0x4000 && state[0x15] > 0) {
         return;
     }

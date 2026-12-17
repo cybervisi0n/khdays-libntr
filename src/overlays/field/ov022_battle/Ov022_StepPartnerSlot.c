@@ -47,10 +47,14 @@
  * decision and the slot state toggle.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* PlayerSlotDesc */
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 struct SlotDesc {
     u8 pad00[0x18];
@@ -286,13 +290,6 @@ extern int GameState_GetField(int nFlag, int nWhich);                           
 extern int Ov002_GetStateWord(void);                                           /* Ov002_Getter */
 extern struct KeyEntry *Table_FindKey(int nId, int nKey);                        /* Table_FindKey */
 
-static inline void VEC_Set(VecFx32 *pVec, int x, int y, int z)
-{
-    pVec->x = x;
-    pVec->y = y;
-    pVec->z = z;
-}
-
 static inline int FxMul(int nValue, int nScale)
 {
     return (int)(((s64)nValue * nScale + 0x800) >> 12);
@@ -361,7 +358,7 @@ void Ov022_StepPartnerSlot(struct Actor *pActor, struct Actor *pLeader, u32 nFla
     pSlot->nRest = CLAMP(pSlot->nRest - FRAME_STEP(), 0, pSlot->pDesc->nRestTime);
     pSlot->nWait = CLAMP(pSlot->nWait - FRAME_STEP(), 0, WAIT_MAX);
     if ((pLeader->nInputMask & INPUT_BIT7) != 0 && (pActor->nInputMask & INPUT_BIT2) != 0) {
-        VEC_Subtract(pPoint, &pActor->vecAim, &vecDelta);
+        VEC_Subtract(pPoint, (const VecFx32 *)&pActor->vecAim, &vecDelta);
         nDy = vecDelta.y;
         vecDelta.y = 0;
         if (VEC_Mag(&vecDelta) < NEAR_FLAT && nDy < NEAR_UP) {
@@ -370,7 +367,7 @@ void Ov022_StepPartnerSlot(struct Actor *pActor, struct Actor *pLeader, u32 nFla
     }
     switch (pSlot->nState) {
     case 9:
-        nDist = VEC_Distance(pPoint, &pActor->vecAim);
+        nDist = VEC_Distance(pPoint, (const VecFx32 *)&pActor->vecAim);
         vecTarget = *pPoint;
         pActor->nFlags |= FLAG_BIT61;
         if (Ov022_FindApproachDir(pActor, pLeader, &vecTarget) != 0) {
@@ -391,18 +388,18 @@ void Ov022_StepPartnerSlot(struct Actor *pActor, struct Actor *pLeader, u32 nFla
         bNoClimb = 1;
         if ((u32)GetFrameRateMode() < data_ov022_020b2eb4) {
             data_ov022_020b2eb4 = 0;
-            VEC_Subtract(pPoint, &pActor->vecAim, &vecToLeader);
+            VEC_Subtract(pPoint, (const VecFx32 *)&pActor->vecAim, &vecToLeader);
             VEC_Normalize(&vecToLeader, &vecDir);
             VEC_CrossProduct(&vecDir, &vecUp, &vecSide);
             if (pActor->nId >= 2) {
                 VEC_Set(&vecSide, -vecSide.x, -vecSide.y, -vecSide.z);
             }
-            VEC_Normalize(&vecSide, &vecSide);
+            VEC_NormalizeRet(&vecSide, &vecSide);
             VEC_MultAdd(OFFSET_SIDE, &vecSide, &vecToLeader, &vecSide);
             pSlot->vecOffset = vecSide;
         }
         vecSide = pSlot->vecOffset;
-        VEC_Add(&pActor->vecAim, &vecSide, &vecSide);
+        VEC_Add((const VecFx32 *)&pActor->vecAim, &vecSide, &vecSide);
         if ((pLeader->nInputMask & INPUT_BIT2) != 0) {
             bNoClimb = 0;
         }
@@ -449,7 +446,7 @@ void Ov022_StepPartnerSlot(struct Actor *pActor, struct Actor *pLeader, u32 nFla
             pAim = &pActor->vecAim;
             if (pActor->pRefItem != 0) {
                 nInv = func_ov022_020afd78(pActor);
-                nDist = VEC_Distance(&pActor->pRefItem->pPlace->vecPos, pAim);
+                nDist = VEC_Distance((const VecFx32 *)&pActor->pRefItem->pPlace->vecPos, pAim);
                 nDy = pActor->pRefItem->pPlace->vecPos.y - pAim->y;
                 if (nDy < 0) {
                     nDy = -nDy;
@@ -630,7 +627,7 @@ void Ov022_StepPartnerSlot(struct Actor *pActor, struct Actor *pLeader, u32 nFla
     case 6:
     case 7:
     case 8:
-        if (pSlot->pDesc != 0 && pSlot->pDesc->nReachOuter < VEC_Distance(pPoint, &pActor->vecAim)
+        if (pSlot->pDesc != 0 && pSlot->pDesc->nReachOuter < VEC_Distance(pPoint, (const VecFx32 *)&pActor->vecAim)
             && (pLeader->nFlags & FLAG_BIT26) == 0) {
             Ov022_RequestGuardBreak(pActor);
         }

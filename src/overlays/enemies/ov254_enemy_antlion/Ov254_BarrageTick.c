@@ -9,6 +9,9 @@
  * (020d189c). Once the +4 item's +0xad byte clears the third run plays pose 0x1c / partner motion
  * 0xb and moves on to 020cfb24; earlier runs replay pose 0x1b. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -74,14 +77,14 @@ void Ov254_BarrageTick(int *node)
             sphere.pos.x = data_0203d210[idx * 2];
             sphere.pos.z = data_0203d210[idx * 2 + 1];
             ScaleVec3Fx12(sphere.radius, &sphere.pos, &sphere.pos);
-            VEC_Add(&sphere.pos, (VecFx32 *)(*(int *)(*state + 0x414) + 0x14), &sphere.pos);
+            VEC_Add((const VecFx32 *)&sphere.pos, (const VecFx32 *)(*(int *)(*state + 0x414) + 0x14), (VecFx32 *)&sphere.pos);
             n = Ov107_CollectSphereOverlaps(*state, &sphere, hits);
             i = 0;
             if (n > 0) {
                 do {
-                    VEC_Subtract((VecFx32 *)(hits[i] + 0x74), (VecFx32 *)(*state + 0x74), &packet.vNormal);
+                    VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), (VecFx32 *)&packet.vNormal);
                     packet.vNormal.y = 0;
-                    VEC_Normalize(&packet.vNormal, &packet.vNormal);
+                    VEC_Normalize((const VecFx32 *)&packet.vNormal, (VecFx32 *)&packet.vNormal);
                     ScaleVec3Fx12(0x1400, &packet.vNormal, &packet.vNormal);
                     (*(void (**)(unsigned short, struct HitPacket40 *))(hits[i] + 0x1c4))(*(unsigned short *)(hits[i] + 2), &packet);
                 } while (++i < n);
@@ -107,7 +110,7 @@ void Ov254_BarrageTick(int *node)
                     j = RandNextScaled(0x2001) - 0x1000;
                     v.z += j;
                 }
-                VEC_Add(&v, (VecFx32 *)state[2], &v);
+                VEC_Add(&v, (const VecFx32 *)state[2], &v);
                 if (Ov254_ProbeGround(state, v, &v.y) == 3) {
                     Ov254_InvokeHookAndRearm2(((struct Items46c *)*state)->item[i], &v);
                 }

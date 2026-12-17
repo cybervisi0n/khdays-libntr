@@ -6,8 +6,13 @@
  * packed into the overlay's 14-byte template for the owner's +0x24 message hook and effect 0x53
  * plays there. */
 
+#include "nitro/fx/fx_vec.h"
+#include "nnsys/g3d/util.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { u8 hi, mid, lo; } Fx24;   /* sign + 23-bit magnitude, big-endian */
 typedef struct { int value; } Fx32;
@@ -93,33 +98,33 @@ void Ov277_ArmSwingSweepA(char *self, struct SwingEvent *ev)
     if (ev->nFrame < 0x3553 || ev->nFrame > 0x7d00) {
         return;
     }
-    if (NNS_G3dGetResultMtx((void *)(*(int *)(self + 0x88) + 0x20), &mtx, 0, ev->nKey) == 0) {
+    if (NNS_G3dGetResultMtx((const NNSG3dRenderObj *)((void *)(*(int *)(self + 0x88) + 0x20)), (MtxFx43 *)&mtx, (MtxFx33 *)0, ev->nKey) == 0) {
         return;
     }
     tip = mtx.trans;
-    VEC_Subtract(self + 0x14, &tip, &dir);
+    VEC_Subtract((const VecFx32 *)(self + 0x14), &tip, &dir);
     query.vCenter = *(VecFx32 *)(self + 0x14);
     query.vCenter.y = 0x800;
     query.vAxisX = data_02042270;
     query.vAxisZ = data_02042258;
     query.vAxisY = data_02042264;
-    query.nExtent = VEC_Normalize(&dir, &dir);
+    query.nExtent = VEC_NormalizeRet(&dir, &dir);
     query.bFlag = 0;
     n = Ov107_CollectEntitiesTouchingDisc(ev->pOwner, &query, hits);
     i = 0;
     if (n > 0) {
         tmpl = data_ov277_020d36a0;
         do {
-            VEC_Subtract((void *)(hits[i] + 0x74), &query.vCenter, &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&query.vCenter, &push);
             push.y = 0;
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x1000, &push, &push);
             if (Ov107_InvokeHitCallback(hits[i], ev->pOwner, ev->pOwner, 0, &push, 0) != 0) {
                 msg = tmpl;
-                VEC_Subtract((void *)(hits[i] + 0x74), &query.vCenter, &pos);
+                VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&query.vCenter, &pos);
                 VEC_Normalize(&pos, &pos);
                 ScaleVec3Fx12(query.nExtent, &pos, &pos);
-                VEC_Add(&query.vCenter, &pos, &pos);
+                VEC_Add((const VecFx32 *)&query.vCenter, &pos, &pos);
                 SendPos(ev, &msg, &pos);
                 Slot_Spawn(0, 0x53, &pos, 0);
             }

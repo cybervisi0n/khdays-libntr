@@ -15,10 +15,16 @@
  * Codegen: built with `opt_common_subs off` (push/pop scoped) and `obj` declared before the tail
  * locals; with CSE on the tail loop's i/seg registers swap (r8/r6). */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+#include "nnsys/g3d/util.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
-typedef struct { int m[9]; } Mtx33;
 typedef struct { int m[9]; VecFx32 t; } Mtx43;
 typedef struct { int x, y, z, w; } Quat;
 typedef struct { int w[11]; } SrtTransform;
@@ -36,10 +42,7 @@ extern void Srt_SetTranslation(void *srt, const VecFx32 *t);
 
 extern void ScaleVec3Fx12(int scale, const void *v, void *out);
 
-extern fx16 FX_Atan2(int x, int z);
 extern int Ov266_WrapSignedDelta6488(int a, int b);
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(const VecFx32 *v, const Mtx33 *m, VecFx32 *out);
 extern void Quat_FromTwoVectors(Quat *out, const VecFx32 *from, const VecFx32 *to);
 extern void Quat_Slerp(Quat *out, int t, Quat *a, Quat *b);
 extern void Srt_SetRotationQuat(void *srt, Quat *q);
@@ -63,7 +66,7 @@ void Ov266_BoneCallback(int rig, char *self)
     VecFx32 root;
     VecFx32 span;
     VecFx32 dir;
-    Mtx33 mtx;
+    MtxFx33 mtx;
     int k;
     int part;
     int len;
@@ -75,36 +78,36 @@ void Ov266_BoneCallback(int rig, char *self)
     int prev;
     int seg;
 
-    if (NNS_G3dGetResultMtx(*(int *)(rig + 0x88) + 0x20, &probe, 0, *(int *)(self + 0x58c)) != 0) {
+    if (NNS_G3dGetResultMtx((const NNSG3dRenderObj *)(*(int *)(rig + 0x88) + 0x20), (MtxFx43 *)&probe, (MtxFx33 *)0, *(int *)(self + 0x58c)) != 0) {
         *(VecFx32 *)(self + 0x508) = probe.t;
         *(SrtTransform *)(self + 0x520) = *(SrtTransform *)(self + 0xa0);
         pos.x = 0;
         pos.y = 0;
         pos.z = -0x2000;
         Vec3TransformViaTempMtx(&pos, self + 0xa0, &pos);
-        VEC_Add(&pos, self + 0xb0, &pos);
+        VEC_Add(&pos, (const VecFx32 *)(self + 0xb0), &pos);
         Srt_SetTranslation(self + 0x520, &pos);
     }
-    if (NNS_G3dGetResultMtx(*(int *)(rig + 0x88) + 0x20, &probe, 0, *(int *)(self + 0x598)) != 0) {
+    if (NNS_G3dGetResultMtx((const NNSG3dRenderObj *)(*(int *)(rig + 0x88) + 0x20), (MtxFx43 *)&probe, (MtxFx33 *)0, *(int *)(self + 0x598)) != 0) {
         root = probe.t;
         *(SrtTransform *)(self + 0x54c) = *(SrtTransform *)(self + 0xa0);
         Srt_SetTranslation(self + 0x54c, &root);
-        if (NNS_G3dGetResultMtx(*(int *)(rig + 0x88) + 0x20, &probe, 0, *(int *)(self + 0x59c)) != 0) {
-            VEC_Subtract(&probe.t, &root, &span);
+        if (NNS_G3dGetResultMtx((const NNSG3dRenderObj *)(*(int *)(rig + 0x88) + 0x20), (MtxFx43 *)&probe, (MtxFx33 *)0, *(int *)(self + 0x59c)) != 0) {
+            VEC_Subtract((const VecFx32 *)&probe.t, &root, &span);
             for (k = 0; k < 2; k++) {
                 part = k == 0 ? *(int *)(self + 0x4d8) : **(int **)(self + 0x4cc);
-                len = VEC_Normalize(&span, (void *)(part + 0x64));
+                len = VEC_NormalizeRet(&span, (VecFx32 *)(part + 0x64));
                 ScaleVec3Fx12(0x1800, (void *)(part + 0x64), (void *)(part + 0x58));
-                VEC_Add((void *)(part + 0x58), &root, (void *)(part + 0x58));
+                VEC_Add((const VecFx32 *)(part + 0x58), &root, (VecFx32 *)(part + 0x58));
                 *(int *)(part + 0x70) = len - 0x3000;
             }
         }
     }
-    if (NNS_G3dGetResultMtx(*(int *)(rig + 0x88) + 0x20, &probe, 0, *(int *)(self + 0x5a0)) != 0) {
+    if (NNS_G3dGetResultMtx((const NNSG3dRenderObj *)(*(int *)(rig + 0x88) + 0x20), (MtxFx43 *)&probe, (MtxFx33 *)0, *(int *)(self + 0x5a0)) != 0) {
         Srt_SetTranslation((void *)(**(int **)(self + 0x4d0) + 0x10), &probe.t);
         Srt_SetTranslation((void *)(*(int *)(self + 0x4dc) + 0x10), &probe.t);
     }
-    if (NNS_G3dGetResultMtx(*(int *)(rig + 0x88) + 0x20, &probe, 0, *(int *)(self + 0x5a4)) != 0) {
+    if (NNS_G3dGetResultMtx((const NNSG3dRenderObj *)(*(int *)(rig + 0x88) + 0x20), (MtxFx43 *)&probe, (MtxFx33 *)0, *(int *)(self + 0x5a4)) != 0) {
         Srt_SetTranslation((void *)(**(int **)(self + 0x4d4) + 0x10), &probe.t);
         Srt_SetTranslation((void *)(*(int *)(self + 0x4e0) + 0x10), &probe.t);
     }
@@ -114,7 +117,7 @@ void Ov266_BoneCallback(int rig, char *self)
     if (((Flag2 *)(*(int *)(self + 0x3c8) + 0x5c))->b1) {
         return;
     }
-    if (NNS_G3dGetResultMtx(*(int *)(rig + 0x88) + 0x20, &probe, 0, *(int *)(self + 0x590)) == 0) {
+    if (NNS_G3dGetResultMtx((const NNSG3dRenderObj *)(*(int *)(rig + 0x88) + 0x20), (MtxFx43 *)&probe, (MtxFx33 *)0, *(int *)(self + 0x590)) == 0) {
         return;
     }
     blocked = 0;
@@ -122,7 +125,7 @@ void Ov266_BoneCallback(int rig, char *self)
     for (i = 0; i < 16; i++) {
         seg = ((struct Ov266 *)self)->segs[i];
         weight = *(int *)(self + 0x580) + i * (*(int *)(self + 0x580) * 5) / 16;
-        VEC_Subtract(self + 0x4f0, &pos, &dir);
+        VEC_Subtract((const VecFx32 *)(self + 0x4f0), &pos, &dir);
         dir.y = dir.y * 0x400 / 0x1000;
         VEC_Normalize(&dir, &dir);
         if (i == 0) {
@@ -144,7 +147,7 @@ void Ov266_BoneCallback(int rig, char *self)
                     dir.x = 0;
                     dir.z = 0x1000;
                     MTX_RotY33_(&mtx, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
-                    MTX_MultVec33(&dir, &mtx, &dir);
+                    MTX_MultVec33((const VecFx32 *)&dir, &mtx, (VecFx32 *)&dir);
                 }
             }
             prev = ang;

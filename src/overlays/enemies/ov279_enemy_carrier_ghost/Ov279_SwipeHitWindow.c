@@ -5,7 +5,11 @@
  * a landed hit spawns effect 2 at the sphere, records the kind bit and fires reaction 0 mode 0x50
  * at the point. Once the owner's +0xad busy byte is clear, sub-state 8 is requested. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { VecFx32 c; int r; } Sphere;
 
@@ -31,7 +35,7 @@ void Ov279_SwipeHitWindow(int *node)
 
     state[0x14] += *(int *)(*node + 0x2c);
     if (state[0x14] > 0x900 && state[0x14] <= 0x1200) {
-        VEC_Add((VecFx32 *)(*(int *)(*state + 0x398) + 0x14), (VecFx32 *)(*(int *)(*state + 0x394) + 0x14), &sphere.c);
+        VEC_Add((const VecFx32 *)(*(int *)(*state + 0x398) + 0x14), (const VecFx32 *)(*(int *)(*state + 0x394) + 0x14), (VecFx32 *)&sphere.c);
         ScaleVec3Fx12(0x800, &sphere.c, &sphere.c);
         sphere.r = 0x900;
         n = Ov107_CollectSphereOverlaps(*state, &sphere, hits);
@@ -39,9 +43,9 @@ void Ov279_SwipeHitWindow(int *node)
             if ((*(unsigned char *)((char *)state + 0x70) & (1 << *(unsigned short *)(hits[i] + 2))) != 0) {
                 continue;
             }
-            VEC_Subtract((void *)(hits[i] + 0x74), (void *)state[0x13], &dir);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)state[0x13], &dir);
             dir.y = 0;
-            if (VEC_Normalize(&dir, &dir) == 0) {
+            if (VEC_NormalizeRet(&dir, &dir) == 0) {
                 dir = data_02042258;
             }
             ScaleVec3Fx12(0x1000, &dir, &dir);

@@ -14,6 +14,9 @@
  * first free slot of the hit-id list and no more of its parts are tested.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022FanQuery */
 
 #include "nitro/types.h"
@@ -159,7 +162,7 @@ int Ov022_SweepFanOverParts(struct Actor *pActor, struct FanQuery *pFan, void *p
                 if (pNode != 0 && (pNode->nFlags & PART_ACTIVE) != 0) {
                     query.vecCentre = pFan->vecOrigin;
                     query.nRadius = pFan->nRadius;
-                    VEC_Subtract(&pNode->pShape->vecPos, &pFan->vecOrigin, &vecToPoint);
+                    VEC_Subtract((const VecFx32 *)&pNode->pShape->vecPos, (const VecFx32 *)&pFan->vecOrigin, &vecToPoint);
                     if (VEC_Mag(&vecToPoint) != 0) {
                         VEC_Normalize(&vecToPoint, &vecToPoint);
                     }
@@ -172,9 +175,9 @@ int Ov022_SweepFanOverParts(struct Actor *pActor, struct FanQuery *pFan, void *p
                                                 &pNode->pShape->vecPos, &pFan->vecDir);
                             if (Ov022_SendSweepHit(pActor, pCtx, pEntry, pNode, &hit) != 0) {
                                 if (pActor->nHitState == HIT_FRESH
-                                    && VEC_Distance(&pFan->vecOrigin, &pNode->pShape->vecPos)
+                                    && VEC_Distance((const VecFx32 *)&pFan->vecOrigin, (const VecFx32 *)&pNode->pShape->vecPos)
                                            >= pFan->nRadius + IMPACT_MARGIN) {
-                                    VEC_Subtract(&pNode->pShape->vecPos, &pFan->vecOrigin,
+                                    VEC_Subtract((const VecFx32 *)&pNode->pShape->vecPos, (const VecFx32 *)&pFan->vecOrigin,
                                                  &vecToPoint);
                                     if (VEC_Mag(&vecToPoint) != 0) {
                                         VEC_Normalize(&vecToPoint, &vecToPoint);

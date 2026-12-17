@@ -23,7 +23,7 @@ void Ov255_DiveTick(int *node)
 
     state[0x10] = 0;
     Ov255_SteerToTarget(state, state[0x17], &dir, &speed);
-    ScaleVec3Fx12(speed, &dir, (VecFx32 *)(state + 4));
+    ScaleVec3Fx12((int)speed, &dir, (VecFx32 *)(state + 4));
     state[0x14] += *(int *)(node[0] + 0x2c);
     if (*((unsigned char *)state + 0x65) == 0 && state[0x14] >= 0x911) {
         Ov107_BuildAndSendUpdate(state[0], (short)*(int *)(*state + 0x3f8), 3, (void *)state[1]);

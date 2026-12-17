@@ -16,6 +16,10 @@
  * in flag-3) or frame 0x9000 (dropping flag-2 bit 9) ends into state 0xc.
  */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ActorNode */
 
 #include "nitro/types.h"
@@ -151,7 +155,7 @@ int Ov022_StepLungeState(struct Actor *pActor)
     }
     vecFlat = vecMove;
     vecFlat.y = 0;
-    VEC_Add(&pActor->vecStep, &vecFlat, &pActor->vecStep);
+    VEC_Add((const VecFx32 *)&pActor->vecStep, &vecFlat, (VecFx32 *)&pActor->vecStep);
     if ((pActor->nInputMask & INPUT_BIT2) == 0) {
         pActor->nFlags &= ~FLAG_BIT32;
         pActor->vecMotion.x = vecMove.x;

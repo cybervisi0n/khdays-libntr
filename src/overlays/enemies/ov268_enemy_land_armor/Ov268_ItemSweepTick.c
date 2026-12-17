@@ -8,6 +8,9 @@
  * spawn at the origin, reaction 0x15f mode 0xe fires at the +8 point, the timer restarts and
  * the tick hands over to Ov268_TimerFlagFirePushTwice. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -40,7 +43,7 @@ void Ov268_ItemSweepTick(int *node)
     state[0x10] += *(int *)(*node + 0x2c);
     if (state[0x10] <= 0x330) {
         ScaleVec3Fx12(0x26e2, (VecFx32 *)(state + 6), &sphere.pos);
-        VEC_Add(&sphere.pos, (VecFx32 *)state[2], &sphere.pos);
+        VEC_Add((const VecFx32 *)&sphere.pos, (const VecFx32 *)state[2], (VecFx32 *)&sphere.pos);
         sphere.radius = 0x19ec;
         n = Ov107_CollectSphereOverlaps(*(int *)(*state + 0x394), &sphere, hits);
         i = 0;
@@ -48,7 +51,7 @@ void Ov268_ItemSweepTick(int *node)
             do {
                 mask = (1 << *(unsigned short *)(hits[i] + 2)) & 0xff;
                 if ((*((u8 *)state + 0x45) & mask) == 0) {
-                    VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x74), &push);
+                    VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
                     push.y = 0;
                     VEC_Normalize(&push, &push);
                     if (Ov107_InvokeHitCallback(hits[i], *state, *(int *)(*state + 0x394), 3, &push, 0) != 0) {

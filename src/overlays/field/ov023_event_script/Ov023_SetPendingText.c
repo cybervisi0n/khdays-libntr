@@ -2,6 +2,9 @@
  * copy the caller's string into the buffer just past it (+0x87598). The scene root is re-read
  * from the global for the second access, as the ROM does. */
 
+#include "nitro/os/common/printf.h"
+
+
 extern int data_ov023_0208a784;
 
 void Ov023_SetPendingText(const char *fmt) {

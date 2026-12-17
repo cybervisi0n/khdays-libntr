@@ -13,6 +13,9 @@
  * way to it.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022FanQuery */
 
 #include "nitro/types.h"
@@ -97,9 +100,9 @@ int Ov022_SweepFanOverGroup(struct Actor *pActor, struct FanQuery *pFan, void *p
         do {
             pPoint = Ov002_TriggerEntryActive(pMember);
             if (pPoint != 0 && (pMember->nFlags & MEMBER_OPEN) != 0
-                && VEC_Distance(&pPoint->vecPos, &pFan->vecOrigin)
+                && VEC_Distance((const VecFx32 *)&pPoint->vecPos, (const VecFx32 *)&pFan->vecOrigin)
                        <= pFan->nRadius + pPoint->nRadius) {
-                VEC_Subtract(&pPoint->vecPos, &pFan->vecOrigin, &vecToPoint);
+                VEC_Subtract((const VecFx32 *)&pPoint->vecPos, (const VecFx32 *)&pFan->vecOrigin, &vecToPoint);
                 if (VEC_Mag(&vecToPoint) != 0) {
                     VEC_Normalize(&vecToPoint, &vecToPoint);
                 }
@@ -110,11 +113,11 @@ int Ov022_SweepFanOverGroup(struct Actor *pActor, struct FanQuery *pFan, void *p
                         Ov022_BuildHitPush(&hit, pCtx, &pFan->vecOrigin, pPoint,
                                             &pFan->vecDir);
                         Ov022_ReportHit(pActor, pCtx, pMember, &hit, 0);
-                        if (VEC_Distance(&pFan->vecOrigin,
-                                         &Ov002_TriggerEntryActive(pMember)->vecPos)
+                        if (VEC_Distance((const VecFx32 *)&pFan->vecOrigin,
+                                         (const VecFx32 *)(&Ov002_TriggerEntryActive(pMember)->vecPos))
                             >= pFan->nRadius + IMPACT_MARGIN) {
-                            VEC_Subtract(&Ov002_TriggerEntryActive(pMember)->vecPos,
-                                         &pFan->vecOrigin, &vecToPoint);
+                            VEC_Subtract((const VecFx32 *)(&Ov002_TriggerEntryActive(pMember)->vecPos),
+                                         (const VecFx32 *)&pFan->vecOrigin, &vecToPoint);
                             if (VEC_Mag(&vecToPoint) != 0) {
                                 VEC_Normalize(&vecToPoint, &vecToPoint);
                             }

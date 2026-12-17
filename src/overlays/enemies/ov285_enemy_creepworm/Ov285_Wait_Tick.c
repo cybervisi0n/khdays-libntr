@@ -3,14 +3,12 @@
  * horizontal angle from the actor to the target. Finally it clears bits 6 and 7 of the high byte of
  * wFlags60, stops the actor's motion, resets the elapsed counter and installs the next state. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "game/ai_task.h"
-
-typedef struct {
-    int nX;
-    int nY;
-    int nZ;
-} VecFx32;
 
 struct Flags60 {
     u16 lo : 8;
@@ -34,7 +32,6 @@ struct Node {
 };
 
 
-extern short FX_Atan2(int x, int z);
 extern void *Ov107_FindNearestObject(char *actor, int mode);
 extern void Ov107_PostTagUpdate(char *actor, int a, int b);
 extern void SetIndexedSlot(struct Node *node, int slot, void *next);
@@ -59,8 +56,8 @@ void Ov285_Wait_Tick(struct Node *node)
     pTarget = Ov107_FindNearestObject(st->pActor, 0);
     st->pTarget = pTarget;
     if (pTarget != 0) {
-        VEC_Subtract((VecFx32 *)((char *)pTarget + 0x74), st->pPos10, &vToTarget);
-        nAngle = FX_Atan2(vToTarget.nX, vToTarget.nZ);
+        VEC_Subtract((const VecFx32 *)((char *)pTarget + 0x74), (const VecFx32 *)st->pPos10, &vToTarget);
+        nAngle = FX_Atan2(vToTarget.x, vToTarget.z);
         st->nAngleTarget08 = nAngle;
         st->nAngle04 = nAngle;
     }

@@ -1,4 +1,7 @@
 /* Ov217_ProcessHitTargets: ported from a matched sibling family (same shape, constants and offsets adjusted). */
+
+#include "nitro/fx/fx_vec.h"
+
 #pragma opt_dead_assignments off
 
 #include "nitro/types.h"
@@ -83,26 +86,28 @@ void Ov217_ProcessHitTargets(struct Ov264Node *node, unsigned int kind, struct O
             bit = (u8)(1 << hits[i]->nKind);
             seen |= bit;
             if ((node->bHandled71 & bit) == 0) {
-                VEC_Subtract(&hits[i]->vOrigin74, &node->pOwner->vOrigin74, &push);
+                VEC_Subtract((const VecFx32 *)&hits[i]->vOrigin74, (const VecFx32 *)&node->pOwner->vOrigin74, &push);
                 VEC_Normalize(&push, &step);
                 push.y = 0;
-                if (VEC_Normalize(&push, &push) == 0) {
+                if (VEC_Mag(&push) != 0) {
+                    VEC_Normalize(&push, &push);
+                } else {
                     push = data_02042258;
                 }
                 ScaleVec3Fx12(0x800, &push, &push);
                 if (Ov107_InvokeHitCallback(hits[i], node->pOwner, node->pOwner, kind, &push, 0) != 0) {
                     if (params != 0) {
-                        VEC_Add(&hits[i]->vOrigin74, &push, &step);
+                        VEC_Add((const VecFx32 *)&hits[i]->vOrigin74, &push, &step);
                         func_ov107_020c0b90(node->pOwner, 1, step, 0);
                     } else {
                         ScaleVec3Fx12(origin.w, &step, &step);
                         VEC_Add(&step, &push, &step);
-                        VEC_Add(&step, &origin, &step);
+                        VEC_Add(&step, (const VecFx32 *)&origin, &step);
                         func_ov107_020c0b90(node->pOwner, 1, step, 0);
                     }
                     node->bHandled71 |= bit;
                     ScaleVec3Fx12(-0x1000, &push, &node->vStep14);
-                    VEC_Normalize(&node->vStep14, &node->vStep14);
+                    VEC_Normalize((const VecFx32 *)&node->vStep14, (VecFx32 *)&node->vStep14);
                     pushed = 1;
                 }
             }

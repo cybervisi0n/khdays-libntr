@@ -5,6 +5,9 @@
  * +0x5ac one spawns it at +0x5b4 and queues 7, and a bare +0x5d8 flag queues 7; when a sub-state
  * was queued the +0x5d4 handle is released (020d38cc) and the state ends. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern void SetIndexedSlot(int *node, int slot, void *cb);
@@ -29,9 +32,9 @@ void Ov267_IdleTick_2(int *node)
             return;
         }
     } else {
-        VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x5a8) + 0x190), (VecFx32 *)(*state + 0x4f0), &v);
+        VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x5a8) + 0x190), (const VecFx32 *)(*state + 0x4f0), &v);
         ScaleVec3Fx12(0x300, &v, &v);
-        VEC_Add((VecFx32 *)(*state + 0x4f0), &v, (VecFx32 *)(*state + 0x4f0));
+        VEC_Add((const VecFx32 *)(*state + 0x4f0), &v, (VecFx32 *)(*state + 0x4f0));
     }
     actor = *state;
     if (*(int *)(actor + 0x5b0) != 0) {

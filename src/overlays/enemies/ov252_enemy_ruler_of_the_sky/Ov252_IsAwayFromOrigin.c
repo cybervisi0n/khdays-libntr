@@ -1,6 +1,10 @@
 /* Whether the ov252 actor's +8 point is at least 4.0 from the origin on the ground plane. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 
 
@@ -15,5 +19,5 @@ int Ov252_IsAwayFromOrigin(int *node)
     p = *(VecFx32 *)state[2];
     p.y = 0;
     VEC_Subtract(&data_02041dc8, &p, &d);
-    return VEC_Normalize(&d, &d) >= 0x40000;
+    return VEC_NormalizeRet(&d, &d) >= 0x40000;
 }

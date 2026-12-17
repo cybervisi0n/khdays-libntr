@@ -7,21 +7,22 @@
  * 3.0 past the target (020d09a4). Afterwards it waits while the part is still in flight (+0x60 bit 0);
  * a landed part (+0x38c) queues move 7, otherwise once the partner holds no queued move, move 2. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
-typedef struct { int m[9]; } Mtx33;
 struct Ov260Parts { char pad[0x430]; int parts[2]; };
 struct flags16 { unsigned short lo : 8; unsigned short hi : 8; };
 
-extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern void Ov260_PlaySound(int owner, int mode, int arg);
 extern void Ov260_MapHeldItemKindToAnim(int actor, int flag);
 
-extern fx16 FX_Atan2(int x, int y);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 
 extern void Ov260_PlacePartSpan(int part, VecFx32 *at, VecFx32 *from, VecFx32 *to);
@@ -41,7 +42,7 @@ static inline void VecSet(VecFx32 *v, int x, int y, int z)
 void Ov260_LobTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 rot;
+    MtxFx33 rot;
     VecFx32 d;
     VecFx32 hand;
     VecFx32 dir;
@@ -52,7 +53,7 @@ void Ov260_LobTick(int *node)
 
         MTX_RotY33_(&rot, data_0203d210[idx], data_0203d210[idx + 1]);
     }
-    MTX_MultVec33((VecFx32 *)(*(int *)(*state + 0x428) + 0x2c), &rot, (VecFx32 *)(state + 8));
+    MTX_MultVec33((const VecFx32 *)((VecFx32 *)(*(int *)(*state + 0x428) + 0x2c)), &rot, (VecFx32 *)(state + 8));
     state[0x1c] += *(int *)(node[0] + 0x2c);
     if ((*((u8 *)state + 0x7b) & 1) == 0 && state[0x1c] >= 0xaa0) {
         *((u8 *)state + 0x7b) |= 1;
@@ -76,7 +77,7 @@ void Ov260_LobTick(int *node)
         Ov260_MapHeldItemKindToAnim(*state, 3);
     }
     if ((*((u8 *)state + 0x7b) & 0x80) == 0) {
-        VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x420) + 0x190), (VecFx32 *)state[4], &d);
+        VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x420) + 0x190), (const VecFx32 *)state[4], &d);
         state[0x1a] = FX_Atan2(d.x, d.z);
         if (state[0x1c] < 0x2a80) {
             return;
@@ -92,10 +93,10 @@ void Ov260_LobTick(int *node)
             dir.z = sc[1];
         }
         ScaleVec3Fx12(RandNextScaled(0x3801) - 0x800, &dir, &dst);
-        VEC_Add(&dst, (VecFx32 *)(*(int *)(*state + 0x420) + 0x190), &dst);
+        VEC_Add(&dst, (const VecFx32 *)(*(int *)(*state + 0x420) + 0x190), &dst);
         VecSet(&hand, -0x28a, 0x1545, 0x1545 + 0x214);
         Vec3TransformViaTempMtx(&hand, (void *)(*state + 0xa0), &hand);
-        VEC_Add(&hand, (VecFx32 *)state[4], &hand);
+        VEC_Add(&hand, (const VecFx32 *)state[4], &hand);
         Ov260_PlacePartSpan(*(int *)(*state + 0x430), &hand, &dir, &dst);
         return;
     }

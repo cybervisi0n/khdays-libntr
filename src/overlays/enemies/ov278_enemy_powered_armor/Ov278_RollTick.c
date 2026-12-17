@@ -5,13 +5,16 @@
  * that flag clear. Once the child's +0xad byte clears, pose request 0xa (actor's +0x3bd latch),
  * 4 (bit 0 of +0x52) or 6 is queued and the node dispatches null. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 struct Bits52 { unsigned char b0 : 1; };
 
 extern int Ov107_FindNearestObject(int actor, int mode);
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 
@@ -26,11 +29,11 @@ void Ov278_RollTick(int *node) {
         return;
     }
     if (state[5] != 0) {
-        VEC_Subtract((VecFx32 *)(target + 0x74), (VecFx32 *)(*state + 0x74), &d);
+        VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)(*state + 0x74), &d);
         state[3] = state[4] = FX_Atan2(d.x, d.z);
         state[5] = 0;
     }
-    VEC_Subtract((VecFx32 *)(state[2] + 0x74), (VecFx32 *)(*state + 0x74), &d);
+    VEC_Subtract((const VecFx32 *)(state[2] + 0x74), (const VecFx32 *)(*state + 0x74), &d);
     d.y = 0;
     VEC_Normalize(&d, &d);
     state[4] = FX_Atan2(d.x, d.z);

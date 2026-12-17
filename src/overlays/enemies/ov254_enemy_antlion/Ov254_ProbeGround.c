@@ -2,6 +2,9 @@
  * list's +0x7c collision grid. Without a hit returns -1; otherwise, when `outY` is given, stores
  * the height of the hit point, and returns the hit face's +0x83 material byte. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

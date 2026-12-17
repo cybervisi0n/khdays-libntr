@@ -7,16 +7,18 @@
  * (+0x17a bit 1) ends with effect 0 and mode 0x11; else the travel grows by the speed and past 21.0
  * effect 0 ends it. Every end clears the travel and hands over to 020d48a4. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct { VecFx32 pos; int radius; } Sphere;
-typedef struct { int m[9]; } Mtx33;
 struct Bits17a { unsigned char b0 : 1, b1 : 1; };
 
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *out);
 extern int func_02020400(int a, int b);
-extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
 
 extern int Ov107_CollectSphereOverlaps(int actor, Sphere *sphere, int *out);
 
@@ -37,7 +39,7 @@ void Ov249_LeapFlightTick(int *node)
     int *state = (int *)node[1];
     Sphere sphere;
     int hits[4];
-    Mtx33 mtx;
+    MtxFx33 mtx;
     VecFx32 local;
     VecFx32 dir;
     int item;
@@ -60,11 +62,11 @@ void Ov249_LeapFlightTick(int *node)
 
                 MTX_RotY33_(&mtx, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
             }
-            MTX_MultVec33((VecFx32 *)(state + 3), &mtx, (VecFx32 *)(state + 3));
+            MTX_MultVec33((const VecFx32 *)((VecFx32 *)(state + 3)), &mtx, (VecFx32 *)(state + 3));
             local.x = 0;
             local.y = 0;
             local.z = 0x800;
-            MTX_MultVec33(&local, &mtx, &local);
+            MTX_MultVec33((const VecFx32 *)&local, &mtx, (VecFx32 *)&local);
             ScaleVec3Fx12(FX_Div(*(int *)(node[0] + 0x2c), 0x88), &local, &local);
             if (state[0xa] < state[0xb]) {
                 state[0xa] += local.z;
@@ -79,7 +81,7 @@ void Ov249_LeapFlightTick(int *node)
     sphere = *(Sphere *)(*state + 0x74);
     n = Ov107_CollectSphereOverlaps(*(int *)(*state + 0x38c), &sphere, hits);
     for (i = 0; i < n; i++) {
-        VEC_Subtract((VecFx32 *)(hits[i] + 0x74), (VecFx32 *)(*state + 0x74), &dir);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &dir);
         dir.y = 0;
         VEC_Normalize(&dir, &dir);
         if (Ov107_InvokeHitCallback(hits[i], *state, *(int *)(*state + 0x38c), 3, &dir, 0) != 0) {
@@ -110,7 +112,7 @@ void Ov249_LeapFlightTick(int *node)
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), Ov249_AiTimerQueueAction0);
         return;
     }
-    state[9] += VEC_Mag((VecFx32 *)(state + 3));
+    state[9] += VEC_Mag((const VecFx32 *)(state + 3));
     if (state[9] < 0x15000) {
         return;
     }

@@ -43,12 +43,17 @@
  *    local, and a static inline helper all compile to the same bytes.
  */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/actor.h"
 #include "game/ai_task.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 struct SinCos {
     short sin;
@@ -142,7 +147,7 @@ void Ov288_Throw_Tick(struct AiStateNode *node)
     int u;
 
     st = node->pState;
-    VEC_Subtract(st->pPos, &st->vPrevPos, &f.tail.delta);
+    VEC_Subtract((const VecFx32 *)st->pPos, (const VecFx32 *)&st->vPrevPos, (VecFx32 *)&f.tail.delta);
     st->vPrevPos = *st->pPos;
     if (st->nLaunched != 0) {
         actor = st->pActor;
@@ -214,7 +219,7 @@ void Ov288_Throw_Tick(struct AiStateNode *node)
     f.aim.z = az;
     best = 0x7fffffff;
     f.aim.y = 0;
-    if (VEC_Normalize(&f.aim, &f.aim) == 0) {
+    if (VEC_NormalizeRet((const VecFx32 *)&f.aim, (VecFx32 *)&f.aim) == 0) {
         goto abort;
     }
     ScaleVec3Fx12(0x666, &f.aim, &st->vVelocity);
@@ -231,18 +236,18 @@ void Ov288_Throw_Tick(struct AiStateNode *node)
             if (obj != (Actor *)st->pActor && (obj->flags60.bits.lo & 1) != 0 &&
                 (obj->field_1ac & 3) == 0 &&
                 ((obj->field_1ac & 4) == 0 || (obj->flags & 0x8000) != 0)) {
-                VEC_Subtract(&obj->sphere.center, (VecFx32 *)((char *)st->pActor + 0x74), &f.toTarget);
+                VEC_Subtract((const VecFx32 *)&obj->sphere.center, (const VecFx32 *)((char *)st->pActor + 0x74), (VecFx32 *)&f.toTarget);
                 f.flat.x = f.toTarget.x;
                 f.flat.y = 0;
                 f.flat.z = f.toTarget.z;
-                if (VEC_Normalize(&f.flat, &f.flat) == 0) {
+                if (VEC_NormalizeRet((const VecFx32 *)&f.flat, (VecFx32 *)&f.flat) == 0) {
                     f.flat = f.fwd;
                 }
-                mag = VEC_Normalize(&f.toTarget, &f.toTarget);
+                mag = VEC_NormalizeRet((const VecFx32 *)&f.toTarget, (VecFx32 *)&f.toTarget);
                 if (mag == 0) {
                     f.toTarget = f.fwd;
                 }
-                dot = VEC_DotProduct(&f.aim, &f.flat);
+                dot = VEC_DotProduct((const VecFx32 *)&f.aim, (const VecFx32 *)&f.flat);
                 if (mag < best && dot > 0xddb) {
                     ScaleVec3Fx12(0x666, &f.toTarget, &st->vVelocity);
                     st->nPlanned = mag / 1638;

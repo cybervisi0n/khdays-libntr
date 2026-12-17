@@ -6,7 +6,11 @@
  * spelled `(int)state + 0xa8`; an `int state` (or `(int)(state + 0x2a)`) colours state last (r8)
  * instead of the ROM's r4. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
 struct w40 { int b0 : 1, b1 : 1; };
@@ -31,8 +35,8 @@ int Ov253_FindNearestTarget(int *self, const VecFx32 *pos, const VecFx32 *dir, i
         if (((struct w40 *)(node + 0x40))->b1 != 0 && (((struct hw60 *)(node + 0x60))->lo & 1) != 0) {
             int dist;
             int radius = *(int *)(node + 0x80);
-            VEC_Subtract((VecFx32 *)(node + 0x74), pos, &v);
-            dist = VEC_Normalize(&v, &v) - radius;
+            VEC_Subtract((const VecFx32 *)(node + 0x74), pos, &v);
+            dist = VEC_NormalizeRet(&v, &v) - radius;
             if (VEC_DotProduct(dir, &v) > minDot && dist < best && dist <= maxDist) {
                 best = dist;
                 bestnode = node;

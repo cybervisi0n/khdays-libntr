@@ -4,11 +4,14 @@
  * origin, reaction 0x12b mode 4 fires at the position, the +0x4c timer and +0x61 flag reset and
  * the tick hands off to d1d14. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void Ov228_startAnim(int actor, int anim);
 extern void func_ov107_020c0b90(int actor, int a, VecFx32 v, int b);
 extern void Ov107_BuildAndSendUpdate(int actor, int a, int id, void *at);
@@ -22,7 +25,7 @@ void Ov228_GrabRelease(int *node)
     VecFx32 d;
 
     if (state[2] != 0 && (*(unsigned char *)((char *)state + 0x1c4) & 2) == 0) {
-        VEC_Subtract((void *)(state[2] + 0x190), (void *)state[3], &d);
+        VEC_Subtract((const VecFx32 *)(state[2] + 0x190), (const VecFx32 *)state[3], &d);
         state[0x10] = state[0x11] = FX_Atan2(d.x, d.z);
         state[2] = 0;
     }

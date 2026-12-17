@@ -5,6 +5,9 @@
  * (+0xfc; -1 leaves it, 0x40 none) or, as a string, a placement (0202c3c4) whose position is
  * added to the camera's.  Returns 1. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -91,7 +94,7 @@ int Ov023_CmdSetCamera(Ov023ScriptCtx *pCtx, Ov023Operand *pOperand)
     case 2:
         pPlacement = EntityMgr_FindCollEntry(0, ByteCode_ResolveOperand(pCtx, pOp));
         pCamera->nTargetActor = 0x40;
-        VEC_Add(&pCamera->vPos, &pPlacement->vPos, &pCamera->vPos);
+        VEC_Add((const VecFx32 *)&pCamera->vPos, (const VecFx32 *)&pPlacement->vPos, (VecFx32 *)&pCamera->vPos);
         break;
     }
     return 1;

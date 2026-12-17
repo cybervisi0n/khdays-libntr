@@ -10,6 +10,9 @@
  * and flag bit 0 set, at +0x3b0 / +0x3b4 on the +0x22c pool. Both rider counters (+0x3bc / +0x3be)
  * start at 1, +0x3c0 bit 0 is set, the presence hook runs and both rigs re-init. */
 
+#include "nnsys/g3d/model.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -53,7 +56,7 @@ extern const VecFx32 data_02041dc8;
 extern const VecFx32 data_0204224c;
 extern const VecFx32 data_02042270;
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -109,7 +112,7 @@ void Ov236_FrontRidersConstruct(char *self)
     MainBlob_ResetSlotRows(*(int *)(self + 0x38c), *(int *)(self + 0x390));
     Srt_SetScaleXYZ(*(int *)(self + 0x38c) + 4, 0x1000, 1, 0x1000);
     Srt_SetTranslationXYZ(*(int *)(self + 0x38c) + 4, 0, 0x200, 0);
-    NNS_G3dMdlSetMdlAlphaAll(*(int *)(*(int *)(*(int *)(self + 0x38c) + 0x88) + 0x78), 8);
+    NNS_G3dMdlSetMdlAlphaAll((NNSG3dResMdl *)(*(int *)(*(int *)(*(int *)(self + 0x38c) + 0x88) + 0x78)), 8);
     *(int *)(self + 0x3b8) = CallocInstance(0x28);
     for (i = 0; i < 5; i++) {
         ((struct Pair *)*(int *)(self + 0x3b8))[i].res = CreateSubitemInstance0xB4(Ov107_PackTextureHandle(*(int *)(self + 0x394), ids.id[i]));
@@ -123,7 +126,7 @@ void Ov236_FrontRidersConstruct(char *self)
     cap.radius = 0x800;
     slot = List_InsertSorted(self + 0x144, 4, 100);
     *(int *)(self + 0x398) = *slot = Ov107_Mover_New(&cap);
-    cap.radius = FX_Mul(cap.radius, 0x1200);
+    cap.radius = Local_FX_Mul(cap.radius, 0x1200);
     *(int *)(self + 0x3b0) = (int)List_InsertSorted(self + 0x22c, 0x10, 100);
     **(int **)(self + 0x3b0) = Ov107_Mover_New(&cap);
     ((B8 *)(*(int *)(self + 0x3b0) + 8))->f |= 1;
@@ -133,7 +136,7 @@ void Ov236_FrontRidersConstruct(char *self)
     cap.radius = 0x800;
     slot = List_InsertSorted(self + 0x144, 4, 100);
     *(int *)(self + 0x39c) = *slot = Ov107_Mover_New(&cap);
-    cap.radius = FX_Mul(cap.radius, 0x1200);
+    cap.radius = Local_FX_Mul(cap.radius, 0x1200);
     *(int *)(self + 0x3b4) = (int)List_InsertSorted(self + 0x22c, 0x10, 100);
     **(int **)(self + 0x3b4) = Ov107_Mover_New(&cap);
     ((B8 *)(*(int *)(self + 0x3b4) + 8))->f |= 1;

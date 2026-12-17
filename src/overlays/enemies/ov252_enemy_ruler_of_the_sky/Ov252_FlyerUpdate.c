@@ -12,6 +12,10 @@
  * Codegen: compiled with opt_dead_assignments off (push/pop scoped) and the products through the FX_Mul
  * inline; either one alone leaves the climb's difference and low word in swapped registers. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -24,7 +28,6 @@ typedef struct { void *a; void *b; void *c; int d; } CollisionHit;
 extern void Srt_SetRotationQuat(int a, void *b);
 extern int func_ov022_02083f0c(void);
 extern int Ov252_CheckTarget(int *node, VecFx32 *to, int b);
-extern fx16 FX_Atan2(int x, int y);
 extern VecFx32 Ov252_TurnVecY(int angle, VecFx32 *vec);
 
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
@@ -34,7 +37,7 @@ extern const VecFx32 data_02042264;
 extern const VecFx32 data_ov252_020d43c8;
 extern const VecFx32 data_ov252_020d43b0;
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -85,13 +88,13 @@ void Ov252_FlyerUpdate(int *node)
             *(signed char *)(*state + 0x100 + 0xc6) != 5 && *(signed char *)(*state + 0x100 + 0xc6) != 7 &&
             !(*(signed char *)(*state + 0x100 + 0xc6) == 4 && *(u8 *)(*state + 0x579) == 5) &&
             *(signed char *)(*state + 0x100 + 0xc6) != 0xa) {
-            state[4] = FX_Mul(0x6800 - *(int *)(state[2] + 4), 0x800);
+            state[4] = Local_FX_Mul(0x6800 - *(int *)(state[2] + 4), 0x800);
             state[4] = state[4] > 0x100 ? 0x100 : (state[4] < -0x100 ? -0x100 : state[4]);
         }
     }
     *(VecFx32 *)(*state + 0xf0) = *(VecFx32 *)(state + 3);
-    state[3] = FX_Mul(state[3], 0xfc0);
-    state[5] = FX_Mul(state[5], 0xfc0);
+    state[3] = Local_FX_Mul(state[3], 0xfc0);
+    state[5] = Local_FX_Mul(state[5], 0xfc0);
     if (*(signed char *)(*state + 0x100 + 0xc6) == 4) {
         if (!plated) {
             state[0x17] -= *(int *)(node[0] + 0x2c);
@@ -134,10 +137,10 @@ void Ov252_FlyerUpdate(int *node)
         if (Ov252_CheckTarget(node, &toTarget, 0) > 0x20000) {
             aim = Ov252_TurnVecY(FX_Atan2(*(int *)(*(int *)(*state + 0x4e4) + 0x19c),
                                                     *(int *)(*(int *)(*state + 0x4e4) + 0x1a4)), &aim);
-            VEC_Add(&aim, (VecFx32 *)(*(int *)(*state + 0x4e4) + 0x190), &aim);
+            VEC_Add(&aim, (const VecFx32 *)(*(int *)(*state + 0x4e4) + 0x190), &aim);
         } else {
             ScaleVec3Fx12(0xb000, &toTarget, &aim);
-            VEC_Add(&aim, (VecFx32 *)(*(int *)(*state + 0x538) + 0x14), &aim);
+            VEC_Add(&aim, (const VecFx32 *)(*(int *)(*state + 0x538) + 0x14), &aim);
         }
         toTarget.y = 0;
         aim.y = 0x20000;

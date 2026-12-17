@@ -12,5 +12,5 @@ void func_ov022_020a3c78(int arg0, int arg1, int arg2, int arg3) {
     }
     Anim_BlendToTrack((unsigned short *)(*(int *)(arg0 + 0x20) + 4), 0,
                   (unsigned short *)s->slot, (short)arg2, arg3);
-    func_ov022_02097038(arg0, 0);
+    func_ov022_02097038((int)arg0, 0);
 }

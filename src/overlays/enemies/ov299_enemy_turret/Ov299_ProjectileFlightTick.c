@@ -12,8 +12,12 @@
  * effect 2 too on a 0xd-typed surface) and, past 0x3c000 of +0x24 flight time, the flight ends
  * with effect 1 at the position. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
 struct w8 { unsigned int lo : 8, rest : 24; };
@@ -85,12 +89,12 @@ void Ov299_ProjectileFlightTick(int *node)
     scene = *(int *)(*state + 4);
     state[4] += *(int *)(*node + 0x2c) * -0x60 / 0x88;
     cap.seg.p0 = *(VecFx32 *)(state + 6);
-    VEC_Subtract((void *)state[1], state + 6, &cap.seg.dir);
-    cap.seg.scale = VEC_Normalize(&cap.seg.dir, &cap.seg.dir);
+    VEC_Subtract((const VecFx32 *)state[1], (const VecFx32 *)(state + 6), (VecFx32 *)&cap.seg.dir);
+    cap.seg.scale = VEC_NormalizeRet((const VecFx32 *)&cap.seg.dir, (VecFx32 *)&cap.seg.dir);
     cap.radius = *(int *)(*state + 0x80);
     nHits = Ov107_CollectSegmentOverlaps(*state, &cap, hits);
     for (i = 0; i < nHits; i++) {
-        VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x74), &push);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
         push.y = 0;
         VEC_Normalize(&push, &push);
         ScaleVec3Fx12(0x800, &push, &push);
@@ -132,7 +136,7 @@ void Ov299_ProjectileFlightTick(int *node)
             other = entry == 0 ? 0 : *entry;
         } while (other != 0);
     }
-    VEC_Subtract((void *)state[1], state + 6, &step);
+    VEC_Subtract((const VecFx32 *)state[1], (const VecFx32 *)(state + 6), &step);
     last = *(VecFx32 *)(state + 6);
     *(VecFx32 *)(state + 6) = *(VecFx32 *)state[1];
     hit = Collision_CastRayEx(*(void **)(scene + 0x7c), &last, &step, 0);

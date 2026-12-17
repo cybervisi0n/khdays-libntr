@@ -1,3 +1,5 @@
+#include "stubs.h"
+
 /*
  * Ov279_PickBestFacingTarget -- x3 (ov119/...). Pick the best-facing valid target within range.
  * Build the aim vector at aim[] from the owner node (*(self+0x390)+4) via 0202f384 with the const
@@ -7,6 +9,10 @@
  * closest entity whose dot is in (0xc00, +) and whose distance beats the running best AND is under the
  * range gate FX_MUL(*(self+0x2d8), dot). Return the chosen entity (0 if none).
  */
+
+#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_vec.h"
+
 struct flags16 { unsigned short lo : 8; unsigned short hi : 8; };
 
 extern void Vec3TransformViaTempMtx(int *out, int *node, void *basis);
@@ -33,9 +39,9 @@ int Ov279_PickBestFacingTarget(int self, int p2, int p3, int p4) {
         if (((*(int *)(e + 0x40) << 0x1e) >> 0x1f) != 0 &&
             (((struct flags16 *)(e + 0x60))->lo & 1) != 0) {
             int dist, dot;
-            VEC_Subtract((int *)(e + 0x74), (int *)(*(int *)(self + 0x390) + 0x14), dir);
-            dist = VEC_Normalize(dir, dir);
-            dot = VEC_DotProduct(aim, dir);
+            VEC_Subtract((const VecFx32 *)((int *)(e + 0x74)), (const VecFx32 *)((int *)(*(int *)(self + 0x390) + 0x14)), (VecFx32 *)dir);
+            dist = VEC_NormalizeRet((const VecFx32 *)dir, (VecFx32 *)dir);
+            dot = VEC_DotProduct((const VecFx32 *)aim, (const VecFx32 *)dir);
             if (dot >= 0 && dot > 0xc00 && dist < best_dist &&
                 dist < (int)(((long long)*(int *)(self + 0x2d8) * dot + 0x800) >> 12)) {
                 best_dist = dist;

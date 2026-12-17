@@ -8,6 +8,9 @@
  * target's radius) and given to the partner's +0x20 model and +0x48c point. Once the +0x50 timer
  * reaches 2.0 the owner is set down above it, the partner is released and sub-state 8 requested. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -82,7 +85,7 @@ void Ov272_CarryTick(int *node)
         nudge.y = RandNextScaled(0x41) - 0x40;
         nudge.z = RandNextScaled(0x201) - 0x100;
     }
-    VEC_Add((VecFx32 *)(state[2] + 0x190), &nudge, &pos);
+    VEC_Add((const VecFx32 *)(state[2] + 0x190), &nudge, &pos);
     state[0x14] += *(int *)(*node + 0x2c);
     done = state[0x14] >= 0x6000;
     Ov272_PushOutOfWorld(world, &pos, rad, *(int *)(state[2] + 0x80));

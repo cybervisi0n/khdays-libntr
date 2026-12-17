@@ -4,13 +4,16 @@
  * advances by the frame time. The +0x50 velocity is the flattened step from the +4 position to
  * the curve point (capped at 0x800) and the +0x18 heading aims at the target. Reaching 1.0 the
  * bounce ends with sub-state 8. */
+
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
 extern void SetIndexedSlot(void *node, int slot, void *cb);
 
 extern void ScaleVec3Fx12(int scale, void *src, void *dst);
 
 
 
-extern short FX_Atan2(int x, int z);
 extern short data_0203d210[];
 
 void Ov244_BounceTick(int *param_1)
@@ -32,7 +35,7 @@ void Ov244_BounceTick(int *param_1)
         local_28[1] = state[0xe];
         local_28[0] = data_0203d210[angle * 2] << 1;
         local_28[2] = data_0203d210[angle * 2 + 1] << 1;
-        VEC_Add(local_28, (void *)(state[4] + 400), local_28);
+        VEC_Add((const VecFx32 *)local_28, (const VecFx32 *)(state[4] + 400), (VecFx32 *)local_28);
         t = state[0x11] + *(int *)(*param_1 + 0x2c);
         t2 = (int)(((long long)t * t + 0x800) >> 12);
         t3 = (int)(((long long)t2 * t + 0x800) >> 12);
@@ -44,19 +47,19 @@ void Ov244_BounceTick(int *param_1)
             h01 += t2x3;
             ScaleVec3Fx12(h01, local_28, l40);
         }
-        VEC_Add(s34, l40, s34);
+        VEC_Add((const VecFx32 *)s34, (const VecFx32 *)l40, (VecFx32 *)s34);
         ScaleVec3Fx12(t + (t3 - 2 * t2), state + 7, l40);
-        VEC_Add(s34, l40, s34);
+        VEC_Add((const VecFx32 *)s34, (const VecFx32 *)l40, (VecFx32 *)s34);
         ScaleVec3Fx12(t3 - t2, state + 0xa, l40);
-        VEC_Add(s34, l40, s34);
-        VEC_Subtract(s34, (void *)state[1], state + 0x14);
+        VEC_Add((const VecFx32 *)s34, (const VecFx32 *)l40, (VecFx32 *)s34);
+        VEC_Subtract((const VecFx32 *)s34, (const VecFx32 *)state[1], (VecFx32 *)(state + 0x14));
         state[0x15] = 0;
-        mag = VEC_Mag(state + 0x14);
+        mag = VEC_Mag((const VecFx32 *)(state + 0x14));
         if (mag > 0x800) {
-            VEC_Normalize(state + 0x14, state + 0x14);
+            VEC_Normalize((const VecFx32 *)(state + 0x14), (VecFx32 *)(state + 0x14));
             ScaleVec3Fx12(0x800, state + 0x14, state + 0x14);
         }
-        VEC_Subtract((void *)(state[4] + 400), (void *)state[1], l40);
+        VEC_Subtract((const VecFx32 *)(state[4] + 400), (const VecFx32 *)state[1], (VecFx32 *)l40);
         state[6] = FX_Atan2(l40[0], l40[2]);
         if (state[0x11] >= 0x1000) {
             *(signed char *)(*state + 0x1c7) = 8;

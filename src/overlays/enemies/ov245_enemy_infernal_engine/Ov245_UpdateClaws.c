@@ -4,6 +4,9 @@
  * pulled back along its +0x64 direction by its +0x70 reach, turned by that transform. The base
  * update (020c7ca4) follows. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct { int w[11]; } SrtTransform;
@@ -51,7 +54,7 @@ void Ov245_UpdateClaws(char *self)
         *(SrtTransform *)xf = *(SrtTransform *)(*(int *)(self + 0x394) + 4);
         Vec3TransformViaTempMtx(&v, xf, (VecFx32 *)(part + 0x64));
         ScaleVec3Fx12(*(int *)(part + 0x70), &v, &v);
-        VEC_Subtract(xf + 0x10, &v, &v);
+        VEC_Subtract((const VecFx32 *)(xf + 0x10), &v, &v);
         Srt_SetTranslation(xf, &v);
     }
     Ov107_AiState_PostTickBase(self);

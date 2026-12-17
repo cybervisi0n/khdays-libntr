@@ -10,6 +10,9 @@
  * 0x8000 hit requests sub-state 12 and the first drop to half stamina sub-state 13 (+0x80 latched). A
  * sub-state 12 request on a +0x470 carrier is undone. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -71,7 +74,7 @@ int Ov260_OnHit(char *self, int other, struct ActorHitEvent *hit)
         facing.x = data_0203d210[idx * 2];
         facing.y = 0;
         facing.z = data_0203d210[idx * 2 + 1];
-        VEC_Subtract((void *)(other + 0x74), (void *)(*state + 0x74), &d);
+        VEC_Subtract((const VecFx32 *)(other + 0x74), (const VecFx32 *)(*state + 0x74), &d);
         VEC_Normalize(&d, &d);
         if (VEC_DotProduct(&facing, &d) >= 0) {
             frontal = 1;

@@ -10,6 +10,9 @@
  * the owner's +0x39c point reports that point (data_ov255_020d2bb6) and ends the shot, as does
  * running for more than 5.0 (+0x1c); ending clears +0x1c and requests the owner's sub-state 0. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -48,7 +51,7 @@ extern const Cmd14 data_ov255_020d2bb6;
 extern const VecFx32 data_02041dc8;
 extern void Ov255_DriftTick(int *node);
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -82,7 +85,7 @@ void Ov255_HomingShotFlightTick(int *node)
 
     Vec3TransformViaTempMtx(&fwd, (void *)h[8], &data_02042258);
     ScaleVec3Fx12(h[6], &fwd, (VecFx32 *)(h + 2));
-    *(int *)h[9] += FX_Mul(*(int *)(node[0] + 0x2c) * 30, 0x6488) / 32;
+    *(int *)h[9] += Local_FX_Mul(*(int *)(node[0] + 0x2c) * 30, 0x6488) / 32;
     if (*(int *)h[9] > 0x6488 / 2) {
         *(int *)h[9] -= 0x6488;
     }
@@ -91,10 +94,10 @@ void Ov255_HomingShotFlightTick(int *node)
     side.z = 0;
     Vec3TransformViaTempMtx(&side, (void *)h[8], &side);
     ScaleVec3Fx12(0x200, &side, &side);
-    VEC_Add(h + 2, &side, h + 2);
+    VEC_Add((const VecFx32 *)(h + 2), &side, (VecFx32 *)(h + 2));
     n = Ov107_FindNearestObject(h[0], 0);
     if (n != 0) {
-        VEC_Subtract((void *)(*(int *)(n + 0x1d8) + 4), (void *)h[1], &d);
+        VEC_Subtract((const VecFx32 *)(*(int *)(n + 0x1d8) + 4), (const VecFx32 *)h[1], &d);
         VEC_Normalize(&d, &d);
         Quat_FromTwoVectors(&q, &data_02042258, &d);
         dot = VEC_DotProduct(&fwd, &d);
@@ -104,7 +107,7 @@ void Ov255_HomingShotFlightTick(int *node)
         if (dot < 0) {
             dot = 0;
         }
-        h[6] += (FX_Mul(dot, 0x400) + 0x100 - h[6]) / 10;
+        h[6] += (Local_FX_Mul(dot, 0x400) + 0x100 - h[6]) / 10;
     } else {
         h[6] += (0x200 - h[6]) / 10;
     }
@@ -140,7 +143,7 @@ void Ov255_HomingShotFlightTick(int *node)
     {
         int world = *(int *)(h[0] + 4);
 
-        VEC_Subtract((void *)h[1], (void *)(h[0] + 0x39c), &wallDir);
+        VEC_Subtract((const VecFx32 *)h[1], (const VecFx32 *)(h[0] + 0x39c), &wallDir);
         wall = Collision_CastSphereEx(*(void **)(world + 0x7c), (void *)(h[0] + 0x39c), &wallDir, 0x400, 0);
     }
     if (wall != 0 && wall[2] == 0) {

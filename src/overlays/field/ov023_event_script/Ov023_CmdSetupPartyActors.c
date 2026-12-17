@@ -11,6 +11,9 @@
  * the local player's kind picks game field 0x2485 (2 bits: 0 for kinds 0x10 / 0x11, 1, 2 or 3
  * by group) and field 0x2487 (5 bits) takes the kind itself.  Returns 1. */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "nitro/types.h"
 #include "game/archive.h"
 

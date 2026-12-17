@@ -2,6 +2,10 @@
  * target position from the stored reference VecFx32, computes and mirrors the horizontal angle, clears
  * actor hw60 high-byte bits, runs pose setup, and advances to the next callback. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct ActorFlags60 {
@@ -11,7 +15,6 @@ typedef struct ActorFlags60 {
 
 extern int Ov107_FindNearestObject(int actor, int arg);
 
-extern fx16 FX_Atan2(int x, int z);
 extern void Ov107_PostTagUpdate(int actor, int a, int b);
 extern void SetIndexedSlot(void *node, int idx, void *next);
 extern void Ov245_AiStep_QueueAction2OnAnimEnd(void);
@@ -30,7 +33,7 @@ void Ov245_TimerAcquireTargetAngleThenAdvance(int *node) {
     target = Ov107_FindNearestObject(*state, 0);
     state[0x2] = target;
     if (target != 0) {
-        VEC_Subtract((VecFx32 *)(target + 0x74), (VecFx32 *)state[0x3], &delta);
+        VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)state[0x3], &delta);
         angle = FX_Atan2(delta.x, delta.z);
         state[0x4] = state[0x5] = angle;
     }

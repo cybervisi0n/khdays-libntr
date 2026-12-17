@@ -16,6 +16,13 @@
  * the sprite objects (02083920).  Finally status bit 1 (+0x8758c) is raised, the dialogue
  * tween (+0x87564) cleared (02035f84) and the poll state Ov023_ScenePoll (02082ec0) returned. */
 
+#include "nitro/gx/gx_vramcnt.h"
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/printf.h"
+#include "nnsys/gfd/VramManager/gfd_FramePlttVramMan.h"
+#include "nnsys/gfd/VramManager/gfd_FrameTexVramMan.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov023SceneRequest {
@@ -52,7 +59,6 @@ typedef struct Ov023SceneRoot {
 } Ov023SceneRoot;
 
 extern Ov023Scene *NNSi_FndGetCurrentRootHeap(void);
-extern void  MI_CpuFill8(void *pDst, int nValue, unsigned int nSize);
 extern void  StoreGlobalArrayEntry(int nSlot, const void *pTable);          /* register a global table */
 
 extern int   LoadGlobalU16At0(void);                                   /* the global mode halfword */
@@ -82,12 +88,12 @@ extern u8    data_0204c240;                                         /* session b
 
 void *Ov023_SceneInit(Ov023SceneRequest *pRequest)
 {
-    int aMatrix[10];
+    NNSGfdFrmTexVramState aMatrix;
     int i;
 
     data_ov023_0208a784.pScene = NNSi_FndGetCurrentRootHeap();
     MI_CpuFill8(data_ov023_0208a784.pScene, 0, sizeof(Ov023Scene));
-    StoreGlobalArrayEntry(1, data_ov023_0208a384);
+    StoreGlobalArrayEntry((int)1, data_ov023_0208a384);
     StoreGlobalArrayEntry(0x14, data_ov023_0208a66c);
     OS_SPrintf(data_ov023_0208a784.pScene->szName, pRequest->szName);
     data_ov023_0208a784.pScene->nParam = pRequest->nParam44;
@@ -116,18 +122,18 @@ void *Ov023_SceneInit(Ov023SceneRequest *pRequest)
         Gfx_ResetDisplayAndVram(data_ov023_0208a784.pScene->camera, 1);
         Obj_SetWord8(data_ov023_0208a784.pScene->camera, data_ov023_0208a784.pScene->nCameraMode);
         Obj_SetWord4(data_ov023_0208a784.pScene->camera, 0);
-        RegisterNamedTask(1, gOv023Dual3DUpdateName, Ov023_Dual3DUpdate);
-        aMatrix[0] = 0;
-        aMatrix[1] = 0x20000;
-        aMatrix[2] = 0;
-        aMatrix[3] = 0x20000;
-        aMatrix[4] = 0;
-        aMatrix[5] = 0;
-        aMatrix[6] = 0;
-        aMatrix[7] = 0x20000;
-        aMatrix[8] = 0;
-        aMatrix[9] = 0x20000;
-        NNS_GfdSetFrmTexVramState(aMatrix);
+        RegisterNamedTask((int)1, gOv023Dual3DUpdateName, Ov023_Dual3DUpdate);
+        aMatrix.address[0] = 0;
+        aMatrix.address[1] = 0x20000;
+        aMatrix.address[2] = 0;
+        aMatrix.address[3] = 0x20000;
+        aMatrix.address[4] = 0;
+        aMatrix.address[5] = 0;
+        aMatrix.address[6] = 0;
+        aMatrix.address[7] = 0x20000;
+        aMatrix.address[8] = 0;
+        aMatrix.address[9] = 0x20000;
+        NNS_GfdSetFrmTexVramState(&aMatrix);
         GX_SetBankForTexPltt(0x20);
         GX_SetBankForOBJ(0x40);
         NNS_GfdResetFrmPlttVramState();

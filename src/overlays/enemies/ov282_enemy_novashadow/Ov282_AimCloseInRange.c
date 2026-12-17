@@ -9,13 +9,17 @@
  * 0x6000 and hand off to the 020d280c state.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/engine.h"
+#include "stubs.h"
 
 extern int  Ov107_FindNearestObject(int obj, int flag);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 
-extern fx16  FX_Atan2(int x, int z);
 extern int  Ov107_ActionResource_GetOffsetAndScale(int obj, void *out);
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
 extern void Ov282_AimSteerFireWhenReady(void);
@@ -33,9 +37,9 @@ void Ov282_AimCloseInRange(int *self) {
         SetIndexedSlot((int)self, *(signed char *)((int)self + 0x20), 0);
         return;
     }
-    VEC_Subtract((void *)(target + 0x190), (void *)state[1], v);
+    VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)state[1], (VecFx32 *)v);
     v[1] = 0;
-    height = VEC_Normalize(v, v);
+    height = VEC_NormalizeRet((const VecFx32 *)v, (VecFx32 *)v);
     state[0xa] = FX_Atan2(v[0], v[2]);
     height = height - *(int *)(state[4] + 0x80) - *(int *)(*state + 0x80);
     factor = Ov107_ActionResource_GetOffsetAndScale(*(int *)(*state + 0x3b8), w);

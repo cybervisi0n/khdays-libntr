@@ -19,17 +19,11 @@
  * settled point becomes the part's position.
  */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
-
-struct VecFx32 {
-    int x;
-    int y;
-    int z;
-};
-
-struct MtxFx33 {
-    int m[3][3];
-};
 
 /* Ov022ActorNode */
 struct ActorNode {
@@ -44,14 +38,14 @@ struct Actor {
     u8 pad024[0x42];
     short nSlotIndex;                /* 0x066 */
     u8 pad068[0x424];
-    struct VecFx32 vecAim;           /* 0x48c */
+    VecFx32 vecAim;           /* 0x48c */
 };
 
 /* Ov022SlotPart */
 struct SlotPart {
     int nTimer;                      /* 0x000 */
-    struct VecFx32 vecPos;           /* 0x004 */
-    struct VecFx32 vecVel;           /* 0x010 */
+    VecFx32 vecPos;           /* 0x004 */
+    VecFx32 vecVel;           /* 0x010 */
     u16 nSlotFlags;                  /* 0x01c */
     u8 pad01e[0x7a];
     u16 nAngle;                      /* 0x098 */
@@ -75,7 +69,7 @@ struct ActorSlot {
     u8 pad00a[0x7a];
     u16 nAngle;                      /* 0x084 */
     u8 pad086[0x26];
-    struct VecFx32 vecAim;           /* 0x0ac */
+    VecFx32 vecAim;           /* 0x0ac */
     u8 pad0b8[0x58];
     s8 nSlotIndex;                   /* 0x110 */
     u8 pad111[0xb];
@@ -111,26 +105,21 @@ struct ReactionCtx {
 
 extern short data_0203d210[];            /* sin, cos pairs by angle >> 4 */
 
-extern struct VecFx32 *func_ov022_0208a96c(struct ReactionCtx *pCtx);
-extern void MTX_RotY33_(struct MtxFx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(struct VecFx32 *pVec, struct MtxFx33 *pMtx,
-                          struct VecFx32 *pOut);
+extern VecFx32 *func_ov022_0208a96c(struct ReactionCtx *pCtx);
 
-extern void VEC_MultAdd(int nScale, struct VecFx32 *pA, struct VecFx32 *pB,
-                        struct VecFx32 *pOut);
 extern void Ov022_BindBlockAnimations(struct ReactionCtx *pCtx, void *pTarget,
                                 u16 *pFlags, int nIndex);
 extern int Ov022_ClampReactionForKind10(int nKind, int nReaction);
-extern void func_ov022_0208acdc(struct ReactionCtx *pCtx, struct VecFx32 *pAim,
+extern void func_ov022_0208acdc(struct ReactionCtx *pCtx, VecFx32 *pAim,
                                 int nReaction);
 extern void func_ov022_020b15a4(void *pLevelAnim, u16 *pBinding);
 extern int Ov022_ValidateTargetRef(struct Actor *pActor);
-extern struct VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);
-extern void ScaleVec3Fx12(int nFactor, struct VecFx32 *pSrc,
-                          struct VecFx32 *pDst);
+extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);
+extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc,
+                          VecFx32 *pDst);
 extern int Rand16NextScaled(u32 nRange);
-extern void Ov022_SettlePointOnGround(struct VecFx32 *pOut, struct ReactionCtx *pCtx,
-                                struct VecFx32 *pOrigin, struct VecFx32 *pDir,
+extern void Ov022_SettlePointOnGround(VecFx32 *pOut, struct ReactionCtx *pCtx,
+                                VecFx32 *pOrigin, VecFx32 *pDir,
                                 int nRadius, unsigned int nGroup);
 
 /* Byte-exact only with dead-assignment elimination off for this function (as ov004 dd70,
@@ -140,11 +129,11 @@ extern void Ov022_SettlePointOnGround(struct VecFx32 *pOut, struct ReactionCtx *
 #pragma opt_dead_assignments off
 void Ov022_EnterGroundReaction(struct ReactionCtx *pCtx)
 {
-    struct MtxFx33 mtx;
-    struct VecFx32 vecAim;
-    struct VecFx32 vecDir;
-    struct VecFx32 vecJitter;
-    struct VecFx32 vecSettled;
+    MtxFx33 mtx;
+    VecFx32 vecAim;
+    VecFx32 vecDir;
+    VecFx32 vecJitter;
+    VecFx32 vecSettled;
     struct Actor *pActor;
     struct ActorSlot *pSlot;
     u16 nAngle;
@@ -164,8 +153,8 @@ void Ov022_EnterGroundReaction(struct ReactionCtx *pCtx)
     nCos = data_0203d210[nIndex + 1];
     nSin = data_0203d210[nIndex];
     MTX_RotY33_(&mtx, nSin, nCos);
-    MTX_MultVec33(&vecAim, &mtx, &vecAim);
-    VEC_Add(&vecAim, &pActor->vecAim, &vecAim);
+    MTX_MultVec33((const VecFx32 *)&vecAim, &mtx, (VecFx32 *)&vecAim);
+    VEC_Add(&vecAim, (const VecFx32 *)&pActor->vecAim, &vecAim);
     Ov022_BindBlockAnimations(pCtx, (u8 *)pCtx->pLevelAnim + 4, &pSlot->nFlags, 0);
     func_ov022_0208acdc(pCtx, &vecAim, Ov022_ClampReactionForKind10(pSlot->nKind, 0));
     pPart = 0;

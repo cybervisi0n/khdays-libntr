@@ -14,6 +14,9 @@
  * Any other kind ends into state 5 (flag bit 36 with flag-2 bit 7) or 4.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -156,7 +159,7 @@ int Ov022_StepChargeState(struct Actor *pActor)
                 vecDir.z = (int)(((long long)nCosNeg * TURN_SPEED + 0x800) >> 12);
                 vecFlat = vecDir;
                 vecFlat.y = 0;
-                VEC_Add(&pActor->vecStep, &vecFlat, &pActor->vecStep);
+                VEC_Add((const VecFx32 *)&pActor->vecStep, &vecFlat, (VecFx32 *)&pActor->vecStep);
             }
         }
         pActor->bStateOver = pActor->pfnPostDraw(pActor);

@@ -16,12 +16,15 @@
  * table loads issue before the stores. One of a 3-member family (family).
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 extern int *Ov107_FindNearestObject(int a, int b);
 
-extern fx16 FX_Atan2(int a, int b);
 extern void ScaleVec3Fx12(int s, VecFx32 *v, VecFx32 *out);
 extern void SetIndexedSlot(void *self, int idx, void *cb);
 extern void Ov267_ChargeAttackTick(void);
@@ -42,7 +45,7 @@ void Ov267_EnterFaceTargetB(void *self) {
         SetIndexedSlot(self, *(signed char *)((char *)self + 0x20), 0);
         return;
     }
-    VEC_Subtract((char *)tgt + 0x190, (void *)ctx[2], &d);
+    VEC_Subtract((const VecFx32 *)((char *)tgt + 0x190), (const VecFx32 *)ctx[2], &d);
     FX_Atan2(d.x, d.z);
     idx = ANG2IDX(ctx[0xd]);
     ctx[0xa] = data_0203d210[idx * 2];

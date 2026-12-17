@@ -6,7 +6,11 @@
  * orientation faces the drift (data_02042258). Once the +0x1c timer passes 1.0 the velocity is
  * kept at +0x50, pose 3 plays and the node moves to 020cdcb8. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 struct v3 { int x, y, z; };
 extern int  Ov107_FindNearestObject(int obj, int flag);
@@ -39,8 +43,8 @@ void Ov273_CircleStrafeTick(int *self) {
         return;
     }
     actor = *state;
-    VEC_Subtract((void *)(target + 0x74), (void *)(actor + 0x74), &dir);
-    d = VEC_Normalize(&dir, &dir);
+    VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)(actor + 0x74), (VecFx32 *)&dir);
+    d = VEC_NormalizeRet((const VecFx32 *)&dir, (VecFx32 *)&dir);
     {
         int reach = *(int *)(target + 0x80) + *(int *)(actor + 0x80) + 0x800;
         if (d > reach) d -= reach;
@@ -49,10 +53,10 @@ void Ov273_CircleStrafeTick(int *self) {
     if (d > 0x800) d = 0x800;
     state[0x17] = d;
     ScaleVec3Fx12(*(volatile int *)(state + 0x17), &dir, state + 3); /* ROM reloads +0x5c after the store */
-    VEC_CrossProduct(state[6] == 1 ? &data_02042264 : &data_02042240, &dir, &side);
-    VEC_Normalize(&side, &side);
+    VEC_CrossProduct((const VecFx32 *)(state[6] == 1 ? &data_02042264 : &data_02042240), (const VecFx32 *)&dir, (VecFx32 *)&side);
+    VEC_Normalize((const VecFx32 *)&side, (VecFx32 *)&side);
     ScaleVec3Fx12(0xc00, &side, &drift);
-    VEC_Add(state + 3, &drift, state + 3);
+    VEC_Add((const VecFx32 *)(state + 3), (const VecFx32 *)&drift, (VecFx32 *)(state + 3));
     ScaleVec3Fx12(0x800, state + 3, state + 3);
     Quat_FromTwoVectors(state + 0xe, &data_02042258, &side);
     state[7] += *(int *)(self[0] + 0x2c);

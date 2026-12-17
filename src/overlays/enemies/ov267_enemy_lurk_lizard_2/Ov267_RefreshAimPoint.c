@@ -14,6 +14,10 @@ extern VecFx32 data_02041dc8;
  * from the previous hit and stores its length at owner+0x578. Once the actor is no
  * longer held (obj+0xad), stop: cancel the pending animation, and clear the cached
  * point, its distance and the two stance bytes. */
+
+#include "nitro/fx/fx_vec.h"
+#include "nnsys/g3d/util.h"
+
 void Ov267_RefreshAimPoint(int obj, int param_2) {
     Probe probe;
     VecFx32 hit;
@@ -22,9 +26,9 @@ void Ov267_RefreshAimPoint(int obj, int param_2) {
     short v;
 
     Obj_RenderModel(obj, param_2);
-    if (NNS_G3dGetResultMtx(*(int *)(obj + 0x88) + 0x20, &probe, 0, *(int *)(owner + 0x588)) != 0) {
+    if (NNS_G3dGetResultMtx((const NNSG3dRenderObj *)(*(int *)(obj + 0x88) + 0x20), (MtxFx43 *)&probe, (MtxFx33 *)0, *(int *)(owner + 0x588)) != 0) {
         hit = probe.pos;
-        VEC_Subtract(&hit, (void *)(owner + 0x4e4), &delta);
+        VEC_Subtract(&hit, (const VecFx32 *)(owner + 0x4e4), &delta);
         *(VecFx32 *)(owner + 0x4e4) = hit;
         *(int *)(owner + 0x578) = VEC_Mag(&delta);
     }

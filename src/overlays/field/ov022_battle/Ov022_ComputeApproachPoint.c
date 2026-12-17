@@ -1,6 +1,9 @@
 /* Computes where an actor approaches a target from: the distance and its facing relative to the
  * direction to the target, within the scan distance (larger with ability 0x55). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"

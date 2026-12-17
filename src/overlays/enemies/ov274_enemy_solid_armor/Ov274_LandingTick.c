@@ -8,6 +8,9 @@
  * +0x24 hook, where reaction 0x163 mode 0xa fires. Once the +0xc idle byte clears sub-state 2
  * is requested and the state ends. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -87,12 +90,12 @@ static inline void SweepFoot(struct Ov274State *state, int nFoot, PosMsg tmpl, i
     i = 0;
     if (n > 0) {
         do {
-            VEC_Subtract((void *)(hits[i] + 0x74), &psphere->pos, &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&psphere->pos, &push);
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x800, &push, &push);
             if (Ov107_InvokeHitCallback(hits[i], state->pOwner, state->pOwner, 1, &push, 0) != 0) {
                 msg = tmpl;
-                VEC_Add((void *)(hits[i] + 0x74), &psphere->pos, &at);
+                VEC_Add((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&psphere->pos, &at);
                 ScaleVec3Fx12(0x800, &at, &at);
                 SendPos(state, &msg, &at);
                 Ov107_BuildAndSendUpdate(state->pOwner, 0x163, 0xa, &at);

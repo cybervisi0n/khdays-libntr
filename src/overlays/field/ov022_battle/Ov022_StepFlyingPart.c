@@ -11,9 +11,13 @@
  * every 0x36000 timer units. The sequence tracks are updated on the way out.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 struct Actor;
 
@@ -97,14 +101,10 @@ struct MoveProbe {
 
 extern int Ov022_ValidateTargetRef(struct Actor *pActor);
 extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB,
-                         VecFx32 *pOut);
 
 
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc,
                           VecFx32 *pDst);
-extern void VEC_MultAdd(int nScale, VecFx32 *pA, VecFx32 *pB,
-                        VecFx32 *pOut);
 
 extern int Ov022_ClampReactionForKind10(int nState, int nReaction);
 extern void Ov022_EndPartRun(struct ReactionCtx *pCtx,
@@ -153,13 +153,13 @@ int Ov022_StepFlyingPart(struct ReactionCtx *pCtx, struct SlotPart *pPart,
         vecStep = pPart->vecVel;
         if (Ov022_ValidateTargetRef(pActor) != 0
             && pPart->nTimer >= pShot->nHomingDelay) {
-            VEC_Subtract(func_ov022_020ad0c0(pActor), &vecAt, &vecDir);
+            VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(pActor)), &vecAt, &vecDir);
             vecDir.y = 0;
             vecStep.y = 0;
-            if (VEC_Mag(&pPart->vecVel) <= 0) {
+            if (VEC_Mag((const VecFx32 *)&pPart->vecVel) <= 0) {
                 vecStep = vecDir;
             }
-            VEC_Normalize(&vecDir, &vecDir);
+            VEC_NormalizeRet(&vecDir, &vecDir);
             VEC_Normalize(&vecStep, &vecStep);
             ScaleVec3Fx12(pShot->nTag, &vecDir, &vecDir);
             VEC_MultAdd(FX32_ONE - pShot->nTag, &vecStep, &vecDir, &vecStep);
@@ -204,7 +204,7 @@ int Ov022_StepFlyingPart(struct ReactionCtx *pCtx, struct SlotPart *pPart,
         }
         Ov022_MovePartTo(pCtx, pPart, &vecAt, &pPart->vecVel);
         if (pPart->nState == STATE_LIVE) {
-            VEC_Add(&vecAt, &pPart->vecVel, &vecAt);
+            VEC_Add(&vecAt, (const VecFx32 *)&pPart->vecVel, &vecAt);
             pPart->vecAt = vecAt;
         }
         if (pPart->nTimer % TRAIL_PERIOD == 0) {

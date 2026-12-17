@@ -7,6 +7,9 @@
  * all three attached (bit 1 of +0x5c), two placements from the +0x64 pose (+0x388 on the +0x22c
  * list with bit 1 of its +8 low byte, +0x38c on the +0x144 list) and three +0x394 slots (020d07f0). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/archive.h"
@@ -39,13 +42,6 @@ extern int *List_InsertSorted(void *list, int stride, int max);
 extern int Ov107_CloneResourceTransform(void *pose);
 extern int Ov245_Child_New(int self);
 extern const char gOv245BoneTag00Name[];
-
-static inline void VEC_Set(VecFx32 *v, int x, int y, int z)
-{
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
 
 void Ov245_CarrierActorInit(int selfArg) {
     char *self = (char *)selfArg;
@@ -85,7 +81,7 @@ void Ov245_CarrierActorInit(int selfArg) {
         CreateSubitemInstance0xB4((void *)(ARCHIVE_HANDLE(*(int *)((char *)os + 0x88), 3)));
     ((struct Ov245Self *)self)->slots[2].pItem = CreateSubitemInstance0xB4(Ov107_PackTextureHandle(pool, 0x1a));
     for (i = 0; i < 3; i++) {
-        Ov107_EnqueueValue(self, ((struct Ov245Self *)self)->slots[i].pItem);
+        Ov107_EnqueueValue((int)self, ((struct Ov245Self *)self)->slots[i].pItem);
         *(int *)(((struct Ov245Self *)self)->slots[i].pItem + 0x5c) |= 2;
     }
     *(int **)(self + 0x388) = List_InsertSorted((void *)(self + 0x22c), 0x10, 0x64);
@@ -94,6 +90,6 @@ void Ov245_CarrierActorInit(int selfArg) {
     slot = List_InsertSorted((void *)(self + 0x144), 4, 0x64);
     *(int *)(self + 0x38c) = *slot = Ov107_CloneResourceTransform((void *)(self + 0x64));
     for (i = 0; i < 3; i++) {
-        ((struct Ov245Nodes *)self)->nodes[i] = Ov245_Child_New(self);
+        ((struct Ov245Nodes *)self)->nodes[i] = Ov245_Child_New((int)self);
     }
 }

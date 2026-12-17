@@ -5,8 +5,12 @@
  * rests at height 0 on the owner's +4 transform and records its slot (+0x24) and kind (+0x25).
  * Returns the spawn handle. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { VecFx32 v[8]; } Ring8;
 typedef struct { void *a; void *b; void *c; int d; } CollisionHit;
@@ -59,8 +63,8 @@ int Ov252_SpawnBomb(char *self, int owner, VecFx32 *pos, signed char slot, u8 ki
         if (((struct Spawner *)self)->pair[i].active == 0) {
             continue;
         }
-        VEC_Subtract((VecFx32 *)(((struct Spawner *)self)->pair[i].obj + 0x14), &p, &d);
-        if (VEC_Normalize(&d, &d) >= 0x6000) {
+        VEC_Subtract((const VecFx32 *)(((struct Spawner *)self)->pair[i].obj + 0x14), &p, &d);
+        if (VEC_NormalizeRet(&d, &d) >= 0x6000) {
             continue;
         }
         {
@@ -69,7 +73,7 @@ int Ov252_SpawnBomb(char *self, int owner, VecFx32 *pos, signed char slot, u8 ki
                 a = zero;
                 item = *(int *)(bomb->spawner + 4);
                 b = down;
-                VEC_Add(&p, &cur.v[j], &a);
+                VEC_Add(&p, (const VecFx32 *)&cur.v[j], &a);
                 a.y = 0x10000;
                 {
                     CollisionHit *hit = Collision_CastRay(*(void **)(item + 0x7c), &a, &b);

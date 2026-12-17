@@ -5,9 +5,13 @@
  * effect (7 for cylinder/sphere, 0 otherwise) at the sphere's scaled contact or the victim, and is
  * marked struck. Any hit sounds the attack (020cd148 mode 4). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 typedef struct { VecFx32 p0; VecFx32 dir; int nLength; int nRadius; } Segment;
 
@@ -58,10 +62,10 @@ void Ov260_AttackSweep(int *state, int kind, VecFx32 *sphere, void *cyl, void *s
         if ((*((u8 *)state + 0x79) & bit) != 0) {
             continue;
         }
-        VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x74), &push);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
         VEC_Normalize(&push, &dir);
         push.y = 0;
-        if (VEC_Normalize(&push, &push) == 0) {
+        if (VEC_NormalizeRet(&push, &push) == 0) {
             push = data_02042258;
         }
         ScaleVec3Fx12(0x800, &push, &push);
@@ -74,7 +78,7 @@ void Ov260_AttackSweep(int *state, int kind, VecFx32 *sphere, void *cyl, void *s
             VEC_Add(&dir, sphere, &dir);
             func_ov107_020c0b90(*state, effect, dir, 0);
         } else {
-            VEC_Add((void *)(hits[i] + 0x74), &push, &dir);
+            VEC_Add((const VecFx32 *)(hits[i] + 0x74), &push, &dir);
             func_ov107_020c0b90(*state, effect, dir, 0);
         }
         *((u8 *)state + 0x79) |= bit;

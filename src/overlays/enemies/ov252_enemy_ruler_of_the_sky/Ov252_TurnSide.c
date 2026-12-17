@@ -2,11 +2,14 @@
  * cone (turn below 0x1a87) or shorter than twice the actor's +0x80 radius, else 2 for a turn to one
  * side and 1 for the other (turn from the +0x54 heading, 0203cd20). */
 
+#include "nitro/fx/fx_trig.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern const short data_0203d210[];
 
@@ -22,7 +25,7 @@ u8 Ov252_TurnSide(int *state, VecFx32 v)
                              FX_MUL(data_0203d210[im * 2 + 1], data_0203d210[ia * 2 + 1]));
     int mag = turn < 0 ? -turn : turn;
 
-    if (mag < 0x1a87 || (state = (int *)*state, VEC_Normalize(&v, &v) < state[0x20] * 2)) {
+    if (mag < 0x1a87 || (state = (int *)*state, VEC_NormalizeRet(&v, &v) < state[0x20] * 2)) {
         return 0;
     }
     return turn >= 0 ? 2 : 1;

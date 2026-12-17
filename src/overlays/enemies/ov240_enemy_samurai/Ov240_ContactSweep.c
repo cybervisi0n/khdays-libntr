@@ -5,8 +5,12 @@
  * along the push and the id bit is set. When anything was hit, reaction 0x139 mode 9 fires at
  * the +8 point. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { VecFx32 pos; int radius; } Sphere;
 
@@ -47,7 +51,7 @@ void Ov240_ContactSweep(int *state, int kind)
     hit = 0;
     ahead.y = 0;
     ScaleVec3Fx12(probe.radius, &ahead, &ahead);
-    VEC_Add(&ahead, &probe.pos, &probe.pos);
+    VEC_Add(&ahead, (const VecFx32 *)&probe.pos, (VecFx32 *)&probe.pos);
     n = Ov107_CollectSphereOverlaps(*state, &probe, hits);
     i = 0;
     if (n > 0) {
@@ -55,17 +59,17 @@ void Ov240_ContactSweep(int *state, int kind)
         do {
             mask = (1 << *(unsigned short *)(hits[i] + 2)) & 0xff;
             if ((*(u8 *)(state + 0xf) & mask) == 0) {
-                VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x74), &push);
+                VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
                 VEC_Normalize(&push, &dir);
                 push.y = 0;
-                if (VEC_Normalize(&push, &push) == 0) {
+                if (VEC_NormalizeRet(&push, &push) == 0) {
                     push = fwd;
                 }
                 ScaleVec3Fx12(0x800, &push, &push);
                 if (Ov107_InvokeHitCallback(hits[i], *state, *state, kind, &push, 0) != 0) {
                     ScaleVec3Fx12(probe.radius, &dir, &dir);
                     VEC_Add(&dir, &push, &dir);
-                    VEC_Add(&dir, &probe, &dir);
+                    VEC_Add(&dir, (const VecFx32 *)&probe, &dir);
                     func_ov107_020c0b90(*state, 3, dir, 0);
                     *(u8 *)(state + 0xf) |= mask;
                     hit = 1;

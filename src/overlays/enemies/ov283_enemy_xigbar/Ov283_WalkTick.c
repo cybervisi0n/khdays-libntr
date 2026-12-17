@@ -6,6 +6,10 @@
  * and dashes (5), else move 4 (+0x7c = the roll passed 2.36, +0x3c cleared). While walking within
  * twice the +0x80 range a one-time (+0x78) d100 roll over 70 makes the next move 7. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern int Ov283_MeasureTargetGap(int *node);
@@ -16,7 +20,6 @@ extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern int Collision_CastSphereEx(int collision, VecFx32 *origin, VecFx32 *dir, int radius, void *ignore);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern const short data_0203d210[];
 
 #define ANG2IDX(a) ((unsigned short)(((long long)(a) * 0x28be60db9391LL + 0x80000000000LL) >> 44) >> 4)
@@ -67,7 +70,7 @@ void Ov283_WalkTick(int *node)
                     dir.y = 0;
                     dir.z = data_0203d210[idx + 1];
                 }
-                VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x390) + 0x74), (VecFx32 *)(*state + 0x74), &out);
+                VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x390) + 0x74), (const VecFx32 *)(*state + 0x74), &out);
                 VEC_Normalize(&out, &out);
                 state[0xe] = state[0x10] = FX_Atan2(out.x, out.z);
                 *(signed char *)(*state + 0x1c7) = 5;

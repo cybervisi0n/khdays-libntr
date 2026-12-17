@@ -7,6 +7,9 @@
  * An accepted hit sends message 0 at the entity (or the matching point on the sphere) and marks it;
  * any hit fires reaction 0x4f (attack 6) or 0x51 at the +8 target. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -77,7 +80,7 @@ void Ov227_AttackSweep(int *state, int kind, void *box)
             off.y = 0;
             off.z = data_0203d210[idx * 2 + 1];
             ScaleVec3Fx12(0x2785, &off, &off);
-            VEC_Add(&off, &sphere.pos, &sphere.pos);
+            VEC_Add(&off, (const VecFx32 *)&sphere.pos, (VecFx32 *)&sphere.pos);
         }
         n = Ov107_CollectSphereOverlaps(*state, &sphere, hits);
     }
@@ -90,10 +93,12 @@ void Ov227_AttackSweep(int *state, int kind, void *box)
             if ((*mask & bit) != 0) {
                 continue;
             }
-            VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x74), &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
             VEC_Normalize(&push, &pos);
             push.y = 0;
-            if (VEC_Normalize(&push, &push) == 0) {
+            if (VEC_Mag(&push) != 0) {
+                VEC_Normalize(&push, &push);
+            } else {
                 push = data_02042258;
             }
             ScaleVec3Fx12(0x1000, &push, &push);
@@ -149,7 +154,7 @@ void Ov227_AttackSweep(int *state, int kind, void *box)
                     pos = *(VecFx32 *)(hits[i] + 0x74);
                 } else {
                     ScaleVec3Fx12(sphere.nRadius, &pos, &pos);
-                    VEC_Add(&pos, &sphere.pos, &pos);
+                    VEC_Add(&pos, (const VecFx32 *)&sphere.pos, &pos);
                 }
                 func_ov107_020c0b90(*state, 0, pos, 0);
                 hit = 1;

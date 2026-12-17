@@ -12,6 +12,9 @@
  * The drift itself is decayed at the end, whatever happened to the step.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -41,7 +44,7 @@ void Ov022_TakeDriftStep(struct Actor *pActor, VecFx32 *pOut)
     VecFx32 vecStep;
     int nFall;
 
-    if (VEC_Mag(&pActor->vecDrift) <= DRIFT_FLOOR) {
+    if (VEC_Mag((const VecFx32 *)&pActor->vecDrift) <= DRIFT_FLOOR) {
         pActor->vecDrift.z = 0;
         pActor->vecDrift.y = 0;
         pActor->vecDrift.x = 0;

@@ -8,11 +8,15 @@
  * there, animation 0x19 plays, reaction 0x147 mode 0xc fires at it, the +0x4c timer restarts and the
  * tick hands over to 020d5794. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 
 typedef struct { int x, y, z; } Vec3;
 typedef struct { Vec3 pos; int radius; } Sphere;
-typedef struct { int m[9]; } Mtx33;
 struct Bits17a { unsigned char b0 : 1; };
 struct Shards { char pad[0x3c0]; int shards[8]; };
 
@@ -21,9 +25,7 @@ extern void ScaleVec3Fx12(int scale, Vec3 *v, Vec3 *out);
 extern int Collision_CastRay(int collision, Vec3 *start, Vec3 *ray);
 extern void ScaleVec3Fixed27(int scale, Vec3 *in, Vec3 *out);
 
-extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
 extern int RandNextScaled(int bound);
-extern void MTX_MultVec33(const Vec3 *pIn, const Mtx33 *pMtx, Vec3 *pOut);
 extern void Ov230_SetTwoVecsAndFlag(int shard, Vec3 at, Vec3 dir);
 extern void Ov230_ContactSweep(int *ctx, int kind, Sphere *sphere, void *box);
 extern void func_ov107_020c0b90(int actor, int a, Vec3 v, int b);
@@ -39,7 +41,7 @@ void Ov230_SlamTick(int self)
 {
     int *ctx;
     Sphere sphere;
-    Mtx33 mtx;
+    MtxFx33 mtx;
     Vec3 pos;
     Vec3 ray;
     Vec3 dir;
@@ -76,7 +78,7 @@ void Ov230_SlamTick(int self)
             hit = Collision_CastRay(*(int *)(world + 0x7c), &pos, &ray);
             if (hit != 0) {
                 ScaleVec3Fixed27(*(int *)(hit + 0xc), &ray, &ray);
-                VEC_Add(&ray, &pos, &pos);
+                VEC_Add((const VecFx32 *)&ray, (const VecFx32 *)&pos, (VecFx32 *)&pos);
                 ground = pos.y;
             }
             dir = data_02042240;
@@ -87,8 +89,8 @@ void Ov230_SlamTick(int self)
                 pos.z = RandNextScaled(0x3800) + 0x1800;
                 pos.x = 0;
                 pos.y = 0;
-                MTX_MultVec33(&pos, &mtx, &pos);
-                VEC_Add(&pos, (Vec3 *)ctx[3], &pos);
+                MTX_MultVec33((const VecFx32 *)&pos, &mtx, (VecFx32 *)&pos);
+                VEC_Add((const VecFx32 *)&pos, (const VecFx32 *)((Vec3 *)ctx[3]), (VecFx32 *)&pos);
                 pos.y = ground;
                 Ov230_SetTwoVecsAndFlag(((struct Shards *)ctx[0])->shards[i], pos, dir);
             }
@@ -97,7 +99,7 @@ void Ov230_SlamTick(int self)
     }
 
     sphere = *(Sphere *)(ctx[0] + 0x494);
-    VEC_Add(&sphere.pos, (Vec3 *)((char *)ctx + 0x10), &sphere.pos);
+    VEC_Add((const VecFx32 *)&sphere.pos, (const VecFx32 *)((Vec3 *)((char *)ctx + 0x10)), (VecFx32 *)&sphere.pos);
     Ov230_ContactSweep(ctx, 2, &sphere, 0);
     if (((struct Bits17a *)(ctx[0] + 0x17a))->b0 == 0) {
         return;

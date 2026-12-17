@@ -6,6 +6,9 @@
  * (+0x17a bit 0) or past 10.0, the message data_ov244_020d378e carries the +4 point lowered by 1.5,
  * reaction 0x113 mode 9 fires there, the hook receives the message and pose 0 is requested. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -73,10 +76,10 @@ void Ov244_DiveImpactTick(int *node)
             continue;
         }
         msg = data_ov244_020d3780;
-        VEC_Subtract((void *)state[1], (void *)(hits[i] + 0x74), &point);
+        VEC_Subtract((const VecFx32 *)state[1], (const VecFx32 *)(hits[i] + 0x74), &point);
         VEC_Normalize(&point, &point);
         ScaleVec3Fx12(*(int *)(hits[i] + 0x80), &point, &point);
-        VEC_Add((void *)(hits[i] + 0x74), &point, &point);
+        VEC_Add((const VecFx32 *)(hits[i] + 0x74), &point, &point);
         PACK(msg, scratchX, *(Fx32 *)&point.x, 5);
         PACK(msg, scratchY, *(Fx32 *)&point.y, 8);
         PACK(msg, scratchZ, *(Fx32 *)&point.z, 11);

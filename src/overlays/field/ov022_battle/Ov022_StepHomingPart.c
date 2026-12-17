@@ -1,6 +1,9 @@
 /* Steers a launched part towards its target: when the target is valid and ahead, turns its velocity
  * towards it within its turn rate, moves it and plays its reaction on reach. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -55,14 +58,10 @@ struct SlotPart {
 
 extern int Ov022_ValidateTargetRef(void *pActor);
 extern VecFx32 *func_ov022_020ad0c0(void *pActor);
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b,
-                         VecFx32 *pOut);
 
 
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc,
                           VecFx32 *pDst);
-extern void VEC_MultAdd(int nScale, VecFx32 *pVec,
-                        VecFx32 *pAdd, VecFx32 *pDst);
 extern int func_ov022_0208a9ac(int nSpeed, int nDecay, int nTimer);
 
 extern void Ov022_MovePartTo(struct ReactionCtx *pCtx,
@@ -91,14 +90,14 @@ int Ov022_StepHomingPart(struct ReactionCtx *pCtx, struct SlotPart *pPart,
         vecAt = pPart->vecAt;
         if (Ov022_ValidateTargetRef(pActor) != 0
             && pPart->nTimer >= pOwner->nMark) {
-            VEC_Subtract(func_ov022_020ad0c0(pActor), &vecAt, &vecToTarget);
-            if (VEC_DotProduct(&vecToTarget, &pPart->vecVel) >= -DOT_LIMIT) {
+            VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(pActor)), &vecAt, &vecToTarget);
+            if (VEC_DotProduct(&vecToTarget, (const VecFx32 *)&pPart->vecVel) >= -DOT_LIMIT) {
                 VEC_Normalize(&vecToTarget, &vecToTarget);
-                VEC_Normalize(&pPart->vecVel, &pPart->vecVel);
+                VEC_Normalize((const VecFx32 *)&pPart->vecVel, (VecFx32 *)&pPart->vecVel);
                 ScaleVec3Fx12(pOwner->nTag, &vecToTarget, &vecToTarget);
                 VEC_MultAdd(FX32_ONE - pOwner->nTag, &pPart->vecVel,
                             &vecToTarget, &pPart->vecVel);
-                VEC_Normalize(&pPart->vecVel, &pPart->vecVel);
+                VEC_Normalize((const VecFx32 *)&pPart->vecVel, (VecFx32 *)&pPart->vecVel);
                 if (GetFrameRateMode() == FRAME_RATE_20FPS) {
                     nSpeed = pOwner->nRate * 3 / 2;
                 } else {
@@ -117,7 +116,7 @@ int Ov022_StepHomingPart(struct ReactionCtx *pCtx, struct SlotPart *pPart,
         pPart->vecAt = vecAt;
         Ov022_MovePartTo(pCtx, pPart, &vecAt, &pPart->vecVel);
         if (pPart->nState == STATE_LIVE
-            && (VEC_Distance(&pPart->vecPos, &vecAt) > pOwner->nReach
+            && (VEC_Distance((const VecFx32 *)&pPart->vecPos, &vecAt) > pOwner->nReach
                 || pPart->nTimer >= pOwner->nWindow)) {
             Ov022_EndPartRun(pCtx, pPart,
                                 Ov022_ClampReactionForKind10(pOwner->nState,

@@ -11,6 +11,9 @@
  * cleared, player (+0x180) and current entry (+0x179) -1, the link table (+0x178) 1 -- or 5 in
  * mission 0x25a (ov002 0206b84c).  Returns the table. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov015SpotEntry {
@@ -61,7 +64,6 @@ typedef struct Ov015SpotSpec {
 
 extern void *Ov002_CreateEntryPool(int headerSize, int entrySize, int count); /* build a class table */
 extern void *NNSi_FndAllocFromDefaultExpHeap(u32 nSize);
-extern void  MI_CpuCopy8(const void *pSrc, void *pDst, u32 nSize);
 extern u64   func_020203d0(u64 nValue, int nShift);                             /* 64-bit shift left */
 extern int   Ov002_GetStateWord(void);                                         /* current mission */
 extern void  Ov015_FreeAllEntryBuffers(void);

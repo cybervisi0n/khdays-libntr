@@ -9,8 +9,14 @@
    `add r0, r0, #0`. FX_Inv is the reloc's own name for 01ff8a04 even though it
    takes two arguments and divides. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "game/ai_task.h"
+#include "stubs.h"
 
 typedef struct {
     int nX;
@@ -40,7 +46,6 @@ struct Node {
 
 
 extern int RandNextScaled();
-extern short FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, const Vec3 *src, Vec3 *dst);
 extern void SetIndexedSlot(struct Node *node, int slot, void *next);
 
@@ -56,9 +61,9 @@ void Ov285_Chase_Tick(struct Node *node)
     int nSpread;
 
     st = node->pState;
-    VEC_Subtract((const Vec3 *)(st->pActor + 0x190), st->pPos10, &vToTarget);
+    VEC_Subtract((const VecFx32 *)((const Vec3 *)(st->pActor + 0x190)), (const VecFx32 *)st->pPos10, (VecFx32 *)&vToTarget);
     vToTarget.nY = 0;
-    nFactor = VEC_Normalize(&vToTarget, &vToTarget);
+    nFactor = VEC_NormalizeRet((const VecFx32 *)&vToTarget, (VecFx32 *)&vToTarget);
     nFactor = FX_Div(nFactor, 0x14000);
     nFactor = nFactor * 2 - 0x1000;
     if (nFactor < -0x1000) {

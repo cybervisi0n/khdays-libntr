@@ -4,6 +4,9 @@
  * direction. A sourced hit resets the +0x40 / +0x44 timers, sets +0x4c and clears the +0x34 hit
  * mask; an unsourced one adds bit (short)hit[4] to that 64-bit mask. Returns 1. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -30,7 +33,7 @@ int Ov254_HelperEHitFilter(char *self, int src, unsigned int *hit)
     dir = *(VecFx32 *)(hit + 1);
     dir.y = 0;
     VEC_Normalize(&dir, &dir);
-    VEC_Subtract((void *)(*(int *)(*state + 0x394) + 0x74), (void *)(*state + 0x74), &toOwner);
+    VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x394) + 0x74), (const VecFx32 *)(*state + 0x74), &toOwner);
     toOwner.y = 0;
     VEC_Normalize(&toOwner, &toOwner);
     if (VEC_DotProduct(&toOwner, &dir) >= 0xa49) {

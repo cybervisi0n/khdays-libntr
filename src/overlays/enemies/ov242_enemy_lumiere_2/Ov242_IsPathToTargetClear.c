@@ -22,7 +22,11 @@
  * offset, and the ROM keeps origin low.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct {
     char pad00[0x7c];
@@ -52,7 +56,7 @@ int Ov242_IsPathToTargetClear(Actor **ppActor, VecFx32 vTarget, int nMargin) {
 
     origin = actor->vOrigin;
     VEC_Subtract(&vTarget, &origin, &dir);
-    len = VEC_Normalize(&dir, &dir) - nMargin;
+    len = VEC_NormalizeRet(&dir, &dir) - nMargin;
     if (len <= 0) {
         len = 1;
     }

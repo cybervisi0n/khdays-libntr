@@ -2,6 +2,9 @@
  * (clamped to 1.0) drives the actor's +0x38c / +0x394 scale from 0.5 up to 1.0 and the +0x390
  * scale from 3.0 down to 1.0; once the ratio reaches 1.0 sub-state 2 is requested and the node
  * slot released. */
+
+#include "nitro/fx/fx_cp.h"
+
 extern long long FX_DivFx64c(int num, int den);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 

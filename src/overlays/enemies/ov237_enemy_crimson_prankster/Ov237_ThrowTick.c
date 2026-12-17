@@ -5,16 +5,16 @@
  * the +0x42c hand toward the +0x3dc target (020d0a4c), effect 6 plays 3.5 above the +0x38 point offset
  * by data_ov237_020d1b7c turned by the +0x10 heading, and the throw sound (0x12d variant 7). */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
-typedef struct { int m[9]; } Mtx33;
-
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
-extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
 
 
 
@@ -29,7 +29,7 @@ void Ov237_ThrowTick(int *node)
 {
     int *state = (int *)node[1];
     VecFx32 dir;
-    Mtx33 rot;
+    MtxFx33 rot;
     VecFx32 pos;
     VecFx32 off;
 
@@ -62,10 +62,10 @@ void Ov237_ThrowTick(int *node)
 
         MTX_RotY33_(&rot, data_0203d210[idx], data_0203d210[idx + 1]);
     }
-    MTX_MultVec33(&off, &rot, &off);
+    MTX_MultVec33((const VecFx32 *)&off, &rot, (VecFx32 *)&off);
     VEC_Add(&pos, &off, &pos);
     *((u8 *)state + 0x55) = 0;
-    VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x3dc) + 0x190), (VecFx32 *)(*(int *)(*state + 0x42c) + 0x14), &dir);
+    VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x3dc) + 0x190), (const VecFx32 *)(*(int *)(*state + 0x42c) + 0x14), &dir);
     VEC_Normalize(&dir, &dir);
     Ov237_RunPreDispatchHook(*(int *)(*state + 0x3e0), (VecFx32 *)(*(int *)(*state + 0x42c) + 0x14), &dir);
     func_ov107_020c0b90(*state, 6, pos, 0);

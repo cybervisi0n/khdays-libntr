@@ -1,5 +1,8 @@
 /* Shows the name tags of the live party members within range of the camera owner. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct Ov022Root {

@@ -16,23 +16,19 @@
  *
  * Stack: 0x30 = the 0x24-byte MtxFx33 at sp+0 plus the 0xc-byte VecFx32 at sp+0x24. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
-
-typedef struct {
-    int m[9];
-} MtxFx33;
-
-
-extern fx16 FX_Atan2(int dx, int dz);
-
 extern void SetIndexedSlot(int self, int action, void *cb);
 extern void Ov230_startAnim(int owner, int a);
-extern void MTX_RotY33_(MtxFx33 *mtx, int sinVal, int cosVal);
-extern void MTX_MultVec33(const VecFx32 *v, const MtxFx33 *m, VecFx32 *dst);
 extern short data_0203d210[];
 
 void Ov230_AiApproachTick(int self) {
+    int dist;
     int *ctx;
     /* Declared in reverse of their stack order: mwcc lays the stack locals out back-to-front, so
      * `d` first puts `mtx` at sp+0 and `d` at sp+0x24, which is what the ROM does. */
@@ -44,7 +40,9 @@ void Ov230_AiApproachTick(int self) {
     VEC_Subtract((const VecFx32 *)(ctx[0] + 0x190), (const VecFx32 *)ctx[3], &d);
     ctx[0x11] = FX_Atan2(d.x, d.z);
 
-    if (VEC_Normalize(&d, &d) - *(int *)(ctx[0] + 0x4a0) < 0x2000) {
+    dist = VEC_Mag(&d) - *(int *)(ctx[0] + 0x4a0);
+    VEC_Normalize(&d, &d);
+    if (dist < 0x2000) {
         *(unsigned char *)(ctx[0] + 0x1c7) = 2;
         SetIndexedSlot(self, *(signed char *)(self + 0x20), 0);
         return;

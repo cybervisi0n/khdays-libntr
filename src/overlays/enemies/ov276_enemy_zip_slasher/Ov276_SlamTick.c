@@ -6,20 +6,20 @@
  * normal points from the +0x474 point to it (flattened) through its +0x1c4 handler. Once the +4
  * item's +0xad byte clears, sub-state 6 (roll below 80) or 2 is requested and the state ends. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
 typedef struct { VecFx32 pos; int radius; } Sphere;
-typedef struct { int m[9]; } Mtx33;
-
 struct HitPacket40 {
     int nKind;
     VecFx32 vNormal;
     int w[6];
 };
 
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
 extern void Ov107_BuildAndSendUpdate(int actor, int a, int id, void *at);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 
@@ -36,7 +36,7 @@ extern short data_0203d210[];
 void Ov276_SlamTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 mtx;
+    MtxFx33 mtx;
     VecFx32 facing;
     Sphere sphere;
     int hits[4];
@@ -48,7 +48,7 @@ void Ov276_SlamTick(int *node)
     state[0x13] += *(int *)(*node + 0x2c);
     idx = ANG2IDX(state[0x10]);
     MTX_RotY33_(&mtx, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
-    MTX_MultVec33((VecFx32 *)(*(int *)(*state + 0x470) + 0x2c), &mtx, (VecFx32 *)(state + 4));
+    MTX_MultVec33((const VecFx32 *)((VecFx32 *)(*(int *)(*state + 0x470) + 0x2c)), &mtx, (VecFx32 *)(state + 4));
     if (*(u8 *)((char *)state + 0x61) == 0 && state[0x13] >= 0xff0) {
         Ov107_BuildAndSendUpdate(*state, 0x164, 0xf, (void *)state[3]);
         *(u8 *)((char *)state + 0x61) = 1;
@@ -63,7 +63,7 @@ void Ov276_SlamTick(int *node)
         facing.x = data_0203d210[idx * 2];
         facing.z = data_0203d210[idx * 2 + 1];
         ScaleVec3Fx12(sphere.radius, &facing, &facing);
-        VEC_Add(&facing, &sphere.pos, &sphere.pos);
+        VEC_Add(&facing, (const VecFx32 *)&sphere.pos, (VecFx32 *)&sphere.pos);
         n = Ov107_CollectSphereOverlaps(*state, &sphere, hits);
         i = 0;
         if (n > 0) {
@@ -71,9 +71,9 @@ void Ov276_SlamTick(int *node)
                 mask = (1 << *(unsigned short *)(hits[i] + 2)) & 0xff;
                 if ((*(u8 *)((char *)state + 0x62) & mask) == 0) {
                     *(u8 *)((char *)state + 0x62) |= mask;
-                    VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x474), &packet.vNormal);
+                    VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x474), (VecFx32 *)&packet.vNormal);
                     packet.vNormal.y = 0;
-                    VEC_Normalize(&packet.vNormal, &packet.vNormal);
+                    VEC_Normalize((const VecFx32 *)&packet.vNormal, (VecFx32 *)&packet.vNormal);
                     (*(void (**)(unsigned short, struct HitPacket40 *))(hits[i] + 0x1c4))(*(unsigned short *)(hits[i] + 2), &packet);
                 }
             } while (++i < n);

@@ -12,7 +12,6 @@
 #include "game/ai_task.h"
 #include "game/enemy_common.h"
 
-struct MtxFx33 { int m[3][3]; };
 struct Ov214Params;
 
 struct Ov214Actor {
@@ -112,7 +111,7 @@ void Ov214_StepBounceOffContact(struct Ov214Task *task)
     VecFx32 reflected;
     VecFx32 delta;
     VecFx32 delta2;
-    struct MtxFx33 matrix;
+    MtxFx33 matrix;
     VecFx32 rotated;
     struct Ov214CollisionResult *hit;
     int collision;
@@ -153,8 +152,10 @@ void Ov214_StepBounceOffContact(struct Ov214Task *task)
 
     if (collision != 0) {
         normal.y = 0;
-        if (VEC_Normalize(&normal, &normal) == 0) {
+        if (VEC_Mag((const VecFx32 *)&normal) == 0) {
             normal = data_02042258;
+        } else {
+            VEC_Normalize((const VecFx32 *)&normal, (VecFx32 *)&normal);
         }
         ScaleVec3Fx12(state->pActor->nRadius80, &state->vDirection14, &velocity);
         VEC_Add(&velocity, state->pOffset10, &velocity);
@@ -169,8 +170,10 @@ void Ov214_StepBounceOffContact(struct Ov214Task *task)
         ScaleVec3Fx12(targetAngle << 1, &normal, &reflected);
         VEC_Subtract(&reflected, &velocity, &reflected);
         reflected.y = 0;
-        if (VEC_Normalize(&reflected, &state->vDirection14) == 0) {
+        if (VEC_Mag((const VecFx32 *)&reflected) == 0) {
             state->vDirection14 = data_02042258;
+        } else {
+            VEC_Normalize((const VecFx32 *)&reflected, &state->vDirection14);
         }
         state->bHoming78 = 0;
         state->nTurnAngle58 = 0;
@@ -180,7 +183,8 @@ void Ov214_StepBounceOffContact(struct Ov214Task *task)
             VEC_Subtract((VecFx32 *)((char *)state->pTarget + 0x190),
                          &state->pActor->vCenterb0, &delta);
             delta.y = 0;
-            collision = VEC_Normalize(&delta, &delta);
+            collision = VEC_Mag((const VecFx32 *)&delta);
+            VEC_Normalize((const VecFx32 *)&delta, (VecFx32 *)&delta);
             if (collision == 0) {
                 delta = data_02042258;
             }

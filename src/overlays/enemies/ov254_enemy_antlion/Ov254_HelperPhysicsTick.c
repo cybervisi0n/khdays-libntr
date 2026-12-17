@@ -5,8 +5,11 @@
  * falls by the frame rate * 0xd0 / 0x88 (zeroed when landed and not rising); on the ground a
  * velocity under 1/16 is zeroed and the bounce flag +0x44 is set. */
 
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 struct Hw60 { u16 lo : 8; u16 hi : 8; };
 struct Flag17a { u8 b0 : 1; };
@@ -14,7 +17,7 @@ struct Flag17a { u8 b0 : 1; };
 
 extern const VecFx32 data_02041dc8;
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -45,14 +48,14 @@ void Ov254_HelperPhysicsTick(int *node)
             }
         } else if (state[0x11] != 0) {
             f = (onGround && state[1] == 0) ? 0xe80 : 0xfb0;
-            state[7] = FX_Mul(state[7], f);
-            state[9] = FX_Mul(state[9], f);
+            state[7] = Local_FX_Mul(state[7], f);
+            state[9] = Local_FX_Mul(state[9], f);
         }
         state[8] = (onGround && state[8] <= 0) ? 0 : state[8] + *(int *)(node[0] + 0x2c) * -0xd0 / 0x88;
         if (!onGround) {
             return;
         }
-        if (VEC_Normalize((VecFx32 *)(state + 7), &dir) < 0x100) {
+        if (VEC_NormalizeRet((const VecFx32 *)(state + 7), &dir) < 0x100) {
             *(VecFx32 *)(state + 7) = data_02041dc8;
         }
         state[0x11] = 1;

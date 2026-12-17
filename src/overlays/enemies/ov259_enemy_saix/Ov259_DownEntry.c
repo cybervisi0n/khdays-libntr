@@ -5,13 +5,16 @@
  * 4), pose 5 plays on the actor and its partner, the +0x384 rig closes (020d1764), bit 6 of the +0x60
  * high byte drops, pose 0x16 is queued (020cd628) and the node moves on to 020cfc40. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 
 
-extern fx16 FX_Atan2(int x, int y);
 extern void Ov259_PlaySound(int actor, int id, int variant, void *at);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern void Ov259_MirrorPartnerPose(int *node, int pose, int mode);
@@ -25,7 +28,7 @@ void Ov259_DownEntry(int *node)
     int *state = (int *)node[1];
     VecFx32 d;
 
-    VEC_Subtract((VecFx32 *)(state[2] + 0x190), (VecFx32 *)(*state + 0x74), &d);
+    VEC_Subtract((const VecFx32 *)(state[2] + 0x190), (const VecFx32 *)(*state + 0x74), &d);
     VEC_Normalize(&d, &d);
     state[0x1e] = state[0x1f] = FX_Atan2(d.x, d.z);
     state[0x1a] = 0;

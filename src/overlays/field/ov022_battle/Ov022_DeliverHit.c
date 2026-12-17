@@ -19,6 +19,9 @@
  * bit 1, and under flag bit 12 an answered request bit 2.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022HitSpec */
 
 #include "nitro/types.h"
@@ -142,7 +145,8 @@ void Ov022_DeliverHit(struct Actor *pActor, struct HitSpec *pSpec, struct Actor 
     req.nResult = 0;
     req.nField20 = 0;
     bSend = 1;
-    nLen = VEC_Normalize(&req.vecPush, &req.vecPush);
+    nLen = VEC_Mag((const VecFx32 *)&req.vecPush);
+    VEC_Normalize((const VecFx32 *)&req.vecPush,(VecFx32 *)&req.vecPush);
     if (nLen >= PUSH_MAX) {
         nLen = PUSH_MAX;
     }

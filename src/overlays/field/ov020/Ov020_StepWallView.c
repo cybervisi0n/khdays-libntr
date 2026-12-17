@@ -18,6 +18,9 @@
  * and rotates the three registers this arm uses.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -79,7 +82,7 @@ int Ov020_StepWallView(struct Ov020WallQuery *query, int unused,
         sample = func_ov022_020881f8(QueryActiveStateOrDelegate());
         vGround = *sample;
         vGround.y = 0;
-        if (VEC_Distance(&vGround, &query->vOrigin) <= query->nRadius0c) {
+        if (VEC_Distance(&vGround, (const VecFx32 *)&query->vOrigin) <= query->nRadius0c) {
             i = 0;
             if (room->bNodeCount110 > 0) {
                 node = room->aNodes114;

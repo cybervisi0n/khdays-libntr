@@ -6,6 +6,10 @@
  * step (30 / 10); without a target or after eight launches the +0x38c item's +0xa8 flag clears
  * and the node moves to 020ce0ac. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
@@ -13,7 +17,6 @@ struct hw60 { unsigned short lo : 8, hi : 8; };
 extern int Ov253_FindNearestTarget(int self, const VecFx32 *pos, const VecFx32 *dir, int minDot, int maxDist);
 
 
-extern fx16 FX_Atan2(int y, int x);
 extern void Ov253_Item_StoreVecAndRelayout(int part, void *anchor, VecFx32 *dir);
 extern void Ov107_BuildAndSendUpdate(int actor, int id, int kind, void *anchor);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
@@ -36,9 +39,9 @@ void Ov253_VolleyTick(int *node) {
     launch.z = data_0203d210[((FX_RadToIdx(state[3]) >> 4) << 1) + 1];
     state[9] = Ov253_FindNearestTarget(*state, (VecFx32 *)state[2], &launch, -0x1000, 0x3c000);
     if (state[9] != 0) {
-        VEC_Subtract((VecFx32 *)(state[9] + 0x74), (VecFx32 *)(*(int *)(*state + 0x39c) + 0x14), &dir);
+        VEC_Subtract((const VecFx32 *)(state[9] + 0x74), (const VecFx32 *)(*(int *)(*state + 0x39c) + 0x14), &dir);
         VEC_Normalize(&dir, &dir);
-        VEC_Subtract((VecFx32 *)(state[9] + 0x74), (VecFx32 *)state[2], &aim);
+        VEC_Subtract((const VecFx32 *)(state[9] + 0x74), (const VecFx32 *)state[2], &aim);
         aim.y = 0;
         state[4] = FX_Atan2(aim.x, aim.z);
         state[7] += *(int *)(node[0] + 0x2c);

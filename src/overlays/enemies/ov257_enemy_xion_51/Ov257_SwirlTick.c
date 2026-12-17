@@ -3,9 +3,14 @@
  * is bent by the cross with data_02042240, normalised and scaled to 0.28 by how close it is, then
  * added to its +0xe4 push. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 typedef struct { void *item; } ListNode;
 struct Bits40 { int b0 : 1, b1 : 1; };
@@ -20,7 +25,7 @@ extern ListNode *List_First(void *list);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern const VecFx32 data_02042240;
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -45,8 +50,8 @@ void Ov257_SwirlTick(int *node)
     obj = link == 0 ? 0 : (char *)link->item;
     while (obj != 0) {
         if (((struct Bits40 *)(obj + 0x40))->b1 && (((struct Flags60 *)(obj + 0x60))->lo & 1) != 0) {
-            VEC_Subtract(h + 3, obj + 0x74, &d);
-            dist = VEC_Normalize(&d, &d);
+            VEC_Subtract((const VecFx32 *)(h + 3), (const VecFx32 *)(obj + 0x74), &d);
+            dist = VEC_NormalizeRet(&d, &d);
             if (dist <= 0xc000) {
                 t = FX_Div(dist, 0xc000);
                 if (t < 0) {
@@ -58,8 +63,8 @@ void Ov257_SwirlTick(int *node)
                 VEC_CrossProduct(&data_02042240, &d, &c);
                 VEC_Add(&d, &c, &d);
                 VEC_Normalize(&d, &d);
-                ScaleVec3Fx12(FX_Mul(0x1000 - t, 0x480), &d, &push);
-                VEC_Add(obj + 0xe4, &push, obj + 0xe4);
+                ScaleVec3Fx12(Local_FX_Mul(0x1000 - t, 0x480), &d, &push);
+                VEC_Add((const VecFx32 *)(obj + 0xe4), &push, (VecFx32 *)(obj + 0xe4));
             }
         }
         link = (ListNode *)List_Next((void *)(world + 0xa8));

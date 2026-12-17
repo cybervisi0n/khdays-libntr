@@ -7,7 +7,12 @@
  * +0xa0 state, drops the +0x580 effect when out of phase 5, finishes the +0x6a8 task once the
  * part is gone and runs the common actor update. */
 
+#include "nitro/fx/fx_vec.h"
+#include <string.h>
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct Srt {
     int     aRot[4];
@@ -70,13 +75,6 @@ extern void Ov107_UnlinkNodeFromOwner(int effect);
 extern void TaskList_FinishByTag(int list, int task);
 extern void Ov107_AiState_PostTickBase(Ov252Boss *self);
 
-static inline void VEC_Set(VecFx32 *a, int x, int y, int z)
-{
-    a->x = x;
-    a->y = y;
-    a->z = z;
-}
-
 void Ov252_PlaceBodyParts(Ov252Boss *self)
 {
     int i;
@@ -93,7 +91,7 @@ void Ov252_PlaceBodyParts(Ov252Boss *self)
             VEC_Set(&pos, 0, 0x2800, 0);
             VEC_Set(&dir, 0, -0x7800, 0);
             Vec3TransformViaTempMtx(&pos, &self->aNode[i]->srt, &pos);
-            VEC_Add(&self->aNode[i]->srt.trans, &pos, &pos);
+            VEC_Add((const VecFx32 *)&self->aNode[i]->srt.trans, &pos, &pos);
             Vec3TransformViaTempMtx(&dir, &self->aNode[i]->srt, &dir);
             for (j = 0; j < 2; j++) {
                 if (j == 0) {
@@ -102,16 +100,16 @@ void Ov252_PlaceBodyParts(Ov252Boss *self)
                     obj = self->aPartB[i]->pObj;
                 }
                 obj->vPos = pos;
-                obj->nLength = VEC_Normalize(&dir, &obj->vDir);
+                obj->nLength = VEC_NormalizeRet(&dir, (VecFx32 *)&obj->vDir);
             }
             break;
         case 1:
             dir = self->aNode[0]->srt.trans;
             dir.y += 0x3000;
-            VEC_Subtract(&dir, &self->aNode[i]->srt.trans, &dir);
-            len = VEC_Normalize(&dir, &dir);
+            VEC_Subtract(&dir, (const VecFx32 *)&self->aNode[i]->srt.trans, &dir);
+            len = VEC_NormalizeRet(&dir, &dir);
             ScaleVec3Fx12(-0x2000, &dir, &pos);
-            VEC_Add(&self->aNode[i]->srt.trans, &pos, &pos);
+            VEC_Add((const VecFx32 *)&self->aNode[i]->srt.trans, &pos, &pos);
             self->aPartA[i]->vPos = pos;
             self->aPartA[i]->vDir = dir;
             self->aPartA[i]->nLength = len;
@@ -119,10 +117,10 @@ void Ov252_PlaceBodyParts(Ov252Boss *self)
             break;
         case 2:
             dir = self->aNode[1]->srt.trans;
-            VEC_Subtract(&dir, &self->aNode[i]->srt.trans, &dir);
-            len = VEC_Normalize(&dir, &dir);
+            VEC_Subtract(&dir, (const VecFx32 *)&self->aNode[i]->srt.trans, &dir);
+            len = VEC_NormalizeRet(&dir, &dir);
             ScaleVec3Fx12(-0x2000, &dir, &pos);
-            VEC_Add(&self->aNode[i]->srt.trans, &pos, &pos);
+            VEC_Add((const VecFx32 *)&self->aNode[i]->srt.trans, &pos, &pos);
             self->aPartA[i]->vPos = pos;
             self->aPartA[i]->vDir = dir;
             self->aPartA[i]->nLength = len;
@@ -144,7 +142,7 @@ void Ov252_PlaceBodyParts(Ov252Boss *self)
                 }
                 srt = self->aNode[i]->srt;
                 Vec3TransformViaTempMtx(&pos, &self->aNode[i]->srt, &pos);
-                VEC_Add(&srt.trans, &pos, &pos);
+                VEC_Add((const VecFx32 *)&srt.trans, &pos, &pos);
                 Srt_SetTranslation(&srt, &pos);
                 if (j == 0) {
                     self->aPartA[i]->srt = srt;
@@ -159,7 +157,7 @@ void Ov252_PlaceBodyParts(Ov252Boss *self)
         case 6:
             VEC_Set(&pos, 0x800, 0, 0);
             Vec3TransformViaTempMtx(&pos, &self->aNode[i]->srt, &pos);
-            VEC_Add(&self->aNode[i]->srt.trans, &pos, &pos);
+            VEC_Add((const VecFx32 *)&self->aNode[i]->srt.trans, &pos, &pos);
             {
                 Ov252Collider *pA = self->aPartA[i];
                 Ov252Collider *pB = self->aPartB[i]->pObj;
@@ -170,13 +168,13 @@ void Ov252_PlaceBodyParts(Ov252Boss *self)
                 VEC_Set(&pos, 0x3000, 0, 0);
                 *pHand = self->aNode[i]->srt;
                 Vec3TransformViaTempMtx(&pos, pHand, &pos);
-                VEC_Add(&pos, &pHand->trans, &pos);
+                VEC_Add(&pos, (const VecFx32 *)&pHand->trans, &pos);
                 Srt_SetTranslation(pHand, &pos);
             }
             break;
         }
     }
-    *(int (*)[4])(self->pStateDst + 4) = *(int (*)[4])self->aState;
+    memcpy(self->pStateDst + 4, self->aState, sizeof(int[4]));
     if (self->nPhase != 5) {
         self->nPhaseTimer = 0;
     }

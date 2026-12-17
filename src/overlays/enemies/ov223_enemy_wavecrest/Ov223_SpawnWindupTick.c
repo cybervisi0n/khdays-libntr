@@ -8,6 +8,9 @@
  * is no target, and reaction 0x149 mode 7 fires at the +8 point. Otherwise, once the +4 owner's
  * +0xad byte clears, sub-state 2 is requested and the action ends. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -68,7 +71,7 @@ void Ov223_SpawnWindupTick(int *node)
         vAt.z = 0x1000;
         ScaleVec3Fx12(0x11ae, &vAt, &vAt);
         Vec3TransformViaTempMtx(&vAt, &qHeading, &vAt);
-        VEC_Add(&vAt, (VecFx32 *)(*(int *)(*(int *)(*state + 0x3ac)) + 0x20), &vAt);
+        VEC_Add(&vAt, (const VecFx32 *)(*(int *)(*(int *)(*state + 0x3ac)) + 0x20), &vAt);
         Vec3TransformViaTempMtx(&vChildDir, &qHeading, &vDir);
         Ov223_HandleMessageArgs(((struct Ov223Family *)*state)->aChildren[0], bNoTarget, vAt, vFacing, vChildDir);
         Vec3TransformViaTempMtx(&vDir, &qSpread, &vDir);

@@ -38,7 +38,7 @@ void Ov254_HelperEConstruct(char *self)
     *(int *)(self + 0x64) = 0;
     *(int *)(self + 0x68) = 0;
     *(int *)(self + 0x6c) = 0;
-    *(int *)(self + 0x384) = CreateSubitemInstance0xB4(Ov107_PackTextureHandle(pool, 0x44));
+    *(int *)(self + 0x384) = CreateSubitemInstance0xB4(Ov107_PackTextureHandle((int)pool, 0x44));
     RegisterSubscriberSlot(*(int *)(self + 0x9c), *(int *)(self + 0x384));
     RefreshObjectCallbacks(*(int *)(self + 0x384), 0);
     *(int *)(self + 0x388) = (int)List_InsertSorted(self + 0x22c, 0x10, 100);

@@ -9,6 +9,9 @@
  * animation 2) and hands over to Ov268_AiStep_QueueAction0OnAnimEnd; otherwise the travelled length accumulates
  * in +0x40 and past 15.0 the item bursts silently. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 struct Obb { VecFx32 center; VecFx32 axisX; VecFx32 axisY; VecFx32 axisZ; int extent[3]; };
@@ -48,7 +51,7 @@ void Ov268_ItemFlightTick(int *node)
     query.center = *(VecFx32 *)(*state + 0x74);
     query.axisY = data_02042264;
     query.axisZ = *(VecFx32 *)(state + 6);
-    VEC_CrossProduct(&query.axisY, &query.axisZ, &query.axisX);
+    VEC_CrossProduct((const VecFx32 *)&query.axisY, (const VecFx32 *)&query.axisZ, (VecFx32 *)&query.axisX);
     query.extent[0] = *(int *)(*state + 0x80);
     query.extent[1] = 0xc00;
     query.extent[2] = 0xc00;
@@ -56,7 +59,7 @@ void Ov268_ItemFlightTick(int *node)
     i = 0;
     if (n > 0) {
         do {
-            VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x74), &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
             push.y = 0;
             VEC_Normalize(&push, &push);
             if (Ov107_InvokeHitCallback(hits[i], *state, *(int *)(*state + 0x394), 3, &push, 0) != 0) {
@@ -65,7 +68,7 @@ void Ov268_ItemFlightTick(int *node)
             }
         } while (++i < n);
     }
-    VEC_Subtract((void *)state[2], (void *)(state + 9), &delta);
+    VEC_Subtract((const VecFx32 *)state[2], (const VecFx32 *)(state + 9), &delta);
     *(VecFx32 *)(state + 9) = *(VecFx32 *)state[2];
     if (Collision_CastRay(*(void **)(world + 0x7c), (VecFx32 *)state[2], &delta) != 0) {
         func_ov107_020c0b90(*(int *)(*state + 0x394), 1, *(VecFx32 *)state[2], 0);

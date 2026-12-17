@@ -13,15 +13,19 @@
  * compare: ldreq/ldrbeq/cmpeq), and `grounded` is held as an `int *` read through `(int)` casts,
  * which gives the ROM's r1/r2 split between the mode byte and the flag. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 struct Flag17a { u8 b0 : 1; u8 b1 : 1; };
 
 
 
-extern fx16 FX_Atan2(int x, int y);
 extern void Ov256_RotateByActorHeading(VecFx32 *out, int *node, void *part);
 extern int Ov256_PickTarget(int *node);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
@@ -54,8 +58,8 @@ void Ov256_FlightTick(int *node)
     switch (*((u8 *)state + 0x6b)) {
     case 4:
         anchor = data_ov256_020d25c4;
-        VEC_Subtract(&anchor, (VecFx32 *)(*state + 0xb0), (VecFx32 *)(state + 0xd));
-        state[0x16] = VEC_Normalize((VecFx32 *)(state + 0xd), (VecFx32 *)(state + 0xd));
+        VEC_Subtract(&anchor, (const VecFx32 *)(*state + 0xb0), (VecFx32 *)(state + 0xd));
+        state[0x16] = VEC_NormalizeRet((const VecFx32 *)(state + 0xd), (VecFx32 *)(state + 0xd));
         if (state[0x16] < 0) {
             state[0x16] = done;
         }

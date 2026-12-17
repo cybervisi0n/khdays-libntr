@@ -4,14 +4,13 @@
  * ends the orbit count +0x64 = 1, the timer and the +0x6c flag clear, the part takes motion 4 and the
  * node moves on to 020d1d88. */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
-typedef struct { int m[9]; } Mtx33;
-
-extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
 extern int Ov256_HelperOrbitHeading(int *node);
 extern void Ov256_AttackHitTestB(int *node, int a, int b);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
@@ -23,14 +22,14 @@ extern void Ov256_ClawOrbitTick(void);
 void Ov256_ClawOrbitEntryTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 rot;
+    MtxFx33 rot;
 
     {
         int idx = ANG2IDX(state[0x15]) * 2;
 
         MTX_RotY33_(&rot, data_0203d210[idx], data_0203d210[idx + 1]);
     }
-    MTX_MultVec33((VecFx32 *)(*(int *)(*state + 0x390) + 0x2c), &rot, (VecFx32 *)(state + 4));
+    MTX_MultVec33((const VecFx32 *)((VecFx32 *)(*(int *)(*state + 0x390) + 0x2c)), &rot, (VecFx32 *)(state + 4));
     if (state[0x18] >= 0x908) {
         state[0x14] = Ov256_HelperOrbitHeading(node);
         *(VecFx32 *)(state + 0xd) = *(VecFx32 *)state[3];

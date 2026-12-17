@@ -6,6 +6,7 @@
  * query (02083d88), the dialog state (+0x875e4) becomes 1 and the global byte 0204bd85 is
  * cleared (02020878 0).  Ov023_StepDialog (02083e08) drives it from there. */
 
+#include "nitro/gx/g2.h"
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -25,7 +26,6 @@ typedef struct Ov023SceneRoot {
     Ov023Scene *pScene;       /* 0x04 */
 } Ov023SceneRoot;
 
-extern void  G2x_SetBlendBrightness_(int nBldCnt, int nPlanes, int nBrightness);
 extern void *InstantiateClass(const void *pClass, void *pArg);         /* InstantiateClass */
 extern void  Ov002_HudPage_SetDialogCallbacks(void *pPostMessage, void *pQuery); /* set the ov002 dialog hooks */
 extern void  Ov023_PostMessageBox(int nA, int nB);                   /* Ov023_PostMessageBox */

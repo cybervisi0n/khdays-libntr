@@ -7,6 +7,11 @@
  * 1/257 roll (or an expired +0x74 timer) requests sub-state 4, and inside 7.0 an expired timer
  * requests 9 (beyond 3.0), 8 (beyond 1.0) or 7. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -15,7 +20,6 @@ extern int Ov107_FindNearestObject(int actor, int *distOut);
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 
-extern fx16 FX_Atan2(int x, int z);
 
 
 extern void SetIndexedSlot(int node, int slot, void *cb);
@@ -41,7 +45,7 @@ void Ov251_CircleTick(int node)
     if (dist > *(int *)(*state + 0x2d8)) {
         return;
     }
-    VEC_Subtract((VecFx32 *)(state[4] + 0x190), (VecFx32 *)state[1], &d);
+    VEC_Subtract((const VecFx32 *)(state[4] + 0x190), (const VecFx32 *)state[1], &d);
     ScaleVec3Fx12(-0x1000, &d, &back);
     VEC_Normalize(&back, &back);
     ScaleVec3Fx12(0x80, &back, &back);
@@ -49,7 +53,7 @@ void Ov251_CircleTick(int node)
     d.y = 0;
     VEC_Normalize(&d, &d);
     VEC_CrossProduct(&d, &data_02042264, (VecFx32 *)(state + 0x15));
-    VEC_Normalize((VecFx32 *)(state + 0x15), (VecFx32 *)(state + 0x15));
+    VEC_Normalize((const VecFx32 *)(state + 0x15), (VecFx32 *)(state + 0x15));
     ScaleVec3Fx12(state[0x21] << 7, (VecFx32 *)(state + 0x15), (VecFx32 *)(state + 0x15));
     if (RandNextScaled(0x101) + (dist - dist) == 0) {
         *(unsigned char *)(*state + 0x1c7) = 5;

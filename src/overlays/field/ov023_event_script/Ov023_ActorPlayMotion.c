@@ -8,6 +8,10 @@
  * With no track holding a motion afterwards flag bit 9 (+0x1a28) is dropped, and on track 0
  * with bit 7 the model is reset (02089174). */
 
+#include <string.h>
+#include "nnsys/g3d/kernel.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov023Anim {  /* at +4 of the entity */
@@ -48,9 +52,6 @@ typedef struct Ov023Actor {
 } Ov023Actor;
 
         /* Anim_Unhook */
-extern void  strcpy(char *pszDst, const char *pszSrc);       /* STD_CopyString */
-extern int   strlen(const char *pszString);
-extern int   strcmp(const char *pA, const char *pB);         /* STD_CompareString */
 extern void *Msg_OpenContainerAndReadHeader(const char *pszName, int nHeap);         /* open a text container */
 extern void  Ov023_ActorStartMotion(Ov023Actor *pActor, int nTrack);  /* Ov023_ActorStartMotion */
 extern void  Ov023_ResetActorModel(Ov023Actor *pActor);               /* Ov023_ResetActorModel */
@@ -68,7 +69,7 @@ void Ov023_ActorPlayMotion(Ov023Actor *pActor, char *pszMotion, int nFrame, int 
     bAny = 0;
     if (pAnim->wFlags & 4) {
         if (pAnim->nHandle != 0) {
-            NNS_G3dRenderObjRemoveAnmObj(&pAnim->nControl, pAnim->nHandle);
+            NNS_G3dRenderObjRemoveAnmObj((NNSG3dRenderObj *)&pAnim->nControl, (NNSG3dAnmObj *)pAnim->nHandle);
         }
         pAnim->wTrack = pAnim->nSavedTrack;
         pAnim->nSpeed = 0x1000;

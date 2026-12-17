@@ -7,6 +7,9 @@
  * that hits nothing solid fires reaction 0x15a/0x10 and ends the roll; else the travelled
  * distance accumulates in +0x24 and past 32.0 the roll ends with effect 2. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -43,7 +46,7 @@ void Ov245_RollTick(int *node) {
     sphere = *(struct Sphere *)(*state + 0x74);
     nHits = Ov107_CollectSphereOverlaps(*state, &sphere, hits);
     for (i = 0; i < nHits; i++) {
-        VEC_Subtract((VecFx32 *)(hits[i] + 0x74), (VecFx32 *)(*state + 0x74), &push);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
         push.y = 0;
         VEC_Normalize(&push, &push);
         ScaleVec3Fx12(0x800, &push, &push);
@@ -55,7 +58,7 @@ void Ov245_RollTick(int *node) {
             return;
         }
     }
-    VEC_Subtract((VecFx32 *)state[2], (VecFx32 *)(state + 10), &step);
+    VEC_Subtract((const VecFx32 *)state[2], (const VecFx32 *)(state + 10), &step);
     *(VecFx32 *)(state + 10) = *(VecFx32 *)state[2];
     if (Collision_CastRay(*(int *)(scene + 0x7c), (VecFx32 *)state[2], &step) != 0) {
         Ov107_BuildAndSendUpdate(*state, 0x15a, 0x10, (void *)state[2]);

@@ -5,6 +5,9 @@
  * the +8 point and the bit is set. After any hit reaction 0 mode 0x53 fires there. Once the +4
  * part's rig is idle (+0xad), pose 0 is requested. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -43,7 +46,7 @@ void Ov260_BeamTick(int *node)
             if ((*((u8 *)state + 0x10) & bit) != 0) {
                 continue;
             }
-            VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x74), &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
             push.y = 0;
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x800, &push, &push);

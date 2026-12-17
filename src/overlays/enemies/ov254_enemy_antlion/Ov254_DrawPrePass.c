@@ -5,8 +5,12 @@
  * +0x404 the same raised 3.5 (on to +0x3f0). The +0x3fc / +0x400 capsules span the +0x418 ->
  * +0x41c and +0x420 -> +0x424 parts (on to +0x3e8 / +0x3ec). Finally the base pre-pass runs. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 typedef struct { int m[4]; VecFx32 trans; int pad[4]; } Srt;
 typedef struct { VecFx32 a; VecFx32 d; int len; int r; } Capsule;
@@ -44,7 +48,7 @@ void Ov254_DrawPrePass(char *self)
     off.y = -0x700;
     off.z = 0x10cd;
     Vec3TransformViaTempMtx(&off, &((struct Part *)*(int *)(self + 0x414))->srt, &off);
-    VEC_Add(&((struct Part *)*(int *)(self + 0x414))->srt.trans, &off, &off);
+    VEC_Add((const VecFx32 *)(&((struct Part *)*(int *)(self + 0x414))->srt.trans), &off, &off);
     Srt_SetTranslation(&((struct Piece *)*(int *)(self + 0x3f8))->srt, &off);
     ((struct Piece *)**(int **)(self + 0x3e4))->srt = ((struct Piece *)*(int *)(self + 0x3f8))->srt;
     xf = ((struct Part *)*(int *)(self + 0x408))->srt;
@@ -55,13 +59,13 @@ void Ov254_DrawPrePass(char *self)
     ((struct Piece *)**(int **)(self + 0x3f0))->srt = ((struct Piece *)*(int *)(self + 0x404))->srt;
     cap = &((struct CapPiece *)*(int *)(self + 0x3fc))->cap;
     cap->a = *(VecFx32 *)(*(int *)(self + 0x418) + 0x14);
-    VEC_Subtract((VecFx32 *)(*(int *)(self + 0x41c) + 0x14), &cap->a, &cap->d);
-    cap->len = VEC_Normalize(&cap->d, &cap->d);
+    VEC_Subtract((const VecFx32 *)(*(int *)(self + 0x41c) + 0x14), (const VecFx32 *)&cap->a, (VecFx32 *)&cap->d);
+    cap->len = VEC_NormalizeRet((const VecFx32 *)&cap->d, (VecFx32 *)&cap->d);
     ((struct CapPiece *)**(int **)(self + 0x3e8))->cap = *cap;
     cap = &((struct CapPiece *)*(int *)(self + 0x400))->cap;
     cap->a = *(VecFx32 *)(*(int *)(self + 0x420) + 0x14);
-    VEC_Subtract((VecFx32 *)(*(int *)(self + 0x424) + 0x14), &cap->a, &cap->d);
-    cap->len = VEC_Normalize(&cap->d, &cap->d);
+    VEC_Subtract((const VecFx32 *)(*(int *)(self + 0x424) + 0x14), (const VecFx32 *)&cap->a, (VecFx32 *)&cap->d);
+    cap->len = VEC_NormalizeRet((const VecFx32 *)&cap->d, (VecFx32 *)&cap->d);
     ((struct CapPiece *)**(int **)(self + 0x3ec))->cap = *cap;
     Ov107_AiState_PostTickBase(self);
 }

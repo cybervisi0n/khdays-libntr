@@ -1,6 +1,9 @@
 /* Construct a named object: allocate 0x4f8 bytes, open the resource pack Ms/<id>.p of Chill Ripper
  * (its handle goes to +0x1a4), install the 020cc0b8 callback (+0x18c) and init. Return it. */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "game/enemy_common.h"
 #include "game/enemy_id.h"
 

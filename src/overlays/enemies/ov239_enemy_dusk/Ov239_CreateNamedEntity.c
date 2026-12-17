@@ -1,6 +1,9 @@
 /* Allocate and name a 0x3bc-byte Ov239Actor, install the initializer callback, and initialize its
  * base actor. */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "game/enemy_common.h"
 #include "game/enemy_id.h"
 

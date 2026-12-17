@@ -5,6 +5,9 @@
  * fiftieth of the distance, its +0x40 rise is 0.75 minus that fiftieth (at least 1/16), and the
  * node moves to 020cff4c. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -37,9 +40,9 @@ void Ov236_EnterJump(int *node) {
         hi |= 0x40;
         *p = (unsigned short)((*p & ~0xff00) | ((hi << 0x18) >> 16));
     }
-    VEC_Subtract((void *)(*state + 0x190), (void *)(*state + 0x74), &dir);
+    VEC_Subtract((const VecFx32 *)(*state + 0x190), (const VecFx32 *)(*state + 0x74), &dir);
     dir.y = 0;
-    VEC_Normalize(&dir, state + 0xf);
+    VEC_Normalize(&dir, (VecFx32 *)(state + 0xf));
     ScaleVec3Fx12(VEC_Mag(&dir) / 50, state + 0xf, state + 0xf);
     state[0x10] = 0xc00 - VEC_Mag(&dir) / 50;
     if (state[0x10] < 0x100) state[0x10] = 0x100;

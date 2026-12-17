@@ -2,8 +2,12 @@
  * at +0x14 of the block at +0x3b8, stores its squared length at +0x70 (never 0), and closes
  * the update. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 
 
@@ -12,8 +16,8 @@ void Ov245_Variant_PostTickAim(char *self) {
     char *o = *(char **)(self + 0x388);
     VecFx32 *v = (VecFx32 *)(o + 0x58);
     *v = *(VecFx32 *)(self + 0xb0);
-    VEC_Subtract((VecFx32 *)(*(char **)(self + 0x3b8) + 0x14), v, (VecFx32 *)(o + 0x64));
-    *(int *)(o + 0x70) = VEC_Normalize((VecFx32 *)(o + 0x64), (VecFx32 *)(o + 0x64));
+    VEC_Subtract((const VecFx32 *)(*(char **)(self + 0x3b8) + 0x14), v, (VecFx32 *)(o + 0x64));
+    *(int *)(o + 0x70) = VEC_NormalizeRet((const VecFx32 *)(o + 0x64), (VecFx32 *)(o + 0x64));
     if (*(int *)(o + 0x70) == 0) {
         *(int *)(o + 0x70) = 1;
     }

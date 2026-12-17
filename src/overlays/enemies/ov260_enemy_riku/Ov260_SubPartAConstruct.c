@@ -45,7 +45,7 @@ void Ov260_SubPartAConstruct(char *self)
     *(int *)(self + 0x54) = 0;
     *(int *)(self + 0x58) = 0;
     *(int *)(*(int *)(self + 0x9c) + 0x5c) |= 4;
-    *(int *)(self + 0x384) = CreateSubitemInstance0xB4(Ov107_PackTextureHandle(pool, 0x2a));
+    *(int *)(self + 0x384) = CreateSubitemInstance0xB4(Ov107_PackTextureHandle((int)pool, 0x2a));
     RegisterSubscriberSlot(*(int *)(self + 0x9c), *(int *)(self + 0x384));
     SetSubitemState(*(int *)(self + 0x384), 0, 0, 1);
     SetSubitemState(*(int *)(self + 0x384), 2, 0, 1);
@@ -53,7 +53,7 @@ void Ov260_SubPartAConstruct(char *self)
     SetSubitemState(*(int *)(self + 0x384), 1, 0, 1);
     RefreshObjectCallbacks(*(int *)(self + 0x384), 0);
     for (i = 0; i < 2; i++) {
-        ((struct Pairs *)self)->pair[i].res = CreateSubitemInstance0xB4(Ov107_PackTextureHandle(pool, ids.id[i]));
+        ((struct Pairs *)self)->pair[i].res = CreateSubitemInstance0xB4(Ov107_PackTextureHandle((int)pool, ids.id[i]));
         Ov107_EnqueueValue(self, ((struct Pairs *)self)->pair[i].res);
         *(int *)(((struct Pairs *)self)->pair[i].res + 0x5c) |= 2;
     }

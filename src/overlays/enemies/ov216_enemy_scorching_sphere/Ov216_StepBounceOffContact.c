@@ -1,12 +1,16 @@
 /* Bounce step: moves the actor, casts a sphere against the world and, on contact, reflects its
  * direction off the contact normal, turning and slowing; tracks grounding and bounces. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/ai_task.h"
 #include "game/enemy_common.h"
-
-struct MtxFx33 { int m[3][3]; };
 struct Ov214Params;
 
 struct Ov214Actor {
@@ -81,11 +85,8 @@ extern void ScaleVec3Fx12(int scale, VecFx32 *source, VecFx32 *destination);
 
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern int Ov107_FindNearestObject(struct Ov214Actor *actor, int kind);
 
-extern void MTX_RotY33_(struct MtxFx33 *matrix, int sine, int cosine);
-extern void MTX_MultVec33(VecFx32 *vector, struct MtxFx33 *matrix, VecFx32 *out);
 extern int func_02020400(int a, int b);
 extern void SetIndexedSlot(struct Ov214Task *task, int slot, void *callback);
 extern void Ov216_ProcessHitTargets(struct Ov214State *state, unsigned int kind,
@@ -109,7 +110,7 @@ void Ov216_StepBounceOffContact(struct Ov214Task *task)
     VecFx32 reflected;
     VecFx32 delta;
     VecFx32 delta2;
-    struct MtxFx33 matrix;
+    MtxFx33 matrix;
     VecFx32 rotated;
     struct Ov214CollisionResult *hit;
     int collision;
@@ -150,11 +151,13 @@ void Ov216_StepBounceOffContact(struct Ov214Task *task)
 
     if (collision != 0) {
         normal.y = 0;
-        if (VEC_Normalize(&normal, &normal) == 0) {
+        if (VEC_Mag(&normal) != 0) {
+            VEC_Normalize(&normal, &normal);
+        } else {
             normal = data_02042258;
         }
         ScaleVec3Fx12(state->pActor->nRadius80, &state->vDirection14, &velocity);
-        VEC_Add(&velocity, state->pOffset10, &velocity);
+        VEC_Add(&velocity, (const VecFx32 *)state->pOffset10, &velocity);
         func_ov107_020c0b90(state->pActor, 1, velocity, 0);
         state->nSpeed64 = 0;
         state->nPhase6e++;
@@ -166,7 +169,9 @@ void Ov216_StepBounceOffContact(struct Ov214Task *task)
         ScaleVec3Fx12(targetAngle << 1, &normal, &reflected);
         VEC_Subtract(&reflected, &velocity, &reflected);
         reflected.y = 0;
-        if (VEC_Normalize(&reflected, &state->vDirection14) == 0) {
+        if (VEC_Mag(&reflected) != 0) {
+            VEC_Normalize(&reflected, (VecFx32 *)&state->vDirection14);
+        } else {
             state->vDirection14 = data_02042258;
         }
         state->bHoming78 = 0;
@@ -174,10 +179,11 @@ void Ov216_StepBounceOffContact(struct Ov214Task *task)
     } else if (state->bHoming78 == 0) {
         state->pTarget = (struct Ov214Actor *)Ov107_FindNearestObject(state->pActor, 0);
         if (state->pTarget != 0 && state->nTimer5c <= 0) {
-            VEC_Subtract((VecFx32 *)((char *)state->pTarget + 0x190),
-                         &state->pActor->vCenterb0, &delta);
+            VEC_Subtract((const VecFx32 *)((VecFx32 *)((char *)state->pTarget + 0x190)),
+                         (const VecFx32 *)&state->pActor->vCenterb0, &delta);
             delta.y = 0;
-            collision = VEC_Normalize(&delta, &delta);
+            collision = VEC_Mag(&delta);
+            VEC_Normalize(&delta, &delta);
             if (collision == 0) {
                 delta = data_02042258;
             }
@@ -203,8 +209,8 @@ void Ov216_StepBounceOffContact(struct Ov214Task *task)
         if (state->nDelay60 <= 0) {
             if (wasPositive) {
                 if (state->pTarget != 0) {
-                    VEC_Subtract((VecFx32 *)((char *)state->pTarget + 0x190),
-                                 &state->pActor->vCenterb0, &delta2);
+                    VEC_Subtract((const VecFx32 *)((VecFx32 *)((char *)state->pTarget + 0x190)),
+                                 (const VecFx32 *)&state->pActor->vCenterb0, &delta2);
                     targetAngle = FX_Atan2(delta2.x, delta2.z);
                     index = ANGLE_TO_INDEX(targetAngle);
                     state->vDirection14.x = data_0203d210[index * 2];

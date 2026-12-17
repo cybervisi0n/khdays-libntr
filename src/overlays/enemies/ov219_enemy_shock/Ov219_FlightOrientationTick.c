@@ -4,6 +4,9 @@
  * 0x88-frame-time slices, the velocity decays by 0x180/0x88 of the slice and the +0x20 speed by
  * 0x200/0x88 of it. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -16,7 +19,7 @@ extern void Srt_SetRotationQuat(int transform, const struct Quat *q);
 extern void ScaleVec3Fx12(int scale, void *v, void *d);
 extern const VecFx32 data_02042264;
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -41,9 +44,9 @@ void Ov219_FlightOrientationTick(int *node)
     }
     do {
         t = FX_Div(dt <= 0x88 ? dt : 0x88, 0x88);
-        ScaleVec3Fx12(0x1000 - FX_Mul(t, 0x180), state + 9, state + 9);
+        ScaleVec3Fx12(0x1000 - Local_FX_Mul(t, 0x180), state + 9, state + 9);
         t = FX_Div(dt <= 0x88 ? dt : 0x88, 0x88);
-        state[8] = FX_Mul(state[8], 0x1000 - FX_Mul(t, 0x200));
+        state[8] = Local_FX_Mul(state[8], 0x1000 - Local_FX_Mul(t, 0x200));
         dt -= 0x88;
     } while (dt > 0);
 }

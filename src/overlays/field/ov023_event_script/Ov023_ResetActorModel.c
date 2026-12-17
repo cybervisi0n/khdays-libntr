@@ -4,6 +4,9 @@
  * (+0x378) cleared, the animation released (0202a7dc on +0x324) -- and bit 8 dropped; then
  * bit 7 is dropped and the five queued effects (+0x45c) wiped. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -25,7 +28,6 @@ typedef struct Ov023Actor {
     int  nFlags;              /* 0x1a28 */
 } Ov023Actor;
 
-extern void MI_CpuFill8(void *pDst, u32 nValue, u32 nSize);
 
 void Ov023_ResetActorModel(Ov023Actor *pActor)
 {

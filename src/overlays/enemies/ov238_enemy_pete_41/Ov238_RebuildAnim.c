@@ -4,6 +4,9 @@
  * part binds its model record (020c9440: kind + 1, back part 0x12). The current part plays on its
  * track with the +0x311 loop bit, and the other live part resumes at the sampled frame. */
 
+#include "nnsys/g3d/kernel.h"
+
+
 #include "nitro/types.h"
 
 typedef struct { u8 b0 : 1; } Bit0;
@@ -40,7 +43,7 @@ void Ov238_RebuildAnim(char *actor)
             FreeAllResourceTables(&((struct Ov238Rig *)actor)->slots[i]);
         }
     }
-    NNS_G3dRenderObjInit(bank + 0x20, *(int *)(bank + 0x78));
+    NNS_G3dRenderObjInit((NNSG3dRenderObj *)(bank + 0x20), (NNSG3dResMdl *)(*(int *)(bank + 0x78)));
     for (i = 0; i < 2; i++) {
         k = *(signed char *)(actor + i + 0x390);
         if (k >= 0) {

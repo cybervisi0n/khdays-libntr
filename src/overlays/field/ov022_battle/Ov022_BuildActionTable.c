@@ -9,6 +9,9 @@
  * skip the trailing voice pass entirely.
  */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "nitro/types.h"
 
 #define ROW_COUNT 0x10

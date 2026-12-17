@@ -9,6 +9,10 @@
  * (+0x440) exists and the entity's bit 5 (0202c424) is clear, the actor's model is placed too
  * (Ov023_PlaceActorModel 020887dc).  Returns 1. */
 
+#include "nitro/fx/fx_trig.h"
+#include "twl/code16.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

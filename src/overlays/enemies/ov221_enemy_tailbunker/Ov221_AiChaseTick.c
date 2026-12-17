@@ -20,6 +20,8 @@
  *
  * See codegen-cracks.md for the Q12-radians -> sin/cos-table conversion, which runs twice here. */
 
+
+
 typedef struct {
     int x;
     int y;
@@ -39,7 +41,7 @@ extern void Ov221_GuardedAimOrHandoff(void);
 extern void Ov221_Steer(int self, int angle);
 extern short data_0203d210[];
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -86,8 +88,8 @@ void Ov221_AiChaseTick(int self) {
            >> 4;
     idxB = (unsigned short)(((long long)facing * 0x28be60db9391LL + 0x80000000000LL) >> 44) >> 4;
 
-    if (FX_Mul(data_0203d210[idxB * 2], data_0203d210[idxA * 2])
-            + FX_Mul(data_0203d210[idxB * 2 + 1], data_0203d210[idxA * 2 + 1])
+    if (Local_FX_Mul(data_0203d210[idxB * 2], data_0203d210[idxA * 2])
+            + Local_FX_Mul(data_0203d210[idxB * 2 + 1], data_0203d210[idxA * 2 + 1])
         < 0) {
         facing -= 0x3244;
     }

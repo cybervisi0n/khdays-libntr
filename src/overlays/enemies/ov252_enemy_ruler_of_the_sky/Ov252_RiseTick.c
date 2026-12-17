@@ -4,6 +4,9 @@
  * move +0x7c is half the frame rate, it faces the target, +0x88 = 3 with a lift height set and the node
  * moves on to 020d1abc. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern void Ov252_GuardSweep(int *node);
@@ -28,7 +31,7 @@ void Ov252_RiseTick(int *node)
     }
     v = Ov252_TurnVecY(state[0x15], (VecFx32 *)(*(int *)(*state + 0x574) + 0x2c));
     ScaleVec3Fx12(0xe00, (VecFx32 *)(state + 3), (VecFx32 *)(state + 3));
-    VEC_Add((VecFx32 *)(state + 3), &v, (VecFx32 *)(state + 3));
+    VEC_Add((const VecFx32 *)(state + 3), &v, (VecFx32 *)(state + 3));
     if (*(unsigned char *)(state[1] + 0xad) != 0) {
         return;
     }

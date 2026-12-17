@@ -6,6 +6,9 @@
  * Then +0x60 / +0x64 are set, effect 0x12 plays, the rig's flag 0 clears, the merge sound (0x12d
  * variant 0x11) plays and the brain waits on 020d09cc. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -32,7 +35,8 @@ void Ov237_TickRejoin(int *node)
     from = *(VecFx32 *)state[0xe];
     to = *(VecFx32 *)(*state + 0x4c4);
     VEC_Subtract(&to, &from, &d);
-    dist = VEC_Normalize(&d, &d);
+    dist = VEC_Mag(&d);
+    VEC_Normalize(&d,&d);
     *(VecFx32 *)(state + 0xf) = data_ov237_020d1bf4;
     if (!(dist >= 0x2000 && !((Bit0 *)(*state + 0x17a))->b0)) {
         if (*(int *)(*state + 0x4ac) != 0) {

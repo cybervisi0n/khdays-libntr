@@ -2,6 +2,9 @@
  * any other) and its animation step (+0x2aba): the frame time (Ov022_GetGlobal34) times the
  * speed, which Ov022_StepScaledAnimTracks hands to Sequence_UpdateTracks. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 extern int Ov022_GetGlobal34(void);
 
 

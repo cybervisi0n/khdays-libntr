@@ -18,8 +18,15 @@
  * The ending clears the impulse (+0x1c = 0, +0x20 = -0x1800, +0x24 = 0), drops bit 0x40 of the
  * hw60 hi-byte (it HAS the trunc pair, so bitfield form) and hands off to Ov249_SlamTick. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+#include "twl/code16.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 typedef struct {
     unsigned short lo : 8;
@@ -30,7 +37,6 @@ typedef struct {
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *out);
 
 
-extern fx16 FX_Atan2(int dx, int dz);
 extern void SetIndexedSlot(int self, int action, void *cb);
 extern void Ov249_SlamTick(void);
 extern short data_0203d210[];
@@ -69,7 +75,7 @@ void Ov249_AiHomingDriftTick(int self) {
         VEC_Subtract((const VecFx32 *)(*(int *)(ctx[0] + 0x3bc) + 0x190), (const VecFx32 *)ctx[3],
                      &d);
         d.y = 0;
-        strength = VEC_Normalize(&d, &d);
+        strength = VEC_NormalizeRet(&d, &d);
         ctx[0x11] = FX_Atan2(d.x, d.z);
         if (strength >= 0x1000) {
             strength = 0x1000;

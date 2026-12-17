@@ -5,7 +5,12 @@
  * and the hop count drops -- at zero bit 1 of the item's +0x5c is raised and the node moves to
  * 020d150c. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 struct Ov253Items { char pad[0x38c]; int items[4]; };
 struct Ov253ItemsNext { char pad[0x390]; int items[3]; };
@@ -38,10 +43,10 @@ void Ov253_CarriedHopTick(int *node) {
     if (t > 0x1000) {
         t = 0x1000;
     }
-    VEC_Subtract((VecFx32 *)(state + 5), (VecFx32 *)(state + 2), &dir);
-    len = VEC_Normalize(&dir, &dir);
+    VEC_Subtract((const VecFx32 *)(state + 5), (const VecFx32 *)(state + 2), &dir);
+    len = VEC_NormalizeRet(&dir, &dir);
     ScaleVec3Fx12((int)(((long long)len * t + 0x800) >> 12), &dir, &pos);
-    VEC_Add((VecFx32 *)(state + 2), &pos, &pos);
+    VEC_Add((const VecFx32 *)(state + 2), &pos, &pos);
     Quat_FromTwoVectors(rot, &data_02042264, &dir);
     Srt_SetTranslation((void *)(state[1] + 0x30), &pos);
     Srt_SetScaleUniform((void *)(state[1] + 0x30), 0x2000);

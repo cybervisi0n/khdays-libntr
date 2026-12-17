@@ -7,6 +7,9 @@
  * a built item is subscribed to the parent and finalised. A non-negative saved kind builds the
  * +0x394 sub-item (registered on the actor, bit 1 of +0x5c raised). Finally a +0x22c list slot
  * takes the +0x64 pose as +0x388 with bit 1 of its +8 low byte raised, and +0x38c clears. */
+
+#include "nnsys/g3d/model.h"
+
 typedef struct {
     unsigned f : 8;
 } B8;
@@ -63,7 +66,7 @@ void Ov221_Construct(char *self) {
     SetSubitemState(*(int *)(self + 0x384), 0, 0, 1);
     SetSubitemState(*(int *)(self + 0x384), 2, 0, 1);
     SetSubitemState(*(int *)(self + 0x384), 4, 0, 1);
-    NNS_G3dMdlSetMdlPolygonID(*(int *)(*(int *)(*(int *)(self + 0x384) + 0x88) + 0x78), 0,
+    NNS_G3dMdlSetMdlPolygonID((NNSG3dResMdl *)(*(int *)(*(int *)(*(int *)(self + 0x384) + 0x88) + 0x78)), 0,
                   data_ov221_020d4e54.value);
 
     /* Stored, then re-read through the byte for the wrap test -- that is what pins the store

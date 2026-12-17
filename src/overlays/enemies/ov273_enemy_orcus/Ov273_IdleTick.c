@@ -6,11 +6,16 @@
  * +0x10 by a tenth while the +0x13c height is valid. The surface gap decides the next pose:
  * with the +0x6c wait spent, 6 beyond 3.5 else 7; otherwise 6 beyond 8.0 or 7 within 1.0. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/engine.h"
+#include "stubs.h"
 
 struct v3 { int x, y, z; };
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 static inline unsigned short FX_RadToIdx(int rad) {
@@ -21,7 +26,6 @@ extern int  Ov107_FindNearestObject(int obj, int flag);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 
-extern fx16  FX_Atan2(int x, int z);
 extern struct v3 data_02042258;
 extern int  data_02042264;
 extern const short data_0203d210[];
@@ -45,22 +49,22 @@ void Ov273_IdleTick(int *self) {
         return;
     }
     actor = *state;
-    VEC_Subtract((void *)(target + 0x74), (void *)(actor + 0x74), &dir);
+    VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)(actor + 0x74), (VecFx32 *)&dir);
     dir.y = 0;
-    if (VEC_Normalize(&dir, &unit) == 0) {
+    if (VEC_NormalizeRet((const VecFx32 *)&dir, (VecFx32 *)&unit) == 0) {
         unit = data_02042258;
     }
     QuatFromAxisAngle((void *)(state + 0xe), &data_02042264, FX_Atan2(unit.x, unit.z));
     state[0x13] += *(int *)(self[0] + 0x2c) * 30;
     if (state[0x13] >= 0x3c000) state[0x13] = 0;
     {
-        unsigned short idx = FX_RadToIdx(FX_Mul(state[0x13], 0x6488) / 60);
+        unsigned short idx = FX_RadToIdx(Local_FX_Mul(state[0x13], 0x6488) / 60);
         int h = *(int *)(target + 0x78) + (*(int *)(actor + 0x80) + data_0203d210[(idx >> 4) << 1] / 2) + 0x400;
         if (*(int *)(owner + 0x13c) != zero - 0x80000001) { /* 0x7fffffff built from a zero local: ROM `sub r0, r3, #0x80000001` */
             state[4] += (h - *(int *)(owner + 0x13c)) / 10;
         }
     }
-    d = VEC_Normalize(&dir, &dir) - (*(int *)(target + 0x80) + *(int *)(actor + 0x80));
+    d = VEC_NormalizeRet((const VecFx32 *)&dir, (VecFx32 *)&dir) - (*(int *)(target + 0x80) + *(int *)(actor + 0x80));
     if (d < 0) d = 0;
     if (state[0x1b] <= 0) {
         if (d > 0x3800) {

@@ -4,6 +4,9 @@
  * placed three radii above the target's +0xb0 anchor (020c5c54), the timer restarts, it is knocked
  * back again (mode 0xc) and the node moves on to 020cf1d4. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"

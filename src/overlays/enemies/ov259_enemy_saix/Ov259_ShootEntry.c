@@ -3,12 +3,15 @@
  * and its partner (020cd524), the shot is armed (020cd628: pose 0xf after 0x2a8) and the node moves
  * on to 020ce944. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 
-extern fx16 FX_Atan2(int x, int y);
 extern void Ov259_MirrorPartnerPose(int *node, int pose, int mode);
 extern void Ov259_ArmPartnerCue(int *node, int pose, int delay);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
@@ -23,7 +26,7 @@ void Ov259_ShootEntry(int *node)
     *((u8 *)state + 0xac) = 0;
     state[0x25] = 0xb4;
     if (state[3] != 0) {
-        VEC_Subtract((VecFx32 *)(state[3] + 0x190), (VecFx32 *)(*state + 0xb0), &d);
+        VEC_Subtract((const VecFx32 *)(state[3] + 0x190), (const VecFx32 *)(*state + 0xb0), &d);
         state[0x1e] = state[0x1f] = FX_Atan2(d.x, d.z);
     }
     state[0x16] = 1;

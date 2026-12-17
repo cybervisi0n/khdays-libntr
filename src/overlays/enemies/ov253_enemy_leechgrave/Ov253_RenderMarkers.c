@@ -1,11 +1,14 @@
+#include "nitro/fx/fx_mtx33.h"
+#include "nnsys/g3d/sbc.h"
+
 
 #include "nitro/fx/fx.h"
 
-extern void MTX_Identity33_(int *m);
 
 extern void Gfx_ApplyBaseTransform(void);
+extern void NNS_G3dGlbSetBaseTrans(const VecFx32 *);
 
-extern int data_02047428[9];
+extern MtxFx33 data_02047428;
 
 extern struct {
     char pad0000[0xc4];
@@ -21,7 +24,7 @@ extern struct {
 void Ov253_RenderMarkers(char *this)
 {
     int i;
-    MTX_Identity33_(data_02047428);
+    MTX_Identity33_(&data_02047428);
     for (i = 0; i < *(int *)(this + 0x8c); i++) {
         char *entry = *(char **)(this + 0x90) + i * 0x38;
         int marker = *(int *)entry;
@@ -31,7 +34,7 @@ void Ov253_RenderMarkers(char *this)
             NNS_G3dGlb.field_cc = marker;
             NNS_G3dGlbSetBaseTrans((VecFx32 *)(entry + 0x2c));
             Gfx_ApplyBaseTransform();
-            NNS_G3dDraw((unsigned int *)(*(int *)(this + 0x88) + 0x20));
+            NNS_G3dDraw((NNSG3dRenderObj *)(*(int *)(this + 0x88) + 0x20));
         }
     }
 }

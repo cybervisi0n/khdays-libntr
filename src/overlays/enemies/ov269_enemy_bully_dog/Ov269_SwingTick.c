@@ -15,6 +15,9 @@
  * Fx32 wrapper copies (ov122_020d12f4 idiom) -- the three unread word stores at the frame
  * bottom are the ROM's; the ca918 push is the zero vector. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -89,7 +92,7 @@ void Ov269_SwingTick(int *node)
     ScaleVec3Fx12(speed, (VecFx32 *)(state + 6), (VecFx32 *)(state + 6));
     if (state[0xc] >= 0x200) {
         sphere = *(Sphere *)(*(int *)(*state + 0x390) + 0x68);
-        VEC_Add(&sphere.pos, (VecFx32 *)(state + 6), &sphere.pos);
+        VEC_Add((const VecFx32 *)&sphere.pos, (const VecFx32 *)(state + 6), (VecFx32 *)&sphere.pos);
         nHits = Ov107_CollectSphereOverlaps((struct Ov269Owner *)*state, &sphere, hits);
         i = 0;
         if (nHits > 0) {

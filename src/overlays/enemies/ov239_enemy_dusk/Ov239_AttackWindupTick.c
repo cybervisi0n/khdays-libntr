@@ -5,14 +5,13 @@
  * target). Once the +4 item's +0xad byte clears, bit 0 of the actor's +0x1ae drops, the timer
  * resets and sub-state 6 is configured (part action 2, flag 1) before handing off to cd54c. */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-typedef struct { int m[9]; } Mtx33;
-
 extern void Ov107_BuildAndSendUpdate(int actor, int a, int id, void *at);
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
 extern void Ov239_ConfigSubStateThenAdvanceSlot(int *node, int anim, int action, int flag, void *next);
 extern void Ov239_ChargeTick(int *node);
 extern short data_0203d210[];
@@ -22,7 +21,7 @@ extern short data_0203d210[];
 void Ov239_AttackWindupTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 mtx;
+    MtxFx33 mtx;
     int dy;
     unsigned int idx;
 
@@ -37,7 +36,7 @@ void Ov239_AttackWindupTick(int *node)
     }
     idx = ANG2IDX(state[4]);
     MTX_RotY33_(&mtx, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
-    MTX_MultVec33((VecFx32 *)(*(int *)(*state + 0x398) + 0x2c), &mtx, (VecFx32 *)(state + 5));
+    MTX_MultVec33((const VecFx32 *)((VecFx32 *)(*(int *)(*state + 0x398) + 0x2c)), &mtx, (VecFx32 *)(state + 5));
     if (*(int *)(*state + 0x394) != 0) {
         dy = *(int *)(*(int *)(*state + 0x394) + 0x194) - *(int *)(*state + 0xb4);
         state[6] = dy;

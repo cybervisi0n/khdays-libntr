@@ -3,8 +3,12 @@
  * requests sub-state 2 and ends the state, else bit 0 of the actor's +0x1ae is raised,
  * animation 4 plays, the +0x38 timer and +0x3e flag reset and the tick hands off to cf0c8. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 
 
@@ -20,8 +24,8 @@ void Ov240_LungeEntry(int *node)
     int radii;
 
     radii = *(int *)(*(int *)(*state + 0x394) + 0x80) + *(int *)(*state + 0x80);
-    VEC_Subtract((void *)(*(int *)(*state + 0x394) + 0x190), (void *)state[2], &d);
-    gap = VEC_Normalize(&d, (VecFx32 *)(state + 8)) - radii;
+    VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x394) + 0x190), (const VecFx32 *)state[2], &d);
+    gap = VEC_NormalizeRet(&d, (VecFx32 *)(state + 8)) - radii;
     ScaleVec3Fx12(gap, (VecFx32 *)(state + 8), (VecFx32 *)(state + 8));
     if (gap <= 0) {
         *(unsigned char *)(*state + 0x1c7) = 2;

@@ -2,6 +2,10 @@
  * aims the +0x2c/+0x30 yaws at it (the facing of the +0x2c yaw is dotted against that direction
  * and discarded); one of animations 5/6 plays at random and the tick hands off to d5034. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -9,7 +13,6 @@
 
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov298_AiPickApproachOrAttack(int *node);
 extern short data_0203d210[];
@@ -30,7 +33,7 @@ void Ov298_ApproachEntry(int *node)
         facing.x = data_0203d210[idx * 2];
         facing.y = 0;
         facing.z = data_0203d210[idx * 2 + 1];
-        VEC_Subtract((void *)(state[3] + 0x74), (void *)(*state + 0x74), &dir);
+        VEC_Subtract((const VecFx32 *)(state[3] + 0x74), (const VecFx32 *)(*state + 0x74), &dir);
         VEC_Normalize(&dir, &dir);
         VEC_DotProduct(&facing, &dir);
         state[0xb] = state[0xc] = FX_Atan2(dir.x, dir.z);

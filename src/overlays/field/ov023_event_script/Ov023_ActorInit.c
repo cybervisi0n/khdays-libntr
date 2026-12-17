@@ -4,6 +4,9 @@
  * parent (+0) or children (+0x1a3c); the pending entries (+0x984) are wiped with ids -1 and
  * the whole motion set (+0x538) wiped with frames -1. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -40,7 +43,6 @@ typedef struct Ov023Actor {
     int  nChildren;           /* 0x1a3c */
 } Ov023Actor;
 
-extern void MI_CpuFill8(void *pDst, u32 nValue, u32 nSize);
 
 void Ov023_ActorInit(Ov023Actor *pActor, int nWord, int nEntity)
 {

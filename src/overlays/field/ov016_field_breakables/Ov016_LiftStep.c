@@ -11,6 +11,8 @@
  * transform (+0x38) is put at the position (0202b450) and the sequence node (+0x1b0) drawn
  * (0202aa9c) while the model is bound (bit 2 of +0x12).  Always 0. */
 
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -48,7 +50,7 @@ typedef struct Ov016Lift {
     VecFx32 home;             /* 0x2e8 */
 } Ov016Lift;
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -96,7 +98,7 @@ void *Ov016_LiftStep(Ov016Lift *pSelf)
     case 3:
         break;
     case 4:
-        pSelf->nVelocity = FX_Mul(-pSelf->nSpeed, Ov002_GetModuleScale());
+        pSelf->nVelocity = Local_FX_Mul(-pSelf->nSpeed, Ov002_GetModuleScale());
         pSelf->nState++;
     case 5:
         position.y += pSelf->nVelocity;
@@ -142,7 +144,7 @@ void *Ov016_LiftStep(Ov016Lift *pSelf)
     case 11:
         break;
     case 12:
-        pSelf->nVelocity = FX_Mul(pSelf->nSpeed, Ov002_GetModuleScale());
+        pSelf->nVelocity = Local_FX_Mul(pSelf->nSpeed, Ov002_GetModuleScale());
         pSelf->nState++;
     case 13:
         position.y += pSelf->nVelocity;

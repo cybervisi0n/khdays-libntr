@@ -8,6 +8,9 @@
  * the matrix into state[6..8] (0202f384) and re-tick via 020d4950.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/engine.h"
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
@@ -30,8 +33,8 @@ void Ov225_SpinLungeTick(int *self) {
     state[0x14] = t;
     if (t <= 0) {
         state[0x14] = 0;
-        VEC_Subtract((void *)(state[0x10] + 0x190), (void *)(*state + 0xb0), v);
-        VEC_Normalize(v, v);
+        VEC_Subtract((const VecFx32 *)(state[0x10] + 0x190), (const VecFx32 *)(*state + 0xb0), (VecFx32 *)v);
+        VEC_Normalize((const VecFx32 *)v, (VecFx32 *)v);
         Quat_FromTwoVectors(m, &data_02042258, v);
         Quat_Slerp((void *)(state + 0xc), *(int *)(*self + 0x2c) * state[0x15] / 0x1000,
                       (void *)(state + 0xc), m);

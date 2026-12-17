@@ -1,6 +1,9 @@
 /* Steps the selection tween and, when the schedule is enabled, records the time and moves to the
  * elapsed gate. */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 
 typedef void (*Ov022Callback)(void);

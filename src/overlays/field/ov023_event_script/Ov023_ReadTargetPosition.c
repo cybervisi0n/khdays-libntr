@@ -6,6 +6,10 @@
  * spot on the actor's model (0202c3e4 with the entity's model id 0202bf84) plus the offset
  * (VEC_Add). */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

@@ -3,12 +3,16 @@
  * to the target's +0x190 point is normalised into +0x10, +0x40 is the gap left between both +0x80
  * radii (at least 0) and, when `face` is set, +0x2c turns toward it. Returns 1. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 extern int Ov107_FindNearestObject(int actor, int kind);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 int Ov258_AcquireTarget(int *node, int face)
 {
@@ -26,7 +30,7 @@ int Ov258_AcquireTarget(int *node, int face)
     from.y = 0;
     to.y = 0;
     VEC_Subtract(&to, &from, (VecFx32 *)(state + 4));
-    state[0x10] = VEC_Normalize((VecFx32 *)(state + 4), (VecFx32 *)(state + 4));
+    state[0x10] = VEC_NormalizeRet((const VecFx32 *)(state + 4), (VecFx32 *)(state + 4));
     state[0x10] -= *(int *)(*(int *)(*state + 0x454) + 0x80) + *(int *)(*state + 0x80);
     if (state[0x10] < 0) {
         state[0x10] = 0;

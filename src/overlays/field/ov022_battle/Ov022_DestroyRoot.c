@@ -1,5 +1,8 @@
 /* 0xd90 and 0xda0 are 0x10 apart -- two adjacent sub-objects, so an array of two,
  * not two unrelated fields. */
+
+#include "nnsys/g3d/kernel.h"
+
 typedef struct {
     char pad00[0x10];
 } Ov022Sub;

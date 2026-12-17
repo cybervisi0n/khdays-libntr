@@ -24,6 +24,9 @@
  * no change raises flags2 bit 3 for the local player.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ActorNode */
 
 #include "nitro/types.h"
@@ -148,7 +151,7 @@ int Ov022_SteerIdleByAim(struct Actor *pActor, int nAimAngle)
         && (pActor->nFlags2 & FLAG2_BIT2) != 0) {
         vecHalt = pActor->vecMotion;
         vecHalt.y = 0;
-        VEC_Add(&pActor->vecStep, &vecHalt, &pActor->vecStep);
+        VEC_Add((const VecFx32 *)&pActor->vecStep, &vecHalt, (VecFx32 *)&pActor->vecStep);
         nRet = Ov022_ActorSetState(pActor, STATE_END);
     } else {
         if ((pActor->nFlags & FLAG_BIT36) != 0 && (pActor->nFlags2 & FLAG2_BIT7) != 0) {
@@ -203,7 +206,7 @@ int Ov022_SteerIdleByAim(struct Actor *pActor, int nAimAngle)
             pActor->pNode->nStep = NODE_STEP_MOVE;
             vecFlat = vecMove;
             vecFlat.y = 0;
-            VEC_Add(&pActor->vecStep, &vecFlat, &pActor->vecStep);
+            VEC_Add((const VecFx32 *)&pActor->vecStep, &vecFlat, (VecFx32 *)&pActor->vecStep);
             if (bHold) {
                 nRet = Ov022_ActorSetState(pActor, STATE_JUMP);
                 pActor->vecMotion.x = vecMove.x;

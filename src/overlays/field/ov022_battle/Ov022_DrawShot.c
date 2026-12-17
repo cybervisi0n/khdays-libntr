@@ -7,6 +7,12 @@
  * scale and position, and the model is submitted.
  */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+#include "nitro/mi/memory.h"
+#include "nnsys/g3d/sbc.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -27,42 +33,36 @@ extern struct {
     unsigned int flags;          /* 0xd4 */
 } NNS_G3dGlb;
 
-extern void MTX_Identity33_(int *m);
-   /* VEC_Normalize */
-extern void MTX_RotY33_(int *m, int nSin, int nCos);
-extern void MTX_RotX33_(int *m, int nSin, int nCos);
-extern void MTX_Concat33(const int *a, const int *b, int *out);
-   /* NNS_G3dGlbSetBaseScale */
-extern void MI_Copy36B(const int *src, void *dst);
-   /* NNS_G3dGlbSetBaseTrans */
+extern void NNS_G3dGlbSetBaseScale(const VecFx32 * pScale);
+extern void NNS_G3dGlbSetBaseTrans(const VecFx32 * pTrans);
 extern void Gfx_ApplyBaseTransform(void);               /* apply the base transform */
            /* NNS_G3dDraw */
 
 void Ov022_DrawShot(struct Shot *pShot)
 {
-    int mYaw[9];
-    int mPitch[9];
-    int mRot[9];
+    MtxFx33 mYaw;
+    MtxFx33 mPitch;
+    MtxFx33 mRot;
     VecFx32 vDir;
 
-    MTX_Identity33_(mRot);
-    VEC_Normalize(&pShot->vecDir, &vDir);
+    MTX_Identity33_(&mRot);
+    VEC_Normalize((const VecFx32 *)&pShot->vecDir, &vDir);
     if (vDir.x != 0 || vDir.z != 0) {
-        MTX_RotY33_(mYaw, vDir.x, vDir.z);
-        MTX_Concat33(mYaw, mRot, mRot);
+        MTX_RotY33_(&mYaw, vDir.x, vDir.z);
+        MTX_Concat33(&mYaw, &mRot, &mRot);
     }
     if (vDir.y != 0) {
         if (vDir.z != 0) {
-            MTX_RotX33_(mPitch, -vDir.y, 0x1000);
+            MTX_RotX33_(&mPitch, -vDir.y, 0x1000);
         } else {
-            MTX_RotX33_(mPitch, -vDir.y, 0);
+            MTX_RotX33_(&mPitch, -vDir.y, 0);
         }
-        MTX_Concat33(mPitch, mRot, mRot);
+        MTX_Concat33(&mPitch, &mRot, &mRot);
     }
     NNS_G3dGlbSetBaseScale(&pShot->vecScale);
-    MI_Copy36B(mRot, data_02047428);
+    MI_Copy36B(&mRot, data_02047428);
     NNS_G3dGlb.flags &= ~0xa4;
     NNS_G3dGlbSetBaseTrans(&pShot->vecPos);
     Gfx_ApplyBaseTransform();
-    NNS_G3dDraw(&pShot->renderObj);
+    NNS_G3dDraw((NNSG3dRenderObj *)&pShot->renderObj);
 }

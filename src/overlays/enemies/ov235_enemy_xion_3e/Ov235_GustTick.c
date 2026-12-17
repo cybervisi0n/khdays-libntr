@@ -6,10 +6,15 @@
  * clears, animation 0x19 plays, the +0x3a8 part plays motion 0x13 and the tick hands over to
  * Ov235_SwoopTick. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 typedef struct { void *item; } ListNode;
 struct Bits40 { int b0 : 1, b1 : 1; };
@@ -25,7 +30,7 @@ extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov235_SwoopTick(int *node);
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -54,9 +59,10 @@ void Ov235_GustTick(int *node)
             if (((struct Bits40 *)(obj + 0x40))->b1 && (((struct Flags60 *)(obj + 0x60))->lo & 1) != 0) {
                 int owner;
 
-                VEC_Subtract(obj + 0x74, (void *)(*state + 0x74), &d);
+                VEC_Subtract((const VecFx32 *)(obj + 0x74), (const VecFx32 *)(*state + 0x74), &d);
                 owner = *state;
-                gap = VEC_Normalize(&d, &d) - (*(int *)(obj + 0x80) + *(int *)(owner + 0x80));
+                gap = VEC_Mag(&d) - (*(int *)(obj + 0x80) + *(int *)(owner + 0x80));
+                VEC_Normalize(&d,&d);
                 if (gap <= 0x6000) {
                     t = FX_Div(gap, 0x6000);
                     if (t < 0) {
@@ -65,9 +71,9 @@ void Ov235_GustTick(int *node)
                     if (t > 0x1000) {
                         t = 0x1000;
                     }
-                    VEC_Normalize(&d, &d);
-                    ScaleVec3Fx12(FX_Mul(0x1000 - t, 0xc00), &d, &push);
-                    VEC_Add(obj + 0xe4, &push, obj + 0xe4);
+                    VEC_NormalizeRet(&d, &d);
+                    ScaleVec3Fx12(Local_FX_Mul(0x1000 - t, 0xc00), &d, &push);
+                    VEC_Add((const VecFx32 *)(obj + 0xe4), &push, (VecFx32 *)(obj + 0xe4));
                 }
             }
             link = (ListNode *)List_Next((void *)(world + 0xa8));

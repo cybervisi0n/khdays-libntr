@@ -2,6 +2,9 @@
  * direction to the target, dot product >= 0) pose 4 plays, otherwise pose 5; effect 0x1b starts at
  * the +0x10 point and the node moves on to 020d06ec. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -28,7 +31,7 @@ void Ov260_SwipeEntry(int *node)
         facing.x = data_0203d210[idx];
         facing.y = 0;
         facing.z = data_0203d210[idx + 1];
-        VEC_Subtract((VecFx32 *)(state[2] + 0x74), (VecFx32 *)(*state + 0x74), &d);
+        VEC_Subtract((const VecFx32 *)(state[2] + 0x74), (const VecFx32 *)(*state + 0x74), &d);
         VEC_Normalize(&d, &d);
         if (VEC_DotProduct(&facing, &d) >= 0) {
             front = 1;

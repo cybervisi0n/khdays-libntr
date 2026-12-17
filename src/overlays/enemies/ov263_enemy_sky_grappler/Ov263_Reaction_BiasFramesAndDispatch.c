@@ -5,10 +5,12 @@
  * push frame 5. Then Ov107_BuildAndSendUpdate(owner, obj->f50, 4, obj->f8), set bit 1 of
  * the owner->f3bc->+8 low byte, and dispatch via SetIndexedSlot. owner re-read per
  * section. self->+0x20 = slot index. */
+
+#include "nitro/fx/fx_trig.h"
+
 extern void Ov263_AcquireTarget(int self);
 extern void Ov107_StartAnim(int a, int b, int c);
 extern void Ov107_PostTagUpdate(int owner, int a, int b);
-extern short FX_Atan2(int a, int b);
 extern void Ov107_BuildAndSendUpdate(int owner, int a, int b, int c);
 extern void SetIndexedSlot(int self, int index, void *cb);
 extern void Ov263_AiFollowThenChooseAttack(void);

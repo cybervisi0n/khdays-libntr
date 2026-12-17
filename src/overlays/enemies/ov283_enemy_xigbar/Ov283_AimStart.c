@@ -3,13 +3,16 @@
  * (vertical part from the aim); the pose settles (020c9264 mode 3), an effect plays at the +8 point,
  * the actor moves to the new spot (020c5c54) and the brain waits on 020ce214. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 extern void Ov283_MeasureTargetGap(int *node);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
@@ -27,7 +30,7 @@ void Ov283_AimStart(int *node)
     VecFx32 target;
 
     Ov283_MeasureTargetGap(node);
-    VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x390) + 0x190), (VecFx32 *)(*state + 0x74), &d);
+    VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x390) + 0x190), (const VecFx32 *)(*state + 0x74), &d);
     VEC_Normalize(&d, &d);
     state[0xe] = state[0x10] = FX_Atan2(d.x, d.z);
     target = *(VecFx32 *)(*(int *)(*state + 0x390) + 0x190);

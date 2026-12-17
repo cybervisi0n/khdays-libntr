@@ -2,6 +2,10 @@
  * area hits while active, and advances after timer 0x1800; requests state 2 when no target exists.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/actor.h"
@@ -52,7 +56,6 @@ static inline void VecFx32_Set(VecFx32 *vec, int x, int y, int z)
 extern Actor *Ov107_FindNearestObject(Actor *actor, int index);
 extern void SetIndexedSlot(Ov281ActionNode *node, int slot, void *callback);
 
-extern fx16 FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *src, VecFx32 *dst);
 extern void func_ov107_020c0b90();
 extern void *Ov281_ApplyAreaHit(Ov281ActionState *state, unsigned int mask,
@@ -76,7 +79,7 @@ void Ov281_UpdateAimedHitAction(Ov281ActionNode *node)
     }
 
     VEC_Subtract((const VecFx32 *)((char *)state->target + 0x190),
-                 (const VecFx32 *)((char *)state->actor + 0xb0), &scratch.toTarget);
+                 (const VecFx32 *)((char *)state->actor + 0xb0), (VecFx32 *)&scratch.toTarget);
     scratch.toTarget.y = 0;
     state->targetHeading = FX_Atan2(scratch.toTarget.x, scratch.toTarget.z);
 

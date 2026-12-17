@@ -18,6 +18,9 @@
  * three marks and, unless two flags say otherwise, clears the drift.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -135,8 +138,6 @@ extern void ScaleVec3Fx12(int nScale, const VecFx32 *pSrc,
                           VecFx32 *pDst);
 /* SceneNode_Enable */
 extern void SceneNode_Enable(u16 *pAnimFlags);
-extern void VEC_Add(const VecFx32 *pA, const VecFx32 *pB,
-                    VecFx32 *pOut);
 
 int Ov022_StepKnockout(struct Actor *pActor)
 {
@@ -205,7 +206,7 @@ int Ov022_StepKnockout(struct Actor *pActor)
         }
         vecMove = vecDrift;
         vecMove.y = 0;
-        VEC_Add(&pActor->vecStep, &vecMove, &pActor->vecStep);
+        VEC_Add((const VecFx32 *)&pActor->vecStep, &vecMove, (VecFx32 *)&pActor->vecStep);
         if ((pActor->nInputMask & ACTION_BIT) == 0) {
             pActor->nFlags = pActor->nFlags & ~FLAGS_STEPPING;
             pActor->nStateWordA = vecDrift.x;

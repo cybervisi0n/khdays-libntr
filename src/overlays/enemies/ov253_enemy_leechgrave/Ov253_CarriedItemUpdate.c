@@ -4,10 +4,10 @@
  * matrix, composed with the data_ov253_020d4834 rotation and normalised, and copied into the
  * +0x440 item and from there into the +0x444 slot's item. */
 
-#include "nitro/fx/fx.h"
+#include "nnsys/g3d/util.h"
 
-typedef struct { int m[9]; } MtxFx33;
-typedef struct { MtxFx33 rotation; VecFx32 translation; } MtxFx43;
+
+#include "nitro/fx/fx.h"
 typedef struct { int w[11]; } Pose44;
 struct vec4 { int a, b, c, d; };
 struct Ov253Item { char pad[0x10]; Pose44 pose; };
@@ -31,11 +31,11 @@ void Ov253_CarriedItemUpdate(int self, int arg) {
 
     Obj_RenderModel(self, arg);
     ((struct Ov253Item *)*(int *)(owner + 0x440))->pose = ((struct Ov253Actor *)self)->pose;
-    if (NNS_G3dGetResultMtx((void *)(*(int *)(self + 0x88) + 0x20), &joint, &rot, *(unsigned int *)(owner + 0x43c)) == 0) {
+    if (NNS_G3dGetResultMtx((const NNSG3dRenderObj *)((void *)(*(int *)(self + 0x88) + 0x20)), (MtxFx43 *)&joint, (MtxFx33 *)&rot, *(unsigned int *)(owner + 0x43c)) == 0) {
         return;
     }
     SrtTransform_SetIdentity(&srt);
-    Srt_SetTranslation(&srt, &joint.translation);
+    Srt_SetTranslation(&srt, (const VecFx32 *)&joint.m[3][0]);
     Node_SetRotationFromMtx(&srt, &rot);
     Quat_Multiply(&srt, &srt, &turn);
     Vec4_Normalize(&srt, &srt);

@@ -7,6 +7,9 @@
  * byte clears the +0x74 cooldown is re-armed at random between the actor's +0x224 and +0x228,
  * sub-state 2 is requested and the state ends. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -114,7 +117,7 @@ void Ov251_LungeTick(int *node)
             do {
                 if (Ov107_InvokeHitCallback(hits[i], state->pOwner, state->pOwner, 1, &push, 0) != 0) {
                     msg = tmpl;
-                    VEC_Add(&sphere.pos, &push, &at);
+                    VEC_Add((const VecFx32 *)&sphere.pos, &push, &at);
                     SendPos(state, &msg, &at);
                     Ov107_BuildAndSendUpdate(state->pOwner, 0x159, 5, &at);
                 }

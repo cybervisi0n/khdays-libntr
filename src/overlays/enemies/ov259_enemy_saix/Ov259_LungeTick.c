@@ -4,13 +4,16 @@
  * +0x17a the drift scales by 0.4375; otherwise +0x60 stops it, and a stopped actor's drift clears.
  * Once the partner holds no queued move the node moves on to 020cf474. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
 struct Flag17a { u8 b0 : 1; u8 b1 : 1; };
 
 
-extern fx16 FX_Atan2(int x, int y);
 
 extern int Ov259_ComputeNormalizedDir(int node, VecFx32 pos);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
@@ -27,7 +30,7 @@ void Ov259_LungeTick(int *node)
     VecFx32 d;
     VecFx32 n;
 
-    VEC_Subtract((VecFx32 *)(state + 0xb), (VecFx32 *)state[4], &d);
+    VEC_Subtract((const VecFx32 *)(state + 0xb), (const VecFx32 *)state[4], &d);
     state[0x1e] = state[0x1f] = FX_Atan2(d.x, d.z);
     VEC_Normalize(&d, &n);
     {

@@ -8,6 +8,11 @@
  * resets its model (02089174) and reaching it within 10 units (0xa000) starts the motion
  * (Ov023_ActorPlayMotion 020894c0 with 0 / 10 / 1) and forgets it. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+#include "twl/code16.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -46,7 +51,7 @@ void Ov023_ActorWalkStep(Ov023Actor *pActor)
 
     vPos = pActor->pEntity->vPos;
     nStep = pActor->nWalkSpeed / 30;
-    VEC_Subtract(&pActor->vTarget, &vPos, &vDelta);
+    VEC_Subtract((const VecFx32 *)&pActor->vTarget, &vPos, &vDelta);
     if (pActor->nFlags & 0x10) {
         vDelta.y = 0;
     }

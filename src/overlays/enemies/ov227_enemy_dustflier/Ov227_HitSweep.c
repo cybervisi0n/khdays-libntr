@@ -3,6 +3,9 @@
  * direction from the owner (hit kind 1) and, when that lands, records its kind bit. After any hit
  * reaction 0x14d mode 0x10 fires at the +4 point. Returns whether anything was hit. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct { VecFx32 c; int r; } Sphere;
@@ -29,7 +32,7 @@ int Ov227_HitSweep(int *part, Sphere *sphere)
         if ((*(unsigned char *)((char *)part + 0x28) & mask) != 0) {
             continue;
         }
-        VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*part + 0x74), &dir);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*part + 0x74), &dir);
         dir.y = 0;
         VEC_Normalize(&dir, &dir);
         if (Ov107_InvokeHitCallback(hits[i], *part, *(int *)(*part + 0x38c), 1, &dir, 0) != 0) {

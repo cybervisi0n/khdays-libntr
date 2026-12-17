@@ -8,18 +8,22 @@
  * (3.0), and the rotation is copied to the owner's +0x410. After 0x500 once the rig is idle, the
  * beam releases its owner effect slots (+0x49 and 0x26 / 0x27), hides the glow and ends. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { int x, y, z, w; } Quat;
-typedef struct { int m[9]; } Mtx33;
 struct EffectPair { int res; int handle; };
 struct Ov258Effects { char pad[0x464]; struct EffectPair pair[0x30]; };
 struct Joint { char pad[0x14]; VecFx32 pos; };
 struct Ov258Beams { char pad[0x3f8]; VecFx32 dirs[2]; };
 
-extern void Mtx33_LookAt(Mtx33 *out, const VecFx32 *target, const VecFx32 *from, const VecFx32 *up);
-extern void Quat_FromMtx33(Quat *out, const Mtx33 *m);
+extern void Mtx33_LookAt(MtxFx33 *out, const VecFx32 *target, const VecFx32 *from, const VecFx32 *up);
+extern void Quat_FromMtx33(Quat *out, const MtxFx33 *m);
 extern void Vec3TransformViaTempMtx(VecFx32 *out, const Quat *q, const VecFx32 *in);
 
 
@@ -39,7 +43,7 @@ extern void Task_MarkFinished(int *node);
 extern const VecFx32 data_02042258;
 extern const VecFx32 data_02042264;
 
-static inline int FX_MUL(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -51,7 +55,7 @@ static inline int FX_MUL(int a, int b)
 void Ov258_BeamUpdate(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 look;
+    MtxFx33 look;
     VecFx32 d;
     VecFx32 fwd;
     VecFx32 target;
@@ -74,9 +78,9 @@ void Ov258_BeamUpdate(int *node)
         Mtx33_LookAt(&look, &target, (VecFx32 *)(*(int *)(state[2] + 0x44c) + 0x14), &data_02042264);
         Quat_FromMtx33(&q, &look);
         Vec3TransformViaTempMtx(&fwd, &q, &data_02042258);
-        VEC_Subtract(&target, (VecFx32 *)(*(int *)(state[2] + 0x44c) + 0x14), &d);
+        VEC_Subtract(&target, (const VecFx32 *)(*(int *)(state[2] + 0x44c) + 0x14), &d);
         unit = d;
-        state[0xc] = VEC_Normalize(&unit, &unit);
+        state[0xc] = VEC_NormalizeRet(&unit, &unit);
         state[0xc] -= *(int *)(state[2] + 0x80) + 0x1000;
         d.y = 0;
         VEC_Normalize(&d, &d);
@@ -91,7 +95,7 @@ void Ov258_BeamUpdate(int *node)
         Srt_SetRotationQuat((void *)(state[0] + 4), &q);
         Srt_SetScaleXYZ((void *)(state[0] + 4), 0x1000, 0x1000, state[0xc] / 3 + state[0xc] / 7);
         ScaleVec3Fx12(state[0xc], &((VecFx32 *)(state[2] + 0x3f8))[*((signed char *)state + 0x4a)], &tip);
-        VEC_Add(&tip, HAND_POS(state), &tip);
+        VEC_Add(&tip, (const VecFx32 *)(HAND_POS(state)), &tip);
         Srt_SetTranslation((void *)(state[1] + 4), &tip);
         Srt_SetScaleXYZ((void *)(state[1] + 4), 0x3000, 0x3000, 0x3000);
         *(Quat *)(state[2] + 0x410) = q;
@@ -102,7 +106,7 @@ void Ov258_BeamUpdate(int *node)
 
         QuatFromAxisAngle(&rot, &data_02042264,
                       (*((signed char *)state + 0x4a) == 0 ? 0x1922 : -0x1922) +
-                          FX_MUL(*((signed char *)state + 0x4a) == 0 ? -0x6488 : 0x6488, t));
+                          Local_FX_Mul(*((signed char *)state + 0x4a) == 0 ? -0x6488 : 0x6488, t));
         Quat_Multiply(&rot, &rot, (Quat *)(state + 0xe));
         Vec3TransformViaTempMtx(&dir, &rot, &data_02042258);
         ((struct Ov258Beams *)state[2])->dirs[*((signed char *)state + 0x4a)] = dir;
@@ -112,13 +116,13 @@ void Ov258_BeamUpdate(int *node)
         hit = Collision_CastRay(*(int *)(world + 0x7c), &start, &ray);
         if (hit != 0) {
             ScaleVec3Fixed27(*(int *)(hit + 0xc), &ray, &dir);
-            state[0xc] = VEC_Normalize(&dir, &dir);
+            state[0xc] = VEC_NormalizeRet(&dir, &dir);
         }
         Srt_SetTranslation((void *)(state[0] + 4), HAND_POS(state));
         Srt_SetRotationQuat((void *)(state[0] + 4), &rot);
         Srt_SetScaleXYZ((void *)(state[0] + 4), 0x1000, 0x1000, state[0xc] / 3 + state[0xc] / 7);
         ScaleVec3Fx12(state[0xc], &((VecFx32 *)(state[2] + 0x3f8))[*((signed char *)state + 0x4a)], &end);
-        VEC_Add(&end, HAND_POS(state), &end);
+        VEC_Add(&end, (const VecFx32 *)(HAND_POS(state)), &end);
         Srt_SetTranslation((void *)(state[1] + 4), &end);
         Srt_SetScaleXYZ((void *)(state[1] + 4), 0x3000, 0x3000, 0x3000);
         *(Quat *)(state[2] + 0x410) = rot;

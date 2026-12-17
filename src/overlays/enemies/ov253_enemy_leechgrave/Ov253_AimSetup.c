@@ -5,9 +5,13 @@
  * owner's +0x74 handler when present; the +0x1c timer clears and slots 1 / 2 take 020d1d28 /
  * 020d1cf0. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 extern int func_ov022_02083f0c(void);
 extern int Ov002_GetWord20(int handle);
@@ -31,13 +35,13 @@ void Ov253_AimSetup(int *node) {
     int arg;
 
     cam = Ov002_GetWord20(func_ov022_02083f0c());
-    VEC_Subtract((VecFx32 *)(cam + 0x20), (VecFx32 *)(cam + 0x14), &dir);
-    state[2] = VEC_Normalize(&dir, &dir);
+    VEC_Subtract((const VecFx32 *)(cam + 0x20), (const VecFx32 *)(cam + 0x14), &dir);
+    state[2] = VEC_NormalizeRet(&dir, &dir);
     Quat_FromTwoVectors((void *)(state + 3), &data_02042258, &dir);
     *(VecFx32 *)(state + 8) = *(VecFx32 *)(state[1] + 0x74);
     Vec3TransformViaTempMtx(&fwd, (void *)(state + 3), &data_02042258);
     ScaleVec3Fx12(state[2], &fwd, &aim);
-    VEC_Add(&aim, (VecFx32 *)(state + 8), &aim);
+    VEC_Add(&aim, (const VecFx32 *)(state + 8), &aim);
     if (aim.y < state[9] + 0x1000) {
         aim.y = state[9] + 0x1000;
     }

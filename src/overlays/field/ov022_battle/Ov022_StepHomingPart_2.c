@@ -14,6 +14,9 @@
  * A part still in flight ends its run once the owner's window has closed.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -72,12 +75,6 @@ struct ReactionCtx {
 
 extern int Ov022_ValidateTargetRef(struct Actor *pActor);
 extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB,
-                         VecFx32 *pOut);
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB,
-                    VecFx32 *pOut);
-extern void VEC_MultAdd(int nScale, VecFx32 *pA, VecFx32 *pB,
-                        VecFx32 *pOut);
 
 extern void ScaleVec3Fx12(int nScale, VecFx32 *pIn, VecFx32 *pOut);
 extern void Ov022_MovePartTo(struct ReactionCtx *pCtx, struct SlotPart *pPart,

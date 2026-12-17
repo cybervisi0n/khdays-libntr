@@ -4,14 +4,19 @@
  * id `i mod 63` on the +0x88 object's +0x78 model and reruns its +0x20 channels. When nothing
  * was drawn bit 1 of +0x5c is raised. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nnsys/g3d/model.h"
+#include "nnsys/g3d/sbc.h"
+
+
 #include "nitro/fx/fx.h"
 
-extern void MTX_Identity33_(int *m);
 
 extern void Gfx_ApplyBaseTransform(void);
+extern void NNS_G3dGlbSetBaseTrans(const VecFx32 *);
 
 
-extern int data_02047428[9];
+extern MtxFx33 data_02047428;
 
 extern struct {
     char pad0000[0xc4];
@@ -23,7 +28,7 @@ extern struct {
 void Ov253_DrawRingMarkEmpty(char *this) {
     int i;
     int drawn = 0;
-    MTX_Identity33_(data_02047428);
+    MTX_Identity33_(&data_02047428);
     for (i = 0; i < *(int *)(this + 0x8c); i++) {
         char *entry = *(char **)(this + 0x90) + i * 0x38;
         int marker = *(int *)entry;
@@ -33,8 +38,8 @@ void Ov253_DrawRingMarkEmpty(char *this) {
             NNS_G3dGlb.field_cc = marker;
             NNS_G3dGlbSetBaseTrans((VecFx32 *)(entry + 0x2c));
             Gfx_ApplyBaseTransform();
-            NNS_G3dMdlSetMdlPolygonIDAll(*(void **)(*(int *)(this + 0x88) + 0x78), i % 0x3f);
-            NNS_G3dDraw((unsigned int *)(*(int *)(this + 0x88) + 0x20));
+            NNS_G3dMdlSetMdlPolygonIDAll((NNSG3dResMdl *)(*(void **)(*(int *)(this + 0x88) + 0x78)), i % 0x3f);
+            NNS_G3dDraw((NNSG3dRenderObj *)(*(int *)(this + 0x88) + 0x20));
             drawn++;
         }
     }

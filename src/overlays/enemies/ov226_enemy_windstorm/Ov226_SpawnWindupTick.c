@@ -9,6 +9,9 @@
  * when there is no target, and reaction 0x14c mode 7 fires at the +8 point. Otherwise, once
  * the +4 owner's +0xad byte clears, sub-state 2 is requested and the action ends. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -71,7 +74,7 @@ void Ov226_SpawnWindupTick(int *node)
         vAt.z = 0x1000;
         ScaleVec3Fx12(0x11ae, &vAt, &vAt);
         Vec3TransformViaTempMtx(&vAt, &qHeading, &vAt);
-        VEC_Add(&vAt, (VecFx32 *)(*(int *)(*(int *)(*state + 0x3ac)) + 0x20), &vAt);
+        VEC_Add(&vAt, (const VecFx32 *)(*(int *)(*(int *)(*state + 0x3ac)) + 0x20), &vAt);
         vAt.y = *(int *)(*state + 0x78) - *(int *)(*state + 0x13c);
         vStep.x = 0x1c00;
         vStep.y = 0;

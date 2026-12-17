@@ -6,6 +6,9 @@
  * as id, the given part node and strength 100, sends it to the actor (ov107 020c5cfc)
  * and marks the player's bit.  Always returns 1. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -66,7 +69,7 @@ int Ov015_ChestPushPlayer(u8 nPlayer, Ov022Actor *pActor, void *pNode, Ov015Ches
     pDef = pChest->pDef;
     if ((pChest->nPushedMask2 & (1 << nPlayer)) == 0) {
         position = pActor->position;
-        VEC_Subtract(&position, &pChest->position, &direction);
+        VEC_Subtract(&position, (const VecFx32 *)&pChest->position, &direction);
         VEC_Normalize(&direction, &direction);
         ScaleVec3Fx12(0x266, &direction, &packet.vecPos);
         packet.nFlags = 8;

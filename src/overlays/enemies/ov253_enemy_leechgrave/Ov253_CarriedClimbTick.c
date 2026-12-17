@@ -6,8 +6,13 @@
  * cleared); once complete the item sits at the far end, the timer restarts and the index
  * advances -- at four the node is released (0203c640). */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 struct Ov253Joints { int cur[1]; int next[3]; };
 
@@ -53,10 +58,10 @@ void Ov253_CarriedClimbTick(int *node) {
     chain = anchors[idx];
     *(VecFx32 *)(state + 2) = *(VecFx32 *)(chain[state[9]] + 0x14);
     *(VecFx32 *)(state + 5) = *(VecFx32 *)(((struct Ov253Joints *)chain)->next[state[9]] + 0x14);
-    VEC_Subtract((VecFx32 *)(state + 5), (VecFx32 *)(state + 2), &dir);
-    len = VEC_Normalize(&dir, &dir);
+    VEC_Subtract((const VecFx32 *)(state + 5), (const VecFx32 *)(state + 2), &dir);
+    len = VEC_NormalizeRet(&dir, &dir);
     ScaleVec3Fx12((int)(((long long)len * t + 0x800) >> 12), &dir, &pos);
-    VEC_Add((VecFx32 *)(state + 2), &pos, &pos);
+    VEC_Add((const VecFx32 *)(state + 2), &pos, &pos);
     Quat_FromTwoVectors(rot, &data_02042264, &dir);
     Srt_SetTranslation((void *)(state[1] + 0x30), &pos);
     Srt_SetScaleUniform((void *)(state[1] + 0x30), 0x2000);

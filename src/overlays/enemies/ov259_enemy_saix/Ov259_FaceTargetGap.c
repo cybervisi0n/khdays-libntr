@@ -2,12 +2,16 @@
  * target the actor goes to move 2 and the node ends (the result is then left undefined, as in the
  * original). */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 
 
-extern fx16 FX_Atan2(int x, int y);
 
 int Ov259_FaceTargetGap(int *node)
 {
@@ -19,8 +23,8 @@ int Ov259_FaceTargetGap(int *node)
         *(signed char *)(*state + 0x1c7) = 2;
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), 0);
     } else {
-        VEC_Subtract((VecFx32 *)(state[2] + 0x190), (VecFx32 *)(*state + 0xb0), &d);
-        gap = VEC_Normalize(&d, &d) - (*(int *)(state[2] + 0x80) + *(int *)(*state + 0x80));
+        VEC_Subtract((const VecFx32 *)(state[2] + 0x190), (const VecFx32 *)(*state + 0xb0), &d);
+        gap = VEC_NormalizeRet(&d, &d) - (*(int *)(state[2] + 0x80) + *(int *)(*state + 0x80));
         if (gap < 0) {
             gap = 0;
         }

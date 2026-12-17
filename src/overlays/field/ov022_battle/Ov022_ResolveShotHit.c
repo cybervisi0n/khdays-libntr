@@ -15,6 +15,9 @@
  * point.
  */
 
+#include "nitro/fx/fx_trig.h"
+
+
 /* Ov022ShotDesc */
 
 #include "nitro/types.h"
@@ -71,7 +74,6 @@ struct ReactionCtx {
 
 extern int Ov022_TestShotHit(struct ReactionCtx *pCtx, struct Shot *pShot,
                                VecFx32 *pPos, VecFx32 *pDelta);
-extern int FX_Atan2Idx(int x, int z);
 extern void Ov022_MarshalNetworkRecord(struct Actor *pActor, int nKind, VecFx32 *pAt, int nScale,
                                        unsigned int nAngle, int nArg);
 extern void Ov022_SetBit3IfClear(u32 *pStateFlags);

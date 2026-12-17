@@ -1,5 +1,6 @@
 
 #include "nitro/types.h"
+#include "nitro/mi/memory.h"
 
 struct Actor {
     u8 pad000[0x4d0];
@@ -65,7 +66,6 @@ struct InputPacket {
 
 extern u16 gPadHeld;
 
-extern void MI_CpuFill8(void *pDst, u32 nValue, u32 nSize);
 extern int Ov002_PollSession(void);
 extern int func_ov022_02083f0c(void);
 extern int func_ov022_02083f5c(void);

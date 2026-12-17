@@ -13,6 +13,9 @@
  * on the model node (+0x3c), enabled and drawn -> Ov016_BreakableBreakStep (02080d24); else the
  * piece retires -> terminal. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

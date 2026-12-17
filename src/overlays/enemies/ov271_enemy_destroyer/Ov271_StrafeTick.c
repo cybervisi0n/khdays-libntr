@@ -9,7 +9,12 @@
  * when it is below 80 and the last two are, else 5 (2 instead of 6/7 while +0x1c4 bit 2 is set). Otherwise the chooser takes over again once
  * the +0x13c attack window drops below 2.0. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 extern int Ov107_FindNearestObject(int obj, int kind);
 extern void SetIndexedSlot(int self, int slot, void (*cb)(void));
@@ -27,13 +32,6 @@ extern int Ov271_IsField38NibbleZero(int slot);
 extern void Ov271_AiChooseMoveSteering(void);
 extern char data_02042264[];
 extern char data_02042258[];
-
-static inline void VEC_Set(VecFx32 *v, int x, int y, int z)
-{
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
 
 void Ov271_StrafeTick(int self)
 {
@@ -71,7 +69,7 @@ void Ov271_StrafeTick(int self)
     toTarget.y = 0;
     tgt = ctx[2];
     own2 = (int *)ctx[0];
-    gap = VEC_Normalize(&toTarget, &toTarget);
+    gap = VEC_NormalizeRet(&toTarget, &toTarget);
     gap = (gap - *(int *)(tgt + 0x80)) - own2[0x20];
     if (gap < 0) {
         gap = 0;
@@ -90,7 +88,7 @@ void Ov271_StrafeTick(int self)
     ScaleVec3Fx12(-fac, &fwd, &dir);
     ScaleVec3Fx12(0x280, &side, &side);
     ScaleVec3Fx12(0x280, &dir, &dir);
-    VEC_Add(&side, &dir, &ctx[3]);
+    VEC_Add(&side, &dir, (VecFx32 *)&ctx[3]);
     ctx[4] = -0x180;
 
     if (ctx[0x20] <= 0) {

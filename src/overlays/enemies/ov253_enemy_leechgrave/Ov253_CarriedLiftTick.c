@@ -4,7 +4,12 @@
  * data_02042264; once complete the item sits at the far end with scale 2.0, the timer restarts,
  * the +0x24 hop count becomes 2 and the node moves to 020d139c. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 
 
@@ -34,10 +39,10 @@ void Ov253_CarriedLiftTick(int *node) {
     if (t > 0x1000) {
         t = 0x1000;
     }
-    VEC_Subtract((VecFx32 *)(state + 5), (VecFx32 *)(state + 2), &dir);
-    len = VEC_Normalize(&dir, &dir);
+    VEC_Subtract((const VecFx32 *)(state + 5), (const VecFx32 *)(state + 2), &dir);
+    len = VEC_NormalizeRet(&dir, &dir);
     ScaleVec3Fx12((int)(((long long)len * t + 0x800) >> 12), &dir, &pos);
-    VEC_Add((VecFx32 *)(state + 2), &pos, &pos);
+    VEC_Add((const VecFx32 *)(state + 2), &pos, &pos);
     Quat_FromTwoVectors(rot, &data_02042264, &dir);
     Srt_SetScaleUniform((void *)(state[1] + 0x30), t * 2);
     Srt_SetTranslation((void *)(state[1] + 0x30), &pos);

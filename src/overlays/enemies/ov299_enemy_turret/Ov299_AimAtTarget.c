@@ -1,11 +1,16 @@
 
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 
 
-extern fx16 FX_Atan2(int x, int z);
 /* The symbol named FX_Inv at 0x01ff8a04 forwards r0 AND r1 to FX_DivAsync: it is
    the SDK's FX_Div(numer, denom). Declared with both parameters for that reason. */
+
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
 
 
 #define FX_MUL(a, b) ((int)(((long long)(a) * (b) + 0x800) >> 12))
@@ -25,8 +30,8 @@ void Ov299_AimAtTarget(struct State *self, VecFx32 *target, int value) {
     int clamped;
 
     self->field_08 = value;
-    VEC_Subtract(target, self->pos, &delta);
-    mag = VEC_Normalize(&delta, &delta);
+    VEC_Subtract(target, (const VecFx32 *)self->pos, &delta);
+    mag = VEC_NormalizeRet(&delta, &delta);
     self->angle28 = FX_Atan2(delta.x, delta.z);
     clamped = FX_Div(mag, 0xc8000);
     if (clamped > 0x1000) {

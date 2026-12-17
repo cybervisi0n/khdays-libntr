@@ -1,5 +1,8 @@
 /* Creates enemy 0x6b's actor: opens its cached resource by name and initialises it. */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "game/enemy_common.h"
 #include "game/enemy_id.h"
 

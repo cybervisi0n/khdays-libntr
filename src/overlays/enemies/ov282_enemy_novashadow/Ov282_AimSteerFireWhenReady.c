@@ -7,13 +7,16 @@
  * (020c9264), trigger 020c9ee8(*(*state+0x3b8), 2, 0), and hand off to the 020d2918 state.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/engine.h"
 
 extern int  Ov107_FindNearestObject(int obj, int flag);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 
-extern fx16  FX_Atan2(int x, int z);
 extern int  Ov107_ActionResource_GetOffsetAndScale(int obj, void *out);
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
 extern void Ov107_PostTagUpdate(int a, int b, int c);
@@ -33,9 +36,9 @@ void Ov282_AimSteerFireWhenReady(int *self) {
         SetIndexedSlot((int)self, *(signed char *)((int)self + 0x20), 0);
         return;
     }
-    VEC_Subtract((void *)(target + 0x190), (void *)state[1], v);
+    VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)state[1], (VecFx32 *)v);
     v[1] = 0;
-    VEC_Normalize(v, v);
+    VEC_Normalize((const VecFx32 *)v, (VecFx32 *)v);
     state[0xa] = FX_Atan2(v[0], v[2]);
     factor = Ov107_ActionResource_GetOffsetAndScale(*(int *)(*state + 0x3b8), w);
     Vec3TransformViaTempMtx((void *)(state + 5), (void *)(*state + 0xa0), w);

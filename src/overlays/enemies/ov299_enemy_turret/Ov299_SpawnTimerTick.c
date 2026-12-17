@@ -5,7 +5,11 @@
  * the closest or the farthest to the actor's +0x74 position depending on a coin toss (3eb4).
  * The timer restarts from zero. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 struct Bits40 { int b0 : 1, b1 : 1; };
 struct hw60 { unsigned short lo : 8, hi : 8; };
@@ -53,8 +57,8 @@ void Ov299_SpawnTimerTick(int *node)
                 pos = *(VecFx32 *)(other + 0x74);
                 if (((struct Bits40 *)(other + 0x40))->b1 != 0 && (((struct hw60 *)(other + 0x60))->lo & 1) != 0 &&
                     (*GetEntryField20ByIndex(*(unsigned char *)(other + 0x1b4)) & 0x10000) == 0) {
-                    VEC_Subtract(&pos, (void *)(actor + 0x74), &d);
-                    len = VEC_Normalize(&d, &d);
+                    VEC_Subtract(&pos, (const VecFx32 *)(actor + 0x74), &d);
+                    len = VEC_NormalizeRet(&d, &d);
                     if (bestDist >= 0x7fffffff || (pick != 0 && len < bestDist) || (pick == 0 && len > bestDist)) {
                         bestDist = len;
                         best = *(VecFx32 *)(other + 0x74);

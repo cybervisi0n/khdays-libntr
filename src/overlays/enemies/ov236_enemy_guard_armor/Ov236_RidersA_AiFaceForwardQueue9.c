@@ -1,7 +1,9 @@
 /* Unless the +0x24 gate is busy, resolve a value from obj+0xa0 via 0202f384/020050b4 into
  * +0x2c/+0x30, clear bit0 of +0x3c0, latch sub-state 9 and dispatch. */
+
+#include "nitro/fx/fx_trig.h"
+
 extern int Vec3TransformViaTempMtx(void *, int, void *);
-extern short FX_Atan2(int, int);
 extern int SetIndexedSlot(int, int, void *);
 extern int data_02042258;
 void Ov236_RidersA_AiFaceForwardQueue9(int param_1) {

@@ -10,10 +10,12 @@
  *
  * Levers: the guard-kind test is a switch (an if/else predicates); pinned is read from
  * the first call before the other flags are raised; the scale multiply is
- * FX_Mul(0x1000 - (nTrait << 9), nCost) with the scale as the LEFT operand expression,
+ * Local_FX_Mul(0x1000 - (nTrait << 9), nCost) with the scale as the LEFT operand expression,
  * so the product temporaries are created before the scale value and the smull
  * RdLo/RdHi != Rm rule lands them in r2/r1 with the rounded high word in r0.
  */
+
+
 
 #include "nitro/types.h"
 
@@ -49,7 +51,7 @@ extern int Load2DArrayU8_2(int nId, int nKind);
 extern int Session_RandNext(void);
 extern int Ov022_IsState9Or6WithFlag200(u8 *pCue);
 
-static inline int FX_Mul(int v1, int v2)
+static inline int Local_FX_Mul(int v1, int v2)
 {
     return (int)(((long long)v1 * v2 + 0x800) >> 12);
 }
@@ -100,7 +102,7 @@ void Ov022_ArmGuardWindow(struct Actor *pActor, struct Request *pReq, int bFull)
     }
     if (bPinned == 0 && Slot_EvalPackedParam(pActor->nId, TRAIT_SCALE) != 0) {
         nTrait = Slot_EvalPackedParam(pActor->nId, TRAIT_SCALE);
-        nCost = FX_Mul(0x1000 - (nTrait << 9), nCost);
+        nCost = Local_FX_Mul(0x1000 - (nTrait << 9), nCost);
     }
     if (nKind == pActor->nPendingKind) {
         return;

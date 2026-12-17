@@ -13,6 +13,9 @@
  * actor, the sum of the two, normalised, is the answer.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ActorNode */
 
 #include "nitro/types.h"
@@ -97,11 +100,12 @@ int Ov022_FindApproachDir(struct Actor *pActor, struct Actor *pPartner, VecFx32 
     int nDist;
 
     pAim = &pPartner->vecAim;
-    VEC_Distance(pAim, &pActor->vecAim);
-    VEC_Subtract(&pActor->vecAim, pAim, &vecDir);
+    VEC_Distance(pAim, (const VecFx32 *)&pActor->vecAim);
+    VEC_Subtract((const VecFx32 *)&pActor->vecAim, pAim, &vecDir);
     nDy = vecDir.y;
     vecDir.y = 0;
-    nLen = VEC_Normalize(&vecDir, &vecDir);
+    nLen = VEC_Mag(&vecDir);
+    VEC_Normalize(&vecDir,&vecDir);
     if ((pPartner->nFlags2 & FLAG2_BIT19) == 0 || nLen >= REACH_NEAR) {
         if ((pPartner->nFlags2 & FLAG2_BIT6) == 0) {
             goto search;
@@ -134,12 +138,12 @@ search:
         do {
             if (pMember->pOwner != 0 && pMember->pOwner->nKind == OWNER_KIND_2) {
                 pNode = pMember->pNode;
-                nDist = VEC_Distance(&pNode->vecPos, &pActor->vecAim);
+                nDist = VEC_Distance((const VecFx32 *)&pNode->vecPos, (const VecFx32 *)&pActor->vecAim);
                 if (pMember->nRadius + REACH_MARGIN > nDist) {
                     vecMemberDir = pMember->vecFacing;
                     vecMemberDir.y = 0;
                     VEC_Normalize(&vecMemberDir, &vecMemberDir);
-                    VEC_Subtract(&pActor->vecAim, &pNode->vecPos, &vecTo);
+                    VEC_Subtract((const VecFx32 *)&pActor->vecAim, (const VecFx32 *)&pNode->vecPos, &vecTo);
                     vecTo.y = 0;
                     VEC_Normalize(&vecTo, &vecTo);
                     if (VEC_DotProduct(&vecMemberDir, &vecTo) > DOT_AGREE) {

@@ -10,16 +10,13 @@
  *
  * One of three byte-identical siblings. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
-static inline void VEC_Set(VecFx32 *v, int x, int y, int z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 void Ov279_AiWarpAboveTargetAndResume(int *self) {

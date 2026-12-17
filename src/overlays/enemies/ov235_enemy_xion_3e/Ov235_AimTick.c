@@ -6,19 +6,21 @@
  * +0x44 and the owner's +0x64 velocity clear, reaction +0x3c8 fires with modes 0x22 and 0x10 at
  * the +4 point and the tick hands over to Ov235_DashTick. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 typedef struct { int w[4]; } Quat;
-typedef struct { int m[9]; } Mtx33;
 typedef struct { u16 lo; u16 hi; } Cmd4;
 typedef struct { VecFx32 pos; int height; } Body;
 
 extern const struct { Cmd4 n[4]; } data_ov235_020d24d0;
 extern int Ov107_FindNearestObject(int obj, int kind);
-extern void Mtx33_LookAt(Mtx33 *out, const VecFx32 *at, const VecFx32 *from, const VecFx32 *up);
-extern void Quat_FromMtx33(Quat *out, const Mtx33 *m);
+extern void Mtx33_LookAt(MtxFx33 *out, const VecFx32 *at, const VecFx32 *from, const VecFx32 *up);
+extern void Quat_FromMtx33(Quat *out, const MtxFx33 *m);
 
 
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
@@ -27,19 +29,12 @@ extern void Ov235_DashTick(int *node);
 extern const VecFx32 data_02042264;
 extern const VecFx32 data_02041dc8;
 
-static inline void VEC_Set(VecFx32 *v, int x, int y, int z)
-{
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
 void Ov235_AimTick(int *node)
 {
     int owner;
     int *state = (int *)node[1];
     Body *body;
-    Mtx33 m;
+    MtxFx33 m;
     VecFx32 centre;
 
     state[0x10] = *(int *)(node[0] + 0x2c) * 30 / 5;
@@ -52,8 +47,8 @@ void Ov235_AimTick(int *node)
         centre.y += body->height;
         Mtx33_LookAt(&m, &body->pos, (VecFx32 *)(owner + 0x74), &data_02042264);
         Quat_FromMtx33((Quat *)(state + 0xb), &m);
-        VEC_Subtract(&centre, (void *)(owner + 0x74), (VecFx32 *)(state + 0x1a));
-        VEC_Normalize((VecFx32 *)(state + 0x1a), (VecFx32 *)(state + 0x1a));
+        VEC_Subtract(&centre, (const VecFx32 *)(owner + 0x74), (VecFx32 *)(state + 0x1a));
+        VEC_Normalize((const VecFx32 *)(state + 0x1a), (VecFx32 *)(state + 0x1a));
     } else {
         *(VecFx32 *)(state + 0x1a) = data_02041dc8;
     }

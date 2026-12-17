@@ -16,7 +16,7 @@ void Ov214_initChildProjectile(char *this, int param2, int param3, char *param4)
     char *obj = *(char **)(this + 0x88);
     FreeAllResourceTables(param4);
     *(int *)(param4 + 0xc) = 0;
-    NNS_G3dRenderObjInit(obj + 0x20, *(int *)(obj + 0x78));
+    NNS_G3dRenderObjInit((NNSG3dRenderObj *)(obj + 0x20), (NNSG3dResMdl *)*(int *)(obj + 0x78));
     Snd_RegisterSeqAndBind(param4, obj, param2, 0xc);
     MainBlob_ResetSlotRows(this, param4);
     SetSubitemState(this, 0, 0, param3);

@@ -10,6 +10,10 @@
  * its second bit is what decides whether the halfword near the top stays at
  * zero.
  */
+#include "nitro/fx/fx.h"
+
+
+
 
 #include "nitro/types.h"
 

@@ -10,6 +10,9 @@
  * leave the previous frame's answer behind.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -35,8 +38,6 @@ extern int func_ov022_020a1c80(struct Actor *pActor, struct Command *pCmd,
                                int *pHit);
 extern int func_ov022_0209e4a4(struct Actor *pActor, void *pCtx,
                                VecFx32 *pDelta);
-extern void VEC_Subtract(const VecFx32 *pA, const VecFx32 *pB,
-                         VecFx32 *pOut);
 
 int Ov022_RunReachHandlers(struct Actor *pActor, struct Command *pCmd, void *pCtx)
 {
@@ -57,7 +58,7 @@ int Ov022_RunReachHandlers(struct Actor *pActor, struct Command *pCmd, void *pCt
     }
     if (bTaken == 0) {
         if (func_ov022_020a1c80(pActor, pCmd, &pActor->nHit) != 0) {
-            VEC_Subtract(&pCmd->vecTo, &pCmd->vecFrom, &vDelta);
+            VEC_Subtract((const VecFx32 *)&pCmd->vecTo, (const VecFx32 *)&pCmd->vecFrom, &vDelta);
             bTaken = func_ov022_0209e4a4(pActor, pCtx, &vDelta);
         }
     }

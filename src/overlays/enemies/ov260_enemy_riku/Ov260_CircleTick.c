@@ -5,13 +5,13 @@
  * (2.0 from the fifth circle), pushed off the scene's walls within the body radius, the recoil entry
  * is armed (+0xc = 020cebe4) and the node moves on to 020cf484. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-typedef struct { int m[9]; } Mtx33;
-
-extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
 extern void Ov260_AttackSweep(int *state, int kind, void *sphere, void *cyl, void *seg);
 extern int RandNextScaled(int n);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
@@ -28,7 +28,7 @@ extern const short data_0203d210[];
 void Ov260_CircleTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 rot;
+    MtxFx33 rot;
     VecFx32 off;
     int scene;
     int hit;
@@ -38,7 +38,7 @@ void Ov260_CircleTick(int *node)
 
         MTX_RotY33_(&rot, data_0203d210[idx], data_0203d210[idx + 1]);
     }
-    MTX_MultVec33((VecFx32 *)(*(int *)(*state + 0x428) + 0x2c), &rot, (VecFx32 *)(state + 8));
+    MTX_MultVec33((const VecFx32 *)((VecFx32 *)(*(int *)(*state + 0x428) + 0x2c)), &rot, (VecFx32 *)(state + 8));
     Ov260_AttackSweep(state, 3, 0, 0, 0);
     if (*(u8 *)(state[1] + 0xad) != 0) {
         return;
@@ -67,7 +67,7 @@ void Ov260_CircleTick(int *node)
     if (hit != 0) {
         ScaleVec3Fixed27(*(int *)(hit + 0xc), &off, &off);
     }
-    VEC_Add((VecFx32 *)(*(int *)(*state + 0x420) + 0x190), &off, (VecFx32 *)(state + 5));
+    VEC_Add((const VecFx32 *)(*(int *)(*state + 0x420) + 0x190), &off, (VecFx32 *)(state + 5));
     state[3] = (int)Ov260_AiEndCircle;
     SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), Ov260_BurstEntry);
 }

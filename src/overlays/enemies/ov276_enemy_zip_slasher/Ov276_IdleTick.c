@@ -7,9 +7,13 @@
  * choice is 1 (gap below 0x1000, 45% roll), 2 or 3 at random (gap below 0x3000, unless already
  * one of them) or 0, sub-state 4 is requested and the state ends. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 extern int Ov107_FindNearestObject(int actor, int mode);
 
@@ -32,8 +36,8 @@ void Ov276_IdleTick(int *node)
     }
     *(int *)(*state + 0x3bc) = Ov107_FindNearestObject(*state, 0);
     if (*(int *)(*state + 0x3bc) != 0) {
-        VEC_Subtract((void *)(*(int *)(*state + 0x3bc) + 0x190), (void *)state[3], &d);
-        len = VEC_Normalize(&d, &d);
+        VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x3bc) + 0x190), (const VecFx32 *)state[3], &d);
+        len = VEC_NormalizeRet(&d, &d);
         actor = *state;
         gap = len - (*(int *)(actor + 0x480) + *(int *)(*(int *)(actor + 0x3bc) + 0x80));
         if (state[0x15] <= 0) {

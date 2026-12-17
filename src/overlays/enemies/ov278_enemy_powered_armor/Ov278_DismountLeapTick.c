@@ -6,6 +6,11 @@
  * byte and bit 0 of +0x1ae clear, the mount's +0x3bc bit 0 is set when exactly one rider counter
  * (+0x3d0 / +0x3d2) is left, the actor's +0x3d4 bit 0 is set and the node moves to 020d54e0. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -14,7 +19,7 @@ struct m4 { int w[4]; };
 struct Bits3bc { unsigned char b0 : 1; };
 struct Bits3d4 { unsigned int b0 : 1; };
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -23,7 +28,6 @@ extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 
 
 extern void Quat_Slerp(void *a, int s, void *b, void *m);
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const VecFx32 data_02042258;
 extern void Ov278_DismountLandingTick(void);
@@ -44,8 +48,8 @@ void Ov278_DismountLeapTick(int *node) {
     state[0x1e] += *(int *)(node[0] + 0x2c);
     mountPos = *(VecFx32 *)(*(int *)(*state + 0x384) + 0xb0);
     t = FX_Div(state[5], 0x1000);
-    t2 = FX_Mul(t, t);
-    t3 = FX_Mul(t2, t);
+    t2 = Local_FX_Mul(t, t);
+    t3 = Local_FX_Mul((int)t2, t);
     t2x3 = 3 * t2;
     ScaleVec3Fx12(2 * t3 - t2x3 + 0x1000, (VecFx32 *)(state + 0x16), &acc);
     ScaleVec3Fx12(-(t3 + t3) + t2x3, &mountPos, &tmp);
@@ -54,7 +58,7 @@ void Ov278_DismountLeapTick(int *node) {
     VEC_Add(&acc, &tmp, &acc);
     ScaleVec3Fx12(t3 - t2, (VecFx32 *)(state + 0x13), &tmp);
     VEC_Add(&acc, &tmp, &acc);
-    VEC_Subtract(&acc, (VecFx32 *)state[7], (VecFx32 *)(state + 2));
+    VEC_Subtract(&acc, (const VecFx32 *)state[7], (VecFx32 *)(state + 2));
     Quat_Slerp(&pose, t, state + 0x19, (void *)(*(int *)(*state + 0x384) + 0xa0));
     Vec3TransformViaTempMtx(&tmp, (void *)(*(int *)(*state + 0x384) + 0xa0), &data_02042258);
     state[0xb] = state[0xa] = FX_Atan2(tmp.x, tmp.z);

@@ -11,6 +11,12 @@
  * the set's tag is the request's count plus seven.
  */
 
+#include "nitro/mi/memory.h"
+#include "nnsys/g3d/binres/res_struct_accessor.h"
+#include "nnsys/g3d/binres/res_struct_accessor_anm.h"
+#include "nnsys/g3d/kernel.h"
+
+
 /* Ov022ResNodeSet: what this function fills (embedded at request+4) */
 
 #include "nitro/types.h"
@@ -52,10 +58,7 @@ struct LoadRequest {
 
 extern void *Archive_GetMember(void *pArchive, int nGroup, int nIndex);   /* Archive_GetMember */
 extern int func_ov022_020b1078(void *pMember);                        /* node count of a member */
-extern void MI_CpuFill8(void *pDst, int nValue, u32 nSize);
-extern u8 *NNS_G3dGetAnmByIdx(void *pMember, int nIndex);
 extern u32 NTRi_GetRegionTableSize(u8 *pNode, void *pRegion);
-extern void *NNS_G3dGetTex(void *pResource);                          /* NNS_G3dGetTex */
 
 
 void Ov022_BuildResNodeSet(struct LoadRequest *pReq, struct ResNodeSet *pSet)
@@ -106,15 +109,15 @@ void Ov022_BuildResNodeSet(struct LoadRequest *pReq, struct ResNodeSet *pSet)
         nNodes = func_ov022_020b1078(pMember);
         pInfo = pReq->pInfo;
         for (nIndex = 0; nIndex < nNodes; nIndex++) {
-            pNode = NNS_G3dGetAnmByIdx(pMember, nIndex);
+            pNode = (u8 *)NNS_G3dGetAnmByIdx(pMember, nIndex);
             nTableSize = NTRi_GetRegionTableSize(pNode, pInfo->pRegion);
             pSet->apNodes[nGroup][nIndex] = pNext;
             if (nGroup == TEX_GROUP) {
-                pTex = NNS_G3dGetTex(Archive_GetMember(pInfo->pOwner->pArchive, TEX_MEMBER, 0));
+                pTex = NNS_G3dGetTex((const NNSG3dResFileHeader *)Archive_GetMember(pInfo->pOwner->pArchive, TEX_MEMBER, 0));
             } else {
                 pTex = 0;
             }
-            NNS_G3dAnmObjInit(pSet->apNodes[nGroup][nIndex], pNode, pInfo->pRegion, pTex);
+            NNS_G3dAnmObjInit((NNSG3dAnmObj *)pSet->apNodes[nGroup][nIndex], pNode, (const NNSG3dResMdl *)pInfo->pRegion, (const NNSG3dResTex *)pTex);
             pNext += nTableSize;
             pReq->nUsed += nTableSize;
         }

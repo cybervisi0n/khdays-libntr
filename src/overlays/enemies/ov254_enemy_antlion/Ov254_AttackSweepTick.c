@@ -7,8 +7,12 @@
  * the owner's +0x4e0 hit. The other cooldowns run down. With a hit, reaction 0x16d/0xc (strong,
  * +0xa8 of the item) or 0/0x50 fires at the box. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { VecFx32 pos; VecFx32 axis[3]; int ext[3]; } Box;
 
@@ -56,9 +60,9 @@ void Ov254_AttackSweepTick(int *node)
             k = *(u16 *)(hits[i] + 2);
             bit = 1 << k;
             if (k < 4 && state[4 + k] <= 0) {
-                VEC_Subtract((VecFx32 *)(hits[i] + 0x74), (VecFx32 *)(*state + 0x74), &d);
+                VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &d);
                 d.y = 0;
-                if (VEC_Normalize(&d, &d) == 0) {
+                if (VEC_NormalizeRet(&d, &d) == 0) {
                     d = fallback;
                 }
                 ScaleVec3Fx12(0x3000, &d, &d);

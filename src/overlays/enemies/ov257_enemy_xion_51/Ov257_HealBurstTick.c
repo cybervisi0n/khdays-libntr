@@ -1,5 +1,9 @@
 /* d02c8 */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -31,7 +35,7 @@ extern const Cmd4 data_ov257_020d325c[];
 extern const VecFx32 data_02041dc8;
 extern void Ov257_GlideTick(int *node);
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -80,7 +84,7 @@ void Ov257_HealBurstTick(int *node)
             n = 0x1000;
         }
         sphere.center = *(VecFx32 *)(*(int *)(*state + 0x3d4) + 0x14);
-        sphere.nRadius = FX_Mul(n, 0x3000);
+        sphere.nRadius = Local_FX_Mul(n, 0x3000);
         ((struct Nibbles *)*(int *)(*state + 0x3fc))->hi |= 1;
         *(Sphere *)(*(int *)(*state + 0x3fc) + 0x58) = sphere;
         n = Ov107_CollectSphereOverlaps(*state, &sphere, hits);
@@ -88,7 +92,7 @@ void Ov257_HealBurstTick(int *node)
             Cmd14 msg;
 
             pos = (VecFx32 *)(hits[i] + 0x74);
-            VEC_Subtract(pos, &sphere.center, &push);
+            VEC_Subtract(pos, (const VecFx32 *)&sphere.center, &push);
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x800, &push, &push);
             if (Ov107_InvokeHitCallback(hits[i], *state, *state, 5, &push, 0) == 0) {

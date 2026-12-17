@@ -1,3 +1,5 @@
+#include "nnsys/fnd/list.h"
+
 extern int *Ov302_CreateEncounterRecord(int entry, int body);
 
 

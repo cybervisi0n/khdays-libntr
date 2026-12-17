@@ -15,6 +15,9 @@
  * key copied from aKey, the first GameState field / bit (+0x14 / +0x16), state 0 (+0x14c)
  * and limit 0 (+0x13c); the piece is registered in bucket nKind (ov002 02076480). */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -75,7 +78,6 @@ extern Ov015PickupKindRow data_ov015_020828d4[];                         /* per-
 extern Ov015Pickup *Ov002_ClaimPoolEntry(Ov015PickupDef *pClass, int nSlot); /* take a piece from the class table */
 extern int   Ov002_GetStateWord(void);                                   /* current mission */
 extern void *NNSi_FndAllocFromDefaultExpHeap(u32 nSize);
-extern void  MI_CpuFill8(void *pDst, int nValue, u32 nSize);
 extern int   Ov002_PlaceElementNode(void *pPiece, void *pNode, int *pPlace, int nSlot, int nKind,
                                  int nParamA, int nParamB, int nParamC, int nFacing, int nFlag); /* place the node */
 extern void  Ov002_BuildSpawnPosition(VecFx32 *pOut, VecFx32 *pPos, int *pPlace);  /* start position */

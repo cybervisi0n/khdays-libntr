@@ -9,6 +9,9 @@
  * mark through.
  */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

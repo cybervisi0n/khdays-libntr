@@ -12,6 +12,8 @@
  * a visible pickup draws its model node (0202aa9c) and advances the taken sequence
  * (0207fdc4), and 0 is returned. */
 
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -59,7 +61,7 @@ extern void Scene_DrawNode(void *pNode);                                /* Scene
 extern int  Ov015_PickupPlayTakenSequence(Ov015Pickup *pPickup, int nDelta);     /* Ov015_PickupPlayTakenSequence */
 extern Ov015StateFn Ov002_DoneTick;                               /* terminal state */
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -89,7 +91,7 @@ Ov015StateFn *Ov015_PickupUpdate(Ov015Pickup *pPickup)
         pPickup->nState = 3;
         break;
     case 3:
-        pPickup->home.y += FX_Mul(nDelta, 0x19a);
+        pPickup->home.y += Local_FX_Mul(nDelta, 0x19a);
         if (pPickup->nFlags & 4) {
             pPickup->pModel->node.position = pPickup->home;
         }

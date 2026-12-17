@@ -12,6 +12,10 @@
  * host): the three halfword components times 16 go to +0x640 and sync bit 1 is raised.
  * Types 0, 1, 5 and anything above 6 do nothing. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -71,7 +75,7 @@ typedef struct Ov016Kickable {
     VecFx32 velocity;         /* 0x640 */
 } Ov016Kickable;
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -113,8 +117,8 @@ void Ov016_KickableHandleMessage(Ov016Kickable *pSelf, Ov016KickableMessage *pMe
     case 4:
         pSelf->target = pMessage->u.position;
         pSelf->nKickFlags |= 0x304;
-        VEC_Subtract(&pSelf->target, &pSelf->rest, &pSelf->kick);
-        ScaleVec3Fx12(FX_Div(0x1000, FX_Mul(Ov002_GetModuleScale(), 0x3000)), &pSelf->kick, &pSelf->kick);
+        VEC_Subtract((const VecFx32 *)&pSelf->target, (const VecFx32 *)&pSelf->rest, (VecFx32 *)&pSelf->kick);
+        ScaleVec3Fx12(FX_Div(0x1000, Local_FX_Mul(Ov002_GetModuleScale(), 0x3000)), &pSelf->kick, &pSelf->kick);
         pSelf->nWord484 = 0;
         break;
     case 5:

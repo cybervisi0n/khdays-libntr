@@ -2,12 +2,15 @@
  * heading), pose 8 plays, +0x7c, the target and the +0x79 flag clear and the node moves on to
  * 020d02ac. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 
-extern fx16 FX_Atan2(int x, int y);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov260_TickRecovery(void);
 
@@ -17,7 +20,7 @@ void Ov260_TurnEntry(int *node)
     VecFx32 d;
 
     if (state[2] != 0) {
-        VEC_Subtract((VecFx32 *)(state[2] + 0x190), (VecFx32 *)state[4], &d);
+        VEC_Subtract((const VecFx32 *)(state[2] + 0x190), (const VecFx32 *)state[4], &d);
         state[0x19] = state[0x1a] = FX_Atan2(d.x, d.z);
     }
     Ov107_PostTagUpdate((Actor *)(*state), 8, 0);

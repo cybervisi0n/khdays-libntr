@@ -94,28 +94,28 @@ void Ov245_ConstructBoss(int selfArg) {
             ((((((unsigned int)hw << 0x10) >> 0x18) | 0x20) << 0x18) >> 0x10);
     }
     *(u16 *)(self + 0x100 + 0xae) |= 0x18;
-    *(int *)(self + 0x384) = CreateSubitemInstance0xB4(Ov107_PackTextureHandle(self, 0));
+    *(int *)(self + 0x384) = CreateSubitemInstance0xB4(Ov107_PackTextureHandle((int)self, 0));
     *(Callback *)(*(int *)(self + 0x384) + 0x74) = Ov245_WingPose;
-    *(int *)(*(int *)(self + 0x384) + 0x84) = self;
+    *(int *)(*(int *)(self + 0x384) + 0x84) = (int)self;
     RegisterSubscriberSlot(*(int *)(self + 0x9c), *(int *)(self + 0x384));
     Snd_RegisterSeqAndBind((void *)(self + 0x390), ((struct Ov245Track *)*(int *)(self + 0x384))->track,
-                  Ov107_PackTextureHandle(self, 1), 0xc);
+                  Ov107_PackTextureHandle((int)self, 1), 0xc);
     MainBlob_ResetSlotRows(*(int *)(self + 0x384), (void *)(self + 0x390));
     *(int *)(self + 0x448) = InsertSortedEntryWithKey(*(int *)(self + 0x384), 3, gOv245Tag00Name);
     *(int *)(self + 0x44c) = InsertSortedEntryWithKey(*(int *)(self + 0x384), 3, gOv245TagItemName);
     *(int *)(self + 0x450) = InsertSortedEntryWithKey(*(int *)(self + 0x384), 3, gOv245TagTireFName);
     *(int *)(self + 0x454) = InsertSortedEntryWithKey(*(int *)(self + 0x384), 3, gOv245TagTireRName);
-    *(int *)(self + 0x388) = CreateSubitemInstance0xB4(Ov107_PackTextureHandle(self, 0xb));
-    *(int *)(self + 0x38c) = CreateSubitemInstance0xB4(Ov107_PackTextureHandle(self, 0xc));
+    *(int *)(self + 0x388) = CreateSubitemInstance0xB4(Ov107_PackTextureHandle((int)self, 0xb));
+    *(int *)(self + 0x38c) = CreateSubitemInstance0xB4(Ov107_PackTextureHandle((int)self, 0xc));
     for (i = 0; i < 2; i++) {
         RegisterSubscriberSlot(*(int *)(self + 0x9c), ((struct Ov245Boss *)self)->items[i]);
         ((struct Flags5c *)(((struct Ov245Boss *)self)->items[i] + 0x5c))->bit0 = 1;
     }
-    item = *(int *)(self + 0x4dc) = CreateSubitemInstance0xB4(Ov107_PackTextureHandle(self, 0x20));
-    Ov107_EnqueueValue(self, item);
+    item = *(int *)(self + 0x4dc) = CreateSubitemInstance0xB4(Ov107_PackTextureHandle((int)self, 0x20));
+    Ov107_EnqueueValue((int)self, item);
     *(int *)(item + 0x5c) |= 2;
-    *(int *)(self + 0x4c8) = Ov107_CreateNamedResourceBinding(Ov107_PackTextureHandle(self, 0xd), gOv245MoveName);
-    *(int *)(self + 0x4cc) = Ov107_CreateNamedResourceBinding(Ov107_PackTextureHandle(self, 0xe), gOv245MoveName);
+    *(int *)(self + 0x4c8) = Ov107_CreateNamedResourceBinding(Ov107_PackTextureHandle((int)self, 0xd), gOv245MoveName);
+    *(int *)(self + 0x4cc) = Ov107_CreateNamedResourceBinding(Ov107_PackTextureHandle((int)self, 0xe), gOv245MoveName);
     *(VecFx32 *)(self + 0x3bc) = data_02041dc8;
     *(VecFx32 *)(self + 0x3c8) = data_02042270;
     *(VecFx32 *)(self + 0x3d4) = data_02042264;
@@ -129,17 +129,17 @@ void Ov245_ConstructBoss(int selfArg) {
     *(int *)(self + 0x3b8) = *slot = Ov107_HitShape_NewBox((struct Ov245Query *)(self + 0x3bc));
     Ov107_LoadSpawnRecord(4, (void *)(self + 0x58 + 0x400));
     for (i = 0; i < 9; i++) {
-        ((struct Ov245Boss *)self)->slots[i] = Ov245_Projectile_New(self);
+        ((struct Ov245Boss *)self)->slots[i] = Ov245_Projectile_New((int)self);
     }
     for (i = 0; i < 3; i++) {
-        ((struct Ov245Boss *)self)->parts[i] = Ov245_Carrier_New(self, i);
+        ((struct Ov245Boss *)self)->parts[i] = Ov245_Carrier_New((int)self, i);
     }
     for (i = 0; i < 3; i++) {
-        ((struct Ov245Boss *)self)->riders[i] = Ov245_Rider_New(self, (void *)(self + 0x58 + 0x400));
+        ((struct Ov245Boss *)self)->riders[i] = Ov245_Rider_New((int)self, (void *)(self + 0x58 + 0x400));
     }
-    *(int *)(self + 0x42c) = Ov245_Thrown_New(self);
-    *(int *)(self + 0x430) = Ov245_Variant_New(self);
-    *(int *)(self + 0x434) = Ov245_FourShape_New(self);
-    *(int *)(self + 0x438) = Ov245_Mounted_New(self);
+    *(int *)(self + 0x42c) = Ov245_Thrown_New((int)self);
+    *(int *)(self + 0x430) = Ov245_Variant_New((int)self);
+    *(int *)(self + 0x434) = Ov245_FourShape_New((int)self);
+    *(int *)(self + 0x438) = Ov245_Mounted_New((int)self);
     Res_RequestIdPair(0x15a);
 }

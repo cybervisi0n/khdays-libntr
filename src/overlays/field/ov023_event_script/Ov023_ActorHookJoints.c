@@ -4,6 +4,9 @@
  * entity's animation (+0x15e0; +0x24; 02014e18 with 0 / 6 / 3) and the hook value at +0x2c of
  * data_ov023_0208a790 records whether the entity has bit 4 of its halfword at +4. */
 
+#include "nnsys/g3d/kernel.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov023RotTween {
@@ -41,6 +44,6 @@ void Ov023_ActorHookJoints(Ov023Actor *pActor)
     for (i = 0; i < 7; i++) {
         data_ov023_0208a7a0[i] = &pActor->aRotTween[i];
     }
-    NNS_G3dRenderObjSetCallBack(&pActor->pEntity->nAnimControl, Ov023_DrawJointRotations, 0, 6, 3);
+    NNS_G3dRenderObjSetCallBack((NNSG3dRenderObj *)&pActor->pEntity->nAnimControl, (NNSG3dSbcCallBackFunc)Ov023_DrawJointRotations, 0, 6, 3);
     data_ov023_0208a790.nValue = (pActor->pEntity->wFlags & 0x10) != 0;
 }

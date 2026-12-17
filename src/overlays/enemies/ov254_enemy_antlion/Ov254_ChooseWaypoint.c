@@ -3,13 +3,16 @@
  * +0x454 count). With `outHeading` the heading from that point towards route point +0x6c is
  * stored there. Returns 0 for an empty route, else 1. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
 extern VecFx32 *List_First(void *list);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 int Ov254_ChooseWaypoint(int *state, int nearest, int *outHeading)
 {
@@ -24,7 +27,7 @@ int Ov254_ChooseWaypoint(int *state, int nearest, int *outHeading)
     i = 0;
     if (p != 0) {
     while (p != 0) {
-        VEC_Subtract(p, (void *)state[2], &d);
+        VEC_Subtract(p, (const VecFx32 *)state[2], &d);
         d.y = 0;
         len = VEC_Mag(&d);
         if (best < 0 || (nearest != 0 && best > len) || (nearest == 0 && best < len)) {
@@ -39,7 +42,7 @@ int Ov254_ChooseWaypoint(int *state, int nearest, int *outHeading)
     if (outHeading != 0) {
         for (p = List_First((void *)(*state + 0x434)), i = 0; p != 0; p = (VecFx32 *)List_Next((void *)(*state + 0x434)), i++) {
             if (i == state[0x1b]) {
-                VEC_Subtract(p, state + 6, &d);
+                VEC_Subtract(p, (const VecFx32 *)(state + 6), &d);
                 *outHeading = FX_Atan2(d.x, d.z);
                 break;
             }

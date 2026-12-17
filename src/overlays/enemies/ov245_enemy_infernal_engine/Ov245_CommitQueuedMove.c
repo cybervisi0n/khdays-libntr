@@ -16,6 +16,9 @@
  *
  * FX_Inv takes TWO arguments here despite the name -- the ROM computes both r0 and r1,
  * and the tree's other callers agree (`FX_Inv(gap, reach)`); it is a divide. */
+
+#include "nitro/fx/fx_cp.h"
+
 struct hw60 { unsigned short lo : 8, hi : 8; };
 struct b8 { unsigned f : 8; };
 

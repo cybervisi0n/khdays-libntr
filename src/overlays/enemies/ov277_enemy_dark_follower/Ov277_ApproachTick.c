@@ -4,12 +4,16 @@
  * expired the surface distance (root minus both +0x80 radii) decides: sub-state 6, or 2 when it
  * is still inside 1.0. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern int Ov107_FindNearestObject(int actor, int *distOut);
 extern void SetIndexedSlot(int node, int slot, void *cb);
 
-extern fx16 FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 
 extern const short data_0203d210[];
@@ -31,7 +35,7 @@ void Ov277_ApproachTick(int node)
         SetIndexedSlot(node, *(signed char *)(node + 0x20), 0);
         return;
     }
-    VEC_Subtract((VecFx32 *)(state[4] + 0x190), (VecFx32 *)state[1], &d);
+    VEC_Subtract((const VecFx32 *)(state[4] + 0x190), (const VecFx32 *)state[1], &d);
     state[6] = FX_Atan2(d.x, d.z);
     idx = ANG2IDX(state[5]);
     state[0x14] = data_0203d210[idx * 2];                                     /* FX_SinIdx */

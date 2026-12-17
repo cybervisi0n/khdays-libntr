@@ -8,8 +8,13 @@
  * reverse under 0x800 of distance; the +0x3c rate is the frame-time * 30 / 5 and the anchor
  * faces the velocity. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 
 
@@ -35,8 +40,8 @@ void Ov262_GrabSlotFlight(int *node)
     int t;
 
     slot = *(int *)(*state + 0x3a0) + 0x18 + *(u8 *)(state + 0x12) * 0x24;
-    VEC_Subtract((void *)(slot + 0x14), (void *)state[1], &dir);
-    len = VEC_Normalize(&dir, &dir);
+    VEC_Subtract((const VecFx32 *)(slot + 0x14), (const VecFx32 *)state[1], &dir);
+    len = VEC_NormalizeRet(&dir, &dir);
     if (state[0x10] == 0) {
         t = VEC_DotProduct(&dir, &data_02042264);
         if (t < 0) {
@@ -57,7 +62,7 @@ void Ov262_GrabSlotFlight(int *node)
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), 0);
         return;
     }
-    VEC_CrossProduct(state + 0x1d, &dir, &side);
+    VEC_CrossProduct((const VecFx32 *)(state + 0x1d), &dir, &side);
     if (len >= 0x1800) {
         t = FX_Div(len - 0x1800, 0x800);
         if (t > 0x1000) {

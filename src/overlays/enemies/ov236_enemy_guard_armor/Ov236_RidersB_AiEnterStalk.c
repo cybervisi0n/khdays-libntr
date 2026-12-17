@@ -1,8 +1,10 @@
 /* Kick anim 7, seed +0x54=0x3000, store speed*30/15 into +0x24, clear bit0 of +0x3d4, resolve a
  * value from obj+0xa0 into +0x28/+0x2c and dispatch 020d4544. */
+
+#include "nitro/fx/fx_trig.h"
+
 extern int Ov107_PostTagUpdate(int, int, int);
 extern int Vec3TransformViaTempMtx(void *, int, void *);
-extern short FX_Atan2(int, int);
 extern int SetIndexedSlot(int, int, void *);
 extern int data_02042258;
 extern int Ov236_RidersB_AiStalkStart(int);

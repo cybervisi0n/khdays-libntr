@@ -6,6 +6,9 @@
  * or clears 0x48 of wFlags60 and gives up. Every non-giving-up path ends in SetIndexedSlot(task,
  * task->nIndex, 0). Q12 multiply throughout: ((s64)a * b + 0x800) >> 12. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/ai_task.h"
@@ -147,7 +150,7 @@ void Ov296_TickEnemyAi(struct Task *arg0)
         s.direction.y = hit->info04->y16;
         s.direction.z = hit->info04->z18;
 
-        VEC_Normalize(&s.direction, &s.direction);
+        VEC_Normalize((const VecFx32 *)&s.direction, (VecFx32 *)&s.direction);
 
         s.result.x = inner->target04->x + s.offset.x + mul_round(s.direction.x, 0x1200);
         s.result.y = inner->target04->y + s.offset.y + mul_round(s.direction.y, 0x1200);
@@ -178,14 +181,14 @@ void Ov296_TickEnemyAi(struct Task *arg0)
         nearest = 0x7fffffff;
 
         for (i = 0; i < count; i++) {
-            VEC_Subtract(&s.sphere.center, &s.candidates[i], &s.diff);
+            VEC_Subtract((const VecFx32 *)&s.sphere.center, (const VecFx32 *)&s.candidates[i], (VecFx32 *)&s.diff);
 
-            distance = VEC_Mag(&s.diff);
+            distance = VEC_Mag((const VecFx32 *)&s.diff);
 
             if (distance < nearest) {
                 nearest = distance;
 
-                VEC_Normalize(&s.diff, &s.direction);
+                VEC_Normalize((const VecFx32 *)&s.diff, (VecFx32 *)&s.direction);
             }
         }
 

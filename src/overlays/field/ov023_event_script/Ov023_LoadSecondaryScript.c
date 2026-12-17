@@ -7,6 +7,10 @@
  * the staging tail at +0x1d6b0), closes the container (02024fd4), restores the two blocks and
  * marks the secondary script running (+0x875e8). */
 
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/printf.h"
+
+
 #include "nitro/types.h"
 #include "game/archive.h"
 
@@ -31,7 +35,6 @@ typedef struct Ov023WorldTable {
     const char *apCode[12];   /* 0x00 */
 } Ov023WorldTable;
 
-extern void  MI_CpuCopy8(const void *pSrc, void *pDst, u32 nSize);
 
 extern void *Msg_OpenContainerAndReadHeader(const char *pszName, int nHeap);         /* open a text container */
 extern u32   func_020200b4(void *pLine);                            /* encode a line */

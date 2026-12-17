@@ -9,11 +9,8 @@
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
-typedef struct { int m[9]; } Mtx33;
 struct Flag17a { u8 b0 : 1; };
 
-extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern void Ov260_PlaySound(int owner, int mode, int arg);
 extern void Ov260_AttackSweep(int *state, int kind, VecFx32 *sphere, void *cyl, void *seg);

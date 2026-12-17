@@ -15,6 +15,9 @@
  * and vecMove.y stores (a non-const table keeps the stores hoisted above them).
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ActorNode */
 
 #include "nitro/types.h"
@@ -131,19 +134,19 @@ int Ov022_StepLaunchState(struct Actor *pActor)
     } else {
         if ((int)pActor->nStateTimer >= TIME_DRAG_FROM
             && (int)pActor->nStateTimer % TIME_DRAG_EVERY == 0) {
-            if (VEC_Mag(&pActor->vecVel) == 0) {
+            if (VEC_Mag((const VecFx32 *)&pActor->vecVel) == 0) {
                 vecUnit = pActor->vecVel;
             } else {
-                VEC_Normalize(&pActor->vecVel, &vecUnit);
+                VEC_Normalize((const VecFx32 *)&pActor->vecVel, &vecUnit);
             }
             ScaleVec3Fx12(DRAG_STEP, &vecUnit, &vecUnit);
-            VEC_Subtract(&pActor->vecVel, &vecUnit, &pActor->vecVel);
+            VEC_Subtract((const VecFx32 *)&pActor->vecVel, &vecUnit, (VecFx32 *)&pActor->vecVel);
         }
         vecMove = pActor->vecVel;
     }
     vecFlat = vecMove;
     vecFlat.y = 0;
-    VEC_Add(&pActor->vecStep, &vecFlat, &pActor->vecStep);
+    VEC_Add((const VecFx32 *)&pActor->vecStep, &vecFlat, (VecFx32 *)&pActor->vecStep);
     pActor->bStateOver = pActor->pfnPostDraw(pActor);
     if (pActor->bStateOver != 0) {
         pActor->nFlags |= FLAG_BIT49;

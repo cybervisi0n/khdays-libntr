@@ -22,6 +22,9 @@
  * The result is which cast landed, or zero.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

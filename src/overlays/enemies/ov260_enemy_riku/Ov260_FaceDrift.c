@@ -2,6 +2,7 @@
  * rest axis to the drift direction; +0xf0 keeps the drift. */
 
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { int x, y, z, w; } Quat;
 
@@ -16,7 +17,7 @@ void Ov260_FaceDrift(int *node)
     Quat q;
     VecFx32 dir;
 
-    if (VEC_Normalize((VecFx32 *)(state + 10), &dir) != 0) {
+    if (VEC_NormalizeRet((const VecFx32 *)(state + 10), &dir) != 0) {
         Quat_FromTwoVectors(&q, &data_02042258, &dir);
         Srt_SetRotationQuat((char *)(*state + 0xa0), &q);
     }

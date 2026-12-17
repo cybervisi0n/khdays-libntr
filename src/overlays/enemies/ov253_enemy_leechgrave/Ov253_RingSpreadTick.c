@@ -5,6 +5,10 @@
  * cylinder of the ring's radius (flag set) at the +8 point sweeps the +0x388 body's hits, and every hit
  * the body accepts (020cceb0) gets a kind-3 hit of strength 0x10. After 4.0 the node ends. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -24,7 +28,7 @@ extern const VecFx32 data_02042258;
 extern const VecFx32 data_02042264;
 extern const VecFx32 data_02041dc8;
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -52,10 +56,10 @@ void Ov253_RingSpreadTick(int *node)
     for (i = 0; i < *(int *)(state[1] + 0x8c); i++) {
         entry = *(char **)(state[1] + 0x90) + i * 0x38;
         idx = FX_RadToIdx(func_02020400(i * 0x6488, *(int *)(state[1] + 0x8c)));
-        *(int *)(entry + 0x2c) = state[2] + FX_Mul(data_0203d210[(idx >> 4) << 1], state[6]);
+        *(int *)(entry + 0x2c) = state[2] + Local_FX_Mul(data_0203d210[(idx >> 4) << 1], state[6]);
         *(int *)(entry + 0x30) = state[3];
         idx = FX_RadToIdx(func_02020400(i * 0x6488, *(int *)(state[1] + 0x8c)));
-        *(int *)(entry + 0x34) = state[4] + FX_Mul(data_0203d210[((idx >> 4) << 1) + 1], state[6]);
+        *(int *)(entry + 0x34) = state[4] + Local_FX_Mul(data_0203d210[((idx >> 4) << 1) + 1], state[6]);
         *(int *)entry = inv;
     }
     if (*(int *)(*state + 0x50) == 1) {
@@ -72,7 +76,7 @@ void Ov253_RingSpreadTick(int *node)
         n = Ov107_CollectEntitiesTouchingDisc(*(int *)(*state + 0x388), &cyl, hits);
         for (i = 0; i < n; i++) {
             if (Ov253_IdIsFree(*(int *)(*state + 0x388), hits[i]) != 0) {
-                VEC_Subtract((VecFx32 *)(hits[i] + 0x74), &cyl.pos, &d);
+                VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&cyl.pos, &d);
                 d.y = 0;
                 VEC_Normalize(&d, &d);
                 ScaleVec3Fx12(0x1000, &d, &d);

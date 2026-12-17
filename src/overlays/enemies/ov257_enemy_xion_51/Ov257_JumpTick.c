@@ -4,6 +4,9 @@
  * (+0x13c), animation 0x1e plays, the +0x3d0 part plays motion 0x1b, +0x44, +0x73 and +0x72 clear
  * and the tick hands over to Ov257_LandingSlamTick. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -23,8 +26,8 @@ void Ov257_JumpTick(int *node)
 
     state[0x10] = 0;
     Ov257_SteerToTarget(state, state[0x18], &dir, &speed);
-    ScaleVec3Fx12(speed, &dir, (VecFx32 *)(state + 4));
-    VEC_Add(state + 4, state + 0x19, state + 4);
+    ScaleVec3Fx12((int)speed, &dir, (VecFx32 *)(state + 4));
+    VEC_Add((const VecFx32 *)(state + 4), (const VecFx32 *)(state + 0x19), (VecFx32 *)(state + 4));
     state[0x1a] -= 0xc0;
     if (((struct Bits17a *)(*state + 0x17a))->b0) {
         state[0x19] = 0;

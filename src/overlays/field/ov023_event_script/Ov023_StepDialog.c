@@ -8,6 +8,7 @@
  * sets the global byte 0204bd85 (02020878 1) and returns 0.  While running, the sub engine
  * shows BG1..BG3 (DISPCNT_SUB bits 9..11) and 1 is returned. */
 
+#include "nitro/gx/g2.h"
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -29,7 +30,6 @@ typedef struct Ov023SceneRoot {
     Ov023Scene *pScene;       /* 0x04 */
 } Ov023SceneRoot;
 
-extern void  G2x_SetBlendBrightness_(int nBldCnt, int nPlanes, int nBrightness);
 extern int   Ov002_HudPage_IsState3(void);                             /* the ov002 dialog is done */
 extern void  VeneerTo_Obj_Destroy(void *pObject);            /* end an object */
 extern Ov023SceneRoot data_ov023_0208a784;

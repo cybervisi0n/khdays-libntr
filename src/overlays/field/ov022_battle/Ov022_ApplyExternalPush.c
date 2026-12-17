@@ -7,6 +7,9 @@
  * Only the horizontal part is committed.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -21,8 +24,6 @@ struct Actor {
 };
 
 
-extern void VEC_Add(const VecFx32 *pA, const VecFx32 *pB,
-                    VecFx32 *pOut);
 
 extern void ScaleVec3Fx12(int nScale, const VecFx32 *pIn,
                           VecFx32 *pOut);
@@ -59,5 +60,5 @@ void Ov022_ApplyExternalPush(struct Actor *pActor)
     }
     vecFlat = vecPush;
     vecFlat.y = 0;
-    VEC_Add(&pActor->vecStep, &vecFlat, &pActor->vecStep);
+    VEC_Add((const VecFx32 *)&pActor->vecStep, &vecFlat, (VecFx32 *)&pActor->vecStep);
 }

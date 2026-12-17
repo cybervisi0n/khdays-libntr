@@ -5,6 +5,9 @@
  * item its +0x54 height (x1.0) turned by its +0x30 pose and added to its position, packed at
  * 0x31. Then the base forwarder (020c7a90) runs. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -23,13 +26,7 @@ static inline void PackFx24(Fx24 *dst, int v) {
     dst->lo = v;
 }
 
-static inline void VEC_Set(VecFx32 *v, int x, int y, int z) {
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -60,9 +57,9 @@ void Ov267_HandleMessagePack(int self, unsigned char *msg, int arg) {
                 scratchZ = *(Fx32 *)(item + 0x48);
                 PackFx24((Fx24 *)(slot + 0x2e), scratchZ.value);
                 if (i == 15) {
-                    VEC_Set(&w, 0, 0, FX_Mul(*(int *)(item + 0x54), 0x1000));
+                    VEC_Set(&w, 0, 0, Local_FX_Mul(*(int *)(item + 0x54), 0x1000));
                     Vec3TransformViaTempMtx(&w, item + 0x30, &w);
-                    VEC_Add(&w, (VecFx32 *)(item + 0x40), &w);
+                    VEC_Add(&w, (const VecFx32 *)(item + 0x40), &w);
                     tipX = *(Fx32 *)&w.x;
                     PackFx24((Fx24 *)(slot + 0x31), tipX.value);
                     tipY = *(Fx32 *)&w.y;

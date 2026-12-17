@@ -3,11 +3,8 @@
  * result into the actor's transform block. Then it hands the frame's accumulated movement to the
  * actor and zeroes it. */
 
-typedef struct {
-    int nX;
-    int nY;
-    int nZ;
-} VecFx32;
+#include "nitro/fx/fx.h"
+
 
 typedef struct {
     int x;

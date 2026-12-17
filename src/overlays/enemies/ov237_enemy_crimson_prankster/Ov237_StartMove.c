@@ -5,6 +5,9 @@
  * health). +0x58 / +0x60 / +0x64 are set, the +0x28 timer rolls between the +0x224 and +0x228
  * bounds and the brain waits on 020ce584. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"

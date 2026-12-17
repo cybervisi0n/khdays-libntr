@@ -7,6 +7,9 @@
  * flags.
  */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "nitro/types.h"
 
 struct Anim {

@@ -8,6 +8,9 @@
  * counters advance. Once the partner holds no queued move it turns toward the origin (020cdb88) and,
  * after 10.0 (15.0 guarded), clears +0x588, plays pose 0x1c and moves on to 020d0220; else pose 0x1b. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -59,7 +62,7 @@ void Ov252_BarrageTick(int *node)
     if (state[0x19] >= 0x200) {
         muzzle = *(VecFx32 *)(*(int *)(*state + 0x570) + 0x14);
         if (*(int *)(*state + 0x4e4) != 0) {
-            VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x4e4) + 0x190), &muzzle, &aim);
+            VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x4e4) + 0x190), &muzzle, &aim);
             VEC_Normalize(&aim, &dir);
             spread = RandNextScaled(0x1ad) - 0xd6;
             {

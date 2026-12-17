@@ -6,6 +6,9 @@
  * (020219b4) and 0 returned; on the last frame the final frame is applied and 1 returned.
  * The entity is looked up (0202bfcc) once before the countdown and again for each apply. */
 
+#include "nnsys/g3d/model.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov023Operand {
@@ -48,11 +51,11 @@ int Ov023_CmdRampAnimFrame(void *pCtx, Ov023RampCmd *pCmd)
     ArrayEntryPtrD0((u16)nEntity);
     pCmd->nRemaining--;
     if (pCmd->nRemaining == 0) {
-        NNS_G3dMdlSetMdlAlphaAll(ArrayEntryPtrD0((u16)nEntity)->pAnim, nTo >> 12);
+        NNS_G3dMdlSetMdlAlphaAll((NNSG3dResMdl *)(ArrayEntryPtrD0((u16)nEntity)->pAnim), nTo >> 12);
         return 1;
     }
     nTo = ScaleAroundPivot(Anim_GetBlendFactor(2, nFrames, pCmd->nRemaining), nTo, nFrom);
-    NNS_G3dMdlSetMdlAlphaAll(ArrayEntryPtrD0((u16)nEntity)->pAnim, nTo >> 12);
+    NNS_G3dMdlSetMdlAlphaAll((NNSG3dResMdl *)(ArrayEntryPtrD0((u16)nEntity)->pAnim), nTo >> 12);
     Slot48_StoreAtCurrentIndex(pCtx, pCmd);
     return 0;
 }

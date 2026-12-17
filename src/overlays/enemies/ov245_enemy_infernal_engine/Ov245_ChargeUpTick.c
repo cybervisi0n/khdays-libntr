@@ -6,8 +6,13 @@
  * 0.83 per 0x88 of the step) and the goal eases towards the position (rate 0.5, capped at 0.25
  * per frame), while the goal's +0x3c0..+0x3c8 scale follows 3/4 of the timer capped at 1.5. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 struct Ov245Actor { char pad[0x394]; int slots[3]; };
 
@@ -47,7 +52,7 @@ void Ov245_ChargeUpTick(int *node) {
         if (scale > 0x1800) {
             scale = 0x1800;
         }
-        VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x390) + 0x190), (VecFx32 *)(state + 3), &d);
+        VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x390) + 0x190), (const VecFx32 *)(state + 3), &d);
         sum = 0;
         for (rest = *(int *)(node[0] + 0x2c); rest > 0; rest -= 0x88) {
             int ratio = FX_Div(rest <= 0x88 ? rest : 0x88, 0x88);
@@ -55,8 +60,8 @@ void Ov245_ChargeUpTick(int *node) {
             sum += (int)(((long long)(0x1000 - sum) * (0x1000 - t) + 0x800) >> 12);
         }
         ScaleVec3Fx12(sum, &d, &d);
-        VEC_Add((VecFx32 *)(state + 3), &d, (VecFx32 *)(state + 3));
-        VEC_Subtract((VecFx32 *)(state + 3), (VecFx32 *)(*state + 0x3b4), &d);
+        VEC_Add((const VecFx32 *)(state + 3), &d, (VecFx32 *)(state + 3));
+        VEC_Subtract((const VecFx32 *)(state + 3), (const VecFx32 *)(*state + 0x3b4), &d);
         d.y = 0;
         sum = 0;
         for (rest = *(int *)(node[0] + 0x2c); rest > 0; rest -= 0x88) {
@@ -65,10 +70,10 @@ void Ov245_ChargeUpTick(int *node) {
             sum += (int)(((long long)(0x1000 - sum) * (0x1000 - t) + 0x800) >> 12);
         }
         ScaleVec3Fx12(sum, &d, &d);
-        if (VEC_Normalize(&d, &n) > 0x400) {
+        if (VEC_NormalizeRet(&d, &n) > 0x400) {
             ScaleVec3Fx12(0x400, &n, &d);
         }
-        VEC_Add((VecFx32 *)(*state + 0x3b4), &d, (VecFx32 *)(*state + 0x3b4));
+        VEC_Add((const VecFx32 *)(*state + 0x3b4), &d, (VecFx32 *)(*state + 0x3b4));
         actor = *state;
         *(int *)(actor + 0x3c0) = scale;
         *(int *)(actor + 0x3c4) = scale;

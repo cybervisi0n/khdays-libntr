@@ -2,6 +2,10 @@
  * frame and its speed; when its animation ends, chains to the next phase or resets the tracked
  * vectors. */
 
+#include "nitro/fx/fx_vec.h"
+#include "nnsys/g3d/util.h"
+
+
 struct v3 { int x, y, z; };
 
 extern void Obj_RenderModel(int a, int b, int c, int d);
@@ -17,11 +21,11 @@ void Ov217_initSubitemPathTarget(int param_1, int param_2, int param_3, int para
     struct v3 tmp;
     int t;
     Obj_RenderModel(param_1, param_2, param_3, param_4);
-    if (NNS_G3dGetResultMtx(*(int *)(param_1 + 0x88) + 0x20, buf, 0, *(unsigned *)(obj + 0x434)) != 0) {
+    if (NNS_G3dGetResultMtx((const NNSG3dRenderObj *)(*(int *)(param_1 + 0x88) + 0x20), (MtxFx43 *)buf, (MtxFx33 *)0, *(unsigned *)(obj + 0x434)) != 0) {
         tmp = *(struct v3 *)&buf[9];
-        VEC_Subtract(&tmp, (void *)(obj + 0x3b4), (void *)(obj + 0x424));
+        VEC_Subtract((const VecFx32 *)&tmp, (const VecFx32 *)(obj + 0x3b4), (VecFx32 *)(obj + 0x424));
         *(struct v3 *)(obj + 0x3b4) = tmp;
-        *(int *)(obj + 0x430) = VEC_Mag((void *)(obj + 0x424));
+        *(int *)(obj + 0x430) = VEC_Mag((const VecFx32 *)(obj + 0x424));
     }
     if (*(unsigned char *)(param_1 + 0xad) != 0) return;
     t = *(short *)(*(int *)(param_1 + 0x88) + 2);

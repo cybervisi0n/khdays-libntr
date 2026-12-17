@@ -6,6 +6,9 @@
  * piece kind, ov002 02072754) and its seat (ov022 020881f8) is within reach of the emblem's
  * position (+0x2a8, VEC_Distance 01ff8e94). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -43,7 +46,7 @@ int Ov021_EmblemFindPlayer(Ov021Emblem *pSelf)
 
             pActor = (Ov021PlayerActor *)GetEntryField20ByIndex(nPlayer);
             if ((pActor->nFlags & 0x10000) == 0 && (nGroup = Ov022_GetEntryField66(nPlayer)) >= 0 && pSelf->nRoom == Ov002_GetSlotTableByte(nGroup)) {
-                if (VEC_Distance(func_ov022_020881f8(nPlayer), &pSelf->position) <= nReach) {
+                if (VEC_Distance((const VecFx32 *)(func_ov022_020881f8(nPlayer)), (const VecFx32 *)&pSelf->position) <= nReach) {
                     return nPlayer;
                 }
             }

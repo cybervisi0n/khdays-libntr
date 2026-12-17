@@ -2,12 +2,11 @@
  * yaw and scaled by 0.75, kept level. Once the +4 item's +0xad byte clears and no move is pending,
  * a missing target (020cd080) requests move 2; the handler is then cleared. */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/fx/fx.h"
 
-typedef struct { int m[9]; } Mtx33;
-
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern int Ov254_CheckTarget(int *node);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
@@ -18,11 +17,11 @@ extern const short data_0203d210[];
 void Ov254_SlowOrbitTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 m;
+    MtxFx33 m;
     unsigned int idx = ANG2IDX(state[0xc]);
 
     MTX_RotY33_(&m, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
-    MTX_MultVec33((VecFx32 *)(*(int *)(*state + 0x430) + 0x2c), &m, (VecFx32 *)(state + 3));
+    MTX_MultVec33((const VecFx32 *)((VecFx32 *)(*(int *)(*state + 0x430) + 0x2c)), &m, (VecFx32 *)(state + 3));
     ScaleVec3Fx12(0xc00, (VecFx32 *)(state + 3), (VecFx32 *)(state + 3));
     state[4] = 0;
     if (*(unsigned char *)(state[1] + 0xad) != 0) {

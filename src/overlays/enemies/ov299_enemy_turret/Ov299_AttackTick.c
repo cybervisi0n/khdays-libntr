@@ -6,6 +6,10 @@
  * facing (sin, 0, cos) of the +0x28 yaw at 0x800 and the point is pulled back by that many
  * steps along it before c5c4 launches the actor there; d47dc takes over. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -58,7 +62,7 @@ void Ov299_AttackTick(int *node)
         dir.y = 0;
         dir.z = data_0203d210[idx * 2 + 1];                                   /* FX_CosIdx */
         ScaleVec3Fx12(RandRange(-speed, speed), &dir, &dir);
-        VEC_Add((void *)(state[2] + 0x190), &dir, &target);
+        VEC_Add((const VecFx32 *)(state[2] + 0x190), &dir, &target);
     }
     target.y += 0x14000;
     y = 0;

@@ -4,6 +4,9 @@
  * on behalf of the owner); on acceptance the owner spawns effect 0 at the entity's +0x74 point (or
  * at the sphere centre), reaction 0x16d mode 8 fires at the +8 point and the bit is set. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -37,7 +40,7 @@ void Ov254_SubActorHitTest(int *node, VecFx32 *sphere, void *seg)
         if ((*((u8 *)state + 0x2c) & bit) != 0) {
             continue;
         }
-        VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x74), &push);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
         push.y = 0;
         VEC_Normalize(&push, &push);
         push.y = 0x1000;

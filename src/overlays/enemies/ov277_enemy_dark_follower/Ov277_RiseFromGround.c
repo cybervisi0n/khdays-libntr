@@ -7,6 +7,9 @@
  * is rolled uniformly between the bounds at +0x224/+0x228, and the action byte at +0x1c7 is
  * set to 2 before re-registering the think callback. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "game/engine.h"
 
 

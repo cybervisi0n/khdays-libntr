@@ -1,6 +1,10 @@
 /* After 0x2a8 measures the distance from the anchor to the target. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 
 
@@ -14,9 +18,9 @@ int Ov283_AiCheckTargetDistance(void *self) {
     if (accum >= 0x2a8) {
         char *target = *(char **)state;
         VecFx32 diff;
-        VEC_Subtract((fx32 *)(state + 0x28), (fx32 *)(target + 0xb0), (fx32 *)&diff);
+        VEC_Subtract((const VecFx32 *)((fx32 *)(state + 0x28)), (const VecFx32 *)((fx32 *)(target + 0xb0)), (VecFx32 *)((fx32 *)&diff));
 
-        fx32 distance = VEC_Normalize(&diff, &diff);
+        fx32 distance = VEC_NormalizeRet(&diff, &diff);
 
         target = *(char **)state;
         *(VecFx32 *)(state + 0x28) = *(VecFx32 *)(target + 0xb0);

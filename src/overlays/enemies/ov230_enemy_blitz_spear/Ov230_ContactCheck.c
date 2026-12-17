@@ -4,6 +4,9 @@
  * point pushed out by the +0x4a0 radius along the direction plus that offset, and reaction 0x147 mode
  * 6 fires at the +0xc position. Returns whether the hit landed. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -22,17 +25,19 @@ int Ov230_ContactCheck(int *state)
     VecFx32 at;
 
     if (state[2] != 0 && state[0x1a] != 0) {
-        VEC_Subtract((VecFx32 *)(state[2] + 0x74), (VecFx32 *)(*state + 0x494), &dir);
+        VEC_Subtract((const VecFx32 *)(state[2] + 0x74), (const VecFx32 *)(*state + 0x494), &dir);
         VEC_Normalize(&dir, &at);
         dir.y = 0;
-        if (VEC_Normalize(&dir, &dir) == 0) {
+        if (VEC_Mag(&dir) != 0) {
+            VEC_Normalize(&dir, &dir);
+        } else {
             dir = data_02042258;
         }
         ScaleVec3Fx12(0x800, &dir, &dir);
         if (Ov107_InvokeHitCallback(state[2], *state, *state, 4, &dir, 0) != 0) {
             ScaleVec3Fx12(*(int *)(*state + 0x4a0), &at, &at);
             VEC_Add(&at, &dir, &at);
-            VEC_Add(&at, (VecFx32 *)(*state + 0x494), &at);
+            VEC_Add(&at, (const VecFx32 *)(*state + 0x494), &at);
             func_ov107_020c0b90(*state, 1, at, 0);
             Ov107_BuildAndSendUpdate(*state, 0x147, 6, (void *)state[3]);
             return 1;

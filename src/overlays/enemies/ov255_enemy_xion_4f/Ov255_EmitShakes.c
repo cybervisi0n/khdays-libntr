@@ -5,6 +5,9 @@
  * spread along the owner's move since the last tick (+0x39c to +0xb0): offset 0.25 (3 entries) or
  * 0.125, full strength and the owner's +0x3bc handle. The move start is then updated. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 struct Shake { int offset; int strength; char pad08[0x10]; int handle; char pad1c[0x10]; VecFx32 at; };
@@ -33,12 +36,12 @@ void Ov255_EmitShakes(int *node)
     }
     h[2] += *(int *)(node[0] + 0x2c);
     *(unsigned char *)(h[0] + 0x3c8) = *(int *)(h[0] + 0x3cc) == 0 ? 1 : 2;
-    VEC_Subtract((void *)(h[0] + 0x39c), (void *)(h[0] + 0xb0), &move);
+    VEC_Subtract((const VecFx32 *)(h[0] + 0x39c), (const VecFx32 *)(h[0] + 0xb0), &move);
     for (i = 0; i < count; i++) {
         struct Shake *e = &((struct ShakeSet *)h[1])->items[h[4]];
 
         ScaleVec3Fx12((int)func_02020400(i * 0x1000, count), &move, &step);
-        VEC_Add((void *)(h[0] + 0xb0), &step, &e->at);
+        VEC_Add((const VecFx32 *)(h[0] + 0xb0), &step, (VecFx32 *)&e->at);
         e->offset = count == 3 ? 0x400 : 0x200;
         e->strength = 0x1000;
         e->handle = *(int *)(h[0] + 0x3bc);

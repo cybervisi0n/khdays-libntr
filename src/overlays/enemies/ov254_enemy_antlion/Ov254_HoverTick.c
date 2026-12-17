@@ -7,16 +7,18 @@
  * 1.5 x its speed towards the target's +0x190 point, the owner cooldown restarts (0x580) and the
  * next move is 3. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
+#include "stubs.h"
 
-typedef struct { int m[9]; } Mtx33;
 struct Hw60 { u16 lo : 8; u16 hi : 8; };
 
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
 
 
 extern int Ov107_FindNearestObject(int obj, int kind);
@@ -39,7 +41,7 @@ static inline void VecSet(VecFx32 *v, int x, int y, int z)
 void Ov254_HoverTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 m;
+    MtxFx33 m;
     VecFx32 v;
     VecFx32 base;
     VecFx32 d;
@@ -56,7 +58,7 @@ void Ov254_HoverTick(int *node)
     v.y = data_0203d210[k] * 3;
     v.z = 0xab31;
     MTX_RotY33_(&m, data_0203d210[k], data_0203d210[k + 1]);
-    MTX_MultVec33(&v, &m, &v);
+    MTX_MultVec33((const VecFx32 *)&v, &m, (VecFx32 *)&v);
     base = *(VecFx32 *)(*(int *)(*state + 0x394) + 0xb0);
     base.y -= 0x3000;
     VEC_Add(&v, &base, &v);
@@ -65,7 +67,7 @@ void Ov254_HoverTick(int *node)
         Ov107_MoveNodeAndRelayout((Actor *)(*state), &v);
         *(VecFx32 *)(state + 7) = data_02041dc8;
     } else {
-        VEC_Subtract(&v, (VecFx32 *)state[6], (VecFx32 *)(state + 7));
+        VEC_Subtract(&v, (const VecFx32 *)state[6], (VecFx32 *)(state + 7));
     }
     state[0xc] += *(int *)(node[0] + 0x2c);
     if (state[0xc] > 0x3000) {
@@ -88,7 +90,7 @@ void Ov254_HoverTick(int *node)
     if (target == 0) {
         return;
     }
-    VEC_Subtract((VecFx32 *)(target + 0x190), (VecFx32 *)state[6], &d);
+    VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)state[6], &d);
     VecSet(&a, d.x, 0, d.z);
     VEC_Normalize(&a, &a);
     VecSet(&b, state[7], 0, state[9]);
@@ -96,7 +98,7 @@ void Ov254_HoverTick(int *node)
     if (VEC_DotProduct(&a, &b) < 0xe00) {
         return;
     }
-    speed = VEC_Normalize((VecFx32 *)(state + 7), (VecFx32 *)(state + 7));
+    speed = VEC_NormalizeRet((const VecFx32 *)(state + 7), (VecFx32 *)(state + 7));
     VEC_Normalize(&d, &d);
     ScaleVec3Fx12((int)(((long long)speed * 0x1800 + 0x800) >> 12), &d, (VecFx32 *)(state + 7));
     *(int *)(*(int *)(*state + 0x394) + 0x4d8) = 0x580;

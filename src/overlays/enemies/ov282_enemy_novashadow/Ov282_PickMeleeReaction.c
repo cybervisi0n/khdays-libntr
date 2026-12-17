@@ -9,6 +9,10 @@
  * attack 2 and hand off to 020d10e8.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -16,7 +20,6 @@
 struct b17a { unsigned char b0 : 1; };
 
 
-extern fx16  FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern void Ov282_AiLandPickNext(void);
 extern int  data_02042258;
@@ -28,7 +31,7 @@ void Ov282_PickMeleeReaction(int self) {
     int a;
 
     if (state[8] != 0) {
-        VEC_Subtract((void *)(state[8] + 0x190), (void *)(*state + 0xb0), &v);
+        VEC_Subtract((const VecFx32 *)(state[8] + 0x190), (const VecFx32 *)(*state + 0xb0), &v);
         Vec3TransformViaTempMtx(&w, (void *)(*state + 0xa0), &data_02042258);
         if (VEC_DotProduct(&v, &w) > 0) {
             if (((struct b17a *)(*state + 0x17a))->b0) {

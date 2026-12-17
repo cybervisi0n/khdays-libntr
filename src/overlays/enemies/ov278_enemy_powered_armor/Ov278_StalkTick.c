@@ -12,10 +12,16 @@
  * +0xa0 orientation, becomes the +8 velocity. Once the +0x14 countdown runs out past 1.67 on the
  * step timer, the +0x388 part's +0xa8 flag clears and the tick hands over to Ov278_AiEnterStomp. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 typedef struct { int value; } Fx32;
 typedef struct { u16 id; u8 kind; u8 cmd; u8 flag; u8 pos[9]; } Cmd14;
@@ -40,7 +46,6 @@ extern int Ov107_InvokeHitCallback(int hit, int owner, int item, int kind, VecFx
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern int Ov107_FindNearestObject(int obj, int kind);
 
-extern fx16 FX_Atan2(int y, int x);
 extern const Cmd4 data_ov278_020d63e4[];
 extern const Cmd14 data_ov278_020d6432;
 extern const Cmd14 data_ov278_020d6440;
@@ -56,7 +61,7 @@ static inline int RandRange(int lo, int hi)
     return lo + RandNextScaled(d + 1);
 }
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -112,7 +117,7 @@ void Ov278_StalkTick(int *node)
                 sphere.nRadius = *(int *)(**(int **)(*state + 0x3c0) + 0x90) << 1;
                 n = Ov107_CollectSphereOverlaps(*state, &sphere, hits);
                 for (i = 0; i < n; i++) {
-                    VEC_Subtract((void *)(hits[i] + 0x74), &sphere.center, &push);
+                    VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&sphere.center, &push);
                     push.y = 0;
                     VEC_Normalize(&push, &push);
                     ScaleVec3Fx12(0x600, &push, &push);
@@ -155,7 +160,7 @@ void Ov278_StalkTick(int *node)
                 sphere.nRadius = *(int *)(**(int **)(*state + 0x3c4) + 0x90) << 1;
                 n = Ov107_CollectSphereOverlaps(*state, &sphere, hits);
                 for (i = 0; i < n; i++) {
-                    VEC_Subtract((void *)(hits[i] + 0x74), &sphere.center, &push);
+                    VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&sphere.center, &push);
                     push.y = 0;
                     VEC_Normalize(&push, &push);
                     ScaleVec3Fx12(0x600, &push, &push);
@@ -183,10 +188,10 @@ void Ov278_StalkTick(int *node)
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), 0);
         return;
     }
-    VEC_Subtract((void *)(state[1] + 0x190), (void *)state[7], &d);
+    VEC_Subtract((const VecFx32 *)(state[1] + 0x190), (const VecFx32 *)state[7], &d);
     target = state[1];
     owner = *state;
-    t = FX_Div(VEC_Normalize(&d, &d) - *(int *)(target + 0x80) - *(int *)(owner + 0x80), 0x5000) * 2 - 0x1000;
+    t = FX_Div(VEC_NormalizeRet(&d, &d) - *(int *)(target + 0x80) - *(int *)(owner + 0x80), 0x5000) * 2 - 0x1000;
     if (t < -0x1000) {
         t = -0x1000;
     }
@@ -194,7 +199,7 @@ void Ov278_StalkTick(int *node)
         t = 0x1000;
     }
     a = 0x1000 - (t < 0 ? -t : t);
-    a = FX_Mul(RandRange(0, a * 2) - a, 0x3244);
+    a = Local_FX_Mul(RandRange(0, a * 2) - a, 0x3244);
     if (t > 0) {
         state[0xb] = FX_Atan2(-d.x, -d.z) + 0x3244 - a;
     } else {

@@ -5,9 +5,13 @@
  * above 19.0 it becomes 1, each setting the +0x74 request. Past x 12.0 +0x78 / +0x7c are set.
  * The +0x48 timer advances and, in moves 2-4, the +0x50 countdown runs down to 0. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 typedef struct { int x, y, z, w; } Quat;
 
@@ -32,8 +36,8 @@ void Ov256_Update(int *node)
     *(int *)(*state + 0x458) = state[0x10];
     QuatFromAxisAngle(&q, &data_02042264, state[0x10]);
     Srt_SetRotationQuat(*state + 0xa0, &q);
-    VEC_Subtract(&anchor, (VecFx32 *)(*state + 0xb0), &d);
-    dist = VEC_Normalize(&d, &d);
+    VEC_Subtract(&anchor, (const VecFx32 *)(*state + 0xb0), &d);
+    dist = VEC_NormalizeRet(&d, &d);
     if (*((u8 *)state + 0x6b) == 2) {
         limit += 0x2000;
     }

@@ -7,12 +7,15 @@
  * base rotation a Z rotation by the scroll (+0x70; MTX_RotZ33_ from FX_SinCosTable_ copied
  * into data_02047428 with MI_Copy36B); the matching dirty bits are cleared each time. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_mtx43.h"
+#include "nitro/fx/fx_mtx44.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct MtxFx33 {
-    int  a[9];                /* 0x00 */
-} MtxFx33;
 
 typedef struct Ov023NoiseState {
     char pad_00[0x70];
@@ -34,13 +37,12 @@ extern struct {
 } NNS_G3dGlb;
 
 extern char data_0204739c[];                                        /* projection matrix output */
+extern void NNS_G3dGlbSetBaseScale(const VecFx32 * pScale);
 extern char data_020473e0[];                                        /* view (look-at) matrix output */
 extern char data_02047428[];                                        /* G3D globals: the base rotation */
  /* MTX_OrthoW */
  /* MTX_LookAt */
                    /* NNS_G3dGlbSetBaseScale */
-extern void MTX_RotZ33_(MtxFx33 *pMtx, int nSin, int nCos);
-extern void MI_Copy36B(const void *pSrc, void *pDst);
 extern const short data_0203d210[];                                 /* FX_SinCosTable_: sin, cos pairs */
 extern Ov023NoiseState *data_ov023_0208a7c0;                        /* the noise overlay state */
 
@@ -55,7 +57,7 @@ void Ov023_SetupNoiseDraw(void)
     int nHeight;
     int nScroll;
 
-    MTX_OrthoW(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x1000, data_0204739c);
+    MTX_OrthoW(0, 0xc0000, 0, 0x100000, -0x400000, 0x400000, 0x1000, (MtxFx44 *)data_0204739c);
     NNS_G3dGlb.flags &= ~0x50;
     vPos.y = 0;
     vPos.x = 0;
@@ -69,7 +71,7 @@ void Ov023_SetupNoiseDraw(void)
     vTarget.y = 0;
     vTarget.x = 0;
     NNS_G3dGlb.cacheTarget = vTarget;
-    MTX_LookAt(&vPos, &vUp, &vTarget, data_020473e0);
+    MTX_LookAt(&vPos, &vUp, &vTarget, (MtxFx43 *)data_020473e0);
     NNS_G3dGlb.flags &= ~0xe8;
     nHeight = data_ov023_0208a7c0->nHeight << 12;
     nWidth = data_ov023_0208a7c0->nWidth << 12;

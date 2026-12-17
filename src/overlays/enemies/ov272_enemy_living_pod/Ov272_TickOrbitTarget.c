@@ -5,10 +5,14 @@
  * +0x60, with the +0x34 climb following the owner's +0x13c height), and once the +0x50 timer
  * reaches 1.0 the tick hands over to Ov272_EnterPounce. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 #define ANG2IDX(a) ((unsigned short)(((long long)(a) * 0x28be60db9391LL + 0x80000000000LL) >> 44) >> 4)
-static inline int FX_MUL(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -36,11 +40,11 @@ void Ov272_TickOrbitTarget(int *node)
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), (void *)Ov272_EnterPounce);
         return;
     }
-    goal.x = *(int *)(target + 0x74) + FX_MUL(data_0203d210[ANG2IDX(state[0x19]) * 2], state[0x1a]);
+    goal.x = *(int *)(target + 0x74) + Local_FX_Mul(data_0203d210[ANG2IDX(state[0x19]) * 2], state[0x1a]);
     goal.y = *(int *)(target + 0x78) + 0x3000;
-    goal.z = *(int *)(target + 0x7c) + FX_MUL(data_0203d210[ANG2IDX(state[0x19]) * 2 + 1], state[0x1a]);
-    VEC_Subtract(&goal, (void *)state[0x13], (VecFx32 *)(state + 0xc));
-    len = VEC_Normalize((VecFx32 *)(state + 0xc), (VecFx32 *)(state + 0xc));
+    goal.z = *(int *)(target + 0x7c) + Local_FX_Mul(data_0203d210[ANG2IDX(state[0x19]) * 2 + 1], state[0x1a]);
+    VEC_Subtract(&goal, (const VecFx32 *)state[0x13], (VecFx32 *)(state + 0xc));
+    len = VEC_NormalizeRet((const VecFx32 *)(state + 0xc), (VecFx32 *)(state + 0xc));
     if (len > 0x1000) {
         len = 0x1000;
     }
@@ -49,7 +53,7 @@ void Ov272_TickOrbitTarget(int *node)
     if (state[0x17] > 0x2000) {
         state[0x17] -= 0x4000;
     }
-    bob = data_0203d210[ANG2IDX(FX_MUL(state[0x17], 0x3244) / 2) * 2] / 2 + 0x3000;
+    bob = data_0203d210[ANG2IDX(Local_FX_Mul(state[0x17], 0x3244) / 2) * 2] / 2 + 0x3000;
     state[0x18] = bob;
     state[0xd] = height > bob ? -0x80 : 0x80;
     state[0x14] += *(int *)(*node + 0x2c);

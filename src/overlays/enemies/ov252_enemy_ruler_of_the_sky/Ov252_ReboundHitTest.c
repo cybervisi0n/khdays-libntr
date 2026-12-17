@@ -6,8 +6,12 @@
  * surface) and the entity's bit joins the result. The hits are added to the mask; returns the new
  * hit bits. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 extern const VecFx32 data_02042258;
 extern int Ov107_CollectCapsuleOverlaps(int owner, void *box, int *hits);
@@ -45,10 +49,10 @@ u8 Ov252_ReboundHitTest(int *state, int kind, VecFx32 *sphere, void *cyl, void *
         if ((*mask & bit) != 0) {
             continue;
         }
-        VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x74), &push);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
         VEC_Normalize(&push, &dir);
         push.y = 0;
-        if (VEC_Normalize(&push, &push) == 0) {
+        if (VEC_NormalizeRet(&push, &push) == 0) {
             push = data_02042258;
         }
         if (kind == 5) {
@@ -69,7 +73,7 @@ u8 Ov252_ReboundHitTest(int *state, int kind, VecFx32 *sphere, void *cyl, void *
             continue;
         }
         if (box != 0 || cyl != 0) {
-            VEC_Add((void *)(hits[i] + 0x74), &push, &dir);
+            VEC_Add((const VecFx32 *)(hits[i] + 0x74), &push, &dir);
             func_ov107_020c0b90(*state, 0, dir, 0);
         } else if (sphere != 0) {
             ScaleVec3Fx12(*(int *)((u8 *)sphere + 0xc), &dir, &dir);

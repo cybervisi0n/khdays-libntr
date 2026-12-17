@@ -10,6 +10,9 @@
  * high one with a single add.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* The game copies vectors through a pointer round-trip rather than by plain
  * struct assignment. Where the two objects are distinct this compiles to the
  * same ldm/stm pair a plain assignment would, but it also survives the two
@@ -205,7 +208,7 @@ void Ov022_ActorUpdate(struct Actor *pActor)
         pActor->vecVel.z = pActor->vecStep.z;
         if ((pActor->nFlags & (1ULL << 36)) != 0
             && (pActor->nFlags2 & (1ULL << 7)) != 0
-            && VEC_Mag(&pActor->vecVel) < 0x200) {
+            && VEC_Mag((const VecFx32 *)&pActor->vecVel) < 0x200) {
             pActor->vecVel.z = 0;
             pActor->vecVel.y = 0;
             pActor->vecVel.x = 0;
@@ -221,7 +224,7 @@ void Ov022_ActorUpdate(struct Actor *pActor)
         pActor->pNode->nField148 = 0x900;
         pActor->vecStep.x = pActor->vecStep.y = pActor->vecStep.z = 0;
         if ((pActor->nFlags & (1ULL << 43)) != 0
-            && VEC_Distance(&pActor->pNode->vecPos, &pActor->vecPos) < 4) {
+            && VEC_Distance((const VecFx32 *)&pActor->pNode->vecPos, (const VecFx32 *)&pActor->vecPos) < 4) {
             pActor->nFlags &= ~(1ULL << 43);
         }
         if ((pActor->nFlags & (1ULL << 46)) != 0) {

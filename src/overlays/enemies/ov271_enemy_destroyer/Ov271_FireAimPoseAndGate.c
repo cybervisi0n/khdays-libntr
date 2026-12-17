@@ -6,13 +6,16 @@
  * that 4-word pose down to state[0x21..] (field-to-field). Always hand off to the 020cfaec state.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 #include "game/engine.h"
 
 struct m4 { int w[4]; };
 struct S200 { char pad[0x84]; struct m4 dst; struct m4 src; };
 
-extern fx16  FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern void Ov271_DecayOffsetPickGiveUp(void);
 extern int  data_02042264;
@@ -23,7 +26,7 @@ void Ov271_FireAimPoseAndGate(int *self) {
 
     Ov107_PostTagUpdate((Actor *)(*state), 2, 0);
     if (state[0x15] != 0) {
-        VEC_Subtract((void *)(state[0x15] + 0x190), (void *)(*state + 0xb0), v);
+        VEC_Subtract((const VecFx32 *)(state[0x15] + 0x190), (const VecFx32 *)(*state + 0xb0), (VecFx32 *)v);
         QuatFromAxisAngle((void *)(state + 0x25), &data_02042264, FX_Atan2(v[0], v[2]));
         ((struct S200 *)state)->dst = ((struct S200 *)state)->src;
     }

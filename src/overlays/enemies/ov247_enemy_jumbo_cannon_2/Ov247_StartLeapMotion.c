@@ -2,9 +2,11 @@
  * select animation two, build a Q12 velocity from the stored heading, then
  * install the per-frame leap handler. */
 
+
+
 #include "game/enemy_common.h"
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -52,14 +54,14 @@ void Ov247_StartLeapMotion(Ov247ActionNode *node)
         return;
     }
     Ov107_PostTagUpdate(state->pOwner, 2, 0);
-    state->vVelocity.x = FX_Mul(
+    state->vVelocity.x = Local_FX_Mul(
         data_0203d210[(FX_RadToIdx(state->nHeading) >> 4) * 2], 0x300);
     state->vVelocity.y = 0x400;
     {
         int nCos = data_0203d210[(FX_RadToIdx(state->nHeading) >> 4) * 2 + 1];
         int nNextHandler = (int)Ov247_StepLeapMotion;
         Ov247ActionNode *pNextNode = node;
-        state->vVelocity.z = FX_Mul(nCos, 0x300);
+        state->vVelocity.z = Local_FX_Mul(nCos, 0x300);
         state->nPhaseTimer = 0;
         SetIndexedSlot((int *)pNextNode, (unsigned short)pNextNode->nHandlerSlot, nNextHandler);
     }

@@ -1,13 +1,9 @@
 /* Freezes or unfreezes the party: toggles the flags, shows/hides the members and resets their
  * velocity. */
+#include "nitro/fx/fx.h"
+
 
 #include "nitro/types.h"
-
-typedef struct VecFx32 {
-    int x;
-    int y;
-    int z;
-} VecFx32;
 
 typedef struct SceneNode {
     unsigned int flags00;

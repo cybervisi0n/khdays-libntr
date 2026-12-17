@@ -6,6 +6,9 @@
  * point, reaction 0 mode 0x53 at the +8 point, and the tick hands over to Ov248_AiStep_QueueAction0OnAnimEnd. Past
  * 3.0 without a hit the beam ends the same way without the hit effects. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -44,7 +47,7 @@ void Ov248_BeamTick(int *node)
         seg.nRadius = *(int *)(*state + 0x80);
         n = Ov107_CollectSegmentOverlaps(*(int *)(*state + 0x384), &seg, hits);
         for (i = 0; i < n; i++) {
-            VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x74), &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
             push.y = 0;
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x800, &push, &push);

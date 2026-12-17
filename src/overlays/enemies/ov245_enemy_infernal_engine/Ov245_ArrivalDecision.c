@@ -9,6 +9,9 @@
  * otherwise the sub-state is cleared to -1 and 0 returned. Returns 1 with the +0x2c delay set to
  * 0.75 (low) or 1.0. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "game/engine.h"
 
 struct hw60 { unsigned short lo : 8, hi : 8; };

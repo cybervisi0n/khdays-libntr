@@ -9,6 +9,9 @@
  * 0.1875) while the +0x30 timer runs up: a solid floor hit, or 30.0 elapsed, ends the bounce
  * with effect 0. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -57,7 +60,7 @@ void Ov245_BounceTick(int *node) {
     sphere = *(struct Sphere *)(*state + 0x74);
     nHits = Ov107_CollectSphereOverlaps(*(int *)(*state + 0x390), &sphere, hits);
     for (i = 0; i < nHits; i++) {
-        VEC_Subtract((VecFx32 *)(hits[i] + 0x74), (VecFx32 *)(*state + 0x74), &push);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
         push.y = 0;
         VEC_Normalize(&push, &push);
         if (Ov107_InvokeHitCallback(hits[i], *state, *(int *)(*state + 0x390), 1, &push, 0) != 0) {
@@ -68,7 +71,7 @@ void Ov245_BounceTick(int *node) {
             return;
         }
     }
-    VEC_Subtract((VecFx32 *)state[2], (VecFx32 *)(state + 13), &v);
+    VEC_Subtract((const VecFx32 *)state[2], (const VecFx32 *)(state + 13), &v);
     *(VecFx32 *)(state + 13) = *(VecFx32 *)state[2];
     hit = Collision_CastSphereEx(*(int *)(scene + 0x7c), (VecFx32 *)state[2], &v, 0x300, 0);
     state[12] += *(int *)(node[0] + 0x2c);

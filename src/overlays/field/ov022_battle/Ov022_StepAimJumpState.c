@@ -22,6 +22,9 @@
  * the jump rate, 1.5x in mode 1), anything else ending into state 2.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ActorNode */
 
 #include "nitro/types.h"
@@ -245,7 +248,7 @@ static inline int FxMul(int nValue, int nScale)
         pActor->pNode->nField148 = NODE_VALUE_148;
         vecFlat = vecLaunch;
         vecFlat.y = 0;
-        VEC_Add(&pActor->vecStep, &vecFlat, &pActor->vecStep);
+        VEC_Add((const VecFx32 *)&pActor->vecStep, &vecFlat, (VecFx32 *)&pActor->vecStep);
     }
     if (Slot_EvalPackedParam(pActor->nId, RULE_EFFECT) != 0 && pActor->nAnimId == ANIM_HOP) {
         nSize = Slot_EvalPackedParam(pActor->nId, RULE_EFFECT_SIZE);

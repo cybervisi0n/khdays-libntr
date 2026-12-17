@@ -10,6 +10,9 @@
  *
  * Both locals live in ONE frame struct so the stack layout comes out as the ROM has it
  * (the word buffer at sp+0, the text buffer at sp+0x48). */
+
+#include "nitro/os/common/printf.h"
+
 extern int data_ov022_020b2394;
 extern int gOv022BaMaMoPackPathFmt;
 

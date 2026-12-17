@@ -8,6 +8,9 @@
  * reaction +0x3c8 mode 9 fires there. Once the +0xc idle byte clears, the +0x4c cooldown is
  * re-rolled in [+0x224, +0x228] and sub-state 2 is requested. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -68,7 +71,8 @@ void Ov235_SweepTick(int *node)
     state[0x11] += *(int *)(node[0] + 0x2c);
     if (state[0x11] > 0x222 && state[0x11] < 0x911) {
         seg.p0 = *(VecFx32 *)(*state + 0x74);
-        n = VEC_Normalize((VecFx32 *)(state + 4), &seg.dir);
+        n = VEC_Mag((const VecFx32 *)(state + 4));
+        VEC_Normalize((const VecFx32 *)(state + 4),(VecFx32 *)&seg.dir);
         seg.nLength = n;
         seg.nRadius = 0x2400;
         n = Ov107_CollectSegmentOverlaps(*state, &seg, hits);
@@ -80,7 +84,7 @@ void Ov235_SweepTick(int *node)
             if ((*((u8 *)state + 0x63) & (1 << *(u16 *)(obj + 2))) != 0) {
                 continue;
             }
-            VEC_Subtract((void *)(obj + 0x74), &seg.p0, &push);
+            VEC_Subtract((const VecFx32 *)(obj + 0x74), (const VecFx32 *)&seg.p0, &push);
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x5000, &push, &push);
             if (Ov107_InvokeHitCallback(hits[i], *state, *state, 4, &push, 0) == 0) {

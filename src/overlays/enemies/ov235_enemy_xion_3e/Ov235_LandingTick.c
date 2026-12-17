@@ -2,6 +2,9 @@
  * placed 1.0 above the +8 point, the +0x4c delay is re-rolled in [+0x224, +0x228], the +0x1c9
  * return sub-state is requested and the tick ends. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -9,13 +12,6 @@
 struct hw60 { unsigned short lo : 8, hi : 8; };
 
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-
-static inline void VEC_Set(VecFx32 *v, int x, int y, int z)
-{
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
 
 static inline int RandRange(int lo, int hi)
 {

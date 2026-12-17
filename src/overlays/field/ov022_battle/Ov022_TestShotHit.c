@@ -21,6 +21,10 @@
  * as the hit. Otherwise it hands back the hit resolver's result.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ShotDesc */
 
 #include "nitro/types.h"
@@ -115,7 +119,6 @@ struct ActionParams {
 #define FIRST_HIT_AGE 0x3000
 
 
-extern u16 FX_Atan2Idx(int x, int z);
 extern int Ov022_SearchMatchingRow(void *pActor, int bEnabled, int *pMatchMask,
                                u8 *pAmount);
 extern int Ov022_ComputeStrengthDamage(void *pActor, int nFactor, int nLevel, int bEnabled);
@@ -150,7 +153,7 @@ int Ov022_TestShotHit(struct ReactionCtx *pCtx, struct Shot *pShot,
     switch (pDesc->nHitKind) {
     case HIT_KIND_SEGMENT:
         seg.vecPos = *pPos;
-        VEC_Add(pPos, pDelta, &seg.vecEnd);
+        VEC_Add(pPos, pDelta, (VecFx32 *)&seg.vecEnd);
         seg.pHitIds = pShot->aHitIds;
         seg.nRadius = nRadius;
         seg.nGroup = pShot->nOwner;
@@ -202,7 +205,10 @@ int Ov022_TestShotHit(struct ReactionCtx *pCtx, struct Shot *pShot,
         }
     }
     if (pShot->nField134 != 0 && pShot->nAge < FIRST_HIT_AGE) {
-        return;
+        if ((pDesc->nFlags & DESC_ROW_VALUES) == 0) {
+            return params.nValue;
+        }
+        return 0;
     }
     return Ov022_TransformNodeValue(pCtx, pDesc, pQuery, &params);
 }

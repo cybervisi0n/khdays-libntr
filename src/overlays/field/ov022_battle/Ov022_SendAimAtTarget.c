@@ -10,6 +10,9 @@
  * its hit owner's flag are set.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -50,11 +53,7 @@ struct Actor {
 
 extern void func_ov022_020ad44c(VecFx32 *pOut, struct Actor *pActor,
                                 VecFx32 *pTo, int nHeight);
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB,
-                         VecFx32 *pOut);
 
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB,
-                    VecFx32 *pOut);
 extern void Ov022_SendAimMessage(void *pOwner, int nSlot,
                                 struct AimRecord *pRec);
 

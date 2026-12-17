@@ -5,10 +5,13 @@
  * 0x100 (01ffa724). Then if the sub-node byte *(u8)state[3] is set, keep waiting; else mark
  * *state[0]+0x1c7 = 2 and bail (0203c634 cb=0).
  */
+
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
 extern int  Ov107_FindNearestObject(int obj, int flag);
 
 
-extern short  FX_Atan2(int x, int z);
 
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
 extern void SetIndexedSlot(int self, int idx, int cb);
@@ -21,11 +24,11 @@ void Ov282_AimPerpStrafe(int *self) {
 
     state[4] = target;
     if (target != 0) {
-        VEC_Subtract((void *)(target + 0x190), (void *)state[1], v);
+        VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)state[1], (VecFx32 *)v);
         v[1] = 0;
-        VEC_Normalize(v, v);
+        VEC_Normalize((const VecFx32 *)v, (VecFx32 *)v);
         state[0xa] = FX_Atan2(v[0], v[2]);
-        VEC_CrossProduct(&data_02042264, v, (void *)(state + 5));
+        VEC_CrossProduct((const VecFx32 *)&data_02042264, (const VecFx32 *)v, (VecFx32 *)(state + 5));
         ScaleVec3Fx12(0x100, (void *)(state + 5), (void *)(state + 5));
     }
     if (*(unsigned char *)state[3] != 0) {

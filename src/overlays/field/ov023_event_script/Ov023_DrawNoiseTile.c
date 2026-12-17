@@ -5,8 +5,12 @@
  * one word), a polygon attribute 0x3d0000c0 with the active screen's light level (+0x68 by
  * data_0204be04) as alpha, and the colour 0x7fff (GX_SendFifoWords 01ff9f00). */
 
+#include "nnsys/g3d/glbstate.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct Fx32Pair {
     int  x;                   /* 0x00 */

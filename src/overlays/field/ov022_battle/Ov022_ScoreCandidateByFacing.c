@@ -1,6 +1,9 @@
 /* Scores the panel targets as lock-on candidates by the local actor's facing and distance; returns
  * the best distance. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -73,9 +76,9 @@ int Ov022_ScoreCandidateByFacing(u32 *selectionFlags, int index, int bestDistanc
 
         target = Ov002_TriggerEntryActive(entry);
         if (target != 0 && (entry->flags12 & 8) != 0) {
-            distance = VEC_Distance(&target->position, origin);
+            distance = VEC_Distance((const VecFx32 *)&target->position, origin);
             if (distance <= Ov002_TriggerEntrySecondary(entry)) {
-                VEC_Subtract(&target->position, origin, &direction);
+                VEC_Subtract((const VecFx32 *)&target->position, origin, &direction);
                 if (VEC_Mag(&direction) != 0) {
                     VEC_Normalize(&direction, &direction);
                 }

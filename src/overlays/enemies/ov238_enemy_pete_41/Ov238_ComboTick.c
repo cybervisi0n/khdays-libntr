@@ -9,10 +9,13 @@
  * before the third +0x2d strike hands over to 020d18a4, a missed one replays pose 0xb + strike and
  * restarts (020d1e74), and after the third strike sub-state 2 follows. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-typedef struct { int m[9]; } Mtx33;
 typedef struct { VecFx32 pos; int nRadius; } Sphere;
 typedef struct { VecFx32 pos; VecFx32 axis[3]; VecFx32 half; } Box;
 
@@ -20,8 +23,6 @@ extern void Ov238_TurnVelocity(int *node, VecFx32 *vec);
 extern int Ov238_AttackHitTest(int *node, Sphere *sphere, Box *box, VecFx32 *push, int b, int c, int d);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, int at);
 extern void Ov238_TimedCue(int *node, int ticks, int cue, int variant);
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(VecFx32 *v, Mtx33 *m, VecFx32 *d);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 
 
@@ -45,7 +46,7 @@ void Ov238_ComboTick(int *node)
     VecFx32 push = data_ov238_020d36c0;
     Sphere sphere;
     VecFx32 steer;
-    Mtx33 mtx;
+    MtxFx33 mtx;
     Box box;
     VecFx32 off;
     int t;
@@ -86,7 +87,7 @@ void Ov238_ComboTick(int *node)
 
             MTX_RotY33_(&mtx, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
         }
-        MTX_MultVec33(&off, &mtx, &off);
+        MTX_MultVec33((const VecFx32 *)&off, &mtx, (VecFx32 *)&off);
         if (*((u8 *)state + 0x2d) == 3) {
             *((u8 *)state + 0x2d) += 1;
             func_ov107_020c0b90(*state, 0xa, *(VecFx32 *)state[2], 0);
@@ -109,7 +110,7 @@ void Ov238_ComboTick(int *node)
         box.half.x = ((state[8] - 0x2e38) << 3) + 0xc00;
         box.half.y = 0x300;
         box.half.z = ((state[8] - 0x2e38) << 3) + 0xc00;
-        VEC_Subtract((void *)(*(int *)(*state + 0x3e4) + 0x190), &box.pos, &push);
+        VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x3e4) + 0x190), (const VecFx32 *)&box.pos, &push);
         VEC_Normalize(&push, &push);
         if (Ov238_AttackHitTest(node, 0, &box, &push, 1, 3, 0) != 0) {
             Ov107_BuildAndSendUpdate(*state, 0, 0x50, *state + 0x74);

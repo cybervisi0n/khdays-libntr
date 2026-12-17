@@ -1,6 +1,9 @@
 /* Loads the per-mission record file named by the index (formatted path) and copies the object's
  * record out of it. */
 
+#include "nitro/os/common/printf.h"
+
+
 
 extern int Archive_LoadFile(void *arg0, int arg1);
 extern void NNSi_FndFreeFromDefaultHeap(int arg0);

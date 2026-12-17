@@ -11,6 +11,9 @@
  * rider counters (+0x3d0 / +0x3d2) start at 1, +0x3d4 bit 0 is set, the presence hook runs and
  * both rigs re-init. */
 
+#include "nnsys/g3d/model.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -58,7 +61,7 @@ extern const VecFx32 data_02042264;
 extern const VecFx32 data_02042270;
 extern const VecFx32 data_0204224c;
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -114,7 +117,7 @@ void Ov236_RearRidersConstruct(char *self)
     MainBlob_ResetSlotRows(*(int *)(self + 0x390), *(int *)(self + 0x394));
     Srt_SetScaleXYZ(*(int *)(self + 0x390) + 4, 0x1000, 1, 0x1000);
     Srt_SetTranslationXYZ(*(int *)(self + 0x390) + 4, 0, 0x200, 0);
-    NNS_G3dMdlSetMdlAlphaAll(*(int *)(*(int *)(*(int *)(self + 0x390) + 0x88) + 0x78), 8);
+    NNS_G3dMdlSetMdlAlphaAll((NNSG3dResMdl *)(*(int *)(*(int *)(*(int *)(self + 0x390) + 0x88) + 0x78)), 8);
     *(int *)(self + 0x3c8) = Ov107_CreateNamedResourceBinding(Ov107_PackTextureHandle(*(int *)(self + 0x384), 0x3f), gOv236GaMoveName_2);
     *(int *)(self + 0x3cc) = CallocInstance(0x20);
     for (i = 0; i < 4; i++) {
@@ -140,7 +143,7 @@ void Ov236_RearRidersConstruct(char *self)
     cap.axis = axisX;
     slot = List_InsertSorted(self + 0x144, 4, 100);
     *(int *)(self + 0x3a4) = *slot = Ov107_Mover_New(&cap);
-    cap.radius = FX_Mul(cap.radius, 0x1200);
+    cap.radius = Local_FX_Mul(cap.radius, 0x1200);
     cap.axis = axisZ;
     *(int *)(self + 0x3c0) = (int)List_InsertSorted(self + 0x22c, 0x10, 100);
     **(int **)(self + 0x3c0) = Ov107_Mover_New(&cap);

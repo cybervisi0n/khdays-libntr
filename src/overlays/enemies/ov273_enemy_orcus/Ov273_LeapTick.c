@@ -7,8 +7,13 @@
  * the curve, on landing (+0x17a bit 1) or after a hit, the landing template carries the owner's
  * position to the hook, reaction 0x162 mode 0xd fires when nothing was hit, and sub-state 0 follows. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { u8 hi, mid, lo; } Fx24;
 typedef struct { int value; } Fx32;
@@ -109,19 +114,19 @@ void Ov273_LeapTick(int *node)
     VEC_Add(&pos, &term, &pos);
     ScaleVec3Fx12(t3 - t2, &state->vTan1, &term);
     VEC_Add(&pos, &term, &pos);
-    VEC_Subtract(&pos, state->pPos, &state->vStep);
+    VEC_Subtract(&pos, (const VecFx32 *)state->pPos, (VecFx32 *)&state->vStep);
     sphere = *(Sphere *)(state->pOwner + 0x74);
-    VEC_Add(&sphere, &state->vStep, (VecFx32 *)&sphere);
+    VEC_Add((const VecFx32 *)&sphere, (const VecFx32 *)&state->vStep, (VecFx32 *)&sphere);
     n = Ov107_CollectSphereOverlaps(state->pOwner, &sphere, hits);
     i = 0;
     if (n > 0) {
         tmpl = data_ov273_020d6b84;
         do {
-            VEC_Subtract((void *)(hits[i] + 0x74), &sphere, &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&sphere, &push);
             if (push.y < 0) {
                 push.y = 0;
             }
-            VEC_Normalize(&push, &push);
+            VEC_NormalizeRet(&push, &push);
             ScaleVec3Fx12(0x100, &push, &push);
             if (Ov107_InvokeHitCallback(hits[i], state->pOwner, *(int *)(state->pOwner + 0x384), 5, &push, 0) != 0) {
                 msg = tmpl;

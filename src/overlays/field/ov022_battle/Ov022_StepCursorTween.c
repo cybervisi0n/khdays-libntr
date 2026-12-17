@@ -51,6 +51,6 @@ int Ov022_StepCursorTween(void)
             result = (int)Ov022_StepScaleTweens;
         }
     }
-    func_ov022_02086d60(value);
+    func_ov022_02086d60((int)value);
     return result;
 }

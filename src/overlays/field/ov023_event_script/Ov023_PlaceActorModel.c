@@ -7,6 +7,10 @@
  * (Ov023_ActorInit 02088714) and, unless it already had flag bit 13 (+0x1a28), given its five
  * 0x24-byte animation slots (+0x1a20, 0xb4 bytes from the default heap, cleared). */
 
+#include "nitro/fx/fx_vec.h"
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -45,7 +49,6 @@ extern int   Collision_ProbeGround(void *pGroup, char *pszSpot, VecFx32 *pOut); 
 extern void  Actor_SetVecAndSyncChild(Ov023Entity *pEntity, VecFx32 *pPos);   /* Entity_SetPositionNow */
 extern void  Ov023_ActorInit(Ov023Actor *pActor, int nModel, int nEntity); /* Ov023_ActorInit */
 extern void *NNSi_FndAllocFromDefaultExpHeap(int nSize);
-extern void  MI_CpuFill8(void *pDst, u32 nValue, u32 nSize);
 
 /* Give an entity a heading unless it is locked (bit 5 of its flags). */
 static inline void Ov023_EntitySetAngle(Ov023Entity *pEntity, int nAngle)

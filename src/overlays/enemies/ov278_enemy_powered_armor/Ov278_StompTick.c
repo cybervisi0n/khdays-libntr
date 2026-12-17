@@ -7,6 +7,9 @@
  * the rider's +0x24 hook, and reaction 0x166 mode 0xd fires at that raised point. Once the +0x20
  * idle byte clears, pose 9 is requested. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -68,7 +71,7 @@ void Ov278_StompTick(int *node)
                 for (i = 0; i < n; i++) {
                     Cmd14 msg;
 
-                    VEC_Subtract((void *)(hits[i] + 0x74), &sphere.center, &push);
+                    VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&sphere.center, &push);
                     push.y = 0;
                     VEC_Normalize(&push, &push);
                     ScaleVec3Fx12(0x600, &push, &push);

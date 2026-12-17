@@ -2,6 +2,9 @@
  * (*(owner+0x490)+0x2c) into a vec, push it to the owner via func_ov107_020c0b90, arm
  * Ov107_BuildAndSendUpdate(owner, 0, 0x48, &vec), and dispatch via SetIndexedSlot. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 
@@ -12,7 +15,7 @@ extern void Ov276_TickTimerReleaseAtThreshold(void);
 void Ov276_PushLocalOffsetToOwner(int self) {
     int *obj = *(int **)(self + 4);
     VecFx32 buf;
-    VEC_Add((int *)(*obj + 0x474), (int *)(*(int *)(*obj + 0x470) + 0x2c), &buf);
+    VEC_Add((const VecFx32 *)((int *)(*obj + 0x474)), (const VecFx32 *)((int *)(*(int *)(*obj + 0x470) + 0x2c)), &buf);
     func_ov107_020c0b90(*obj, 0, buf, 1);
     Ov107_BuildAndSendUpdate(*obj, 0, 0x48, &buf);
     SetIndexedSlot(self, *(signed char *)(self + 0x20), &Ov276_TickTimerReleaseAtThreshold);

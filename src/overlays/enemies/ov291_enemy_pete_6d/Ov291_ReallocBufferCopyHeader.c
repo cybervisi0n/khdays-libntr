@@ -1,5 +1,8 @@
 /* Replaces the object's data with a copy of the source and its two values. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "game/engine.h"
 
 typedef struct {
@@ -14,7 +17,6 @@ typedef struct {
     int word1;
 } Header291;
 
-extern void MI_CpuCopy8(void *src, void *dst, int size);
 extern void *CallocInstance(int size);
 
 void Ov291_ReallocBufferCopyHeader(Obj291 *obj, int size, Header291 *src)

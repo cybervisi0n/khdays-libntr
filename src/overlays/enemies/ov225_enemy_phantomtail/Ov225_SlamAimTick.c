@@ -5,9 +5,11 @@
  * their first hit, and the target is released. The tick then hands over to
  * Ov225_SlamLanding. */
 
-#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
 
-typedef struct { int m[9]; } Mtx33;
+
+#include "nitro/fx/fx.h"
 
 struct CollisionHit { int pad00; int pad04; int pad08; int nAlong; };
 
@@ -15,8 +17,6 @@ extern int RandNextScaled(int bound);
 
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
 extern struct CollisionHit *Collision_CastSphere(void *collision, void *origin, VecFx32 *dir, int radius);
 extern void ScaleVec3Fixed27(int scale, VecFx32 *in, VecFx32 *out);
 extern struct CollisionHit *Collision_CastRayEx(void *collision, void *origin, VecFx32 *dir, void *ignore);
@@ -29,7 +29,7 @@ extern void Ov225_SlamLanding(int *node);
 void Ov225_SlamAimTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 m;
+    MtxFx33 m;
     VecFx32 d;
     int ang;
     unsigned int idx;
@@ -43,13 +43,13 @@ void Ov225_SlamAimTick(int *node)
     if (state[4] != 0) {
         ang = RandNextScaled(0x1923) - 0xc91;
         coll = *(char **)(*state + 4);
-        VEC_Subtract((VecFx32 *)(state[4] + 0x74), (VecFx32 *)(*state + 0x74), &d);
+        VEC_Subtract((const VecFx32 *)(state[4] + 0x74), (const VecFx32 *)(*state + 0x74), &d);
         d.y = 0;
         VEC_Normalize(&d, &d);
         ScaleVec3Fx12(0x7800, &d, &d);
         idx = ANG2IDX(ang);
         MTX_RotY33_(&m, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
-        MTX_MultVec33(&d, &m, (VecFx32 *)(state + 5));
+        MTX_MultVec33((const VecFx32 *)&d, &m, (VecFx32 *)(state + 5));
         hit = Collision_CastSphere(*(void **)(coll + 0x7c), (void *)state[3], (VecFx32 *)(state + 5), *(int *)(*state + 0x80));
         if (hit != 0) {
             ScaleVec3Fixed27(hit->nAlong, (VecFx32 *)(state + 5), (VecFx32 *)(state + 5));

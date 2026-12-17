@@ -1,7 +1,11 @@
 /* Hit callback: once, launches away from the hit (or back along the velocity) at 0x600 plus 0x500
  * upward. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 
 
@@ -30,12 +34,12 @@ int Ov299_BounceOnHit(struct Task *task, void *target, void *aim) {
         return 0;
     }
 
-    ok = VEC_Normalize((VecFx32 *)((char *)aim + 4), &buf);
+    ok = VEC_NormalizeRet((const VecFx32 *)((char *)aim + 4), &buf);
     if (ok == 0) {
         if (target != 0) {
-            VEC_Subtract(state->pos, (VecFx32 *)((char *)target + 0x190), &buf);
+            VEC_Subtract((const VecFx32 *)state->pos, (const VecFx32 *)((char *)target + 0x190), &buf);
             buf.y = 0;
-            ok = VEC_Normalize(&buf, &buf);
+            ok = VEC_NormalizeRet(&buf, &buf);
         }
         if (ok == 0) {
             int negZ = -state->velocity.z;

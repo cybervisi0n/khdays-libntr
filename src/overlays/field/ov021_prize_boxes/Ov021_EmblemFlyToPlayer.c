@@ -9,6 +9,9 @@
  * (at most 0x800) and applied for the frame delta to the position (+0x2a8), which the sequence
  * node (+0xc0) follows.  0 while flying. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -35,7 +38,7 @@ typedef struct Ov021Emblem {
     short nSpiral;            /* 0x2be: 0 (sideways) .. 0x1000 (straight) */
 } Ov021Emblem;
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -63,8 +66,9 @@ int Ov021_EmblemFlyToPlayer(Ov021Emblem *pSelf)
         pSub = GetEntryField20ByIndex(pSelf->nPlayer)->pSub;
         target = pSub->target;
         target.y += pSub->nHeight;
-        VEC_Subtract(&target, &pSelf->position, &dir);
-        nDist = VEC_Normalize(&dir, &dir);
+        VEC_Subtract(&target, (const VecFx32 *)&pSelf->position, &dir);
+        nDist = VEC_Mag(&dir);
+        VEC_Normalize(&dir,&dir);
         pSelf->nSpiral += nDelta >> 4;
         if (pSelf->nSpiral > 0x1000) {
             pSelf->nSpiral = 0x1000;
@@ -72,17 +76,17 @@ int Ov021_EmblemFlyToPlayer(Ov021Emblem *pSelf)
         if (pSelf->nSpiral >= 0x1000 && nDist < 0x800) {
             return 1;
         }
-        side.x = FX_Mul(-dir.z, (0x1000 - pSelf->nSpiral) * pSelf->nDirection);
-        side.z = FX_Mul(dir.x, (0x1000 - pSelf->nSpiral) * pSelf->nDirection);
+        side.x = Local_FX_Mul(-dir.z, (0x1000 - pSelf->nSpiral) * pSelf->nDirection);
+        side.z = Local_FX_Mul(dir.x, (0x1000 - pSelf->nSpiral) * pSelf->nDirection);
         side.y = 0;
         VEC_MultAdd(pSelf->nSpiral, &dir, &side, &side);
         nSpeed = nDist * 2;
         if (nSpeed > 0x800) {
             nSpeed = 0x800;
         }
-        step.x = FX_Mul(side.x, nSpeed);
-        step.y = FX_Mul(side.y, nSpeed);
-        step.z = FX_Mul(side.z, nSpeed);
+        step.x = Local_FX_Mul(side.x, nSpeed);
+        step.y = Local_FX_Mul(side.y, nSpeed);
+        step.z = Local_FX_Mul(side.z, nSpeed);
         VEC_MultAdd(nDelta, &step, &pSelf->position, &pSelf->position);
         pSelf->seqPosition = pSelf->position;
     }

@@ -3,6 +3,9 @@
  * scaled by the distance gives an aim point, kept at least 1.0 above the +0x24 height; the
  * rotation is then rebuilt to face that point (0202ed60). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -23,11 +26,11 @@ void Ov253_AimFollow(int *node) {
     *(VecFx32 *)(state + 8) = *(VecFx32 *)(state[1] + 0x74);
     Vec3TransformViaTempMtx(&fwd, (void *)(state + 3), &data_02042258);
     ScaleVec3Fx12(state[2], &fwd, &aim);
-    VEC_Add(&aim, (VecFx32 *)(state + 8), &aim);
+    VEC_Add(&aim, (const VecFx32 *)(state + 8), &aim);
     if (aim.y < state[9] + 0x1000) {
         aim.y = state[9] + 0x1000;
     }
-    VEC_Subtract(&aim, (VecFx32 *)(state + 8), &dir);
+    VEC_Subtract(&aim, (const VecFx32 *)(state + 8), &dir);
     VEC_Normalize(&dir, &dir);
     Quat_FromTwoVectors((void *)(state + 3), &data_02042258, &dir);
 }

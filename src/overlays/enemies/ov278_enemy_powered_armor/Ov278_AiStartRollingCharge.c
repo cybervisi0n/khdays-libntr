@@ -1,6 +1,8 @@
 /* Unless busy, kick anim (0xe, phase 1), clear +0x28, seed the pose and clear +0x4c, then dispatch. */
+
+#include "nitro/mi/memory.h"
+
 extern int Ov107_PostTagUpdate(int, int, int);
-extern void MI_CpuFill8(void *dst, int val, int size);
 extern int SetIndexedSlot(int, int, void *);
 extern int data_02041dc8;
 extern int Ov278_RollingChargeTick(int);

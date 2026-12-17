@@ -4,12 +4,15 @@
  * starts (+0x7c) and the node moves on to 020d04bc. Without one, once the partner holds no queued move,
  * pose 0xb plays, the origin knock-back (mode 0xd, 8) runs and the node moves on the same way. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 
-extern fx16 FX_Atan2(int x, int y);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern void Ov260_PlaySound(int owner, int mode, int arg);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
@@ -22,7 +25,7 @@ void Ov260_DashEntryTick(int *node)
     VecFx32 d;
 
     if (state[2] != 0) {
-        VEC_Subtract((VecFx32 *)(state[2] + 0x190), (VecFx32 *)state[4], &d);
+        VEC_Subtract((const VecFx32 *)(state[2] + 0x190), (const VecFx32 *)state[4], &d);
         state[0x19] = state[0x1a] = FX_Atan2(d.x, d.z);
         Ov107_PostTagUpdate((Actor *)(*state), 0xa, 0);
         Ov107_StartAnim(*(int *)(*state + 0x428), 4, 0);

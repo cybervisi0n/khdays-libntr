@@ -1,6 +1,9 @@
 /* Whether the local player has line of sight to a position (no collision in the way of a sphere
  * cast from just above the player). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"

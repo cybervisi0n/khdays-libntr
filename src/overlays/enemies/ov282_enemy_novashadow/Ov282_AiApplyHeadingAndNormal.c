@@ -1,6 +1,9 @@
 /* Turns toward the heading at the turn rate, composes it with the surface-normal tilt and applies
  * it. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -29,8 +32,8 @@ void Ov282_AiApplyHeadingAndNormal(int *self) {
     Quat_FromTwoVectors(&tmp, data_02042264, *state + 0x124);
     Quat_Multiply(&tmp, &tmp, quat);
     Srt_SetRotationQuat((struct S *)(*state + 0xa0), (struct S *)&tmp);
-    if (VEC_Mag((VecFx32 *)(state + 5)) > 0x2000) {
-        VEC_Normalize((VecFx32 *)(state + 5), (VecFx32 *)(state + 5));
+    if (VEC_Mag((const VecFx32 *)(state + 5)) > 0x2000) {
+        VEC_Normalize((const VecFx32 *)(state + 5), (VecFx32 *)(state + 5));
         ScaleVec3Fx12(0x2000, (int *)(state + 5), (int *)(state + 5));
     }
     v = (VecFx32 *)(state + 5);

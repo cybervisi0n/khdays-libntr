@@ -3,6 +3,10 @@
  * step function that will run it (0 keeps the caller's default).
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -275,7 +279,6 @@ extern short data_0203d210[];               /* sin/cos table */
 extern int Session_GetLocalPlayerIndex(void);                                                 /* Session_GetLocalPlayerIndex */
 extern int Slot_EvalPackedParam(int nId, int nRule);                                   /* Slot_EvalPackedParam */
 extern struct PlayerSlot *GetPlayerSlotTableEntry(int nSlot);                             /* GetPlayerSlotTableEntry */
-extern int FX_Atan2Idx(int y, int x);
 
 
                         /* VEC_Normalize */
@@ -393,7 +396,7 @@ int Ov022_EnterActorState(struct Actor *pActor, int nState, u32 nPrevTimer)
         if (nParam > 0 && func_ov022_020ad1b4(pActor) != 0 && func_ov022_02095450(&pActor->run) == 0) {
             pTarget = func_ov022_020ad0c0(pActor);
             nScale = pActor->combo.nChaseReach;
-            VEC_Subtract(pTarget, &pActor->vecAim, &vecDelta);
+            VEC_Subtract(pTarget, (const VecFx32 *)&pActor->vecAim, &vecDelta);
             vecDelta.y = 0;
             if (VEC_Mag(&vecDelta) > nScale * 5 && VEC_Mag(&vecDelta) < (nParam * 3 + 5) << 12) {
                 nResult = 1;
@@ -430,7 +433,7 @@ int Ov022_EnterActorState(struct Actor *pActor, int nState, u32 nPrevTimer)
         Ov022_SetAnimSpeed(pActor, pActor->nRunScale);
         if (func_ov022_020ad1b4(pActor) != 0) {
             pTarget = func_ov022_020ad0c0(pActor);
-            VEC_Subtract(pTarget, &pActor->vecAim, &vecDir);
+            VEC_Subtract(pTarget, (const VecFx32 *)&pActor->vecAim, &vecDir);
             vecDir.y = 0;
             if (VEC_Mag(&vecDir) != 0) {
                 VEC_Normalize(&vecDir, &vecDir);

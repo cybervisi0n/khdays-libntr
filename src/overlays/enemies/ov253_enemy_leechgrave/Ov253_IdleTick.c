@@ -7,7 +7,12 @@
  * +0x38c item's +0xa8 flag clears and, once the +8 item's animation is free, sub-state 4 is
  * requested and the slot released. Codegen: `+ (v - v)` is the documented random copy artifact. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
 struct w40 { int b0 : 1, b1 : 1; };
@@ -18,7 +23,6 @@ extern int List_Next(int list);
 
 
 
-extern fx16 FX_Atan2(int y, int x);
 extern int RandNextScaled(int scale);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const VecFx32 data_02042258;
@@ -42,9 +46,9 @@ void Ov253_IdleTick(int *node) {
     hit = it == 0 ? 0 : *(int *)it;
     while (hit != 0) {
         if (((struct w40 *)(hit + 0x40))->b1 != 0 && (((struct hw60 *)(hit + 0x60))->lo & 1) != 0) {
-            VEC_Subtract((VecFx32 *)(hit + 0x74), (VecFx32 *)state[1], &v);
+            VEC_Subtract((const VecFx32 *)(hit + 0x74), (const VecFx32 *)state[1], &v);
             v.y = 0;
-            dist = VEC_Normalize(&v, &v);
+            dist = VEC_NormalizeRet(&v, &v);
             if (VEC_DotProduct(&fwd, &v) >= 0x400) {
                 dist -= *(int *)(hit + 0x80) + 0x2000;
                 if (dist < 0) {

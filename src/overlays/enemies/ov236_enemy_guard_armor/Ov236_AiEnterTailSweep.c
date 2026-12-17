@@ -1,5 +1,7 @@
 /* Reset +0x28, clear the +0x4c block, kick anim 0xc, arm the 020c5af8 timer, then dispatch. */
-extern void MI_CpuFill8(void *dst, int val, int size);
+
+#include "nitro/mi/memory.h"
+
 extern int Ov107_PostTagUpdate(int, int, int);
 extern int Ov107_BuildAndSendUpdate(int, int, int, int);
 extern int SetIndexedSlot(int, int, void *);

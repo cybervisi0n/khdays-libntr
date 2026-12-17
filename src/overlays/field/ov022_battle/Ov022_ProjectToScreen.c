@@ -1,6 +1,9 @@
 /* Projects a world position to screen coordinates (fx32, 8 pixels up); returns -1 when it is off
  * screen or behind the camera. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

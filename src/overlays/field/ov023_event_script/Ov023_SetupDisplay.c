@@ -8,6 +8,12 @@
  * bits 4 and 21 with mode 1 (bits 8..12); finally the sprite layer is reset (02010f08,
  * 02010e80 3 / 1, 0201133c, 02011174 0x8000 / 1). */
 
+#include "nitro/gx/gx.h"
+#include "nitro/gx/gx_vramcnt.h"
+#include "nnsys/gfd/VramManager/gfd_FramePlttVramMan.h"
+#include "nnsys/gfd/VramManager/gfd_FrameTexVramMan.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -22,12 +28,6 @@ static volatile u32 *const REG_DISPCNT_SUB = (volatile u32 *)0x04001000;
 
     /* GX_SetGraphicsMode */
 extern void Ov002_SetDisplaySwap(int nMode);
-
-extern void G3X_SetClearColor(u32 nColor, u32 nAlpha, u32 nDepth, u32 nPolygonId, int bFog);
-
-
-
-
 
 
 

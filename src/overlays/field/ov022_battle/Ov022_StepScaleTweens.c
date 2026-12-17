@@ -1,5 +1,10 @@
 /* Steps the row scale tweens and, when the header tween ends, records the time and moves to the
  * dwell timer. */
+#include "nitro/fx/fx.h"
+
+
+#include "nitro/os/common/tick.h"
+
 
 #include "nitro/types.h"
 

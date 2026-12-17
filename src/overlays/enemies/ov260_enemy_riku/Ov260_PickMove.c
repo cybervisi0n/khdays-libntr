@@ -6,8 +6,12 @@
  * (< 90) or 9; farther -> 6 (< 50), 8 (< 90) or 9. When a move was picked the idle time is rolled
  * between the +0x224 / +0x228 bounds and 1 is returned, otherwise 0. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 struct Ov260Parts { char pad[0x430]; int parts[2]; };
 struct flags16 { unsigned short lo : 8; unsigned short hi : 8; };
@@ -38,9 +42,9 @@ int Ov260_PickMove(int *node)
                 break;
             }
         }
-        VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x420) + 0x190), (VecFx32 *)state[4], &d);
+        VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x420) + 0x190), (const VecFx32 *)state[4], &d);
         d.y = 0;
-        gap = VEC_Normalize(&d, &d);
+        gap = VEC_NormalizeRet(&d, &d);
         gap -= *(int *)(*(int *)(*state + 0x420) + 0x80) + *(int *)(*state + 0x80);
         if (gap < 0) {
             gap = 0;

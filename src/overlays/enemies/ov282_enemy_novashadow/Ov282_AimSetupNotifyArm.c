@@ -8,8 +8,12 @@
  * off to the 020d1c04 state.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 struct h2 { unsigned short a, b; };
 struct hw60 { unsigned short lo : 8, hi : 8; };
@@ -32,9 +36,9 @@ void Ov282_AimSetupNotifyArm(int *self) {
     if (target == 0) {
         *(VecFx32 *)(state + 0x11) = data_02042258;
     } else {
-        VEC_Subtract((void *)(target + 0x190), (void *)state[1], v);
+        VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)state[1], (VecFx32 *)v);
         v[1] = 0;
-        if (VEC_Normalize(v, (void *)(state + 0x11)) == 0) {
+        if (VEC_NormalizeRet((const VecFx32 *)v, (VecFx32 *)(state + 0x11)) == 0) {
             *(VecFx32 *)(state + 0x11) = data_02042258;
         }
     }

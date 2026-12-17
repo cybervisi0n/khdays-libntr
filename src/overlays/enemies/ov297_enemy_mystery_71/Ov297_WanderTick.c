@@ -13,10 +13,15 @@
  * plays the held-item animations 0 (from 0x4c8) and 1 (from 0x908, resetting the clock and the
  * +0x93 marks); animation 1 plays while the +4 item's +0xad byte is clear. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 struct Bits17a { u8 bit0 : 1, bit1 : 1; };
 
@@ -25,7 +30,6 @@ struct Bits17a { u8 bit0 : 1, bit1 : 1; };
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern int Ov297_AcquireTargetGapAndAngle(int *node);
 extern void Ov297_UpdateHeadingVector(int *node);
-extern fx16 FX_Atan2(int x, int z);
 extern int Ov107_FindNearestObject(int actor, int mode);
 
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
@@ -50,8 +54,8 @@ void Ov297_WanderTick(int *node)
 
     state[0xf] += *(int *)(*node + 0x2c);
     state[0x15] -= *(int *)(*node + 0x2c);
-    VEC_Subtract((void *)(*(int *)(*state + 0x394) + 0x190), (void *)(*state + 0xb0), &d);
-    len = VEC_Normalize(&d, &d);
+    VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x394) + 0x190), (const VecFx32 *)(*state + 0xb0), &d);
+    len = VEC_NormalizeRet(&d, &d);
     actor = *state;
     if (len - (*(int *)(*(int *)(actor + 0x394) + 0x80) + *(int *)(actor + 0x80)) < 0x4b00) {
         state[0x17] += *(int *)(*node + 0x2c);
@@ -80,7 +84,7 @@ void Ov297_WanderTick(int *node)
                 state[0x16] = 0x1fe0;
             }
             if ((unsigned int)RandNextScaled(0x64) < 0xf) {
-                VEC_Subtract((void *)(*(int *)(*state + 0x394) + 0x74), (void *)(*state + 0x74), &dir);
+                VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x394) + 0x74), (const VecFx32 *)(*state + 0x74), &dir);
                 VEC_Normalize(&dir, &dir);
                 state[0xb] = state[0xc] = FX_Atan2(dir.x, dir.z);
                 *(u8 *)(*state + 0x1c7) = 5;
@@ -97,8 +101,8 @@ void Ov297_WanderTick(int *node)
         if (*(int *)(*state + 0x394) == 0) {
             *(u8 *)(*state + 0x1c7) = 2;
         }
-        VEC_Subtract((void *)(*(int *)(*state + 0x394) + 0x190), (void *)(*state + 0xb0), &d);
-        len = VEC_Normalize(&d, &d);
+        VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x394) + 0x190), (const VecFx32 *)(*state + 0xb0), &d);
+        len = VEC_NormalizeRet(&d, &d);
         actor = *state;
         gap = len - (*(int *)(*(int *)(actor + 0x394) + 0x80) + *(int *)(actor + 0x80));
         if (gap < 0) {
@@ -126,7 +130,7 @@ void Ov297_WanderTick(int *node)
             VEC_Subtract(&refl, &back, &refl);
             VEC_Normalize(&refl, &refl);
             state[0xd] = FX_Atan2(refl.x, refl.z);
-            len = VEC_Normalize((VecFx32 *)(state + 4), (VecFx32 *)(state + 4));
+            len = VEC_NormalizeRet((const VecFx32 *)(state + 4), (VecFx32 *)(state + 4));
             ScaleVec3Fx12(len, &refl, (VecFx32 *)(state + 4));
             state[0x1e]++;
             state[0x15] = 0xff0;

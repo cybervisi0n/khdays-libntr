@@ -4,6 +4,9 @@
  * and then anchor on the +0x3dc point with kind 0x15 (slot 4) or 5, looping for slot 6. The base
  * hook always runs. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "nitro/types.h"
 
 struct Pair { void *res; void *handle; };

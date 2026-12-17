@@ -6,7 +6,11 @@
  * spelling of the global: `*(unsigned int *)((char *)&data + 0xd4)` puts the base and the value
  * in mwcc's preferred order, `data[0x35]` puts them in the original's. */
 
-extern void MI_Copy36B(void *dst, void *src);
+#include "nitro/mi/memory.h"
+#include "nnsys/g3d/glbstate.h"
+#include "nnsys/g3d/sbc.h"
+
+
 
 extern void Gfx_ApplyBaseTransform(void);
 

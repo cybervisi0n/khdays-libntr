@@ -4,19 +4,21 @@
  * +0x21a stamina is positive, else 0x4b000 scaled by 1.5 per +0x18 phase; the +0x3e flag is
  * cleared and the tick hands off to the guard state. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
-extern void MTX_RotY33_(void *mtx, int sin, int cos);
-extern void MTX_MultVec33(int *out, void *mtx, int *in);
 extern void func_ov107_020c0b90(int actor, int a, VecFx32 v, int b);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const short data_0203d210[];
 extern const VecFx32 data_02041dc8;
 extern void Ov219_GuardTick(int *node);
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -24,13 +26,13 @@ static inline int FX_Mul(int a, int b)
 void Ov219_AttackTick(int *node)
 {
     int *state = (int *)node[1];
-    int mtx[9];
+    MtxFx33 mtx;
     int idx;
     int i;
 
     idx = (unsigned short)((0x28BE60DB9391LL * state[3] + 0x80000000000LL) >> 44);   /* FX_RAD_TO_IDX */
-    MTX_RotY33_(mtx, data_0203d210[(idx >> 4) << 1], data_0203d210[((idx >> 4) << 1) + 1]);
-    MTX_MultVec33((int *)(*(int *)(*state + 0x394) + 0x2c), mtx, state + 9);
+    MTX_RotY33_(&mtx, data_0203d210[(idx >> 4) << 1], data_0203d210[((idx >> 4) << 1) + 1]);
+    MTX_MultVec33((VecFx32 *)(*(int *)(*state + 0x394) + 0x2c), &mtx, (VecFx32 *)(state + 9));
     if (*(u8 *)(state[1] + 0xad) != 0) {
         return;
     }
@@ -43,7 +45,7 @@ void Ov219_AttackTick(int *node)
     } else {
         state[5] = 0x4b000;
         for (i = 0; i < state[6]; i++) {
-            state[5] = FX_Mul(state[5], 0x1800);
+            state[5] = Local_FX_Mul(state[5], 0x1800);
         }
     }
     *(u8 *)((char *)state + 0x3e) = 0;

@@ -11,6 +11,9 @@
  * back.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ShotDesc */
 
 #include "nitro/types.h"
@@ -47,8 +50,6 @@ struct ReactionCtx;
 
 extern void Ov022_ComputeShotStep(VecFx32 *pOut, struct ReactionCtx *pCtx,
                                 struct Shot *pShot, int nDelta);
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB,
-                    VecFx32 *pOut);
 extern void func_ov022_02091540(u16 *pFlags, int nDelta);
 extern void Ov022_ResolveShotHit(struct ReactionCtx *pCtx, struct Shot *pShot,
                                 VecFx32 *pAt, VecFx32 *pDelta);
@@ -80,7 +81,7 @@ int Ov022_StepShot_2(struct ReactionCtx *pCtx, struct Shot *pShot, int nDelta)
     func_ov022_02091540(&pShot->nSlotFlags, nDelta);
     Ov022_ResolveShotHit(pCtx, pShot, &vecAt, &vecDelta);
     if (pShot->nState != SHOT_LANDED
-        && VEC_Distance(&pShot->vecStart, &vecAt) > pDesc->nMaxDist) {
+        && VEC_Distance((const VecFx32 *)&pShot->vecStart, &vecAt) > pDesc->nMaxDist) {
         pShot->nState = SHOT_SPENT;
     }
     if ((pDesc->nFlags & SHOT_HELD) != 0) {

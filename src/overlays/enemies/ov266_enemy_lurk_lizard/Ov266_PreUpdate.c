@@ -2,6 +2,9 @@
  * the +0x658 one; the +0x514 offset is reset to (0, 0x1c00, 0), turned by the actor's +0xa0
  * basis and added to the +0xb0 position, then the ov107 actor base finishes the frame. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern void TaskList_FinishByTag(int taskList, int task);
@@ -23,6 +26,6 @@ void Ov266_PreUpdate(int self)
     *(int *)(self + 0x518) = 0x1c00;
     *(int *)(self + 0x51c) = 0;
     Vec3TransformViaTempMtx((VecFx32 *)(self + 0x114 + 0x400), (void *)(self + 0xa0), (VecFx32 *)(self + 0x114 + 0x400));
-    VEC_Add((VecFx32 *)(self + 0x114 + 0x400), (VecFx32 *)(self + 0xb0), (VecFx32 *)(self + 0x114 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x114 + 0x400), (const VecFx32 *)(self + 0xb0), (VecFx32 *)(self + 0x114 + 0x400));
     Ov107_AiState_PostTickBase(self);
 }

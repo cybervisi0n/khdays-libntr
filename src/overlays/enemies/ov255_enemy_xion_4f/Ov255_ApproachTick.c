@@ -4,7 +4,11 @@
  * next sub-state is 0xc when the +0x54 cooldown has run out and the gap between the two collision
  * radii exceeds 4.0, else 2. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 extern int Ov107_FindNearestObject(int obj, int kind);
 extern void Ov255_SteerToTarget(int *state, int point, VecFx32 *dir, int *speed);
@@ -28,7 +32,7 @@ void Ov255_ApproachTick(int *node)
         return;
     }
     Ov255_SteerToTarget(state, state[0x17], &dir, &speed);
-    ScaleVec3Fx12(speed, &dir, (VecFx32 *)(state + 4));
+    ScaleVec3Fx12((int)speed, &dir, (VecFx32 *)(state + 4));
     if (*(unsigned char *)state[3] != 0) {
         return;
     }
@@ -40,8 +44,8 @@ void Ov255_ApproachTick(int *node)
         owner = *state;
         target = state[0x17];
 
-        VEC_Subtract((void *)(target + 0x74), (void *)(owner + 0x74), &d);
-        gap = VEC_Normalize(&d, &d) - *(int *)(owner + 0x80) - *(int *)(target + 0x80);
+        VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)(owner + 0x74), &d);
+        gap = VEC_NormalizeRet(&d, &d) - *(int *)(owner + 0x80) - *(int *)(target + 0x80);
         if (state[0x15] <= 0 && gap > 0x4000) {
             *(unsigned char *)(*state + 0x1c7) = 0xc;
         } else {

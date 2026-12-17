@@ -1,6 +1,9 @@
 /* Replaces the object's entry table (0x14 bytes each) with a copy of the source table and its two
  * values. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "game/engine.h"
 
 typedef struct {
@@ -20,7 +23,6 @@ typedef struct {
 } Obj241;
 
 extern void *CallocInstance(int size);
-extern void MI_CpuCopy8(void *src, void *dst, int size);
 
 void Ov241_AllocCopyEntryTable(Obj241 *obj, int unused, Header241 *src)
 {

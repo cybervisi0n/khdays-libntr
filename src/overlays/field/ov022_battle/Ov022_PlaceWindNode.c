@@ -11,20 +11,16 @@
  * firing again for the rest of the walk.
  */
 
+#include "nnsys/g3d/binres/res_struct_accessor.h"
+#include "nnsys/g3d/util.h"
+
+
 /* The walker's two matrices: the clip matrix carries a translation, the
  * directional one is only ever a rotation. */
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct {
-    int m[9];
-    VecFx32 t;
-} MtxFx43;
-
-typedef struct {
-    int m[9];
-} MtxFx33;
+#include "stubs.h"
 
 struct WindEffect {
     u8 pad0000[0x138];
@@ -66,7 +62,7 @@ static inline int FindNodeByName(void *pResMdl, const char *pszName)
     void *pDict;
 
     pDict = GetNodeDict(pResMdl);
-    return pDict != 0 ? NNS_G3dGetResDictIdxByName(pDict, pszName) : -1;
+    return pDict != 0 ? NNS_G3dGetResDictIdxByName((const NNSG3dResDict *)pDict, (const NNSG3dResName *)pszName) : -1;
 }
 
 static inline void SetMtxMode(u32 nMode)
@@ -94,9 +90,9 @@ void Ov022_PlaceWindNode(struct RenderState *pState)
         return;
     }
     NNS_G3dGetCurrentMtx(&mClip, &mDirection);
-    mClip.t.x = pOwner->vecPos.x;
-    mClip.t.y = pOwner->vecPos.y;
-    mClip.t.z = pOwner->vecPos.z;
+    mClip.m[3][0] = pOwner->vecPos.x;
+    mClip.m[3][1] = pOwner->vecPos.y;
+    mClip.m[3][2] = pOwner->vecPos.z;
     SetMtxMode(2);
     /* The directional matrix is only a rotation, so the three words the 4x3
      * load reads past it are never used. */

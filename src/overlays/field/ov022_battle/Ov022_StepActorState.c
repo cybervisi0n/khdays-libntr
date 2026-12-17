@@ -18,6 +18,9 @@
  * counters are reset.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -80,8 +83,6 @@ extern int Ov022_ActorSetState(struct Actor *pActor, int nState);
 /* SceneNode_Enable */
 extern void SceneNode_Enable(u16 *pAnimFlags);
 extern int Session_GetLocalPlayerIndex(void);
-extern void VEC_Add(const VecFx32 *pA, const VecFx32 *pB,
-                    VecFx32 *pOut);
 
 int Ov022_StepActorState(struct Actor *pActor)
 {
@@ -93,7 +94,7 @@ int Ov022_StepActorState(struct Actor *pActor)
     Ov022_TakeDriftStep(pActor, &vecDrift);
     vecMove = vecDrift;
     vecMove.y = 0;
-    VEC_Add(&pActor->vecStep, &vecMove, &pActor->vecStep);
+    VEC_Add((const VecFx32 *)&pActor->vecStep, &vecMove, (VecFx32 *)&pActor->vecStep);
     pActor->bStateOver = pActor->pfnPostDraw(pActor);
     if (pActor->nHit == HIT_KIND_REACT) {
         if ((pActor->nInputMask & ACTION_BIT) != 0) {

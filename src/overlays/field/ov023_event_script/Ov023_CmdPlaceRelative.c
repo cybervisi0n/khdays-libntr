@@ -9,12 +9,13 @@
  * reference's heading (+0x80) unless locked (bit 5 of +0), is shown (0202beb8) and, when the
  * event has actors, its model is placed (Ov023_PlaceActorModel 020887dc).  Returns 1. */
 
+#include "nitro/fx/fx_mtx43.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct MtxFx43 {
-    int  a[12];               /* 0x00 */
-} MtxFx43;
 
 typedef struct Ov023Operand {
     s16  nType;               /* 0x00 */
@@ -64,9 +65,6 @@ extern void  Obj_StepMotionTransform(Ov023Camera *pCamera, VecFx32 *pPos, VecFx3
 extern void  Entity_SubmitRenderNode(u16 nEntity, u16 nModel, char *pszSpot, VecFx32 *pPos); /* Entity_SetPosition */
 extern void  Entity_SetVisible(int nEntity, int bVisible);                     /* Entity_SetVisible */
 extern void  Ov023_PlaceActorModel(Ov023Actor *pActor, char *pszAnchor, VecFx32 *pPos, int nModel, int nActor); /* Ov023_PlaceActorModel */
-extern void  MTX_Identity43_(MtxFx43 *pMtx);
-extern void  MTX_RotY43_(MtxFx43 *pMtx, int nSin, int nCos);
-extern void  MTX_MultVec43(const VecFx32 *pVec, const MtxFx43 *pMtx, VecFx32 *pOut);
 
 extern const short data_0203d210[];                                        /* FX_SinCosTable_ */
 

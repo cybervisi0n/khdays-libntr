@@ -14,21 +14,17 @@
  * degenerates into the Y-rotation steering tail (see codegen-cracks.md for the Q12-radians
  * conversion). */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
-
-typedef struct {
-    int m[9];
-} MtxFx33;
-
 extern int Ov249_MeasureTargetGap(int self);
 extern void SetIndexedSlot(int self, int action, void *cb);
 extern void Ov249_startAnim(int owner, int a);
 extern void Ov249_AiPickStanceReaction(void);
 extern void Ov249_AiStanceMoveFinish(void);
-extern void MTX_RotY33_(MtxFx33 *mtx, int sinVal, int cosVal);
-extern void MTX_MultVec33(const VecFx32 *v, const MtxFx33 *m, VecFx32 *dst);
 extern short data_0203d210[];
 
 void Ov249_AiStanceMoveTick(int self) {

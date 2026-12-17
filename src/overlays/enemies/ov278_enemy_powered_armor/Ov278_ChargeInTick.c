@@ -5,14 +5,19 @@
  * data_ov278_020d639c entry 6 goes through the +0x24 hook, the actor's +0x54 becomes 3.0, the
  * +0x14 word clears and the node moves to 020d29b8. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 extern int Ov107_FindNearestObject(int actor, int *distOut);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern unsigned short data_ov278_020d639c[];
 extern void Ov278_PublishPounceLanding(void);
@@ -36,12 +41,12 @@ void Ov278_ChargeInTick(int *node) {
     actor = *state;
     dist = FX_Sqrt(dist) - (*(int *)(target + 0x80) + *(int *)(actor + 0x80));
     state[0xf] -= *(int *)(*node + 0x2c);
-    VEC_Subtract((VecFx32 *)(state[1] + 0x74), (VecFx32 *)(*state + 0x74), &d);
+    VEC_Subtract((const VecFx32 *)(state[1] + 0x74), (const VecFx32 *)(*state + 0x74), &d);
     d.y = 0;
     {
         int actor = state[0];
         int target = state[1];
-        dist = VEC_Normalize(&d, &d) - (*(int *)(target + 0x80) + *(int *)(actor + 0x80));
+        dist = VEC_NormalizeRet(&d, &d) - (*(int *)(target + 0x80) + *(int *)(actor + 0x80));
     }
     state[0xc] = FX_Atan2(d.x, d.z);
     ScaleVec3Fx12(dist >= 0x800 ? 0x800 : dist, &d, (VecFx32 *)(state + 2));

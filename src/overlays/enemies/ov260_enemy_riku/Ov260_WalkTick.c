@@ -6,18 +6,21 @@
  * Otherwise the +0x70 timer runs with step cues at 0 and 0x4c8 (020cd04c 0 / 1), and once the partner
  * holds no queued move pose 2 plays, the part takes motion 1 and the timer and cues restart. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
-typedef struct { int m[9]; } Mtx33;
 struct Flag17a { u8 b0 : 1; u8 b1 : 1; };
 
-extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
 
 
-extern fx16 FX_Atan2(int x, int y);
 
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern void Ov260_MapHeldItemKindToAnim(int actor, int flag);
@@ -31,7 +34,7 @@ extern const short data_0203d210[];
 void Ov260_WalkTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 rot;
+    MtxFx33 rot;
     VecFx32 d;
     int speed;
     int t = 0x7fffffff;
@@ -41,17 +44,17 @@ void Ov260_WalkTick(int *node)
 
         MTX_RotY33_(&rot, data_0203d210[idx], data_0203d210[idx + 1]);
     }
-    MTX_MultVec33((VecFx32 *)(*(int *)(*state + 0x428) + 0x2c), &rot, (VecFx32 *)(state + 8));
+    MTX_MultVec33((const VecFx32 *)((VecFx32 *)(*(int *)(*state + 0x428) + 0x2c)), &rot, (VecFx32 *)(state + 8));
     if (state[0x14] != 0) {
         {
-            int len = VEC_Normalize((VecFx32 *)(*(int *)(*state + 0x428) + 0x2c), &d);
+            int len = VEC_NormalizeRet((const VecFx32 *)(*(int *)(*state + 0x428) + 0x2c), &d);
 
             speed = FX_MUL(len, *(int *)(*state + 0x470) != 0 ? 0x1800 : 0x1000);
         }
-        VEC_Subtract((VecFx32 *)state[0x14], (VecFx32 *)state[4], &d);
+        VEC_Subtract((const VecFx32 *)state[0x14], (const VecFx32 *)state[4], &d);
         state[0x1a] = FX_Atan2(d.x, d.z);
         d.y = 0;
-        t = FX_Div(VEC_Normalize(&d, &d), 0x3000);
+        t = FX_Div(VEC_NormalizeRet(&d, &d), 0x3000);
         if (t > 0x1000) {
             t = 0x1000;
         } else if (t < 0) {

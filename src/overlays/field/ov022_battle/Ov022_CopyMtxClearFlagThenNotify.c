@@ -1,11 +1,13 @@
 /* When the object belongs to the local player's side and is active, copies the inverse camera
  * matrix into it, clears its aim flag and posts its update. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "game/engine.h"
 
 extern int Ov022_GetEntryField66(int state);
 extern int *G3d_GetInverseCameraMtx(void);
-extern void MI_Copy36B(int *dst, int *src);
 extern void func_ov022_0208ffe8(int a);
 
 struct Sel0208b2a8 { unsigned char sel : 3; };

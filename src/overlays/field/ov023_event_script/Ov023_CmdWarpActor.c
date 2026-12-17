@@ -9,6 +9,11 @@
  * (02088e78) when there is one, else onto the entity (+0x80, flag bit 5 of +4) unless its
  * bit 5 at +0 is set.  The entity is then shown (0202beb8 1).  Returns 1. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+#include "twl/code16.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

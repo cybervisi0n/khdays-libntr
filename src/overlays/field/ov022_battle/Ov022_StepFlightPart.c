@@ -15,6 +15,9 @@
  * past the mark.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -77,10 +80,6 @@ struct ReactionCtx {
 
 extern int Ov022_ValidateTargetRef(struct Actor *pActor);
 extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB,
-                         VecFx32 *pOut);
-extern void VEC_Add(VecFx32 *pA, VecFx32 *pB,
-                    VecFx32 *pOut);
 
 extern void ScaleVec3Fx12(int nScale, VecFx32 *pIn, VecFx32 *pOut);
 
@@ -114,7 +113,7 @@ int Ov022_StepFlightPart(struct ReactionCtx *pCtx, struct SlotPart *pPart,
         if (Ov022_ValidateTargetRef(pActor) != 0
             && pPart->nTimer >= pOwner->nMark
             && pOwner->nTag > 0) {
-            VEC_Subtract(func_ov022_020ad0c0(pActor), &vecAt, &vecDir);
+            VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(pActor)), &vecAt, &vecDir);
             VEC_Normalize(&vecDir, &vecDir);
             if (GetFrameRateMode() == 1) {
                 nScale = pOwner->nRate * 3 / 2;
@@ -134,7 +133,7 @@ int Ov022_StepFlightPart(struct ReactionCtx *pCtx, struct SlotPart *pPart,
         pPart->anim.vecAt = vecAt;
         Ov022_MovePartTo(pCtx, pPart, &vecAt, &pPart->vecVel);
         if (pPart->nState == 2) {
-            nDist = VEC_Distance(&pPart->vecPos, &vecAt);
+            nDist = VEC_Distance((const VecFx32 *)&pPart->vecPos, &vecAt);
             if (nDist > pOwner->nReach
                 || pPart->nTimer >= pOwner->nWindow
                 || (pPart->nTimer >= pOwner->nMark && pOwner->nTag == 0)) {

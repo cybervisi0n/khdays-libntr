@@ -4,6 +4,9 @@
  * next sub-state is 0xc when the +0x4c cooldown has run out and the gap between the two collision
  * radii exceeds 4.0, else 2. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern int Ov107_FindNearestObject(int obj, int kind);
@@ -40,8 +43,9 @@ void Ov235_ApproachTick(int *node)
         owner = *state;
         target = state[0x17];
 
-        VEC_Subtract((void *)(target + 0x74), (void *)(owner + 0x74), &d);
-        gap = VEC_Normalize(&d, &d) - *(int *)(owner + 0x80) - *(int *)(target + 0x80);
+        VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)(owner + 0x74), &d);
+        gap = VEC_Mag(&d) - *(int *)(owner + 0x80) - *(int *)(target + 0x80);
+        VEC_Normalize(&d,&d);
         if (state[0x13] <= 0 && gap > 0x4000) {
             *(unsigned char *)(*state + 0x1c7) = 0xc;
         } else {

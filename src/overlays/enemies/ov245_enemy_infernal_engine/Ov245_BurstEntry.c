@@ -4,6 +4,8 @@
  * offset by half the actor's +0x70 scale along the direction 2*pi*i/3 (sine table); the node
  * moves to 020d1d98. */
 
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -17,7 +19,7 @@ extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov245_AiStep_QueueAction0OnAnimEnd(void);
 extern const short data_0203d210[];
 
-static inline int FX_Mul(int v1, int v2)
+static inline int Local_FX_Mul(int v1, int v2)
 {
     return (int)(((long long)v1 * v2 + 0x800LL) >> 12);
 }
@@ -40,9 +42,9 @@ void Ov245_BurstEntry(int *node) {
         if ((((struct hw60 *)(owner->parts[i] + 0x60))->lo & 1) == 0) {
             pos = *(VecFx32 *)state[2];
             idx = (unsigned short)((0x28BE60DB9391LL * (angle / 3) + 0x80000000000LL) >> 44);
-            ofs.x = FX_Mul(data_0203d210[(idx >> 4) << 1], *(int *)(*state + 0x70) / 2);
+            ofs.x = Local_FX_Mul(data_0203d210[(idx >> 4) << 1], *(int *)(*state + 0x70) / 2);
             pos.x += ofs.x;
-            ofs.z = FX_Mul(data_0203d210[((idx >> 4) << 1) + 1], *(int *)(*state + 0x70) / 2);
+            ofs.z = Local_FX_Mul(data_0203d210[((idx >> 4) << 1) + 1], *(int *)(*state + 0x70) / 2);
             pos.z += ofs.z;
             Ov245_InvokeHookAndRearm_3(owner->parts[i], &pos, 0);
         }

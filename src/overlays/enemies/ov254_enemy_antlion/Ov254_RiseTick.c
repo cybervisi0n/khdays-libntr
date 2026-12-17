@@ -4,6 +4,8 @@
  * of the ten +0x4ac items' +0x22c lists loses bit 1, the +0x45c partner is resumed (020d2050) and
  * the next move is 4. */
 
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -19,7 +21,7 @@ extern void Ov254_ForwardToAiIfReady(int partner);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const VecFx32 data_02041dc8;
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -32,7 +34,7 @@ void Ov254_RiseTick(int *node)
     state[4] = 0;
     state[0x11] += *(int *)(node[0] + 0x2c);
     if (state[0x11] >= 0x1dc0) {
-        state[4] = FX_Mul(Ov254_PanelYForPhase(state, 4) - *(int *)(state[2] + 4), 0x80);
+        state[4] = Local_FX_Mul(Ov254_PanelYForPhase(state, 4) - *(int *)(state[2] + 4), 0x80);
     }
     if ((*((u8 *)state + 0x70) & 1) == 0 && state[0x11] >= 0x2068) {
         *((u8 *)state + 0x70) |= 1;

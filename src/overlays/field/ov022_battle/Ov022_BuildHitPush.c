@@ -8,13 +8,13 @@
  * caller's buffer already held.
  */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-struct MtxFx33 {
-    int m[9];
-};
-
 struct SweepHit {
     u8 pad00[0x14];
     VecFx32 vecPush;          /* 0x14 */
@@ -27,12 +27,6 @@ extern short data_0203d210[];
 
 
 extern void ScaleVec3Fx12(int nScale, VecFx32 *pIn, VecFx32 *pOut);
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB,
-                         VecFx32 *pOut);
-extern short FX_Atan2Idx(int x, int y);
-extern void MTX_RotY33_(struct MtxFx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(VecFx32 *pIn, struct MtxFx33 *pMtx,
-                          VecFx32 *pOut);
 
 #define HIT_ALONG_FACING 0
 #define HIT_AWAY_FROM_STRIKER 1
@@ -44,7 +38,7 @@ void Ov022_BuildHitPush(VecFx32 *pOut, struct SweepHit *pHit,
     VecFx32 vecAim;
     VecFx32 vecPush;
     VecFx32 vecOut;
-    struct MtxFx33 mtx;
+    MtxFx33 mtx;
     short nAngle;
     int nIndex;
 
@@ -70,7 +64,7 @@ void Ov022_BuildHitPush(VecFx32 *pOut, struct SweepHit *pHit,
         nIndex = nAngle >> 4;
         MTX_RotY33_(&mtx, data_0203d210[nIndex * 2],
                     data_0203d210[nIndex * 2 + 1]);
-        MTX_MultVec33(&vecPush, &mtx, &vecPush);
+        MTX_MultVec33((const VecFx32 *)&vecPush, &mtx, (VecFx32 *)&vecPush);
         vecOut.x = vecPush.x;
         vecOut.z = vecPush.z;
         break;

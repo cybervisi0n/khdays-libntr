@@ -3,13 +3,17 @@
  * minus both +0x80 radii, at least 0); with `face` the +0x58 heading turns toward the target, and
  * `delta` (when given) receives the ground-plane offset to it. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 extern int Ov107_FindNearestObject(int actor, int *distOut);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 int Ov252_CheckTarget(int *node, VecFx32 *delta, int face)
 {
@@ -22,9 +26,9 @@ int Ov252_CheckTarget(int *node, VecFx32 *delta, int face)
         *(u8 *)(*state + 0x1c7) = 2;
         return 0;
     }
-    VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x4e4) + 0x190), (VecFx32 *)(*state + 0xb0), &d);
+    VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x4e4) + 0x190), (const VecFx32 *)(*state + 0xb0), &d);
     d.y = 0;
-    gap = VEC_Normalize(&d, &d);
+    gap = VEC_NormalizeRet(&d, &d);
     gap -= (*(int *)(*(int *)(*state + 0x4e4) + 0x80) + *(int *)(*state + 0x80));
     if (gap < 0) {
         gap = 0;

@@ -9,6 +9,9 @@
  * marked 0x3f, with the slot's state cleared. The archive goes back.
  */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "nitro/types.h"
 
 #define KIND_INFO 0

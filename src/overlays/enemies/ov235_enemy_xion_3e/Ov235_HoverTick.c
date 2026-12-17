@@ -7,15 +7,16 @@
  * plays motion 0x15, the owner's +0x64 velocity becomes 1.5 up and the tick hands over to
  * Ov235_TurnTick_2. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 typedef struct { int w[4]; } Quat;
-typedef struct { int m[9]; } Mtx33;
-
 extern int Ov107_FindNearestObject(int obj, int kind);
-extern void Mtx33_LookAt(Mtx33 *out, const VecFx32 *at, const VecFx32 *from, const VecFx32 *up);
-extern void Quat_FromMtx33(Quat *out, const Mtx33 *m);
+extern void Mtx33_LookAt(MtxFx33 *out, const VecFx32 *at, const VecFx32 *from, const VecFx32 *up);
+extern void Quat_FromMtx33(Quat *out, const MtxFx33 *m);
 
 
 extern void SetIndexedSlot(int *node, int slot, void *cb);
@@ -24,17 +25,10 @@ extern void Ov235_TurnTick_2(int *node);
 extern const VecFx32 data_02042264;
 extern const VecFx32 data_02041dc8;
 
-static inline void VEC_Set(VecFx32 *v, int x, int y, int z)
-{
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
-
 void Ov235_HoverTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 m;
+    MtxFx33 m;
     int owner;
     int target;
 
@@ -59,8 +53,8 @@ void Ov235_HoverTick(int *node)
         owner = *state;
         Mtx33_LookAt(&m, (VecFx32 *)(target + 0x74), (VecFx32 *)(owner + 0x74), &data_02042264);
         Quat_FromMtx33((Quat *)(state + 0xb), &m);
-        VEC_Subtract((void *)(target + 0x74), (void *)(owner + 0x74), (VecFx32 *)(state + 0x1a));
-        VEC_Normalize((VecFx32 *)(state + 0x1a), (VecFx32 *)(state + 0x1a));
+        VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)(owner + 0x74), (VecFx32 *)(state + 0x1a));
+        VEC_Normalize((const VecFx32 *)(state + 0x1a), (VecFx32 *)(state + 0x1a));
     } else {
         *(VecFx32 *)(state + 0x1a) = data_02041dc8;
     }

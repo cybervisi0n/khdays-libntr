@@ -9,6 +9,7 @@
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 extern VecFx32 Ov252_TurnVecY(int angle, VecFx32 *vec);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
@@ -58,7 +59,7 @@ void Ov252_ShedDriftTick(int *node)
         return;
     }
     VecSet(&d, -((VecFx32 *)state[2])->x, 0, -((VecFx32 *)state[2])->z);
-    dist = VEC_Normalize(&d, &d);
+    dist = VEC_NormalizeRet(&d, &d);
     if (state[0x18] >= 0xc || dist > 0x19000 || state[0x28] != 0) {
 finish:
         Ov107_PostTagUpdate((Actor *)(*state), 0x15, 0);

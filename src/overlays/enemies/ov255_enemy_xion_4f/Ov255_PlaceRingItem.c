@@ -3,6 +3,9 @@
  * axis, its +0x3a8 orientation faces along the cross of the forward and outward axes, the angle is
  * kept at +0x3b8 and bit 0 of the +0x60 high byte is raised. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -37,9 +40,9 @@ void Ov255_PlaceRingItem(char *item, VecFx32 *at, void *q, int angle)
     VEC_Normalize(&side, &side);
     VEC_CrossProduct(&fwd, &side, &up);
     Quat_FromTwoVectors((Quat *)(item + 0x3a8), &data_02042258, &up);
-    VEC_Add(at, &fwd, item + 0x390);
+    VEC_Add(at, &fwd, (VecFx32 *)(item + 0x390));
     ScaleVec3Fx12(0x800, &side, &side);
-    VEC_Add(item + 0x390, &side, item + 0x390);
+    VEC_Add((const VecFx32 *)(item + 0x390), &side, (VecFx32 *)(item + 0x390));
     *(int *)(item + 0x3b8) = angle;
     hw = *(u16 *)(item + 0x60);
     *(u16 *)(item + 0x60) = (hw & ~0xff00) |

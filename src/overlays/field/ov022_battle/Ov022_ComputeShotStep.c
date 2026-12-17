@@ -17,6 +17,9 @@
  * point shift stays at the two use sites.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ShotDesc */
 
 #include "nitro/types.h"
@@ -56,16 +59,12 @@ struct ReactionCtx {
 extern int Ov022_ValidateTargetRef(void *pActor);
 /* the actor's current target position */
 extern VecFx32 *func_ov022_020ad0c0(void *pActor);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b,
-                         VecFx32 *pOut);
 
 /* VEC_Normalize */
 
 /* ScaleVec3Fx12 */
 extern void ScaleVec3Fx12(int nScale, const VecFx32 *pVec,
                           VecFx32 *pOut);
-extern void VEC_MultAdd(int nScale, const VecFx32 *pVec,
-                        const VecFx32 *pAdd, VecFx32 *pOut);
 
 #define FX32_ONE 0x1000
 #define DOT_LIMIT -0xa00
@@ -94,13 +93,13 @@ void Ov022_ComputeShotStep(VecFx32 *pOut, struct ReactionCtx *pCtx,
         && (pDesc->nFlags & DESC_NO_HOME) == 0) {
         pTarget = func_ov022_020ad0c0(pShooter);
         VEC_Subtract(pTarget, &vecPos, &vecToTarget);
-        if (VEC_DotProduct(&vecToTarget, &pShot->vecDir) >= DOT_LIMIT) {
+        if (VEC_DotProduct(&vecToTarget, (const VecFx32 *)&pShot->vecDir) >= DOT_LIMIT) {
             VEC_Normalize(&vecToTarget, &vecToTarget);
-            VEC_Normalize(&pShot->vecDir, &pShot->vecDir);
+            VEC_Normalize((const VecFx32 *)&pShot->vecDir, (VecFx32 *)&pShot->vecDir);
             ScaleVec3Fx12(pDesc->nBlend, &vecToTarget, &vecToTarget);
             VEC_MultAdd(FX32_ONE - pDesc->nBlend, &pShot->vecDir, &vecToTarget,
                         &pShot->vecDir);
-            VEC_Normalize(&pShot->vecDir, &pShot->vecDir);
+            VEC_Normalize((const VecFx32 *)&pShot->vecDir, (VecFx32 *)&pShot->vecDir);
             if (GetFrameRateMode() == FRAME_RATE_20FPS) {
                 nScale = pDesc->nSpeed * 3 / 2;
             } else {

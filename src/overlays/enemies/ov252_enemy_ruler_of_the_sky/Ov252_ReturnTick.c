@@ -2,13 +2,16 @@
  * toward the origin from its +8 point; once the partner holds no queued move, with a +0xa0 reward
  * pending the next move is 8, else pose 1 and part motion 0 start and the node moves on to 020cf324. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 extern int Ov252_CheckTarget(int *node, VecFx32 *delta, int face);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov252_HoverTick(void);
 extern const VecFx32 data_02041dc8;
@@ -19,7 +22,7 @@ void Ov252_ReturnTick(int *node)
     VecFx32 d;
 
     Ov252_CheckTarget(node, 0, 1);
-    VEC_Subtract(&data_02041dc8, (VecFx32 *)state[2], &d);
+    VEC_Subtract(&data_02041dc8, (const VecFx32 *)state[2], &d);
     d.y = 0;
     VEC_Normalize(&d, &d);
     state[0x16] = FX_Atan2(d.x, d.z);

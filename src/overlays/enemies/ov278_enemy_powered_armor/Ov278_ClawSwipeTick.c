@@ -6,6 +6,9 @@
  * data_ov278_020d63d4 carries its +0x74 point raised by 0.5 and its +0x1b4 byte to the +0x394
  * object's +0x24 hook, and reaction 0x166 mode 0xd fires at that raised point. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -59,7 +62,7 @@ void Ov278_ClawSwipeTick(int *node)
         for (i = 0; i < n; i++) {
             Cmd14 msg;
 
-            VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*(int *)((int *)*state)[0xec + k] + 4), &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*(int *)((int *)*state)[0xec + k] + 4), &push);
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x1000, &push, &push);
             push.y = 0x100;

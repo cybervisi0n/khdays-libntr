@@ -7,6 +7,9 @@
  * back as fx32, and the projector's own answer (or -1) is the result.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ScreenPos: an fx32 screen position */
 
 #include "nitro/fx/fx.h"

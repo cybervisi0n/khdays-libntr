@@ -5,10 +5,14 @@
  * play, the actor is knocked back at the track (mode 6), +0x69 is set and the node moves on to
  * 020cec64. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 typedef struct { VecFx32 v[5]; } Spots5;
 typedef struct { VecFx32 v[4]; } Corners4;
@@ -53,8 +57,8 @@ void Ov256_TickWarp(int *node)
                 VecFx32 d;
 
                 for (i = 0; i < 4; i++) {
-                    VEC_Subtract(&corners.v[i], (VecFx32 *)state[3], &d);
-                    dist = VEC_Normalize(&d, &d);
+                    VEC_Subtract((const VecFx32 *)&corners.v[i], (const VecFx32 *)state[3], &d);
+                    dist = VEC_NormalizeRet(&d, &d);
                     if (i != 0) {
                         if (bestDist > dist) {
                             best = i;

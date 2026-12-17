@@ -6,8 +6,14 @@
  * towards 0x500 and the velocity drops 0x300 in y. Beyond a 4.0 gap the node moves to
  * 020d24dc; inside 2.0 the velocity is -0x100 along the offset instead. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 extern int Ov107_FindNearestObject(int actor, int *distOut);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
@@ -15,7 +21,6 @@ extern void SetIndexedSlot(int *node, int slot, void *cb);
 
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern const VecFx32 data_02042264;
 extern void Ov278_ApproachTick(void);
@@ -49,11 +54,11 @@ void Ov278_StrafeTick(int *node) {
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), 0);
         return;
     }
-    VEC_Subtract((VecFx32 *)(state[1] + 0x74), (VecFx32 *)(*state + 0x74), &d);
+    VEC_Subtract((const VecFx32 *)(state[1] + 0x74), (const VecFx32 *)(*state + 0x74), &d);
     {
         int actor = state[0];
         int target = state[1];
-        dist = VEC_Normalize(&d, &d) - (*(int *)(target + 0x80) + *(int *)(actor + 0x80));
+        dist = VEC_NormalizeRet(&d, &d) - (*(int *)(target + 0x80) + *(int *)(actor + 0x80));
     }
     VEC_CrossProduct(&data_02042264, &d, &side);
     state[0xc] = FX_Atan2(d.x, d.z);

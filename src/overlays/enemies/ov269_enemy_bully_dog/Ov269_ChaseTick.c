@@ -7,14 +7,18 @@
  * moves to the turn-and-step handler (020cd578); with it expired the same happens when the
  * target is under 6.0 or beyond the actor's +0x2d8 range. The +0x14 turn step is 30 x dt / 20. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 extern int Ov107_FindNearestObject(int actor, int mode);
 extern void SetIndexedSlot(int node, int slot, void *cb);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void Ov269_TurnStepTick(void);
@@ -38,9 +42,9 @@ void Ov269_ChaseTick(int node)
         SetIndexedSlot(node, *(signed char *)(node + 0x20), 0);
         return;
     }
-    VEC_Subtract((VecFx32 *)(state[2] + 0x190), (VecFx32 *)(*state + 0xb0), &d);
+    VEC_Subtract((const VecFx32 *)(state[2] + 0x190), (const VecFx32 *)(*state + 0xb0), &d);
     d.y = 0;
-    dist = VEC_Normalize(&d, &d);
+    dist = VEC_NormalizeRet(&d, &d);
     state[4] = FX_Atan2(d.x, d.z);
     idx = (unsigned short)((0x28BE60DB9391LL * state[3] + 0x80000000000LL) >> 44);   /* FX_RAD_TO_IDX */
     dist = dist - *(int *)(state[2] + 0x80) - *(int *)(*state + 0x80);

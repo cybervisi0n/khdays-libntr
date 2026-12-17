@@ -11,15 +11,11 @@
  * While the flag at ctx[1]+0xad is still set the tick ends there and repeats. Once it clears, the
  * hand-off fires modes 0xe/0xb, clears the byte at +0x62 and re-enters at Ov248_SlamSweepTick. */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
-
-typedef struct {
-    int m[9];
-} MtxFx33;
-
-extern void MTX_RotY33_(MtxFx33 *mtx, int sinVal, int cosVal);
-extern void MTX_MultVec33(const VecFx32 *v, const MtxFx33 *m, VecFx32 *dst);
 extern void Ov248_startAnim(int owner, int a);
 extern void SetIndexedSlot(int self, int action, void *cb);
 extern void Ov248_SlamSweepTick(void);

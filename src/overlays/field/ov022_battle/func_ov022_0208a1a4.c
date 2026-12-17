@@ -1,7 +1,9 @@
 /* Clears the sync block's member records and marks the four members unset. */
 
+#include "nitro/mi/memory.h"
+
+
 extern int data_ov022_020b2ea4;
-extern void MI_CpuFill8(void *dest, int value, int size);
 
 void func_ov022_0208a1a4(void) {
     int obj = *(int *)&data_ov022_020b2ea4;

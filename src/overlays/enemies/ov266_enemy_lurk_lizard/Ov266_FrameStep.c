@@ -6,6 +6,9 @@
  * (data_02041dc8); if the 020cf3fc check passes the +0x44 timer resets, otherwise it counts
  * the rate up to 0xf000, and the rate is recorded at +0x580. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -39,8 +42,8 @@ void Ov266_FrameStep(int *node)
         up = data_02041dc8;
         next = data_02041dc8;
         Vec3TransformViaTempMtx(&next, (void *)(state + 0x28), &next);
-        VEC_Add(&next, (VecFx32 *)(*state + 0x74), &next);
-        VEC_Add(&next, (VecFx32 *)(state + 4), &next);
+        VEC_Add(&next, (const VecFx32 *)(*state + 0x74), &next);
+        VEC_Add(&next, (const VecFx32 *)(state + 4), &next);
         down.y = -(*(int *)(*state + 0x80) + 0x2000);
         down.x = 0;
         down.z = 0;

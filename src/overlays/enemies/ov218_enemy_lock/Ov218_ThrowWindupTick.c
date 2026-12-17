@@ -2,15 +2,15 @@
  * the +0xc heading; once the partner holds no queued move, in move 5 with an unguarded +0x394 partner
  * the node moves on to 020cd3a8, otherwise the next move is 4 and the node ends. */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-typedef struct { int m[9]; } Mtx33;
 typedef struct { u16 lo : 8; u16 hi : 8; } flags16;
 struct Ov218Actor { char pad[0x394]; int partners[2]; };
 
-extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov218_AiEnterAnim3IfTarget(void);
 extern const short data_0203d210[];
@@ -20,7 +20,7 @@ extern const short data_0203d210[];
 void Ov218_ThrowWindupTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 rot;
+    MtxFx33 rot;
     int i;
 
     {

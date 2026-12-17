@@ -1,6 +1,9 @@
 /* Attack hit step: unless the actor is paused, collects the objects in its sphere (or touching its
  * disc) and hits each one once, pushing it away and playing the hit effect. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #pragma opt_dead_assignments off
 
 #include "nitro/types.h"
@@ -85,26 +88,28 @@ void Ov215_ProcessHitTargets(struct Ov264Node *node, unsigned int kind, struct O
             bit = (u8)(1 << hits[i]->nKind);
             seen |= bit;
             if ((node->bHandled71 & bit) == 0) {
-                VEC_Subtract(&hits[i]->vOrigin74, &node->pOwner->vOrigin74, &push);
-                VEC_Normalize(&push, &step);
+                VEC_Subtract((const VecFx32 *)&hits[i]->vOrigin74, (const VecFx32 *)&node->pOwner->vOrigin74, (VecFx32 *)&push);
+                VEC_Normalize((const VecFx32 *)&push, (VecFx32 *)&step);
                 push.y = 0;
-                if (VEC_Normalize(&push, &push) == 0) {
+                if (VEC_Mag((const VecFx32 *)&push) == 0) {
                     push = data_02042258;
+                } else {
+                    VEC_Normalize((const VecFx32 *)&push, (VecFx32 *)&push);
                 }
                 ScaleVec3Fx12(0x800, &push, &push);
                 if (Ov107_InvokeHitCallback(hits[i], node->pOwner, node->pOwner, kind, &push, 0) != 0) {
                     if (params != 0) {
-                        VEC_Add(&hits[i]->vOrigin74, &push, &step);
+                        VEC_Add((const VecFx32 *)&hits[i]->vOrigin74, (const VecFx32 *)&push, (VecFx32 *)&step);
                         func_ov107_020c0b90(node->pOwner, 1, step, 0);
                     } else {
                         ScaleVec3Fx12(origin.w, &step, &step);
-                        VEC_Add(&step, &push, &step);
-                        VEC_Add(&step, &origin, &step);
+                        VEC_Add((const VecFx32 *)&step, (const VecFx32 *)&push, (VecFx32 *)&step);
+                        VEC_Add((const VecFx32 *)&step, (const VecFx32 *)&origin, (VecFx32 *)&step);
                         func_ov107_020c0b90(node->pOwner, 1, step, 0);
                     }
                     node->bHandled71 |= bit;
                     ScaleVec3Fx12(-0x1000, &push, &node->vStep14);
-                    VEC_Normalize(&node->vStep14, &node->vStep14);
+                    VEC_Normalize((const VecFx32 *)&node->vStep14, &node->vStep14);
                     pushed = 1;
                 }
             }

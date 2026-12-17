@@ -91,7 +91,7 @@ void Ov255_BiteTick2(int *node)
     if (n < speed) {
         speed = n;
     }
-    ScaleVec3Fx12(speed, &dir, (VecFx32 *)(state + 4));
+    ScaleVec3Fx12((int)speed, &dir, (VecFx32 *)(state + 4));
     state[0x11] += *(int *)(node[0] + 0x2c);
     if (state[0x11] > 0x5dd) {
         state[0x10] = *(int *)(node[0] + 0x2c) * 30 / 10;

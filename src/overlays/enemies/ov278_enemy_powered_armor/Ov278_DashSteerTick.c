@@ -5,18 +5,21 @@
  * once spent (or at once when bit 0 of +0x52 is set) the +4 child's +0xa8 flag clears and the
  * node moves to 020d1704. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 struct Bits52 { unsigned char b0 : 1; };
 extern int  Ov107_FindNearestObject(int obj, int flag);
 
 
-extern fx16  FX_Atan2(int x, int z);
 
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern void ScaleVec3Fx12(int scale, void *in, void *out);
@@ -35,7 +38,7 @@ void Ov278_DashSteerTick(int *self) {
     Vec3TransformViaTempMtx(&w, (void *)(*state + 0xa0), &w);
     target = state[2] = Ov107_FindNearestObject(*state, 0);
     if (target != 0) {
-        VEC_Subtract((void *)(target + 0x74), (void *)(*state + 0x74), &d);
+        VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)(*state + 0x74), &d);
         d.y = 0;
         VEC_Normalize(&d, &d);
         state[4] = FX_Atan2(d.x, d.z);
@@ -46,7 +49,7 @@ void Ov278_DashSteerTick(int *self) {
         SetIndexedSlot((int)self, *(signed char *)((int)self + 0x20), 0);
         return;
     }
-    ScaleVec3Fx12(FX_Mul(factor, dot), &w, (void *)(state + 6));
+    ScaleVec3Fx12(Local_FX_Mul(factor, dot), &w, (void *)(state + 6));
     state[0xa] -= *(int *)(*self + 0x2c);
     if (state[0xa] > 0) {
         if (((struct Bits52 *)((char *)state + 0x52))->b0 == 0) return;

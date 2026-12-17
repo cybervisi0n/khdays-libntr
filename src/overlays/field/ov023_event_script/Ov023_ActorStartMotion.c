@@ -9,6 +9,9 @@
  * loaded (0202a388) and its frame, when not negative, kept; the track is then played from
  * the slot set.  Track 0 also records the frame (+0x1a40) and name (+0x1a44) on the actor. */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "nitro/types.h"
 #include "game/archive.h"
 

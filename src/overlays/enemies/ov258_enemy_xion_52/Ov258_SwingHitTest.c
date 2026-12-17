@@ -2,6 +2,9 @@
  * radius 12.6 stands upright at the +0x1c point (0.25 high); it hits with a random flat push of up
  * to 1.0 each way (kind 4, effect 1) through 020cd104. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -26,7 +29,7 @@ void Ov258_SwingHitTest(int *node)
     cap.axis = data_02042264;
     cap.length = 0x60000;
     cap.radius = 0xc900;
-    VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x454) + 0x190), (VecFx32 *)(state + 7), &push);
+    VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x454) + 0x190), (const VecFx32 *)(state + 7), &push);
     VEC_Normalize(&push, &push);
     push = data_02041dc8;
     push.x = RandNextScaled(0x2001) - 0x1000;

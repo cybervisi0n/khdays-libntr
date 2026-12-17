@@ -16,6 +16,9 @@
  * stepped last, whatever happened.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -84,10 +87,6 @@ extern void Ov022_MovePartTo(struct ReactionCtx *pCtx, struct SlotPart *pPart,
                                 VecFx32 *pAt, VecFx32 *pDir);
 
 extern void Sequence_UpdateTracks(struct AnimBlock *pAnim, int nDelta);
-extern void VEC_MultAdd(int nFactor, VecFx32 *pStep,
-                        VecFx32 *pFrom, VecFx32 *pOut);
-extern void VEC_Subtract(VecFx32 *pA, VecFx32 *pB,
-                         VecFx32 *pOut);
 
 int Ov022_StepAimedPart(struct ReactionCtx *pCtx, struct SlotPart *pPart,
                         int nDelta)
@@ -111,10 +110,10 @@ int Ov022_StepAimedPart(struct ReactionCtx *pCtx, struct SlotPart *pPart,
             vecAim.y = 0;
             vecAim.z = data_0203d210[nIndex * 2 + 1];
             VEC_MultAdd(AIM_REACH, &vecAim, &vecAt, &vecAt);
-            VEC_Subtract(&pPart->anim.vecAt, &vecAt, &vecAim);
+            VEC_Subtract((const VecFx32 *)&pPart->anim.vecAt, &vecAt, &vecAim);
         } else {
             vecAt = pPart->anim.vecAt;
-            VEC_Normalize(&pPart->vecVel, &vecAim);
+            VEC_Normalize((const VecFx32 *)&pPart->vecVel, &vecAim);
         }
         Ov022_MovePartTo(pCtx, pPart, &vecAt, &vecAim);
     }

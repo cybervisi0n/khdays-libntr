@@ -8,6 +8,11 @@
  * bit is set and reaction 0x16c mode 5 fires there. Once the +8 busy byte clears animation 7
  * plays and the tick hands off to cd020. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -46,8 +51,6 @@ struct Ov284SwingState {
 
 extern int Ov107_FindNearestObject(struct Ov284Owner *owner, int mode);
 
-extern fx16 FX_Atan2(int x, int z);
-extern s64 FX_DivFx64c(int num, int den);
 
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern int Ov107_CollectSphereOverlaps(struct Ov284Owner *owner, Sphere *sphere, int *out);
@@ -92,7 +95,7 @@ void Ov284_SwingTick(int *node)
 
     state->pTarget = Ov107_FindNearestObject(state->pOwner, 0);
     if (state->pTarget != 0) {
-        VEC_Subtract((void *)(state->pTarget + 0x190), state->pPos, &d);
+        VEC_Subtract((const VecFx32 *)(state->pTarget + 0x190), (const VecFx32 *)state->pPos, &d);
         state->nYaw = FX_Atan2(d.x, d.z);
     }
     state->nTimer += *(int *)(*node + 0x2c);
@@ -113,7 +116,7 @@ void Ov284_SwingTick(int *node)
             tmpl = data_ov284_020cd5b8;
             do {
                 if (((state->bHitMask24 >> *(u8 *)(hits[i] + 0x1b4)) & 1) == 0) {
-                    VEC_Subtract((void *)(hits[i] + 0x190), state->pPos, &push);
+                    VEC_Subtract((const VecFx32 *)(hits[i] + 0x190), (const VecFx32 *)state->pPos, &push);
                     VEC_Normalize(&push, &push);
                     ScaleVec3Fx12(0x1000, &push, &push);
                     if (Ov107_InvokeHitCallback(hits[i], state->pOwner, state->pOwner, 0, &push, 0) != 0) {

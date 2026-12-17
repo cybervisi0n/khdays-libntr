@@ -3,6 +3,9 @@
  * grounded (bit 0 of +0x17a or +0x17c) with a drift shorter than 16 units, requests sub-state 2
  * and releases the node's slot. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 struct Bit0 { unsigned char bit0 : 1; };
@@ -22,7 +25,7 @@ void Ov245_GlideTick_2(int *node) {
     if (!((struct Bit0 *)(*state + 0x17a))->bit0 && !((struct Bit0 *)(*state + 0x17c))->bit0) {
         return;
     }
-    if (VEC_Mag((VecFx32 *)(state + 0xd)) > 0x10) {
+    if (VEC_Mag((const VecFx32 *)(state + 0xd)) > 0x10) {
         return;
     }
     *(unsigned char *)(*state + 0x1c7) = 2;

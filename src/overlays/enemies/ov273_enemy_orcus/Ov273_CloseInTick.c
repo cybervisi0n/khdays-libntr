@@ -5,7 +5,11 @@
  * 0x800 step along the direction into +0x50, copied to +0xc. Once the gap closes under 0x1000
  * or the timer passes 0x3000, pose 3 plays and the node moves to 020ce2fc. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 struct v3 { int x, y, z; };
 extern int  Ov107_FindNearestObject(int obj, int flag);
@@ -38,8 +42,8 @@ void Ov273_CloseInTick(int *self) {
     actor = *state;
     Mtx33_LookAt(mtx, target + 0x74, actor + 0x74, &data_02042264);
     Quat_FromMtx33((void *)(state + 0xe), mtx);
-    VEC_Subtract((void *)(target + 0x74), (void *)(actor + 0x74), &v);
-    dist = VEC_Normalize(&v, &v);
+    VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)(actor + 0x74), (VecFx32 *)&v);
+    dist = VEC_NormalizeRet((const VecFx32 *)&v, (VecFx32 *)&v);
     if (dist == 0) {
         v = data_02042258;
     }

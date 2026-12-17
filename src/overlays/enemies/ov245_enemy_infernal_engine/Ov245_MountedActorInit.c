@@ -7,6 +7,9 @@
  * +0x70 scale two shapes: rate 5.0 on the pool's +0x22c list (+0x388) and rate 10.0 on the
  * +0x144 list (+0x38c); +0x390 starts empty. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -34,13 +37,6 @@ extern const char gOv245Tag00Name_4[];
 extern const char gOv245MoveItem02Name[];
 extern const VecFx32 data_02041dc8;
 extern const VecFx32 data_02042258;
-
-static inline void VEC_Set(VecFx32 *v, int x, int y, int z)
-{
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
 
 void Ov245_MountedActorInit(int self) {
     int pool = *(int *)(self + 0x398);

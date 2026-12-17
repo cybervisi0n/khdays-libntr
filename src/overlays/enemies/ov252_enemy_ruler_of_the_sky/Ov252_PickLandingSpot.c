@@ -1,8 +1,12 @@
 /* Pick the landing spot of the ov252 actor: of the five arena points (data_ov252_020d43ec) the one
  * nearest to the +0x4e4 target's +0x190 position. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { VecFx32 v[5]; } Vec3x5;
 
@@ -21,8 +25,8 @@ VecFx32 Ov252_PickLandingSpot(int *node)
     int dist;
 
     for (i = 0; i < 5; i++) {
-        VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x4e4) + 0x190), &spots.v[i], &d);
-        dist = VEC_Normalize(&d, &d);
+        VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x4e4) + 0x190), (const VecFx32 *)&spots.v[i], &d);
+        dist = VEC_NormalizeRet(&d, &d);
         if (i == 0) {
             best = i;
             bestDist = dist;

@@ -4,6 +4,9 @@
  * direction from the +0x34 anchor towards the origin is added to the +0x18 velocity; the +0x54 timer counts the frame step down while positive; the
  * velocity is handed to the actor's +0xf0 motion slot and cleared. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 struct Bits17a { unsigned char b0 : 1, b1 : 1; };
@@ -30,10 +33,10 @@ void Ov236_MountStep(int *self) {
     ctx[3] = Angle_TurnToward(ctx[3], ctx[4], ctx[5], 0);
     Srt_SetRotationAxisAngle((void *)(ctx[0] + 0xa0), &data_02042264, ctx[3]);
     if (((struct Bits17a *)(ctx[0] + 0x17a))->b1 != 0) {
-        VEC_Subtract(&data_02041dc8, (VecFx32 *)ctx[0xd], &dir);
+        VEC_Subtract(&data_02041dc8, (const VecFx32 *)ctx[0xd], &dir);
         VEC_Normalize(&dir, &dir);
         ScaleVec3Fx12(0x800, &dir, &dir);
-        VEC_Add((VecFx32 *)(ctx + 6), &dir, (VecFx32 *)(ctx + 6));
+        VEC_Add((const VecFx32 *)(ctx + 6), &dir, (VecFx32 *)(ctx + 6));
     }
     if (ctx[0x15] > 0) {
         ctx[0x15] -= *(int *)(self[0] + 0x2c);

@@ -1,10 +1,13 @@
 /* AI step: turns towards the target, starts the landing effect and continues with the landing. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void func_ov107_020c0b90(int owner, int a, VecFx32 v, int flag);
 extern void SetIndexedSlot(int self, int idx, void *cb);
 extern void Ov283_AiLandStart(int);
@@ -15,7 +18,7 @@ void Ov283_AiFaceTarget(int *self) {
     VecFx32 *a = (VecFx32 *)(*(int *)(q + 0x390) + 0x190);
     VecFx32 *b = (VecFx32 *)(q + 0x74);
     VecFx32 diff;
-    VEC_Subtract((int *)a, (int *)b, (int *)&diff);
+    VEC_Subtract((const VecFx32 *)((int *)a), (const VecFx32 *)((int *)b), (VecFx32 *)((int *)&diff));
 
     VEC_Normalize(&diff, &diff);
 

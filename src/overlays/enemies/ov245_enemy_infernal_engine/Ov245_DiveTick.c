@@ -4,6 +4,10 @@
  * the negated +0x4c8 anchor direction plus -1.5 times the +0x430 item's +0x3bc direction, and if
  * the item has no +0x38c target the actor is reset (020cce28) and the node moves to 020cde98. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern int Ov245_AnimGate(int actor);
@@ -32,7 +36,7 @@ void Ov245_DiveTick(int *node) {
     }
     ScaleVec3Fx12(-0x1000, (VecFx32 *)(*(int *)(*state + 0x4c8) + 0x2c), (VecFx32 *)(state + 3));
     ScaleVec3Fx12(-0x1800, (VecFx32 *)(*(int *)(*state + 0x430) + 0x3bc), &push);
-    VEC_Add((VecFx32 *)(state + 3), &push, (VecFx32 *)(state + 3));
+    VEC_Add((const VecFx32 *)(state + 3), &push, (VecFx32 *)(state + 3));
     if (*(int *)(*(int *)(*state + 0x430) + 0x38c) != 0) {
         return;
     }

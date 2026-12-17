@@ -4,6 +4,9 @@
  * at 20.0 plus a random 0..10.0, the +0x4c one straight down (-1.0 in y) at 40.0 plus a random
  * 0..10.0, clears the +0x14 timer and moves the node to 020d2ed4. */
 
+#include "nitro/fx/fx_trig.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"

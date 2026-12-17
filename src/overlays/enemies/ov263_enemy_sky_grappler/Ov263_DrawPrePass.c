@@ -6,6 +6,10 @@
  * pieces 1/2 take the +0x3d4/+0x3d8 part's transform moved 0.5 back/forward and scaled out
  * sideways by the same ratio. Finally the base pre-pass (020c7ca4) runs. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -56,7 +60,7 @@ void Ov263_DrawPrePass(char *self)
             off.y = 0;
             off.z = i == 1 ? 0x800 : -0x800;
             Vec3TransformViaTempMtx(&off, &xf, &off);
-            VEC_Add(&xf.trans, &off, &off);
+            VEC_Add((const VecFx32 *)&xf.trans, &off, &off);
             Srt_SetTranslation(&xf, &off);
             ((struct Piece *)((struct Pieces *)self)->piece[i])->srt = xf;
             break;

@@ -6,6 +6,8 @@
  * resets and the +0x54 drop becomes the height from the track to the actor's +0x4d4 floor + 7.7
  * (at least 15.0); the node moves on to 020d0e58. */
 
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -20,7 +22,7 @@ extern const VecFx32 data_02041dc8;
 
 #define ANG2IDX(a) ((unsigned short)(((long long)(a) * 0x28be60db9391LL + 0x80000000000LL) >> 44) >> 4)
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -36,7 +38,7 @@ void Ov254_ClimbOutTick(int *node)
     } else if (t < 0) {
         t = 0;
     }
-    state[4] = FX_Mul(data_0203d210[ANG2IDX(t * 0x1922 / 0x2a80) * 2], state[0x15]) -
+    state[4] = Local_FX_Mul(data_0203d210[ANG2IDX(t * 0x1922 / 0x2a80) * 2], state[0x15]) -
                (*(int *)(state[2] + 4) - state[0x14]);
     if ((*((u8 *)state + 0x70) & 1) == 0 && state[0x11] >= 0) {
         *((u8 *)state + 0x70) |= 1;

@@ -8,6 +8,9 @@
  * +0x6c is re-armed to Obj_RenderModel either way -- note that is the same function called directly
  * a few lines above, so the pool entry does double duty as a value and as a call target. */
 
+#include "nnsys/g3d/util.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct {
@@ -26,7 +29,7 @@ void Ov267_ProbeAndCacheHit(int obj) {
     owner = *(int *)(obj + 0x84);
     SrtTransform_SetIdentity(obj + 0x30);
     Obj_RenderModel(obj, 1);
-    if (NNS_G3dGetResultMtx(*(int *)(obj + 0x88) + 0x20, &probe, 0, *(int *)(owner + 0x594)) != 0) {
+    if (NNS_G3dGetResultMtx((const NNSG3dRenderObj *)(*(int *)(obj + 0x88) + 0x20), (MtxFx43 *)&probe, (MtxFx33 *)0, *(int *)(owner + 0x594)) != 0) {
         *(VecFx32 *)(owner + 0x4fc) = probe.pos;
     }
     *(void **)(obj + 0x6c) = (void *)Obj_RenderModel;

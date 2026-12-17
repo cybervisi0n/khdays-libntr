@@ -67,7 +67,7 @@ void Ov255_LungeTick(int *node)
     }
     state[0x10] = *(int *)(node[0] + 0x2c) * 30 / 30;
     Ov255_SteerToTarget(state, state[0x17], &dir, &speed);
-    ScaleVec3Fx12(speed, &dir, (VecFx32 *)(state + 4));
+    ScaleVec3Fx12((int)speed, &dir, (VecFx32 *)(state + 4));
     state[0x11] += *(int *)(node[0] + 0x2c);
     if (*((u8 *)state + 0x62) == 0 && state[0x11] > 0x4cc) {
         Cmd4 *p = &note;

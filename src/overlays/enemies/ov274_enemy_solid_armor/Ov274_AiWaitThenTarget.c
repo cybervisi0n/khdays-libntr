@@ -11,6 +11,10 @@
  * emits a redundant `lsl #0x10 ; lsr #0x10` truncation, which this function HAS and 020cd464 does
  * not. Match the presence of that pair to pick the form -- see codegen-cracks.md. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -21,7 +25,6 @@ typedef struct {
 
 extern int Ov107_FindNearestObject(int owner, int kind);
 
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int self, int action, void (*cb)(void));
 extern void Ov274_AiStep_QueueAction2OnFlag0cClear(void);
 

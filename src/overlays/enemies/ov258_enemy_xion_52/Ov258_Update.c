@@ -4,25 +4,28 @@
  * The three effect parts (+0x3ec..+0x3f4) sit on the +0x43c, +0x448 and +0x42c joints (the last 3.0
  * higher). With a +0x454 target the +0x430 head looks at it; then the base update runs. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
-typedef struct { int m[9]; } Mtx33;
 typedef struct { int w[4]; VecFx32 t; int s[4]; } SrtTransform;
 struct Xf10 { char pad[0x10]; SrtTransform srt; };
 struct Ov258Body { char pad[0x3d8]; int parts[8]; };
 
 
 
-extern void Mtx33_LookAt(Mtx33 *out, const VecFx32 *target, const VecFx32 *from, const VecFx32 *up);
-extern void Quat_FromMtx33(void *srt, const Mtx33 *rot);
+extern void Mtx33_LookAt(MtxFx33 *out, const VecFx32 *target, const VecFx32 *from, const VecFx32 *up);
+extern void Quat_FromMtx33(void *srt, const MtxFx33 *rot);
 extern const VecFx32 data_02042264;
 
 void Ov258_Update(char *self)
 {
     VecFx32 d;
     SrtTransform srt;
-    Mtx33 look;
+    MtxFx33 look;
     VecFx32 pos;
     signed char i;
     int len;
@@ -34,28 +37,28 @@ void Ov258_Update(char *self)
         case 0:
             srt = *(SrtTransform *)(*(int *)(self + 0x430) + 4);
             srt.t.y = 0xc000;
-            VEC_Subtract((VecFx32 *)(*(int *)(self + 0x42c) + 0x14), &srt.t, &d);
-            len = VEC_Normalize(&d, &d);
+            VEC_Subtract((const VecFx32 *)(*(int *)(self + 0x42c) + 0x14), (const VecFx32 *)&srt.t, &d);
+            len = VEC_NormalizeRet(&d, &d);
             break;
         case 1:
             srt = *(SrtTransform *)(*(int *)(self + 0x434) + 4);
-            VEC_Subtract((VecFx32 *)(*(int *)(self + 0x438) + 0x14), &srt.t, &d);
-            len = VEC_Normalize(&d, &d);
+            VEC_Subtract((const VecFx32 *)(*(int *)(self + 0x438) + 0x14), (const VecFx32 *)&srt.t, &d);
+            len = VEC_NormalizeRet(&d, &d);
             break;
         case 2:
             srt = *(SrtTransform *)(*(int *)(self + 0x438) + 4);
-            VEC_Subtract((VecFx32 *)(*(int *)(self + 0x43c) + 0x14), &srt.t, &d);
-            len = VEC_Normalize(&d, &d);
+            VEC_Subtract((const VecFx32 *)(*(int *)(self + 0x43c) + 0x14), (const VecFx32 *)&srt.t, &d);
+            len = VEC_NormalizeRet(&d, &d);
             break;
         case 3:
             srt = *(SrtTransform *)(*(int *)(self + 0x440) + 4);
-            VEC_Subtract((VecFx32 *)(*(int *)(self + 0x444) + 0x14), &srt.t, &d);
-            len = VEC_Normalize(&d, &d);
+            VEC_Subtract((const VecFx32 *)(*(int *)(self + 0x444) + 0x14), (const VecFx32 *)&srt.t, &d);
+            len = VEC_NormalizeRet(&d, &d);
             break;
         case 4:
             srt = *(SrtTransform *)(*(int *)(self + 0x444) + 4);
-            VEC_Subtract((VecFx32 *)(*(int *)(self + 0x448) + 0x14), &srt.t, &d);
-            len = VEC_Normalize(&d, &d);
+            VEC_Subtract((const VecFx32 *)(*(int *)(self + 0x448) + 0x14), (const VecFx32 *)&srt.t, &d);
+            len = VEC_NormalizeRet(&d, &d);
             break;
         }
         *(VecFx32 *)(part + 0x64) = d;

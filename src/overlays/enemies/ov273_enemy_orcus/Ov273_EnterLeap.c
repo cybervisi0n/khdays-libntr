@@ -5,6 +5,9 @@
  * with 0xa000 up, builds the +0x24 velocity as 0x28000 along normalised (dir + side), clears the
  * +0x14 timer and moves the node to 020d1f60. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/engine.h"
 
 struct v3 { int x, y, z; };
@@ -26,21 +29,21 @@ void Ov273_EnterLeap(int *self) {
     int v;
 
     owner = *(int *)(*state + 0x384);
-    VEC_Subtract((void *)state[1], (void *)(owner + 0x74), dir);
-    VEC_Normalize(dir, dir);
+    VEC_Subtract((const VecFx32 *)state[1], (const VecFx32 *)(owner + 0x74), (VecFx32 *)dir);
+    VEC_Normalize((const VecFx32 *)dir, (VecFx32 *)dir);
     if (RandNextScaled(2) + (v - v) != 0) {
-        VEC_CrossProduct(&data_02042240, dir, side);
+        VEC_CrossProduct((const VecFx32 *)&data_02042240, (const VecFx32 *)dir, (VecFx32 *)side);
     } else {
-        VEC_CrossProduct(&data_02042264, dir, side);
+        VEC_CrossProduct((const VecFx32 *)&data_02042264, (const VecFx32 *)dir, (VecFx32 *)side);
     }
     *(int *)(*state + 0x390) = 1;
     *(struct v3 *)(state + 0xc) = *(struct v3 *)state[1];
     ScaleVec3Fx12(0x8000, dir, state + 0xf);
-    VEC_Add((void *)state[1], state + 0xf, state + 0xf);
+    VEC_Add((const VecFx32 *)state[1], (const VecFx32 *)(state + 0xf), (VecFx32 *)(state + 0xf));
     state[0x10] = *(int *)(owner + 0x78) - *(int *)(*(int *)(*state + 0x384) + 0x13c) + 0x1000;
     ScaleVec3Fx12(0xa000, &data_02042240, state + 6);
-    VEC_Add(dir, side, state + 9);
-    VEC_Normalize(state + 9, state + 9);
+    VEC_Add((const VecFx32 *)dir, (const VecFx32 *)side, (VecFx32 *)(state + 9));
+    VEC_Normalize((const VecFx32 *)(state + 9), (VecFx32 *)(state + 9));
     ScaleVec3Fx12(0x28000, state + 9, state + 9);
     state[5] = 0;
     SetIndexedSlot((int)self, *(signed char *)((int)self + 0x20), (int)&Ov273_LeapTick);

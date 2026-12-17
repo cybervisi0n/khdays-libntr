@@ -10,6 +10,12 @@
  * 0201133c, 02011174 with 0x4000 in a session or 0x8000 otherwise), the LCD enabled
  * (POWCNT bit 15) and the game mode set to 0 (02023c30). */
 
+#include "nitro/gx/gx.h"
+#include "nitro/gx/gx_vramcnt.h"
+#include "nitro/mi/memory.h"
+#include "nnsys/gfd/VramManager/gfd_FramePlttVramMan.h"
+#include "nnsys/gfd/VramManager/gfd_FrameTexVramMan.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -21,18 +27,7 @@ static volatile u16 *const REG_BG3CNT = (volatile u16 *)0x0400000e;
 static volatile u16 *const REG_DISP3DCNT = (volatile u16 *)0x04000060;
 static volatile u16 *const REG_POWCNT = (volatile u16 *)0x04000304;
 
-
-extern void MIi_CpuClearFast(u32 nValue, void *pDst, u32 nSize);
-
-
-
-
-
-
     /* GX_SetGraphicsMode */
-
-
-
 
 extern u8   data_0204c240;                                          /* session bits */
 

@@ -8,6 +8,10 @@
  * the sphere. Without a target, past 7.0, or once blocked/grounded (+0x17a bits 0, 1, 3) the orb
  * bursts the same way. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -21,7 +25,6 @@ extern const short data_0203d210[];
 extern int Ov107_FindNearestObject(int obj, int kind);
 
 
-extern fx16 FX_Atan2(int y, int x);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern int Ov107_CollectSphereOverlaps(int owner, Sphere *sphere, int *hits);
 extern int Ov107_InvokeHitCallback(int hit, int owner, int item, int kind, VecFx32 *push, int z);
@@ -44,7 +47,7 @@ void Ov256_HomingOrbTick(int *node)
     state[9] = Ov107_FindNearestObject(*state, 0);
     aim = *(VecFx32 *)(state[9] + 0x190);
     aim.y += 0x1000;
-    VEC_Subtract(&aim, (void *)state[2], &d);
+    VEC_Subtract(&aim, (const VecFx32 *)state[2], &d);
     VEC_Normalize(&d, &d);
     state[6] = FX_Atan2(d.x, d.z);
     ScaleVec3Fx12(0x480 - (*(int *)(*(int *)(*state + 0x398) + 0x45c) << 7), &d, &d);

@@ -5,13 +5,17 @@
  * coin toss under 9.0, 5 beyond 30.0 -- then the +0x38c item's +0xa8 flag clears and the node
  * moves to 020cd98c. Codegen: `+ (v - v)` is the documented random copy artifact. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 extern int Ov253_FindNearestTarget(int self, const VecFx32 *pos, const VecFx32 *dir, int minDot, int maxDist);
 
 
-extern fx16 FX_Atan2(int y, int x);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const short data_0203d210[];
 extern void Ov253_AiQueueStoredOnAnimEnd(void);
@@ -37,8 +41,8 @@ void Ov253_SeekTick(int *node) {
     if (target == 0) {
         return;
     }
-    VEC_Subtract((VecFx32 *)(target + 0x190), (VecFx32 *)state[2], &d);
-    dist = VEC_Normalize(&d, &d);
+    VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)state[2], &d);
+    dist = VEC_NormalizeRet(&d, &d);
     state[4] = FX_Atan2(d.x, d.z);
     if (state[0xc] > 0) {
         return;

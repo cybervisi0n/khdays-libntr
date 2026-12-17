@@ -11,6 +11,9 @@
  * with the three axes and a reach growing from 0x333 across the window, and past 0x1800 effect 9 fires
  * once (+0x418 bit 6); beyond it effect 9 is stopped (0xff) and the launch bit clears. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -35,7 +38,7 @@ struct CollisionHit {
 struct b1 { unsigned char b0 : 1; };
 struct hw60 { unsigned short lo : 8, hi : 8; };
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -117,7 +120,7 @@ void Ov227_HoverTick(int *node)
     *(VecFx32 *)(*state + 0xf0) = step;
     for (rem = *(int *)(*node + 0x2c); rem > 0; rem -= 0x88) {
         nStep = rem <= 0x88 ? rem : 0x88;
-        ScaleVec3Fx12(0x1000 - FX_Mul(FX_Div(nStep, 0x88), 0x300), (VecFx32 *)(state + 5), (VecFx32 *)(state + 5));
+        ScaleVec3Fx12(0x1000 - Local_FX_Mul(FX_Div(nStep, 0x88), 0x300), (VecFx32 *)(state + 5), (VecFx32 *)(state + 5));
     }
     if ((((struct hw60 *)(*state + 0x60))->lo & 1) == 0) {
         return;

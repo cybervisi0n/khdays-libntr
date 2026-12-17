@@ -17,6 +17,9 @@
  *    order out; every matching one has `target` last.
  */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "game/engine.h"
 
 extern int  Ov107_FindNearestObject(int obj, void *out);

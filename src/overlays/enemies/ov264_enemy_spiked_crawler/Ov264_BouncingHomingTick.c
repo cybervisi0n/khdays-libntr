@@ -3,12 +3,17 @@
  * projectile either homes on its target or sweeps a rotating search direction, according to
  * bHoming78. Phase progress is a divide by one less than nPhaseMax6f. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/ai_task.h"
 #include "game/enemy_common.h"
-
-struct MtxFx33 { int m[3][3]; };
+#include "stubs.h"
 struct Ov264Params;
 
 struct Ov264Actor {
@@ -83,11 +88,8 @@ extern void ScaleVec3Fx12(int scale, VecFx32 *source, VecFx32 *destination);
 
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern int Ov107_FindNearestObject(struct Ov264Actor *actor, int kind);
 
-extern void MTX_RotY33_(struct MtxFx33 *matrix, int sine, int cosine);
-extern void MTX_MultVec33(VecFx32 *vector, struct MtxFx33 *matrix, VecFx32 *out);
 extern int func_02020400(int a, int b);
 extern void SetIndexedSlot(struct Ov264Task *task, int slot, void *callback);
 extern void Ov264_ProcessHitTargets(struct Ov264State *state, unsigned int kind,
@@ -111,7 +113,7 @@ void Ov264_BouncingHomingTick(struct Ov264Task *task)
     VecFx32 reflected;
     VecFx32 delta;
     VecFx32 delta2;
-    struct MtxFx33 matrix;
+    MtxFx33 matrix;
     VecFx32 rotated;
     struct Ov264CollisionResult *hit;
     int collision;
@@ -152,11 +154,11 @@ void Ov264_BouncingHomingTick(struct Ov264Task *task)
 
     if (collision != 0) {
         normal.y = 0;
-        if (VEC_Normalize(&normal, &normal) == 0) {
+        if (VEC_NormalizeRet(&normal, &normal) == 0) {
             normal = data_02042258;
         }
         ScaleVec3Fx12(state->pActor->nRadius80, &state->vDirection14, &velocity);
-        VEC_Add(&velocity, state->pOffset10, &velocity);
+        VEC_Add(&velocity, (const VecFx32 *)state->pOffset10, &velocity);
         func_ov107_020c0b90(state->pActor, 1, velocity, 0);
         state->nSpeed64 = 0;
         ScaleVec3Fx12(-0x1000, &state->vDirection14, &velocity);
@@ -164,7 +166,7 @@ void Ov264_BouncingHomingTick(struct Ov264Task *task)
         ScaleVec3Fx12(targetAngle << 1, &normal, &reflected);
         VEC_Subtract(&reflected, &velocity, &reflected);
         reflected.y = 0;
-        if (VEC_Normalize(&reflected, &state->vDirection14) == 0) {
+        if (VEC_NormalizeRet(&reflected, (VecFx32 *)&state->vDirection14) == 0) {
             state->vDirection14 = data_02042258;
         }
         state->bHoming78 = 0;
@@ -172,10 +174,10 @@ void Ov264_BouncingHomingTick(struct Ov264Task *task)
     } else if (state->bHoming78 == 0) {
         state->pTarget = (struct Ov264Actor *)Ov107_FindNearestObject(state->pActor, 0);
         if (state->pTarget != 0 && state->nTimer5c <= 0) {
-            VEC_Subtract((VecFx32 *)((char *)state->pTarget + 0x190),
-                         &state->pActor->vCenterb0, &delta);
+            VEC_Subtract((const VecFx32 *)((char *)state->pTarget + 0x190),
+                         (const VecFx32 *)&state->pActor->vCenterb0, &delta);
             delta.y = 0;
-            collision = VEC_Normalize(&delta, &delta);
+            collision = VEC_NormalizeRet(&delta, &delta);
             if (collision == 0) {
                 delta = data_02042258;
             }
@@ -201,8 +203,8 @@ void Ov264_BouncingHomingTick(struct Ov264Task *task)
         if (state->nDelay60 <= 0) {
             if (wasPositive) {
                 if (state->pTarget != 0) {
-                    VEC_Subtract((VecFx32 *)((char *)state->pTarget + 0x190),
-                                 &state->pActor->vCenterb0, &delta2);
+                    VEC_Subtract((const VecFx32 *)((char *)state->pTarget + 0x190),
+                                 (const VecFx32 *)&state->pActor->vCenterb0, &delta2);
                     targetAngle = FX_Atan2(delta2.x, delta2.z);
                     index = ANGLE_TO_INDEX(targetAngle);
                     state->vDirection14.x = data_0203d210[index * 2];
@@ -239,7 +241,7 @@ void Ov264_BouncingHomingTick(struct Ov264Task *task)
         }
         index = state->nTurnAngle58 >> 4;
         MTX_RotY33_(&matrix, data_0203d210[index * 2], data_0203d210[index * 2 + 1]);
-        MTX_MultVec33(&state->vDirection14, &matrix, &rotated);
+        MTX_MultVec33((const VecFx32 *)&state->vDirection14, &matrix, (VecFx32 *)&rotated);
         state->nTurnAngle58 += 0xb6;
         if (state->nTurnAngle58 > 0x1fff) {
             state->nTurnAngle58 = 0x1fff;

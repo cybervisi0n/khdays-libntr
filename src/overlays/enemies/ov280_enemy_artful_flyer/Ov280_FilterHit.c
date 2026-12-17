@@ -8,6 +8,9 @@
  * damaging hit that is not the 0x88-flagged 0x80 kind fires reaction +0x50 at the +8 anchor with
  * the {0,1} / {2,3} (0x22 hits) mode picked by the +0x4e parity, which then flips. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -47,7 +50,7 @@ int Ov280_FilterHit(char *self, int src, unsigned int *hit)
             || (unsigned int)RandNextScaled(100) < 0x14) {
             state[9] = 0;
             Vec3TransformViaTempMtx(&fwd, (void *)(*state + 0xa0), &data_02042258);
-            VEC_DotProduct(state + 0xf, &fwd);
+            VEC_DotProduct((const VecFx32 *)(state + 0xf), &fwd);
             *((unsigned char *)state + 0x49) = FX_MUL(state[0xf], fwd.z) - FX_MUL(state[0x11], fwd.x) < 0;
             *(unsigned char *)(*state + 0x1c7) = 0xb;
             return 0;

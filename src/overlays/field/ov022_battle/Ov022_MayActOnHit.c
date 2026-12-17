@@ -19,6 +19,9 @@
  * the ROM does and not an accident of where it is declared.
  */
 
+#include "nitro/fx/fx_trig.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -93,7 +96,6 @@ extern int Ov022_IsIndexedRecordBit0Set(struct Actor *pActor, int nIndex);
 extern int Ov022_TestBit4(u32 *pFlags);
 extern struct CollSurfaceAttr *Actor_GetRecord(struct CollBlock *pBlock, int nTag);
 extern void VecFx32FromVecS16(int nHandle, u8 *pFace, VecFx32 *pOut);
-extern int FX_Atan2Idx(int x, int y);
 
 int Ov022_MayActOnHit(struct Actor *pActor)
 {

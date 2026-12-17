@@ -7,9 +7,12 @@
  * radius (floored at 0). At t = 1.0 the step clears and the tick hands over to
  * Ov282_AiReturnToIdleWhenClear. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
-static inline int FX_MUL(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -45,13 +48,13 @@ void Ov282_TickSwoop(int *node)
         VecFx32 step;
         int t, t2, t3, t2x3;
 
-        end.x = FX_MUL(data_0203d210[ANG2IDX(state[0x12]) * 2], state[0xf]);
+        end.x = Local_FX_Mul(data_0203d210[ANG2IDX(state[0x12]) * 2], state[0xf]);
         end.y = state[9];
-        end.z = FX_MUL(data_0203d210[ANG2IDX(state[0x12]) * 2 + 1], state[0xf]);
-        VEC_Add(&end, (VecFx32 *)(state[0x11] + 0x190), &end);
+        end.z = Local_FX_Mul(data_0203d210[ANG2IDX(state[0x12]) * 2 + 1], state[0xf]);
+        VEC_Add(&end, (const VecFx32 *)(state[0x11] + 0x190), &end);
         t = state[0x10];
-        t2 = FX_MUL(t, t);
-        t3 = FX_MUL(t2, t);
+        t2 = Local_FX_Mul(t, t);
+        t3 = Local_FX_Mul((int)t2, t);
         t2x3 = 3 * t2;
         ScaleVec3Fx12(2 * t3 - t2x3 + 0x1000, (VecFx32 *)(state + 8), &acc);
         {
@@ -64,7 +67,7 @@ void Ov282_TickSwoop(int *node)
         VEC_Add(&acc, &tmp, &acc);
         ScaleVec3Fx12(t3 - t2, (VecFx32 *)(state + 5), &tmp);
         VEC_Add(&acc, &tmp, &acc);
-        VEC_Subtract(&acc, (VecFx32 *)state[0xb], &step);
+        VEC_Subtract(&acc, (const VecFx32 *)state[0xb], &step);
         step.y = 0;
         len = VEC_Mag(&step);
         if (len > 0x800) {

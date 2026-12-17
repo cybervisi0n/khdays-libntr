@@ -7,6 +7,10 @@
  * 0x166/0x12 fires once at the +0x38 point (+0x51). Once the +4 item's +0xad byte clears the next
  * move is 10 when the +0x3bd flag is up, else 8 (consuming +0x52 bit 1) or 2. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -76,7 +80,7 @@ void Ov278_TailSweepTick(int *node)
         if (nHits > 0) {
             tmpl = data_ov278_020d6380;
             do {
-                VEC_Subtract((void *)(hits[i] + 0x74), &cyl.pos, &d);
+                VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&cyl.pos, &d);
                 VEC_Normalize(&d, &d);
                 ScaleVec3Fx12(0x800, &d, &d);
                 if (Ov107_InvokeHitCallback(hits[i], *state, *state, 3, &d, 0) != 0) {

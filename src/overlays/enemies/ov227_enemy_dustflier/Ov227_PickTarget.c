@@ -3,6 +3,9 @@
  * position in the list equals a d(count) roll when that object is live -- leaving the pick in +8.
  * With one, the +0xc velocity takes a random heading within +/-0x3244 at 0.075 and a 0.25 lift,
  * and the owner requests sub-state 1. */
+
+#include "nitro/fx/fx.h"
+
 #define ANG2IDX(a) ((unsigned short)(((long long)(a) * 0x28be60db9391LL + 0x80000000000LL) >> 44) >> 4)
 #define FX_MUL(a, b) ((int)(((long long)(a) * (b) + 0x800) >> 12))
 

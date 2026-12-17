@@ -48,6 +48,9 @@ struct Msg {
 /* Coordinates are held in a one-value wrapper type (Fx32), a tentative
  * reconstruction of the original's coordinate type: copying a wrapped value is a
  * struct copy, which mwcc keeps, and that is the ROM's unread stack copy. */
+
+#include "nitro/fx/fx_vec.h"
+
 typedef struct { int value; } Fx32;
 typedef struct { Fx32 x, y, z; } FxVec;
 
@@ -116,9 +119,9 @@ void Ov288_AreaSweepAttack_Tick(struct Node *node)
                     if (Ov107_HitShape_TestSphere(part->item, &shape, 0) != 0) {
                         struct HitPacket packet = {0};
                         VecFx32 hitNormal;
-                        VEC_Subtract(&obj->sphere.center, (VecFx32 *)((char *)st->pActor + 0x74),
-                                     &packet.normal);
-                        VEC_Normalize(&packet.normal, &packet.normal);
+                        VEC_Subtract((const VecFx32 *)&obj->sphere.center, (const VecFx32 *)((char *)st->pActor + 0x74),
+                                     (VecFx32 *)&packet.normal);
+                        VEC_Normalize((const VecFx32 *)&packet.normal, (VecFx32 *)&packet.normal);
                         hitNormal = packet.normal;
                         packet.flags00 = packet.flags00 & 0xffff0000 | 4 | 0x8000;
                         packet.field10 = packet.field10 & 0xffff0000 |
@@ -131,7 +134,7 @@ void Ov288_AreaSweepAttack_Tick(struct Node *node)
                         if (Ov107_AiState_ApplyHit(obj, st->pTarget, &packet) != 0) {
                             st->mask = st->mask | (unsigned long long)1 << obj->id;
                             ScaleVec3Fx12(shape.radius, &hitNormal, &hitNormal);
-                            VEC_Add(&hitNormal, &shape.centre, &hitNormal);
+                            VEC_Add(&hitNormal, (const VecFx32 *)&shape.centre, &hitNormal);
                             func_ov107_020c0b90(st->pActor, 0, hitNormal, 0);
                         }
                     }

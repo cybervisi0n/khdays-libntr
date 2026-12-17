@@ -16,13 +16,12 @@
  * with the reaction the tail's state maps to.
  */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-struct MtxFx33 {
-    int m[3][3];
-};
-
 /* Ov022SlotTail: the tail block of a slot, the part's owner */
 struct SlotTail {
     u8 nState;                       /* 0x00 */
@@ -78,14 +77,9 @@ struct ReactionCtx;
 extern const s16 data_0203d210[];            /* sin, cos pairs by angle >> 4 */
 extern const VecFx32 data_02041dc8;   /* kVecZero */
 
-extern void VEC_MultAdd(int nScale, VecFx32 *pA, VecFx32 *pB,
-                        VecFx32 *pOut);
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc,
                           VecFx32 *pDst);
 
-extern void MTX_RotY33_(struct MtxFx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(VecFx32 *pIn, struct MtxFx33 *pMtx,
-                          VecFx32 *pOut);
 extern void Ov022_SettlePointOnGround(VecFx32 *pOut, struct ReactionCtx *pCtx,
                                 VecFx32 *pOrigin, VecFx32 *pDir,
                                 int nRadius, unsigned int nGroup);
@@ -98,7 +92,7 @@ int Ov022_ArmNextPart(struct ReactionCtx *pCtx, struct ActorSlot *pSlot,
 {
     VecFx32 vecBase;
     VecFx32 vecDir;
-    struct MtxFx33 mtx;
+    MtxFx33 mtx;
     struct SlotPart *pPart;
     int nPart;
     int nTrig;
@@ -163,8 +157,8 @@ int Ov022_ArmNextPart(struct ReactionCtx *pCtx, struct ActorSlot *pSlot,
         ScaleVec3Fx12(pSlot->nScatter, &aOffset[nIndex & 0xf], &vecBase);
         nTrig = pSlot->nBackAngle >> 4;
         MTX_RotY33_(&mtx, data_0203d210[nTrig * 2], data_0203d210[nTrig * 2 + 1]);
-        MTX_MultVec33(&vecBase, &mtx, &vecBase);
-        VEC_Add(&pSlot->vecBack, &vecBase, &vecBase);
+        MTX_MultVec33((const VecFx32 *)&vecBase, &mtx, (VecFx32 *)&vecBase);
+        VEC_Add((const VecFx32 *)&pSlot->vecBack, &vecBase, &vecBase);
         Ov022_SettlePointOnGround(&vecSettled, pCtx, &vecBase,
                             (VecFx32 *)&data_02041dc8,
                             pSlot->nHalfBound, pSlot->nSlotIndex);

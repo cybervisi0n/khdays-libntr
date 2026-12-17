@@ -5,6 +5,7 @@
  * the scene's main object (InstantiateClass on the class descriptor data_ov023_0208a038), kept at
  * context +4.  Moves on to the first-frame gate Ov023_SceneFirstFrame (02082a44). */
 
+#include <string.h>
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -25,7 +26,6 @@ typedef struct Ov023MainArgs {
 } Ov023MainArgs;
 
 extern Ov023SceneContext *NNSi_FndGetCurrentRootHeap(void);
-extern void  strcpy(void *pDst, const void *pSrc);            /* copy a request record */
 extern void *InstantiateClass(void *pClass, void *pArgs);               /* InstantiateClass */
 extern int   Ov023_FirstFrameGate(void);                              /* Ov023_SceneFirstFrame */
 extern Ov023SceneContext *data_ov023_0208a780;

@@ -6,6 +6,9 @@
  * on the item at that anchor and the node moves to 020d2db0. Codegen: the anchor is packed
  * through Fx32 wrapper copies (ov269_3930 idiom). */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "nitro/types.h"
 
 typedef struct { u8 hi, mid, lo; } Fx24;   /* sign + 23-bit magnitude, big-endian */

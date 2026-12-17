@@ -6,6 +6,9 @@
  * the reverse. The frame carries over (01fff774). Combat poses (9-11, 14, 16-21, 26) also rebuild the
  * hit volume (020cc194, pose + 0x21). +0x418 clears and +0x41c records the pose. */
 
+#include "nnsys/g3d/kernel.h"
+
+
 #include "nitro/types.h"
 #include "game/enemy_common.h"
 
@@ -40,7 +43,7 @@ void Ov259_SetPose(char *self, int pose)
             FreeAllResourceTables(&((struct Ov259Model *)self)->banks[i]);
         }
     }
-    NNS_G3dRenderObjInit(anim + 0x20, *(int *)(anim + 0x78));
+    NNS_G3dRenderObjInit((NNSG3dRenderObj *)(anim + 0x20), (NNSG3dResMdl *)(*(int *)(anim + 0x78)));
     for (i = 0; i < 2; i++) {
         int kind = *(signed char *)(self + i + 0x394);
 

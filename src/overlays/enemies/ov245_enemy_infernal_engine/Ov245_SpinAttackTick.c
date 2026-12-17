@@ -6,7 +6,11 @@
  * reaction 0/0x4e at the anchor and its bit set. Then the +8 target is refreshed (020cab14) and,
  * with none or once the scene's +0xad flag is clear, sub-state 2 and the node slot are released. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 struct Sphere { VecFx32 centre; int radius; };
 
@@ -41,9 +45,9 @@ void Ov245_SpinAttackTick(int *node) {
         {
             for (i = 0; i < nHits; i++) {
                 if ((*((unsigned char *)state + 0x49) & (1 << *(unsigned short *)(hits[i] + 2))) == 0) {
-                    VEC_Subtract((VecFx32 *)(hits[i] + 0x74), (VecFx32 *)state[3], &push);
+                    VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)state[3], &push);
                     push.y = 0;
-                    if (VEC_Normalize(&push, &push) == 0) {
+                    if (VEC_NormalizeRet(&push, &push) == 0) {
                         push = data_02042258;
                     }
                     ScaleVec3Fx12(0x800, &push, &push);

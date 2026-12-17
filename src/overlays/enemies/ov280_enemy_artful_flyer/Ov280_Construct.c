@@ -10,6 +10,9 @@
  * placement (+0x3bc) and the three +0x144 handles (+0x3c0: a placement, then two oriented boxes of
  * half-extents 0.5*2.56/0.25/0.5*2.56), and loads sound 0x168. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

@@ -2,13 +2,12 @@
  * the +0xc heading; once the partner holds no queued move pose 9 loops, +0x14 and +0x40 clear and the
  * node moves on to 020cdd44. */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
-typedef struct { int m[9]; } Mtx33;
-
-extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov218_StaggerTick(void);
 extern const short data_0203d210[];
@@ -18,7 +17,7 @@ extern const short data_0203d210[];
 void Ov218_ThrowEntryTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 rot;
+    MtxFx33 rot;
 
     {
         int idx = ANG2IDX(state[3]) * 2;

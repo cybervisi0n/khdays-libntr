@@ -4,6 +4,9 @@
  * centre goes out as the mode-0 message (Ov221_ForwardVecToOwner), reaction 0x12a
  * mode 8 fires at the +8 point and the bit is set. Returns the entity count. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct { VecFx32 pos; int nRadius; } Sphere;
@@ -32,7 +35,7 @@ int Ov221_SweepStrike(int *node, Sphere *sphere)
         do {
             bit = 1 << *(unsigned short *)(hits[i] + 2);
             if ((*(unsigned char *)((char *)state + 0x64) & bit) == 0) {
-                VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x74), &push);
+                VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
                 push.y = 0;
                 VEC_Normalize(&push, &push);
                 ScaleVec3Fx12(0x1000, &push, &push);

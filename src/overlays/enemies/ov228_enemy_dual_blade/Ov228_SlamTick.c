@@ -7,6 +7,11 @@
  * spawns there, animation 0x19 plays, reaction 0x12b mode 0xc fires at it, the timer at +0x4c
  * restarts and the tick hands over to Ov228_AiExpandingSweepTick. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+#include "twl/code16.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -45,7 +50,7 @@ void Ov228_SlamTick(int self) {
     }
 
     sphere = *(Sphere *)(ctx[0] + 0x494);
-    VEC_Add(&sphere.pos, (VecFx32 *)((char *)ctx + 0x10), &sphere.pos);
+    VEC_Add((const VecFx32 *)&sphere.pos, (const VecFx32 *)((char *)ctx + 0x10), (VecFx32 *)&sphere.pos);
     Ov228_ContactSweep(ctx, 2, &sphere, 0);
     if (((struct Bits17a *)(ctx[0] + 0x17a))->b0 == 0) {
         return;

@@ -21,7 +21,7 @@ void Ov255_GlideToLandTick3(int *node)
     int speed;
 
     Ov255_SteerToTarget(state, state[0x17], &dir, &speed);
-    ScaleVec3Fx12(speed, &dir, (VecFx32 *)(state + 4));
+    ScaleVec3Fx12((int)speed, &dir, (VecFx32 *)(state + 4));
     if (((struct Bits17a *)(*state + 0x17a))->b0 == 0) {
         return;
     }

@@ -1,5 +1,8 @@
 /* Draws a node unless it is right next to the camera. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 
 extern void Scene_DrawNode(unsigned short *p);
 
@@ -20,7 +23,7 @@ void func_ov022_0208ffe8(unsigned short *param_1, int param_2, int param_3, int 
     iVar2 = local_1c.b - local_28.b;
     local_28.b = 0;
     local_1c.b = 0;
-    iVar1 = VEC_Distance((int *)&local_28, (int *)&local_1c);
+    iVar1 = VEC_Distance((const VecFx32 *)((int *)&local_28), (const VecFx32 *)((int *)&local_1c));
     if (iVar1 < 0xccd) {
         if (iVar2 < 0) {
             iVar2 = -iVar2;

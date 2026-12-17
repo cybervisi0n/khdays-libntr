@@ -1,8 +1,12 @@
 /* Moves the two trail nodes along one joint (offsets 0x800/0x1000) and a third node to another
  * joint. NNS_G3dGetResultMtx fills one 4x3 matrix, whose last row is the joint's position. */
 
+#include "nitro/fx/fx_vec.h"
+#include "nnsys/g3d/util.h"
+
+
 #include "game/engine.h"
-#include "nitro/fx.h"
+#include "nitro/fx/fx.h"
 
 
 
@@ -24,7 +28,7 @@ void Ov249_SyncEffectNodesToJoints(struct A *a0, struct B *sl) {
     VecFx32 work;
     int i;
 
-    if (NNS_G3dGetResultMtx(a0->p88 + 0x20, &mtx, 0, sl->f3b4) != 0) {
+    if (NNS_G3dGetResultMtx((const NNSG3dRenderObj *)(a0->p88 + 0x20), (MtxFx43 *)&mtx, (MtxFx33 *)0, sl->f3b4) != 0) {
         char *p;
         Srt_SetTranslation((char *)sl + 0x3e0, (const VecFx32 *)&mtx._30);
 
@@ -40,7 +44,7 @@ void Ov249_SyncEffectNodesToJoints(struct A *a0, struct B *sl) {
         }
     }
 
-    if (NNS_G3dGetResultMtx(a0->p88 + 0x20, &mtx, 0, sl->f3b8) == 0)
+    if (NNS_G3dGetResultMtx((const NNSG3dRenderObj *)(a0->p88 + 0x20), (MtxFx43 *)&mtx, (MtxFx33 *)0, sl->f3b8) == 0)
         return;
 
     Srt_SetTranslation((char *)sl + 0x64 + 0x400, (const VecFx32 *)&mtx._30);

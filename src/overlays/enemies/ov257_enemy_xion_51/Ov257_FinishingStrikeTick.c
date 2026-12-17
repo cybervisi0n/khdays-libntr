@@ -11,6 +11,9 @@
  * byte clears, the +0x4c delay is drawn from the owner's [+0x224, +0x228] range, +0x50 clears and
  * sub-state 2 is requested. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -52,7 +55,7 @@ static inline int RandRange(int lo, int hi)
     return lo + RandNextScaled(d + 1);
 }
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -84,7 +87,7 @@ void Ov257_FinishingStrikeTick(int *node)
         return;
     }
     Ov257_SteerToTarget(state, state[0x18], &dir, &speed);
-    ScaleVec3Fx12(speed, &dir, (VecFx32 *)(state + 4));
+    ScaleVec3Fx12((int)speed, &dir, (VecFx32 *)(state + 4));
     state[0x11] += *(int *)(node[0] + 0x2c);
     n = state[0x11];
     if (n > 0 && n < 0xfff) {
@@ -92,7 +95,7 @@ void Ov257_FinishingStrikeTick(int *node)
         Sphere sphere;
 
         sphere.center = *(VecFx32 *)(*(int *)(*state + 0x3d4) + 0x14);
-        VEC_Add(&sphere.center, state + 4, &sphere.center);
+        VEC_Add((const VecFx32 *)&sphere.center, (const VecFx32 *)(state + 4), (VecFx32 *)&sphere.center);
         sphere.nRadius = 0x4000;
         n = Ov107_CollectSphereOverlaps(*state, &sphere, hits);
         for (i = 0; i < n; i++) {
@@ -100,7 +103,7 @@ void Ov257_FinishingStrikeTick(int *node)
             Cmd14 msg;
 
             obj = hits[i];
-            VEC_Subtract((void *)(obj + 0x74), &sphere.center, &push);
+            VEC_Subtract((const VecFx32 *)(obj + 0x74), (const VecFx32 *)&sphere.center, &push);
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x400, &push, &push);
             if (Ov107_InvokeHitCallback(hits[i], *state, *state, 6, &push, 0) == 0) {
@@ -121,8 +124,8 @@ void Ov257_FinishingStrikeTick(int *node)
         Segment seg;
 
         seg = *(Segment *)(*(int *)(*state + 0x3c4) + 0x78);
-        VEC_Add(&seg.p0, state + 4, &seg.p0);
-        seg.nRadius = FX_Mul(seg.nRadius, 0x2800);
+        VEC_Add((const VecFx32 *)&seg.p0, (const VecFx32 *)(state + 4), (VecFx32 *)&seg.p0);
+        seg.nRadius = Local_FX_Mul(seg.nRadius, 0x2800);
         count = Ov107_CollectSegmentOverlaps(*state, &seg, hits);
         for (j = 0; j < count; j++) {
             VecFx32 push;
@@ -132,7 +135,7 @@ void Ov257_FinishingStrikeTick(int *node)
             if ((*((u8 *)state + 0x75) & (1 << *(u16 *)(sweepObj + 2))) != 0) {
                 continue;
             }
-            VEC_Subtract((void *)(sweepObj + 0x74), &seg.p0, &push);
+            VEC_Subtract((const VecFx32 *)(sweepObj + 0x74), (const VecFx32 *)&seg.p0, &push);
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x400, &push, &push);
             if (Ov107_InvokeHitCallback(hits[j], *state, *state, 6, &push, 0) == 0) {

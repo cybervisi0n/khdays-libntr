@@ -11,9 +11,14 @@
  * the tick when the step hits a wall, finds no floor within 0x300, or the +0x20 distance reaches
  * 32.0. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 typedef struct { int value; } Fx32;
 typedef struct { int w[4]; } Quat;
@@ -40,7 +45,6 @@ extern int Ov107_InvokeHitCallback(int hit, int a, int b, int kind, VecFx32 *pus
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
 extern void func_ov107_020c0b90(int actor, int a, VecFx32 v, int b);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
-extern fx16 FX_Atan2(int y, int x);
 extern void *Collision_CastRay(void *collision, VecFx32 *origin, VecFx32 *dir);
 extern int *Collision_CastSphereEx(void *collision, VecFx32 *origin, VecFx32 *dir, int radius, void *ignore);
 
@@ -75,20 +79,20 @@ void Ov266_TrailTick(int *node)
     for (i = 0; n == 0 && i + 1 < 3; i++) {
         VecFx32 *cur = &((VecFx32 *)(state + 0x10))[i];
 
-        VEC_Subtract((VecFx32 *)((char *)(state + 0x10) + (i * 12 + 12)), cur, &d);  /* pts[i + 1] */
-        obb.extent[2] = VEC_Normalize(&d, &obb.axisZ) / 2;
+        VEC_Subtract((const VecFx32 *)((char *)(state + 0x10) + (i * 12 + 12)), cur, &d);  /* pts[i + 1] */
+        obb.extent[2] = VEC_NormalizeRet(&d, (VecFx32 *)&obb.axisZ) / 2;
         if (obb.extent[2] == 0) {
             break;
         }
         obb.axisY = data_02042264;
-        VEC_CrossProduct(&obb.axisY, &obb.axisZ, &obb.axisX);
+        VEC_CrossProduct((const VecFx32 *)&obb.axisY, (const VecFx32 *)&obb.axisZ, (VecFx32 *)&obb.axisX);
         obb.extent[0] = obb.extent[1] = *(int *)(*state + 0x80) / 3;
         ScaleVec3Fx12(0x800, &d, &obb.center);
-        VEC_Add(&obb.center, cur, &obb.center);
+        VEC_Add((const VecFx32 *)&obb.center, cur, (VecFx32 *)&obb.center);
         n = Ov107_CollectCapsuleOverlaps(*(int *)(*state + 0x38c), &obb, hits);
     }
     for (i = 0; i < n; i++) {
-        VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x74), &dir);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &dir);
         VEC_Normalize(&dir, &at);
         dir.y = 0;
         VEC_Normalize(&dir, &dir);
@@ -96,7 +100,7 @@ void Ov266_TrailTick(int *node)
         if (Ov107_InvokeHitCallback(hits[i], *state, *(int *)(*state + 0x38c), 3, &dir, 0) != 0) {
             ScaleVec3Fx12(*(int *)(*state + 0x80), &at, &at);
             VEC_Add(&at, &dir, &at);
-            VEC_Add(&at, &sphere.c, &at);
+            VEC_Add(&at, (const VecFx32 *)&sphere.c, &at);
             Ov107_BuildAndSendUpdate(state[0], 0, 0x4f, (void *)state[1]);
             func_ov107_020c0b90(*(int *)(*state + 0x38c), 3, at, 0);
             *(u8 *)(*state + 0x1c7) = 2;
@@ -104,7 +108,7 @@ void Ov266_TrailTick(int *node)
             return;
         }
     }
-    VEC_Subtract((void *)state[1], (void *)(state + 0xd), &d);
+    VEC_Subtract((const VecFx32 *)state[1], (const VecFx32 *)(state + 0xd), &d);
     *(VecFx32 *)(state + 0xd) = *(VecFx32 *)state[1];
     state[0xb] += *(int *)(*node + 0x2c);
     if (state[0xb] >= 0x300) {

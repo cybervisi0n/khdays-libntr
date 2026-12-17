@@ -6,6 +6,10 @@
  * reaction 0 mode 0x4e at it. Past 0.73 reaction 0x16b mode 4 fires once (+0x38) at the +0x398 bone.
  * Once the +4 rig is idle, +0x30 rerolls within the owner's +0x224..+0x228 range and move 2 follows. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -27,7 +31,6 @@ struct Capsules { char pad[0x3a0]; int handles[3]; };
 
 extern int Ov107_FindNearestObject(int actor, int mode);
 
-extern fx16 FX_Atan2(int x, int z);
 extern int Ov107_CollectSphereOverlaps(int actor, Sphere *sphere, int *out);
 extern int Ov253_IdIsFree(int item, int hit);
 
@@ -72,7 +75,7 @@ void Ov253_TickSpin(int *node)
     state[5] = *(int *)(node[0] + 0x2c) * 0x1e / 5;
     state[9] = Ov107_FindNearestObject(*state, 0);
     if (state[9] != 0) {
-        VEC_Subtract((void *)(state[9] + 0x190), (void *)state[2], &diff);
+        VEC_Subtract((const VecFx32 *)(state[9] + 0x190), (const VecFx32 *)state[2], &diff);
         state[4] = FX_Atan2(diff.x, diff.z);
     }
     state[7] += *(int *)(node[0] + 0x2c);
@@ -89,7 +92,7 @@ void Ov253_TickSpin(int *node)
 
                 owner = *state;
                 if (Ov253_IdIsFree(owner, hits[i]) != 0) {
-                    VEC_Subtract((void *)(hits[i] + 0x74), &sphere.pos, &d);
+                    VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&sphere.pos, &d);
                     VEC_Normalize(&d, &d);
                     ScaleVec3Fx12(0x800, &d, &push);
                     packet.vNormal = push;

@@ -8,6 +8,9 @@
  * receives note 4 of data_ov235_020d24d0, animation 0x21 plays and the tick hands over to
  * Ov235_HoverTick. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -54,7 +57,8 @@ void Ov235_DashTick(int *node)
     state[0x10] = *(int *)(node[0] + 0x2c) * 30 / 4;
     ScaleVec3Fx12(0x2000, (VecFx32 *)(state + 0x1a), (VecFx32 *)(state + 4));
     seg.p0 = *(VecFx32 *)(*(int *)(*state + 0x3ac) + 0x14);
-    seg.nLength = VEC_Normalize((VecFx32 *)(state + 4), &seg.dir);
+    seg.nLength = VEC_Mag((const VecFx32 *)(state + 4));
+    VEC_Normalize((const VecFx32 *)(state + 4),(VecFx32 *)&seg.dir);
     seg.nRadius = 0xc00;
     n = Ov107_CollectSegmentOverlaps(*state, &seg, hits);
     i = 0;
@@ -70,8 +74,8 @@ void Ov235_DashTick(int *node)
                 proj.x = (int)((t * seg.dir.x + 0x80000000LL) >> 32);
                 proj.y = (int)((t * seg.dir.y + 0x80000000LL) >> 32);
                 proj.z = (int)((t * seg.dir.z + 0x80000000LL) >> 32);
-                VEC_Add(&seg.p0, &proj, &proj);
-                VEC_Subtract((void *)(obj + 0x74), &proj, &push);
+                VEC_Add((const VecFx32 *)&seg.p0, &proj, &proj);
+                VEC_Subtract((const VecFx32 *)(obj + 0x74), &proj, &push);
                 push.y = 0;
                 VEC_Normalize(&push, &push);
                 push.y = 0x800;

@@ -8,6 +8,9 @@
  * ov208_020cfc04 (an 11-word copy). See codegen-cracks.md.
  */
 
+#include "nnsys/g3d/model.h"
+
+
 extern void Scene_DrawNode(unsigned short *a);
 
 extern unsigned char data_0204c240;
@@ -44,7 +47,7 @@ void func_ov022_0209d3a0(int param_1) {
     *(unsigned short *)(param_1 + 0x850) =
         (unsigned short)(*(unsigned short *)(*(int *)(param_1 + 0x20) + 0x80) - 0x8000) + 0x8000;
     *(unsigned short *)(param_1 + 0x7d4) = *(unsigned short *)(param_1 + 0x7d4) | 0x20;
-    NNS_G3dMdlSetMdlCullMode(*(int *)(param_1 + 0x84c), 1, 0, iVar2);
+    NNS_G3dMdlSetMdlCullMode((NNSG3dResMdl *)(*(int *)(param_1 + 0x84c)), 1, 0, iVar2);
     Scene_DrawNode((unsigned short *)(param_1 + 0x7d4));
-    NNS_G3dMdlSetMdlCullModeAll(*(int *)(param_1 + 0x84c), 3);
+    NNS_G3dMdlSetMdlCullModeAll((NNSG3dResMdl *)(*(int *)(param_1 + 0x84c)), 3);
 }

@@ -2,12 +2,11 @@
  * 0xae byte when flag bit 4 is set, else -1), the current matrix is read back (02016294) and its
  * translation stored in the actor's +0x39c point. */
 
+#include "nnsys/g3d/util.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct { int m[9]; VecFx32 trans; } MtxFx43;
-
-
 
 void Ov218_CaptureJoint(int node)
 {
@@ -19,5 +18,5 @@ void Ov218_CaptureJoint(int node)
         return;
     }
     NNS_G3dGetCurrentMtx(&mtx, 0);
-    *(VecFx32 *)(actor + 0x39c) = mtx.trans;
+    *(VecFx32 *)(actor + 0x39c) = *(VecFx32 *)&mtx.m[3][0];
 }

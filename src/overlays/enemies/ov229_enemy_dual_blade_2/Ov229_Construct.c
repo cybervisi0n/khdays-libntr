@@ -8,6 +8,9 @@
  * and 4/2 (1.0); reserves the +0x22c/+0x144 handles of a placement of scale 2.0 (+0x3ac, +0x3b0),
  * creates the eight +0x3c0 projectiles (020d5c84) and loads sound 0x12b. */
 
+#include "nnsys/g3d/model.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/archive.h"
@@ -120,7 +123,7 @@ void Ov229_Construct(char *self)
         Ov107_EnqueueValue(self, ((struct Pairs *)self)->pairs[i].res = node);
         *(int *)(((struct Pairs *)self)->pairs[i].res + 0x5c) |= 2;
         if (i >= 1) {
-            NNS_G3dMdlSetMdlPolygonID(*(int *)(*(int *)(((struct Pairs *)self)->pairs[i].res + 0x88) + 0x78), 0, frame);
+            NNS_G3dMdlSetMdlPolygonID((NNSG3dResMdl *)(*(int *)(*(int *)(((struct Pairs *)self)->pairs[i].res + 0x88) + 0x78)), 0, frame);
             frame++;
             if (frame >= 0x1f) {
                 frame = 3;

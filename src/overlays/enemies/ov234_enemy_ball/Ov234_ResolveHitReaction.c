@@ -1,6 +1,10 @@
 /* Resolves a hit on the enemy: computes the damage and, when it lands, picks a reaction (knockback
  * direction from the hit, random stagger) and sends it; returns whether the hit counts. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -70,7 +74,6 @@ extern const short data_0203d210[];
 extern int Ov107_CalcHitDamage();
 extern void Ov107_BuildAndSendUpdate(struct Ov234Actor *, int, u16, int);
 extern void ScaleVec3Fx12(int, VecFx32 *, VecFx32 *);
-extern fx16 FX_Atan2(int, int);
 
 extern void func_ov107_020c0b90(struct Ov234Object *, int,
                                 VecFx32, int);
@@ -143,7 +146,7 @@ int Ov234_ResolveHitReaction(struct Ov234Actor *self, void *source,
         FX_Atan2(work->velocity28.x, work->velocity28.z);
 
     if (hit->flags.low & 0x20) {
-        VEC_Normalize(&work->velocity28, &normalized);
+        VEC_Normalize((const VecFx32 *)&work->velocity28, &normalized);
         if (RandNextScaled(100) < 50) {
             work->angle34 = work->angle38 =
                 work->angle34 - Rand16NextScaled(0x1922);

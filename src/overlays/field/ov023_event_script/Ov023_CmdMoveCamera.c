@@ -11,6 +11,9 @@
  * camera is finished (02021418 with no outputs), linked from its live twin (+0) and the
  * current camera index dropped by 2.  Returns 1. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -159,12 +162,12 @@ int Ov023_CmdMoveCamera(Ov023ScriptCtx *pCtx, Ov023Operand *pOperand)
     case 2:
         pszName = ByteCode_ResolveOperand(pCtx, pOp);
         if (strncmp(pszName, gOv023AnchorPosName, 9) == 0) {
-            VEC_Add(&pCamera->vPos, &pCtx->pEvent->aAnchorPos[pszName[9]], &pCamera->vPos);
+            VEC_Add((const VecFx32 *)&pCamera->vPos, (const VecFx32 *)(&pCtx->pEvent->aAnchorPos[pszName[9]]), (VecFx32 *)&pCamera->vPos);
             pCamera->nTargetActor = 0x40;
         } else {
             pPlacement = EntityMgr_FindCollEntry(0, pszName);
             pCamera->nTargetActor = 0x40;
-            VEC_Add(&pCamera->vPos, &pPlacement->vPos, &pCamera->vPos);
+            VEC_Add((const VecFx32 *)&pCamera->vPos, (const VecFx32 *)&pPlacement->vPos, (VecFx32 *)&pCamera->vPos);
         }
         break;
     }

@@ -9,6 +9,10 @@
  * 0207fbc8, hit 0207fd98, node 0207fec0, owner 0207fed4, 0207fee0, 0207fee8 at +0x3c) and stamps
  * kind 0x11.  The prize box is ov021's box holding one prize of a shuffled list. */
 
+#include "nitro/mi/memory.h"
+#include <string.h>
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -71,8 +75,6 @@ typedef struct Ov021PrizeBoxDef {
 } Ov021PrizeBoxDef;
 
 extern void *Ov002_CreateEntryPool(int headerSize, int entrySize, int count);
-extern char *strncpy(char *pDst, const char *pSrc, unsigned int nLen);
-extern void  MI_CpuCopy8(const void *pSrc, void *pDst, unsigned int nSize);
 extern void Ov021_PrizeBoxHandleMessage(void);
 extern void Ov021_tailDispatch(void);
 extern void Ov021_PrizeBoxRefresh(void);

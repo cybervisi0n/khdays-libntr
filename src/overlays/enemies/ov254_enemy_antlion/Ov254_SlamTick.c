@@ -7,8 +7,12 @@
  * tick hands over to Ov254_AiStep_QueueAction0OnAnimEnd. Past 0.5 without a hit it ends the same way without the
  * hit effects. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { VecFx32 p0; VecFx32 dir; int nLength; int nRadius; } Segment;
 typedef struct { u16 lo : 8; u16 hi : 8; } Hw60;
@@ -48,9 +52,9 @@ void Ov254_SlamTick(int *node)
         seg.nRadius = 0x1800;
         n = Ov107_CollectSegmentOverlaps(*(int *)(*state + 0x38c), &seg, hits);
         for (i = 0; i < n; i++) {
-            VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x74), &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
             push.y = 0;
-            if (VEC_Normalize(&push, &push) == 0) {
+            if (VEC_NormalizeRet(&push, &push) == 0) {
                 push = data_02042258;
             }
             ScaleVec3Fx12(0x2000, &push, &push);

@@ -9,6 +9,9 @@
  * Codegen: the +0x390 owner is read through the OwnerOf accessor (the plain dereference swaps the
  * owner and record-index registers). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -77,7 +80,7 @@ void Ov258_SwingTick_2(int *node)
                 if (*(int *)(hits[i] + 0x1c4) == 0) {
                     goto next;
                 }
-                VEC_Subtract((VecFx32 *)(hits[i] + 0x74), (VecFx32 *)(*state + 0x74), &push);
+                VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
                 VEC_Normalize(&push, &push);
                 push.z += 0x4000;
                 push.y += 0x1000;

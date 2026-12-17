@@ -1,6 +1,5 @@
 extern char *NNSi_FndGetCurrentRootHeap(void);
 extern void StoreGlobalPtrArray4At0c(int slot, void *handler);
-extern void MI_CpuFill8(void *dst, int value, unsigned size);
 extern void func_ov022_0208a1a4(void);
 extern int Session_GetLocalPlayerIndex(void);
 extern void Ov022_PublishRecord(void);
@@ -12,6 +11,9 @@ extern char *data_ov022_020b2ea4;
 
 /* Sets the pause menu up: registers its four input handlers, clears the state block and -- on
  * the single-card path -- invalidates the four peer slots. Returns the tick handler. */
+
+#include "nitro/mi/memory.h"
+
 void *Ov022_SetupPauseMenu(void) {
     char *self = NNSi_FndGetCurrentRootHeap();
     int i;

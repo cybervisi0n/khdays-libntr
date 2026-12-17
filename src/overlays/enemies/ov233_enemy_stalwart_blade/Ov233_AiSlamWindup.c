@@ -7,15 +7,11 @@
  * via data_0203d210 (see codegen-cracks.md), build a MtxFx33, and rotate the owner's offset
  * vector into ctx+0x10. */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
-
-typedef struct {
-    int m[9];
-} MtxFx33;
-
-extern void MTX_RotY33_(MtxFx33 *mtx, int sinVal, int cosVal);
-extern void MTX_MultVec33(const VecFx32 *v, const MtxFx33 *m, VecFx32 *dst);
 extern void Ov233_startAnim(int owner, int a);
 extern void SetIndexedSlot(int self, int action, void *cb);
 extern void Ov233_AiSlamLeap(void);

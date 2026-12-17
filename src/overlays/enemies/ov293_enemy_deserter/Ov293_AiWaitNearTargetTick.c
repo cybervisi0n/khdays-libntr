@@ -1,6 +1,9 @@
 /* Tracks the nearest target; queues action 4 on the check interval, or once the gap reaches 0x3000.
  */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "nitro/types.h"
 #include "game/ai_task.h"
 

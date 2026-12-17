@@ -2,6 +2,9 @@
  * clears +0x28 and the +0x40 byte, then from the height gap (020ccda4, flat) computes the
  * fraction of 5.0 still to fall (clamped 0..5.0) and its ratio (FX_Inv against 5.0) scaled by
  * 0.925 into the +0x20 z speed (x/y zero), and hands the node to 020cd9f4. */
+
+#include "nitro/fx/fx_cp.h"
+
 extern void Ov245_SetNodeMode3(int actor);
 extern int Ov245_TargetHeightGap(int *node, int flat);
 

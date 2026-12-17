@@ -23,6 +23,9 @@
  * are declared heading, axis copy, forward, facing.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -74,7 +77,7 @@ extern void  ScaleVec3Fx12(int nScale, const VecFx32 *pSrc, VecFx32 *pDst);   /*
 extern int   Ov231_ProbeGround(DiveNode *pNode, const VecFx32 *pDir, int nArg); /* probe for a hit */
 extern void  SetIndexedSlot(DiveNode *pNode, int nSlot, void *pValue);   /* SetIndexedSlot */
 
-static inline fx32 FX_Mul(fx32 a, fx32 b)
+static inline fx32 Local_FX_Mul(fx32 a, fx32 b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -123,7 +126,7 @@ void Ov231_AiDiveTick(DiveNode *pNode)
         Ov231_AcquireTarget(pNode);
         Vec3TransformViaTempMtx(&vForward, pState->pSelf->srt, &data_02042258);
         VEC_DotProduct(&vFacing, &vForward);
-        nSide = FX_Mul(vFacing.x, vForward.z) - FX_Mul(vFacing.z, vForward.x) < 0 ? 1 : -1;
+        nSide = Local_FX_Mul(vFacing.x, vForward.z) - Local_FX_Mul(vFacing.z, vForward.x) < 0 ? 1 : -1;
         if (pState->nTurn != nSide) {
             pState->nAngle -= pState->nTurn * FX32_PI_HALF;
         }

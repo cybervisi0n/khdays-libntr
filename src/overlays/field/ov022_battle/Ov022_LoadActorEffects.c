@@ -9,6 +9,9 @@
  * slot pool and the action owner's run.
  */
 
+#include "nitro/os/common/printf.h"
+
+
 /* Ov022Actor */
 
 #include "nitro/types.h"

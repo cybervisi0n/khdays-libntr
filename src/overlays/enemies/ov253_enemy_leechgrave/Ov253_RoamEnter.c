@@ -5,6 +5,8 @@
  * the +0x10 / +0x14 headings take another draw from the same bounds, the sub-state takes the
  * +0x1c9 byte and the node slot is released. */
 
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -16,7 +18,7 @@ extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const struct Ov253Bounds data_ov253_020d49b8;
 extern const short data_0203d210[];
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 static inline unsigned short FX_RadToIdx(int rad) {
@@ -49,8 +51,8 @@ void Ov253_RoamEnter(int *node) {
     item = *(int *)(*state + 0x384);
     sinIdx = FX_RadToIdx(angle);
     pos = *(VecFx32 *)(item + 0xb0);
-    pos.x += FX_Mul(data_0203d210[(sinIdx >> 4) << 1], scale);
-    pos.z += FX_Mul(data_0203d210[((sinIdx >> 4) << 1) + 1], scale);
+    pos.x += Local_FX_Mul(data_0203d210[(sinIdx >> 4) << 1], scale);
+    pos.z += Local_FX_Mul(data_0203d210[((sinIdx >> 4) << 1) + 1], scale);
     Ov107_MoveNodeAndRelayout((Actor *)(*state), &pos);
     state[4] = state[5] = lo + RandNextScaled((span < 0 ? -span : span) + 1);
     *(signed char *)(*state + 0x1c7) = *(signed char *)(*state + 0x100 + 0xc9);

@@ -6,6 +6,9 @@
  * 0x172/5 (charged, +0x424) or 4 at the +8 point and is knocked back at the entity (mode 6 for
  * moves 3-7, else 0), and the entity is marked. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -45,10 +48,10 @@ void Ov259_HelperFlightStep(int *node)
         if (*((u8 *)state + 0x38) & bit) {
             continue;
         }
-        VEC_Subtract((VecFx32 *)(hits[i] + 0x74), (VecFx32 *)(*state + 0x74), &push);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
         VEC_Normalize(&push, &away);
         ScaleVec3Fx12(0x400, &push, &push);
-        VEC_Add(&push, (VecFx32 *)(state + 6), &push);
+        VEC_Add(&push, (const VecFx32 *)(state + 6), &push);
         if (*(int *)(*state + 0x39c) != 0) {
             push.y = -0x2000;
         }

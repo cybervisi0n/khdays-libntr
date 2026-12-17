@@ -14,7 +14,11 @@
  * Codegen: compiled with opt_dead_assignments and opt_strength_reduction off (push/pop scoped);
  * the phase slot is addressed as `*state + j * 4 + 0x4d0` before the call, as in the ROM. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 typedef struct { int x, y, z; } Vec3;
 struct hw60 { unsigned short lo : 8, hi : 8; };
@@ -84,7 +88,7 @@ void Ov245_BossMotionTick(int *node) {
     case 4:
     case 7:
     case 9:
-        if (VEC_Normalize(&back, &pos) != 0) {
+        if (VEC_NormalizeRet((const VecFx32 *)&back, (VecFx32 *)&pos) != 0) {
             *(Vec3 *)(state + 3) = data_02041dc8;
         }
         break;
@@ -114,12 +118,12 @@ void Ov245_BossMotionTick(int *node) {
         }
     }
     *(int *)(actor + 0x4c4) = moving3;
-    VEC_Add((Vec3 *)(state + 3), &back, (Vec3 *)(state + 3));
+    VEC_Add((const VecFx32 *)((Vec3 *)(state + 3)), (const VecFx32 *)&back, (VecFx32 *)((Vec3 *)(state + 3)));
     ScaleVec3Fx12((*(int *)(node[0] + 0x2c) << 12) / 0x88, (Vec3 *)(state + 3), &step);
     if ((((struct hw60 *)(*state + 0x60))->lo & 1) != 0) {
         scene = *(int *)(*state + 4);
         query = *(struct Ov245Query *)(*state + 0x3bc);
-        VEC_Add(&query.pos, &step, &query.pos);
+        VEC_Add((const VecFx32 *)&query.pos, (const VecFx32 *)&step, (VecFx32 *)&query.pos);
         entry = List_First((void *)(scene + 0xa8));
         other = entry == 0 ? 0 : *entry;
         while (other != 0) {

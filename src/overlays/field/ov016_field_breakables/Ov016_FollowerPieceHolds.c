@@ -4,6 +4,10 @@
  * it holds only when it is within nRange + 0x1800 of the anchor pAt and the angle between
  * (pFrom - pAt) and (piece - pAt) is inside the half-cone nCone / 2 (cos from the sin/cos table).  nAngle is not used. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

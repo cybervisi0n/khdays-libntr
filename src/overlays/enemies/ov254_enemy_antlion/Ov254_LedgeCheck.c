@@ -4,6 +4,9 @@
  * the hit normal faces the actor's +0x114 direction (dot below -0.5) the actor is knocked back in
  * place (mode 0xa), the next move is 0xa and 1 is returned; otherwise 0. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -31,17 +34,17 @@ int Ov254_LedgeCheck(int *state)
     int k;
 
     if (((struct Flag17a *)(*state + 0x17a))->b1) {
-        VEC_Subtract((VecFx32 *)state[2], (VecFx32 *)(state + 9), &dir);
+        VEC_Subtract((const VecFx32 *)state[2], (const VecFx32 *)(state + 9), &dir);
         if (VEC_Mag(&dir) >= 0x333) {
             k = ANG2IDX(state[0xc]) * 2;
             dir.x = data_0203d210[k];
             dir.y = 0;
             dir.z = data_0203d210[k + 1];
             ScaleVec3Fx12(0x3d99, &dir, &dir);
-            VEC_Add(&dir, (VecFx32 *)state[2], &dir);
+            VEC_Add(&dir, (const VecFx32 *)state[2], &dir);
             if (Collision_CastSphere(*(void **)(item + 0x7c), &dir, (VecFx32 *)(state + 3), 0x3d98) != 0) {
-                VEC_Normalize((VecFx32 *)(*state + 0x114), &facing);
-                VEC_Normalize((VecFx32 *)(state + 3), &normal);
+                VEC_Normalize((const VecFx32 *)(*state + 0x114), &facing);
+                VEC_Normalize((const VecFx32 *)(state + 3), &normal);
                 if (VEC_DotProduct(&facing, &normal) < -0x800) {
                     func_ov107_020c0b90(*state, 0xa, data_02041dc8, 0);
                     *(signed char *)(*state + 0x1c7) = 0xa;

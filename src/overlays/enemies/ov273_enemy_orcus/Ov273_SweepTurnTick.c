@@ -6,6 +6,10 @@
  * Once t reaches 1.0 the timer and +0x7c clear, effect 0x162 (kind 6) spawns at the anchor from
  * the +0x384 model and the node moves to 020d0d8c; otherwise the common 020d1364 step runs. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -42,7 +46,7 @@ void Ov273_SweepTurnTick(int *node) {
     state[6] += *(int *)(node[0] + 0x2c);
     t = FX_Div(state[6], 0x1000);
     if (t > 0x1000) t = 0x1000;
-    VEC_Subtract((VecFx32 *)(state + 0x1c), (VecFx32 *)state[1], &dir);
+    VEC_Subtract((const VecFx32 *)(state + 0x1c), (const VecFx32 *)state[1], &dir);
     VEC_Normalize(&dir, &dir);
     Quat_FromTwoVectors((void *)(state + 0xc), &data_02042258, &dir);
     Quat_Slerp(state + 8, *(int *)(node[0] + 0x2c) * 30 / 5, state + 8, state + 0xc);
@@ -50,7 +54,7 @@ void Ov273_SweepTurnTick(int *node) {
     ScaleVec3Fx12(state[7], &fwd, &fwd);
     ScaleVec3Fx12(t, &fwd, &fwd);
     ScaleVec3Fx12(0x1000 - t, (VecFx32 *)(state + 0x19), (VecFx32 *)(state + 3));
-    VEC_Add((VecFx32 *)(state + 3), &fwd, (VecFx32 *)(state + 3));
+    VEC_Add((const VecFx32 *)(state + 3), &fwd, (VecFx32 *)(state + 3));
     *(struct m4 *)(state + 0x10) = *(struct m4 *)(state + 8);
     if (t >= 0x1000) {
         state[6] = 0;

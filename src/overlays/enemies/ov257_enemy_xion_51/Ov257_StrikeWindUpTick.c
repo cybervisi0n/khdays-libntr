@@ -4,6 +4,10 @@
  * about data_02042264. Once the +0xc idle byte clears, animation 0x11 plays, +0x76 clears and the
  * tick hands over to Ov257_StrikeTick. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -13,7 +17,6 @@ typedef struct { int w[4]; } Quat;
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
 extern int Ov107_FindNearestObject(int obj, int kind);
 
-extern fx16 FX_Atan2(int y, int x);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov257_StrikeTick(int *node);
 extern const VecFx32 data_02042264;
@@ -31,7 +34,7 @@ void Ov257_StrikeWindUpTick(int *node)
     state[0x10] = *(int *)(node[0] + 0x2c) * 30 / 50;
     state[0x18] = Ov107_FindNearestObject(*state, 0);
     if (state[0x18] != 0) {
-        VEC_Subtract((void *)(state[0x18] + 0x74), (void *)(*state + 0x74), &d);
+        VEC_Subtract((const VecFx32 *)(state[0x18] + 0x74), (const VecFx32 *)(*state + 0x74), &d);
         QuatFromAxisAngle((Quat *)(state + 0xb), &data_02042264, FX_Atan2(d.x, d.z));
     }
     if (*(unsigned char *)state[3] != 0) {

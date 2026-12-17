@@ -14,13 +14,13 @@
  * marked not live.
  */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-struct MtxFx33 {
-    int m[3][3];
-};
-
 /* Ov022ActorNode */
 struct ActorNode {
     u8 pad000[0x80];
@@ -98,12 +98,7 @@ struct ReactionCtx {
 extern short data_0203d210[];            /* sin, cos pairs by angle >> 4 */
 
 extern VecFx32 *func_ov022_0208a96c(struct ReactionCtx *pCtx);
-extern void MTX_RotY33_(struct MtxFx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(VecFx32 *pVec, struct MtxFx33 *pMtx,
-                          VecFx32 *pOut);
 
-extern void VEC_Subtract(VecFx32 *a, VecFx32 *b,
-                         VecFx32 *pOut);
 extern void Ov022_BindBlockAnimations(struct ReactionCtx *pCtx, void *pTarget,
                                 u16 *pFlags, int nIndex);
 extern int Ov022_ClampReactionForKind10(int nKind, int nReaction);
@@ -111,7 +106,6 @@ extern void func_ov022_0208acdc(struct ReactionCtx *pCtx, VecFx32 *pAim,
                                 int nReaction);
 extern int Ov022_ValidateTargetRef(struct Actor *pActor);
 extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);
-extern int FX_Atan2Idx(int x, int z);
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc,
                           VecFx32 *pDst);
 extern void func_ov022_020b15a4(void *pLevelAnim, u16 *pBinding);
@@ -122,7 +116,7 @@ typedef char Ov022ResetCarrierRequires32BitUnsigned[(sizeof(unsigned int) == 4) 
 #pragma opt_dead_assignments off
 void Ov022_EnterChainReaction(struct ReactionCtx *pCtx)
 {
-    struct MtxFx33 mtx;
+    MtxFx33 mtx;
     VecFx32 vecAim;
     VecFx32 vecDir;
     VecFx32 vecToTarget;
@@ -141,8 +135,8 @@ void Ov022_EnterChainReaction(struct ReactionCtx *pCtx)
     vecAim = *func_ov022_0208a96c(pCtx);
     nTrig = (nAngle >> ANGLE_STEP) * 2;
     MTX_RotY33_(&mtx, data_0203d210[nTrig], data_0203d210[nTrig + 1]);
-    MTX_MultVec33(&vecAim, &mtx, &vecAim);
-    VEC_Add(&vecAim, &pActor->vecAim, &vecAim);
+    MTX_MultVec33((const VecFx32 *)&vecAim, &mtx, (VecFx32 *)&vecAim);
+    VEC_Add(&vecAim, (const VecFx32 *)&pActor->vecAim, &vecAim);
     Ov022_BindBlockAnimations(pCtx, (u8 *)pCtx->pLevelAnim + 4, &pSlot->nFlags, 0);
     func_ov022_0208acdc(pCtx, &vecAim, Ov022_ClampReactionForKind10(pSlot->nKind, 0));
     /* MWCC ARM32 matching device. Both assignments zero-extend a 32-bit
@@ -160,7 +154,7 @@ void Ov022_EnterChainReaction(struct ReactionCtx *pCtx)
     pSlot->nArmed = (unsigned int)(resetCarrier >> 32);
     pSlot->nMarkNext = (unsigned int)(resetCarrier >> 32);
     if (Ov022_ValidateTargetRef(pActor) != 0) {
-        VEC_Subtract(func_ov022_020ad0c0(pActor), &pActor->vecAim, &vecToTarget);
+        VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(pActor)), (const VecFx32 *)&pActor->vecAim, &vecToTarget);
         nAngle = FX_Atan2Idx(vecToTarget.x, vecToTarget.z);
     }
     nTrig = (nAngle >> ANGLE_STEP) * 2;
@@ -168,7 +162,7 @@ void Ov022_EnterChainReaction(struct ReactionCtx *pCtx)
     vecDir.y = 0;
     vecDir.z = data_0203d210[nTrig + 1];
     ScaleVec3Fx12(pSlot->nAdvance, &vecDir, &vecDir);
-    VEC_Add(&pActor->vecAim, &vecDir, &vecAim);
+    VEC_Add((const VecFx32 *)&pActor->vecAim, &vecDir, &vecAim);
     pSlot->nBackAngle = nAngle;
     pSlot->vecBack = vecAim;
     for (nPart = 0; nPart < pSlot->nParts; nPart++) {

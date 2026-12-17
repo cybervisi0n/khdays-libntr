@@ -5,6 +5,9 @@
  * reaction 0x15f mode 9 fires there and the kind bit is set. Once the +0x50 idle byte clears
  * sub-state 2 is requested and the state ends. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -52,7 +55,7 @@ void Ov268_ShockwaveTick(int *node)
         if (n > 0) {
             do {
                 if (((*((u8 *)state + 0x4e) >> *(u8 *)(hits[i] + 0x1b4)) & 1) == 0) {
-                    VEC_Subtract((void *)(hits[i] + 0x74), &query.vCenter, &push);
+                    VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&query.vCenter, &push);
                     VEC_Normalize(&push, &push);
                     ScaleVec3Fx12(0x800, &push, &push);
                     if (Ov107_InvokeHitCallback(hits[i], *state, *state, 1, &push, 0) != 0) {

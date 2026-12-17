@@ -13,6 +13,9 @@
  * the state ends into state 2, and the delta is kept as the actor's motion.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ActorNode */
 
 #include "nitro/types.h"
@@ -95,10 +98,10 @@ int Ov022_StepAnchoredState(struct Actor *pActor)
         }
         vecFlat = vecDelta;
         vecFlat.y = 0;
-        VEC_Add(&pActor->vecStep, &vecFlat, &pActor->vecStep);
+        VEC_Add((const VecFx32 *)&pActor->vecStep, &vecFlat, (VecFx32 *)&pActor->vecStep);
     } else {
         pActor->nInputMask &= ~INPUT_BIT2;
-        VEC_Add(&pActor->vecAim, &vecDelta, &vecPos);
+        VEC_Add((const VecFx32 *)&pActor->vecAim, &vecDelta, &vecPos);
         Actor_SetVecAndSyncChild(pActor->pNode, &vecPos);
         pPush = pActor->pPush;
         pPush->z = 0;

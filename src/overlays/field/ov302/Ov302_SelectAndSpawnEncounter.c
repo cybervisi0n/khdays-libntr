@@ -5,6 +5,9 @@ extern void *Ov302_CreateEncounterRecord(int rec, void *sub);
  * level window brackets `param_3` (or that starts above it), preferring the
  * lowest window start; if one is found, instantiate it via Ov302_CreateEncounterRecord
  * and append to the list at param_1+0x18. Returns 1 if an entry was appended. */
+
+#include "nnsys/fnd/list.h"
+
 int Ov302_SelectAndSpawnEncounter(int param_1, unsigned short *param_2, unsigned int param_3) {
     int i;
     int ret;

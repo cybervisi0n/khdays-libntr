@@ -10,6 +10,10 @@
  * all dropped.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ActorNode */
 
 #include "nitro/types.h"
@@ -59,7 +63,6 @@ extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);
 
 
            /* VEC_Normalize */
-extern int FX_Atan2Idx(int x, int z);
 extern int Ov022_ClampAngleTowardTarget(struct Actor *pActor, u32 nAngle);  /* Ov022_ClampAngleTowardTarget */
 
 int Ov022_EndAnchoredAction(struct Actor *pActor)
@@ -85,7 +88,7 @@ int Ov022_EndAnchoredAction(struct Actor *pActor)
         }
     } else {
         if (Ov002_List_GetSlot(pActor->nId) != 0 && Ov022_ValidateTargetRef(pActor) != 0) {
-            VEC_Subtract(func_ov022_020ad0c0(pActor), &pActor->vecAim, &vecDir);
+            VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(pActor)), (const VecFx32 *)&pActor->vecAim, &vecDir);
             if (VEC_Mag(&vecDir) != 0) {
                 VEC_Normalize(&vecDir, &vecDir);
             }

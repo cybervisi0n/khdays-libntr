@@ -4,6 +4,9 @@
  * 0.3125, kind 1) with effect 1 and hit sound 0x12d variant 8; the +0x20 age runs up at the frame rate
  * and past 4.0 the record fades (phase 2: the scale drops by a fifth each frame, dying under 1/16). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct { int x, y, z, w; } Quat;
@@ -60,7 +63,7 @@ void Ov237_SparkUpdate(char *owner, int unused, int *ctx)
                     box.ext[2] = 0x900;
                     n = Ov107_CollectCapsuleOverlaps(ctx[3], &box, hits);
                     for (j = 0; j < n; j++) {
-                        VEC_Subtract((VecFx32 *)(hits[j] + 0x190), &p->pos, &push);
+                        VEC_Subtract((const VecFx32 *)(hits[j] + 0x190), (const VecFx32 *)&p->pos, &push);
                         ScaleVec3Fx12(0x800, &push, &push);
                         push.y += 0x500;
                         if (Ov107_InvokeHitCallback(hits[j], ctx[3], ctx[3], 1, &push, 0) != 0) {

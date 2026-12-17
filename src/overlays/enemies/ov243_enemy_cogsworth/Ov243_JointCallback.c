@@ -4,10 +4,11 @@
  * heading (the -Z axis through the joint's rotation) goes to +0x3b0, and the +0x394 item is
  * placed with a pure Y rotation of that heading at (actor +0xb0, subscriber +0x44, actor +0xb8). */
 
-#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_trig.h"
+#include "nnsys/g3d/util.h"
 
-typedef struct { int m[9]; } MtxFx33;
-typedef struct { int m[9]; VecFx32 t; } MtxFx43;
+
+#include "nitro/fx/fx.h"
 typedef struct { int a, b, c, d; } Quat;
 
 
@@ -16,7 +17,6 @@ extern void SrtTransform_SetIdentity(void *transform);
 extern void Srt_SetTranslation(void *transform, const VecFx32 *translation);
 extern void Srt_SetRotationQuat(void *transform, Quat *rotation);
 extern void Vec3TransformViaTempMtx(VecFx32 *out, Quat *rotation, const VecFx32 *in);
-extern fx16 FX_Atan2(int x, int z);
 extern void QuatFromAxisAngle(Quat *out, const VecFx32 *axis, int angle);
 extern const VecFx32 data_0204227c;
 extern const VecFx32 data_02042264;
@@ -41,7 +41,7 @@ void Ov243_JointCallback(int joint)
     if (id == *(unsigned short *)(actor + 0x3a0)) {
         NNS_G3dGetCurrentMtx(&m43, &m33);
         Quat_FromMtx33(&rot, &m33);
-        at = m43.t;
+        at = *(VecFx32 *)&m43.m[3][0];
         *(int *)(*(int *)(actor + 0x9c) + 0x44) += 0x400;
         at.y = *(int *)(*(int *)(actor + 0x9c) + 0x44);
         Vec3TransformViaTempMtx(&fwd, &rot, &data_0204227c);

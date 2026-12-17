@@ -12,6 +12,9 @@
  * slot of the hit-id list and no more of its parts are tested.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022Capsule */
 
 #include "nitro/types.h"
@@ -118,7 +121,7 @@ int Ov022_SweepCapsuleOverParts(struct Actor *pActor, struct Capsule *pCap, void
 
     bHit = 0;
     bOk = 1;
-    VEC_Subtract(&pCap->vecB, &pCap->vecA, &vecDir);
+    VEC_Subtract((const VecFx32 *)&pCap->vecB, (const VecFx32 *)&pCap->vecA, &vecDir);
     if (pActor->pSub == 0) {
         bOk = 0;
     }
@@ -142,8 +145,9 @@ int Ov022_SweepCapsuleOverParts(struct Actor *pActor, struct Capsule *pCap, void
                 }
                 if (pNode != 0 && (pNode->nFlags & PART_ACTIVE) != 0) {
                     query.vecStart = pCap->vecA;
-                    VEC_Subtract(&pCap->vecB, &pCap->vecA, &query.vecDir);
-                    query.nLength = VEC_Normalize(&query.vecDir, &query.vecDir);
+                    VEC_Subtract((const VecFx32 *)&pCap->vecB, (const VecFx32 *)&pCap->vecA, (VecFx32 *)&query.vecDir);
+                    query.nLength = VEC_Mag((const VecFx32 *)&query.vecDir);
+                    VEC_Normalize((const VecFx32 *)&query.vecDir,(VecFx32 *)&query.vecDir);
                     query.nRadius = pCap->nRadius;
                     if (Ov107_HitShape_TestSegment(pNode->pShape, &query, &vecContact) != 0) {
                         bHit = 1;

@@ -11,6 +11,8 @@
  * declared before the node pointer so the two land in the original's registers.
  */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -55,7 +57,6 @@ extern char gOv020UpName[];
 extern char gOv020DownName[];
 
 extern void Ov002_RebindGroupAnimations(const char *name, int a, int b, void *handle);
-extern void MIi_CpuClearFast(int value, void *dst, unsigned int size);
 extern int Ov002_GetSlotTableByte(void *handle);
 extern void Ov002_SetWidgetStateByte(int kind, int layer, int a);
 extern struct TrackEntryGroup *GetTrackEntryBase(int track);

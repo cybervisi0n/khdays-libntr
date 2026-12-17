@@ -12,7 +12,12 @@
  * of the locals -- all 720 were tried -- puts them back.
  */
 
+#include "nnsys/g3d/glbstate.h"
+#include "nnsys/g3d/sbc.h"
+
+
 #include "nitro/types.h"
+#include "stubs.h"
 
 #define CHANNEL_COUNT 5
 #define BIND_STRIDE 0x24

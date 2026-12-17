@@ -1,6 +1,9 @@
 /* Apply the ov259 helper's +0xc step: the owner moves to its +0xb0 position plus the step
  * (020c5c54) and the step resets. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -12,7 +15,7 @@ void Ov259_ApplyHelperStep(int *node)
     int *state = (int *)node[1];
     VecFx32 at;
 
-    VEC_Add((VecFx32 *)(*state + 0xb0), (VecFx32 *)(state + 3), &at);
+    VEC_Add((const VecFx32 *)(*state + 0xb0), (const VecFx32 *)(state + 3), &at);
     Ov107_MoveNodeAndRelayout((Actor *)(*state), &at);
     *(VecFx32 *)(state + 3) = data_02041dc8;
 }

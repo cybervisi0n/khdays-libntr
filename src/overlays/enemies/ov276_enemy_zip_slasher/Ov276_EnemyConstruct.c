@@ -10,6 +10,9 @@
  * registers three reactions (2/3 with a -0x10cc lift, 1/2 and 4/2) and two placements on the
  * +0x22c/+0x144 lists (+0x3ac/+0x3b0) at the zero vector, then loads sound 0x164. */
 
+#include "nnsys/g3d/model.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -157,7 +160,7 @@ void Ov276_EnemyConstruct(char *self)
         Ov107_EnqueueValue(handle, (actor->subs[i].item = value));
         *(int *)(actor->subs[i].item + 0x5c) |= 2;
         if (i >= 1) {
-            NNS_G3dMdlSetMdlPolygonID(*(void **)(*(int *)(actor->subs[i].item + 0x88) + 0x78), 0, polyId);
+            NNS_G3dMdlSetMdlPolygonID((NNSG3dResMdl *)(*(void **)(*(int *)(actor->subs[i].item + 0x88) + 0x78)), 0, polyId);
             polyId++;
             if (polyId >= 0x1f) {
                 polyId = 3;

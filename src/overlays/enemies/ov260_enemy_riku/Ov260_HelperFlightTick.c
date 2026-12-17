@@ -7,6 +7,9 @@
  * to 020d16e4. A blocked path from the last point (+0x1c) or 5.0 of flight also end it (knock-back
  * mode 1, the blocked path with effect 0x14); otherwise +0x1c follows the anchor. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -55,7 +58,7 @@ void Ov260_HelperFlightTick(int *node)
     if (hit != 0) {
         w = *(VecFx32 *)(state + 10);
         ScaleVec3Fixed27(*(int *)((char *)hit + 0xc), &w, &w);
-        VEC_Add(&w, (VecFx32 *)state[6], (VecFx32 *)(state + 0xd));
+        VEC_Add(&w, (const VecFx32 *)state[6], (VecFx32 *)(state + 0xd));
         func_ov107_020c0b90(*state, 0, *(VecFx32 *)(state + 0xd), 0);
         Ov260_PlaySound(*(int *)(*state + 0x390), 0x14, (int)(state + 0xd));
         {
@@ -74,7 +77,7 @@ void Ov260_HelperFlightTick(int *node)
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), Ov260_ShockwaveTick);
         return;
     }
-    VEC_Subtract((VecFx32 *)state[6], (VecFx32 *)(state + 7), &dir);
+    VEC_Subtract((const VecFx32 *)state[6], (const VecFx32 *)(state + 7), &dir);
     if (Collision_CastSphereEx(*(void **)(scene + 0x7c), (VecFx32 *)(state + 7), &dir, *(int *)(owner + 0x80) / 2, 0)) {
         func_ov107_020c0b90(*state, 1, *(VecFx32 *)state[6], 0);
         Ov260_PlaySound(*(int *)(*state + 0x390), 0x14, state[6]);

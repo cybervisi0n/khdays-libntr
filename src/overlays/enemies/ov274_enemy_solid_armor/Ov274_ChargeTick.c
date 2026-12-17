@@ -10,6 +10,9 @@
  * mode 5 at 10 (wrapping), and the +0x24 timer, fed by the owner's rate, ends the charge the
  * same way past 3.0 or once the owner reports a wall (+0x17a bit 1). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -108,11 +111,11 @@ void Ov274_ChargeTick(int *node)
     if (n > 0) {
         tmpl = data_ov274_020d4256;
         do {
-            VEC_Subtract((void *)(hits[i] + 0x74), state->pPos, &d);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)state->pPos, &d);
             if (VEC_DotProduct(&d, &dir) > 0) {
                 if (Ov107_InvokeHitCallback(hits[i], state->pOwner, state->pOwner, 0, &dir, 0) != 0) {
                     msg = tmpl;
-                    VEC_Add((VecFx32 *)(hits[i] + 0x74), (VecFx32 *)(*(int *)(*(int *)(state->pOwner + 0x3b0)) + 4), &at);
+                    VEC_Add((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*(int *)(*(int *)(state->pOwner + 0x3b0)) + 4), &at);
                     ScaleVec3Fx12(0x800, &at, &at);
                     SendPos(state, &msg, &at);
                     Ov107_BuildAndSendUpdate(state->pOwner, 0x163, 6, state->pPos);

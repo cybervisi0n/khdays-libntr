@@ -4,14 +4,15 @@
  * none. Once the partner holds no queued move pose 2 plays, the part takes motion 1, +0x70 and the
  * +0x7b flag clear and the node moves on to 020cdecc. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
-typedef struct { int m[9]; } Mtx33;
-
-extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
 extern int Ov107_FindNearestObject(int obj, int kind);
 
 
@@ -25,7 +26,7 @@ extern const short data_0203d210[];
 void Ov260_ApproachTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 rot;
+    MtxFx33 rot;
     VecFx32 d;
 
     {
@@ -33,15 +34,15 @@ void Ov260_ApproachTick(int *node)
 
         MTX_RotY33_(&rot, data_0203d210[idx], data_0203d210[idx + 1]);
     }
-    MTX_MultVec33((VecFx32 *)(*(int *)(*state + 0x428) + 0x2c), &rot, (VecFx32 *)(state + 8));
+    MTX_MultVec33((const VecFx32 *)((VecFx32 *)(*(int *)(*state + 0x428) + 0x2c)), &rot, (VecFx32 *)(state + 8));
     *(int *)(*state + 0x420) = Ov107_FindNearestObject(*state, 0);
     if (*(int *)(*state + 0x420) != 0) {
-        VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x420) + 0x190), (VecFx32 *)state[4], &d);
-        if (VEC_Normalize(&d, &d) > 0x5800) {
+        VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x420) + 0x190), (const VecFx32 *)state[4], &d);
+        if (VEC_NormalizeRet(&d, &d) > 0x5800) {
             state[0x14] = *(int *)(*state + 0x420) + 0x190;
         } else {
             ScaleVec3Fx12(0x8000, &d, &d);
-            VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x420) + 0x190), &d, (VecFx32 *)(state + 0x11));
+            VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x420) + 0x190), &d, (VecFx32 *)(state + 0x11));
             state[0x14] = (int)(state + 0x11);
         }
     } else {

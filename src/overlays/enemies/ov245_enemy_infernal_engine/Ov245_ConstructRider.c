@@ -75,11 +75,11 @@ void Ov245_ConstructRider(int selfArg) {
                   Ov107_PackTextureHandle(*(int *)(self + 0x3cc), 0x27), 0xc);
     MainBlob_ResetSlotRows(*(int *)(self + 0x384), (void *)(self + 0x3a8));
     *(int *)(self + 0x3a0) = Ov107_CreateNamedResourceBinding(Ov107_PackTextureHandle(*(int *)(self + 0x3cc), 0x32), gOv245MoveName_2);
-    Ov107_Actor_SetAttachSlot(self, 1, 1, 0, 0x1800);
-    Ov107_Actor_SetAttachSlot(self, 2, 1, 0, 0x1800);
+    Ov107_Actor_SetAttachSlot((int)self, 1, 1, 0, 0x1800);
+    Ov107_Actor_SetAttachSlot((int)self, 2, 1, 0, 0x1800);
     *(void **)(self + 0x3a4) = CallocInstance(0x28);
     for (i = 0; i < 5; i++) {
-        void *node;
+        int node;
         if (i < 2) {
             void *os = Ov107_GetActorManager();
             unsigned int kind = pools.id[i] & 0x1ff;
@@ -91,7 +91,7 @@ void Ov245_ConstructRider(int selfArg) {
             node = CreateSubitemInstance0xB4(Ov107_PackTextureHandle(*(int *)(self + 0x3cc), pools.id[i]));
         }
         (*(struct Ov245Slot **)(self + 0x3a4))[i].pItem = (int)node;
-        Ov107_EnqueueValue(self, (*(struct Ov245Slot **)(self + 0x3a4))[i].pItem);
+        Ov107_EnqueueValue((int)self, (*(struct Ov245Slot **)(self + 0x3a4))[i].pItem);
         *(int *)((*(struct Ov245Slot **)(self + 0x3a4))[i].pItem + 0x5c) |= 2;
     }
     pose.pos = data_02041dc8;

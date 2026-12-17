@@ -10,6 +10,7 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { void *a; void *b; void *c; int d; } CollisionHit;
 
@@ -54,7 +55,7 @@ void Ov252_RetreatDecision(int *node)
         return;
     }
     VecSet(&toOrigin, -((VecFx32 *)state[2])->x, 0, -((VecFx32 *)state[2])->z);
-    dist = VEC_Normalize(&toOrigin, &fwd);
+    dist = VEC_NormalizeRet(&toOrigin, &fwd);
     idx = ANG2IDX(state[0x15]);
     VecSet(&fwd, data_0203d210[idx * 2], 0, data_0203d210[idx * 2 + 1]);
     hit = Collision_CastSphereEx(*(void **)(item + 0x7c), (VecFx32 *)state[2], &fwd, *(int *)(*state + 0x80), 0);

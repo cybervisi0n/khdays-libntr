@@ -8,6 +8,9 @@
  * +0x2c vector plus the drift, both turned by the heading (Ov231_rotateVecByOwnerYaw). When the +0x10
  * idle byte clears, sub-state 2 is requested and the tick ends. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct { VecFx32 pos; int radius; } Sphere;
@@ -23,14 +26,6 @@ extern void Ov231_rotateVecByOwnerYaw(void *out, int *self, VecFx32 *vec);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const short data_0203d210[];
 extern const VecFx32 data_02041dc8;
-
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z)
-{
-    int *components = (int *)vec;
-    components[0] = x;
-    components[1] = y;
-    components[2] = z;
-}
 
 void Ov231_LungeTick(int *node)
 {
@@ -69,7 +64,7 @@ void Ov231_LungeTick(int *node)
     Ov231_rotateVecByOwnerYaw(&lift, node, &lift);
     Ov231_rotateVecByOwnerYaw(&v, node, (VecFx32 *)(*(int *)(*state + 0x388) + 0x2c));
     *(VecFx32 *)(state + 0xc) = v;
-    VEC_Add((VecFx32 *)(state + 0xc), &lift, (VecFx32 *)(state + 0xc));
+    VEC_Add((const VecFx32 *)(state + 0xc), &lift, (VecFx32 *)(state + 0xc));
     if (*(unsigned char *)state[4] != 0) {
         return;
     }

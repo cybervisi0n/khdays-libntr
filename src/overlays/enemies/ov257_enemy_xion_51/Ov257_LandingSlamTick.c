@@ -14,6 +14,10 @@
  * ground, the +0x4c delay is drawn from the owner's [+0x224, +0x228] range and sub-state 2 is
  * requested. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -37,7 +41,6 @@ extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 
 extern int Ov107_FindNearestObject(int obj, int kind);
 
-extern fx16 FX_Atan2(int y, int x);
 extern int Ov107_CollectSegmentOverlaps(int owner, Segment *seg, int *hits);
 
 extern int Ov107_InvokeHitCallback(int hit, int owner, int item, int kind, VecFx32 *push, int z);
@@ -58,7 +61,7 @@ static inline int RandRange(int lo, int hi)
     return lo + RandNextScaled(d + 1);
 }
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -82,8 +85,8 @@ void Ov257_LandingSlamTick(int *node)
     int i;
 
     Ov257_SteerToTarget(state, state[0x18], &dir, &speed);
-    ScaleVec3Fx12(speed, &dir, (VecFx32 *)(state + 4));
-    VEC_Add(state + 4, state + 0x19, state + 4);
+    ScaleVec3Fx12((int)speed, &dir, (VecFx32 *)(state + 4));
+    VEC_Add((const VecFx32 *)(state + 4), (const VecFx32 *)(state + 0x19), (VecFx32 *)(state + 4));
     if (((struct Bits17a *)(*state + 0x17a))->b0) {
         state[0x10] = 0;
         state[0x1a] = 0;
@@ -97,7 +100,7 @@ void Ov257_LandingSlamTick(int *node)
     if (target != 0) {
         VecFx32 d;
 
-        VEC_Subtract((void *)(target + 0x74), (void *)(*state + 0x74), &d);
+        VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)(*state + 0x74), &d);
         QuatFromAxisAngle((Quat *)(state + 0xb), &data_02042264, FX_Atan2(d.x, d.z));
     }
     state[0x11] += *(int *)(node[0] + 0x2c);
@@ -108,8 +111,8 @@ void Ov257_LandingSlamTick(int *node)
             Segment seg;
 
             seg = *(Segment *)(((int *)*state)[0xf0 + part] + 0x78);
-            VEC_Add(&seg.p0, state + 4, &seg.p0);
-            seg.nRadius = FX_Mul(seg.nRadius, 0x2000);
+            VEC_Add((const VecFx32 *)&seg.p0, (const VecFx32 *)(state + 4), (VecFx32 *)&seg.p0);
+            seg.nRadius = Local_FX_Mul(seg.nRadius, 0x2000);
             n = Ov107_CollectSegmentOverlaps(*state, &seg, hits);
             i = 0;
             if (i < n) {
@@ -120,7 +123,7 @@ void Ov257_LandingSlamTick(int *node)
 
                     obj = pHits[i];
                     if ((*((u8 *)state + 0x73) & (1 << *(u16 *)(obj + 2))) == 0) {
-                        VEC_Subtract((void *)(obj + 0x74), &seg.p0, &push);
+                        VEC_Subtract((const VecFx32 *)(obj + 0x74), (const VecFx32 *)&seg.p0, &push);
                         VEC_Normalize(&push, &push);
                         ScaleVec3Fx12(0x1000, &push, &push);
                         if (Ov107_InvokeHitCallback(pHits[i], *state, *state, 7, &push, 0) != 0) {
@@ -147,7 +150,7 @@ void Ov257_LandingSlamTick(int *node)
         pos = data_ov257_020d326c;
         msg = data_ov257_020d333c;
         Vec3TransformViaTempMtx(&pos, (void *)(*state + 0xa0), &pos);
-        VEC_Add((void *)(*(int *)(*state + 0x3d8) + 0x14), &pos, &pos);
+        VEC_Add((const VecFx32 *)(*(int *)(*state + 0x3d8) + 0x14), &pos, &pos);
         PACK(msg, scratch2X, *(Fx32 *)&pos.x, 5);
         PACK(msg, scratch2Y, *(Fx32 *)&pos.y, 8);
         PACK(msg, scratch2Z, *(Fx32 *)&pos.z, 11);

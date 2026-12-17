@@ -6,6 +6,9 @@
  * count, a full weight of 16 finishes the blend (Ov023_ScreenBlendDone 02085258) and 1 is
  * returned, else 0. */
 
+#include "nitro/gx/gx.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

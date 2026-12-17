@@ -10,6 +10,11 @@
  * in a host session (bit 2 of data_0204c240) 02023574 run, and for kind 2 the resource 0x2da
  * requested (0203355c).  Returns 1. */
 
+#include "nitro/gx/gx_vramcnt.h"
+#include "nnsys/gfd/VramManager/gfd_FramePlttVramMan.h"
+#include "nnsys/gfd/VramManager/gfd_FrameTexVramMan.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

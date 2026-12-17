@@ -10,6 +10,9 @@
  * timer accumulates the frame rate; past 5.0 the +4 part's +0xa8 flag clears and the tick hands
  * over to Ov236_ReactDecayAimAndCancelAction. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -78,11 +81,11 @@ void Ov236_RollingChargeTick(int *node)
     }
     actor = *state;
     if (((struct Bits17a *)(actor + 0x17a))->b1) {
-        len = VEC_Mag(state + 0xf);
+        len = VEC_Mag((const VecFx32 *)(state + 0xf));
         ScaleVec3Fx12(-0x1000, state + 0xf, &neg);
-        ScaleVec3Fx12(VEC_DotProduct(&neg, (void *)(actor + 0x114)) << 1, (void *)(actor + 0x114), &refl);
+        ScaleVec3Fx12(VEC_DotProduct(&neg, (const VecFx32 *)(actor + 0x114)) << 1, (void *)(actor + 0x114), &refl);
         VEC_Subtract(&refl, &neg, &refl);
-        VEC_Normalize(&refl, state + 0xf);
+        VEC_Normalize(&refl, (VecFx32 *)(state + 0xf));
         ScaleVec3Fx12(len / 2, state + 0xf, state + 0xf);
     }
     q = func_020201b8(0x100000000LL, (long long)(*((signed char *)state + 0x53) + 1));
@@ -101,12 +104,12 @@ void Ov236_RollingChargeTick(int *node)
         state[0x11] += accel;
     }
     cap = (int)((q * 0xc00 + 0x80000000LL) >> 32);
-    speed = VEC_Mag(state + 0xf);
+    speed = VEC_Mag((const VecFx32 *)(state + 0xf));
     if (speed > cap) {
         speed = cap;
     }
     state[0x10] = 0;
-    VEC_Normalize(state + 0xf, state + 0xf);
+    VEC_Normalize((const VecFx32 *)(state + 0xf), (VecFx32 *)(state + 0xf));
     ScaleVec3Fx12(speed, state + 0xf, state + 0xf);
     *(VecFx32 *)(state + 6) = *(VecFx32 *)(state + 0xf);
     cb = (u8 *)state;
@@ -116,14 +119,14 @@ void Ov236_RollingChargeTick(int *node)
         }
     }
     seg = *(Segment *)(**(int **)(*state + 0x3a4) + 0x78);
-    VEC_Add(&seg.p0, state + 6, &seg.p0);
+    VEC_Add((const VecFx32 *)&seg.p0, (const VecFx32 *)(state + 6), (VecFx32 *)&seg.p0);
     seg.nRadius *= 3;
     n = Ov107_CollectSegmentOverlaps(*state, &seg, hits);
     for (i = 0; i < n; i++) {
         if (((u8 *)state)[0x4c + *(u8 *)(hits[i] + 0x1b4)] != 0) {
             continue;
         }
-        VEC_Subtract((void *)(hits[i] + 0x74), (void *)(**(int **)(*state + 0x3a4) + 4), &push);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(**(int **)(*state + 0x3a4) + 4), &push);
         push.y = 0;
         VEC_Normalize(&push, &push);
         ScaleVec3Fx12(0x600, &push, &push);
@@ -141,14 +144,14 @@ void Ov236_RollingChargeTick(int *node)
         }
         ((u8 *)state)[0x4c + *(u8 *)(hits[i] + 0x1b4)] = 8;
         Ov107_BuildAndSendUpdate(*state, 0, 0x4e, &raw);
-        VEC_Subtract((void *)(**(int **)(*state + 0x3a4) + 4), (void *)(hits[i] + 0x74), &normal);
+        VEC_Subtract((const VecFx32 *)(**(int **)(*state + 0x3a4) + 4), (const VecFx32 *)(hits[i] + 0x74), &normal);
         normal.y = 0;
         VEC_Normalize(&normal, &normal);
-        len = VEC_Mag(state + 0xf);
+        len = VEC_Mag((const VecFx32 *)(state + 0xf));
         ScaleVec3Fx12(-0x1000, state + 0xf, &neg2);
         ScaleVec3Fx12(VEC_DotProduct(&neg2, &normal) << 1, &normal, &refl2);
         VEC_Subtract(&refl2, &neg2, &refl2);
-        VEC_Normalize(&refl2, state + 0xf);
+        VEC_Normalize(&refl2, (VecFx32 *)(state + 0xf));
         ScaleVec3Fx12(0x1000, state + 0xf, state + 0xf);
     }
     if (state[0xa] < 0x5000) {

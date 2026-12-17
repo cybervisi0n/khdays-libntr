@@ -4,6 +4,9 @@
  * origin the +0x10 step is pushed outwards by the missing distance; the step then becomes the
  * owner's +0xf0 velocity and resets. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct { int w[4]; } Quat;
@@ -30,11 +33,12 @@ void Ov235_BodyTick(int *node)
     if (state[0x13] >= 0) {
         state[0x13] -= *(int *)(node[0] + 0x2c);
     }
-    VEC_Subtract((void *)state[1], &data_02041dc8, &d);
-    len = VEC_Normalize(&d, &d);
+    VEC_Subtract((const VecFx32 *)state[1], &data_02041dc8, &d);
+    len = VEC_Mag(&d);
+    VEC_Normalize(&d,&d);
     if (len < 0x5000) {
         ScaleVec3Fx12(0x5000 - len, &d, &d);
-        VEC_Add((VecFx32 *)(state + 4), &d, (VecFx32 *)(state + 4));
+        VEC_Add((const VecFx32 *)(state + 4), &d, (VecFx32 *)(state + 4));
     }
     {
         VecFx32 *step = (VecFx32 *)(state + 4);

@@ -4,17 +4,17 @@
  * turned by the +0x18 heading (a 0x180-deep push reaching 0.5 further). Returns whether anything was
  * hit (with `once`: whether the mask holds any hit). */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct { int m[9]; } Mtx33;
 
 extern int Ov238_TargetGap(int *node);
 extern int Ov107_CollectSphereOverlaps(int owner, void *sphere, int *hits);
 extern int Ov107_CollectCapsuleOverlaps(int owner, void *box, int *hits);
 extern int Ov107_InvokeHitCallback(int hit, int owner, int item, int kind, VecFx32 *push, int z);
-extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
 
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern const short data_0203d210[];
@@ -25,7 +25,7 @@ int Ov238_AttackHitTest(int *node, void *sphere, void *box, VecFx32 *push, int o
 {
     int *state = (int *)node[1];
     int hits[4];
-    Mtx33 rot;
+    MtxFx33 rot;
     VecFx32 pos;
     VecFx32 p;
     long n;
@@ -57,7 +57,7 @@ int Ov238_AttackHitTest(int *node, void *sphere, void *box, VecFx32 *push, int o
 
                     MTX_RotY33_(&rot, data_0203d210[idx], data_0203d210[idx + 1]);
                 }
-                MTX_MultVec33(&p, &rot, &p);
+                MTX_MultVec33((const VecFx32 *)&p, &rot, (VecFx32 *)&p);
             }
             VEC_Add(&pos, &p, &pos);
             if (once != 0) {

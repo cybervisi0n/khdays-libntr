@@ -5,6 +5,9 @@
  * +0x74 point and its bit is set. The mask then keeps only the entities still inside the sphere.
  * Once the +4 part's rig is idle (+0xad), pose 2 is requested. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -47,7 +50,7 @@ void Ov259_BurrowBurstTick(int *node)
             if ((*((u8 *)state + 0xaf) & bit) != 0) {
                 continue;
             }
-            VEC_Subtract((void *)(hits[i] + 0x74), &sphere.center, &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&sphere.center, &push);
             push.y = 0;
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x1400, &push, &push);

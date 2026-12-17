@@ -4,6 +4,9 @@
  * part's +4 point (kind 0x17, flag 1); slots 2/3 take the +0x394 part's +0xa0 transform moved
  * 2.0 along its forward axis. The base handler always runs. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -42,7 +45,7 @@ void Ov268_OnItemMessage(char *self, u8 *msg, int arg)
             v.y = 0;
             v.z = 0x2000;
             Vec3TransformViaTempMtx(&v, &t, &v);
-            VEC_Add(&v, &t.trans, &v);
+            VEC_Add(&v, (const VecFx32 *)&t.trans, &v);
             Srt_SetTranslation(&t, &v);
             ((struct Pair *)(self + 0x398))[msg[3]].handle =
                 Ov107_CreateNodeXformTask(*(int *)(self + 0x3c), ((struct Pair *)(self + 0x398))[msg[3]].res, 0x17, 0, &t);

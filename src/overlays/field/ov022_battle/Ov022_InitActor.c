@@ -16,6 +16,11 @@
  * once. Mode flag bit 2 with a nonzero tally kind raises flag bit 12.
  */
 
+#include "twl/code16.h"
+#include "nnsys/g3d/kernel.h"
+#include "nnsys/g3d/model.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -298,7 +303,7 @@ void Ov022_InitActor(struct Actor *pActor)
         BindAnimTrack(&pNode->nAnimFlags, 3, &pNode->animBind, 0);
     }
     pActor->nFlags |= FLAG_BIT6;
-    NNS_G3dMdlSetMdlPolygonIDAll(pActor->pNode->pElements, ELEMENT_ARG);
+    NNS_G3dMdlSetMdlPolygonIDAll((NNSG3dResMdl *)pActor->pNode->pElements, ELEMENT_ARG);
     EventRecord_Init(pActor->mark, &data_02041dc8, pActor->hShadow, 0);
     Widget_SetTagWord(&pActor->pNode->nAnimFlags, TAG_ALL);
     SceneNode_SetFlag40(&pActor->pNode->nAnimFlags, 1);

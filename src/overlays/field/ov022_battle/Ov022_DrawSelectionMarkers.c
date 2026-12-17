@@ -1,6 +1,10 @@
 /* Draws the lock-on markers of the current selection: positions the three marker sprites over the
  * focused target and animates them with the activation tween and the target's deadline. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

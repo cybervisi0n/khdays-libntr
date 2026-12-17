@@ -9,6 +9,9 @@ extern void EntityMgr_SetTransition(int id, int kind, int value);
 
 /* Script command: starts animation kind 1 with operand 1 as its parameter and restarts playback.
  * Operand 3 asks the command to block until it finishes. */
+
+#include "nnsys/g3d/model.h"
+
 int Ov023_Cmd_PlayEntityAnimKind1(int ctx, int args) {
     int entity = ScriptVm_ReadOperandInt(ctx, (void *)args);
     int wait = ScriptVm_ReadOperandInt(ctx, (void *)(args + 0x18));
@@ -18,7 +21,7 @@ int Ov023_Cmd_PlayEntityAnimKind1(int ctx, int args) {
     /* Written as a mask where another call truncates with a cast: mwcc would otherwise compute the
      * truncation once and keep it, while the ROM truncates again at each call. */
     EntityMgr_SetTransition(id & 0xffff, 1, value);
-    NNS_G3dMdlSetMdlPolygonIDAll(*(int *)(node + 0x7c), 0x3f);
+    NNS_G3dMdlSetMdlPolygonIDAll((NNSG3dResMdl *)(*(int *)(node + 0x7c)), 0x3f);
     if (wait == 0) {
         return 1;
     }

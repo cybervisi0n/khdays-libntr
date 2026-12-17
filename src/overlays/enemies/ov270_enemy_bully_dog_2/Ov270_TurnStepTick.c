@@ -5,6 +5,10 @@
  * 0..1, scales the +0x3d0 resource's forward speed into the +0x18 step. Once the +4 item's
  * +0xad byte clears, a positive +0x44 timer requests sub-state 7 and otherwise 2. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -12,7 +16,6 @@ extern int Ov107_FindNearestObject(int actor, int mode);
 extern void SetIndexedSlot(int node, int slot, void *cb);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern const short data_0203d210[];
@@ -32,7 +35,7 @@ void Ov270_TurnStepTick(int node)
         SetIndexedSlot(node, *(signed char *)(node + 0x20), 0);
         return;
     }
-    VEC_Subtract((VecFx32 *)(state[2] + 0x190), (VecFx32 *)(*state + 0xb0), &d);
+    VEC_Subtract((const VecFx32 *)(state[2] + 0x190), (const VecFx32 *)(*state + 0xb0), &d);
     d.y = 0;
     VEC_Normalize(&d, &d);
     state[4] = FX_Atan2(d.x, d.z);

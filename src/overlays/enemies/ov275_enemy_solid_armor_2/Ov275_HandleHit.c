@@ -12,6 +12,9 @@
  * hits carrying both flag 8 and flag 0x80; an emptied timer ends in sub-state 3.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -103,7 +106,7 @@ int Ov275_HandleHit(char *actor, char *attacker, struct ActorHitEvent *hit)
         }
     } else if ((int)hit->pSource18 == *(int *)(actor + 0x3b0)) {
         if (state->aSlot[*(u16 *)(attacker + 2)] == 0) {
-            VEC_Subtract((VecFx32 *)(attacker + 0x190), (VecFx32 *)(actor + 0xb0), &d);
+            VEC_Subtract((const VecFx32 *)(attacker + 0x190), (const VecFx32 *)(actor + 0xb0), &d);
             Vec3TransformViaTempMtx(&v, actor + 0xa0, &data_02042258);
             if ((short)hit->uMode10 > 0) {
                 Ov107_BuildAndSendUpdate(state->pOwner, 0x163, 8, (char *)*hit->pSource18 + 4);

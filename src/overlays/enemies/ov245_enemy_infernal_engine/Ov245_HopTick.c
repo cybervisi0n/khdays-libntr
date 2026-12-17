@@ -13,6 +13,9 @@
  * otherwise within 100.0 of the origin the +0x24 timer runs up and under 20.0 the hop goes on.
  * Ending plays effect 1 at the anchor, sub-state 0 and frees the node slot. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -55,8 +58,6 @@ extern int Collision_CastSphereEx(int collision, const VecFx32 *from, const VecF
 
 extern const VecFx32 data_02041dc8;
 
-static inline void VEC_Set(VecFx32 *p, int x, int y, int z) { p->x = x; p->y = y; p->z = z; }
-
 void Ov245_HopTick(int *node) {
     int *state = (int *)node[1];
     struct Sphere sphere;
@@ -75,7 +76,7 @@ void Ov245_HopTick(int *node) {
     if (state[0x11] == 0) {
         nHits = Ov107_CollectSphereOverlaps(*state, &sphere, hits);
         for (n = 0; n < nHits; n++) {
-            VEC_Subtract((VecFx32 *)(hits[n] + 0x74), (VecFx32 *)(*state + 0x74), &push);
+            VEC_Subtract((const VecFx32 *)(hits[n] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
             push.y = 0;
             VEC_Normalize(&push, &push);
             if (state[0x13] != 0) {
@@ -127,7 +128,7 @@ void Ov245_HopTick(int *node) {
             other = entry == 0 ? 0 : *entry;
         }
     }
-    VEC_Subtract((VecFx32 *)state[2], (VecFx32 *)(state + 14), &step);
+    VEC_Subtract((const VecFx32 *)state[2], (const VecFx32 *)(state + 14), &step);
     *(VecFx32 *)(state + 14) = *(VecFx32 *)state[2];
     if (state[0x11] == 0) {
         VecFx32 flatAnchor;
@@ -162,7 +163,7 @@ void Ov245_HopTick(int *node) {
     hit = Collision_CastSphereEx(*(int *)(scene + 0x7c), (VecFx32 *)state[2], &step, 0x300, 0);
     if (hit != 0 && *(int *)(hit + 8) == 0) {
         Ov107_BuildAndSendUpdate(*state, 0x15a, 6, (void *)state[2]);
-    } else if (VEC_Mag((VecFx32 *)state[2]) <= 0x64000) {
+    } else if (VEC_Mag((const VecFx32 *)state[2]) <= 0x64000) {
         state[9] += *(int *)(node[0] + 0x2c);
         if (state[9] < 0x14000) {
             return;

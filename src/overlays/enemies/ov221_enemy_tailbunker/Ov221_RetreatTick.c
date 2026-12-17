@@ -8,13 +8,14 @@
  * (bit 1). Once the +4 owner's +0xad byte clears sub-state 2 is requested -- 0xc from sub-state
  * 0xd in game mode 2 -- and the action ends. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
 struct b1 { unsigned char b0 : 1; };
-static inline void VEC_Set(VecFx32 *v, int x, int y, int z) { v->x = x; v->y = y; v->z = z; }
-
 extern void Ov107_BuildAndSendUpdate(int actor, int id, int mode, void *at);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 v, int flag);
 extern signed char Ov002_GetCtxModeByte(void);

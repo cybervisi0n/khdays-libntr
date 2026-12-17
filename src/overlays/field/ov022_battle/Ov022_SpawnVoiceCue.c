@@ -8,6 +8,9 @@
  * close enough to the point and not silenced.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -83,7 +86,7 @@ void Ov022_SpawnVoiceCue(struct Actor *pActor, int nIndex,
     }
     if (pActor->nOwner == Session_GetLocalPlayerIndex()
         && (pActor->nFlags & ACTOR_SILENCED) == 0
-        && VEC_Distance(&pActor->vecAim, pPos) <= NEAR_RANGE) {
+        && VEC_Distance((const VecFx32 *)&pActor->vecAim, pPos) <= NEAR_RANGE) {
         nFlags = nFlags | CUE_NEAR;
     }
     if (nHandlerId >= 0) {

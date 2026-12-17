@@ -2,6 +2,10 @@
  * turn toward it and it counts as in front when it lies ahead of the old +0x38 heading. A front target
  * gets pose 5 or 6, otherwise 7 or 8 (random), and the node moves on to 020cebb4. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -9,7 +13,6 @@
 
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov283_DecideTick(void);
 extern const short data_0203d210[];
@@ -34,7 +37,7 @@ void Ov283_SwipePick(int *node)
             fwd.x = data_0203d210[idx];
             fwd.z = data_0203d210[idx + 1];
         }
-        VEC_Subtract((VecFx32 *)(state[3] + 0x74), (VecFx32 *)(*state + 0x74), &d);
+        VEC_Subtract((const VecFx32 *)(state[3] + 0x74), (const VecFx32 *)(*state + 0x74), &d);
         VEC_Normalize(&d, &d);
         if (VEC_DotProduct(&fwd, &d) >= 0) {
             front = 1;

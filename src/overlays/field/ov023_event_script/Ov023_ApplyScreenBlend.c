@@ -5,6 +5,9 @@
  * to the LCDC (GX_SetBankForLCDC 8) and a 256x192 display capture of the A+B blend is armed
  * into it (DISPCAPCNT 0xc0330000 with EVA = weight and EVB = 16 - weight). */
 
+#include "nitro/gx/gx_vramcnt.h"
+
+
 #include "nitro/types.h"
 
 static volatile u32 *const REG_DISPCAPCNT = (volatile u32 *)0x04000064;

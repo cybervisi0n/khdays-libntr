@@ -6,6 +6,9 @@
  * +0x24 hook, reaction 0x163 mode 0xc fires there and the kind bit is set. Once the +0xc idle
  * byte clears sub-state 2 is requested and the state ends. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -101,7 +104,7 @@ void Ov275_ShockwaveTick(int *node)
             tmpl = data_ov275_020d6092;
             do {
                 if (((state->bHitMask50 >> *(u8 *)(hits[i] + 0x1b4)) & 1) == 0) {
-                    VEC_Subtract((void *)(hits[i] + 0x74), &query.vCenter, &push);
+                    VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&query.vCenter, &push);
                     VEC_Normalize(&push, &push);
                     ScaleVec3Fx12(0x800, &push, &push);
                     if (Ov107_InvokeHitCallback(hits[i], state->pOwner, state->pOwner, 2, &push, 0) != 0) {

@@ -8,6 +8,9 @@
  * unit direction (without), and the bit is set. Any acceptance fires reaction 0x4f (mode 6) or
  * 0x51 at the +8 point. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -91,7 +94,7 @@ void Ov225_StrikeSweepEntities(struct Ov221Node *node, unsigned int mode, void *
             dir.y = 0;
             dir.z = data_0203d210[idx * 2 + 1];
             ScaleVec3Fx12(sphere.nRadius, &dir, &dir);
-            VEC_Add(&dir, &sphere.pos, &sphere.pos);
+            VEC_Add(&dir, (const VecFx32 *)&sphere.pos, (VecFx32 *)&sphere.pos);
         }
         n = Ov107_CollectSphereOverlaps(node->pOwner, &sphere, hits);
     }
@@ -100,10 +103,12 @@ void Ov225_StrikeSweepEntities(struct Ov221Node *node, unsigned int mode, void *
         do {
             bit = (u8)(1 << hits[i]->nKind);
             if ((*pMask & bit) == 0) {
-                VEC_Subtract(&hits[i]->vOrigin74, &node->pOwner->vOrigin74, &push);
+                VEC_Subtract((const VecFx32 *)&hits[i]->vOrigin74, (const VecFx32 *)&node->pOwner->vOrigin74, &push);
                 VEC_Normalize(&push, &step);
                 push.y = 0;
-                if (VEC_Normalize(&push, &push) == 0) {
+                if (VEC_Mag(&push) != 0) {
+                    VEC_Normalize(&push, &push);
+                } else {
                     push = data_02042258;
                 }
                 ScaleVec3Fx12(0x1000, &push, &push);
@@ -112,7 +117,7 @@ void Ov225_StrikeSweepEntities(struct Ov221Node *node, unsigned int mode, void *
                         step = hits[i]->vOrigin74;
                     } else {
                         ScaleVec3Fx12(sphere.nRadius, &step, &step);
-                        VEC_Add(&step, &sphere.pos, &step);
+                        VEC_Add(&step, (const VecFx32 *)&sphere.pos, &step);
                     }
                     func_ov107_020c0b90(node->pOwner, 0, step, 0);
                     *pMask |= bit;

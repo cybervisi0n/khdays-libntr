@@ -66,7 +66,7 @@ void Ov254_PillarSetup(char *self)
         *(int *)(self + 0x6c) = 0;
     }
     *(int *)(LoadPtr((int)self + 0x9c) + 0x5c) |= 4;
-    *(int *)(self + 0x384) = CreateSubitemInstance0xB4(Ov107_PackTextureHandle(pool, 0x4d));
+    *(int *)(self + 0x384) = CreateSubitemInstance0xB4(Ov107_PackTextureHandle((int)pool, 0x4d));
     RegisterSubscriberSlot(LoadPtr((int)self + 0x9c), *(int *)(self + 0x384));
     RefreshObjectCallbacks(*(int *)(self + 0x384), 0);
     box.pos = data_02041dc8;

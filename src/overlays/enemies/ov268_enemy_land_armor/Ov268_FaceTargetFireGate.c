@@ -8,6 +8,10 @@
  * 0xf00 fire attack 3 and go to the 020d215c state; else fire attack 9 and go to 020d2024.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -15,7 +19,6 @@ extern int  Ov268_PickBestFacingNode(int obj, void *p);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 
-extern fx16  FX_Atan2(int x, int z);
 
 extern void Ov268_FireRangedShot(void);
 extern void Ov268_FaceTargetFireReady(void);
@@ -42,7 +45,7 @@ void Ov268_FaceTargetFireGate(int *self) {
     dir.y = 0;
     dir.z = (&data_0203d210)[
         ((unsigned short)((state[0xc] * 0x28be60db9391LL + 0x80000000000LL) >> 44) >> 4) * 2 + 1];
-    VEC_Subtract((void *)(state[4] + 0x190), (void *)state[2], &v);
+    VEC_Subtract((const VecFx32 *)(state[4] + 0x190), (const VecFx32 *)state[2], &v);
     VEC_Normalize(&v, &v);
     state[0xd] = FX_Atan2(v.x, v.z);
     if (VEC_DotProduct(&dir, &v) >= 0xf00) {

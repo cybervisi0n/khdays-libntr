@@ -3,6 +3,10 @@
  * state and published at the actor's +0x448; its unit direction is dotted against the four
  * data_ov253_020d4910 axes and the best-facing one becomes the actor's +0x451 side. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -31,7 +35,7 @@ void Ov253_FacingTick(int *node) {
     dir.y = 0;
     dir.z = data_0203d210[((idx >> 4) << 1) + 1];
     for (i = 0; i < 4; i++) {
-        int dot = VEC_DotProduct(&dir, &axes.v[i]);
+        int dot = VEC_DotProduct(&dir, (const VecFx32 *)&axes.v[i]);
         if (best < dot) {
             best = dot;
             side = i;

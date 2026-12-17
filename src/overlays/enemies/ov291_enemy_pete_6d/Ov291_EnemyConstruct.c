@@ -9,6 +9,9 @@
  * (+0x390, active), clears bits 1-3 of the +0x60 high byte and loads sound 0x16f. Finally a
  * 7-entry hit table (kind + offset each) is handed to the +0x38 hit callback and freed. */
 
+#include "nnsys/g3d/kernel.h"
+
+
 #include "nitro/types.h"
 
 struct Bit0 {
@@ -89,7 +92,7 @@ void Ov291_EnemyConstruct(char *self)
     RegisterSubscriberSlot(*(int *)(self + 0x9c), *(int *)(self + 0x384));
     *(char **)(*(int *)(*(int *)(self + 0x384) + 0x88) + 0x4c) = self;
     *(u16 *)(self + 0x39c) = FindResourceIndexByName(*(int *)(self + 0x384), gOv291BoneHeadName);
-    NNS_G3dRenderObjSetCallBack(*(int *)(*(int *)(self + 0x384) + 0x88) + 0x20, Ov291_HeadBoneCallback, 0, 6, 3);
+    NNS_G3dRenderObjSetCallBack((NNSG3dRenderObj *)(*(int *)(*(int *)(self + 0x384) + 0x88) + 0x20), (NNSG3dSbcCallBackFunc)Ov291_HeadBoneCallback, 0, 6, 3);
     SetSubitemState(*(int *)(self + 0x384), 3, 0, 1);
     *(int *)(self + 0x394) = Ov107_CreateNamedResourceBinding(Ov107_PackTextureHandle((int)self, 2), gOv291MoveName);
     *(int *)(self + 0x398) = ModelNode_New();

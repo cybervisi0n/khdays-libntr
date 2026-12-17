@@ -6,6 +6,9 @@
  * range of the rest position (+0x54c, 01ff8e94 = VEC_Distance), the source is remembered and
  * a kind-0x10 message {4, hit position} is queued on the piece (ov002 020766e0).  0 either way. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -44,7 +47,7 @@ int Ov016_KickableReceiveHit(Ov016Kickable *pSelf, int nMode, Ov016Hit *pHit)
         if (pSelf->nKickFlags & 1) {
             return 0;
         }
-        if (pHit->nRange < VEC_Distance(&pHit->position, &pSelf->rest)) {
+        if (pHit->nRange < VEC_Distance((const VecFx32 *)&pHit->position, (const VecFx32 *)&pSelf->rest)) {
             return 0;
         }
         pSelf->pKicker = pHit->pSource;

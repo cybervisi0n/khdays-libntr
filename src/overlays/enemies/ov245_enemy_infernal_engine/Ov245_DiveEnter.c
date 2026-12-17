@@ -3,6 +3,9 @@
  * fraction of 5.0 still to fall (clamped 0..5.0) and its ratio (FX_Inv against 5.0) scaled by
  * 0.925 into the +0x20 z speed (x/y zero), and hands the node to 020cd9f4. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "game/enemy_common.h"
 
 extern void Ov245_SetNodeMode3(int actor);

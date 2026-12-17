@@ -12,16 +12,15 @@
  * wants the point.
  */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
 #define ANGLE_BIAS 0x8000
 #define ANGLE_SHIFT 4
-
-struct MtxFx33 {
-    int a[9];
-};
-
 /* Ov022ActorNode */
 struct ActorNode {
     u8 pad00[0x80];
@@ -47,19 +46,13 @@ extern const s16 data_0203d210[];
 
 extern void Ov022_GetSlotPos(struct Actor *pActor, int nSlot,
                                 VecFx32 *pOut);
-extern void MTX_RotZ33_(struct MtxFx33 *pMtx, int nSin, int nCos);
-extern void MTX_RotY33_(struct MtxFx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pVec, const struct MtxFx33 *pMtx,
-                          VecFx32 *pOut);
-extern void VEC_Add(const VecFx32 *pA, const VecFx32 *pB,
-                    VecFx32 *pOut);
 
 void Ov022_GetEffectAnchor(VecFx32 *pOut, struct Actor *pActor)
 {
     VecFx32 vecAnchor;
     VecFx32 vecSpare;
-    struct MtxFx33 mtxFacing;
-    struct MtxFx33 mtxReplay;
+    MtxFx33 mtxFacing;
+    MtxFx33 mtxReplay;
     VecFx32 vecWorld;
     struct ActorNode *pNode;
     int nIndex;
@@ -73,8 +66,8 @@ void Ov022_GetEffectAnchor(VecFx32 *pOut, struct Actor *pActor)
     nIndex = (u16)(pActor->pNode->nAngle - ANGLE_BIAS) >> ANGLE_SHIFT;
     MTX_RotY33_(&mtxFacing, -data_0203d210[nIndex * 2],
                 -data_0203d210[nIndex * 2 + 1]);
-    MTX_MultVec33(&vecAnchor, &mtxReplay, &vecAnchor);
-    MTX_MultVec33(&vecAnchor, &mtxFacing, &vecAnchor);
-    VEC_Add(&vecAnchor, &pActor->vecPrevPos, &vecWorld);
+    MTX_MultVec33((const VecFx32 *)&vecAnchor, &mtxReplay, (VecFx32 *)&vecAnchor);
+    MTX_MultVec33((const VecFx32 *)&vecAnchor, &mtxFacing, (VecFx32 *)&vecAnchor);
+    VEC_Add(&vecAnchor, (const VecFx32 *)&pActor->vecPrevPos, &vecWorld);
     *pOut = vecWorld;
 }

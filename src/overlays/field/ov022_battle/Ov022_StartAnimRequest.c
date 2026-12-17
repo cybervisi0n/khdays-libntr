@@ -10,6 +10,9 @@
  * stepper retries.
  */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "nitro/types.h"
 
 struct AnimTrack;

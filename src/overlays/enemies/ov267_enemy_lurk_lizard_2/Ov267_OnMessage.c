@@ -9,6 +9,9 @@
  * effect 0x15 on the +0x54c pose (looping in slot 2), slot 5 effect 5 there, slots 6/9 effect 5 on
  * the +0x520 pose. The base hook always runs. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -78,7 +81,7 @@ void Ov267_OnMessage(char *self, u8 *msg, int arg)
                     packedB.bytes[10] = slot[0x38];
                     packedB.bytes[9] = slot[0x39];
                     w.z = packedB.words[2] >> 8;
-                    VEC_Subtract(&w, (VecFx32 *)(item + 0x40), &w);
+                    VEC_Subtract(&w, (const VecFx32 *)(item + 0x40), &w);
                     VEC_Normalize(&w, &w);
                     Quat_FromTwoVectors(&q, &data_02042258, &w);
                     Srt_SetRotationQuat(item + 0x30, &q);

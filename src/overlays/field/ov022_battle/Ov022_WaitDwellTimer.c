@@ -1,5 +1,8 @@
 /* Waits 800 ms after the scale tweens, then starts the header and footer tweens. */
 
+#include "nitro/os/common/tick.h"
+
+
 typedef struct Ov022Tween {
     int values[7];
 } Ov022Tween;

@@ -7,9 +7,13 @@
  * data_ov273_020d6aec carries its +0x74 point to the owner's +0x24 hook, its bit is set and
  * reaction 0x162 mode 7 fires there. Once the +8 idle byte clears, pose 5 is requested. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 typedef struct { int value; } Fx32;
 typedef struct { u16 id; u8 kind; u8 cmd; u8 flag; u8 pos[9]; } Cmd14;
@@ -68,11 +72,11 @@ void Ov273_TailSweepTick(int *node)
             if ((*((u8 *)state + 0x69) & (1 << *(u16 *)(obj + 2))) != 0) {
                 continue;
             }
-            VEC_Subtract((void *)(obj + 0x74), (void *)(*state + 0x74), &push);
+            VEC_Subtract((const VecFx32 *)(obj + 0x74), (const VecFx32 *)(*state + 0x74), &push);
             if (push.y < 0) {
                 push.y = 0;
             }
-            VEC_Normalize(&push, &push);
+            VEC_NormalizeRet(&push, &push);
             ScaleVec3Fx12(0x1000, &push, &push);
             if (Ov107_InvokeHitCallback(hits[i], *state, *state, 0, &push, 0) == 0) {
                 continue;

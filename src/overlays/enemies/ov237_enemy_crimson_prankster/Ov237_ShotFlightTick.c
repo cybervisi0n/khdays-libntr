@@ -8,6 +8,11 @@
  * after 32.0 of travel (or on a +0x17a bit-1 contact, which also clears the owner's +0x38c) it pops with
  * effect 1. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -24,7 +29,6 @@ extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern int Ov107_FindNearestObject(int actor, int kind);
 
 
-extern fx16 FX_Atan2(int x, int z);
 
 extern void Ov107_BuildAndSendUpdate(int actor, int bank, int variant, int at);
 extern int Collision_CastSphereEx(int collision, VecFx32 *origin, VecFx32 *dir, int radius, void *ignore);
@@ -56,7 +60,7 @@ void Ov237_ShotFlightTick(int *node)
         long n = Ov107_CollectSphereOverlaps(*(int *)(shot + 0x390), shot + 0x74, hits);
 
         for (i = 0; i < n; i++) {
-            VEC_Subtract((VecFx32 *)(hits[i] + 0x74), (VecFx32 *)(shot + 0x74), &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(shot + 0x74), &push);
             push.y = 0;
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x800, &push, &push);
@@ -77,7 +81,7 @@ void Ov237_ShotFlightTick(int *node)
         pos = *(VecFx32 *)(*state + 0xb0);
         target = Ov107_FindNearestObject(*state, 0);
         if (target != 0) {
-            VEC_Subtract((VecFx32 *)(target + 0x74), (VecFx32 *)(shot + 0x74), &to);
+            VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)(shot + 0x74), &to);
             to.y = 0;
             dir = *(VecFx32 *)(state + 6);
             dir.y = 0;
@@ -114,7 +118,7 @@ void Ov237_ShotFlightTick(int *node)
         state[4] = RandNextScaled(0x301) + 0x900;
         state[9] += (0x100 - state[9]) / 20;
     }
-    VEC_Subtract((VecFx32 *)state[2], (VecFx32 *)(state + 0xb), &probe);
+    VEC_Subtract((const VecFx32 *)state[2], (const VecFx32 *)(state + 0xb), &probe);
     *(VecFx32 *)(state + 0xb) = *(VecFx32 *)state[2];
     hit = Collision_CastSphereEx(*(int *)(world + 0x7c), (VecFx32 *)state[2], &probe, 0x300, 0);
     if (hit != 0 && *(int *)(hit + 8) == 0) {

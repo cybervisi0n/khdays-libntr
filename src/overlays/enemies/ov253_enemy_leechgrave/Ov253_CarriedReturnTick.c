@@ -5,7 +5,12 @@
  * along the segment; once complete the timer and hop count clear, the item sits at the end and
  * the node moves to 020d1660. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 
 
@@ -40,10 +45,10 @@ void Ov253_CarriedReturnTick(int *node) {
     if (t > 0x1000) {
         t = 0x1000;
     }
-    VEC_Subtract((VecFx32 *)(state + 5), (VecFx32 *)(state + 2), &dir);
-    len = VEC_Normalize(&dir, &dir);
+    VEC_Subtract((const VecFx32 *)(state + 5), (const VecFx32 *)(state + 2), &dir);
+    len = VEC_NormalizeRet(&dir, &dir);
     ScaleVec3Fx12((int)(((long long)len * t + 0x800) >> 12), &dir, &pos);
-    VEC_Add((VecFx32 *)(state + 2), &pos, &pos);
+    VEC_Add((const VecFx32 *)(state + 2), &pos, &pos);
     Srt_SetTranslation((void *)(state[1] + 0x30), &pos);
     if (t < 0x1000) {
         return;

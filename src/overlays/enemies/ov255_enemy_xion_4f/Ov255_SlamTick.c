@@ -9,6 +9,9 @@
  * data_ov255_020d2b20 once (+0x62). Once the +0xc idle byte clears, the +0x54 cooldown is
  * re-rolled in [+0x224, +0x228] and sub-state 2 is requested. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -74,7 +77,7 @@ void Ov255_SlamTick(int *node)
     }
     state[0x10] = 0;
     Ov255_SteerToTarget(state, state[0x17], &dir, &speed);
-    ScaleVec3Fx12(speed, &dir, (VecFx32 *)(state + 4));
+    ScaleVec3Fx12((int)speed, &dir, (VecFx32 *)(state + 4));
     state[0x11] += *(int *)(node[0] + 0x2c);
     n = state[0x11];
     if (n > 0x666 && n < 0x1000) {
@@ -83,7 +86,7 @@ void Ov255_SlamTick(int *node)
         Vec3TransformViaTempMtx(&box.ay, &q, &data_02042264);
         Vec3TransformViaTempMtx(&box.az, &q, &data_02042258);
         ScaleVec3Fx12(0x1800, &box.az, &box.c);
-        VEC_Add(&box.c, (void *)(*(int *)(*state + 0x3b0) + 0x14), &box.c);
+        VEC_Add((const VecFx32 *)&box.c, (const VecFx32 *)(*(int *)(*state + 0x3b0) + 0x14), (VecFx32 *)&box.c);
         box.ext.x = 0x600;
         box.ext.y = 0x600;
         box.ext.z = 0x1800;
@@ -96,7 +99,7 @@ void Ov255_SlamTick(int *node)
             if ((*((u8 *)state + 0x63) & (1 << *(u16 *)(obj + 2))) != 0) {
                 continue;
             }
-            VEC_Subtract((void *)(obj + 0x74), (void *)(*(int *)(*state + 0x3b0) + 0x14), &push);
+            VEC_Subtract((const VecFx32 *)(obj + 0x74), (const VecFx32 *)(*(int *)(*state + 0x3b0) + 0x14), &push);
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x1000, &push, &push);
             if (Ov107_InvokeHitCallback(hits[i], *state, *state, 3, &push, 0) == 0) {

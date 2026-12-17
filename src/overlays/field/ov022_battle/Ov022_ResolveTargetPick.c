@@ -10,6 +10,9 @@
  * A pick that resolves to nothing is wiped, so nobody reads a stale pointer.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 struct ActorSub {
@@ -51,7 +54,6 @@ extern void *List_Next(u8 *pList);
 extern void *Ov002_List_ScaleEntryTag(int nSlot, int nId);
 extern int Ov002_TriggerEntryActive(void *pEntity);
 extern struct Entry *GetEntryField20ByIndex(int nId);
-extern void MI_CpuFill8(void *pDst, int nValue, unsigned int nSize);
 
 #define PICK_NODE_ITEM 1
 #define PICK_ENTITY 2

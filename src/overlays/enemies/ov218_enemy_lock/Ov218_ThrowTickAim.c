@@ -5,11 +5,15 @@
  * After the throw, once the partner holds no queued move, the second throw (+0x20) re-runs 020cd658;
  * then the next move is 4. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
-typedef struct { int m[9]; } Mtx33;
 typedef struct { u16 lo : 8; u16 hi : 8; } flags16;
 struct Ov218Actor { char pad[0x394]; int partners[2]; };
 
@@ -18,9 +22,6 @@ extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov107_BuildAndSendUpdate(int actor, int bank, int variant, void *at);
 
 
-extern fx16 FX_Atan2(int x, int z);
-extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
 extern void Ov218_PlaceAt(int partner, void *hand, VecFx32 *aim, int spin);
 extern void Ov218_AiEnterAnim4IfTarget(void);
 extern const short data_0203d210[];
@@ -30,7 +31,7 @@ extern const short data_0203d210[];
 void Ov218_ThrowTickAim(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 rot;
+    MtxFx33 rot;
     VecFx32 aim;
     int i;
 
@@ -52,7 +53,7 @@ void Ov218_ThrowTickAim(int *node)
         }
         aim = *(VecFx32 *)(*(int *)(*state + 0x390) + 0x190);
         aim.y += *(int *)(*(int *)(*state + 0x390) + 0x80);
-        VEC_Subtract(&aim, (VecFx32 *)(*state + 0x39c), &aim);
+        VEC_Subtract(&aim, (const VecFx32 *)((VecFx32 *)(*state + 0x39c)), &aim);
         VEC_Normalize(&aim, &aim);
         {
             int turn = state[3] - FX_Atan2(aim.x, aim.z);

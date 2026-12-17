@@ -43,6 +43,10 @@
  * evaluated when nothing changed, flags3 bit 7 (local) when still nothing.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ActorNode */
 
 #include "nitro/types.h"
@@ -255,7 +259,6 @@ extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);                      
 
 
                          /* VEC_Normalize */
-extern int FX_Atan2Idx(int y, int x);
 extern u32 Ov022_ClampAngleTowardTarget(struct Actor *pActor, u32 nAngle);               /* Ov022_ClampAngleTowardTarget */
 extern int GetFrameRateMode(void);                                                 /* 0: 30 fps, 1: 20 fps, 2: 60 fps */
                              /* VEC_Distance */
@@ -356,7 +359,7 @@ static inline int FxMulL(int nValue, s64 nScale)
     }
     if (pActor->bAimedJump != 0 && pActor->nAimAngle == NO_AIM && (pActor->nFlags & FLAG_BIT35) == 0
         && Slot_EvalPackedParam(pActor->nId, RULE_AIM_TARGET) != 0 && func_ov022_020ad1b4(pActor) != 0) {
-        VEC_Subtract(func_ov022_020ad0c0(pActor), pAim, &vecDelta);
+        VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(pActor)), pAim, &vecDelta);
         vecDir = vecDelta;
         vecDir.y = 0;
         if (VEC_Mag(&vecDir) > TARGET_MIN_DIST) {
@@ -461,7 +464,7 @@ static inline int FxMulL(int nValue, s64 nScale)
             && pActor->collLedge.nContactMode != 0 && pActor->collLedge.pContacts != 0) {
             if (pAim->y < pActor->collLedge.vecContact.y
                 && pAim->y + LEDGE_ABOVE > pActor->collLedge.vecContact.y
-                && VEC_Distance(pAim, &pActor->collLedge.vecContact) <= LEDGE_REACH) {
+                && VEC_Distance(pAim, (const VecFx32 *)&pActor->collLedge.vecContact) <= LEDGE_REACH) {
                 for (i = 1; i < 3; i++) {
                     pAttr = Actor_GetRecord(&pActor->collLedge, pActor->collLedge.pContacts->aSurfaceSlots[i]);
                     if (pAttr != 0) {
@@ -494,7 +497,7 @@ static inline int FxMulL(int nValue, s64 nScale)
         pActor->pNode->nStep = NODE_STEP_MOVE;
         vecFlat = vecDir;
         vecFlat.y = 0;
-        VEC_Add(&pActor->vecStep, &vecFlat, &pActor->vecStep);
+        VEC_Add((const VecFx32 *)&pActor->vecStep, &vecFlat, (VecFx32 *)&pActor->vecStep);
         pActor->pfnPreDraw(pActor, PREDRAW_GLIDE);
         if ((pActor->nFlags & FLAG_BIT35) != 0) {
             if ((pActor->nInputMask & INPUT_BIT1) != 0 && pActor->collWallA.pContacts != 0) {
@@ -533,7 +536,7 @@ static inline int FxMulL(int nValue, s64 nScale)
             }
             vecSteerFlat = vecSteer;
             vecSteerFlat.y = 0;
-            VEC_Add(&pActor->vecStep, &vecSteerFlat, &pActor->vecStep);
+            VEC_Add((const VecFx32 *)&pActor->vecStep, &vecSteerFlat, (VecFx32 *)&pActor->vecStep);
             pActor->pfnPreDraw(pActor, PREDRAW_HELD);
         } else {
             pActor->nStepRate = 0;

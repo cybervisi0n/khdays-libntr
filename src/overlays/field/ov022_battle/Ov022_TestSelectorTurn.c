@@ -1,6 +1,9 @@
 /* Whether a position lies between the current turn and the bound on the selector's side (left or
  * right of the local player's facing); returns the new bound. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -15,7 +18,7 @@ int Ov022_TestSelectorTurn(const VecFx32 *position, const VecFx32 *basis,
     int candidateTurn;
     int result = 0;
 
-    VEC_Subtract(position, func_ov022_020881f8(QueryActiveStateOrDelegate()), &delta);
+    VEC_Subtract(position, (const VecFx32 *)(func_ov022_020881f8(QueryActiveStateOrDelegate())), &delta);
     candidateTurn = (int)(((s64)delta.x * basis->z + 0x800) >> 12) -
                     (int)(((s64)delta.z * basis->x + 0x800) >> 12);
 

@@ -18,6 +18,9 @@
  * roll or runs the pre hook and ends into state 0; flag bit 3 drops.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ActorNode */
 
 #include "nitro/types.h"
@@ -178,7 +181,7 @@ int Ov022_StepDodgeRollState(struct Actor *pActor)
         ScaleVec3Fx12(pActor->nFollowSpeed, &vecDelta, &vecDelta);
         vecFlat = vecDelta;
         vecFlat.y = 0;
-        VEC_Add(&pActor->vecStep, &vecFlat, &pActor->vecStep);
+        VEC_Add((const VecFx32 *)&pActor->vecStep, &vecFlat, (VecFx32 *)&pActor->vecStep);
         if (Slot_EvalPackedParam(pActor->nId, RULE_EFFECT) != 0 && (int)pActor->nStateTimer <= TIME_EFFECT) {
             nSize = Slot_EvalPackedParam(pActor->nId, RULE_EFFECT_SIZE);
             vecOffset.x = 0;

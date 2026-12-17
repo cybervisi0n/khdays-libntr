@@ -10,6 +10,10 @@
  * 0x172 alternating on +0xaf (0x22 hits use modes 2/3). Spent stamina sets +0x44 and sub-state 3; an
  * exhausted shield (+0x9c) drops the +0x50 shield effect and requests sub-state 15. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -27,7 +31,6 @@ struct ActorHitEvent {
 
 
 
-extern fx16 FX_Atan2(int y, int x);
 extern int Ov107_CalcHitDamage(char *actor, struct ActorHitEvent *hit);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern void Ov107_BuildAndSendUpdate(int actor, int a, int id, int at);
@@ -57,14 +60,14 @@ int Ov259_OnHit(char *self, int other, struct ActorHitEvent *hit)
         facing.x = data_0203d210[idx * 2];
         facing.y = 0;
         facing.z = data_0203d210[idx * 2 + 1];
-        VEC_Subtract((void *)(state[3] + 0x74), (void *)(*state + 0x74), &d);
+        VEC_Subtract((const VecFx32 *)(state[3] + 0x74), (const VecFx32 *)(*state + 0x74), &d);
         VEC_Normalize(&d, &d);
         if (VEC_DotProduct(&facing, &d) >= 0) {
             frontal = 1;
         }
     }
     if (state[0x16] != 0 && frontal != 0) {
-        VEC_Subtract((void *)(state[3] + 0x190), (void *)(*state + 0xb0), &v);
+        VEC_Subtract((const VecFx32 *)(state[3] + 0x190), (const VecFx32 *)(*state + 0xb0), &v);
         state[0x1e] = state[0x1f] = FX_Atan2(v.x, v.z);
         hit->nDamage = 0;
         hit->uResultLo |= 9;

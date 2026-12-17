@@ -13,6 +13,9 @@
  * the ones at 0x00 and 0x464; all three use the same both-halves mask idiom.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -65,8 +68,6 @@ extern void VecFx32FromVecS16(int nHandle, short *pTri, VecFx32 *pOut);
 
 extern void ScaleVec3Fx12(int nScale, const VecFx32 *pIn, VecFx32 *pOut);
 extern VecFx32 *Ov002_GetElementVelocity(void *pElement);
-extern void VEC_Add(const VecFx32 *pA, const VecFx32 *pB,
-                    VecFx32 *pOut);
 
 void Ov022_ApplySurfaceReactions(struct Actor *pActor)
 {
@@ -161,6 +162,6 @@ void Ov022_ApplySurfaceReactions(struct Actor *pActor)
     }
     vecTmp = *pDrift;
     vecTmp.y = 0;
-    VEC_Add(&pActor->vecStep, &vecTmp, &pActor->vecStep);
+    VEC_Add((const VecFx32 *)&pActor->vecStep, &vecTmp, (VecFx32 *)&pActor->vecStep);
     pActor->vecStep.y += pDrift->y;
 }

@@ -15,18 +15,19 @@ extern void Ov214_stEnterSetFlag40(void);
 
 void Ov214_stAimAtTargetOrIdle(int *node) {
     int *state = (int *)node[1];
-    int buf[3];
+    VecFx32 buf;
     int target = state[2];
     if (target == 0) {
         *(signed char *)(*state + 0x1c7) = 2;
         SetIndexedSlot(node, *(signed char *)(node + 8), (void *)0);
         return;
     }
-    VEC_Subtract((void *)(target + 0x190), (void *)(*state + 0xb0), buf);
-    buf[1] = 0;
-    state[0x12] = VEC_Normalize(buf, buf);
+    VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)(*state + 0xb0), (VecFx32 *)&buf);
+    buf.y = 0;
+    state[0x12] = VEC_Mag((const VecFx32 *)&buf);
+    VEC_Normalize((const VecFx32 *)&buf, (VecFx32 *)&buf);
     {
-        int angle = FX_Atan2(buf[0], buf[2]);
+        int angle = FX_Atan2(buf.x, buf.z);
         state[0x13] = angle;
         state[0x11] = angle;
     }

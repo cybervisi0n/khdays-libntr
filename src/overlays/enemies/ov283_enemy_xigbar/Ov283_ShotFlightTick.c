@@ -5,6 +5,9 @@
  * and a 0.19 sweep (01fff8e8, solid hits only); a wall ends the shot with reaction mode 6. The
  * +0x1c distance accumulates the step length; past 21.0 the shot fizzles (effect 0, pose 0). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -37,7 +40,7 @@ void Ov283_ShotFlightTick(int *node)
     sphere = *(Sphere *)(*state + 0x74);
     n = Ov107_CollectSphereOverlaps(*state, &sphere, hits);
     for (i = 0; i < n; i++) {
-        VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x74), &push);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
         push.y = 0;
         VEC_Normalize(&push, &push);
         ScaleVec3Fx12(0x400, &push, &push);
@@ -50,7 +53,7 @@ void Ov283_ShotFlightTick(int *node)
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), 0);
         return;
     }
-    VEC_Subtract((void *)state[1], state + 8, &step);
+    VEC_Subtract((const VecFx32 *)state[1], (const VecFx32 *)(state + 8), &step);
     *(VecFx32 *)(state + 8) = *(VecFx32 *)state[1];
     if (Collision_CastRay(*(int *)(owner + 0x7c), (void *)state[1], &step) != 0) {
         func_ov107_020c0b90(*state, 0, *(VecFx32 *)state[1], 0);

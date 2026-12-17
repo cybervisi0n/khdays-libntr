@@ -7,17 +7,18 @@
  * motion 0xe, on to 020ce70c); earlier stages re-aim (020cd794), turn to the target, advance and play
  * pose 0x13 + 2 x stage, motion 9 + 2 x stage and effect 0x17 (stage 1) or 0x1a. */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
-typedef struct { int m[9]; } Mtx33;
 typedef struct { VecFx32 pos; VecFx32 axis; int length; int radius; } Capsule;
 struct Flag17a { u8 b0 : 1; u8 b1 : 1; };
 
 extern void Ov260_PlaySound(int owner, int mode, int arg);
 extern void Ov260_MapHeldItemKindToAnim(int actor, int flag);
-extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
 
 extern void Ov260_AttackSweep(int *state, int kind, void *sphere, void *cyl, void *seg);
 extern void Ov107_PostTagUpdate(int actor, int pose, int loop);
@@ -33,7 +34,7 @@ extern const short data_0203d210[];
 void Ov260_GlideComboTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 rot;
+    MtxFx33 rot;
     Capsule seg;
 
     state[0x1c] += *(int *)(node[0] + 0x2c);
@@ -68,11 +69,11 @@ void Ov260_GlideComboTick(int *node)
 
         MTX_RotY33_(&rot, data_0203d210[idx], data_0203d210[idx + 1]);
     }
-    MTX_MultVec33((VecFx32 *)(*(int *)(*state + 0x428) + 0x2c), &rot, (VecFx32 *)(state + 8));
+    MTX_MultVec33((const VecFx32 *)((VecFx32 *)(*(int *)(*state + 0x428) + 0x2c)), &rot, (VecFx32 *)(state + 8));
     if (STAGE(state) >= 2) {
         seg.pos = *(VecFx32 *)(*state + 0x74);
         seg.radius = *(int *)(*state + 0x80);
-        seg.length = VEC_Normalize((VecFx32 *)(state + 8), &seg.axis);
+        seg.length = VEC_NormalizeRet((const VecFx32 *)(state + 8), (VecFx32 *)&seg.axis);
         Ov260_AttackSweep(state, STAGE(state), 0, 0, &seg);
     } else {
         Ov260_AttackSweep(state, STAGE(state), 0, 0, 0);

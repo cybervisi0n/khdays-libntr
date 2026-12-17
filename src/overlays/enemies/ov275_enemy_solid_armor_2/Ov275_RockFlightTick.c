@@ -11,9 +11,14 @@
  * the point, animation 0x10 plays, reaction 0x163 mode 0x10 fires there and the tick hands over
  * to Ov275_ShockwaveTick. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 typedef struct { int value; } Fx32;
 typedef struct { VecFx32 c; int r; } Sphere;
@@ -27,7 +32,6 @@ typedef struct { VecFx32 push; u8 b0c; u8 b0d; u8 pad[2]; int team; int mode; in
     ((u8 *)&(cmd))[(at) + 1] = (u8)((unsigned int)(dead).value >> 8);         \
     ((u8 *)&(cmd))[(at) + 2] = (u8)(dead).value
 
-extern fx16 FX_Atan2(int y, int x);
 
 extern int Ov107_CollectSphereOverlaps(int owner, Sphere *src, int *out);
 
@@ -46,13 +50,6 @@ extern const Cmd14 data_ov275_020d6022;
 extern const Cmd14 data_ov275_020d6084;
 extern const Cmd14 data_ov275_020d6014;
 extern void Ov275_ShockwaveTick(int *node);
-
-static inline void VEC_Set(VecFx32 *v, int x, int y, int z)
-{
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
 
 void Ov275_RockFlightTick(int *node)
 {
@@ -103,16 +100,16 @@ void Ov275_RockFlightTick(int *node)
     if (((struct { u8 b0 : 1, b1 : 1; } *)(*state + 0x17a))->b1) {
         VEC_Set((VecFx32 *)(state + 5), -state[0xc], state[0xd], -state[0xe]);
     }
-    VEC_Add((VecFx32 *)state[1], (VecFx32 *)(state + 5), &sphere.c);
+    VEC_Add((const VecFx32 *)state[1], (const VecFx32 *)(state + 5), (VecFx32 *)&sphere.c);
     sphere.r = 0x1800;
     scan[k].nHits = Ov107_CollectSphereOverlaps(*state, &sphere, hits);
     for (i = 0; i < scan[k].nHits; i++) {
         if (((*(u8 *)((char *)state + 0x50) >> *(u8 *)(hits[i] + 0x1b4)) & 1) != 0) {
             continue;
         }
-        VEC_Subtract((void *)(hits[i] + 0x74), &sphere.c, &push);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&sphere.c, &push);
         push.y = 0;
-        if (VEC_Normalize(&push, &push) == 0) {
+        if (VEC_NormalizeRet(&push, &push) == 0) {
             push = data_02042258;
         }
         ScaleVec3Fx12(0x1000, &push, &push);
@@ -120,7 +117,7 @@ void Ov275_RockFlightTick(int *node)
             continue;
         }
         msg = data_ov275_020d6022;
-        VEC_Add((VecFx32 *)(hits[i] + 0x74), &sphere.c, &at);
+        VEC_Add((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&sphere.c, &at);
         ScaleVec3Fx12(0x800, &at, &at);
         PACK(msg, scratchX, *(Fx32 *)&at.x, 5);
         PACK(msg, scratchY, *(Fx32 *)&at.y, 8);
@@ -138,7 +135,7 @@ void Ov275_RockFlightTick(int *node)
         VecFx32 rim;
         Cmd14 msg2;
 
-        VEC_Subtract((void *)(list[j] + 0x2c), &sphere.c, &d);
+        VEC_Subtract((const VecFx32 *)(list[j] + 0x2c), (const VecFx32 *)&sphere.c, &d);
         VEC_Normalize(&d, &d);
         ScaleVec3Fx12(0x800, &d, &req.push);
         req.b0c = 0xff;
@@ -154,7 +151,7 @@ void Ov275_RockFlightTick(int *node)
         }
         msg2 = data_ov275_020d6084;
         ScaleVec3Fx12(sphere.r, &d, &rim);
-        VEC_Add(&sphere.c, &rim, &rim);
+        VEC_Add((const VecFx32 *)&sphere.c, &rim, &rim);
         PACK(msg2, rimX, *(Fx32 *)&rim.x, 5);
         PACK(msg2, rimY, *(Fx32 *)&rim.y, 8);
         PACK(msg2, rimZ, *(Fx32 *)&rim.z, 11);
@@ -167,7 +164,7 @@ void Ov275_RockFlightTick(int *node)
         pos = *(VecFx32 *)(state + 5);
         ScaleVec3Fixed27(wall[3], &pos, &pos);
         pos.y += 0x200;
-        VEC_Add(&pos, (VecFx32 *)state[1], &pos);
+        VEC_Add(&pos, (const VecFx32 *)state[1], &pos);
         done = 1;
     } else if (landed) {
         pos = *(VecFx32 *)state[1];

@@ -19,13 +19,13 @@
  * reach only mode 1 without bit 22 adds the direction share.
  */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct {
-    int a[9];
-} MtxFx33;
-
 /* Ov022ActorNode */
 struct ActorNode {
     u32 nFlags;                  /* 0x00 */
@@ -122,10 +122,7 @@ extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);                      
 
 
                         /* VEC_Normalize */
-extern int FX_Atan2Idx(int y, int x);
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc, VecFx32 *pDst);          /* ScaleVec3Fx12 */
-extern void MTX_RotY33_(MtxFx33 *pMtx, int nSin, int nCos);                   /* MTX_RotY33_ */
-extern void MTX_MultVec33(VecFx32 *pVec, MtxFx33 *pMtx, VecFx32 *pOut);         /* MTX_MultVec33 */
 
 
 static inline int FxMul(int nValue, int nScale)
@@ -174,7 +171,7 @@ void Ov022_ShapeMotionDelta(VecFx32 *pOut, struct Actor *pActor, VecFx32 *pIn, i
         return;
     }
     vecTarget = *func_ov022_020ad0c0(pActor);
-    VEC_Subtract(&vecTarget, &pActor->vecAim, &vecDir);
+    VEC_Subtract(&vecTarget, (const VecFx32 *)&pActor->vecAim, &vecDir);
     vecDir.y = 0;
     nDist = VEC_Mag(&vecDir);
     if (VEC_Mag(&vecDir) != 0) {
@@ -208,7 +205,7 @@ void Ov022_ShapeMotionDelta(VecFx32 *pOut, struct Actor *pActor, VecFx32 *pIn, i
     vecOffset = pReach->vecOffset;
     nRadius = pReach->nRadius;
     MTX_RotY33_(&mtx, -data_0203d210[nIndex * 2], -data_0203d210[nIndex * 2 + 1]);
-    MTX_MultVec33(&vecOffset, &mtx, &vecRot);
+    MTX_MultVec33((const VecFx32 *)&vecOffset, &mtx, (VecFx32 *)&vecRot);
     vecRot.y = 0;
     nRadius += VEC_Mag(&vecRot);
     if (nRadius > (int)nDist) {
@@ -216,7 +213,7 @@ void Ov022_ShapeMotionDelta(VecFx32 *pOut, struct Actor *pActor, VecFx32 *pIn, i
         nAngleDir = FX_Atan2Idx(-vecDir.x, -vecDir.z);
         nIndex = (u16)(nAngleDir - nAngleRot) >> 4;
         MTX_RotY33_(&mtx, data_0203d210[nIndex * 2], data_0203d210[nIndex * 2 + 1]);
-        MTX_MultVec33(&vecScaled, &mtx, &vecScaled);
+        MTX_MultVec33((const VecFx32 *)&vecScaled, &mtx, (VecFx32 *)&vecScaled);
         if (nMode != MODE_STEP && pActor->combo.pComboLock->pRecord->nHold == 0) {
             nDy = vecTarget.y - (pActor->vecAim.y + HEIGHT_STEP + vecScaled.y);
             nLift = 0;

@@ -6,17 +6,17 @@
  * radius 0.5. The +0x3c timer accumulates the owner's rate; past 1.0 it clears and the tick
  * hands over to Ov223_AiFastCountdownQueue0. */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
 
-typedef struct { int m[9]; } Mtx33;
 struct hw60 { unsigned short lo : 8, hi : 8; };
 struct Ov223Segment { VecFx32 p0; VecFx32 p1; int nLength; int nRadius; };
 
-extern void MTX_RotX33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
 extern int Ov223_StrikeSweep(int *node, int mode, struct Ov223Segment *seg);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern short data_0203d210[];
@@ -29,7 +29,7 @@ void Ov223_RingSweepChargeTick(int *node)
 {
     int *state = (int *)node[1];
     struct Ov223Segment seg;
-    Mtx33 m;
+    MtxFx33 m;
     VecFx32 at;
     int ang;
     int t;
@@ -41,7 +41,7 @@ void Ov223_RingSweepChargeTick(int *node)
     ang = 0x1922 - state[0xf] * 0x1922 / 4096;
     idx = ANG2IDX(ang);
     MTX_RotX33_(&m, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
-    MTX_MultVec33(&data_02042258, &m, (VecFx32 *)(state + 8));
+    MTX_MultVec33((const VecFx32 *)&data_02042258, &m, (VecFx32 *)(state + 8));
     Vec3TransformViaTempMtx((VecFx32 *)(state + 8), (const void *)(*(int *)(*state + 0x38c) + 0xa0), (VecFx32 *)(state + 8));
     seg.p0 = at;
     seg.p1 = *(VecFx32 *)(state + 8);

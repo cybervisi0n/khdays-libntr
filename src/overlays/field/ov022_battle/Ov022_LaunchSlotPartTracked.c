@@ -2,17 +2,11 @@
  * heading to place it, aims its velocity at the target, binds its animations and plays its launch
  * reaction. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
-
-struct VecFx32 {
-    int x;
-    int y;
-    int z;
-};
-
-struct MtxFx33 {
-    int m[9];
-};
 
 struct ActorNode {
     u8 pad00[0x80];
@@ -25,18 +19,18 @@ struct Actor {
     u8 pad024[0x42];
     short nField66;                  /* 0x066 */
     u8 pad068[0x424];
-    struct VecFx32 vecAt;            /* 0x48c */
+    VecFx32 vecAt;            /* 0x48c */
 };
 
 struct SlotPart {
     int nTimer;                      /* 0x000 */
-    struct VecFx32 vecPos;           /* 0x004 */
-    struct VecFx32 vecVel;           /* 0x010 */
+    VecFx32 vecPos;           /* 0x004 */
+    VecFx32 vecVel;           /* 0x010 */
     u16 nSlotFlags;                  /* 0x01c */
     u8 pad01e[0x7a];
     u16 nAngle;                      /* 0x098 */
     u8 pad09a[0x26];
-    struct VecFx32 vecAt;            /* 0x0c0 */
+    VecFx32 vecAt;            /* 0x0c0 */
     int nLifeX;                      /* 0x0cc */
     int nLifeY;                      /* 0x0d0 */
     int nLifeZ;                      /* 0x0d4 */
@@ -60,7 +54,7 @@ struct ActorSlot {
     u8 pad0a[0x7a];
     u16 nAngle;                      /* 0x084 */
     u8 pad86[0x26];
-    struct VecFx32 vecAt;            /* 0x0ac */
+    VecFx32 vecAt;            /* 0x0ac */
     u8 pad0b8[0x58];
     u8 nGroup;                       /* 0x110 */
     u8 pad111[7];
@@ -96,25 +90,22 @@ struct ReactionCtx {
 
 extern short data_0203d210[];
 
-extern struct VecFx32 *func_ov022_0208a96c(struct ReactionCtx *pCtx);
-extern void MTX_RotY33_(struct MtxFx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(struct VecFx32 *pVec, struct MtxFx33 *pMtx,
-                          struct VecFx32 *pOut);
+extern VecFx32 *func_ov022_0208a96c(struct ReactionCtx *pCtx);
 
 extern void Ov022_BindBlockAnimations(struct ReactionCtx *pCtx, void *pTarget,
                                 u16 *pAnim, int nIndex);
 extern void func_ov022_020b15a4(void *pLevelAnim, u16 *pAnim);
 extern int Ov022_ClampReactionForKind10(int nKind, int nReaction);
-extern void func_ov022_0208acdc(struct ReactionCtx *pCtx, struct VecFx32 *pAt,
+extern void func_ov022_0208acdc(struct ReactionCtx *pCtx, VecFx32 *pAt,
                                 int nReaction);
 extern int GetFrameRateMode(void);
-extern void ScaleVec3Fx12(int nFactor, struct VecFx32 *pSrc,
-                          struct VecFx32 *pDst);
+extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc,
+                          VecFx32 *pDst);
 
 void Ov022_LaunchSlotPartTracked(struct ReactionCtx *pCtx)
 {
-    struct MtxFx33 mtx;
-    struct VecFx32 vecAt;
+    MtxFx33 mtx;
+    VecFx32 vecAt;
     struct Actor *pActor;
     struct ActorSlot *pSlot;
     u16 nAngle;
@@ -136,8 +127,8 @@ void Ov022_LaunchSlotPartTracked(struct ReactionCtx *pCtx)
     nCos = data_0203d210[nIndex + 1];
     nSin = data_0203d210[nIndex];
     MTX_RotY33_(&mtx, nSin, nCos);
-    MTX_MultVec33(&vecAt, &mtx, &vecAt);
-    VEC_Add(&vecAt, &pActor->vecAt, &vecAt);
+    MTX_MultVec33((const VecFx32 *)&vecAt, &mtx, (VecFx32 *)&vecAt);
+    VEC_Add(&vecAt, (const VecFx32 *)&pActor->vecAt, &vecAt);
     Ov022_BindBlockAnimations(pCtx, (u8 *)pCtx->pLevelAnim + 4, &pSlot->nFlags, 0);
     pPart = 0;
     pSlot->vecAt = vecAt;

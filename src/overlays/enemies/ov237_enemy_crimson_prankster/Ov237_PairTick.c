@@ -8,19 +8,19 @@
  * move 3 (+0x4c0). The +0x10 heading turns toward +0x14 at the +0x20 rate and orients the pose, and the
  * +0x3c velocity is handed to the actor (+0xf0) and cleared. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
 typedef struct { int x, y, z, w; } Quat;
-typedef struct { int m[9]; } Mtx33;
-
 extern int Ov237_TargetGap(int *node);
 
 
-extern fx16 FX_Atan2(int x, int z);
-extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
 
 extern void Srt_SetRotationQuat(void *srt, const Quat *rot);
 extern void INITi_CpuClear32_0x01ff86fc(unsigned int data, void *dst, unsigned int size);
@@ -38,7 +38,7 @@ void Ov237_PairTick(int *node)
     Quat q;
     VecFx32 d;
     VecFx32 off;
-    Mtx33 rot;
+    MtxFx33 rot;
 
     if (state[0x16] != 0) {
         Ov237_TargetGap(node);
@@ -100,8 +100,9 @@ void Ov237_PairTick(int *node)
         int dist;
         int ang;
 
-        VEC_Subtract((VecFx32 *)(PARTNER + 0xb0), (VecFx32 *)state[0xe], &d);
-        dist = VEC_Normalize(&d, &d);
+        VEC_Subtract((const VecFx32 *)(PARTNER + 0xb0), (const VecFx32 *)state[0xe], &d);
+        dist = VEC_Mag(&d);
+        VEC_Normalize(&d,&d);
         ang = FX_Atan2(d.x, d.z);
         if (dist < 0x7000) {
             off = data_ov237_020d1bc4;
@@ -110,8 +111,8 @@ void Ov237_PairTick(int *node)
 
                 MTX_RotY33_(&rot, data_0203d210[idx], data_0203d210[idx + 1]);
             }
-            MTX_MultVec33(&off, &rot, &off);
-            VEC_Add((VecFx32 *)(state + 0xf), &off, (VecFx32 *)(state + 0xf));
+            MTX_MultVec33((const VecFx32 *)&off, &rot, (VecFx32 *)&off);
+            VEC_Add((const VecFx32 *)(state + 0xf), &off, (VecFx32 *)(state + 0xf));
         }
     }
     if (*(int *)(ACTOR + 0x4ac) != 0 && *(int *)(PARTNER + 0x4b0) != 0) {

@@ -2,7 +2,10 @@
  * current joint matrix. NNS_G3dGetCurrentMtx fills one 4x3 matrix, whose last row is the
  * joint's translation. */
 
-#include "nitro/fx.h"
+#include "nnsys/g3d/util.h"
+
+
+#include "nitro/fx/fx.h"
 
 
 extern void Srt_SetTranslation(void *transform, const VecFx32 *translation);

@@ -26,6 +26,10 @@
  * accepted (bit 44 otherwise). The request is marked handled.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ActorNode */
 
 #include "nitro/types.h"
@@ -178,7 +182,6 @@ extern int Slot_EvalPackedParam(int nId, int nRule);                            
 extern int Ov022_CanTriggerFinisher(struct Actor *pActor);                           /* Ov022_CanTriggerFinisher */
 extern int Ov022_IsBit0Set(u8 *pBlk);                                       /* slot block ready */
 extern int func_ov022_0209fc78(struct Actor *pActor, int nSlot);                /* IsAnySlotFlagSet */
-extern short FX_Atan2Idx(int y, int x);
 extern struct PlayerSlot *GetPlayerSlotTableEntry(int nSlot);                             /* GetPlayerSlotTableEntry */
 extern int Session_RandNext(void);                                                 /* Session_RandNext */
                           /* VEC_Normalize */
@@ -317,7 +320,7 @@ int Ov022_TryBlockHit(struct Actor *pActor, struct HitRequest *pReq)
                     pNode->nAnimFlags |= ANIM_HOLD;
                 }
             }
-            if (Slot_EvalPackedParam(pActor->nId, RULE_FACE_HELD) != 0 && VEC_Mag(&pReq->vecPush) < PUSH_SHORT) {
+            if (Slot_EvalPackedParam(pActor->nId, RULE_FACE_HELD) != 0 && VEC_Mag((const VecFx32 *)&pReq->vecPush) < PUSH_SHORT) {
                 nTrig2 = ((u16)((u16)(pActor->pNode->nAngle - ANGLE_BIAS) + ANGLE_BIAS) >> 4) * 2;
                 {
                     int nSin;

@@ -5,9 +5,14 @@
  * the target's point raised by its +0x13c height plus 3.82 (+0x14), arms the recoil entry (+0xc =
  * 020cf89c) and moves on to 020cf484, otherwise it moves on to the recoil entry directly. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
@@ -42,9 +47,9 @@ void Ov260_HopAirTick(int *node)
         Ov107_StartAnim(*(int *)(*state + 0x428), 0x11, 0);
         return;
     }
-    VEC_Subtract((VecFx32 *)(*(int *)(*state + 0x420) + 0x190), (VecFx32 *)state[4], &d);
+    VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x420) + 0x190), (const VecFx32 *)state[4], &d);
     d.y = 0;
-    if (VEC_Normalize(&d, &d) > 0x1000) {
+    if (VEC_NormalizeRet(&d, &d) > 0x1000) {
         *(VecFx32 *)(state + 5) = *(VecFx32 *)(*(int *)(*state + 0x420) + 0x190);
         state[6] += *(int *)(*state + 0x13c) + 0x3d2b;
         state[3] = (int)Ov260_RecoilEntry;

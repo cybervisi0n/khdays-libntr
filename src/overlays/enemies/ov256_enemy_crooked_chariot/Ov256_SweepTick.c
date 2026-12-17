@@ -5,17 +5,17 @@
  * by the +0x40 heading (020cd0e8). Once the +4 item's +0xad byte clears, a leash request without
  * +0x7c sends it to move 7; otherwise +0x7c clears and the next move is +0x74 + 2. */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-typedef struct { int m[9]; } Mtx33;
 typedef struct { VecFx32 pos; VecFx32 axis[3]; int ext[3]; } Box;
 typedef struct { VecFx32 pos; int radius; } Sphere;
 
 extern void Ov256_RotateByActorHeading(VecFx32 *out, int *node, void *part);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
 extern void Ov256_AttackHitTest(int *node, Sphere *s, Box *box, int b, VecFx32 *dir, int c, int d, int e);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const short data_0203d210[];
@@ -31,7 +31,7 @@ void Ov256_SweepTick(int *node)
     int *state = (int *)node[1];
     VecFx32 fwd;
     Box box;
-    Mtx33 m;
+    MtxFx33 m;
     VecFx32 dir;
     VecFx32 out;
     unsigned int idx;
@@ -61,7 +61,7 @@ void Ov256_SweepTick(int *node)
             }
             idx = ANG2IDX(state[0x10]);
             MTX_RotY33_(&m, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
-            MTX_MultVec33(&dir, &m, &dir);
+            MTX_MultVec33((const VecFx32 *)&dir, &m, (VecFx32 *)&dir);
             Ov256_AttackHitTest(node, 0, &box, 0, &dir, 1, 0, 0);
         }
     }

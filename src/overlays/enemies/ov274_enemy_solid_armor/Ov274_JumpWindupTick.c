@@ -8,9 +8,14 @@
  * the direction is scaled by a twentieth of the length; y then becomes 1.0, +0x44 takes the
  * heading of the direction and the tick hands over to Ov274_AiBallisticTick. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 typedef struct { int value; } Fx32;
 typedef struct { u8 hi, mid, lo; } Fx24;
@@ -38,7 +43,6 @@ extern int Ov107_FindNearestObject(int owner, int flag);
 
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const PosMsg data_ov274_020d4210;
 extern const VecFx32 data_02041dc8;
@@ -81,9 +85,9 @@ void Ov274_JumpWindupTick(int *node)
     state[4] = Ov107_FindNearestObject(*state, 0);
     *(VecFx32 *)(state + 0xc) = data_02041dc8;
     if (state[4] != 0) {
-        VEC_Subtract((VecFx32 *)(state[4] + 0x190), (VecFx32 *)state[1], &d);
+        VEC_Subtract((const VecFx32 *)(state[4] + 0x190), (const VecFx32 *)state[1], &d);
         d.y = 0;
-        len = VEC_Normalize(&d, (VecFx32 *)(state + 0xc));
+        len = VEC_NormalizeRet(&d, (VecFx32 *)(state + 0xc));
         if (len == 0) {
             idx = FX_RadToIdx(state[0x10]);
             state[0xc] = data_0203d210[(idx >> 4) * 2];

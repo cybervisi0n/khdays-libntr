@@ -6,6 +6,9 @@
  * Animation 0x10 plays, the +0x50 timer and +0x65 clear and the tick hands over to
  * Ov257_StrikeWindUpTick. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"

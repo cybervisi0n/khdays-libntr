@@ -12,8 +12,14 @@
  * returns long long). FX_Inv is the reloc's own name for 01ff8a04. The record's actor is read
  * again through an `int *` view for the owner comparison (a field re-read is CSE'd). */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "game/ai_task.h"
+#include "stubs.h"
 
 typedef struct { int nX; int nY; int nZ; } Vec3;
 
@@ -50,7 +56,6 @@ struct Node {
 
 
 extern int RandNextScaled();
-extern short FX_Atan2(int x, int z);
 extern int Ov107_FindNearestObject(char *actor, int mode);
 extern void SetIndexedSlot(struct Node *node, int slot, void *next);
 extern void ScaleVec3Fx12(int scale, const Vec3 *src, Vec3 *dst);
@@ -69,9 +74,9 @@ void Ov293_ChaseTick(struct Node *node)
 
     st = node->pState;
     if (data_ov293_020d3660.pActor == 0) {
-        VEC_Subtract((const Vec3 *)(st->pActor + 0x190), st->pPoint08, &vToTarget);
+        VEC_Subtract((const VecFx32 *)((const Vec3 *)(st->pActor + 0x190)), (const VecFx32 *)st->pPoint08, (VecFx32 *)&vToTarget);
         vToTarget.nY = 0;
-        nFactor = VEC_Normalize(&vToTarget, &vToTarget);
+        nFactor = VEC_NormalizeRet((const VecFx32 *)&vToTarget, (VecFx32 *)&vToTarget);
         nFactor = FX_Div(nFactor, 0xf000);
         nFactor = nFactor * 2 - 0x1000;
         if (nFactor < -0x1000) {
@@ -102,8 +107,8 @@ void Ov293_ChaseTick(struct Node *node)
             st->pTarget04 = Ov107_FindNearestObject(st->pActor, 0);
         }
         if (st->pTarget04 != 0) {
-            VEC_Subtract((const Vec3 *)(st->pTarget04 + 0x190), (const Vec3 *)(st->pActor + 0xb0), &vToTarget);
-            nDist = VEC_Normalize(&vToTarget, &vToTarget);
+            VEC_Subtract((const VecFx32 *)((const Vec3 *)(st->pTarget04 + 0x190)), (const VecFx32 *)((const Vec3 *)(st->pActor + 0xb0)), (VecFx32 *)&vToTarget);
+            nDist = VEC_NormalizeRet((const VecFx32 *)&vToTarget, (VecFx32 *)&vToTarget);
             st->nAngleTarget10 = FX_Atan2(vToTarget.nX, vToTarget.nZ);
         } else {
             st->nSpeed18 = 0x2000;

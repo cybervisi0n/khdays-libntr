@@ -1,6 +1,9 @@
 /* Re-enables actor input, and once the context's timer has run for its duration returns to the hub
  * step (clearing the timer); does nothing during replay. */
 
+#include "nitro/os/common/tick.h"
+
+
 extern void Ov022_UpdateCameraAndViews(int a);
 
 extern void Ov022_StateReturnToHub(void);

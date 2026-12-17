@@ -19,6 +19,9 @@
  * however the frame went.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -94,8 +97,6 @@ extern int Ov022_ActorSetState(struct Actor *pActor, int nState);
 extern void func_ov022_0209c700(struct Actor *pActor);
 /* SceneNode_Enable */
 extern void SceneNode_Enable(u16 *pAnimFlags);
-extern void VEC_Add(const VecFx32 *pA, const VecFx32 *pB,
-                    VecFx32 *pOut);
 
 int Ov022_StepActorFollow(struct Actor *pActor)
 {
@@ -127,7 +128,7 @@ int Ov022_StepActorFollow(struct Actor *pActor)
         Ov022_TakeDriftStep(pActor, &vecDrift);
         vecMove = vecDrift;
         vecMove.y = 0;
-        VEC_Add(&pActor->vecStep, &vecMove, &pActor->vecStep);
+        VEC_Add((const VecFx32 *)&pActor->vecStep, &vecMove, (VecFx32 *)&pActor->vecStep);
         pActor->bStateOver = pActor->pfnPostDraw(pActor);
         if (pActor->bStateOver != 0) {
             pActor->nFlags = pActor->nFlags | FLAGS_DONE;

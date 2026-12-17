@@ -1,13 +1,17 @@
 /* Finds the nearest target (queues action 2 when none), returns the gap minus both radii and stores
  * the heading. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/actor.h"
+#include "stubs.h"
 
 extern int Ov107_FindNearestObject();
 
 
-extern fx16 FX_Atan2();
 
 typedef struct {
     char pad0[0x80];
@@ -53,8 +57,8 @@ int Ov283_MeasureTargetGap(Param_020ccb48 *param)
         return -1;
     }
 
-    VEC_Subtract(&p3bc->v190.x, &obj->base.srt.translation.x, &local.x);
-    diff = VEC_Normalize(&local.x, &local.x);
+    VEC_Subtract((const VecFx32 *)&p3bc->v190, (const VecFx32 *)&obj->base.srt.translation, (VecFx32 *)&local);
+    diff = VEC_NormalizeRet((const VecFx32 *)&local, (VecFx32 *)&local);
     obj = wrap->obj;
     p3bc = obj->p3bc;
     diff = diff - (p3bc->v80 + obj->base.sphere.radius);

@@ -14,6 +14,10 @@
  * than loose fields: handle, contact array, and a mode that must read 2.
  */
 
+#include "nitro/fx/fx_vec.h"
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

@@ -8,6 +8,9 @@
  * the other players.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -55,7 +58,7 @@ int Ov022_StepShot(void *pCtx, struct Shot *pShot, int nFrame)
     pShot->vecPos = vPos;
     func_ov022_02091540(&pShot->nSlot, nFrame);
     if (pShot->nState != 3
-        && (VEC_Distance(&pShot->vecStart, &vPos) > pDesc->nMaxDist
+        && (VEC_Distance((const VecFx32 *)&pShot->vecStart, &vPos) > pDesc->nMaxDist
             || pShot->nAge >= pDesc->nMaxAge)) {
         pShot->nState = 3;
     }

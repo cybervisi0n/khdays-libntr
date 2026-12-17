@@ -13,10 +13,12 @@
  * exchange, raises a flag in the third word.
  *
  * Levers: as the opener (Ov022_ArmGuardWindow) -- the scale multiply is
- * FX_Mul(0x1000 - (nTrait << 9), nCost) with the scale as the LEFT operand expression,
+ * Local_FX_Mul(0x1000 - (nTrait << 9), nCost) with the scale as the LEFT operand expression,
  * so the trait call's result stays in r0 as the smull multiplier and the product pair
  * is created above it.
  */
+
+
 
 #include "nitro/types.h"
 
@@ -81,7 +83,7 @@ extern void Ov022_ResetStreamCursor(struct Actor *pActor);
 extern void Ov022_ActorSetHp(struct Actor *pActor, int nAmount);
 extern void Ov002_SetPendingPeerNotice(int nId, int nMode);
 
-static inline int FX_Mul(int v1, int v2)
+static inline int Local_FX_Mul(int v1, int v2)
 {
     return (int)(((long long)v1 * v2 + 0x800) >> 12);
 }
@@ -181,7 +183,7 @@ void Ov022_SpendGuardOnHit(struct Actor *pActor, struct Request *pReq, int bFull
     }
     if (bPinned == 0 && Slot_EvalPackedParam(pActor->nId, TRAIT_SCALE) != 0) {
         nTrait = Slot_EvalPackedParam(pActor->nId, TRAIT_SCALE);
-        nCost = FX_Mul(0x1000 - (nTrait << 9), nCost);
+        nCost = Local_FX_Mul(0x1000 - (nTrait << 9), nCost);
     }
     if (nKind == pCharge->nPendingKind) {
         return;

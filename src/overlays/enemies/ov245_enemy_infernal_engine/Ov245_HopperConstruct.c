@@ -61,7 +61,7 @@ void Ov245_HopperConstruct(char *self) {   /* a byte pointer: int arithmetic on 
     RefreshObjectCallbacks(*(int *)(self + 0x384), 0);
     for (i = 0, kind = kinds.id; i < 3; i++) {
         item = ((struct Ov245Self *)self)->slots[i].pItem = CreateSubitemInstance0xB4(Ov107_PackTextureHandle(pool, *kind++));
-        Ov107_EnqueueValue(self, item);
+        Ov107_EnqueueValue((int)self, item);
         *(int *)(((struct Ov245Self *)self)->slots[i].pItem + 0x5c) |= 2;
     }
     *(int **)(self + 0x388) = List_InsertSorted((void *)(self + 0x22c), 0x10, 0x64);

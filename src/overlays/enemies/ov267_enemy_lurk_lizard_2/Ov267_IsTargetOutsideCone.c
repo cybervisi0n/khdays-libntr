@@ -13,12 +13,15 @@
  *  - `d.y = 0` is a DEAD store -- d is never read again after d.x/d.z -- but the ROM
  *    emits it, so it stays. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
 extern int *Ov107_FindNearestObject(int a, int b);
 
-extern fx16 FX_Atan2(int a, int b);
 extern short data_0203d210[];
 
 #define ANG2IDX(a) ((unsigned short)(((long long)(a) * 0x28be60db9391LL + 0x80000000000LL) >> 44) >> 4)
@@ -32,7 +35,7 @@ int Ov267_IsTargetOutsideCone(void *self) {
     int a, ang;
 
     if (tgt != 0) {
-        VEC_Subtract((char *)tgt + 0x190, (void *)ctx[2], &d);
+        VEC_Subtract((const VecFx32 *)((char *)tgt + 0x190), (const VecFx32 *)ctx[2], &d);
         d.y = 0;
         a = FX_Atan2(d.x, d.z);
         ia = ANG2IDX(ctx[0xd]);

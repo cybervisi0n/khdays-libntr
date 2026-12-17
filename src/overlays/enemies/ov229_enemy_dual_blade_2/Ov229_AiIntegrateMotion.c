@@ -1,6 +1,10 @@
 /* Turns toward the heading, integrates and damps the velocity, resolves it against collision and
  * stores the new position; runs the move timer down. */
 
+#include "nitro/fx/fx_vec.h"
+#include "stubs.h"
+
+
 extern int Angle_TurnToward();
 extern int QuatFromAxisAngle();
 extern int Srt_SetRotationQuat();
@@ -69,10 +73,10 @@ void Ov229_AiIntegrateMotion(Obj *obj)
                                obj->field0->f2c * 0xbe / 100, 0);
     QuatFromAxisAngle(local28, &data_02042264, inner->f40);
     Srt_SetRotationQuat((char *)inner->n0 + 0xa0, local28);
-    VEC_Add(&local1c, &inner->v28, &local1c);
+    VEC_Add((const VecFx32 *)&local1c, (const VecFx32 *)&inner->v28, (VecFx32 *)&local1c);
     ScaleVec3Fx12(0xb00, &inner->v28, &inner->v28);
 
-    if (VEC_Normalize(&inner->v28, local10) < 0x80) {
+    if ((VEC_NormalizeRet((const VecFx32 *)&inner->v28, (VecFx32 *)local10), VEC_Mag((const VecFx32 *)&inner->v28)) < 0x80) {
         inner->v28 = data_02041dc8;
     }
 
@@ -81,7 +85,7 @@ void Ov229_AiIntegrateMotion(Obj *obj)
     center.b = 0x1800;
     center.c = 0x1000;
     Vec3TransformViaTempMtx(&center, (char *)inner->n0 + 0xa0, &center);
-    VEC_Add(&center, inner->fc, &center);
+    VEC_Add((const VecFx32 *)&center, (const VecFx32 *)inner->fc, (VecFx32 *)&center);
     res = (Result *)Collision_CastSphereEx(*(int *)((char *)node4 + 0x7c), &center, &local1c, 0x1800, 0);
     if (res != 0 && res->f8 == 0) {
         ScaleVec3Fixed27(res->fc, &local1c, &local1c);

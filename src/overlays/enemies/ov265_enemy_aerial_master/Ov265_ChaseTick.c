@@ -9,8 +9,12 @@
  * contact raises it below 1.07 or lowers it above 2.67 (once the climb is over). Finally the +0x30
  * velocity goes to the owner's +0xf0 and is scaled by 0.25. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 extern void Srt_SetRotationQuat(void *pose, void *q);
 extern void Ov265_AcquireTarget(int *node);
@@ -65,9 +69,9 @@ void Ov265_ChaseTick(int *node)
             }
         }
         if (probe.y != 0) {
-            VEC_Add(&probe, (VecFx32 *)state[3], &probe);
-            VEC_Subtract(&probe, (VecFx32 *)state[3], &probe);
-            len = VEC_Normalize(&probe, &probe);
+            VEC_Add(&probe, (const VecFx32 *)state[3], &probe);
+            VEC_Subtract(&probe, (const VecFx32 *)state[3], &probe);
+            len = VEC_NormalizeRet(&probe, &probe);
             if (state[0xb] != 0) {
                 state[0xd] += 0x200;
                 state[0xb] -= *(int *)(*node + 0x2c);

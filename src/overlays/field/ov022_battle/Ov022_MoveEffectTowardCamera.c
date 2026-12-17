@@ -11,6 +11,9 @@
  * when it has.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -30,10 +33,6 @@ extern VecFx32 data_020475ac;
 extern void func_ov022_020ad44c(VecFx32 *pOut, struct Actor *pActor);
 extern void func_ov022_02089478(int nContext, int nSlot, VecFx32 *pAt);
 extern int Ov022_IsIndexedRecordByteZero(int nContext, int nSlot);
-extern void VEC_Subtract(const VecFx32 *pA, const VecFx32 *pB,
-                         VecFx32 *pOut);
-extern void VEC_MultAdd(int nFactor, const VecFx32 *pStep,
-                        const VecFx32 *pFrom, VecFx32 *pOut);
 /* VEC_Normalize */
 
 

@@ -28,6 +28,9 @@
  * `>= 0x14` rather than `> 0x13` -- the other spelling flips the branch.
  */
 
+#include "nitro/fx/fx_cp.h"
+
+
 extern int Ov107_FindNearestObject(int obj, int *outDistSq);
 extern void SetIndexedSlot(int self, int slot, void (*cb)(void));
 

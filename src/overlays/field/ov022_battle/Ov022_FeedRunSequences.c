@@ -8,6 +8,9 @@
  * 1 also feeds and steps the third entry.
  */
 
+#include "nnsys/g3d/model.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -72,18 +75,18 @@ void Ov022_FeedRunSequences(struct Run *pRun)
     }
     if ((pRun->seqMain.nFlags & 2) == 0) {
         pRun->vecMain = vecFeed;
-        NNS_G3dMdlSetMdlCullMode(pRun->pChannel, 7, 3);
+        NNS_G3dMdlSetMdlCullMode((NNSG3dResMdl *)pRun->pChannel, 7, 3);
         switch (pActor->nKind) {
         case 5:
         case 0xb:
         case 0x10:
         case 0x11:
         case 0x12:
-            NNS_G3dMdlSetMdlCullMode(pRun->pChannel, 7, 0);
+            NNS_G3dMdlSetMdlCullMode((NNSG3dResMdl *)pRun->pChannel, 7, 0);
             break;
         }
         Scene_DrawNode(&pRun->seqMain);
-        NNS_G3dMdlSetMdlCullMode(pRun->pChannel, 7, 3);
+        NNS_G3dMdlSetMdlCullMode((NNSG3dResMdl *)pRun->pChannel, 7, 3);
     }
     if (pRun->nStage != 1) {
         return;

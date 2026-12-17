@@ -9,6 +9,9 @@
  * fires reaction 0x164 with the mode taken from the overlay's pairs (0x22 hits use the first
  * pair) alternated by the +0x63 toggle; spent stamina requests sub-state 3. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -60,7 +63,7 @@ int Ov276_OnHit(char *actor, int other, struct ActorHitEvent *hit)
         facing.x = data_0203d210[idx * 2];
         facing.y = 0;
         facing.z = data_0203d210[idx * 2 + 1];
-        VEC_Subtract((void *)(other + 0x74), (void *)(*state + 0x474), &d);
+        VEC_Subtract((const VecFx32 *)(other + 0x74), (const VecFx32 *)(*state + 0x474), &d);
         VEC_Normalize(&d, &d);
         if (VEC_DotProduct(&facing, &d) >= 0) {
             frontal = 1;

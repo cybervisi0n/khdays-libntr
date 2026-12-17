@@ -15,6 +15,10 @@
  * answers whether it is over.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ActorNode */
 
 #include "nitro/types.h"
@@ -82,7 +86,6 @@ extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);                      
 
 
                         /* VEC_Normalize */
-extern int FX_Atan2Idx(int y, int x);
 extern int Ov022_ClampAngleTowardTarget(struct Actor *pActor, u32 nAngle);               /* Ov022_ClampAngleTowardTarget */
 extern int Ov022_TestAnchorReachable(struct Actor *pActor);                           /* Ov022_TestAnchorReachable */
 extern int Ov022_ResetTimersAndMaybeSignal(struct Actor *pActor, int bSignal);              /* Ov022_ResetTimersAndMaybeSignal */

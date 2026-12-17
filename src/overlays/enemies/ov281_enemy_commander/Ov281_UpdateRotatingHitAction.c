@@ -1,6 +1,9 @@
 /* Rotates the action motion vector, starts resource 0x169 once at timer 0x2a8, applies repeated
  * area hits from 0xff0, clears motion after a hit, and advances when the substate ends. */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/ai_task.h"
@@ -10,11 +13,6 @@ typedef struct {
     VecFx32 center;
     int radius;
 } Sphere;
-
-typedef struct {
-    int m[9];
-} MtxFx33;
-
 typedef struct {
     char pad00[0x74];
     VecFx32 position;
@@ -53,8 +51,6 @@ typedef struct {
 
 extern short data_0203d210[];
 extern const VecFx32 data_02041dc8;
-extern void MTX_RotY33_(MtxFx33 *mtx, int sinVal, int cosVal);
-extern void MTX_MultVec33(const VecFx32 *v, const MtxFx33 *m, VecFx32 *dst);
 extern void func_ov107_020c0b90();
 extern void Ov107_BuildAndSendUpdate(Ov281Actor *actor, int effect, int mode, int context);
 extern void *Ov281_ApplyAreaHit(Ov281ActionState *state, unsigned int mask,
@@ -74,7 +70,7 @@ void Ov281_UpdateRotatingHitAction(Ov281ActionNode *node)
                             0x80000000000LL) >> 44) >> 4;
     MTX_RotY33_(&mtx, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
     MTX_MultVec33((const VecFx32 *)((char *)state->actor->auxResource + 0x2c),
-                  &mtx, &state->motion);
+                  &mtx, (VecFx32 *)&state->motion);
 
     state->timer += ((Ov281ActionScene *)node->pList)->frameStep;
     if (state->effectStarted == 0) {

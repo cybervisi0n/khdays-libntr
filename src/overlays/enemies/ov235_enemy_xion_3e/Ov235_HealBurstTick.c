@@ -10,6 +10,10 @@
  * part, +0x88 cleared and Ov235_GlideTick25 takes over. Past 4.5 the burst ends the same way,
  * clearing bit 0 of +0x1ae instead. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -41,7 +45,7 @@ extern const Cmd4 data_ov235_020d24d0[];
 extern const VecFx32 data_02041dc8;
 extern void Ov235_GlideTick25(int *node);
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -89,7 +93,7 @@ void Ov235_HealBurstTick(int *node)
             n = 0x1000;
         }
         sph.c = *(VecFx32 *)(*(int *)(*state + 0x3ac) + 0x14);
-        sph.r = FX_Mul(n, 0x3000);
+        sph.r = Local_FX_Mul(n, 0x3000);
         ((struct Nib *)*(int *)(*state + 0x3b8))->hi |= 1;
         *(Sphere *)(*(int *)(*state + 0x3b8) + 0x58) = sph;
         n = Ov107_CollectSphereOverlaps(*state, &sph, hits);
@@ -97,7 +101,7 @@ void Ov235_HealBurstTick(int *node)
             Cmd14 msg;
 
             pos = (VecFx32 *)(hits[i] + 0x74);
-            VEC_Subtract(pos, &sph.c, &push);
+            VEC_Subtract(pos, (const VecFx32 *)&sph.c, &push);
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x800, &push, &push);
             if (Ov107_InvokeHitCallback(hits[i], *state, *state, 5, &push, 0) == 0) {
@@ -117,7 +121,7 @@ void Ov235_HealBurstTick(int *node)
             t = 0x1000;
         }
         max = *(short *)(*state + 0x218) << 12;
-        v = FX_Mul(state[0x21] + max / 5, t);
+        v = Local_FX_Mul(state[0x21] + max / 5, t);
         v = v > max ? max : (v < state[0x21] ? state[0x21] : v);
         *(short *)(*state + 0x21a) = ClampHp((char *)*state, v >> 12);
         *(u16 *)(*state + 0x1ae) |= 1;

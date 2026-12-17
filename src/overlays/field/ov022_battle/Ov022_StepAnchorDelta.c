@@ -10,13 +10,13 @@
  * the next frame.
  */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-struct MtxFx33 {
-    int m[3][3];
-};
-
 /* Ov022ActorNode */
 struct ActorNode {
     u8 pad00[4];
@@ -49,15 +49,13 @@ struct Actor {
 extern short data_0203d210[];            /* sin, cos pairs by angle >> 4 */
 
 
-extern void MTX_RotY33_(struct MtxFx33 *pMtx, int nSin, int nCos);
 extern void Ov022_GetSlotPos(struct Actor *pActor, int nSlot, VecFx32 *pOut);
 
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc, VecFx32 *pDst);
-extern void MTX_MultVec33(VecFx32 *pVec, struct MtxFx33 *pMtx, VecFx32 *pOut);
 
 void Ov022_StepAnchorDelta(struct Actor *pActor, VecFx32 *pOut)
 {
-    struct MtxFx33 mtx;
+    MtxFx33 mtx;
     VecFx32 vecAnchor;
     VecFx32 vecSpare;
     int nScale;
@@ -82,8 +80,8 @@ void Ov022_StepAnchorDelta(struct Actor *pActor, VecFx32 *pOut)
         pOut->y = 0;
         pOut->z = 0;
     } else {
-        VEC_Subtract(&vecAnchor, &pActor->vecAnchorDelta, pOut);
-        MTX_MultVec33(pOut, &mtx, pOut);
+        VEC_Subtract(&vecAnchor, (const VecFx32 *)&pActor->vecAnchorDelta, pOut);
+        MTX_MultVec33((const VecFx32 *)pOut, &mtx, (VecFx32 *)pOut);
     }
     if ((pActor->pNode->nAnimFlags & ANIM_HOLD) != 0) {
         pOut->z = 0;

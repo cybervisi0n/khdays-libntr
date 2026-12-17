@@ -5,12 +5,15 @@
  * Clear the +0x60 hi-byte bits 0x82, fire attack 0 (020c9264) and hand off to the 020d180c state.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/enemy_common.h"
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
 extern int  Ov107_FindNearestObject(int obj, int flag);
 
-extern fx16  FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern void Ov268_AiStep_QueueAction2OnAnimEnd(void);
 
@@ -27,7 +30,7 @@ void Ov268_WindUpFaceReset(int *self) {
     state[4] = target;
     if (target != 0) {
         int a;
-        VEC_Subtract((void *)(target + 0x74), (void *)state[3], v);
+        VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)state[3], (VecFx32 *)v);
         a = FX_Atan2(v[0], v[2]);
         state[0xd] = a;
         state[0xc] = a;

@@ -6,6 +6,10 @@
  * (data_ov023_0208a780 = 0) before DSProt_DetectEmulator runs; ov028 is unloaded again.  The overlay id is the linker-absolute
  * OVERLAY_28_ID, loaded from the pool and CSE'd into r4 across both calls. */
 
+#include "nitro/fs/file.h"
+#include "nitro/fs/overlay.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

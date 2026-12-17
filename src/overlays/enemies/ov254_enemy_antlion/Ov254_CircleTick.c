@@ -121,7 +121,7 @@ void Ov254_CircleTick(int *node)
             d.x = data_0203d210[idx * 2];
             d.y = 0;
             d.z = data_0203d210[idx * 2 + 1];
-            ScaleVec3Fx12(0x164cf, &d, &d);
+            ScaleVec3Fx12((int)0x164cf, &d, &d);
             hit = Collision_CastSphere(*(int *)(world + 0x7c), &p, &d, 0xf662);
             if (hit != 0 && hit->field08 == 0 &&
                 (int)(((long long)hit->nAlong * 0x164cf) >> 27) >= 0x1f000 - 0x164cf) {

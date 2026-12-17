@@ -6,11 +6,13 @@ extern char *ScriptVm_ResolveOperand(int ctx, void *arg);
 extern int ScriptVm_ResolveActorIndex(int ctx, int arg);
 extern char *ArrayEntryPtrD0(int index);
 extern void EntityMgr_ProbeGround(int id, int a, void *out);
-extern int FX_Atan2Idx(int y, int x);
 extern int Ov023_TurnActorToward(int ctx, int id, int angle);
 
 /* Script command: turns the entity to face the point named by operand 1 -- either another
  * entity's position or a resolved world point. */
+
+#include "nitro/fx/fx_trig.h"
+
 int Ov023_Cmd_FaceEntityTowards(int ctx, char *args) {
     int entity = ScriptVm_ReadOperandInt(ctx, args);
     char *op = ScriptVm_ResolveOperand(ctx, args + 8);

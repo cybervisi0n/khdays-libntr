@@ -10,6 +10,10 @@
  * 3 = 5 for kind 0 / 6 otherwise) goes to the owner's +0x24 hook. +0x50 is set and the tick
  * hands over to Ov271_BeamFireTick. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -41,7 +45,7 @@ void Ov271_BeamChargeTick(int *self) {
     int nScale;
 
     nLimit = state[5] == 0 ? 0x1a90 : 0x2000;
-    VEC_Add((void *)state[0x12], (void *)state[0x13], &aim);
+    VEC_Add((const VecFx32 *)state[0x12], (const VecFx32 *)state[0x13], &aim);
     ScaleVec3Fx12(0x800, &aim, &aim);
     Srt_SetTranslation((void *)(state[3] + 4), &aim);
     state[0xd] += *(int *)(self[0] + 0x2c);
@@ -58,7 +62,7 @@ void Ov271_BeamChargeTick(int *self) {
     Srt_SetScaleXYZ((void *)(state[2] + 4), 0x1000, 0x2000, 0x800);
     Vec3TransformViaTempMtx(&fwd, (char *)*state + 0xa0, &data_02042258);
     ScaleVec3Fx12(0, &fwd, (VecFx32 *)(state + 6));
-    VEC_Add(&aim, (VecFx32 *)(state + 6), (VecFx32 *)(state + 6));
+    VEC_Add(&aim, (const VecFx32 *)(state + 6), (VecFx32 *)(state + 6));
     *(VecFx32 *)(state + 9) = *(VecFx32 *)(state + 6);
     *(int *)(state[1] + 0x5c) &= ~2;
     Srt_SetScaleXYZ((void *)(state[1] + 4), nScale * 3, 0, nScale * 3);

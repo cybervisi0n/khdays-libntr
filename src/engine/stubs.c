@@ -22,3 +22,11 @@ void GX_SendFifoWords(unsigned int command, const void *src, unsigned int words)
 {
     (void)command; (void)src; (void)words;
 }
+
+fx32 VEC_NormalizeRet(const VecFx32 *src, VecFx32 *dst)
+{
+    fx32 mag = VEC_Mag(src);
+
+    VEC_Normalize(src, dst);
+    return mag;
+}

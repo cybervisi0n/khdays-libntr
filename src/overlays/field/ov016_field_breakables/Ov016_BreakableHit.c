@@ -5,6 +5,9 @@
  * place), the 0x1c-byte hit record is kept at +0x2c8 and the drop is marked pending (+0x2bd),
  * answering 0.  Otherwise the hit is refused with 8. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -30,7 +33,6 @@ typedef struct Ov016Breakable {
 } Ov016Breakable;
 
 extern int  Ov002_RecordElementHit(void *pPiece, void *pMessage, int nKind); /* queue a message on the piece */
-extern void MI_CpuCopy8(const void *pSrc, void *pDst, u32 nSize);
 
 int Ov016_BreakableHit(Ov016Breakable *pSelf, Ov016HitRecord *pHit)
 {

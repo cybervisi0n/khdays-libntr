@@ -4,8 +4,13 @@
  * ground a slow roll (under 0.0625) stops; otherwise the +0x38 bounce speed damps by 0.094 per 0x88
  * slice and becomes the vertical velocity. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { int x, y, z, w; } Quat;
 typedef struct { u8 b0 : 1; } Bit0;
@@ -35,7 +40,9 @@ void Ov218_RollTick(int *node)
     damp = grounded ? 0xe80 : 0xf80;
     dir = *(VecFx32 *)(state + 0xa);
     dir.y = 0;
-    if (VEC_Normalize(&dir, &dir) == 0) {
+    if (VEC_Mag(&dir) != 0) {
+        VEC_Normalize(&dir, &dir);
+    } else {
         dir = data_02042258;
     }
     Quat_FromTwoVectors(&q, &data_02042258, &dir);
@@ -47,7 +54,7 @@ void Ov218_RollTick(int *node)
     if (!grounded) {
         return;
     }
-    if (VEC_Normalize((VecFx32 *)(state + 4), &dir) < 0x100) {
+    if ((VEC_NormalizeRet((const VecFx32 *)((VecFx32 *)(state + 4)), &dir), VEC_Mag((const VecFx32 *)((VecFx32 *)(state + 4)))) < 0x100) {
         *(VecFx32 *)(state + 4) = data_02041dc8;
         return;
     }

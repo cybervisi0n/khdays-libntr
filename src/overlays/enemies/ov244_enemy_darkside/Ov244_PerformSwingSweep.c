@@ -1,6 +1,9 @@
 /* Swing sweep for ov114: probe the forward volume, notify each accepted hit,
  * spawn reaction 0x112 at the target position, and report whether any hit was accepted. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -62,7 +65,7 @@ int Ov244_PerformSwingSweep(int *state, int kind)
     pMsg = 0;
     ScaleVec3Fx12(0x400, &fwd, &push);
     ScaleVec3Fx12(0xc00, &fwd, &sphere.pos);
-    VEC_Add((VecFx32 *)state[2], &sphere.pos, &sphere.pos);
+    VEC_Add((const VecFx32 *)state[2], (const VecFx32 *)&sphere.pos, (VecFx32 *)&sphere.pos);
     sphere.radius = 0x600;
     n = Ov107_CollectSphereOverlaps((struct Ov114Actor *)*state, &sphere, hits);
     i = hitAny;
@@ -74,7 +77,7 @@ int Ov244_PerformSwingSweep(int *state, int kind)
                 hit = hits[i];
                 pMsg = &msg;
                 flip = kind == 1 ? 1 : 0;
-                if (VEC_DotProduct((VecFx32 *)(*Ov107_GetActorManager() + 0x7c), &fwd) > 0) {
+                if (VEC_DotProduct((const VecFx32 *)(*Ov107_GetActorManager() + 0x7c), &fwd) > 0) {
                     flip = (flip + 1) & 1;
                 }
                 if (flip == 0) {
@@ -84,7 +87,7 @@ int Ov244_PerformSwingSweep(int *state, int kind)
                     command = 1;
                 }
                 ((u8 *)pMsg)[3] = command;
-                VEC_Add(&sphere.pos, &push, &impact);
+                VEC_Add((const VecFx32 *)&sphere.pos, &push, &impact);
                 vContact.x = *(Fx32 *)&hit->position.x;
                 ((u8 *)&msg)[5] = (u8)(((u32)vContact.x.value >> 16 & 0x7f) | ((u32)vContact.x.value >> 24 & 0x80));
                 ((u8 *)&msg)[6] = (u8)((u32)vContact.x.value >> 8);

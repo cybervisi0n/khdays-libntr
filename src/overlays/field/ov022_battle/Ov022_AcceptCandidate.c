@@ -1,6 +1,9 @@
 /* Checks a lock-on candidate against the local player's position: scans its hit parts with a sphere
  * around the player and records the closest accepted part in the selection. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -87,7 +90,7 @@ int Ov022_AcceptCandidate(Ov022Candidate *candidate)
             if (special != 0) {
                 goto accept_part;
             }
-            if (VEC_Distance((VecFx32 *)((char *)scan.part->item + 4), scan.origin) >
+            if (VEC_Distance((const VecFx32 *)((char *)scan.part->item + 4), (const VecFx32 *)scan.origin) >
                 scan.radius) {
                 goto next_part;
             }
@@ -104,7 +107,7 @@ accept_part:
 test_part:
             if (scan.accepted != 0) {
                 record.distance = VEC_Distance(
-                    scan.origin, (VecFx32 *)((char *)scan.part->item + 4));
+                    (const VecFx32 *)scan.origin, (const VecFx32 *)((char *)scan.part->item + 4));
                 record.unused = 0;
                 record.kind = 1;
                 func_ov022_0208484c((int *)context->selectionState, candidate,

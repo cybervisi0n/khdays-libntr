@@ -8,6 +8,10 @@
  * (+0x420 = 6, +0x424) and restarts via 020d0b6c. The six +0xac flags pulse the cue (020cd2c8 0, 1,
  * 0, 1, 2, 3) at 0x550, 0x7f8, 0xaa0, 0xff0, 0x1298 and 0x1a90. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -20,7 +24,6 @@ extern void Ov259_RefreshAim(int *node);
 extern void Ov259_ForwardSweep(int body, int a, int b, VecFx32 lift);
 
 
-extern fx16 FX_Atan2(int x, int y);
 extern void Ov259_LaunchHelper(int helper, int climb, VecFx32 *dir, int heading);
 extern void Ov259_MirrorPartnerPose(int *node, int pose, int mode);
 extern void Ov259_MapHeldItemKindToAnim(int actor, int flag);
@@ -64,7 +67,7 @@ void Ov259_LungeSequenceTick(int *node)
         if (state[0x1a] > 0x1100) {
             VecFx32 d;
 
-            VEC_Subtract((VecFx32 *)(state[2] + 0x190), (VecFx32 *)(*state + 0x74), &d);
+            VEC_Subtract((const VecFx32 *)(state[2] + 0x190), (const VecFx32 *)(*state + 0x74), &d);
             VEC_Normalize(&d, &d);
             state[0x1e] = state[0x1f] = FX_Atan2(d.x, d.z);
             Ov259_ForwardSweep(*(int *)(*state + 0x384), 0x198, 0x6e8, data_ov259_020d2f6c);
@@ -95,7 +98,7 @@ void Ov259_LungeSequenceTick(int *node)
             VecFx32 lift = data_ov259_020d2f60;
             VecFx32 d;
 
-            VEC_Subtract((VecFx32 *)(state[2] + 0x190), (VecFx32 *)(*state + 0x74), &d);
+            VEC_Subtract((const VecFx32 *)(state[2] + 0x190), (const VecFx32 *)(*state + 0x74), &d);
             VEC_Normalize(&d, &d);
             state[0x1e] = state[0x1f] = FX_Atan2(d.x, d.z);
             if (n > *(int *)(*state + 0x80) * 12) {

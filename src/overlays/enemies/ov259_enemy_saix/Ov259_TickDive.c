@@ -8,6 +8,10 @@
  * message 9 at the target, sub-state 12. Otherwise the dive ends on landing (+0x17a bit 0): pose
  * 0x19, messages 2 and 0xf at the target, wing flap 3, effect 0x14, and 020d13cc runs next. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -15,7 +19,6 @@
 struct b1 { unsigned char b0 : 1; };
 
 
-extern fx16 FX_Atan2(int y, int x);
 
 extern int Ov259_ComputeNormalizedDir(int node, VecFx32 pos);
 extern void Ov259_MirrorPartnerPose(int *node, int pose, int loop);
@@ -42,7 +45,7 @@ void Ov259_TickDive(int *node)
     state[0x1a] += *(int *)(node[0] + 0x2c);
     zero = data_02041dc8;
     *(VecFx32 *)(state + 5) = data_02041dc8;
-    VEC_Subtract((VecFx32 *)(state + 0xb), (VecFx32 *)state[4], &d);
+    VEC_Subtract((const VecFx32 *)(state + 0xb), (const VecFx32 *)state[4], &d);
     state[0x1e] = state[0x1f] = FX_Atan2(d.x, d.z);
     VEC_Normalize(&d, &n);
     {

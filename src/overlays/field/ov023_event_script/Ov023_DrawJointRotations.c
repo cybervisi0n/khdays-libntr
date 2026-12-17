@@ -8,17 +8,13 @@
  * (GX_SendFifoWords: matrix mode 2, the vector matrix, mode 1, the position matrix,
  * mode 2). */
 
+#include "nitro/fx/fx_mtx43.h"
+#include "nnsys/g3d/util.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct MtxFx33 {
-    int  a[9];                /* 0x00 */
-} MtxFx33;
-
-typedef struct MtxFx43 {
-    int  a[9];                /* 0x00 */
-    VecFx32 vTrans;           /* 0x24 */
-} MtxFx43;
+#include "stubs.h"
 
 typedef struct Ov023RotTween {
     VecFx32 vTarget;          /* 0x00 */
@@ -44,7 +40,6 @@ typedef struct Ov023JointHook {
 extern void VeneerTo_SceneNode_JointCallback(Ov023Node *pNode, int nValue); /* apply the joint hook value (0202afe8) */
   /* G3_ReadClipAndVectorMtx */
 extern MtxFx33 *Ov023_RotTweenStep(Ov023RotTween *pTween, MtxFx33 *pOut); /* Ov023_RotTweenStep */
-extern void MTX_Concat43(const MtxFx43 *pA, const MtxFx43 *pB, MtxFx43 *pOut);
  /* GX_SendFifoWords */
 extern Ov023JointHook data_ov023_0208a790;
 extern Ov023RotTween *data_ov023_0208a7a0[7];                       /* the joint rotation tweens */
@@ -76,15 +71,15 @@ void Ov023_DrawJointRotations(Ov023Node *pNode)
         }
         if (pTween->nJoint == nJoint) {
             NNS_G3dGetCurrentMtx(&mtxPosition, &mtxVector);
-            nTransZ = mtxPosition.vTrans.z;
-            nTransY = mtxPosition.vTrans.y;
-            nTransX = mtxPosition.vTrans.x;
+            nTransZ = mtxPosition._32;
+            nTransY = mtxPosition._31;
+            nTransX = mtxPosition._30;
             Ov023_RotTweenStep(pTween, &mtxRot);
             MTX_Concat43((MtxFx43 *)&mtxRot, &mtxPosition, &mtxPosition);
             nModeVector = 2;
-            mtxPosition.vTrans.x = nTransX;
-            mtxPosition.vTrans.y = nTransY;
-            mtxPosition.vTrans.z = nTransZ;
+            mtxPosition._30 = nTransX;
+            mtxPosition._31 = nTransY;
+            mtxPosition._32 = nTransZ;
             GX_SendFifoWords(0x10, &nModeVector, 1);
             GX_SendFifoWords(0x17, &mtxVector, 0xc);
             nModePosition = 1;

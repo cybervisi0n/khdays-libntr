@@ -3,9 +3,12 @@
  * acquired target. Copy the leader position (**(state[0]+0x3d4))+0xb0 into state[0xd..0xf]; if the
  * leader's sub-node (+0x190) exists, cache state[0xe] = *(that+0x44). Aim point w = state[0xd..0xf]
  * with Y lowered by 0x6000, fed to 020c5c54. Acquire a target -> state[4]; if found, dist =
- * VEC_Mag(flatten_y(target(+0x74) - state[0]+0x74)) and pick next-state 7 (in range, dist>0x4000) or
+ * VEC_Mag((const VecFx32 *)(flatten_y(target(+0x74) - state[0]+0x74))) and pick next-state 7 (in range, dist>0x4000) or
  * 0x10 (too far); if no target, next-state 0x10. Hand off via 0203c634 (cb=0).
  */
+
+#include "nitro/fx/fx_vec.h"
+
 
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -34,9 +37,9 @@ void Ov282_TrackLeaderRangeCheck(int *self) {
     target = Ov107_FindNearestObject(*state, &dist);
     state[4] = target;
     if (target != 0) {
-        VEC_Subtract((void *)(target + 0x74), (void *)(*state + 0x74), v);
+        VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)(*state + 0x74), (VecFx32 *)v);
         v[1] = 0;
-        dist = VEC_Mag(v);
+        dist = VEC_Mag((const VecFx32 *)v);
         if (dist > 0x4000) {
             *(char *)(*state + 0x1c7) = 7;
         } else {

@@ -1,6 +1,9 @@
 /* Spawns an element from the pool: places its node, sets its position, heading and motion, puts it
  * in its bucket and sets its height per mode. */
 
+#include "twl/code16.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 

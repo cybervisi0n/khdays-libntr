@@ -4,7 +4,11 @@
  * parts 1/2) under the +0x3c owner, and part 1 spawning within 0xa000 of the player (the
  * manager's first actor +0x88) fires effect 1 on the actor. The base handler always runs. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { int w[11]; } SrtTransform;
 
@@ -52,8 +56,8 @@ void Ov299_HandleMessage(int owner, unsigned char *command, int arg)
             if (command[3] == 1) {
                 manager = Ov107_GetActorManager();
                 if (manager != 0 && *manager != 0) {
-                    VEC_Subtract((void *)(*manager + 0x88), &translation, &d);
-                    if (VEC_Normalize(&d, &d) <= 0xa000) {
+                    VEC_Subtract((const VecFx32 *)(*manager + 0x88), &translation, &d);
+                    if (VEC_NormalizeRet(&d, &d) <= 0xa000) {
                         Ov107_ForwardVisibleEvent(owner, 1);
                     }
                 }

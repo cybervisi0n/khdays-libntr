@@ -9,6 +9,10 @@
  * Codegen: the record's actor is read a second time through an `int *` view of the record
  * ((int *)&record)[2]) for the owner comparison; a plain field re-read is CSE'd into one load. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -29,7 +33,6 @@ struct Ov293HitRecord {
 extern int Ov107_FindNearestObject(struct Ov293Owner *actor, int mode);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void Ov107_BuildAndSendUpdate(struct Ov293Owner *actor, int id, int mode, void *anchor);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov293_SwingTick(int *node);
@@ -51,7 +54,7 @@ void Ov293_IdleTick(int *node)
             state[1] = Ov107_FindNearestObject((struct Ov293Owner *)state[0], 0);
         }
         if (state[1] != 0) {
-            VEC_Subtract((void *)(state[1] + 0x190), (char *)state[0] + 0xb0, &d);
+            VEC_Subtract((const VecFx32 *)(state[1] + 0x190), (const VecFx32 *)((char *)state[0] + 0xb0), &d);
             VEC_Normalize(&d, &d);
             state[4] = FX_Atan2(d.x, d.z);
         }

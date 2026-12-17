@@ -7,8 +7,12 @@
  * +0x70/+0x50 clear, the facing is committed to +0xc and the tick hands over to
  * Ov279_SwipeHitWindow. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 typedef struct { int w[4]; } Quat;
 struct Bits40 { int b0 : 1, b1 : 1; };
@@ -45,11 +49,11 @@ void Ov279_TickApproachTarget(int *node)
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), 0);
         return;
     }
-    VEC_Subtract((void *)(target + 0x74), (void *)state[0x13], &d);
+    VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)state[0x13], &d);
     d.y = 0;
     t = state[2];
     o = state[0];
-    gap = VEC_Normalize(&d, &d) - *(int *)(t + 0x80) - *(int *)(o + 0x80);
+    gap = VEC_NormalizeRet(&d, &d) - *(int *)(t + 0x80) - *(int *)(o + 0x80);
     speed = gap;
     if (gap < 0x2000) {
         speed = 0x80;

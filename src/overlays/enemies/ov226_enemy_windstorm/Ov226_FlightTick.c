@@ -10,10 +10,6 @@ typedef struct Vec3
 } Vec3;
 typedef struct 
 {
-  int m[9];
-} Mtx33;
-typedef struct 
-{
   Vec3 pos;
   Vec3 axis[3];
   Vec3 half;
@@ -26,9 +22,6 @@ struct CollisionResult
   int nAlong;
 };
 extern void ScaleVec3Fx12(int scale, Vec3 *v, Vec3 *d);
-extern fx16 FX_Atan2(int x, int z);
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(Vec3 *v, Mtx33 *m, Vec3 *d);
 
 extern int Ov107_CollectCapsuleOverlaps(int owner, Box *box, int *out);
 
@@ -52,12 +45,17 @@ extern const Vec3 data_02042258;
  * accepts the push (away from the actor, flattened) plays effect 0 at the box and reaction 0x14c/8, and
  * any hit ends the flight. Otherwise the step since +0xc is probed against the scene (radius 0.1875): a
  * solid hit plays effect 0, reaction 0x14c/9 and ends the flight; past 30.0 travelled it ends too. */
+
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
 void Ov226_FlightTick(int *node)
 {
     int *state = (int *)node[1];
     Box box;
     int hits[4];
-    Mtx33 mtx;
+    MtxFx33 mtx;
     Vec3 v;
     Vec3 push;
     int world = *(int *)(state[0] + 4);
@@ -97,8 +95,8 @@ void Ov226_FlightTick(int *node)
 
         MTX_RotY33_(&mtx, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
     }
-    MTX_MultVec33(&v, &mtx, &v);
-    VEC_Add((Vec3 *)(state + 6), &v, (Vec3 *)(state + 6));
+    MTX_MultVec33((const VecFx32 *)&v, &mtx, (VecFx32 *)&v);
+    VEC_Add((const VecFx32 *)((Vec3 *)(state + 6)), (const VecFx32 *)&v, (VecFx32 *)((Vec3 *)(state + 6)));
     box.pos = *(Vec3 *)state[2];
     box.axis[0] = data_02042270;
     box.axis[1] = data_02042264;
@@ -111,9 +109,9 @@ void Ov226_FlightTick(int *node)
     box.pos.y = centreY + 0x17cc;
     n = Ov107_CollectCapsuleOverlaps(*(int *)(*state + 0x390), &box, hits);
     for (i = 0; i < n; i++) {
-        VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x74), &push);
+        VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), (VecFx32 *)&push);
         push.y = 0;
-        VEC_Normalize(&push, &push);
+        VEC_Normalize((const VecFx32 *)&push, (VecFx32 *)&push);
         if (
             Ov107_InvokeHitCallback(hits[i], *state, *(int *)(*state + 0x390), (u8)state[0x11], &push, 0) != 0) {
             func_ov107_020c0b90(*state, 0, box.pos, 0);
@@ -125,7 +123,7 @@ void Ov226_FlightTick(int *node)
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), 0);
         return;
     }
-    VEC_Subtract((void *)state[2], (void *)(state + 3), &v);
+    VEC_Subtract((const VecFx32 *)state[2], (const VecFx32 *)(state + 3), (VecFx32 *)&v);
     *(Vec3 *)(state + 3) = *(Vec3 *)state[2];
     hit = Collision_CastSphereEx(*(int *)(world + 0x7c), (Vec3 *)state[2], &v, 0x300, 0);
     if (hit != 0 && hit->field08 == 0) {
@@ -135,7 +133,7 @@ void Ov226_FlightTick(int *node)
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), 0);
         return;
     }
-    state[0xc] += VEC_Mag(&v);
+    state[0xc] += VEC_Mag((const VecFx32 *)&v);
     if (state[0xc] <= 0x1e000) {
         return;
     }

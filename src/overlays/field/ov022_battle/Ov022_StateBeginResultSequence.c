@@ -1,6 +1,9 @@
 /* Starts the result sequence outside mode 4: sets its duration, updates the HUD, flags the object,
  * queues the result event and sets game-state field 0x20e6; returns the timer step. */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"

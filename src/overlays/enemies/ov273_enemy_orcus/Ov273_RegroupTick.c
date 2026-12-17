@@ -1,3 +1,5 @@
+#include "stubs.h"
+
 /* Regroup tick: once the +0x3dc partner raises bit 2 of its +0x394 word, the +4 anchor position
  * is broadcast as a 14-byte message built from the data_ov273_020d6afa template (byte 4 = 1;
  * three components packed as sign + 23-bit magnitude split high/mid/low) through the actor's
@@ -7,6 +9,9 @@
  *
  * Coordinates are held in a one-value wrapper type (Fx32): copying a wrapped value is a struct
  * copy, which mwcc keeps, and that is the ROM's unread stack copy of the position. */
+
+#include "nitro/fx/fx_vec.h"
+
 typedef struct { int value; } Fx32;
 typedef struct { Fx32 x, y, z; } FxVec;
 struct v3 { int x, y, z; };
@@ -60,8 +65,8 @@ void Ov273_RegroupTick(int *node) {
     }
     target = state[9] = Ov107_FindNearestObject(*state, 0);
     if (target == 0) return;
-    VEC_Subtract((void *)(target + 0x74), (void *)state[1], &dir);
-    dist = VEC_Normalize(&dir, &dir);
+    VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)state[1], (VecFx32 *)&dir);
+    dist = VEC_NormalizeRet((const VecFx32 *)&dir, (VecFx32 *)&dir);
     if (dist > 0x4000) dist = 0x4000;
     ScaleVec3Fx12(dist, &dir, state + 3);
 }

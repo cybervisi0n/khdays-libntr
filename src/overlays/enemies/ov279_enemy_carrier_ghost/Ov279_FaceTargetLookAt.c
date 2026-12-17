@@ -7,9 +7,13 @@
  * Always hand off via 0203c634 to the 020cd8a8 state.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 struct q4 { int a, b, c, d; };
 
@@ -27,9 +31,9 @@ void Ov279_FaceTargetLookAt(int *self) {
     Ov107_PostTagUpdate((Actor *)(*state), 2, 0);
     target = state[0x16];
     if (target != 0) {
-        VEC_Subtract((void *)(target + 0x190), (void *)state[0x12], &v);
+        VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)state[0x12], &v);
         v.y = 0;
-        if (VEC_Normalize(&v, &v) == 0) {
+        if (VEC_NormalizeRet(&v, &v) == 0) {
             v = data_02042258;
         }
         Quat_FromTwoVectors((void *)(state + 7), &data_02042258, &v);

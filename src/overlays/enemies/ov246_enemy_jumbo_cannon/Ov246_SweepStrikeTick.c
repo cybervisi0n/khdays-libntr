@@ -12,6 +12,9 @@
  * advances by the length and the action ends (reaction 0x158 mode 7) once the object reports
  * contact or the distance passes 30.0. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -70,9 +73,9 @@ void Ov246_SweepStrikeTick(int *node)
         e = (it == 0) ? found : *it;
         while (e != 0) {
             if (((struct Ov246Bits40 *)(e + 0x40))->b1 != 0 && (((struct Ov246HalfByte *)(e + 0x60))->lo & 1) != 0) {
-                VEC_Subtract((VecFx32 *)(e + 0x74), (VecFx32 *)state[1], &d);
+                VEC_Subtract((const VecFx32 *)(e + 0x74), (const VecFx32 *)state[1], &d);
                 VEC_Normalize(&d, &d);
-                dot = VEC_DotProduct((VecFx32 *)(state + 5), &d);
+                dot = VEC_DotProduct((const VecFx32 *)(state + 5), &d);
                 if (dot > 0x400 && dot > nBest) {
                     nBest = dot;
                     bestDir = d;
@@ -86,7 +89,7 @@ void Ov246_SweepStrikeTick(int *node)
             state[5] += (bestDir.x - state[5]) / 20;
             state[6] += (bestDir.y - state[6]) / 10;
             state[7] += (bestDir.z - state[7]) / 20;
-            VEC_Normalize((VecFx32 *)(state + 5), (VecFx32 *)(state + 5));
+            VEC_Normalize((const VecFx32 *)(state + 5), (VecFx32 *)(state + 5));
         }
     }
     ScaleVec3Fx12(state[8], (VecFx32 *)(state + 5), (VecFx32 *)(state + 2));

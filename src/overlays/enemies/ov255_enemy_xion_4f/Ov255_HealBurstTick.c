@@ -9,6 +9,10 @@
  * +0x3a4 rig motion 0x18, +0x6c cleared and 020d054c. After 4.5 the tick ends the same way (without
  * the note) and unmarks the owner. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -40,7 +44,7 @@ extern const Cmd4 data_ov255_020d2b20[];
 extern const VecFx32 data_02041dc8;
 extern void Ov255_GlideTick2(int *node);
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -88,7 +92,7 @@ void Ov255_HealBurstTick(int *node)
             n = 0x1000;
         }
         sph.c = *(VecFx32 *)(*(int *)(*state + 0x3a8) + 0x14);
-        sph.r = FX_Mul(n, 0x3000);
+        sph.r = Local_FX_Mul(n, 0x3000);
         ((struct Nib *)*(int *)(*state + 0x3e8))->hi |= 1;
         *(Sphere *)(*(int *)(*state + 0x3e8) + 0x58) = sph;
         n = Ov107_CollectSphereOverlaps(*state, &sph, hits);
@@ -96,7 +100,7 @@ void Ov255_HealBurstTick(int *node)
             Cmd14 msg;
 
             pos = (VecFx32 *)(hits[i] + 0x74);
-            VEC_Subtract(pos, &sph.c, &push);
+            VEC_Subtract(pos, (const VecFx32 *)&sph.c, &push);
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x800, &push, &push);
             if (Ov107_InvokeHitCallback(hits[i], *state, *state, 5, &push, 0) == 0) {
@@ -116,7 +120,7 @@ void Ov255_HealBurstTick(int *node)
             t = 0x1000;
         }
         max = *(short *)(*state + 0x218);
-        v = FX_Mul(state[0x1a] + (max << 14) / 10, t);
+        v = Local_FX_Mul(state[0x1a] + (max << 14) / 10, t);
         v = v > max << 12 ? max << 12 : (v < state[0x1a] ? state[0x1a] : v);
         *(short *)(*state + 0x21a) = ClampHp((char *)*state, v >> 12);
         *(u16 *)(*state + 0x1ae) |= 1;

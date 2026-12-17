@@ -23,6 +23,9 @@
  * drops the opening flag -- a remote player instead queues a type-3 message (kind 6) with
  * its index and drops the flag once accepted.  Returns 0. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -102,7 +105,7 @@ extern int   Ov015_ChestAckPlayer(void *pChest, int nPlayer);               /* O
 extern int   Session_IsActive(void);                                          /* session active */
 extern Ov015StateFn Ov002_DoneTick;                                   /* terminal state */
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -162,8 +165,8 @@ Ov015StateFn *Ov015_ChestUpdate(Ov015Chest *pChest)
             return Ov002_DoneTick;
         }
         if (Session_GetLocalPlayerIndex() == 0 && pChest->nTimer >= 0x5000 && pChest->nTimer < 0x23000) {
-            nRise = pChest->nRise + FX_Mul(pChest->nRiseSpeed, nDelta);
-            nExtent = FX_Mul(nRise, 0x5000);
+            nRise = pChest->nRise + Local_FX_Mul(pChest->nRiseSpeed, nDelta);
+            nExtent = Local_FX_Mul(nRise, 0x5000);
             pChest->nRise = nRise;
             Ov015_ChestNotifyNeighbours(pChest, nExtent);
             Ov015_ChestPushNearbyPlayers(pChest, nExtent);

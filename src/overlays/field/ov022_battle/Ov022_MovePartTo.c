@@ -16,6 +16,9 @@
  * two, and state three notifies the point first when the answer is one.
  */
 
+#include "nitro/fx/fx_trig.h"
+
+
 /* Ov022SlotTail */
 
 #include "nitro/types.h"
@@ -112,7 +115,6 @@ extern int Ov022_GetActorValue(void *pActor, int nField,
 extern int func_ov022_0208ac10(struct ReactionCtx *pCtx,
                                struct ActionQuery *pQuery,
                                struct ActionParams *pParams);
-extern s16 FX_Atan2Idx(int x, int z);
 extern void Ov022_MarshalNetworkRecord(void *pActor, int nKind,
                                 VecFx32 *pAt, int nScale,
                                 unsigned int nAngle, unsigned int bEnd);

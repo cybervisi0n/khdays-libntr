@@ -5,9 +5,13 @@
  * high byte clears, animation 0 (looped) plays, the +0x6c index resets and the tick hands off to
  * the grab walk. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
 
@@ -28,9 +32,9 @@ void Ov262_ApproachTick(int *node)
     int actor;
 
     goal = *(VecFx32 *)(*(int *)(*state + 0x3a0) + *(u8 *)((char *)state + 0x49) * 0x24 + 0x2c);
-    VEC_Subtract(&goal, (void *)state[1], &dir);
+    VEC_Subtract(&goal, (const VecFx32 *)state[1], &dir);
     dir.y = 0;
-    len = VEC_Normalize(&dir, &dir);
+    len = VEC_NormalizeRet(&dir, &dir);
     speed = 0x100;
     if (len < 0x100) {
         speed = len;

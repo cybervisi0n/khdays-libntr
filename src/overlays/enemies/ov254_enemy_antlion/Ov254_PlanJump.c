@@ -3,7 +3,11 @@
  * the +0x28 horizontal speed is the flat distance over that count (64-bit, 20 fraction bits), the +8 heading faces
  * the target, +0x48 is set and the next move is 2. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 
 
@@ -27,9 +31,9 @@ void Ov254_PlanJump(int *state, VecFx32 *target)
         p.y += step;
         n++;
     }
-    VEC_Subtract(target, (VecFx32 *)state[6], &d);
+    VEC_Subtract(target, (const VecFx32 *)state[6], &d);
     d.y = 0;
-    *(long long *)(state + 10) = VEC_Normalize(&d, &d);
+    *(long long *)(state + 10) = VEC_NormalizeRet(&d, &d);
     *(long long *)(state + 10) = func_020201b8(*(long long *)(state + 10) << 20, n);
     Quat_FromTwoVectors(state + 2, &data_02042258, &d);
     state[0x12] = 1;

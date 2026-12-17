@@ -4,7 +4,11 @@
  * raised and bits 2, 3 and 7 cleared, the +0x388 rig's flag 0 is set, cue 0x145 (13) plays on the +8
  * target and effect 0 at the actor's +0x74 position; the +0x24 count resets and 020d4490 runs next. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { unsigned f : 8; } B8;
 
@@ -28,8 +32,8 @@ void Ov249_LeapStart(int *node)
         SetIndexedSlot(node, *(signed char *)((char *)node + 0x20), 0);
         return;
     }
-    VEC_Subtract((VecFx32 *)(target + 0x190), (VecFx32 *)(*state + 0xb0), &d);
-    state[0xb] = VEC_Normalize(&d, &d) - 0x3000;
+    VEC_Subtract((const VecFx32 *)(target + 0x190), (const VecFx32 *)(*state + 0xb0), &d);
+    state[0xb] = VEC_NormalizeRet(&d, &d) - 0x3000;
     if (state[0xb] > 0x20000) {
         state[0xb] = 0x20000;
     }

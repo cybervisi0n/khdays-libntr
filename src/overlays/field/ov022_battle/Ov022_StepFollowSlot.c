@@ -11,6 +11,9 @@
  * 36, or the actor carries flag bit 14 or 26; any of those stalls the slot.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022SlotDesc: the reach pair of a player slot */
 
 #include "nitro/types.h"
@@ -73,7 +76,7 @@ void Ov022_StepFollowSlot(struct Actor *pActor, struct Actor *pPartner)
     struct PlayerSlot *pSlot;
     int nSlack;
 
-    nDist = VEC_Distance(&pPartner->vecAim, &pActor->vecAim);
+    nDist = VEC_Distance((const VecFx32 *)&pPartner->vecAim, (const VecFx32 *)&pActor->vecAim);
     pSlot = GetPlayerSlotTableEntry((u8)(pActor->nId - 1));
     nSlack = 0;
     if (pSlot->nState == SLOT_STALLED) {

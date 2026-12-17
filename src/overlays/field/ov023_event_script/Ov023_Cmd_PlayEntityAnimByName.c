@@ -20,6 +20,9 @@ extern char gOv023MsPackPathFmt[];
 
 /* Script command: builds the animation file path from the operand's short-hand name, loads it onto
  * the entity, and yields until it has finished playing. */
+
+#include "nitro/os/common/printf.h"
+
 int Ov023_Cmd_PlayEntityAnimByName(int ctx, char *args) {
     int entity = ScriptVm_ReadOperandInt(ctx, args);
     char *name = ByteCode_ResolveOperand(ctx, args + 8);

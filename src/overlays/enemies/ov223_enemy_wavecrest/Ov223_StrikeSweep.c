@@ -8,6 +8,9 @@
  * the kind; on acceptance the entity's +0x74 (or the sphere's point) goes to ov223 43e4,
  * reaction 0x149 mode 8 fires at the +8 point and the bit is set. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -86,7 +89,7 @@ void Ov223_StrikeSweep(int *node, Sphere *pSphere, Segment *pSeg)
             normal.y = hit->pPlane->y;
             normal.z = hit->pPlane->z;
             ScaleVec3Fixed27(hit->nAlong, &beam, &end);
-            VEC_Add(&pSeg->p0, &end, &end);
+            VEC_Add((const VecFx32 *)&pSeg->p0, &end, &end);
             PACK(msg, scratchX, *(Fx32 *)&end.x, 0);
             PACK(msg, scratchY, *(Fx32 *)&end.y, 3);
             PACK(msg, scratchZ, *(Fx32 *)&end.z, 6);
@@ -104,7 +107,7 @@ void Ov223_StrikeSweep(int *node, Sphere *pSphere, Segment *pSeg)
                 normal.y = hit->pPlane->y;
                 normal.z = hit->pPlane->z;
                 ScaleVec3Fixed27(hit->nAlong, &beam, &end);
-                VEC_Add(&pSeg->p0, &end, &end);
+                VEC_Add((const VecFx32 *)&pSeg->p0, &end, &end);
                 PACK(msg, scratchX, *(Fx32 *)&end.x, 0);
                 PACK(msg, scratchY, *(Fx32 *)&end.y, 3);
                 PACK(msg, scratchZ, *(Fx32 *)&end.z, 6);
@@ -124,7 +127,7 @@ void Ov223_StrikeSweep(int *node, Sphere *pSphere, Segment *pSeg)
         if ((*(u8 *)((char *)state + 0x4c) & bit) != 0) {
             continue;
         }
-        VEC_Subtract(&hits[i]->vOrigin74, (VecFx32 *)(*state + 0x74), &push);
+        VEC_Subtract((const VecFx32 *)&hits[i]->vOrigin74, (const VecFx32 *)(*state + 0x74), &push);
         push.y = 0;
         VEC_Normalize(&push, &push);
         if (Ov107_InvokeHitCallback(hits[i], *state, *(int *)(*state + 0x38c), (u8)state[0x12], &push, 0) != 0) {

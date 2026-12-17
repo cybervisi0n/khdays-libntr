@@ -10,6 +10,9 @@
  * records the kind in its mask. The archive goes back once every kind is done.
  */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "nitro/types.h"
 
 #define SLOT_KINDS 15

@@ -6,6 +6,10 @@
  * data_02042264. The +0x3a8 part's motion step (020c9f48) is then turned by the +0x1c
  * orientation and stored in *dir, its speed in *speed (either may be null). */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -18,17 +22,9 @@ typedef struct { int w[4]; } Quat;
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);
 extern void Quat_FromTwoVectors(Quat *out, const VecFx32 *a, const VecFx32 *b);
-extern fx16 FX_Atan2(int y, int x);
 extern const VecFx32 data_02041dc8;
 extern const VecFx32 data_02042264;
 extern const VecFx32 data_02042258;
-
-static inline void VEC_Set(VecFx32 *v, int x, int y, int z)
-{
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
 
 int Ov235_SteerToTarget(int *state, int target, VecFx32 *dir, int *speed)
 {
@@ -45,17 +41,18 @@ int Ov235_SteerToTarget(int *state, int target, VecFx32 *dir, int *speed)
 
     if (target != 0) {
     owner = *state;
-    VEC_Subtract((void *)(target + 0x74), (void *)(owner + 0x74), &d);
-    gap = VEC_Normalize(&d, &d) - *(int *)(owner + 0x80) - *(int *)(target + 0x80);
+    VEC_Subtract((const VecFx32 *)(target + 0x74), (const VecFx32 *)(owner + 0x74), &d);
+    gap = VEC_Mag(&d) - *(int *)(owner + 0x80) - *(int *)(target + 0x80);
+    VEC_Normalize(&d,&d);
     kind = *(signed char *)(*state + 0x1c6);
     if (!(kind != 4 && kind != 6 && kind != 7)) {
         VecFx32 blend = {0, 0, 0};
         int dot;
 
-        VEC_Subtract(&data_02041dc8, (void *)(target + 0x74), &other);
+        VEC_Subtract(&data_02041dc8, (const VecFx32 *)(target + 0x74), &other);
         other.y = 0;
         VEC_Normalize(&other, &other);
-        VEC_Subtract(&data_02041dc8, (void *)(owner + 0x74), &self);
+        VEC_Subtract(&data_02041dc8, (const VecFx32 *)(owner + 0x74), &self);
         self.y = 0;
         VEC_Normalize(&self, &self);
         flat = d;

@@ -3,6 +3,10 @@
  * the turn; animation 8 plays, the +0x90 flag is set, bit 0 of the +0x38c part's +8 word is set,
  * reaction 0 mode 0x43 fires at the +8 point and the tick hands off to d51fc. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
@@ -12,7 +16,6 @@ struct LowByte32 { unsigned bits : 8; };
 extern int Ov298_AcquireTargetGapAndAngle(void *node);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void Ov107_BuildAndSendUpdate(int actor, int a, int b, void *at);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov298_ForwardThenEnterSubState4(int *node);
@@ -25,7 +28,7 @@ void Ov298_TurnEntry(int *node)
     if ((unsigned int)RandNextScaled(0x64) < 0x32) {
         state[10] = Rand16NextScaled(0x1922) + 0x1922;
         Ov298_AcquireTargetGapAndAngle(node);
-        VEC_Subtract((void *)(*(int *)(*state + 0x394) + 0x74), (void *)(*state + 0x74), &d);
+        VEC_Subtract((const VecFx32 *)(*(int *)(*state + 0x394) + 0x74), (const VecFx32 *)(*state + 0x74), &d);
         VEC_Normalize(&d, &d);
         state[0xc] = FX_Atan2(d.x, d.z);
         state[0xc] += state[10];

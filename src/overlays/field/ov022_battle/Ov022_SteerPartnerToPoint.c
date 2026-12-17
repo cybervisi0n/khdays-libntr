@@ -18,6 +18,11 @@
  * slot's position takes the partner's and the count resets.
  */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 /* PlayerSlotDesc */
 
 #include "nitro/types.h"
@@ -99,18 +104,10 @@ extern struct PlayerSlot *GetPlayerSlotTableEntry(int nSlot);                   
 
 
 
-extern int FX_Atan2Idx(int y, int x);
                              /* VEC_Distance */
 extern int func_ov022_020afd0c(struct Actor *pActor, int nY);                   /* IsDeltaOver1000 */
 extern int Ov022_IsState9Or6WithFlag200(u32 *pRun);                                      /* ov022_IsState9Or6WithFlag200 */
 extern int GetFrameRateMode(void);                                                 /* 0: 30 fps, 1: 20 fps, 2: 60 fps */
-
-static inline void VEC_Set(VecFx32 *pVec, int x, int y, int z)
-{
-    pVec->x = x;
-    pVec->y = y;
-    pVec->z = z;
-}
 
 int Ov022_SteerPartnerToPoint(struct Actor *pSelf, struct Actor *pLeader, VecFx32 *pPoint, int bNoClimb)
 {
@@ -131,7 +128,7 @@ int Ov022_SteerPartnerToPoint(struct Actor *pSelf, struct Actor *pLeader, VecFx3
     bStop = 0;
     nRange = RANGE_NEAR;
     bTrack = 1;
-    VEC_Subtract(pPoint, &pSelf->vecAim, &vecDir);
+    VEC_Subtract(pPoint, (const VecFx32 *)&pSelf->vecAim, &vecDir);
     nDy = vecDir.y;
     vecDir.y = 0;
     nDist = VEC_Mag(&vecDir);
@@ -149,7 +146,7 @@ int Ov022_SteerPartnerToPoint(struct Actor *pSelf, struct Actor *pLeader, VecFx3
             if (pSlot->pDesc != 0) {
                 nReach = pSlot->pDesc->nReachInner;
             }
-            if (VEC_Distance(&pLeader->vecAim, &pLeader->vecAim) < STILL_DIST) {
+            if (VEC_Distance((const VecFx32 *)&pLeader->vecAim, (const VecFx32 *)&pLeader->vecAim) < STILL_DIST) {
                 nReach = REACH_STILL;
             }
             if ((pLeader->nFlags2 & FLAG2_BIT7) == 0) {
@@ -222,7 +219,7 @@ int Ov022_SteerPartnerToPoint(struct Actor *pSelf, struct Actor *pLeader, VecFx3
         if (nDy < 0) {
             nDy = -nDy;
         }
-        if (nDy > HEIGHT_FAR || VEC_Distance(&pSelf->vecAim, &pSlot->vecPos) < SLOT_NEAR) {
+        if (nDy > HEIGHT_FAR || VEC_Distance((const VecFx32 *)&pSelf->vecAim, (const VecFx32 *)&pSlot->vecPos) < SLOT_NEAR) {
             nStep = GetFrameRateMode() == 1 ? STALL_FAST : STALL_SLOW;
             pSlot->nStall += nStep;
             if (pSlot->pDesc->nStallLimit < pSlot->nStall) {

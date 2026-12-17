@@ -1,5 +1,9 @@
 /* Aims at the holder's target (heading at +0x14/+0x18). */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 typedef struct {
     void *p0;
     int *vecB;
@@ -9,7 +13,6 @@ typedef struct {
 } A;
 
 
-extern short FX_Atan2(int x, int z);
 
 void Ov283_Item_AiAimAtTarget(A *a, void *b) {
     void *p1 = a->p0;
@@ -19,7 +22,7 @@ void Ov283_Item_AiAimAtTarget(A *a, void *b) {
     int out[3];
     int angle;
 
-    VEC_Subtract(vecA, a->vecB, out);
+    VEC_Subtract((const VecFx32 *)vecA, (const VecFx32 *)a->vecB, (VecFx32 *)out);
     angle = FX_Atan2(out[0], out[2]);
     a->field_18 = angle;
     a->field_14 = angle;

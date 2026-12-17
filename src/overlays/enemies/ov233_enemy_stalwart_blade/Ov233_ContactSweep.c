@@ -5,6 +5,9 @@
  * surface along the push, and the id bit is set. When anything was hit, reaction 0x164 mode 5
  * (kinds 0/5), mode 6 (kind 1) or reaction 0 mode 0x53 (kind 2) fires at the +0xc position. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -47,21 +50,23 @@ void Ov233_ContactSweep(int *state, int kind, Sphere *sphere, void *box)
         do {
             mask = (1 << *(unsigned short *)(hits[i] + 2)) & 0xff;
             if ((*(u8 *)((char *)state + 0x62) & mask) == 0) {
-                VEC_Subtract((void *)(hits[i] + 0x74), (void *)(*state + 0x494), &push);
+                VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x494), &push);
                 VEC_Normalize(&push, &dir);
                 push.y = 0;
-                if (VEC_Normalize(&push, &push) == 0) {
+                if (VEC_Mag(&push) != 0) {
+                    VEC_Normalize(&push, &push);
+                } else {
                     push = fwd;
                 }
                 ScaleVec3Fx12(0x800, &push, &push);
                 if (Ov107_InvokeHitCallback(hits[i], *state, *state, kind, &push, 0) != 0) {
                     if (box != 0) {
-                        VEC_Add((void *)(hits[i] + 0x74), &push, &dir);
+                        VEC_Add((const VecFx32 *)(hits[i] + 0x74), &push, &dir);
                         func_ov107_020c0b90(*state, 8, dir, 0);
                     } else if (sphere != 0) {
                         ScaleVec3Fx12(sphere->radius, &dir, &dir);
                         VEC_Add(&dir, &push, &dir);
-                        VEC_Add(&dir, sphere, &dir);
+                        VEC_Add(&dir, (const VecFx32 *)sphere, &dir);
                         func_ov107_020c0b90(*state, 1, dir, 0);
                     }
                     *(u8 *)((char *)state + 0x62) |= mask;

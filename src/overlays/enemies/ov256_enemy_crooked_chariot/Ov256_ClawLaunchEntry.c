@@ -3,20 +3,15 @@
  * position, bits 1-4 of the +0x60 high byte are set, the +0x390 part takes motion 3, the timers and
  * the +0x6c flag clear and the node moves on to 020d1c50. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov256_ClawOrbitEntryTick(void);
-
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z)
-{
-    int *components = (int *)vec;
-    components[0] = x;
-    components[1] = y;
-    components[2] = z;
-}
 
 void Ov256_ClawLaunchEntry(int *node)
 {

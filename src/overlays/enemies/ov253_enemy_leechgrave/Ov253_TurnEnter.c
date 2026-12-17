@@ -6,6 +6,8 @@
  * another draw from the same bounds plus 3.14, the timer and +0x30 latch clear, reaction
  * 0x16c/7 fires at the +4 anchor and the node moves to 020cfa44. */
 
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -19,7 +21,7 @@ extern const struct Ov253Bounds data_ov253_020d49cc;
 extern const short data_0203d210[];
 extern void Ov253_RoarPosTick(void);
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 static inline unsigned short FX_RadToIdx(int rad) {
@@ -53,8 +55,8 @@ void Ov253_TurnEnter(int *node) {
     item = *(int *)(*state + 0x384);
     sinIdx = FX_RadToIdx(angle);
     pos = *(VecFx32 *)(item + 0xb0);
-    pos.x += FX_Mul(data_0203d210[(sinIdx >> 4) << 1], scale);
-    pos.z += FX_Mul(data_0203d210[((sinIdx >> 4) << 1) + 1], scale);
+    pos.x += Local_FX_Mul(data_0203d210[(sinIdx >> 4) << 1], scale);
+    pos.z += Local_FX_Mul(data_0203d210[((sinIdx >> 4) << 1) + 1], scale);
     Ov107_MoveNodeAndRelayout((Actor *)(*state), &pos);
     {
         u16 hw = *(u16 *)(*state + 0x60);

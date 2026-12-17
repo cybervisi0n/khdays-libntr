@@ -1,6 +1,9 @@
 /* Rebinds the rig's five animation tracks: removes the bound animations when it uses a shared
  * block, binds each track to the shared or own block and rewinds it. */
 
+#include "nnsys/g3d/kernel.h"
+
+
 
 extern void BindAnimTrack(void *anim, unsigned short slot, void *block, short arg);
 extern int *Anim_SetFrameWrapped(void *anim, int slot, int arg);
@@ -21,7 +24,7 @@ void Ov022_ReleaseRigSlots(struct Ov022Rig *obj, int arg1) {
         if (obj->pShared != 0) {
             int slot = obj->slots[i];
             if (slot != 0) {
-                NNS_G3dRenderObjRemoveAnmObj(obj->tracks, slot);
+                NNS_G3dRenderObjRemoveAnmObj((NNSG3dRenderObj *)obj->tracks, (NNSG3dAnmObj *)slot);
                 obj->slots[i] = 0;
             }
             BindAnimTrack(obj->anim, i, (void *)obj->pShared, (short)arg1);

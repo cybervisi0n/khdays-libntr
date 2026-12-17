@@ -6,9 +6,14 @@
  * one radius above it (mode 3), effect 0xc starts there, bits 1 and 7 of the +0x60 high byte drop and
  * the node moves on to the armed +0xc entry, if any. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 typedef struct { VecFx32 pos; int nRadius; } Sphere;
 
@@ -34,14 +39,6 @@ static inline void ScaleRatioVector(long long ratio, const VecFx32 *source, VecF
     destination->x = scale_by_ratio(ratio, source->x);
     destination->y = scale_by_ratio(ratio, source->y);
     destination->z = scale_by_ratio(ratio, source->z);
-}
-
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z)
-{
-    int *components = (int *)vec;
-    components[0] = x;
-    components[1] = y;
-    components[2] = z;
 }
 
 void Ov260_SettleTick(int *node)
@@ -77,8 +74,8 @@ void Ov260_SettleTick(int *node)
         total = 0;
         VEC_Set(&sum, 0, 0, 0);
         for (i = 0; i < count; i++) {
-            VEC_Subtract(&sphere.pos, &list[i], &difference);
-            value = VEC_Normalize(&difference, &normalized[i]);
+            VEC_Subtract((const VecFx32 *)&sphere.pos, &list[i], &difference);
+            value = VEC_NormalizeRet(&difference, &normalized[i]);
             distance[i] = sphere.nRadius - value;
             ScaleVec3Fx12(distance[i], &normalized[i], &normalized[i]);
             total += distance[i];
@@ -90,7 +87,7 @@ void Ov260_SettleTick(int *node)
             ScaleRatioVector(ratio[i], &normalized[i], &weighted);
             VEC_Add(&sum, &weighted, &sum);
         }
-        VEC_Add((VecFx32 *)(state + 5), &sum, (VecFx32 *)(state + 5));
+        VEC_Add((const VecFx32 *)(state + 5), &sum, (VecFx32 *)(state + 5));
     }
     sphere.pos = *(VecFx32 *)(state + 5);
     direction.x = 0;
@@ -100,7 +97,7 @@ void Ov260_SettleTick(int *node)
     hit = Collision_CastRayEx(*(void **)(scene + 0x7c), &sphere.pos, &direction, 0);
     if (hit != 0) {
         ScaleVec3Fixed27(*(int *)((char *)hit + 0xc), &direction, &direction);
-        VEC_Add(&sphere.pos, &direction, (VecFx32 *)(state + 5));
+        VEC_Add((const VecFx32 *)&sphere.pos, &direction, (VecFx32 *)(state + 5));
     }
     Ov107_MoveNodeAndRelayout((Actor *)(*state), (VecFx32 *)(state + 5));
     at = *(VecFx32 *)(state + 5);

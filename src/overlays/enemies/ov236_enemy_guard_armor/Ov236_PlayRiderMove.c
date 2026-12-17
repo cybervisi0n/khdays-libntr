@@ -4,6 +4,9 @@
  * with channel 0 = (0, flag) and re-init it. Moves 0xd / 0xe / 0xf show the +0x3b0 prop's +0x28
  * rig (clear +0x5c bit 1) and set its channels 0, 2, 4, 1 to (0, 0), (1, 1) or (2, 0); any other
  * move hides it. Unless the move is 0xd or 0xe, the +0x3c4 effect is released and cleared. */
+
+#include "nnsys/g3d/kernel.h"
+
 extern void FreeAllResourceTables(int a);
 
 extern int Ov107_PackTextureHandle(int a, int b);
@@ -23,7 +26,7 @@ void Ov236_PlayRiderMove(int self, int slot, int flag) {
 
     FreeAllResourceTables(*(int *)(self + 0x38c));
     owner = *(int *)(*(int *)(self + 0x384) + 0x88);
-    NNS_G3dRenderObjInit(owner + 0x20, *(int *)(owner + 0x78));
+    NNS_G3dRenderObjInit((NNSG3dRenderObj *)(owner + 0x20), (NNSG3dResMdl *)(*(int *)(owner + 0x78)));
     kind = buf.w[slot];
     Snd_RegisterSeqAndBind(*(int *)(self + 0x38c), owner, Ov107_PackTextureHandle(self, kind), 0xc);
     MainBlob_ResetSlotRows(*(int *)(self + 0x384), *(int *)(self + 0x38c));
@@ -32,7 +35,7 @@ void Ov236_PlayRiderMove(int self, int slot, int flag) {
 
     FreeAllResourceTables(*(int *)(self + 0x390));
     owner = *(int *)(*(int *)(self + 0x388) + 0x88);
-    NNS_G3dRenderObjInit(owner + 0x20, *(int *)(owner + 0x78));
+    NNS_G3dRenderObjInit((NNSG3dRenderObj *)(owner + 0x20), (NNSG3dResMdl *)(*(int *)(owner + 0x78)));
     Snd_RegisterSeqAndBind(*(int *)(self + 0x390), owner, Ov107_PackTextureHandle(self, kind), 0xc);
     MainBlob_ResetSlotRows(*(int *)(self + 0x388), *(int *)(self + 0x390));
     SetSubitemState(*(int *)(self + 0x388), 0, 0, flag);

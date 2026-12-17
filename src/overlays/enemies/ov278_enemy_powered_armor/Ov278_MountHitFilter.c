@@ -16,6 +16,9 @@
  * A damaging hit that is not the 8|0x80/0x80 special flips the +0x50 parity and fires reaction
  * 0x166 with mode 2/3 (bits 1/5) or 0/1 at the +0x38 point. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -82,7 +85,7 @@ int Ov278_MountHitFilter(char *self, int src, unsigned int *hit)
     } else if ((!((Flag1 *)(front + 0x3c0))->b0 && !((Flag1 *)(rear + 0x3d4))->b0 && *(u8 *)(*state + 0x3bd) == 0) ||
                *(signed char *)(*state + 0x100 + 0xc6) == 8) {
         if (src != 0) {
-            VEC_Subtract((void *)(src + 0x74), (void *)(*(int *)(*state + 0x398) + 0x20), &away);
+            VEC_Subtract((const VecFx32 *)(src + 0x74), (const VecFx32 *)(*(int *)(*state + 0x398) + 0x20), &away);
             ((struct HitWord *)(hit + 9))->lo |= 1;
         }
     } else if (*(short *)(self + 0x200 + 0x1a) == 1) {
@@ -149,10 +152,10 @@ int Ov278_MountHitFilter(char *self, int src, unsigned int *hit)
                 *(u16 *)(*state + 0x100 + 0xae) |= 1;
                 state[0x15] = 0x1000;
             }
-            VEC_Subtract((void *)(src + 0x74), (void *)state[0xd], &dir);
+            VEC_Subtract((const VecFx32 *)(src + 0x74), (const VecFx32 *)state[0xd], &dir);
             dir.y = 0;
             VEC_Normalize(&dir, &dir);
-            VEC_Mag((VecFx32 *)(state + 0xf));
+            VEC_Mag((const VecFx32 *)(state + 0xf));
             ScaleVec3Fx12(-0x1000, (VecFx32 *)(state + 0xf), &back);
             ScaleVec3Fx12(VEC_DotProduct(&back, &dir) * 2, &dir, &bounce);
             VEC_Subtract(&bounce, &back, &bounce);

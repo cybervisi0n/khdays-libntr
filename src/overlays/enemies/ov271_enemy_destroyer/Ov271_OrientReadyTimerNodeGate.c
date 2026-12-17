@@ -17,6 +17,9 @@
  * it to a local pointer and copying THROUGH that pointer makes it live from the top of the block.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
@@ -42,7 +45,7 @@ void Ov271_OrientReadyTimerNodeGate(int *self) {
         int s0 = *state;
         if (Ov271_GetState(*(int *)(s0 + 0x390)) != 0) {
             state[0xa] = 0x800;
-            VEC_Add((void *)(state + 0xc), (void *)(state + 9), (void *)(state + 0xc));
+            VEC_Add((const VecFx32 *)(state + 0xc), (const VecFx32 *)(state + 9), (VecFx32 *)(state + 0xc));
             if (*(int *)(s0 + 0x13c) < 0x6000) {
                 state[4] = 0x400;
             }

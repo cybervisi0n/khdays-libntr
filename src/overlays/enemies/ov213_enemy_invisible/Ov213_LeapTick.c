@@ -13,6 +13,7 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { u8 hi, mid, lo; } Fx24;
 typedef struct { int value; } Fx32;
@@ -125,7 +126,7 @@ void Ov213_LeapTick(int *node)
             if (push.y < 0) {
                 push.y = 0;
             }
-            VEC_Normalize(&push, &push);
+            VEC_NormalizeRet(&push, &push);
             ScaleVec3Fx12(0x100, &push, &push);
             if (Ov107_InvokeHitCallback(hits[i], state->pOwner, *(int *)(state->pOwner + 0x384), 5, &push, 0) != 0) {
                 msg = tmpl;

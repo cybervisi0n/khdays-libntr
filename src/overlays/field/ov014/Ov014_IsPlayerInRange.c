@@ -1,5 +1,8 @@
 /* Whether the active player is in the element's group and within its range. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

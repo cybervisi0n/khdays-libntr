@@ -3,6 +3,9 @@
  * is normalised; within 5.0 a d100 roll under 50 marks the target's +0x190 point instead. Effect 0x1b
  * plays at that spot 15.6 high. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -21,7 +24,7 @@ void Ov258_AimMarker(int *node, int side)
 
     from = *(VecFx32 *)state[3];
     ScaleVec3Fx12(state[0x10] + 0x5000, &((VecFx32 *)(*state + 0x3f8))[state[0xf] % 2], &at);
-    VEC_Add((VecFx32 *)((side == 0 ? *(int *)(*state + 0x44c) : *(int *)(*state + 0x450)) + 0x14), &at, &at);
+    VEC_Add((const VecFx32 *)((side == 0 ? *(int *)(*state + 0x44c) : *(int *)(*state + 0x450)) + 0x14), &at, &at);
     from.y = 0;
     at.y = 0;
     VEC_Subtract(&at, &from, &dir);

@@ -11,6 +11,9 @@
  * radius 0.45) at +0x394 and +0x3a4 (radius scaled by 1.25), and a placement (scale 0.75) at
  * +0x398 and +0x3a8 (scaled by 1.5). Loads sound 0x127. */
 
+#include "nnsys/g3d/model.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -57,7 +60,7 @@ extern const char gOv236GaMoveName[];
 extern const VecFx32 data_02041dc8;
 extern const VecFx32 data_02042264;
 
-static inline int FX_Mul(int a, int b) {
+static inline int Local_FX_Mul(int a, int b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -108,7 +111,7 @@ void Ov236_Construct(char *self)
     MainBlob_ResetSlotRows(*(int *)(self + 0x388), *(int *)(self + 0x390));
     Srt_SetScaleXYZ(*(int *)(self + 0x388) + 4, 0x1000, 1, 0x1000);
     Srt_SetTranslationXYZ(*(int *)(self + 0x388) + 4, 0, 0x200, 0);
-    NNS_G3dMdlSetMdlAlphaAll(*(int *)(*(int *)(*(int *)(self + 0x388) + 0x88) + 0x78), 8);
+    NNS_G3dMdlSetMdlAlphaAll((NNSG3dResMdl *)(*(int *)(*(int *)(*(int *)(self + 0x388) + 0x88) + 0x78)), 8);
     *(int *)(self + 0x3ac) = Ov107_CreateNamedResourceBinding(Ov107_PackTextureHandle(self, 0x3f), gOv236GaMoveName);
     *(int *)(self + 0x3b0) = CallocInstance(0x50);
     for (i = 0; i < 10; i++) {
@@ -135,10 +138,10 @@ void Ov236_Construct(char *self)
     place.scale = 0xc00;
     slot = List_InsertSorted(self + 0x144, 4, 100);
     *(int *)(self + 0x398) = *slot = Ov107_CloneResourceTransform(&place);
-    place.scale = FX_Mul(place.scale, 0x1800);
+    place.scale = Local_FX_Mul(place.scale, 0x1800);
     *(int *)(self + 0x3a8) = (int)List_InsertSorted(self + 0x22c, 0x10, 100);
     **(int **)(self + 0x3a8) = Ov107_CloneResourceTransform(&place);
-    cap.radius = FX_Mul(cap.radius, 0x1400);
+    cap.radius = Local_FX_Mul(cap.radius, 0x1400);
     *(int *)(self + 0x3a4) = (int)List_InsertSorted(self + 0x22c, 0x10, 100);
     **(int **)(self + 0x3a4) = Ov107_Mover_New(&cap);
     Res_RequestIdPair(0x127);

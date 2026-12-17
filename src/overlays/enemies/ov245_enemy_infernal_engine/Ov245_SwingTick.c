@@ -11,7 +11,11 @@
  * animation is free (+0xad), remaining +0x28 swings without a landing re-plan the turn
  * (020d40e8); otherwise pose 2 and the node moves to 020d462c. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { VecFx32 p0; VecFx32 dir; int scale; } Segment;
 struct Capsule { Segment seg; int radius; };
@@ -79,9 +83,9 @@ void Ov245_SwingTick(int *node) {
         for (i = 0; i < nHits; i++) {
             bit = 1 << *(unsigned short *)(hits[i] + 2);
             if ((*((unsigned char *)state + 0x34) & bit) == 0) {
-                VEC_Subtract((VecFx32 *)(hits[i] + 0x74), (VecFx32 *)(*state + 0x74), &push);
+                VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(*state + 0x74), &push);
                 push.y = 0;
-                if (VEC_Normalize(&push, &push) == 0) {
+                if (VEC_NormalizeRet(&push, &push) == 0) {
                     push = data_02042258;
                 }
                 ScaleVec3Fx12(0x1b00, &push, &push);

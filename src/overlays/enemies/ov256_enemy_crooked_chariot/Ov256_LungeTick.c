@@ -5,16 +5,17 @@
  * the +0x58 mark plus 5.0 pose 0x16 / partner motion 8 play and the node moves on to 020cf68c;
  * before it pose 0x15 / motion 7 replay with another knock-back (mode 0xf). */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
-typedef struct { int m[9]; } Mtx33;
 typedef struct { VecFx32 pos; int radius; } Sphere;
 
 extern int Ov256_PickTarget(int *node);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern void Ov256_AttackHitTest(int *node, Sphere *s, int a, int b, VecFx32 *dir, int c, int d, int e);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
@@ -28,7 +29,7 @@ extern const VecFx32 data_ov256_020d25ac;
 void Ov256_LungeTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 m;
+    MtxFx33 m;
     Sphere s;
     unsigned int idx;
 

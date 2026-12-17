@@ -9,13 +9,17 @@
  * timer expired: inside 3.0 request 6, else arm the +0x44 timer (1 if not positive) and
  * request 4. The +0x14 turn step is 30 x dt / 15 and the close-range request is sub-state 0xf. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
 extern int Ov107_FindNearestObject(int actor, int *distOut);
 
 
-extern fx16 FX_Atan2(int x, int z);
 extern void SetIndexedSlot(int node, int slot, void *cb);
 
 
@@ -42,7 +46,7 @@ void Ov269_DecisionTick(int node)
     if (dist > *(int *)(*state + 0x2d8)) {
         return;
     }
-    VEC_Subtract((VecFx32 *)(state[2] + 0x190), (VecFx32 *)(*state + 0xb0), &d);
+    VEC_Subtract((const VecFx32 *)(state[2] + 0x190), (const VecFx32 *)(*state + 0xb0), &d);
     state[4] = FX_Atan2(d.x, d.z);
     if (state[0x11] > 0) {
         *(unsigned char *)(*state + 0x1c7) = 4;

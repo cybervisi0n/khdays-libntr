@@ -5,6 +5,9 @@
  * with sound 0xe and effect 0x16. Once the owner's rig is idle the owner's effect slot 0xc + the +0x1a
  * index is released and the node ends (0203c640). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -46,7 +49,7 @@ void Ov258_ShotUpdate(int *node)
         n = Ov107_CollectSegmentOverlaps(state[1], &cap, hits);
         for (i = 0; i < n; i++) {
             bit = 1 << *(u16 *)(hits[i] + 2);
-            VEC_Subtract((VecFx32 *)(hits[i] + 0x190), (VecFx32 *)(state + 2), &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x190), (const VecFx32 *)(state + 2), &push);
             VEC_Normalize(&push, &push);
             if (push.y != 0) {
                 int half = push.y / 2;

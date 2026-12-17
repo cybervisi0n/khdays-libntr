@@ -4,8 +4,12 @@
  * byte is set and bits 2 and 7 drop, the +0x388 shape shows, the +0x48 flag and +0x40 clear, the
  * +0x28 velocity rests, +0x1c starts at the +0x390 part's position and the node moves on to 020d13ac. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { int x, y, z, w; } Quat;
 typedef struct { unsigned f : 8; } B8;
@@ -23,10 +27,10 @@ void Ov260_HelperReturnEntry(int *node)
     int *state = (int *)node[1];
     VecFx32 d;
 
-    VEC_Subtract((VecFx32 *)(*state + 0x3a4), (VecFx32 *)state[6], &d);
+    VEC_Subtract((const VecFx32 *)(*state + 0x3a4), (const VecFx32 *)state[6], &d);
     d.y = 0;
     {
-        int over = VEC_Normalize(&d, &d) - 0x5000;
+        int over = VEC_NormalizeRet(&d, &d) - 0x5000;
 
         state[0x11] = over * 0x88 / 0x800;
     }

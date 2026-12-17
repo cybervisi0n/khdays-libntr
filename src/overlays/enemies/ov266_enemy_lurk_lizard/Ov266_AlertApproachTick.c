@@ -5,8 +5,12 @@
  * the +4 item is idle (+0xad), bit 6 of the +0x60 flag high byte clears, the 020d0200 pass
  * runs, animation 0xb (looped) plays, the timer resets and the tick hands off to 020d1b00. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
+#include "stubs.h"
 
 struct hw60 { unsigned short lo : 8, hi : 8; };
 
@@ -23,8 +27,8 @@ void Ov266_AlertApproachTick(int *node)
     VecFx32 dir;
     int len;
 
-    VEC_Subtract((void *)(*state + 0x5c0), (void *)(*(int *)(*state + 0x38c) + 0x40), &dir);
-    len = VEC_Normalize(&dir, &dir);
+    VEC_Subtract((const VecFx32 *)(*state + 0x5c0), (const VecFx32 *)(*(int *)(*state + 0x38c) + 0x40), &dir);
+    len = VEC_NormalizeRet(&dir, &dir);
     if (len > 0x300) {
         ScaleVec3Fx12(0x300, &dir, state + 4);
     } else {

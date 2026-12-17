@@ -2,7 +2,11 @@
  * +0xa8 list within 24.0 of the +0x1c point is pushed at 0.28 along its direction swirled by the up
  * axis (cross product added), into its +0xe4 velocity. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 typedef struct { int b0 : 1; int b1 : 1; } Bits;
 typedef struct { unsigned short lo : 8; unsigned short hi : 8; } Flags16;
@@ -29,13 +33,13 @@ void Ov258_VortexPull(int *node)
     it = List_First((void *)(world + 0xa8));
     for (obj = it == 0 ? 0 : (char *)*it; obj != 0; obj = it == 0 ? 0 : (char *)*it) {
         if (((Bits *)(obj + 0x40))->b1 && (((Flags16 *)(obj + 0x60))->lo & 1)) {
-            VEC_Subtract((VecFx32 *)(state + 7), (VecFx32 *)(obj + 0x74), &d);
-            if (VEC_Normalize(&d, &d) <= 0x18000) {
+            VEC_Subtract((const VecFx32 *)(state + 7), (const VecFx32 *)(obj + 0x74), &d);
+            if (VEC_NormalizeRet(&d, &d) <= 0x18000) {
                 VEC_CrossProduct(&data_02042240, &d, &swirl);
                 VEC_Add(&d, &swirl, &d);
                 VEC_Normalize(&d, &d);
                 ScaleVec3Fx12(0x470, &d, &push);
-                VEC_Add((VecFx32 *)(obj + 0xe4), &push, (VecFx32 *)(obj + 0xe4));
+                VEC_Add((const VecFx32 *)(obj + 0xe4), &push, (VecFx32 *)(obj + 0xe4));
             }
         }
         it = List_Next((void *)(world + 0xa8));

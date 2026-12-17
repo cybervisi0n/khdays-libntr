@@ -5,6 +5,9 @@
  * hidden first (02088d18) and the model bound at +0x24 of its resource block (+0x15e0) reset
  * afterwards (02014e2c). */
 
+#include "nnsys/g3d/kernel.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov023Actor {
@@ -55,7 +58,7 @@ void Ov023_ReleaseScreenSprites(void)
                  * truncation once and keep it, while the ROM truncates again at each call. */
                 Entity_Tick(i & 0xffff);
                 if (bShown) {
-                    NNS_G3dRenderObjResetCallBack(((Ov023Actor *)((u8 *)data_ov023_0208a784.pScene->pActors + nOffset))->pResource + 0x24);
+                    NNS_G3dRenderObjResetCallBack((NNSG3dRenderObj *)(((Ov023Actor *)((u8 *)data_ov023_0208a784.pScene->pActors + nOffset))->pResource + 0x24));
                 }
             }
         }

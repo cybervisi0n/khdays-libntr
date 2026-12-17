@@ -7,13 +7,12 @@
  * 8.0 (rider) or 15.0 and the next move is 4. Otherwise, before 0x2000, every 0x580 of the +0x40
  * countdown knocks the actor back in place again. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct { int m[9]; } Mtx33;
-
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
 
 extern void ScaleVec3Fx12(int scale, VecFx32 *v, VecFx32 *d);
 extern void Ov254_KnockbackAtFeet(int actor, int side);
@@ -31,13 +30,13 @@ extern const VecFx32 data_02041dc8;
 void Ov254_CarryTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 m;
+    MtxFx33 m;
     unsigned int idx;
 
     state[0x11] += *(int *)(node[0] + 0x2c);
     idx = ANG2IDX(state[0xc]);
     MTX_RotY33_(&m, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
-    MTX_MultVec33((VecFx32 *)(*(int *)(*state + 0x430) + 0x2c), &m, (VecFx32 *)(state + 3));
+    MTX_MultVec33((const VecFx32 *)((VecFx32 *)(*(int *)(*state + 0x430) + 0x2c)), &m, (VecFx32 *)(state + 3));
     ScaleVec3Fx12(FX_Div(state[0x15], 0x14000), (VecFx32 *)(state + 3), (VecFx32 *)(state + 3));
     if ((*((u8 *)state + 0x70) & 1) == 0 && state[0x11] >= 0xff0) {
         *((u8 *)state + 0x70) |= 1;

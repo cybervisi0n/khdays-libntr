@@ -9,17 +9,18 @@
  * clear, requests sub-state 2 -- or 8 with a lock when none of the +0x3ec family's four
  * members has a +0x388 item -- and ends the action. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-typedef struct { int m[9]; } Mtx33;
 struct Ov227Family { char pad[0x3ec]; char *aMembers[10]; };
 
 extern int Ov227_MeasureTargetGap(int *node, VecFx32 *dir);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern void Ov107_BuildAndSendUpdate(int actor, int id, int mode, void *at);
-extern void MTX_RotY33_(Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(const VecFx32 *v, Mtx33 *m, VecFx32 *d);
 extern int func_02020400(int nNum, int nDen);
 
 
@@ -32,7 +33,7 @@ extern short data_0203d210[];
 void Ov227_LeapTick(int *node)
 {
     int *state = (int *)node[1];
-    Mtx33 mtx;
+    MtxFx33 mtx;
     unsigned int idx;
     int lift;
     long i;
@@ -59,7 +60,7 @@ void Ov227_LeapTick(int *node)
         ((VecFx32 *)(state + 5))->x = 0;
         ((VecFx32 *)(state + 5))->y = 0;
         ((VecFx32 *)(state + 5))->z = z;
-        MTX_MultVec33((VecFx32 *)(state + 5), &mtx, (VecFx32 *)(state + 5));
+        MTX_MultVec33((const VecFx32 *)((VecFx32 *)(state + 5)), &mtx, (VecFx32 *)(state + 5));
         if (state[0x1c] == 0) {
             lift = 0;
         } else {

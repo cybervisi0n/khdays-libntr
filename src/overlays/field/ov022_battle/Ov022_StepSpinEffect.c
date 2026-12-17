@@ -13,13 +13,12 @@
  * whatever angle is left as a whole number.
  */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nnsys/g3d/model.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-struct MtxFx33 {
-    int m[9];
-};
-
 struct Effect {
     u8 nFlags;                       /* 0x000 */
     u8 pad001[0x7b];
@@ -29,7 +28,7 @@ struct Effect {
     u8 pad0b4[0x81];
     u8 nState;                       /* 0x135 */
     u8 pad136[0xe];
-    struct MtxFx33 mtx;              /* 0x144 */
+    MtxFx33 mtx;              /* 0x144 */
     int nSpin;                       /* 0x168 */
     u8 pad16c[4];
     int nHold;                       /* 0x170 */
@@ -39,7 +38,6 @@ struct Effect {
 /* Two signed halfwords per angle step: the sine first, then the cosine. */
 extern short data_0203d210[];
 
-extern void MTX_RotY33_(struct MtxFx33 *pMtx, int nSin, int nCos);
 
 
 #define EFFECT_ON 1
@@ -103,9 +101,9 @@ void Ov022_StepSpinEffect(struct Effect *pEffect, VecFx32 *pAt, int nAngle,
     }
     if (bTurn != 0) {
         nIndex = nAngle >> 4;
-        MTX_RotY33_(&pEffect->mtx, -data_0203d210[nIndex * 2],
+        MTX_RotY33_((MtxFx33 *)&pEffect->mtx, -data_0203d210[nIndex * 2],
                     -data_0203d210[nIndex * 2 + 1]);
     }
     pEffect->vecAt = *pAt;
-    NNS_G3dMdlSetMdlAlphaAll(pEffect->nModel, pEffect->nSpin >> 12);
+    NNS_G3dMdlSetMdlAlphaAll((NNSG3dResMdl *)pEffect->nModel, pEffect->nSpin >> 12);
 }

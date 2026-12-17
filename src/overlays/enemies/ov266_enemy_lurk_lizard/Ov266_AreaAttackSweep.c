@@ -12,7 +12,11 @@
  * at 0 before the count test and the flag is set before spawned.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 extern int  Ov107_CollectSphereOverlaps(int obj, int kind, int *list);
 
@@ -43,10 +47,10 @@ void Ov266_AreaAttackSweep(int *self, int mode, int *targetPos) {
             int bit = (1 << *(unsigned short *)(nodes[i] + 2)) & 0xff;
             if ((*(unsigned char *)((int)self + 0x5b) & bit) == 0) {
                 int len;
-                VEC_Subtract((void *)(nodes[i] + 0x74), targetPos, &dir);
-                len = VEC_Normalize(&dir, &unit);
+                VEC_Subtract((const VecFx32 *)(nodes[i] + 0x74), (const VecFx32 *)targetPos, &dir);
+                len = VEC_NormalizeRet(&dir, &unit);
                 dir.y = 0;
-                if (VEC_Normalize(&dir, &dir) == 0) {
+                if (VEC_NormalizeRet(&dir, &dir) == 0) {
                     dir = fallback;
                 }
                 switch (mode) {
@@ -61,7 +65,7 @@ void Ov266_AreaAttackSweep(int *self, int mode, int *targetPos) {
                 }
                 if (Ov107_InvokeHitCallback(nodes[i], *self, *self, mode, &dir, 0) != 0) {
                     ScaleVec3Fx12(len, &unit, &unit);
-                    VEC_Add(&unit, targetPos, &unit);
+                    VEC_Add(&unit, (const VecFx32 *)targetPos, &unit);
                     func_ov107_020c0b90(*self, 3, unit, 0);
                     *(unsigned char *)((int)self + 0x5b) |= bit;
                     spawned = 1;

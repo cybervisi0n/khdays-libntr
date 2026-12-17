@@ -74,10 +74,10 @@ void Ov245_FourShapeConstruct(char *self) {
     *(int *)(self + 0x3a8) = InsertSortedEntryWithKey(*(int *)(self + 0x384), 1, gOv245HamBName);
     *(int *)(self + 0x3ac) = InsertSortedEntryWithKey(*(int *)(self + 0x384), 1, gOv245HamCName);
     item = *(int *)(self + 0x3b8) = CreateSubitemInstance0xB4(Ov107_PackTextureHandle(pool, 0x1e));
-    Ov107_EnqueueValue(self, item);
+    Ov107_EnqueueValue((int)self, item);
     *(int *)(item + 0x5c) |= 2;
     item = *(int *)(self + 0x3c0) = CreateSubitemInstance0xB4(Ov107_PackTextureHandle(pool, 0x1f));
-    Ov107_EnqueueValue(self, item);
+    Ov107_EnqueueValue((int)self, item);
     *(int *)(item + 0x5c) |= 2;
     req.pos = data_02041dc8;
     req.axis = data_02042264;

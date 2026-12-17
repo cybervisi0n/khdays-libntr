@@ -5,6 +5,10 @@
  * +0x40 rotation is rebuilt from data_0204227c and the same direction. Once t reaches 1.0 the timer and +0x7c
  * clear, bit 1 of the actor's +0x394 is raised and the node moves to 020d1208. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -30,7 +34,7 @@ void Ov273_HomingTurnTick(int *node) {
     state[6] += *(int *)(node[0] + 0x2c);
     t = FX_Div(state[6], 0x1000);
     if (t > 0x1000) t = 0x1000;
-    VEC_Subtract((VecFx32 *)(state + 0x1c), (VecFx32 *)state[1], &dir);
+    VEC_Subtract((const VecFx32 *)(state + 0x1c), (const VecFx32 *)state[1], &dir);
     VEC_Normalize(&dir, &dir);
     Quat_FromTwoVectors((void *)(state + 0xc), &data_02042258, &dir);
     Quat_Slerp(state + 8, *(int *)(node[0] + 0x2c) * 30 / 5, state + 8, state + 0xc);
@@ -38,7 +42,7 @@ void Ov273_HomingTurnTick(int *node) {
     ScaleVec3Fx12(state[7], &fwd, &fwd);
     ScaleVec3Fx12(t, &fwd, &fwd);
     ScaleVec3Fx12(0x1000 - t, (VecFx32 *)(state + 0x19), (VecFx32 *)(state + 3));
-    VEC_Add((VecFx32 *)(state + 3), &fwd, (VecFx32 *)(state + 3));
+    VEC_Add((const VecFx32 *)(state + 3), &fwd, (VecFx32 *)(state + 3));
     Quat_FromTwoVectors((void *)(state + 0x10), &data_0204227c, &dir);
     if (t < 0x1000) return;
     state[6] = 0;

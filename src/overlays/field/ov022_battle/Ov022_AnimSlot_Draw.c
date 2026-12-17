@@ -1,12 +1,13 @@
 /* Draws an animation slot: its model (with polygon id) or its command block at its transform. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nnsys/g3d/model.h"
+#include "nnsys/g3d/sbc.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-#include "game/engine.h"
-
-typedef struct MtxFx33 {
-    int value[9];
-} MtxFx33;
+#include "stubs.h"
 
 typedef struct Ov022AnimationSlot {
     s8 active00;
@@ -25,25 +26,18 @@ typedef struct Ov022AnimationSlot {
     u8 padding112[2];
 } Ov022AnimationSlot;
 
-typedef struct NNSG3dGlobalState {
+extern void *NNSi_FndGetCurrentRootHeap(void);
+extern void Scene_DrawNode(void *renderNode);
+
+extern struct {
     u8 padding000[0xd4];
     u32 flagsD4;
-} NNSG3dGlobalState;
-
-extern void *NNSi_FndGetCurrentRootHeap(void);
-extern void NNS_G3dMdlSetMdlPolygonID(void *object, unsigned int index,
-                          unsigned int value, int slot);
-extern void Scene_DrawNode(void *renderNode);
-extern void MTX_RotY33_(MtxFx33 *matrix, int sine, int cosine);
-
-extern void GX_SendFifoWords(unsigned int command, const void *source,
-                          unsigned int wordCount);
-
+} NNS_G3dGlb;
+extern void NNS_G3dGlbFlush(void);
 extern VecFx32 data_02047458;
 extern s16 data_0203d210[];
 extern MtxFx33 data_02047428;
 extern VecFx32 data_0204744c;
-extern NNSG3dGlobalState NNS_G3dGlb;
 
 void Ov022_AnimSlot_Draw(Ov022AnimationSlot *entry,
                           Ov022AnimationSlot *base)
@@ -52,8 +46,8 @@ void Ov022_AnimSlot_Draw(Ov022AnimationSlot *entry,
 
     NNSi_FndGetCurrentRootHeap();
     if (entry->kind110 != -1 && entry->subkind111 != -1) {
-        NNS_G3dMdlSetMdlPolygonID(entry->config7c, entry->kind110,
-                      entry->subkind111, -1);
+        NNS_G3dMdlSetMdlPolygonID((NNSG3dResMdl *)entry->config7c, entry->kind110,
+                      entry->subkind111);
     }
 
     if (entry->commandBlock10c == 0) {
@@ -69,5 +63,5 @@ void Ov022_AnimSlot_Draw(Ov022AnimationSlot *entry,
     NNS_G3dGlb.flagsD4 &= ~0xa4;
     NNS_G3dGlbFlush();
     GX_SendFifoWords(0x17, entry->commandBlock10c, 0xc);
-    NNS_G3dDraw((char *)entry + 0x24);
+    NNS_G3dDraw((NNSG3dRenderObj *)((char *)entry + 0x24));
 }

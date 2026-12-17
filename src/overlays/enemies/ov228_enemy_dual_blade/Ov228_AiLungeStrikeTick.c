@@ -17,13 +17,12 @@
  *
  * Stack 0x40 = vec(0xc) at sp+0, anchor(0x10) at sp+0xc, MtxFx33(0x24) at sp+0x1c. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
-
-typedef struct {
-    int m[9];
-} MtxFx33;
-
 typedef struct {
     VecFx32 pos;
     int xform;
@@ -36,8 +35,6 @@ extern void ScaleVec3Fx12(int xform, VecFx32 *v, VecFx32 *out);
  * (ctx, 2, 0, &params) with a 0x38-byte block in the last slot, this one as (ctx, 1, &anchor, 0). */
 extern void Ov228_ContactSweep(int *ctx, int kind, void *a, void *b);
 extern void SetIndexedSlot(int self, int action, void *cb);
-extern void MTX_RotY33_(MtxFx33 *mtx, int sinVal, int cosVal);
-extern void MTX_MultVec33(const VecFx32 *v, const MtxFx33 *m, VecFx32 *dst);
 extern short data_0203d210[];
 
 void Ov228_AiLungeStrikeTick(int self) {
@@ -73,7 +70,7 @@ void Ov228_AiLungeStrikeTick(int self) {
         vec.z = data_0203d210[idx * 2 + 1];
 
         ScaleVec3Fx12(anchor.xform, &vec, &vec);
-        VEC_Add(&vec, &anchor.pos, &anchor.pos);
+        VEC_Add(&vec, (const VecFx32 *)&anchor.pos, (VecFx32 *)&anchor.pos);
         Ov228_ContactSweep(ctx, 1, &anchor, 0);
     }
 

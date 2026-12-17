@@ -9,6 +9,9 @@
  * name +0x87598 as source and the staging tail +0x1d6b0); the word at +0x5118 becomes 0x10000
  * and the state moves on to Ov023_SceneReady (0208337c). */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "nitro/types.h"
 #include "game/archive.h"
 

@@ -7,6 +7,9 @@
  * 020c5cfc and message 0 on acceptance. Any hit fires reaction 0x135 mode 5 at the +8 target. Once
  * the +4 rig is idle sub-state 0 follows. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/actor.h"
@@ -80,7 +83,7 @@ void Ov218_ShotBurstTick(int *node)
                 continue;
             }
             st->mask = st->mask | (unsigned long long)1 << id;
-            VEC_Subtract((void *)(hits[i] + 0x74), (void *)(st->pOwner + 0x74), &push);
+            VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)(st->pOwner + 0x74), &push);
             push.y = 0;
             VEC_Normalize(&push, &push);
             ScaleVec3Fx12(0x800, &push, &push);
@@ -104,8 +107,10 @@ void Ov218_ShotBurstTick(int *node)
                                 Ov107_HitShape_TestSphere(part->item, &sphere, 0) != 0) {
                                 struct HitPacket packet = {0};
 
-                                VEC_Subtract(&obj->sphere.center, (void *)(st->pOwner + 0x74), &packet.normal);
-                                if (VEC_Normalize(&packet.normal, &packet.normal) == 0) {
+                                VEC_Subtract((const VecFx32 *)&obj->sphere.center, (const VecFx32 *)(st->pOwner + 0x74), (VecFx32 *)&packet.normal);
+                                if (VEC_Mag((const VecFx32 *)&packet.normal) != 0) {
+                                    VEC_Normalize((const VecFx32 *)&packet.normal, (VecFx32 *)&packet.normal);
+                                } else {
                                     packet.normal = data_02042258;
                                 }
                                 packet.flags00 = packet.flags00 & 0xffff0000 | 4;

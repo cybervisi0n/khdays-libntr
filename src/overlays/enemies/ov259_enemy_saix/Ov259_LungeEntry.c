@@ -4,12 +4,15 @@
  * 0x660), the body sweeps 0x660-0x908 flat (020d1700, +0x424 = 1, +0x420 = 2), the actor is knocked
  * back at the +0x10 point (mode 9), sound 0x172/0x20 fires there and the node moves on to 020cf324. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 
 
-extern fx16 FX_Atan2(int x, int y);
 extern void Ov259_MirrorPartnerPose(int *node, int pose, int mode);
 extern void Ov259_ArmPartnerCue(int *node, int pose, int delay);
 extern void Ov259_ForwardSweep(int body, int a, int b, VecFx32 lift);
@@ -26,7 +29,7 @@ void Ov259_LungeEntry(int *node)
 
     state[0x1a] = 0;
     *(VecFx32 *)(state + 0xb) = *(VecFx32 *)(state[2] + 0x190);
-    VEC_Subtract((VecFx32 *)(state + 0xb), (VecFx32 *)(*state + 0xb0), &d);
+    VEC_Subtract((const VecFx32 *)(state + 0xb), (const VecFx32 *)(*state + 0xb0), &d);
     state[0x1e] = state[0x1f] = FX_Atan2(d.x, d.z);
     {
         u16 hw = *(u16 *)(*state + 0x60);

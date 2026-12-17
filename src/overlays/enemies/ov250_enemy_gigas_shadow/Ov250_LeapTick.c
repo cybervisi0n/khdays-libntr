@@ -9,6 +9,9 @@
  * +0x60 high byte clears and the state hands off to d2440; otherwise a negative height plays
  * animation 0xf once (+0x50). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
@@ -108,7 +111,7 @@ void Ov250_LeapTick(int *node)
         Ov107_BuildAndSendUpdate(state->pOwner, 0x159, 8, state->pAnchor);
     }
     if (state->nTimer > 0x100) {
-        VEC_Add(state->pPos, &state->vVelocity, &sphere.pos);
+        VEC_Add((const VecFx32 *)state->pPos, (const VecFx32 *)&state->vVelocity, (VecFx32 *)&sphere.pos);
         sphere.radius = 0x2120;
         push.x = state->nDirX;
         push.y = 0;

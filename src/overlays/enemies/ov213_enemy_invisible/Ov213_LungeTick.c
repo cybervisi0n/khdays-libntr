@@ -14,6 +14,7 @@
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 typedef struct { int value; } Fx32;
 typedef struct { u16 id; u8 kind; u8 cmd; u8 flag; u8 pos[9]; } Cmd14;
@@ -68,7 +69,7 @@ void Ov213_LungeTick(int *node)
         if (push.y < 0) {
             push.y = 0;
         }
-        VEC_Normalize(&push, &push);
+        VEC_NormalizeRet(&push, &push);
         ScaleVec3Fx12(0x1000, &push, &push);
         if (Ov107_InvokeHitCallback(hits[i], *state, *state, 1, &push, 0) == 0) {
             continue;

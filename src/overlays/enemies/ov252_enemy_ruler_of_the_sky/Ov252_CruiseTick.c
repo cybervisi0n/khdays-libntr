@@ -18,12 +18,16 @@
  * +0xb8, and a stop plays poses 0x34 / 0x38 / 3 with motion 2 and moves on to 020d26dc. Otherwise pose
  * 2 plays and, guarded, it faces the target again. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
 
-typedef struct { int m[9]; } Mtx33;
 typedef struct { void *a; void *b; void *c; int d; } CollisionHit;
 typedef struct { int v[3]; } Offs3;
 
@@ -39,9 +43,6 @@ extern int Ov252_DropReward(int *node, int param);
 extern void Ov107_BuildAndSendUpdate(int actor, int bank, int variant, void *at);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern int Ov252_IsAwayFromOrigin(int *node);
-extern fx16 FX_Atan2(int x, int z);
-extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
 extern CollisionHit *Collision_CastRay(void *collision, VecFx32 *origin, VecFx32 *direction);
 extern const short data_0203d210[];
 extern const VecFx32 data_ov252_020d43d4;
@@ -63,7 +64,7 @@ void Ov252_CruiseTick(int *node)
 {
     int *state = (int *)node[1];
     struct Ring ring;
-    Mtx33 rot;
+    MtxFx33 rot;
     VecFx32 base = data_ov252_020d43d4;
     VecFx32 delta;
     VecFx32 dir;
@@ -204,7 +205,7 @@ void Ov252_CruiseTick(int *node)
                 VecFx32 ray = data_ov252_020d4380;
                 CollisionHit *hit;
 
-                MTX_MultVec33(ring.v + i, &rot, &ring.v[i]);
+                MTX_MultVec33((const VecFx32 *)(ring.v + i), &rot, (VecFx32 *)&ring.v[i]);
                 ring.v[i].x += RandRange(-0x3000, 0x3000);
                 ring.v[i].z += RandRange(-0x3000, 0x3000);
                 probe = *(VecFx32 *)(*(int *)(*state + 0x4e4) + 0x190);

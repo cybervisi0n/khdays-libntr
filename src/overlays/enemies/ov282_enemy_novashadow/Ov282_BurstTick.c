@@ -6,6 +6,10 @@
  * hook and reaction 0/0x53 fires there. Once the +0xc idle byte clears, the +0x6c think timer is
  * re-armed between the actor's +0x224 and +0x228, sub-state 2 is requested and the action ends. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -64,7 +68,7 @@ void Ov282_BurstTick(int *node)
         if (n > 0) {
             tmpl = data_ov282_020d4748;
             do {
-                VEC_Subtract((void *)(hits[i] + 0x74), &sphere.pos, &push);
+                VEC_Subtract((const VecFx32 *)(hits[i] + 0x74), (const VecFx32 *)&sphere.pos, &push);
                 VEC_Normalize(&push, &push);
                 ScaleVec3Fx12(0x400, &push, &push);
                 if (Ov107_InvokeHitCallback(hits[i], *state, *state, 2, &push, 0) != 0) {

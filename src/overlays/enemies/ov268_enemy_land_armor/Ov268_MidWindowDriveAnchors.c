@@ -5,6 +5,9 @@
  * 020d0f8c(state, 2, &v, 0); do the same for the transform at *(state[0]+0x3c8)+0x68. If the ready byte
  * *(u8)(state[1]+0xad) is set, keep waiting; else mark *state[0]+0x1c7 = 0xa and hand off (0203c634 cb=0).
  */
+
+#include "nitro/fx/fx.h"
+
 struct v4 { int w[4]; };
 extern void Ov268_ContactSweep(int a, int b, void *c, int d);
 extern void SetIndexedSlot(int self, int idx, int cb);

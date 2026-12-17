@@ -15,16 +15,12 @@
  * NitroSDK's vector-first argument order (v, m, dst) is what makes the tail read sensibly: take
  * the vector at *(ctx[0]+0x490)+0x2c, rotate it about Y, land it in ctx+0x10. */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/fx/fx.h"
-
-typedef struct {
-    int m[9];
-} MtxFx33;
-
 extern int Ov248_MeasureTargetGap(int self);
 extern void SetIndexedSlot(int self, int action, void *cb);
-extern void MTX_RotY33_(MtxFx33 *mtx, int sinVal, int cosVal);
-extern void MTX_MultVec33(const VecFx32 *v, const MtxFx33 *m, VecFx32 *dst);
 extern short data_0203d210[];
 
 void Ov248_AiStanceMoveFinish(int self) {

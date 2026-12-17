@@ -15,6 +15,9 @@
  * the heap's threshold at +0xc4 plus 100, returns Ov022_StepCursorTween for the caller to run.
  * Always finishes with func_ov022_02086d60(0x10000).
  */
+
+#include "nitro/os/common/tick.h"
+
 extern int NNSi_FndGetCurrentRootHeap(void);
 
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);

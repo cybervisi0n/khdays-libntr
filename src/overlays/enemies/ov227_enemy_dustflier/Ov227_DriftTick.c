@@ -5,6 +5,9 @@
  * by up to 4.0 around the +8 target's +0x190, the timer and the +0x28 hit mask clear and the tick
  * hands over to Ov227_RockFlightTick. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -48,8 +51,8 @@ void Ov227_DriftTick(int *node)
     goal = *(VecFx32 *)(state[2] + 0x190);
     goal.x += RandRange(-0x4000, 0x4000);
     goal.z += RandRange(-0x4000, 0x4000);
-    VEC_Subtract(&goal, (void *)state[1], (VecFx32 *)(state + 3));
-    VEC_Normalize((VecFx32 *)(state + 3), (VecFx32 *)(state + 3));
+    VEC_Subtract(&goal, (const VecFx32 *)state[1], (VecFx32 *)(state + 3));
+    VEC_Normalize((const VecFx32 *)(state + 3), (VecFx32 *)(state + 3));
     ScaleVec3Fx12(0xc00, (VecFx32 *)(state + 3), (VecFx32 *)(state + 3));
     state[9] = 0;
     *(unsigned char *)(state + 10) = 0;

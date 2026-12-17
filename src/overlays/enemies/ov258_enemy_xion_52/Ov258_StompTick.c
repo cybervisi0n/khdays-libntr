@@ -8,17 +8,17 @@
  * replays pose 0xb (last) or 0xe with effect 3 or 4; with none left a follow-up (020cd2cc, without a
  * +0x38 delay) or move 2 follows. */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-typedef struct { int m[9]; } Mtx33;
 typedef struct { VecFx32 pos; VecFx32 axis[3]; int radius; int flag; } Cylinder;
 typedef struct { u8 lo : 4; u8 hi : 4; } NibblePair;
 
 extern void Ov258_StepCue(int *node, int step, int phase, unsigned int variant);
 extern void Ov258_ForwardEventIfStateOne(int partner, int from, int to, int d);
-extern void MTX_RotY33_(Mtx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pIn, const Mtx33 *pMtx, VecFx32 *pOut);
 extern void func_ov107_020c0b90(int owner, int mode, VecFx32 at, int flag);
 extern int Ov258_AttackHitTest(int *node, void *sphere, void *box, void *capsule, void *cylinder, VecFx32 *push, int once, u16 effect, int kind);
 extern void Ov107_PostTagUpdate(int a, int b, int c);
@@ -38,7 +38,7 @@ void Ov258_StompTick(int *node)
 {
     int *state = (int *)node[1];
     VecFx32 marker;
-    Mtx33 rot;
+    MtxFx33 rot;
     Cylinder cyl;
     VecFx32 push;
 
@@ -70,7 +70,7 @@ void Ov258_StompTick(int *node)
 
             MTX_RotY33_(&rot, data_0203d210[idx], data_0203d210[idx + 1]);
         }
-        MTX_MultVec33(&marker, &rot, &marker);
+        MTX_MultVec33((const VecFx32 *)&marker, &rot, (VecFx32 *)&marker);
         marker.y = 0xfa00;
         if (++state[0xf] % 2 == 1) {
             func_ov107_020c0b90(*state, 8, marker, 0);
