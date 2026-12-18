@@ -1,6 +1,9 @@
 /* Ov002_LoadObjectRecordsAndDrops: relocate the loaded em0 table and fill
  * marker drop defaults from the selected eid variant. */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "nitro/types.h"
 #include "game/archive.h"
 

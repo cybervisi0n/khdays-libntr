@@ -1,6 +1,10 @@
 /* Save commit state: shows the running play time, polls the save transfer and, when it finishes,
  * refreshes the slots and shows the result with a sound. */
 
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -33,7 +37,6 @@ extern long long Ov009_GetLatchedTick(void);
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
 extern void Ov009_RenderTimeDigits(int value);
 extern int Ov009_PollSaveTransfer(Ov009SaveContext *ctx);
-extern void MI_CpuCopy8(const void *src, void *dst, unsigned int size);
 extern void Ov009_LatchTick(void);
 extern int Ov009_TickSaveSlotPrep(Ov009SaveContext *ctx, int slot);
 extern void Ov009_SaveMenu_RefreshRows(Ov009SaveContext *ctx);

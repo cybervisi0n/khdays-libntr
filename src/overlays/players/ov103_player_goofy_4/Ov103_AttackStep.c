@@ -9,6 +9,9 @@
  * alternate ending): the enemy hands over to state 0x24 (0x23 for the alternate ending);
  * otherwise an activation rewinds the animation to 0x15000, clears the bit and raises bit 29. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -74,7 +77,7 @@ void *Ov103_AttackStep(char *self)
     }
     step = sample;
     step.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
     r = (*(int (**)(char *))(self + 0x668))(self);
     ((Flags *)(self + 0x694))->b1 = (unsigned char)r;
     if (*(int *)(rig + 0x364) >= *(int *)(rig + 0x36c)) {

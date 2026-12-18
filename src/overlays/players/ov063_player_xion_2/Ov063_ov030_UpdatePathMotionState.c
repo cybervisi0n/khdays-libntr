@@ -2,11 +2,13 @@
  * spins it up, orbits it around the owner (radius 0x1800) snapped to the ground, then launches it
  * along its heading, requesting hit spawns on the way and ending in state 5. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
-extern void MTX_RotY33_();
 extern void ScaleVec3Fx12();
-extern void MTX_MultVec33();
 
 
 
@@ -23,7 +25,7 @@ int Ov063_ov030_UpdatePathMotionState(char *owner, char *ent, int delta)
     char *cfg = *(char **)(owner + 0xdb4);
     int ret = 1;
     int vec[6];
-    int mtx[9];
+    MtxFx33 mtx;
 
     *(int *)(ent + 0x130) += delta;
 
@@ -46,13 +48,13 @@ int Ov063_ov030_UpdatePathMotionState(char *owner, char *ent, int delta)
         vec[2] = 0x1000;
         *(unsigned short *)(ent + 0x15e) += *(unsigned short *)(owner + 0x10);
         a = *(unsigned short *)(ent + 0x15e) >> 4;
-        MTX_RotY33_(mtx, -data_0203d210[a * 2], -data_0203d210[a * 2 + 1]);
+        MTX_RotY33_(&mtx, -data_0203d210[a * 2], -data_0203d210[a * 2 + 1]);
         ScaleVec3Fx12(0x1800, vec, vec);
-        MTX_MultVec33(vec, mtx, vec);
-        VEC_Add(vec, cfg + 0x48c, &vec[3]);
+        MTX_MultVec33((const VecFx32 *)vec, &mtx, (VecFx32 *)vec);
+        VEC_Add((const VecFx32 *)vec, (const VecFx32 *)(cfg + 0x48c), (VecFx32 *)&vec[3]);
         Ov063_ProbeLandingPoint(&vec[3], owner, ent, &vec[3], &data_02041dc8, 0);
         *(VecFx32 *)(ent + 0xa4) = *(VecFx32 *)&vec[3];
-        VEC_Normalize(vec, vec);
+        VEC_Normalize((const VecFx32 *)vec, (VecFx32 *)vec);
         if (Sequence_UpdateTracks(ent, delta) != 0 && *(short *)(ent + 2) == 0) {
             if (*(int *)(cfg + 0x6bc) != 0x30)
                 Ov063_beginState5(ent);
@@ -63,8 +65,8 @@ int Ov063_ov030_UpdatePathMotionState(char *owner, char *ent, int delta)
             Ov063_RequestSpawnAtObject(owner, ent, ent + 0xa4, vec);
         if (*(int *)(cfg + 0x7b0) >= 0x4b000 || *(int *)(cfg + 0x6bc) != 0x30) {
             *(VecFx32 *)(ent + 0x13c) = *(VecFx32 *)&vec[3];
-            MTX_MultVec33(ent + 0x148, mtx, vec);
-            VEC_Normalize(vec, ent + 0x148);
+            MTX_MultVec33((const VecFx32 *)(ent + 0x148), &mtx, (VecFx32 *)vec);
+            VEC_Normalize((const VecFx32 *)vec, (VecFx32 *)(ent + 0x148));
             ScaleVec3Fx12(*(int *)(ent + 0x158), ent + 0x148, ent + 0x148);
             *(unsigned char *)(ent + 0x12c) = 4;
             *(int *)(ent + 0x130) = 0;
@@ -79,7 +81,7 @@ int Ov063_ov030_UpdatePathMotionState(char *owner, char *ent, int delta)
             if (Sequence_UpdateTracks(ent, delta) != 0 && *(short *)(ent + 2) == 0)
                 Ov063_RebindEmitterSlots(ent, 1);
         }
-        if (VEC_Distance(ent + 0x13c, &vec[3]) > *(int *)(ent + 0x154)
+        if (VEC_Distance((const VecFx32 *)(ent + 0x13c), (const VecFx32 *)&vec[3]) > *(int *)(ent + 0x154)
             || *(unsigned char *)(ent + 0x12c) != 4)
             Ov063_beginState5(ent);
         break;

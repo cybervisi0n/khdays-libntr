@@ -24,23 +24,17 @@
  *    off-by-one in the original source and is reproduced on purpose.
  */
 
+#include "nitro/gx/gx.h"
+#include "nitro/gx/gx_vramcnt.h"
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
 extern void *G2_GetBG1ScrPtr(void);
 extern void *G2_GetBG2ScrPtr(void);
 extern void *G2_GetBG3ScrPtr(void);
-extern void  MIi_CpuClearFast(u32 value, void *dst, u32 size);
-
-
-
-
-
-
-
-
-extern int   GXS_SetGraphicsMode(int mode);
-
 static volatile u32 *const REG_DISPCNT     = (volatile u32 *)0x04000000;
 static volatile u16 *const REG_BG1CNT      = (volatile u16 *)0x0400000a;
 static volatile u16 *const REG_BG2CNT      = (volatile u16 *)0x0400000c;

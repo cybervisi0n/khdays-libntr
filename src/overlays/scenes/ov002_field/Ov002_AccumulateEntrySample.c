@@ -4,6 +4,9 @@
  * always refreshed. Passing a non-zero flag also repaints the entry.
  */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {

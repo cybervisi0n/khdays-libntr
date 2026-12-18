@@ -1,5 +1,8 @@
 /* Loads the result background's palette and character data for both layers. */
 
+#include "nitro/gx/gx_load.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 #include "game/archive.h"
@@ -11,8 +14,6 @@ typedef struct Ov005Context {u32 resultArchive;} Ov005Context;
 extern Ov005Context *data_ov005_0205b80c;
 extern void *Archive_LoadFile(u32,int);
 
-extern void GX_LoadBG3Char(void *,u32,u32);
-extern void GX_LoadBG1Char(void *,u32,u32);
 extern void NNSi_FndFreeFromDefaultHeap(void *);
 void Ov005_LoadResultBackground(void) {
     SpriteResSet resources;

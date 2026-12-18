@@ -8,6 +8,9 @@
  * marker) or stops, raises bit 2 and lands: state 0 with the slot callback when grounded, else
  * state 2. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -60,7 +63,7 @@ void *Ov036_ChargeStep(char *self)
     }
     flat = step;
     flat.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &flat, (VecFx32 *)(self + 0x98 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &flat, (VecFx32 *)(self + 0x98 + 0x400));
     r = (*(int (**)(char *))(self + 0x668))(self);
     ((Flags *)(self + 0x694))->b1 = (unsigned char)r;
     if (*(int *)(rig + 8) == 0 && *(int *)(self + 0x7b0) >= 0xc000) {

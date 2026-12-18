@@ -13,6 +13,10 @@
  * not a separate source construct.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern void Ov022_FillEightHalvesMinus1At0x2bd4(char *self);
@@ -22,7 +26,6 @@ extern VecFx32 *func_ov022_020ad0c0(char *self);
 
 
 
-extern int FX_Atan2Idx(int x, int z);
 extern char *data_ov037_020b4e20;
 extern void Ov037_ApproachStep(void);
 extern void Ov037_ChargeStep(void);
@@ -49,7 +52,7 @@ void *Ov037_HandleMsgAndLaunch(char *self, int msg) {
         *(long long *)self |= 0x20000000;
         *(unsigned short *)(self + 0x64) = 0x1800;
         if (Ov022_ValidateTargetRef(self) != 0) {
-            VEC_Subtract(func_ov022_020ad0c0(self), (const VecFx32 *)(self + 0x48c), &d);
+            VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(self)), (const VecFx32 *)(self + 0x48c), &d);
             if (VEC_Mag(&d) != 0) {
                 VEC_Normalize(&d, &d);
             }

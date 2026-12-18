@@ -3,6 +3,9 @@
  * The source reach and shape height follow the uses in Ov022_ComputeAimPoint.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* Partial layouts for the node, its source, and its attached shape. */
 
 #include "nitro/fx/fx.h"
@@ -32,13 +35,6 @@ typedef struct Node {
 /* Keep the vector setter: argument evaluation captures Y before any component
  * is written. This also preserves mwcc's register allocation (VEC_Set pattern).
  */
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z)
-{
-    vec->x = x;
-    vec->y = y;
-    vec->z = z;
-}
-
 void Ov107_Pillar_UpdateHeight(Node *node)
 {
     if (node->source != 0) {

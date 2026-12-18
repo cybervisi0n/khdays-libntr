@@ -21,7 +21,7 @@ void *Ov022_StartPauseMenu(void) {
         /* No value: the ROM leaves r0 as it came, which is this function's own address
          * (Obj_UpdateAll calls each update through r0, `ldr r0,[r1,#0x14]; blx r0`), so the
          * object keeps this update and tries again next frame. */
-        return;
+        return (void *)&Ov022_StartPauseMenu;
     }
     Ov022_UpdateCameraAndViews(0);
     if (Ov002_StepPeerObjectLoading() != 0) {

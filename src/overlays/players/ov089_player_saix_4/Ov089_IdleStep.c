@@ -7,6 +7,9 @@
  * timer and the bit and raises bit 29; the forward burst is tried; an active enemy hands over to
  * state 0x23, and a +0x1c state of 5 or 6 to state 0x22. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -56,7 +59,7 @@ void *Ov089_IdleStep(char *self)
     }
     step = sample;
     step.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
     if (next == 0) {
         r = (*(int (**)(char *))(self + 0x668))(self);
         ((Flags *)(self + 0x694))->b1 = (unsigned char)r;

@@ -1,6 +1,10 @@
 #include "nitro/fx/fx.h"
 
 #include "game/config.h"
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+#pragma opt_dead_assignments off
+#pragma opt_dead_assignments on
 typedef unsigned int uint;
 typedef unsigned short ushort;
 typedef long long longlong;
@@ -54,7 +58,7 @@ typedef struct {
   int heightBase;
 } Ov022Entry;
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
   return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -102,9 +106,10 @@ extern unsigned char data_0204c240;
 extern const short data_0203d210[];
 
 /* WARNING: Removing unreachable block (ram,0x0204d280) */
+
+
 /* WARNING: Restarted to delay deadcode elimination for space: stack */
 
-#pragma opt_dead_assignments off
 Ov002NextFn Ov002_Camera_UpdateFollow(void)
 
 {
@@ -275,7 +280,7 @@ request_input:
             }
             uVar24 = Ov002_ComputeModeScaledFixedPoint();
             iVar12 = FX_Div(uVar18,0x4000);
-            iVar12 = FX_Mul(iVar12, uVar24);
+            iVar12 = Local_FX_Mul(iVar12, uVar24);
             if (iVar12 > iVar11) {
               iVar11 = GetFrameRateMode();
               if (iVar11 == 1) {
@@ -289,14 +294,14 @@ request_input:
               uVar24 = Ov002_ComputeModeScaledFixedPoint();
               iVar11 = FX_Div(uVar18,0x4000);
               uVar14 = Ov002_ComputeModeScaledFixedPoint();
-              iVar11 = FX_Mul(iVar11, uVar24);
+              iVar11 = Local_FX_Mul(iVar11, uVar24);
               if (iVar11 < (int)uVar14) {
                 uVar14 = Ov002_ComputeModeScaledFixedPoint();
               }
               else {
                 uVar24 = Ov002_ComputeModeScaledFixedPoint();
                 iVar11 = FX_Div(uVar18,0x4000);
-                iVar11 = FX_Mul(iVar11, uVar24);
+                iVar11 = Local_FX_Mul(iVar11, uVar24);
                 uVar14 = iVar11;
               }
             }
@@ -317,7 +322,7 @@ request_input:
             }
             uVar24 = Ov002_ComputeModeScaledFixedPoint();
             iVar12 = FX_Div(uVar18,0x4000);
-            iVar12 = FX_Mul(iVar12, uVar24);
+            iVar12 = Local_FX_Mul(iVar12, uVar24);
             if (iVar12 > iVar11) {
               iVar11 = GetFrameRateMode();
               if (iVar11 == 1) {
@@ -331,14 +336,14 @@ request_input:
               uVar24 = Ov002_ComputeModeScaledFixedPoint();
               iVar11 = FX_Div(uVar18,0x4000);
               uVar14 = Ov002_ComputeModeScaledFixedPoint();
-              iVar11 = FX_Mul(iVar11, uVar24);
+              iVar11 = Local_FX_Mul(iVar11, uVar24);
               if (iVar11 < (int)uVar14) {
                 uVar14 = Ov002_ComputeModeScaledFixedPoint();
               }
               else {
                 uVar24 = Ov002_ComputeModeScaledFixedPoint();
                 iVar11 = FX_Div(uVar18,0x4000);
-                iVar11 = FX_Mul(iVar11, uVar24);
+                iVar11 = Local_FX_Mul(iVar11, uVar24);
                 uVar14 = iVar11;
               }
             }
@@ -363,7 +368,7 @@ request_input:
             }
             uVar18 = Ov002_ComputeModeScaledFixedPoint();
             iVar12 = FX_Div(uVar16,0x4000);
-            iVar12 = FX_Mul(iVar12, uVar18);
+            iVar12 = Local_FX_Mul(iVar12, uVar18);
             if (iVar12 > iVar11) {
               iVar11 = GetFrameRateMode();
               if (iVar11 == 1) {
@@ -377,14 +382,14 @@ request_input:
               uVar18 = Ov002_ComputeModeScaledFixedPoint();
               iVar11 = FX_Div(uVar16,0x4000);
               uVar14 = Ov002_ComputeModeScaledFixedPoint();
-              iVar11 = FX_Mul(iVar11, uVar18);
+              iVar11 = Local_FX_Mul(iVar11, uVar18);
               if (iVar11 < (int)uVar14) {
                 uVar15 = Ov002_ComputeModeScaledFixedPoint();
               }
               else {
                 uVar18 = Ov002_ComputeModeScaledFixedPoint();
                 iVar11 = FX_Div(uVar16,0x4000);
-                iVar11 = FX_Mul(iVar11, uVar18);
+                iVar11 = Local_FX_Mul(iVar11, uVar18);
                 uVar15 = iVar11;
               }
             }
@@ -402,7 +407,7 @@ request_input:
             }
             uVar18 = Ov002_ComputeModeScaledFixedPoint();
             iVar12 = FX_Div(uVar16,0x4000);
-            iVar12 = FX_Mul(iVar12, uVar18);
+            iVar12 = Local_FX_Mul(iVar12, uVar18);
             if (iVar12 > iVar11) {
               iVar11 = GetFrameRateMode();
               if (iVar11 == 1) {
@@ -416,14 +421,14 @@ request_input:
               uVar18 = Ov002_ComputeModeScaledFixedPoint();
               iVar11 = FX_Div(uVar16,0x4000);
               uVar14 = Ov002_ComputeModeScaledFixedPoint();
-              iVar11 = FX_Mul(iVar11, uVar18);
+              iVar11 = Local_FX_Mul(iVar11, uVar18);
               if (iVar11 < (int)uVar14) {
                 uVar15 = Ov002_ComputeModeScaledFixedPoint();
               }
               else {
                 uVar18 = Ov002_ComputeModeScaledFixedPoint();
                 iVar11 = FX_Div(uVar16,0x4000);
-                iVar11 = FX_Mul(iVar11, uVar18);
+                iVar11 = Local_FX_Mul(iVar11, uVar18);
                 uVar15 = iVar11;
               }
             }
@@ -463,12 +468,12 @@ input_done:
     direction.x = -(int)pFVar3[iVar11 * 2];
     direction.y = 0;
     direction.z = -(int)pFVar3[iVar11 * 2 + 1];
-    VEC_Normalize((uint *)&direction,(int *)&direction);
-    VEC_Subtract(piVar7 + 5,piVar7 + 8,(int *)&delta);
+    VEC_Normalize((const VecFx32 *)((uint *)&direction),(VecFx32 *)((int *)&direction));
+    VEC_Subtract((const VecFx32 *)(piVar7 + 5),(const VecFx32 *)(piVar7 + 8),(VecFx32 *)((int *)&delta));
     sVar6 = 0;
     delta.y = sVar6;
-    VEC_Normalize((uint *)&delta,(int *)&delta);
-    uVar18 = VEC_DotProduct((int *)&direction,(int *)&delta);
+    VEC_Normalize((const VecFx32 *)((uint *)&delta),(VecFx32 *)((int *)&delta));
+    uVar18 = VEC_DotProduct((const VecFx32 *)((int *)&direction),(const VecFx32 *)((int *)&delta));
     if ((int)uVar18 < 0) {
       piVar7[0xe] = piVar7[0xe] | 0x1000000;
       iVar11 = GetFrameRateMode();
@@ -638,12 +643,12 @@ LAB_arm9_ov002__0204d9ac:
       }
       if (((((uVar20 & 1) != 0) && ((piVar7[0xf] & 8U) == 0)) ||
           (((uVar20 & 2) != 0 && ((piVar7[0xf] & 8U) != 0)))) &&
-         (iVar17 = FX_Mul(fxRatio, 0x3400), iVar17 > piVar7[0x21])) {
+         (iVar17 = Local_FX_Mul(fxRatio, 0x3400), iVar17 > piVar7[0x21])) {
         piVar7[0x21] = piVar7[0x21] + (piVar7[0x2b] + iVar12);
       }
       if (((((uVar20 & 2) != 0) && ((piVar7[0xf] & 8U) == 0)) ||
           (((uVar20 & 1) != 0 && ((piVar7[0xf] & 8U) != 0)))) &&
-         (iVar17 = FX_Mul(fxRatio, -0x2000), iVar17 < piVar7[0x21])) {
+         (iVar17 = Local_FX_Mul(fxRatio, -0x2000), iVar17 < piVar7[0x21])) {
         piVar7[0x21] = piVar7[0x21] - (piVar7[0x2b] + iVar12);
       }
       }
@@ -769,4 +774,3 @@ handler_bool_done:
   return local_5c;
 }
 #undef piVar7
-#pragma opt_dead_assignments on

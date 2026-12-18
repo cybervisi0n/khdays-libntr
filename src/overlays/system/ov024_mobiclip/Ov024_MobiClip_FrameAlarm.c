@@ -10,6 +10,10 @@
  * rather than from this firing, so rounding never accumulates.
  */
 
+#include "nitro/os/common/tick.h"
+#include "nitro/os/common/alarm.h"
+
+
 #include "nitro/types.h"
 
 #define TICKS_PER_FRAME_NUMERATOR 0x000007fd88400000ULL
@@ -46,7 +50,7 @@ void Ov024_MobiClip_FrameAlarm(struct MobiClipFrameTimer *pTimer)
         if (nAhead <= 3 && pTimer->nState < 4) {
             Ov024_MobiClip_DecodeAudioEntryChecked_4(pTimer->pDecoder);
         } else if (pTimer->bPrimed == 0) {
-            OS_SetAlarm(pTimer->alarm, 1, (void *)&Ov024_MobiClip_FrameAlarm, pTimer);
+            OS_SetAlarm((OSAlarm *)pTimer->alarm, 1, (void *)&Ov024_MobiClip_FrameAlarm, pTimer);
             return;
         } else {
             Ov024_MobiClip_DecodeAudioEntryChecked_3(pTimer->pDecoder,
@@ -55,7 +59,7 @@ void Ov024_MobiClip_FrameAlarm(struct MobiClipFrameTimer *pTimer)
             pTimer->bPrimed = 0;
         }
     } else if (pTimer->bPrimed == 0) {
-        OS_SetAlarm(pTimer->alarm, 1, (void *)&Ov024_MobiClip_FrameAlarm, pTimer);
+        OS_SetAlarm((OSAlarm *)pTimer->alarm, 1, (void *)&Ov024_MobiClip_FrameAlarm, pTimer);
         return;
     } else {
         pTimer->bPrimed = 0;
@@ -64,6 +68,6 @@ void Ov024_MobiClip_FrameAlarm(struct MobiClipFrameTimer *pTimer)
     pTimer->nConsumed++;
     nElapsed = OS_GetTick() - pTimer->nStartTick;
     nDue = (pTimer->nConsumed + 1) * TICKS_PER_FRAME_NUMERATOR / pTimer->nTimeBase;
-    OS_SetAlarm(pTimer->alarm, nDue - nElapsed,
+    OS_SetAlarm((OSAlarm *)pTimer->alarm, nDue - nElapsed,
                 (void *)&Ov024_MobiClip_FrameAlarm, pTimer);
 }

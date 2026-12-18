@@ -1,6 +1,9 @@
 /* Point the current-entry slot at +0x94 at the list entry whose first word
  * matches the key, or at the fallback record embedded at +0x54 when the list has
  * none. */
+
+#include "nnsys/fnd/list.h"
+
 extern void *NNS_FndGetNextListObject(void *list, void *from);
 
 extern char *data_ov002_0207f60c;

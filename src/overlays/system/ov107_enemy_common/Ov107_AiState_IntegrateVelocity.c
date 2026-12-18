@@ -1,6 +1,9 @@
 
 /* Partial AiState, fields from STRUCTS.md; pads are not claims about the object. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -107,8 +110,8 @@ void Ov107_AiState_IntegrateVelocity(struct AiState *self, int factor)
     self->field_16c.x = func_02020400(self->field_16c.x, self->field_178);
     self->field_16c.y = func_02020400(self->field_16c.y, self->field_178);
     self->field_16c.z = func_02020400(self->field_16c.z, self->field_178);
-    VEC_Add((int *)&self->field_fc, (int *)&self->field_16c,
-            (int *)&self->field_fc);
+    VEC_Add((const VecFx32 *)((int *)&self->field_fc), (const VecFx32 *)((int *)&self->field_16c),
+            (VecFx32 *)((int *)&self->field_fc));
 
     }
 
@@ -136,7 +139,7 @@ void Ov107_AiState_IntegrateVelocity(struct AiState *self, int factor)
                     ((CollisionInfo *)hit->field_04)->field_16;
                 self->field_114.z =
                     ((CollisionInfo *)hit->field_04)->field_18;
-                VEC_Normalize((VecFx32 *)&self->field_114,
+                VEC_Normalize((const VecFx32 *)&self->field_114,
                               (VecFx32 *)&self->field_114);
                 self->field_120 =
                     *(int *)((char *)hit->field_04 + 0x1c);
@@ -185,16 +188,16 @@ void Ov107_AiState_IntegrateVelocity(struct AiState *self, int factor)
             self->field_128 = ((CollisionInfo *)self->field_140)->field_16;
             self->field_12c = ((CollisionInfo *)self->field_140)->field_18;
             self->field_17a = (self->field_17a & ~1) | 1;
-            VEC_Add((int *)&position, (int *)&self->field_fc,
-                    (int *)&self->field_180);
+            VEC_Add((const VecFx32 *)((int *)&position), (const VecFx32 *)((int *)&self->field_fc),
+                    (VecFx32 *)((int *)&self->field_180));
         }
     }
     }
 
     } while (0);
 
-    VEC_Add((int *)&self->field_b0, (int *)&self->field_fc,
-            (int *)&position);
+    VEC_Add((const VecFx32 *)((int *)&self->field_b0), (const VecFx32 *)((int *)&self->field_fc),
+            (VecFx32 *)((int *)&position));
     Srt_SetTranslation((char *)self + 0xa0, &position);
     Ov107_UpdateCollisionSphere(self);
     return;

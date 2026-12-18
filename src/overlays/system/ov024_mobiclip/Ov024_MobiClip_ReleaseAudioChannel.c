@@ -2,6 +2,10 @@
  * Mutes channel 3, waits for the sound command queue to drain around stopping the timer, then
  * unlocks the channel and waits again. */
 
+#include "nitro/snd/ARM9/interface.h"
+#include "nitro/snd/common/command.h"
+
+
 
 
 

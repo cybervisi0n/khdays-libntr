@@ -5,10 +5,12 @@
 /* Creates the mission select context: either syncs the members for a session or a forced exit, or
  * allocates its buffers, loads the wireless overlay and waits to start. */
 
+#include "nitro/mi/memory.h"
+
+
 typedef void (*MissionCallback)(void);
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern int GameState_IsFlagSet(int id);
 extern int Session_Exists(void);
 extern int Session_IsActive(void);

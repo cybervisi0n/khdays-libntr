@@ -1,8 +1,12 @@
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/actor.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 typedef struct NodeTransform {
     int field_00[4];
@@ -76,14 +80,6 @@ static inline void ScaleRatioVector(long long ratio, const VecFx32 *source,
     destination->z = scale_by_ratio(ratio, source->z);
 }
 
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z)
-{
-    int *components = (int *)vec;
-    components[0] = x;
-    components[1] = y;
-    components[2] = z;
-}
-
 #pragma push
 #pragma opt_lifetimes off
 void Ov107_AiState_ResolveContacts(Actor *self, unsigned int tick)
@@ -144,8 +140,9 @@ void Ov107_AiState_ResolveContacts(Actor *self, unsigned int tick)
                 {
                     int i;
                 for (i = 0; i < countA; i++) {
-                    VEC_Subtract(&self->sphere.center, &list[i], &difference);
-                    value = VEC_Normalize(&difference, &normalizedA[i]);
+                    VEC_Subtract((const VecFx32 *)&self->sphere.center, &list[i], &difference);
+                    value = VEC_Mag(&difference);
+                    VEC_Normalize(&difference,&normalizedA[i]);
                     distanceA[i] = radiusA - value;
                     ScaleVec3Fx12(distanceA[i], &normalizedA[i], &normalizedA[i]);
                     total += distanceA[i];
@@ -170,8 +167,8 @@ void Ov107_AiState_ResolveContacts(Actor *self, unsigned int tick)
                         } while (weightIndex < countA);
                     }
                 }
-                VEC_Normalize(&sumA, &self->vContactNormal);
-                self->field_120 = VEC_Mag(&self->sphere.center) - radiusA;
+                VEC_NormalizeRet(&sumA, (VecFx32 *)&self->vContactNormal);
+                self->field_120 = VEC_Mag((const VecFx32 *)&self->sphere.center) - radiusA;
                 update = 1;
                 if (self->field_17b == 0) {
                     self->contact17a.raw |= 4;
@@ -192,13 +189,15 @@ void Ov107_AiState_ResolveContacts(Actor *self, unsigned int tick)
                 {
                     int i;
                 for (i = 0; i < countB; i++) {
-                    VEC_Subtract(&self->sphere.center, &list[i], &difference);
+                    VEC_Subtract((const VecFx32 *)&self->sphere.center, &list[i], &difference);
                     if (VEC_DotProduct(&difference, &direction) < 0) {
                         ScaleVec3Fx12(negativeScale, &difference, &difference);
-                        value = VEC_Normalize(&difference, &normalizedB[i]);
+                        value = VEC_Mag(&difference);
+                        VEC_Normalize(&difference,&normalizedB[i]);
                         distanceB[i] = radiusB + value;
                     } else {
-                        value = VEC_Normalize(&difference, &normalizedB[i]);
+                        value = VEC_Mag(&difference);
+                        VEC_Normalize(&difference,&normalizedB[i]);
                         distanceB[i] = radiusB - value;
                     }
                     value = distanceB[i];
@@ -225,12 +224,12 @@ void Ov107_AiState_ResolveContacts(Actor *self, unsigned int tick)
                         } while (weightIndex < countB);
                     }
                 }
-                VEC_Normalize(&sumB, &direction);
+                VEC_NormalizeRet(&sumB, &direction);
                 dot = VEC_DotProduct(&direction, &data_02042264);
                 if (dot >= -0x200 && dot <= 0x200) {
                     self->contact17a.raw |= 4;
-                    VEC_Normalize(&direction, &self->vContactNormal);
-                    self->field_120 = VEC_Mag(&self->sphere.center) - radiusB;
+                    VEC_Normalize(&direction, (VecFx32 *)&self->vContactNormal);
+                    self->field_120 = VEC_Mag((const VecFx32 *)&self->sphere.center) - radiusB;
                 }
                 if (dot > 0) {
                     self->contact17c.raw = (u8)((self->contact17c.raw & ~1) | 1);
@@ -248,7 +247,7 @@ void Ov107_AiState_ResolveContacts(Actor *self, unsigned int tick)
         }
 
         if (update != 0) {
-            VEC_Add(&self->srt.translation, &sumA, &position);
+            VEC_Add((const VecFx32 *)&self->srt.translation, &sumA, &position);
             Srt_SetTranslation(((NodeTransform *)&self->srt), &position);
             Ov107_UpdateCollisionSphere(self);
         }
@@ -279,7 +278,7 @@ void Ov107_AiState_ResolveContacts(Actor *self, unsigned int tick)
         if (((u32)(self->flags60.raw << 24) >> 24 & 8) == 0 &&
             self->field_13c < self->sphere.radius) {
             rayDirection.y = self->sphere.radius - self->field_13c;
-            VEC_Add(&self->srt.translation, &rayDirection, &position);
+            VEC_Add((const VecFx32 *)&self->srt.translation, &rayDirection, &position);
             Srt_SetTranslation(((NodeTransform *)&self->srt), &position);
             Ov107_UpdateCollisionSphere(self);
         }

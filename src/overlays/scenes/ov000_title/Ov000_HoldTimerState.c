@@ -7,6 +7,10 @@
  * heap (0x507c bytes) and restarts the graphics setup via Ov000_FreshBootGfxSetup;
  * until then it returns 0 (stay). */
 
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/tick.h"
+
+
 typedef void *StateFn;
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
@@ -14,7 +18,6 @@ extern void  Ov000_SetupBootTextScreen(int);
 
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
 extern int   Ov000_BackupAccessGate(void);
-extern void  MI_CpuFill8(void *dst, int val, int size);
 extern StateFn Ov000_FreshBootGfxSetup(int arg);
 extern void  Ov000_ShowErrorAndHalt(void);
 

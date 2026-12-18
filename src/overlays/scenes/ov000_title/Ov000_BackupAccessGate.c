@@ -4,6 +4,10 @@
  * samples whether a follow-up condition holds (Ov000_ProbeSaveMedia), re-locks via
  * CARD_UnlockBackup, runs Ov000_SetupWorkArea(1), and returns the sampled 0/1 flag. */
 
+#include "nitro/card/common.h"
+#include "nitro/card/backup.h"
+
+
 extern unsigned short data_0204be10;
 
 extern int  Ov000_ProbeSaveMedia(void);

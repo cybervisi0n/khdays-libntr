@@ -2,9 +2,12 @@
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
+#include "nitro/fx/fx_vec.h"
 typedef struct {
     u8 gap0000[0x60];
     u16 nState : 8;         /* 0x60 */
+
+
     u16 nStateHigh : 8;
     u8 gap0062[0x4e];
     VecFx32 vHome;          /* 0xb0 -- see the note below */

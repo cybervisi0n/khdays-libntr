@@ -16,6 +16,10 @@
  * is what leaves the second statement to materialise the field offset again.
  */
 
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {
@@ -49,8 +53,6 @@ extern const char gOv002UiHcntArcPath[];
 extern const char gOv002UiHcntArcPath_2[];
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *pDst, int nValue, unsigned int nSize);
-extern void MI_CpuCopy8(const void *pSrc, void *pDst, unsigned int nSize);
 
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
 extern int Msg_OpenContainerAndReadHeader(const void *pName, int nHeap);

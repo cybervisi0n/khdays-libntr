@@ -1,5 +1,8 @@
 /* Expire the lock at +0x5dc once it has been held longer than the timeout. */
 
+#include "nitro/os/common/tick.h"
+
+
 
 typedef struct {
     char pad0000[1];

@@ -10,6 +10,9 @@
  * Ov002_OpenConfirmPrompt reads the row height.
  */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {

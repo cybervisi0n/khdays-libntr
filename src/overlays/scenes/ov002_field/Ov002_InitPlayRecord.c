@@ -13,10 +13,12 @@
  * unsigned lvalues would force a separate 0xffff constant and add instructions.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
-extern void MI_CpuFill8(void *dst, int val, int size);
 extern int  data_ov002_0207fa00;
 extern int  gGameState;
 extern char data_0204c4d8[];

@@ -11,6 +11,9 @@
  * hands over to state 0x22 (finished emitter) or 0x23 (quiet emitter), or in mode 0x2f rewinds
  * the animation and timer to 0x18000. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -91,7 +94,7 @@ void *Ov062_HoverStep(char *self)
     }
     flat = step;
     flat.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &flat, (VecFx32 *)(self + 0x98 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &flat, (VecFx32 *)(self + 0x98 + 0x400));
     if (bSample == 0) {
         Ov062_AttackBurstTick(self);
     }

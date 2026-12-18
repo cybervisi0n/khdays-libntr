@@ -7,6 +7,9 @@
  * once as a signed magnitude after the call. Caching it in a local would be a
  * stale read across the call as well as a mismatch. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 
 typedef struct {
     char pad0000[0x20];
@@ -20,7 +23,7 @@ int Ov002_FitsBudget(Ov002BudgetObject *self, int value) {
         return 1;
     }
 
-    if (VEC_Distance(value, self->descriptor) > (int)self->dwBudget) {
+    if (VEC_Distance((const VecFx32 *)value, (const VecFx32 *)self->descriptor) > (int)self->dwBudget) {
         return 0;
     }
 

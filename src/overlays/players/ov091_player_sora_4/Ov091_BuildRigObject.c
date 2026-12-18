@@ -1,6 +1,9 @@
 /* Builds the panel object in the root heap: slot/bit setup, callback table at +0x664, bone indices.
  */
 
+#include "nnsys/g3d/binres/res_struct_accessor.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -92,15 +95,15 @@ test:
     if (i < 5) goto body;
 
     b = bone(obj);
-    *(int *)(obj + 0x520) = b ? NNS_G3dGetResDictIdxByName((void *)b, gOv091SoraTgName) : -1;
+    *(int *)(obj + 0x520) = b ? NNS_G3dGetResDictIdxByName((void *)b, (const NNSG3dResName *)(gOv091SoraTgName)) : -1;
     b = bone(obj);
-    *(int *)(obj + 0x518) = b ? NNS_G3dGetResDictIdxByName((void *)b, gOv091SoWTg00Name) : -1;
+    *(int *)(obj + 0x518) = b ? NNS_G3dGetResDictIdxByName((void *)b, (const NNSG3dResName *)(gOv091SoWTg00Name)) : -1;
     b = bone(obj);
-    *(int *)(obj + 0x514) = b ? NNS_G3dGetResDictIdxByName((void *)b, gOv091SoLeftDummyName) : -1;
+    *(int *)(obj + 0x514) = b ? NNS_G3dGetResDictIdxByName((void *)b, (const NNSG3dResName *)(gOv091SoLeftDummyName)) : -1;
     b = bone(obj);
-    *(int *)(obj + 0x51c) = b ? NNS_G3dGetResDictIdxByName((void *)b, gOv091SoraRName) : -1;
+    *(int *)(obj + 0x51c) = b ? NNS_G3dGetResDictIdxByName((void *)b, (const NNSG3dResName *)(gOv091SoraRName)) : -1;
     b = bone(obj);
-    *(int *)(obj + 0x524) = b ? NNS_G3dGetResDictIdxByName((void *)b, gOv091Bip01Name) : -1;
+    *(int *)(obj + 0x524) = b ? NNS_G3dGetResDictIdxByName((void *)b, (const NNSG3dResName *)(gOv091Bip01Name)) : -1;
 
     if (cfg->low) *(long long *)obj |= 0x20;
     if (cfg->mid) *(long long *)obj |= 0x10000;

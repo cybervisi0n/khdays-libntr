@@ -21,13 +21,15 @@ typedef struct Ov009SaveContext {
     u8 slotPhase;
 } Ov009SaveContext;
 
-extern void MI_CpuFill8(void *dst, int value, unsigned int size);
 extern void Ov009_StartCardTransfer(Ov009SaveContext *ctx, int slot);
 extern int Ov009_PollSaveTransfer(Ov009SaveContext *ctx, int slot, int arg2,
                               int arg3);
 extern void Ov009_FillSaveSlotInfo(Ov009SaveContext *ctx, int slot, int result);
 
 /* Advance one save-slot preparation pass and return its local phase. */
+
+#include "nitro/mi/memory.h"
+
 int Ov009_TickSaveSlotPrep(Ov009SaveContext *ctx, int slot, int unused, int arg3)
 {
     int result;

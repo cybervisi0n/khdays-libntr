@@ -4,6 +4,11 @@
  * 020b7b08, the frame counter is sampled into +0x8e3c/+0x8e28, the 2.0 x 2.0 view rectangles are set,
  * the view is built (020b77b4), both selections clear to -1 and the shared 0x44-byte state is reset.
  * Returns the next state (020b75c0). */
+
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/printf.h"
+#include "nnsys/gfd/VramManager/gfd_FrameTexVramMan.h"
+
 typedef struct { int v[10]; } ViewRects;
 
 extern char *data_ov106_020b8b60;
@@ -11,7 +16,6 @@ extern char data_ov106_020b8af0[];
 extern char gOv106Dual3DUpdateName[];
 extern char data_0204c41c[];
 extern void *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *dst, int val, int size);
 extern void StoreGlobalArrayEntry(int nId, void *nFlags);
 
 extern void Gfx_ResetDisplayAndVram(void *p, int a);
@@ -50,7 +54,7 @@ void *Ov106_StartScene(char *record)
     rects.v[7] = 0x20000;
     rects.v[8] = 0;
     rects.v[9] = 0x20000;
-    NNS_GfdSetFrmTexVramState(&rects);
+    NNS_GfdSetFrmTexVramState((const NNSGfdFrmTexVramState *)&rects);
     Ov106_SetupView();
     *(int *)(data_ov106_020b8b60 + 0x8eac) = -1;
     *(int *)(data_ov106_020b8b60 + 0x8eb0) = -1;

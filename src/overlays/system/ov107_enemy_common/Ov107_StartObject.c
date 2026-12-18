@@ -1,8 +1,10 @@
 /* Resets the spawner's eight slots and its slot count. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
-extern void MI_CpuFill8(void *dst, u32 data, u32 size);
 
 typedef struct {
     unsigned char state;      /* +0x00 */

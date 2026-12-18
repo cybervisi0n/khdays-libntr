@@ -8,6 +8,9 @@
  * velocities at +0x498 and +0x698 are cleared and the enemy hands over to state 2, or, when
  * grounded, tells the slot callback 0 and hands over to state 0. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -44,7 +47,7 @@ void *Ov065_LandingStep(char *self)
     }
     step = sample;
     step.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
     limit = *(int *)rig != 0 ? 0x18000 : 0xc000;
     if (*(int *)(self + 0x7b0) >= limit && *(int *)(rig + 0x118) == 0) {
         Ov065_FireGroundShot(self);

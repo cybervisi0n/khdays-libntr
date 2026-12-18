@@ -1,3 +1,7 @@
+#define NITRO_WM_H_
+#define NITRO_MB_H_
+#define WM_NUM_MAX_CHILD 15
+#define WM_SIZE_CHILD_SSID 24
 
 #include "nitro/types.h"
 #include "nitro/os.h"
@@ -7,6 +11,13 @@ typedef void *OSMessage;
 typedef void (*WMCallbackFunc)(void *arg);
 
 /* NitroSDK WM (wireless manager) library, ARM9 side, as linked into ov105. */
+
+#include "nitro/gx/gx.h"
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/message.h"
+#include "nitro/os/common/ownerInfo.h"
+#include "nitro/pxi/common/fifo.h"
+
 #define WM_FIFO_BUF_SIZE        256
 #define WM_ARM9WM_BUF_SIZE      512
 #define WM_ARM7WM_BUF_SIZE      (256 + 512)
@@ -256,6 +267,8 @@ typedef struct WMMpRecvHeader {
     WMMpRecvData data[1];
 } WMMpRecvHeader;
 
+#include "simulator/sim_net.h"
+
 /* wm_system.c file statics, one .bss block: wmInitialized (u16) then wm9buf. */
 extern u16 data_ov105_020bfa20;
 #define wmInitialized data_ov105_020bfa20
@@ -502,14 +515,8 @@ extern BOOL Ov105_EnterMode3Step(void);            /* WH_StateInEndParentMP */
 extern BOOL Ov105_EnterMode3Step_b(void);            /* WH_StateInEndChildMP */
 
 
-extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
-extern void MI_CpuFill8(void *dst, u8 data, u32 size);
 #define MI_CpuClear8(dst, size) MI_CpuFill8((dst), 0, (size))
 
-static inline u32 OS_GetVBlankCount(void)
-{
-    return *(volatile u32 *)0x027ffc3c;
-}
 extern void *gMainHeap;                                      /* the heap the helper allocates from */
 #define WH_RAND_INIT(x) (sWh.nRand = (u32)(x))
 #define WH_RAND()       (sWh.nRand = sWh.nRand * 69069UL + 12345)

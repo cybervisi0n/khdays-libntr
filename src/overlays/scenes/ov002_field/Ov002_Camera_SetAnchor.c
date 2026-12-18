@@ -1,6 +1,8 @@
 /* Anchors the orbit camera at the origin, recomputes its position from angle and radius and
  * re-aims. */
 
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct {
@@ -35,7 +37,7 @@ extern Ov002MotionPreset data_ov002_0207e768[];
 extern void Ov002_TickCameraTransition(Ov002Actor *actor);
 extern void Ov002_ReaimActor(Ov002Actor *actor, int reaim);
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -57,9 +59,9 @@ void Ov002_Camera_SetAnchor(Ov002Actor *actor, const VecFx32 *origin)
 
     angleIndex = motion->angle >> 4;
     computedZ = motion->base.z +
-                FX_Mul(data_0203d210[angleIndex * 2 + 1], motion->radius);
+                Local_FX_Mul(data_0203d210[angleIndex * 2 + 1], motion->radius);
     computedX = motion->base.x +
-                FX_Mul(data_0203d210[angleIndex * 2], motion->radius);
+                Local_FX_Mul(data_0203d210[angleIndex * 2], motion->radius);
     computedY = motion->base.y +
                 data_ov002_0207e768[motion->presetIndex].yOffset;
     motion->computed.x = computedX;

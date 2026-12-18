@@ -2,9 +2,12 @@
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
+#include "nitro/os/common/printf.h"
 typedef struct Ov002DayEntry {
     char pad000[1];
     u8 bDay;                /* replaces the name's day when bit 15 is raised */
+
+
     char pad002[2];
     u16 hFlags;
 } Ov002DayEntry;

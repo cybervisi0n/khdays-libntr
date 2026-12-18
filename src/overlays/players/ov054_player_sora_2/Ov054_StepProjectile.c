@@ -17,6 +17,9 @@
  * the source.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 struct Bit0 { unsigned char b : 1; };

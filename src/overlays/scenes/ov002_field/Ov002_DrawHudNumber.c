@@ -9,6 +9,9 @@
  * ARM.
  */
 
+#include "nnsys/g3d/model.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct {
@@ -37,8 +40,8 @@ void Ov002_DrawHudNumber(int nX, int nY, int nValue)
     Ov002HudScene *s;
 
     s = *(Ov002HudScene **)&data_ov002_0207f628;
-    NNS_G3dMdlSetMdlPolygonIDAll(s->hudWidget.nList, 0x36);
-    NNS_G3dMdlSetMdlAlphaAll(s->hudWidget.nList, 0x1f);
+    NNS_G3dMdlSetMdlPolygonIDAll((NNSG3dResMdl *)s->hudWidget.nList, 0x36);
+    NNS_G3dMdlSetMdlAlphaAll((NNSG3dResMdl *)s->hudWidget.nList, 0x1f);
 
     if (nValue <= 10) {
         if (nValue <= 3) {

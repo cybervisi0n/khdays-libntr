@@ -3,12 +3,14 @@
  * to 0x50a -- scaled by 1.5 at 20 fps -- and its +0x128 duration to 0x1e6 (0x144
  * otherwise), then runs the shared state entry. */
 
+
+
 #include "game/engine.h"
 
 extern int Ov022_ActorSetState(int *self, int state);
 extern int data_ov043_020b58e0;
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -23,7 +25,7 @@ int Ov043_EnterState21(int *self) {
     }
     blk[3] = 0x50a;
     if (GetFrameRateMode() == 1) {
-        blk[3] = FX_Mul(blk[3], 0x1800);
+        blk[3] = Local_FX_Mul(blk[3], 0x1800);
     }
     blk[0x4a] = (GetFrameRateMode() == 1) ? 0x1e6 : 0x144;
     return Ov022_ActorSetState(self, 0x21);

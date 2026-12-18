@@ -24,12 +24,9 @@
  * struct is what keeps `add r0,r0,r6,lsl #3 ; ldr r0,[r0,#0x28]` instead of a second walking
  * pointer. */
 
-typedef struct {
-    void *head;
-    void *tail;
-    unsigned short count;
-    unsigned short offset;
-} NNSFndList;
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
+
 
 typedef struct {
     int id;
@@ -45,10 +42,6 @@ typedef struct {
     int baseCost;
     Ingredient slots[5];
 } Recipe;
-
-extern void *MI_CpuFill8(void *dst, unsigned char v, unsigned int n);
-
-extern void *NNS_FndGetNextListObject(NNSFndList *list, void *obj);
 
 extern int Ov004_FindKeyedByte(int id, int *owner);
 extern void Ov004_RecipeVisitHookNoOp(int self, Recipe *entry, int units);
@@ -74,20 +67,20 @@ int Ov004_FindLastCraftableRecipe(int self, int *owner) {
     ret = -1;
     entry = 0;
     MI_CpuFill8(buf, 0, 0xa0);
-    NNS_FndInitList(&list, 4);
+    NNS_FndInitList((NNSFndList *)&list, 4);
 
     for (i = 0; i < 0x18; i++) {
         (*(void (**)(Recipe **, int, int, int))(self + 0xf8))(&entry, 0x14, i, 0xe);
 
         if (entry->group == owner[0]) {
-            NNS_FndInitList(&list, 4);
+            NNS_FndInitList((NNSFndList *)&list, 4);
             acc = 0;
             base = owner[2] * entry->baseCost;
 
-            node = NNS_FndGetNextListObject((NNSFndList *)((char *)owner + 0x10), 0);
+            node = NNS_FndGetNextListObject((NNSFndList *)((char *)owner + 0x10), (void *)0);
             *(unsigned short *)buf = *(unsigned short *)node;
             *(unsigned short *)(buf + 2) = *(unsigned short *)((char *)node + 2);
-            NNS_FndAppendListObject(&list, buf);
+            NNS_FndAppendListObject((NNSFndList *)&list, (void *)buf);
 
             ok = 1;
             for (j = 0, slot = (char *)owner; j < 5; j++, slot += 0xdc) {

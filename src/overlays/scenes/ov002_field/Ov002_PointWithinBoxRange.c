@@ -13,6 +13,9 @@
  * and the high side takes y, z, z. That is what the original does and it is
  * reproduced here rather than corrected.
  */
+
+#include "nitro/fx/fx_cp.h"
+
 int Ov002_PointWithinBoxRange(const VecFx32 *pCentre, const VecFx32 *pExtent,
                         const VecFx32 *pPoint, int nRange)
 {

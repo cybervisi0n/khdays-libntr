@@ -2,6 +2,9 @@
  * (FreeAllListNodeSubBuffers), and frees the resource4b00 allocation if present, clearing its slot.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -35,8 +38,6 @@ extern void *G2S_GetBG0CharPtr(void);
 extern void *G2S_GetBG1CharPtr(void);
 extern void *G2S_GetBG2CharPtr(void);
 extern void *G2S_GetBG3CharPtr(void);
-extern void MIi_CpuClearFast(int value, void *destination, u32 size);
-
 void Ov000_TeardownSubScene(void) {
     Ov000SubSceneContext *context = data_ov000_0205ac28;
     u8 i;

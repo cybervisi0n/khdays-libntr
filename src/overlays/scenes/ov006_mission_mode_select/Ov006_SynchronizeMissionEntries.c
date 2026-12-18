@@ -6,9 +6,11 @@
 /* Builds the mission member entries from the session's connected players (or the forced default)
  * and exchanges them with the peers before the entry sync. */
 
+#include "nitro/mi/memory.h"
+
+
 typedef void (*MissionCallback)(void);
 
-extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern int Ov006_CharacterToSelectPlace(int entry);
 extern int Ov006_CanAdvancePastIntro(void);
 extern void Ov006_UpdateAndGetIdleHandler(void);

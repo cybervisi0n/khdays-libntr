@@ -310,7 +310,8 @@ void Ov022_InitActor(struct Actor *pActor)
     pActor->pSlots = NNSi_FndAllocFromDefaultExpHeap(pActor->pNode->pDesc[SLOT_COUNT_BYTE] * SLOT_SIZE);
     pActor->pNode->pSlots = pActor->pSlots;
     pActor->pNode->pActor = pActor;
-    NNS_G3dRenderObjSetInitFunc(&pActor->pNode->nRenderFlags, func_ov022_0209a4e0);
+    NNS_G3dRenderObjSetInitFunc((NNSG3dRenderObj *)&pActor->pNode->nRenderFlags,
+                                (NNSG3dSbcCallBackFunc)func_ov022_0209a4e0);
     Ov022_ResetActionBlockFromTable(pActor);
     Ov022_ResetByte8AndSetField4(pActor->animReq, pActor);
     func_ov022_020b1be8(pActor->trackHdr, pActor->nId);

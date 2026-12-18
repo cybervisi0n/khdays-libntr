@@ -1,5 +1,5 @@
 /* Sweep ctx->items[] (stride 0x30, count at +0x34); for each element whose
- * +0x24 bit 1 is set, notify Ov000_ReleaseElement(ctx, element). base/count are
+ * +0x24 bit 1 is set, notify Ov000_ReleaseElement((int)ctx, element). base/count are
  * reloaded each iteration because the callee may mutate *ctx. */
 extern void Ov000_ReleaseElement(int ctx, int element);
 struct Elem { unsigned char _pad[0x24]; unsigned char b0:1, b1:1; unsigned char _pad2[0xb]; };

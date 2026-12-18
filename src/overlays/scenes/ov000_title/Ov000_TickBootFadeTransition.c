@@ -5,6 +5,7 @@
 
 #include "nitro/types.h"
 #include "game/engine.h"
+#include "nitro/gx/g2.h"
 
 typedef void (*Ov000StateFn)(void);
 
@@ -24,8 +25,6 @@ extern void Ov000_FadeStateHookNoOp(void);
 extern void Camera_CommitMatricesEx(void *bounds, int right, int left, int top,
                           int bottom);
 extern void Scene_DrawNode(void *renderNode);
-extern void G2x_SetBlendBrightness_(u32 registerAddress, int planeMask,
-                                    int brightness);
 extern void Table_TailCallWithEntry(int first, int second);
 extern void VeneerTo_Obj_Destroy(void *handle);
 extern void Ov000_BootDispatch(void);

@@ -16,6 +16,9 @@
  * ARM.
  */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {

@@ -12,7 +12,6 @@
  */
 
 #include "nitro/fx/fx_vec.h"
-#include "twl/code32.h"
 
 
 /* Ov022ActorNode */
@@ -90,11 +89,6 @@ extern int Ov022_ClampAngleTowardTarget(struct Actor *pActor, u32 nAngle);      
 extern void ScaleVec3Fx12(int nFactor, VecFx32 *pSrc, VecFx32 *pDst);         /* ScaleVec3Fx12 */
 
 extern void func_ov022_02097038(struct Actor *pActor, int nFrame);
-
-static inline int FX_MulInline(int nA, int nB)
-{
-    return (int)(((long long)nA * nB + 0x800LL) >> 12);
-}
 
 int Ov022_StepWalkState(struct Actor *pActor)
 {

@@ -3,18 +3,19 @@
  * a third; 3/5: four at a quarter; 4: four at a quarter starting an eighth turn off). Each shot is
  * a record 1 request (kind 7, speed 0xe00) two units from the origin along its own heading. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-typedef struct { int m[9]; } Mtx33;
 typedef struct {
     VecFx32 pos;
     short f0c, f0e, f10, f12;
     int f14, f18, f1c, f20, f24, f28;
 } Params;
 
-extern void MTX_RotY33_(Mtx33 *m, int s, int c);
-extern void MTX_MultVec33(const VecFx32 *v, const Mtx33 *m, VecFx32 *out);
 
 extern void Ov022_SendPlacementMessage(char *self, Params *p);
 extern short data_0203d210[];
@@ -25,7 +26,7 @@ void Ov075_FireSpread(char *self)
     Params p;
     VecFx32 v;
     VecFx32 origin;
-    Mtx33 m;
+    MtxFx33 m;
     int angle = (u16)(*(u16 *)(*(char **)(self + 0x20) + 0x80) - 0x8000);
     int count;
     int i;
@@ -73,8 +74,8 @@ void Ov075_FireSpread(char *self)
         v.z = 0x2000;
         idx = a >> 4;
         MTX_RotY33_(&m, -data_0203d210[idx * 2], -data_0203d210[idx * 2 + 1]);
-        MTX_MultVec33(&v, &m, &v);
-        VEC_Add(&origin, &v, &p.pos);
+        MTX_MultVec33((const VecFx32 *)&v, &m, (VecFx32 *)&v);
+        VEC_Add(&origin, &v, (VecFx32 *)&p.pos);
         p.f14 = 1;
         p.f1c = 0;
         p.f20 = 0;

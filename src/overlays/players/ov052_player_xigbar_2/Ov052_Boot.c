@@ -6,6 +6,9 @@
  * by name, folds the three optional capability bits into the 64-bit flag word and hands the
  * object over. */
 
+#include "nnsys/g3d/binres/res_struct_accessor.h"
+
+
 #include "game/engine.h"
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
@@ -79,15 +82,15 @@ void Ov052_Boot(int *cfg) {
     Actor_InitEntityLink(obj + 0x20, ArrayEntryPtrD0(*(signed char *)(obj + 0x4bc)));
 
     b = bone(obj);
-    *(int *)(obj + 0x520) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, &gOv052XigbarTgName) : -1;
+    *(int *)(obj + 0x520) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, (const NNSG3dResName *)(&gOv052XigbarTgName)) : -1;
     b = bone(obj);
-    *(int *)(obj + 0x518) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, &gOv052XigHRName) : -1;
+    *(int *)(obj + 0x518) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, (const NNSG3dResName *)(&gOv052XigHRName)) : -1;
     b = bone(obj);
-    *(int *)(obj + 0x514) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, &gOv052XigHLName) : -1;
+    *(int *)(obj + 0x514) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, (const NNSG3dResName *)(&gOv052XigHLName)) : -1;
     b = bone(obj);
-    *(int *)(obj + 0x51c) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, &gOv052XigbarRName) : -1;
+    *(int *)(obj + 0x51c) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, (const NNSG3dResName *)(&gOv052XigbarRName)) : -1;
     b = bone(obj);
-    *(int *)(obj + 0x524) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, &gOv052Bip01Name) : -1;
+    *(int *)(obj + 0x524) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, (const NNSG3dResName *)(&gOv052Bip01Name)) : -1;
     if (cfg[3] != 0) {
         *(long long *)obj |= 0x20;
     }

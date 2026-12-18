@@ -1,6 +1,10 @@
 /* Fills a save slot's summary from its load result: the status, and for a valid slot its progress,
  * play time and party. */
 
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -33,7 +37,6 @@ typedef struct Ov009GameState {
 } Ov009GameState;
 
 extern Ov009GameState *volatile gGameState;
-extern void MI_CpuFill8(void *dst, unsigned char value, unsigned int size);
 
 extern void Ov009_InitRecordContext(void *state, void **callbacks);
 extern void Ov009_BuildMenuGrid(
@@ -74,7 +77,7 @@ void Ov009_FillSaveSlotInfo(Ov009SaveContext *ctx, int index, int result)
         return;
     }
 
-    NNS_FndInitList(list, 0x28);
+    NNS_FndInitList((NNSFndList *)list, 0x28);
     Ov009_InitRecordContext(state, 0);
     Ov009_BuildMenuGrid(state, work, list, gGameState->menuIds);
     Ov009_RebuildViewAndCountCells(state, work, list);

@@ -7,6 +7,11 @@
  * file closed and the slot itself released.
  */
 
+#include "nitro/fs/file.h"
+#include "nitro/os/common/tick.h"
+#include "nitro/os/common/alarm.h"
+
+
 #include "nitro/types.h"
 
 struct MobiClipAudioStream {
@@ -91,7 +96,7 @@ void Ov024_MobiClip_StopPlayback(void)
 
     for (i = 0; i < 3; i++) {
         if (apSlots[i] != 0) {
-            OS_CancelAlarm(apSlots[i]->alarm);
+            OS_CancelAlarm((OSAlarm *)apSlots[i]->alarm);
         }
     }
     OS_EndAlarm();
@@ -108,7 +113,7 @@ void Ov024_MobiClip_StopPlayback(void)
     for (i = 0; i < 3; i++) {
         if (apSlots[i] != 0) {
             Ov024_MobiClip_DecoderDestroy(apSlots[i]->pStream);
-            FS_CloseFile(pBank->aFiles[i]);
+            FS_CloseFile((FSFile *)pBank->aFiles[i]);
             NNSi_FndFreeFromDefaultHeap(data_ov024_02093a3c[i]);
             data_ov024_02093a3c[i] = 0;
         }

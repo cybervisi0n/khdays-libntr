@@ -5,6 +5,12 @@
  * slot has nothing left to do, which is what the teardown polls for.
  */
 
+#include "nitro/os/common/tick.h"
+#include "nitro/os/common/alarm.h"
+#include "nitro/snd/ARM9/interface.h"
+#include "nitro/snd/common/command.h"
+
+
 #include "nitro/types.h"
 
 #define QUEUE_DEPTH 10
@@ -88,7 +94,7 @@ int Ov024_MobiClip_TickSlot(struct MobiClipFrameTimer *pTimer)
             Ov024_MobiClip_StartAudio(pAudio);
         }
         pTimer->nState = 2;
-        OS_SetAlarm(pTimer->alarm, 0, (void *)&Ov024_MobiClip_FrameAlarm, pTimer);
+        OS_SetAlarm((OSAlarm *)pTimer->alarm, 0, (void *)&Ov024_MobiClip_FrameAlarm, pTimer);
         /* fall through */
 
     case 2:
@@ -125,7 +131,7 @@ int Ov024_MobiClip_TickSlot(struct MobiClipFrameTimer *pTimer)
             return 0;
         }
         pTimer->nState = 6;
-        OS_CancelAlarm(pTimer->alarm);
+        OS_CancelAlarm((OSAlarm *)pTimer->alarm);
         return 1;
     }
     return 1;

@@ -5,18 +5,20 @@
  * priorities, runs the object/text init (Ov000_RefreshMenuLayout / Ov000_RegisterLogoObjects)
  * and the scroll-bounds setup (Camera_CommitMatricesEx), then hands off to Ov000_TickBootFadeIn. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
+#include "nitro/gx/gx.h"
+#include "nitro/gx/g2.h"
 
 typedef void          *StateFn;
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
 extern void *G2S_GetBG1CharPtr(void);
 extern void *G2S_GetBG2CharPtr(void);
-extern void  MIi_CpuClearFast(int val, void *dst, int size);
-extern void  GXS_SetGraphicsMode(int);
 extern void  Bg_LoadPaletteForScreen(int, void *, void *, int, int);
-extern void  G2x_SetBlendAlpha_(int reg, int a, int b, int c, int d);
 extern void  Ov000_RefreshMenuLayout(void);
 extern void  Ov000_RegisterLogoObjects(void);
 extern void  Camera_CommitMatricesEx(void *, int, int, int, int);

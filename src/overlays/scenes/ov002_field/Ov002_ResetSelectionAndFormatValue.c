@@ -1,6 +1,9 @@
 /* Reset the two-word selection state to {0, 1}, then format setting 0x2080's
  * value (query kind 5) into the shared text buffer and close the dialog. */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "game/engine.h"
 
 

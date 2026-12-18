@@ -17,6 +17,10 @@
  * bit 2 or into state 2 without it; any other mode ends into state 0x22.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 /* Ov022ActorNode */
 
 #include "nitro/types.h"
@@ -111,7 +115,6 @@ extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);                      
 
 
                         /* VEC_Normalize */
-extern int FX_Atan2Idx(int y, int x);
 extern void Ov022_StepAnchorDelta(struct Actor *pActor, VecFx32 *pOut);           /* Ov022_StepAnchorDelta */
 
 extern VecFx32 Ov035_GetMarkPoint(struct Actor *pActor);                       /* Ov035_GetMarkPoint */
@@ -142,7 +145,7 @@ int Ov035_StepRiseState(struct Actor *pActor)
     }
     if (Ov022_ValidateTargetRef(pActor) != 0) {
         pTarget = func_ov022_020ad0c0(pActor);
-        VEC_Subtract(pTarget, &pActor->vecAim, &vecDelta);
+        VEC_Subtract(pTarget, (const VecFx32 *)&pActor->vecAim, &vecDelta);
         vecDelta.y = 0;
         if (VEC_Mag(&vecDelta) != 0) {
             VEC_Normalize(&vecDelta, &vecDelta);
@@ -166,7 +169,7 @@ int Ov035_StepRiseState(struct Actor *pActor)
     }
     vecFlat = vecStep;
     vecFlat.y = 0;
-    VEC_Add(&pActor->vecStep, &vecFlat, &pActor->vecStep);
+    VEC_Add((const VecFx32 *)&pActor->vecStep, &vecFlat, (VecFx32 *)&pActor->vecStep);
     pActor->bStateOver = pActor->pfnPostDraw(pActor);
     if (pPhase->nMode == MODE_NONE) {
         nKind = pActor->nKind;

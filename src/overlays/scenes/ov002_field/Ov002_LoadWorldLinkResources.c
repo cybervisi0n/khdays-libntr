@@ -4,6 +4,10 @@
  * the original THUMB register lifetimes without a spilled context pointer.
  */
 
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/printf.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 #include "game/archive.h"
@@ -31,7 +35,6 @@ extern void *Msg_OpenContainerAndReadHeader(const char *,int);
 extern void Ov002_SetRootWord8a28(int,void *);
 extern void NNSi_FndFreeFromDefaultHeap(void *);
 extern Ov002RosterTable *Archive_LoadFile(u32,int);
-extern void MI_CpuFill8(void *,int,u32);
 extern void Ov002_LoadGateModelTable(u32);
 extern void INITi_CpuClear32_0x01ff86fc(int,void *,u32);
 

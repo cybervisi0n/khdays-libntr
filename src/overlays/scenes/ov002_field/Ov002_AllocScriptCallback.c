@@ -28,7 +28,7 @@ char *Ov002_AllocScriptCallback(int kind, int tag, int slot, void *ctx) {
     int id;
     rec[0x14] = (char)kind;
     if (slot >= 0) {
-        id = Ov002_GetCtxTableByte(slot);
+        id = Ov002_GetCtxTableByte((int)slot);
         if (id < 0) {
             rec[0x15] = (char)~1;
         } else {

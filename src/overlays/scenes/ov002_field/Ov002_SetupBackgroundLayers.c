@@ -7,6 +7,10 @@
 
 /* Bring up the background layers for this scene: claim the VRAM banks and give
  * BG0 the lowest priority with BG1..3 in front of it. */
+
+#include "nitro/gx/gx.h"
+#include "nitro/gx/gx_vramcnt.h"
+
 void Ov002_SetupBackgroundLayers(void)
 {
     volatile unsigned short *reg_bg0cnt = (volatile unsigned short *)0x04000008;

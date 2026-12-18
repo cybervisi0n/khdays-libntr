@@ -15,6 +15,9 @@
  * `self + 9` out of the loop into a spill slot.
  */
 
+#include "nnsys/g3d/model.h"
+
+
 #include "game/archive.h"
 extern void func_ov022_0209fb60(int a, int b, int c);
 extern void Ov022_SetSlotClaim(int a, int b, int c);
@@ -67,7 +70,7 @@ void Ov083_BindChannelsAndSlotMap(int self) {
                 RegisterSeqAndInit((void *)(base + 0x2c30),
                               ARCHIVE_HANDLE(*(int *)(self + 0x2bd0), (*(unsigned char *)(self + 0x918) + 0xbe) & 0x1ff),
                               1, ((unsigned char *)self)[9] + 7);
-                NNS_G3dMdlSetMdlPolygonIDAll(*(void **)(base + 0x2ca8), 0x3f);
+                NNS_G3dMdlSetMdlPolygonIDAll((NNSG3dResMdl *)(*(void **)(base + 0x2ca8)), 0x3f);
                 SceneNode_SetFlag40((void *)(base + 0x2c30), 1);
                 *(int *)(base + 0x2c2c) = 1;
             }

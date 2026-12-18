@@ -30,6 +30,9 @@ extern int data_ov007_0204d3ac;
  * objects, pick the sub-display layout from the handler code (7..13 -> 1..7), build the
  * OAM/BG resources, configure the scroll box + palette, and return the per-frame update
  * handler (0204cf18). */
+
+#include "nitro/gx/gx_load.h"
+
 void *Ov007_SceneInit(int param_1, int param_2, int param_3, int param_4) {
     int *heap = NNSi_FndGetCurrentRootHeap();
     int idx;

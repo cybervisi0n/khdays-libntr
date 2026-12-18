@@ -1,5 +1,9 @@
 /* Overlap test of a hit shape against a sphere; contact point optionally written out. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -47,12 +51,13 @@ int Ov107_HitShape_TestSphere(HitShape *self, Sphere *sphere, VecFx32 *out)
         VecFx32 delta;
         fx32 dist;
 
-        VEC_Subtract(&sphere->center, &self->sphereCenter, &delta);
-        dist = VEC_Normalize(&delta, &delta);
+        VEC_Subtract((const VecFx32 *)&sphere->center, (const VecFx32 *)&self->sphereCenter, &delta);
+        dist = VEC_Mag(&delta);
+        VEC_Normalize(&delta,&delta);
         if (dist <= self->sphereRadius + sphere->radius) {
             if (out != 0) {
                 ScaleVec3Fx12(self->sphereRadius + dist / 2, &delta, &delta);
-                VEC_Add(&self->sphereCenter, &delta, out);
+                VEC_Add((const VecFx32 *)&self->sphereCenter, &delta, out);
             }
             return 1;
         }
@@ -66,7 +71,7 @@ int Ov107_HitShape_TestSphere(HitShape *self, Sphere *sphere, VecFx32 *out)
                 out->x = (fx32)((along * self->capsuleAxis.dir.x + 0x80000000LL) >> 32);
                 out->y = (fx32)((along * self->capsuleAxis.dir.y + 0x80000000LL) >> 32);
                 out->z = (fx32)((along * self->capsuleAxis.dir.z + 0x80000000LL) >> 32);
-                VEC_Add(&self->capsuleAxis.p0, out, out);
+                VEC_Add((const VecFx32 *)&self->capsuleAxis.p0, out, out);
             }
             return 1;
         }

@@ -8,7 +8,9 @@
  * (not int) is what lands ctx in r4 and the record base in r5, matching the original.
  */
 
-extern void MI_CpuFill8(void *dst, int val, int size);
+#include "nitro/mi/memory.h"
+
+
 extern void MIi_CpuClear16(int val, void *dst, int size);
 extern void INITi_CpuClear32_0x01ff86fc(int val, void *dst, int count);
 extern int  data_ov002_0207fa00;

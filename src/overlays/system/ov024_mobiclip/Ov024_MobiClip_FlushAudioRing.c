@@ -1,3 +1,4 @@
+#include "nitro/os/ARM9/cache.h"
 /* Ov024_MobiClip_FlushAudioRing -- MobiClip: flush one ring's worth of decoded audio to both channels.
  * Walks as many blocks as Ov024_GetIndexedWordIfSet reports are pending, handing each to
  * Ov024_MobiClip_DecodeAudioEntryChecked_5 for the left (+4) and right (+8) buffers and then flushing the same two

@@ -7,8 +7,10 @@
  * context's own slot (+0x2cc); a clean run leaves that slot 0. THUMB -- the mov/lsl pairs building
  * 0x2c0 and 0x2cc are forced by the ISA, whose load offsets do not reach that far. */
 
-extern int CARDi_RequestStreamCommand(int src, int dst, int len, int a, int b, int c, int d, int e, int f);
-
+#include "nitro/card/common.h"
+#include "nitro/card/backup.h"
+#include "nitro/card/fram.h"
+#include "nitro/os/common/thread.h"
 
 
 extern unsigned short data_0204be10;

@@ -13,6 +13,9 @@
  * ARM.
  */
 
+#include "nnsys/g3d/model.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct {
@@ -81,7 +84,7 @@ void Ov002_SceneDrawPanelWidgets(void)
         *(int *)((char *)pBase + 0x4b8) = nSlot;
         *(int *)((char *)pBase + 0x4b4) = nSlot;
         *(int *)((char *)pBase + 0x4b0) = nSlot;
-        NNS_G3dMdlSetMdlAlphaAll(*(int *)((char *)pBase + 0x478),
+        NNS_G3dMdlSetMdlAlphaAll((NNSG3dResMdl *)(*(int *)((char *)pBase + 0x478)),
                       *(int *)((char *)pBase + i * 4 + 0x748));
         Ov002_DrawAndStepNode((char *)pBase + 0x400);
         i++;

@@ -11,6 +11,9 @@
  *
  * data_ov024_0208a7c4 is 8448 bytes of u16 entries consumed by the video decoder.
  * Its payload is contiguous with the code blob: 0x0208a7c4 + 0x2100 == 0x0208c8c4. */
+
+#include "nitro/mi/memory.h"
+
 extern void MIi_CpuCopyFast(const void *src, void *dest, unsigned int size);
 extern int data_ov024_0209bb30[];
 extern unsigned char data_ov024_0208a7c4[];

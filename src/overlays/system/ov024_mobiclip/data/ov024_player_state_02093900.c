@@ -22,6 +22,9 @@
  * of the block is zero.
  */
 
+#include "nitro/gx/gx_load.h"
+
+
 #define BGR555(r, g, b) ((u16)(((b) << 10) | ((g) << 5) | (r)))
 
 extern void Ov024_MobiClip_OpenPlayer(void);

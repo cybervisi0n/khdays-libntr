@@ -13,8 +13,6 @@
  * and no statement or declaration order recovers it.
  */
 
-extern void GX_SendFifoWords(unsigned int nCmd, const void *pSrc,
-                          unsigned int nWords);   /* GX_SendFifoWords */
 
 #define PACK(v) ((unsigned int)(unsigned short)((v) << 22 >> 16))
 

@@ -6,6 +6,9 @@
  * 0xa00/0x66/0xa00 extent, and submits them; if the submit takes and neither busy bit of
  * +0x26bc is set, it plays 0xca at +0x26c8. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -70,7 +73,7 @@ void Ov071_FireForwardBurst(char *self)
     emit.vDir.x = -data_0203d210[idx * 2];
     emit.vDir.z = -data_0203d210[idx * 2 + 1];
     emit.vDir.y = 0;
-    VEC_Add(&emit.vPos, &emit.vDir, &emit.vPos);
+    VEC_Add((const VecFx32 *)&emit.vPos, (const VecFx32 *)&emit.vDir, (VecFx32 *)&emit.vPos);
     emit.nKind = 0x2000;
     emit.nOwner = *(short *)(self + 0x66);
     emit.nRange = 0x1000;

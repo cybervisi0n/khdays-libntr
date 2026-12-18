@@ -5,15 +5,18 @@
  * and either way the caller is handed whatever ended up in the slot.
  * Note this pins the head of the work block: three slots at 0x48 each = 0xd8, which is exactly
  * where the ITCM save area starts (see Ov024_MobiClip_ReserveTcmArenas). */
-extern int Msg_BuildLangPath(int path);
+
+#include "nitro/fs/file.h"
+#include "nitro/mi/memory.h"
+
+extern char *Msg_BuildLangPath(int path);
 
 extern void *NNS_FndAllocFromDefaultExpHeapEx(unsigned int size, int align);
-extern void MI_CpuFill8(void *dst, unsigned char val, unsigned int size);
 extern char data_ov024_02093a48[];
 extern int data_ov024_02093a3c[];
 
 int Ov024_MobiClip_OpenStreamSlot(int idx, int path) {
-    if (FS_OpenFile(data_ov024_02093a48 + idx * 0x48, Msg_BuildLangPath(path)) == 0) {
+    if (FS_OpenFile((FSFile *)(data_ov024_02093a48 + idx * 0x48), Msg_BuildLangPath(path)) == 0) {
         data_ov024_02093a3c[idx] = 0;
     } else {
         data_ov024_02093a3c[idx] = (int)NNS_FndAllocFromDefaultExpHeapEx(0x58, 0x20);

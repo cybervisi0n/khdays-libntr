@@ -15,6 +15,9 @@
  * ARM.
  */
 
+#include "nnsys/g3d/model.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct {
@@ -107,7 +110,7 @@ void Ov002_SceneStepPanelFlash(void)
     s->aRowTint[0] = 0xe66;
     s->aRowTint[1] = nValue;
     s->aRowTint[2] = 0xe66;
-    NNS_G3dMdlSetMdlAlphaAll(s->nRowList, nLevel >> 12);
+    NNS_G3dMdlSetMdlAlphaAll((NNSG3dResMdl *)s->nRowList, nLevel >> 12);
 
     v.x = nSlide >> 12;
     v.y = 0x3520;

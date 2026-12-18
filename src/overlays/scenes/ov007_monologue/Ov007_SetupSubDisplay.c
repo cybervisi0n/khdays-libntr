@@ -8,6 +8,10 @@
 /* Configure the sub-screen display for the ov007 text scene: reset brightness,
  * assign VRAM banks, then set DISPCNT (BG mode + ext-palette), BG1/BG2 control
  * (priority + char base) and enable POWCNT. */
+
+#include "nitro/gx/gx.h"
+#include "nitro/gx/gx_vramcnt.h"
+
 void Ov007_SetupSubDisplay(void) {
     SetMasterBrightnessMain(-0x10);
     SetMasterBrightnessSub(-0x10);

@@ -5,6 +5,10 @@
  * set to 0x1333 and the actor's hook runs; past 0x6000 on the +0x4cc counter it hands over to
  * state 0x24. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -13,7 +17,6 @@ extern int Ov022_ValidateTargetRef(char *self);
 extern VecFx32 *func_ov022_020ad0c0(char *self);
 
 
-extern int FX_Atan2Idx(int x, int z);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);         /* ScaleVec3Fx12 */
 
 extern void *Ov022_ActorSetState(char *self, int state);
@@ -43,7 +46,7 @@ void *Ov034_ApproachStep(char *self)
     if (Ov022_ValidateTargetRef(self) == 0) {
         angle = *(u16 *)(*(char **)(self + 0x20) + 0x80) - 0x8000;
     } else {
-        VEC_Subtract(func_ov022_020ad0c0(self), (VecFx32 *)(self + 0x8c + 0x400), &d);
+        VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(self)), (const VecFx32 *)(self + 0x8c + 0x400), &d);
         dist = VEC_Mag(&d);
         if (dist >= 0x333) {
             angle = (u16)FX_Atan2Idx(-d.x, -d.z);
@@ -69,7 +72,7 @@ void *Ov034_ApproachStep(char *self)
     *(int *)(self + 0x58) = 0x1333;
     flat = step;
     flat.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &flat, (VecFx32 *)(self + 0x98 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &flat, (VecFx32 *)(self + 0x98 + 0x400));
     (*(int (**)(char *))(self + 0x668))(self);
     if (*(int *)(self + 0x4cc) >= 0x6000) {
         next = Ov022_ActorSetState(self, 0x24);

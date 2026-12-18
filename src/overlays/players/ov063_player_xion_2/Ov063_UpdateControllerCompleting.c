@@ -1,6 +1,10 @@
 /* Special attack finishing step: turns the actor towards its target, emits the timeline effects and
  * ends the attack when its slot is ready. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #pragma opt_propagation off
 #pragma opt_common_subs off
 
@@ -67,14 +71,9 @@ struct Ov063Controller4c14 {
 
 extern int Ov022_ValidateTargetRef(struct Ov063Actor *actor);
 extern VecFx32 *func_ov022_020ad0c0(struct Ov063Actor *actor);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b,
-                         VecFx32 *out);
 
 
-extern int FX_Atan2Idx(int y, int x);
 extern void Ov022_StepAnchorDelta(struct Ov063Actor *actor, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b,
-                    VecFx32 *out);
 extern void Ov063_EmitTimelineEffect(struct Ov063Controller4c14 *self);
 extern int Ov022_IsSlotReady(void *context);
 extern int Ov022_IsState9Or6WithFlag200(void *context);
@@ -98,10 +97,10 @@ void *Ov063_UpdateControllerCompleting(struct Ov063Controller4c14 *self)
     }
 
     if (Ov022_ValidateTargetRef(actor) != 0) {
-        VEC_Subtract(func_ov022_020ad0c0(actor), &actor->anchor48c,
-                     &vectors.direction);
-        if (VEC_Mag(&vectors.direction) != 0) {
-            VEC_Normalize(&vectors.direction, &vectors.direction);
+        VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(actor)), (const VecFx32 *)&actor->anchor48c,
+                     (VecFx32 *)&vectors.direction);
+        if (VEC_Mag((const VecFx32 *)&vectors.direction) != 0) {
+            VEC_Normalize((const VecFx32 *)&vectors.direction, (VecFx32 *)&vectors.direction);
         }
         angle = (u16)FX_Atan2Idx(-vectors.direction.x, -vectors.direction.z);
     }
@@ -129,8 +128,8 @@ void *Ov063_UpdateControllerCompleting(struct Ov063Controller4c14 *self)
 
     vectors.horizontal = vectors.movement;
     vectors.horizontal.y = 0;
-    VEC_Add(&actor->accumulated498, &vectors.horizontal,
-            &actor->accumulated498);
+    VEC_Add((const VecFx32 *)&actor->accumulated498, (const VecFx32 *)&vectors.horizontal,
+            (VecFx32 *)&actor->accumulated498);
 
     if ((actor->flags18 & 1) != 0) {
         self->latched08 = 1;

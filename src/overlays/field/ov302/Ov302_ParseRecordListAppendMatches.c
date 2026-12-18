@@ -16,7 +16,7 @@ int Ov302_ParseRecordListAppendMatches(int this, unsigned short *p, int arg, voi
         do {
             if (((int (*)(unsigned short *, int))predicate)(p, arg) != 0) {
                 int *entry = Ov302_CreateEncounterRecord((int)p, (int)(p + 0x18));
-                NNS_FndAppendListObject(this + 0x18, (int)entry);
+                NNS_FndAppendListObject((NNSFndList *)(this + 0x18), (void *)entry);
                 if (entry[4] == 0) {
                     matched++;
                 }

@@ -5,6 +5,9 @@
  * local holding the allocation. Both compile to the same register, but the
  * write-then-read-back form puts the store before the argument setup, which is
  * the order the ROM has. */
+
+#include "nitro/mi/memory.h"
+
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
 extern void MIi_CpuCopyFast(const void *src, void *dest, unsigned int size);
 

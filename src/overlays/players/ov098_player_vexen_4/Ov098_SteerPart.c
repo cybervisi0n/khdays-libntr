@@ -7,6 +7,9 @@
  * set to 0x2080 and its eight +0x13c bone links cleared to -1, its +0x3c animation restarted,
  * and the local player queues reaction 3/1 on the owner. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -38,7 +41,7 @@ int Ov098_SteerPart(char *group, char *part, void *arg)
     *(VecFx32 *)(part + 0xcc) = vTo;
     Ov098_LayTrail(&vFrom, &vStep);
     if (*(signed char *)(part + 2) != 3) {
-        if (VEC_Distance((VecFx32 *)(part + 0x10), &vTo) > *(int *)(model + 0x14)) {
+        if (VEC_Distance((const VecFx32 *)(part + 0x10), &vTo) > *(int *)(model + 0x14)) {
             *(char *)(part + 2) = 4;
         }
     }

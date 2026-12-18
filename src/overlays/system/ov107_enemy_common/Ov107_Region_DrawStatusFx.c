@@ -1,6 +1,11 @@
 /* Draws the status-effect model on every visible member with the given status bit, facing the
  * camera. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+#include "nnsys/g3d/sbc.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/actor.h"
 
@@ -14,8 +19,6 @@ typedef struct {
 } Xform394;
 
 typedef struct { char pad[0x20]; int f20; } Ctx;
-typedef struct { int m[9]; } Mtx33;
-
 extern void *List_First(void *list);
 extern void *List_Next(void *list);
 extern void *Ov107_GetActorManager(void);
@@ -23,13 +26,13 @@ extern void *Ov107_GetActorManager(void);
 
 extern void ScaleVec3Fx12(int factor, VecFx32 *src, VecFx32 *dst);
 
-extern void MTX_Identity33_(Mtx33 *m);
 
 
 
 extern Xform394 NNS_G3dGlb;
+extern void NNS_G3dGlbFlush(void);
 extern VecFx32 data_0204744c;
-extern Mtx33 data_02047428;
+extern MtxFx33 data_02047428;
 
 void Ov107_Region_DrawStatusFx(char *self, int action) {
     VecFx32 *g = &data_0204744c;
@@ -59,10 +62,10 @@ void Ov107_Region_DrawStatusFx(char *self, int action) {
                     *g = *src;
 
                     thread = Ov107_GetActorManager();
-                    VEC_Subtract((VecFx32 *)((char *)*(void **)thread + 0x88), g, &result);
-                    VEC_Normalize(&result, &result);
+                    VEC_Subtract((const VecFx32 *)((char *)*(void **)thread + 0x88), g, &result);
+                    VEC_Normalize((const VecFx32 *)&result, (VecFx32 *)&result);
                     ScaleVec3Fx12(n->sphere.radius, &result, &result);
-                    VEC_Add(g, &result, g);
+                    VEC_Add((const VecFx32 *)g, (const VecFx32 *)&result, (VecFx32 *)g);
 
                     if (n->flags1c4 & 8) {
                         g->y += n->sphere.radius;
@@ -71,7 +74,7 @@ void Ov107_Region_DrawStatusFx(char *self, int action) {
                     MTX_Identity33_(&data_02047428);
                     NNS_G3dGlb.f_d4 &= ~0xa4;
                     NNS_G3dGlbFlush();
-                    NNS_G3dDraw((unsigned int *)&(*(Ctx **)(self + 0x88))->f20);
+                    NNS_G3dDraw((NNSG3dRenderObj *)&(*(Ctx **)(self + 0x88))->f20);
                 }
             }
         }

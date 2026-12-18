@@ -60,7 +60,7 @@ void *Ov002_SpawnSpot(int nIndex, int a1, int a2, int a3,
     rng.nSeed = bLevel << 14;
     rng.nMult = 0x5d588b65;
     rng.nInc = 0x269ec3;
-    pSpawned = Ov002_BuildSpawnRow(nIndex, a1, a2, a3, pPlace, a5, &rng);
+    pSpawned = Ov002_BuildSpawnRow((int)nIndex, a1, a2, a3, pPlace, a5, &rng);
     pSpawned->bFlags = (u8)(pSpawned->bFlags | 4);
     data_ov002_0207fa28.pStage->aSpots[nIndex] = *pPlace;
     return pSpawned;

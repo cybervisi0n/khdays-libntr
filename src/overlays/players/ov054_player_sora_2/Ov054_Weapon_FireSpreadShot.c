@@ -1,16 +1,15 @@
 /* Sends a placement for a shot from the muzzle with a random spread (wider when charged). */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 typedef struct { VecFx32 p; short a,b,c; short scale; int f14,f18,f1c,f20,f24,f28; } Placement;
-typedef struct { int m[9]; } MtxFx33;
-extern void MTX_RotY33_(MtxFx33 *, int, int);
-extern void MTX_MultVec33(VecFx32 *, MtxFx33 *, VecFx32 *);
-
-
-
 extern int Ov022_ValidateTargetRef(char *);
 extern void Ov022_SendPlacementMessage(char *, Placement *);
 extern short data_0203d210[];
@@ -29,8 +28,8 @@ void Ov054_Weapon_FireSpreadShot(char *self) {
     v1 = *(VecFx32 *)offset;
     idx = (u16)(*(u16 *)(*(char **)(self + 0x20) + 0x80) - 0x8000) >> 4;
     MTX_RotY33_(&m, -data_0203d210[idx * 2], -data_0203d210[idx * 2 + 1]);
-    MTX_MultVec33(&v1, &m, &req.p);
-    VEC_Add(&req.p, (VecFx32 *)(self + 0x8c + 0x400), &req.p);
+    MTX_MultVec33((const VecFx32 *)&v1, &m, (VecFx32 *)&req.p);
+    VEC_Add((const VecFx32 *)&req.p, (const VecFx32 *)(self + 0x8c + 0x400), (VecFx32 *)&req.p);
     scale = 0x266;
     if (Ov022_ValidateTargetRef(self)) scale = 0x1800;
     n = Session_RandNext() - 0x800;
@@ -39,8 +38,8 @@ void Ov054_Weapon_FireSpreadShot(char *self) {
     n = Session_RandNext() - 0x800;
     t = (int)(((s64)scale * n + 0x800) >> 12);
     v0.y += t;
-    if (VEC_Mag(&v0) != 0) VEC_Normalize(&v0, &v0);
-    MTX_MultVec33(&v0, &m, &v0);
+    if (VEC_Mag(&v0) != 0) VEC_NormalizeRet(&v0, &v0);
+    MTX_MultVec33((const VecFx32 *)&v0, &m, (VecFx32 *)&v0);
     req.a = (short)v0.x; req.b = (short)v0.y; req.c = (short)v0.z;
     req.f14 = 0; req.f1c = 0; req.f20 = 0;
     req.f18 = 7; req.f24 = 0; req.f28 = 0; req.scale = 0x1800;

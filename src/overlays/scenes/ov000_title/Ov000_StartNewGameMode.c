@@ -2,6 +2,9 @@
  * (Msg_OpenContainerAndReadHeader) and sets up the resource tracker/cell from the template at
  * data_ov000_0205a858. */
 
+#include "nitro/utest.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 #include "game/archive.h"

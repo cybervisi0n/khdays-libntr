@@ -2,6 +2,9 @@
  * aggregate copy is load-bearing: it produces the original THUMB ldm/stm copy
  * and preserves the relocation to data_ov002_0207ddd0. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov002GaugeSetup Ov002GaugeSetup;
@@ -37,7 +40,6 @@ extern Ov002SceneContext *data_ov002_0207f618;
 extern const Ov002RowIds data_ov002_0207ddd0;
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *pDest, int nValue, unsigned int nSize);
 extern void Ov002_InitGauges(Ov002GaugeSetup *pSetup);
 extern int Ov002_ForwardToSubDc(int nId);
 extern int Ov002_TickScene(void);

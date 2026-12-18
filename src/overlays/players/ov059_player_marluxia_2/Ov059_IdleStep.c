@@ -12,6 +12,9 @@
  * velocities are cleared, bit 2 set and state 0 (after the slot callback) or 2 follows.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -50,7 +53,7 @@ void *Ov059_IdleStep(char *self)
     }
     step = sample;
     step.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
     (*(int (**)(char *))(self + 0x668))(self);
     if (*(int *)(rig + 4) == 0
         && (*(u16 *)(self + 0x1c) == 5 || *(u16 *)(self + 0x1c) == 6 || *(u16 *)(self + 0x1c) == 1)) {

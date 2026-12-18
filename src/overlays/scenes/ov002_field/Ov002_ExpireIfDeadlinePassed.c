@@ -2,6 +2,9 @@
  * count at +0x24, compared against the current tick with the usual cmp/cmpeq
  * pair -- high words first, low words only if the high words agree. */
 
+#include "nitro/os/common/tick.h"
+
+
 extern void Ov002_ReleasePoolEntry(void *self, int reason);
 
 typedef struct {

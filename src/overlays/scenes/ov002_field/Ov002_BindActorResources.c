@@ -20,6 +20,9 @@
  * orientation and no spelling of the condition recovers it.
  */
 
+#include "nnsys/g3d/model.h"
+
+
 #include "game/archive.h"
 
 extern void RegisterSeqAndInit(unsigned short *pNode, unsigned int nKey, int nMode,
@@ -61,7 +64,7 @@ void Ov002_BindActorResources(unsigned char *pActor, int nBank, int nSlot,
     nBase = ARCHIVE_HANDLE(nBank, 0);
     RegisterSeqAndInit((unsigned short *)(pActor + 4), nBase | (nAnimId & 0x1ff), 1,
                   pActor[2] + 7);
-    NNS_G3dMdlSetMdlPolygonIDAll(*(int *)(pActor + 0x7c), 0x3f);
+    NNS_G3dMdlSetMdlPolygonIDAll((NNSG3dResMdl *)(*(int *)(pActor + 0x7c)), 0x3f);
     SceneNode_SetFlag40((unsigned short *)(pActor + 4), 1);
     Widget_SetTagWord((int)(pActor + 4), 0x7fff);
 

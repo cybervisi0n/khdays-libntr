@@ -1,5 +1,8 @@
+#include "nitro/os/common/tick.h"
 typedef struct {
     int nFlags;                         /* +0x00, bit 0 restart, bit 2 busy */
+
+
     int nRate;                          /* +0x04 */
     int nPending;                       /* +0x08 */
 } Ov002Session;

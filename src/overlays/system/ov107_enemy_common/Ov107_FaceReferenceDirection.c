@@ -3,6 +3,9 @@
  * second constant straight into self+0x88, then hand off to
  * Ov107_Region_SyncChildVisibility. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern VecFx32 data_020475c4;
@@ -14,7 +17,7 @@ extern void Ov107_Region_SyncChildVisibility(void *self, int arg);
 
 void Ov107_FaceReferenceDirection(char *self, int arg) {
     VEC_Subtract(&data_020475c4, &data_020475ac, (VecFx32 *)(self + 0x7c));
-    VEC_Normalize((VecFx32 *)(self + 0x7c), (VecFx32 *)(self + 0x7c));
+    VEC_Normalize((const VecFx32 *)(self + 0x7c), (VecFx32 *)(self + 0x7c));
     *(VecFx32 *)(self + 0x88) = data_020475ac;
     Ov107_Region_SyncChildVisibility(self, arg);
 }

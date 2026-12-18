@@ -14,6 +14,9 @@
  * vector goes through a named pointer, which keeps its address in a register
  * for the Y and Z stores as the ROM does. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* the 32-byte block Ov107_Mover_New copies into its new record */
 
 #include "nitro/types.h"
@@ -88,13 +91,6 @@ extern void Ov107_Pillar_LeaveRegion(void);
 extern void Ov107_Pillar_Tick(void);
 extern void Ov107_Pillar_UpdateHeight(void);
 extern const VecFx32 data_02042264;
-
-static inline void VEC_Set(VecFx32 *vec, int x, int y, int z)
-{
-    vec->x = x;
-    vec->y = y;
-    vec->z = z;
-}
 
 void Ov107_Pillar_Init(Node *node, int value)
 {

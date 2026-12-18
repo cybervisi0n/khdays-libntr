@@ -3,6 +3,9 @@
  * the flag shifts the frame one cell further left. The 0xffff slot is the
  * "no slot" sentinel and only clears. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 extern void MIi_CpuClear16(int nValue, void *pDest, int nSize);

@@ -1,4 +1,7 @@
 /* Copy or erase a clipped result-screen tilemap rectangle and mark its buffer dirty. */
+
+#include "nitro/mi/memory.h"
+
 #pragma opt_strength_reduction off
 
 #include "nitro/types.h"

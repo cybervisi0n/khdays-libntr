@@ -17,6 +17,9 @@
  * before that read.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -74,7 +77,6 @@ extern const char gOv011UiSfMPath[];
 extern const u8 gOv011843ZName[];
 
 extern Ov011Scene *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *destination, int value, u32 size);
 extern void *Msg_OpenContainerAndReadHeader(const void *descriptor, int mode);
 extern void Ov024_MobiClip_InstallStreamSourceVtbl(Ov011StreamInterface *stream);
 extern void Ov011_TickMoviePlaybackState(void);

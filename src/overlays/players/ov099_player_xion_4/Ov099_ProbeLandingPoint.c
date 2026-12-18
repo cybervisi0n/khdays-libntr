@@ -1,6 +1,9 @@
 /* Moves the point by the step (stopping at walls when asked), then drops it onto the ground below
  * (or clamps it to the floor limit). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -23,10 +26,10 @@ void Ov099_ProbeLandingPoint(VecFx32 *out, char *p1, char *p2, int p3, int p4, i
             Vec3ScaleAddQ27(obj[3] - 0x800, (const VecFx32 *)p4, (const VecFx32 *)p3, &va);
             *(char *)(p2 + 0x12c) = 5;
         } else {
-            VEC_Add(p3, p4, &va);
+            VEC_Add((const VecFx32 *)p3, (const VecFx32 *)p4, &va);
         }
     } else {
-        VEC_Add(p3, p4, &va);
+        VEC_Add((const VecFx32 *)p3, (const VecFx32 *)p4, &va);
     }
 
     va.y += 0x1000;

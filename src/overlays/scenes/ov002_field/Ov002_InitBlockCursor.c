@@ -1,7 +1,9 @@
 /* Initialize a cursor over the buffer param_2: zero the 0x14-byte header, point it
  * at param_2, seed start/read pointers to param_2 + *(param_2), the write pointer to
  * that + its own +8 field, and cache param_2's flag byte at +0x10. */
-extern void MI_CpuFill8(void *dst, int val, int size);
+
+#include "nitro/mi/memory.h"
+
 
 void Ov002_InitBlockCursor(int param_1, int param_2) {
     int v, p;

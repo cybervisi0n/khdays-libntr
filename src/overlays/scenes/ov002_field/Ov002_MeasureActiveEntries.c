@@ -3,6 +3,9 @@
  * entry is passed to the measure helper as its third argument, alongside the shared source at
  * +0x6f0 and channel 0. */
 
+#include "nnsys/g2d/g2d_Font.h"
+
+
 extern int data_ov002_0207f624;
 
 extern int NNSi_G2dFontGetTextWidth(int pSource, int nChannel, int nEntry);

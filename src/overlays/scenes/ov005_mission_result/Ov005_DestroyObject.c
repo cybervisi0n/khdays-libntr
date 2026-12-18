@@ -1,6 +1,9 @@
 /* Destroy one object: if ctx's current-pointer (+0x4a70) points at obj, clear it;
  * release its two slot handles (+0x14,+0x18) unless empty (-1); unlink obj from
  * ctx's list (+0x4a38); free obj. */
+
+#include "nnsys/fnd/list.h"
+
 extern void Slot_UnlinkIfLinked(int ctx, int handle);
 
 extern void NNSi_FndFreeFromDefaultHeap(int obj);
@@ -15,7 +18,7 @@ void Ov005_DestroyObject(int ctx, int obj) {
             Slot_UnlinkIfLinked(ctx, handle);
         }
     }
-    NNS_FndRemoveListObject(ctx + 0x4a38, obj);
+    NNS_FndRemoveListObject((NNSFndList *)(long)(ctx + 0x4a38), (void *)(long)(obj));
     if (obj != 0) {
         NNSi_FndFreeFromDefaultHeap(obj);
     }

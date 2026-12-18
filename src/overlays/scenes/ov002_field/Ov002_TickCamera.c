@@ -1,12 +1,16 @@
 
 #include "nitro/fx/fx.h"
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
 extern void *NNSi_FndGetCurrentRootHeap(void);
 extern int QueryActiveStateOrDelegate(void);
 extern void *GetEntryField20ByIndex(int nPlayer);
 extern void *Obj_GetCurrent(void);   /* the active actor */
 
-extern short FX_Atan2Idx(int x, int y);
+
+
 /* Cosine to angle: a binary search over the shared sin/cos table. The other
  * three registers Ghidra shows at the call site are the callee's own locals. */
 
@@ -43,7 +47,7 @@ extern unsigned char data_0204be04;
 extern unsigned short gPadPressed;
 extern VecFx32 data_020475ac;
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -167,20 +171,20 @@ void *Ov002_TickCamera(void)
                         nStep = -nStep;
                     }
                     if ((nBits & 4) != 0
-                        && FX_Mul(nRatio, -0x2000) < *(int *)(pCam + 0x84)) {
+                        && Local_FX_Mul(nRatio, -0x2000) < *(int *)(pCam + 0x84)) {
                         *(int *)(pCam + 0x84) -=
-                            FX_Mul(*(int *)(pCam + 0xac) + nStep, 0x2800);
+                            Local_FX_Mul(*(int *)(pCam + 0xac) + nStep, 0x2800);
                     }
                     if ((nBits & 8) != 0
-                        && FX_Mul(nRatio, 0x3400) > *(int *)(pCam + 0x84)) {
+                        && Local_FX_Mul(nRatio, 0x3400) > *(int *)(pCam + 0x84)) {
                         *(int *)(pCam + 0x84) +=
-                            FX_Mul(*(int *)(pCam + 0xac) + nStep, 0x2800);
+                            Local_FX_Mul(*(int *)(pCam + 0xac) + nStep, 0x2800);
                     }
                 }
             } else {
                 bHeld = 1;
             }
-            VEC_Subtract(pTarget, (VecFx32 *)pObj, &vDelta);
+            VEC_Subtract(pTarget, (const VecFx32 *)pObj, &vDelta);
             vDelta.y = 0;
             if (VEC_Mag(&vDelta) != 0) {
                 VEC_Normalize(&vDelta, &vDelta);
@@ -212,19 +216,19 @@ void *Ov002_TickCamera(void)
                     nStep = -nStep;
                 }
                 if ((nBits & 4) != 0
-                    && FX_Mul(nRatio, -0x2000) < *(int *)(pCam + 0x84)) {
+                    && Local_FX_Mul(nRatio, -0x2000) < *(int *)(pCam + 0x84)) {
                     *(int *)(pCam + 0x84) -=
-                        FX_Mul(*(int *)(pCam + 0xac) + nStep, 0x300);
+                        Local_FX_Mul(*(int *)(pCam + 0xac) + nStep, 0x300);
                 }
                 if ((nBits & 8) != 0
-                    && FX_Mul(nRatio, 0x3400) > *(int *)(pCam + 0x84)) {
+                    && Local_FX_Mul(nRatio, 0x3400) > *(int *)(pCam + 0x84)) {
                     *(int *)(pCam + 0x84) +=
-                        FX_Mul(*(int *)(pCam + 0xac) + nStep, 0x300);
+                        Local_FX_Mul(*(int *)(pCam + 0xac) + nStep, 0x300);
                 }
             } else if (Ov002_IsPointOnScreen(&nBits, pObj, 0, 0x50) != 0) {
                 nTmp = Ov002_Camera_GetPresetHeight(*(int *)(pCam + 0x44))
                        - *(int *)(pCam + 0x84);
-                nTmp = FX_Mul(nTmp, 0xc0);
+                nTmp = Local_FX_Mul(nTmp, 0xc0);
                 nA = nTmp < 0 ? -nTmp : nTmp;
                 if (nA < 0x10) {
                     *(int *)(pCam + 0x84) =

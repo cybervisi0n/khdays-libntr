@@ -1,6 +1,8 @@
 
 #include "nitro/fx/fx.h"
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
 extern void *NNSi_FndGetCurrentRootHeap(void);
 extern int QueryActiveStateOrDelegate(void);
 extern void *GetEntryField20ByIndex(int nPlayer);
@@ -8,14 +10,14 @@ extern void *GetEntryField20ByIndex(int nPlayer);
    /* normalise */
 
 
-extern void VEC_MultAdd(int k, const VecFx32 *a, const VecFx32 *b,
-                        VecFx32 *out);
+
+
 extern int Ov002_ResolveCameraAgainstCollision(VecFx32 *pOutFocus, VecFx32 *pOutCamera,
                                VecFx32 *pFocus, VecFx32 *pCamera);
 
 extern short data_0203d210[];   /* angle sin/cos table, 4 bytes per entry */
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -82,7 +84,7 @@ void Ov002_PlaceCameraForFrame(VecFx32 *pOutFocus, VecFx32 *pOutCamera,
     }
 
     nHeight = *(int *)((char *)pCam + 0x5c);
-    nRadius = FX_Sqrt(FX_Mul(nDist, nDist) - FX_Mul(nHeight, nHeight));
+    nRadius = FX_Sqrt(Local_FX_Mul(nDist, nDist) - Local_FX_Mul(nHeight, nHeight));
     if (nRadius > nDist) {
         nRadius = nDist;
     } else if (nRadius < 0xc00) {
@@ -91,16 +93,16 @@ void Ov002_PlaceCameraForFrame(VecFx32 *pOutFocus, VecFx32 *pOutCamera,
 
     nIndex = nAngle >> 4;
     nEyeZ = ((VecFx32 *)((char *)pCam + 0x14))->z
-            + FX_Mul(data_0203d210[nIndex * 2 + 1], nRadius);
+            + Local_FX_Mul(data_0203d210[nIndex * 2 + 1], nRadius);
     nEyeX = ((VecFx32 *)((char *)pCam + 0x14))->x
-            + FX_Mul(data_0203d210[nIndex * 2], nRadius);
+            + Local_FX_Mul(data_0203d210[nIndex * 2], nRadius);
     nEyeY = ((VecFx32 *)((char *)pCam + 0x14))->y
             + *(int *)((char *)pCam + 0x5c);
     vEye.x = nEyeX;
     vEye.y = nEyeY;
     vEye.z = nEyeZ;
 
-    VEC_Subtract(&vEye, (VecFx32 *)((char *)pCam + 0x14), &vAway);
+    VEC_Subtract(&vEye, (const VecFx32 *)((char *)pCam + 0x14), &vAway);
     VEC_Normalize(&vAway, &vAway);
     VEC_MultAdd(nDist, &vAway, (VecFx32 *)((char *)pCam + 0x14), &vEye);
 
@@ -112,7 +114,7 @@ void Ov002_PlaceCameraForFrame(VecFx32 *pOutFocus, VecFx32 *pOutCamera,
         }
     }
 
-    nOut = VEC_Distance((VecFx32 *)((char *)pCam + 0x14), &vEye);
+    nOut = VEC_Distance((const VecFx32 *)((char *)pCam + 0x14), &vEye);
     nDelta = nOut - nPrevDist;
     if (nDelta < 0) {
         nDelta = -nDelta;

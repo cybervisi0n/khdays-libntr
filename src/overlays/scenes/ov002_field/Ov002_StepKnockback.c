@@ -2,6 +2,7 @@
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
+#include "nitro/fx/fx_vec.h"
 extern const VecFx32 data_02041dc8;
 
 
@@ -26,6 +27,8 @@ extern void Mover_StepActor(void *pActorSlot, int nFlag);
  * displacement, which is not the same as the intended one because the actor
  * call can refuse or clip the move.
  */
+
+
 int Ov002_StepKnockback(int nUnused, char *pElement, VecFx32 *pOutDelta)
 {
     VecFx32 vAfter;
@@ -48,7 +51,7 @@ int Ov002_StepKnockback(int nUnused, char *pElement, VecFx32 *pOutDelta)
     vBefore = *(VecFx32 *)(*(char **)(pElement + 0x08) + 0xa8);
 
     if ((*(u16 *)(pElement + 0x448) & 0x200) != 0) {
-        if (VEC_Mag((VecFx32 *)(pElement + 0x44c)) < 0x10) {
+        if (VEC_Mag((const VecFx32 *)(pElement + 0x44c)) < 0x10) {
             Actor_SetVecAndSyncChild(*(void **)(pElement + 0x08),
                                      (VecFx32 *)(pElement + 0x458));
             *(u16 *)(pElement + 0x448) &= ~0x200;
@@ -65,7 +68,7 @@ int Ov002_StepKnockback(int nUnused, char *pElement, VecFx32 *pOutDelta)
                 *(int *)(pElement + 0x450) = 0;
                 *(int *)(pElement + 0x454) = 0;
             } else {
-                VEC_Add(&vBefore, (VecFx32 *)(pElement + 0x44c), &vAfter);
+                VEC_Add(&vBefore, (const VecFx32 *)(pElement + 0x44c), &vAfter);
             }
             Actor_SetVecAndSyncChild(*(void **)(pElement + 0x08), &vAfter);
         }
@@ -74,7 +77,7 @@ int Ov002_StepKnockback(int nUnused, char *pElement, VecFx32 *pOutDelta)
         *(int *)(pElement + 0x14) = 0;
         *(int *)(pElement + 0x18) = data_02041dc8.z;
 
-        nMag = VEC_Mag((VecFx32 *)(pElement + 0x44c));
+        nMag = VEC_Mag((const VecFx32 *)(pElement + 0x44c));
 
         if ((*(int *)(pElement + 0x0c) & 4) == 0) {
             if (*(int *)(pElement + 0x40) == (int)0x80000000) {
@@ -120,7 +123,7 @@ int Ov002_StepKnockback(int nUnused, char *pElement, VecFx32 *pOutDelta)
             }
 
             if (nMag > 0xe00) {
-                VEC_Normalize((VecFx32 *)(pElement + 0x44c), &vStep);
+                VEC_Normalize((const VecFx32 *)(pElement + 0x44c), &vStep);
                 ScaleVec3Fx12(0xe00, &vStep, &vStep);
             }
 
@@ -133,7 +136,7 @@ int Ov002_StepKnockback(int nUnused, char *pElement, VecFx32 *pOutDelta)
             *(int *)(pElement + 0x14) = 0;
             *(int *)(pElement + 0x18) = vStep.z;
 
-            nMag = VEC_Mag((VecFx32 *)(pElement + 0x44c));
+            nMag = VEC_Mag((const VecFx32 *)(pElement + 0x44c));
             if ((*(u16 *)(pElement + 0x448) & 1) == 0 && nMag <= 0x80) {
                 *(int *)(pElement + 0x454) = 0;
                 *(int *)(pElement + 0x450) = 0;

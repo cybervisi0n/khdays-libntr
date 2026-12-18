@@ -16,6 +16,9 @@
  * BG2 and BG3 as [r1,#2] and [r1,#4].
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {

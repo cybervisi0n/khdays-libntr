@@ -3,8 +3,11 @@
 #include "nitro/fx/fx.h"
 #include "game/archive.h"
 
+#include "nitro/mi/memory.h"
 typedef struct Ov002ModelDesc {
     s8 nKind;               /* 1, 2 and 4 each start their own animation */
+
+
     u8 bEnabled;            /* zero means the slot is not built at all */
     u16 hTint;
     int nParams;
@@ -23,7 +26,6 @@ typedef struct Ov002ModelBase {
 extern Ov002ModelBase *data_ov002_0207fa10;
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(u32 nSize);
-extern void MI_CpuFill8(void *pDest, u8 nValue, u32 nSize);
 extern void Actor_ArmWithMessage(void *p, int nSlot, int a2, int a3, int a4);
 extern void Entity_Register(void *p, u32 nParam, int a2, int a3);
 extern void Render_SubmitNode(void *p, int nId, int a2, void *pParams);

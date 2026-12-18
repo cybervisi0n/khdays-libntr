@@ -17,6 +17,10 @@
  * ARM.
  */
 
+#include "nitro/os/common/tick.h"
+#include "nnsys/g3d/model.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -111,7 +115,7 @@ void Ov002_SceneStepPanelBackdrop(void)
         }
     }
 
-    NNS_G3dMdlSetMdlAlphaAll(s->backdropWidget.nList, nLevel >> 12);
+    NNS_G3dMdlSetMdlAlphaAll((NNSG3dResMdl *)s->backdropWidget.nList, nLevel >> 12);
     Ov002_DrawAndStepNode(&s->backdropWidget);
 
     if (llDelta > (u64)s->nHoldMs * 0x82ea >> 6) {

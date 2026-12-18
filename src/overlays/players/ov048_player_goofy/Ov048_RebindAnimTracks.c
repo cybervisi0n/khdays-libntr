@@ -8,6 +8,9 @@
  * address (`self + i * sizeof(void *) + 0x258`) -- the same spelling on both sides lets mwcc
  * keep the address in a callee-saved register across the remove call, the ROM recomputes it. */
 
+#include "nnsys/g3d/kernel.h"
+
+
 #include "nitro/types.h"
 
                     /* NNS_G3dRenderObjRemoveAnmObj */
@@ -20,7 +23,7 @@ void Ov048_RebindAnimTracks(char *self, int mode)
 
     for (i = 0; i < 5; i++) {
         if (((void **)(self + 0x258))[i] != 0) {
-            NNS_G3dRenderObjRemoveAnmObj(self + 0x26c, (void *)((void **)(self + 0x258))[i]);
+            NNS_G3dRenderObjRemoveAnmObj((NNSG3dRenderObj *)(self + 0x26c), (NNSG3dAnmObj *)((void *)((void **)(self + 0x258))[i]));
             *(void **)(self + i * sizeof(void *) + 0x258) = 0;
         }
         BindAnimTrack(self + 0x24c, (u16)i, *(void **)(self + 0x354), mode);

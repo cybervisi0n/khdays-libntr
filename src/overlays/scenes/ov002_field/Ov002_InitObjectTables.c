@@ -1,10 +1,13 @@
 
 #include "nitro/types.h"
 
+#include "nitro/mi/memory.h"
 typedef struct Ov107Object Ov107Object;
 
 typedef struct Ov002ObjectSlot {
     Ov107Object *pObject;           /* +0x00 */
+
+
     u8 gap0004[0x10];
     signed char bEntryIndex;        /* +0x14 */
     u8 gap0015;
@@ -26,7 +29,6 @@ typedef struct Ov002ObjectContext {
 extern Ov002ObjectContext *data_ov002_0207fa14;
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(int nSize);
-extern void MI_CpuFill8(void *pDst, int nValue, int nSize);
 
 /* Allocate and prime the object context's two tables: a slot table of the
  * first size and a lookup table of the second.  The slots start zeroed with

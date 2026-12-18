@@ -2,9 +2,12 @@
  * record whose first word is the override from the fifth argument when there is
  * one and the third argument otherwise, and append it to the menu root's list at
  * +0xb0. */
+
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
+
 extern void GFXi_EnqueueCommand(int a, int b, int c, int d);
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
-extern void MI_CpuFill8(void *dst, unsigned char value, unsigned int size);
 
 
 extern char *data_ov002_0207f60c;

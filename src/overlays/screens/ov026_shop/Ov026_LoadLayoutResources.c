@@ -1,6 +1,8 @@
 /* For each of the n records in the blob, alloc, copy its payload, and register it. */
-extern void *NNS_FndAllocFromDefaultExpHeapEx(int size, int align);
-extern void MIi_CpuCopyFast(const void *src, void *dst, int size);
+
+#include "nitro/mi/memory.h"
+#include "stubs.h"
+
 extern void Ov026_AllocResourceEntry(int owner, void *obj, unsigned short kind);
 void Ov026_LoadLayoutResources(int param_1, int param_2) {
     unsigned int n = *(unsigned int *)param_2;

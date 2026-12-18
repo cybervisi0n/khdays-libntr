@@ -7,6 +7,9 @@
  * over it (DC_FlushRange), copy it to sub-BG3 char base 0x7000
  * (GX_LoadBG1Char), then free the transient load handle. */
 
+#include "nitro/gx/gx_load.h"
+
+
 #include "game/engine.h"
 #include "game/archive.h"
 
@@ -17,7 +20,6 @@ extern void  Ov000_FadeStateHookNoOp(void);
 extern void *Archive_LoadFile(unsigned int addr, int mode);
 extern void  GetResourceSubBlock_CHAR2(void *handle, void **out);
 
-extern void  GX_LoadBG1Char(void *src, int offset, int size);
 extern void  NNSi_FndFreeFromDefaultHeap(void *handle);
 extern void  Ov000_HandoffState(void);
 

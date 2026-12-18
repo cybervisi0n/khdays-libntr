@@ -2,6 +2,9 @@
  * initialise the interpolator sub-object at +0xd118. 0xd18c is measured off the MI_CpuFill8, not
  * inferred from the fields this function happens to touch. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {
@@ -17,7 +20,6 @@ typedef struct {
 
 extern OverlayContext *data_ov000_0205ac3c;
 extern OverlayContext *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern void Header_InitWithLimits(void *object, const OverlayInitSize *size);
 extern void Tween_Clear(void *object);
 

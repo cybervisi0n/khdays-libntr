@@ -10,6 +10,10 @@
  * object (+0x588) steers toward it (Ov027_ObjectAimAt 020835b8) and the object moves by its
  * step (+0x3c). */
 
+#include "nitro/fx/fx_trig.h"
+#include "twl/code16.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

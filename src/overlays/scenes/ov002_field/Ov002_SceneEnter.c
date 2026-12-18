@@ -1,16 +1,18 @@
 
 #include "nitro/types.h"
 
+#include "nitro/mi/memory.h"
 typedef struct {
     char pad00[4];
     char *pContext;                 /* +0x04 */
+
+
 } Ov002SceneRef;
 
 extern Ov002SceneRef data_ov002_0207fa20;
 extern int gOv002MoMoPath[];
 
 extern char *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *pDst, u8 nValue, unsigned int nSize);
 extern void StoreGlobalPtrArray4At0c(int nKind, void *pHandler);
 extern void Ov002_List_ClearTable(void);
 extern int Msg_OpenContainerAndReadHeader(void *pTable, int nCount);

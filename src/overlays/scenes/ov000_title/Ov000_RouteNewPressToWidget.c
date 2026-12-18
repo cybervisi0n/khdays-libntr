@@ -7,6 +7,10 @@
  * handler runs (so the handler can read it), otherwise on the way out.
  * Reports whether anything was hit. */
 
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
+
+
 typedef struct {
     unsigned short x;
     unsigned short y;
@@ -16,9 +20,7 @@ typedef struct {
 
 extern int Ov000_CopySourceBlock(Ov000_Input *in);
 extern void Ov000_Touch_GetLatestValidSampleB(int self, Ov000_Input *in);
-extern void *NNS_FndGetNextListObject(void *list, void *obj);
 extern int Ov000_Widget_HitTest(int self, int x, int y, void *obj);
-extern void MI_CpuCopy8(const void *src, void *dst, unsigned int n);
 
 int Ov000_RouteNewPressToWidget(int self) {
     Ov000_Input in;
@@ -31,7 +33,7 @@ int Ov000_RouteNewPressToWidget(int self) {
     }
 
     if ((in.keys & (in.keys ^ *(unsigned short *)(self + 0x4a48))) != 0) {
-        obj = NNS_FndGetNextListObject((void *)(self + 0x4a38), 0);
+        obj = NNS_FndGetNextListObject((NNSFndList *)(long)((void *)(self + 0x4a38)), (void *)(long)(0));
         while (obj != 0) {
             if (Ov000_Widget_HitTest(self, in.x, in.y, obj) != 0) {
                 MI_CpuCopy8(&in, (void *)(self + 0x4a44), 8);
@@ -39,7 +41,7 @@ int Ov000_RouteNewPressToWidget(int self) {
                 hit = 1;
                 break;
             }
-            obj = NNS_FndGetNextListObject((void *)(self + 0x4a38), obj);
+            obj = NNS_FndGetNextListObject((NNSFndList *)(long)((void *)(self + 0x4a38)), (void *)(long)(obj));
         }
     }
 

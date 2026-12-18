@@ -1,5 +1,6 @@
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
 extern void *NNSi_FndAllocFromDefaultExpHeap(int size);
-extern void MI_CpuFill8(void *p, int v, int n);
 extern int STD_GetStringLength(char *s);
 extern char *STD_CopyString(char *dst, char *src);
 
@@ -14,6 +15,8 @@ extern int data_ov002_0207f608;
  * same slot, so consumers must test the tag before dereferencing it.
  * That is why the ROM materialises 0x80000000 and uses TST rather than a sign
  * test -- it is a mask on a union, not an arithmetic comparison. */
+
+
 void Ov002_AppendEntry(int key, int arg1, int arg2) {
     int *node;
     char *copy;

@@ -1,5 +1,8 @@
 /* Run every queued step callback once and clear the pending flag at +0. Each
  * node's first word IS the callback. Does nothing while the flag is clear. */
+
+#include "nnsys/fnd/list.h"
+
 extern void *NNS_FndGetNextListObject(void *list, void *from);
 
 extern char *data_ov002_0207f60c;

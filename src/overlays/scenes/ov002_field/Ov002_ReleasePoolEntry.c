@@ -5,6 +5,9 @@
  * the pool plus 0x10, matching Ov002_DestroyEntryPool, which is the teardown that
  * walks the list and calls this for every entry.
  */
+
+#include "nnsys/fnd/list.h"
+
 extern char *data_ov002_0207f61c;
 
 extern void NNSi_FndFreeFromDefaultHeap(void *block);

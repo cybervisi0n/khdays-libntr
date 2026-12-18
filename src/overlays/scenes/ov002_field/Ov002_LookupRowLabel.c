@@ -1,6 +1,9 @@
 /* Look up the current row's label id in the table at +0x480. Which byte carries
  * the key depends on the record kind: kind 9 keeps it at +6, everything else at
  * +3. Reports 0 when the table has no entry. */
+
+#include "nnsys/fnd/list.h"
+
 extern unsigned short *NNS_FndGetNthListObject(void *table, unsigned short key);
 
 typedef struct {

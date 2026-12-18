@@ -7,6 +7,9 @@ extern void NNSi_FndFreeFromDefaultHeap(int ptr);
 /* Tear down the ov010 root-heap work area: swap the active list slot out, and if
  * a buffer is allocated free its sub-objects and the buffer itself, then restore
  * the slot and signal completion (-2). */
+
+#include "nitro/os/common/reset.h"
+
 void Ov010_TeardownWorkArea(void) {
     int *root = NNSi_FndGetCurrentRootHeap();
     GameHeap *saved = Heap_GetCurrent();

@@ -2,14 +2,17 @@
  * Settles any in-flight async read first (the flag at +0x10), then seeks the source file.
  * On success the cursor's position cache at +8 is updated. */
 
+#include "nitro/fs/file.h"
+
+
 
 
 int Ov024_MobiClip_StreamSeek(int cur, int pos, void *b, int c) {
     if (*(unsigned char *)(cur + 0x10) == 1) {
-        FS_WaitAsync(*(int **)(cur + 0xc), pos, b, c);
+        FS_WaitAsync((FSFile *)*(int **)(cur + 0xc));
         *(unsigned char *)(cur + 0x10) = 0;
     }
-    if (FS_SeekFile(*(int *)(cur + 0xc), pos, 0) == 0) {
+    if (FS_SeekFile((FSFile *)*(int *)(cur + 0xc), pos, 0) == 0) {
         return 0;
     }
     *(int *)(cur + 8) = pos;

@@ -1,9 +1,15 @@
 
 #include "nitro/fx/fx.h"
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+#include "nnsys/g3d/model.h"
+#include "stubs.h"
 extern int QueryActiveStateOrDelegate(void);
 extern int *GetEntryField20ByIndex(int nPlayer);
 extern int GetFrameRateMode(void);     /* 0: 30 fps, 1: 20 fps, 2: 60 fps */
+
+
 extern int PauseMenu_GetMode(void);
 extern int Session_GetLocalPlayerIndex(void);
 
@@ -13,8 +19,6 @@ extern int Session_GetLocalPlayerIndex(void);
    /* normalise */
 
 
-extern void VEC_MultAdd(int k, const VecFx32 *a, const VecFx32 *b,
-                        VecFx32 *out);
 
 extern VecFx32 *func_ov022_020881f8(int nPlayer);
 extern unsigned short func_ov022_02088254(int nPlayer);
@@ -25,7 +29,7 @@ extern short data_0203d210[];   /* angle sin/cos table, 4 bytes per entry */
 extern int data_ov002_0207e734[];
 extern int data_ov002_0207e73c[];
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -116,9 +120,9 @@ int Ov002_TickCameraTransition(void *pScene)
     pTarget = func_ov022_020881f8(nPlayer);
     pEntry = GetEntryField20ByIndex(nPlayer);
 
-    nLimit = FX_Mul(GetFrameRateMode() == 1 ? 0xc00 : 0x800, 0x10000);
+    nLimit = Local_FX_Mul(GetFrameRateMode() == 1 ? 0xc00 : 0x800, 0x10000);
     if ((pCam->nFlags & 0x20) != 0) {
-        nLimit = FX_Mul(nLimit, 0x4000);
+        nLimit = Local_FX_Mul(nLimit, 0x4000);
     }
     if (pCam->nFocusApproachThreshold > nLimit) {
         nLimit = GetFrameRateMode() == 1 ? 0xc00 : 0x800;
@@ -133,7 +137,7 @@ int Ov002_TickCameraTransition(void *pScene)
         } else {
             nRate = GetFrameRateMode() == 1 ? 0x900 : 0x600;
             pCam->nEyeHeight = pCam->nEyeHeight
-                                    + FX_Mul(nDelta, nRate);
+                                    + Local_FX_Mul(nDelta, nRate);
         }
     }
 
@@ -146,7 +150,7 @@ int Ov002_TickCameraTransition(void *pScene)
         } else {
             nRate = GetFrameRateMode() == 1 ? 0x900 : 0x600;
             pCam->nFocusGroundOffset = pCam->nFocusGroundOffset
-                                    + FX_Mul(nDelta, nRate);
+                                    + Local_FX_Mul(nDelta, nRate);
         }
     }
 
@@ -157,7 +161,7 @@ int Ov002_TickCameraTransition(void *pScene)
         if (nAbs < 0x4000) {
             pCam->nFadeLevel = nTarget;
         } else {
-            nStep = FX_Mul(nDelta, 0xc00) >> 12;
+            nStep = Local_FX_Mul(nDelta, 0xc00) >> 12;
             nApply = (unsigned short)nStep;
             if (nDelta > 0) {
                 pCam->nFadeLevel = pCam->nFadeLevel + nApply;
@@ -182,7 +186,7 @@ int Ov002_TickCameraTransition(void *pScene)
         }
         pCam->nFadeLevel = nVal;
 
-        NNS_G3dMdlSetMdlAlphaAll(*(int *)(*(int *)((char *)pEntry + 0x20) + 0x7c), nVal);
+        NNS_G3dMdlSetMdlAlphaAll((NNSG3dResMdl *)(*(int *)(*(int *)((char *)pEntry + 0x20) + 0x7c)), nVal);
     }
 
     nTarget = pCam->nTargetDist;
@@ -196,7 +200,7 @@ int Ov002_TickCameraTransition(void *pScene)
             if (pCam->bJustReset != 0) {
                 if (pTarget == 0 || pEntry == 0
                     || VEC_Distance(pTarget,
-                                     (VecFx32 *)((char *)pEntry + 0x48c))
+                                     (const VecFx32 *)((char *)pEntry + 0x48c))
                        > 0x100) {
                     pCam->nDist = pCam->nTargetDist;
                 } else {
@@ -218,7 +222,7 @@ int Ov002_TickCameraTransition(void *pScene)
                 } else {
                     nRate = 0x1000;
                 }
-                nStep = FX_Mul(nMove, nRate);
+                nStep = Local_FX_Mul(nMove, nRate);
                 nApply = nAbs;
                 if (nStep <= nAbs) {
                     nApply = -nAbs;
@@ -237,14 +241,14 @@ int Ov002_TickCameraTransition(void *pScene)
         nAngle = func_ov022_02088254(nPlayer);
         nIdx = nAngle >> 4;
         nZ = pCam->vFocus.z
-             + FX_Mul(data_0203d210[nIdx * 2 + 1], pCam->nDist);
+             + Local_FX_Mul(data_0203d210[nIdx * 2 + 1], pCam->nDist);
         nY = pCam->vFocus.y + pCam->nEyeHeight;
         nX = pCam->vFocus.x
-             + FX_Mul(data_0203d210[nIdx * 2], pCam->nDist);
+             + Local_FX_Mul(data_0203d210[nIdx * 2], pCam->nDist);
         vEye.x = nX;
         vEye.y = nY;
         vEye.z = nZ;
-        VEC_Subtract(&vEye, &pCam->vFocus, &vDir);
+        VEC_Subtract(&vEye, (const VecFx32 *)&pCam->vFocus, &vDir);
         VEC_Normalize(&vDir, &vDir);
         VEC_MultAdd(pCam->nDist, &vDir, &pCam->vFocus,
                     &vEye);
@@ -258,7 +262,7 @@ int Ov002_TickCameraTransition(void *pScene)
     } else {
         nDelta = pCam->nAnchorY - pCam->vEyePos.y;
         if (pCam->bJustReset == 0) {
-            nDelta = FX_Mul(nDelta, 0xc00);
+            nDelta = Local_FX_Mul(nDelta, 0xc00);
         }
         nAbs = nDelta < 0 ? -nDelta : nDelta;
         if (nAbs > 0x52) {
@@ -269,7 +273,7 @@ int Ov002_TickCameraTransition(void *pScene)
 
         nHeight = pCam->vEyePos.y - pCam->vFocus.y;
         nRadius = pCam->nDist;
-        nLeg = FX_Sqrt(FX_Mul(nRadius, nRadius) - FX_Mul(nHeight, nHeight));
+        nLeg = FX_Sqrt(Local_FX_Mul(nRadius, nRadius) - Local_FX_Mul(nHeight, nHeight));
         nRadius = pCam->nDist;
         if (nLeg <= pCam->nDist) {
             if (nLeg < 0xc00) {
@@ -280,17 +284,17 @@ int Ov002_TickCameraTransition(void *pScene)
 
         nIdx = pCam->nYaw >> 4;
         nZ = pCam->vFocus.z
-             + FX_Mul(data_0203d210[nIdx * 2 + 1], nRadius);
+             + Local_FX_Mul(data_0203d210[nIdx * 2 + 1], nRadius);
         nY = vEye.y;
-        nX = pCam->vFocus.x + FX_Mul(data_0203d210[nIdx * 2], nRadius);
+        nX = pCam->vFocus.x + Local_FX_Mul(data_0203d210[nIdx * 2], nRadius);
         vEye.x = nX;
         vEye.y = nY;
         vEye.z = nZ;
-        VEC_Subtract(&vEye, &pCam->vFocus, &vDir);
+        VEC_Subtract(&vEye, (const VecFx32 *)&pCam->vFocus, &vDir);
         VEC_Normalize(&vDir, &vDir);
         VEC_MultAdd(pCam->nDist, &vDir, &pCam->vFocus,
                     &vEye);
-        VEC_Subtract(&vEye, &pCam->vEyePos, &vDelta);
+        VEC_Subtract(&vEye, (const VecFx32 *)&pCam->vEyePos, &vDelta);
         pCam->vEyePos = vEye;
     }
 
@@ -312,20 +316,20 @@ int Ov002_TickCameraTransition(void *pScene)
                 nApproach = nLimit - 0x200;
             }
 
-            VEC_Subtract(&pCam->vOutFocus, &pCam->vFocus,
+            VEC_Subtract((const VecFx32 *)&pCam->vOutFocus, (const VecFx32 *)&pCam->vFocus,
                          &vToTarget);
             nDelta = vToTarget.y;
             vToTarget.y = 0;
             nDist = VEC_Mag(&vToTarget);
             if (nDist > 0x10) {
-                nStep = FX_Mul(nDist, nApproach);
+                nStep = Local_FX_Mul(nDist, nApproach);
                 if (nStep <= nDist) {
                     if (nStep < 0) {
                         nStep = 0;
                     }
                     nDist = nStep;
                 }
-                VEC_Normalize(&vToTarget, &vToTarget);
+                VEC_NormalizeRet(&vToTarget, &vToTarget);
                 VEC_MultAdd(nDist, &vToTarget, &pCam->vFocus,
                             &pCam->vFocus);
             } else {
@@ -341,7 +345,7 @@ int Ov002_TickCameraTransition(void *pScene)
                     nApproach = GetFrameRateMode() == 1 ? 0x900 : 0x600;
                 }
                 if (nDelta > 0) {
-                    nStep = FX_Mul(nDelta, nApproach);
+                    nStep = Local_FX_Mul(nDelta, nApproach);
                     if (nStep <= nDelta) {
                         if (nStep < 0) {
                             nStep = 0;
@@ -349,7 +353,7 @@ int Ov002_TickCameraTransition(void *pScene)
                         nDelta = nStep;
                     }
                 } else {
-                    nStep = FX_Mul(nDelta, nApproach);
+                    nStep = Local_FX_Mul(nDelta, nApproach);
                     if (nStep > 0) {
                         nDelta = 0;
                     } else if (nStep >= nDelta) {
@@ -374,7 +378,7 @@ int Ov002_TickCameraTransition(void *pScene)
         if ((pCam->nFlags & 0x20008000) == 0) {
             nTimer = pCam->nScriptTimer;
             if (nTimer > 0x333) {
-                nRate = FX_Mul(FX_Div(nTimer - 0x333, 0x1000 - 0x333), 0x600)
+                nRate = Local_FX_Mul(FX_Div(nTimer - 0x333, 0x1000 - 0x333), 0x600)
                         + 0x200;
                 if (nRate > 0x800) {
                     nRate = 0x800;
@@ -393,19 +397,19 @@ int Ov002_TickCameraTransition(void *pScene)
             nDiff = nYaw - pCam->nTargetYaw;
             if (nDiff >= 0 && nDiff > 0xc000) {
                 pCam->nYaw =
-                    (nYaw + FX_Mul((-nDiff) & 0xffff, nRate)) & 0xffff;
+                    (nYaw + Local_FX_Mul((-nDiff) & 0xffff, nRate)) & 0xffff;
             } else {
                 pCam->nYaw =
-                    (nYaw - FX_Mul(nDiff & 0xffff, nRate)) & 0xffff;
+                    (nYaw - Local_FX_Mul(nDiff & 0xffff, nRate)) & 0xffff;
             }
         } else {
             nDiff = pCam->nTargetYaw - nYaw;
             if (nDiff >= 0 && nDiff > 0xc000) {
                 pCam->nYaw =
-                    (nYaw - FX_Mul((-nDiff) & 0xffff, nRate)) & 0xffff;
+                    (nYaw - Local_FX_Mul((-nDiff) & 0xffff, nRate)) & 0xffff;
             } else {
                 pCam->nYaw =
-                    (nYaw + FX_Mul(nDiff & 0xffff, nRate)) & 0xffff;
+                    (nYaw + Local_FX_Mul(nDiff & 0xffff, nRate)) & 0xffff;
             }
         }
     }
@@ -417,7 +421,7 @@ int Ov002_TickCameraTransition(void *pScene)
             nDelta = -(pCam->nShakeEnergy + pCam->nShakeAmount);
         }
         pCam->nShakeAmount = pCam->nShakeAmount
-                                + FX_Mul(nDelta, 0x800);
+                                + Local_FX_Mul(nDelta, 0x800);
 
         if (*(int *)((char *)data_ov002_0207e73c
                      + pCam->nShakeRow * 0xc)
@@ -432,16 +436,16 @@ int Ov002_TickCameraTransition(void *pScene)
         pCam->nShakePhase = pCam->nShakePhase
                                 + (GetFrameRateMode() == 1 ? 0xcd : 0x89);
 
-        VEC_Subtract(&pCam->vEyePos, &pCam->vFocus,
+        VEC_Subtract((const VecFx32 *)&pCam->vEyePos, (const VecFx32 *)&pCam->vFocus,
                      &vShakeDir);
         if (VEC_Mag(&vShakeDir) != 0) {
             VEC_Normalize(&vShakeDir, &vShakeDir);
         }
-        nSum = FX_Mul(vShakeDir.x, vShakeDir.x)
-               + FX_Mul(vShakeDir.z, vShakeDir.z);
+        nSum = Local_FX_Mul(vShakeDir.x, vShakeDir.x)
+               + Local_FX_Mul(vShakeDir.z, vShakeDir.z);
         if (nSum != 0) {
-            nStep = FX_Sqrt(FX_Div(FX_Mul(vShakeDir.z, vShakeDir.z), nSum));
-            nApply = FX_Sqrt(FX_Div(FX_Mul(vShakeDir.x, vShakeDir.x), nSum));
+            nStep = FX_Sqrt(FX_Div(Local_FX_Mul(vShakeDir.z, vShakeDir.z), nSum));
+            nApply = FX_Sqrt(FX_Div(Local_FX_Mul(vShakeDir.x, vShakeDir.x), nSum));
             vShakeAxis.y = 0;
             vShakeAxis.x = nStep;
             vShakeAxis.z = -nApply;

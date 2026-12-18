@@ -8,6 +8,9 @@
  * one zero digit plus one blank, and no sign.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {
@@ -27,7 +30,6 @@ typedef struct {
 
 extern Ov002EntryPool *data_ov002_0207f61c;
 
-extern void MI_CpuFill8(void *pDest, int nValue, unsigned int nSize);
 extern int Ov002_CountDecimalDigits(int nValue);
 extern void Ov002_PanelBlitGlyph(Ov002PoolEntry *pEntry, int nColumn, char cGlyph,
                                 int nFlagA, int nFlagB);

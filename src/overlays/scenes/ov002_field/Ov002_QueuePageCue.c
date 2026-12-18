@@ -9,6 +9,9 @@
  * ARM.
  */
 
+#include "nnsys/fnd/list.h"
+
+
 #include "nitro/types.h"
 
 typedef void (*Ov002CueProc)(int nHandle);

@@ -7,6 +7,9 @@
  * which pushes the quit line down to row 18 -- a client without the prompt lifts it to row 15;
  * the quit line (slot 2, source row 3) only below room 10000. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 

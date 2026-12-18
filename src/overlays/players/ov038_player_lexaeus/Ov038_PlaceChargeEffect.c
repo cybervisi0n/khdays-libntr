@@ -6,6 +6,10 @@
  * record, the visible bit is raised and the state advances to 2, where the
  * emitter runs until it reports done. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -13,8 +17,6 @@ struct Mtx33 { int m[9]; };
 
 extern void Ov022_PlayEntityVoice(int self, int nSeqArc, int nSeq);
 extern void Ov038_ResetSequenceState(int self, void *block);
-extern void MTX_RotY33_(struct Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(const VecFx32 *v, const struct Mtx33 *m, VecFx32 *dst);
 
 extern unsigned short Sequence_UpdateTracks(void *p, int a);
 
@@ -49,8 +51,8 @@ void Ov038_PlaceChargeEffect(int self, int *p2, int p3) {
         angle = (u16)(angle - 0x8000);
         angle = (u16)(angle + 0x8000);
         idx = angle >> 4;
-        MTX_RotY33_(&mtx, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
-        MTX_MultVec33(&vOffset, &mtx, &vOffset);
+        MTX_RotY33_((MtxFx33 *)&mtx, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
+        MTX_MultVec33((const VecFx32 *)&vOffset, (const MtxFx33 *)&mtx, (VecFx32 *)&vOffset);
         VEC_Add(&vAnchor, &vOffset, &vAnchor);
 
         *(u16 *)((char *)p2 + 0x80) = angle;

@@ -20,6 +20,10 @@
  * ARM.
  */
 
+#include "nitro/gx/gx_load.h"
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {
@@ -52,8 +56,6 @@ typedef struct {
 extern Ov002PanelContext *data_ov002_0207f614;
 
 
-extern void GX_LoadBG1Char(void *pSrc, int nOffset, u32 nSize);
-extern void GX_LoadBG2Scr(void *pSrc, int nOffset, u32 nSize);
 
 extern void *G2_GetBG2ScrPtr(void);
 extern void *G2_GetBG3ScrPtr(void);

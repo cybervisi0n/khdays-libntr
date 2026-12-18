@@ -1,4 +1,5 @@
 
+#include "nitro/os/common/printf.h"
 extern void *Archive_LoadFile(void *path, int heap);
 extern void Ov002_PackTableRow(void *dst, void *file, int slot, int arg);
 extern void NNSi_FndFreeFromDefaultHeap(void *p);
@@ -13,6 +14,8 @@ extern char gOv002BaChWpPathFmt[];
  * roster.  The archive file is transient: packed, then freed straight away.
  *
  * Takes THREE parameters.  Ghidra shows four; only r0-r2 are ever set up. */
+
+
 void Ov002_LoadCharacterWeapon(void *dst, int slot, int arg) {
     char path[128];
     void *file;

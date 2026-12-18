@@ -11,6 +11,10 @@
  * matrix, the anchor, the rotated offset and the request are all at fixed offsets of a
  * 0xf8-byte frame, and declaring them as separate locals lets mwcc reorder them. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -46,8 +50,6 @@ struct SpawnFrame {
     struct SpawnRing8 ring8;
 };
 
-extern void MTX_RotY33_(int *mtx, int nCos, int nSin);
-extern void MTX_MultVec33(VecFx32 *pIn, int *mtx, VecFx32 *pOut);
 
 /* _s32_div_f: the MetroWerks signed divide. Quotient in r0, REMAINDER IN r1, so the
  * 64-bit return type is how the remainder is reached from C. Writing `a % b` emits
@@ -76,7 +78,7 @@ void Ov066_SpawnEffectRing(char *self)
     f.ring8 = data_ov066_020b6a7c;
 
     nIdx = (u16)(*(u16 *)(*(char **)(self + 0x20) + 0x80) - 0x8000) >> 4;
-    MTX_RotY33_(f.mtx, -data_0203d210[nIdx * 2], -data_0203d210[nIdx * 2 + 1]);
+    MTX_RotY33_((MtxFx33 *)f.mtx, -data_0203d210[nIdx * 2], -data_0203d210[nIdx * 2 + 1]);
 
     f.vAnchor = *(VecFx32 *)(self + 0x8c + 0x400);
 
@@ -97,10 +99,10 @@ void Ov066_SpawnEffectRing(char *self)
 
         /* The high half of the 64-bit return is r1, the remainder: this means
          * pRing[*(int *)(blk + 0x124) % nRingSize]. */
-        MTX_MultVec33(&pRing[(int)(func_02020400(*(int *)(blk + 0x124),
-                                                 nRingSize) >> 32)],
-                      f.mtx, &f.vOffset);
-        VEC_Add(&f.vAnchor, &f.vOffset, &f.req.vPos);
+        MTX_MultVec33((const VecFx32 *)(&pRing[(int)(func_02020400(*(int *)(blk + 0x124),
+                                                 nRingSize) >> 32)]),
+                      (const MtxFx33 *)f.mtx, (VecFx32 *)&f.vOffset);
+        VEC_Add((const VecFx32 *)&f.vAnchor, (const VecFx32 *)&f.vOffset, (VecFx32 *)&f.req.vPos);
 
         f.req.f14 = 0;
         f.req.f1c = 1;

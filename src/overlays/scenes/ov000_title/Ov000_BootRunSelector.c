@@ -15,6 +15,10 @@
  * kept in a callee-saved register across the load and the unload.
  */
 
+#include "nitro/fs/file.h"
+#include "nitro/fs/overlay.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

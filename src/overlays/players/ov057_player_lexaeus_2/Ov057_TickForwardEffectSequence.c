@@ -6,6 +6,10 @@
  * record, the visible bit is raised and the state advances to 2, where the
  * emitter runs until it reports done. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -13,8 +17,6 @@ struct Mtx33 { int m[9]; };
 
 extern void Ov022_PlayEntityVoice(int pActor, int nSeqArc, int nSeq);
 extern void Ov057_ResetSequenceState(int pActor, void *block);
-extern void MTX_RotY33_(struct Mtx33 *m, int sin, int cos);
-extern void MTX_MultVec33(const VecFx32 *v, const struct Mtx33 *m, VecFx32 *dst);
 
 extern unsigned short Sequence_UpdateTracks(void *p, int a);
 
@@ -49,8 +51,8 @@ void Ov057_TickForwardEffectSequence(int pActor, int *pEffect, int delta) {
         heading = (u16)(heading - 0x8000);
         heading = (u16)(heading + 0x8000);
         sinCosIndex = heading >> 4;
-        MTX_RotY33_(&rotation, data_0203d210[sinCosIndex * 2], data_0203d210[sinCosIndex * 2 + 1]);
-        MTX_MultVec33(&effectOffset, &rotation, &effectOffset);
+        MTX_RotY33_((MtxFx33 *)&rotation, data_0203d210[sinCosIndex * 2], data_0203d210[sinCosIndex * 2 + 1]);
+        MTX_MultVec33((const VecFx32 *)&effectOffset, (const MtxFx33 *)&rotation, (VecFx32 *)&effectOffset);
         VEC_Add(&effectPosition, &effectOffset, &effectPosition);
 
         *(u16 *)((char *)pEffect + 0x80) = heading;

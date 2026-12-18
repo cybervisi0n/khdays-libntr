@@ -1,5 +1,8 @@
 /* Assemble result-screen values, records, ranks and reward factors. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct PlayerItemLimit { u16 itemId; short limit; } PlayerItemLimit;

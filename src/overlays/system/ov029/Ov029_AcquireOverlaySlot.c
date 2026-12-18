@@ -35,6 +35,10 @@
  *      NESTED ARRAY: `data_ov029_020b2f70[group].initFns[k]()`.
  */
 
+#include "nitro/fs/file.h"
+#include "nitro/fs/overlay.h"
+
+
 #include "game/engine.h"
 
 typedef void (*OverlayInitFn)(void);

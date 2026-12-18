@@ -5,6 +5,9 @@
  * slots at +0x514, resolves four bone indices off the rig, and finally raises the
  * three optional feature flags the config asked for. */
 
+#include "nnsys/g3d/binres/res_struct_accessor.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -107,16 +110,16 @@ test:
 
     bone = Ov044_GetBoneBase(object);
     *(int *)(object + 0x520) = bone != 0
-        ? NNS_G3dGetResDictIdxByName((void *)bone, &gOv085DonaldTgName) : -1;
+        ? NNS_G3dGetResDictIdxByName((void *)bone, (const NNSG3dResName *)(&gOv085DonaldTgName)) : -1;
     bone = Ov044_GetBoneBase(object);
     *(int *)(object + 0x518) = bone != 0
-        ? NNS_G3dGetResDictIdxByName((void *)bone, &gOv085DoHRName) : -1;
+        ? NNS_G3dGetResDictIdxByName((void *)bone, (const NNSG3dResName *)(&gOv085DoHRName)) : -1;
     bone = Ov044_GetBoneBase(object);
     *(int *)(object + 0x51c) = bone != 0
-        ? NNS_G3dGetResDictIdxByName((void *)bone, &gOv085DonaldRName) : -1;
+        ? NNS_G3dGetResDictIdxByName((void *)bone, (const NNSG3dResName *)(&gOv085DonaldRName)) : -1;
     bone = Ov044_GetBoneBase(object);
     *(int *)(object + 0x524) = bone != 0
-        ? NNS_G3dGetResDictIdxByName((void *)bone, &gOv085Bip01Name) : -1;
+        ? NNS_G3dGetResDictIdxByName((void *)bone, (const NNSG3dResName *)(&gOv085Bip01Name)) : -1;
 
     if (config->enableLowFlag != 0) {
         *(long long *)object |= 0x20;

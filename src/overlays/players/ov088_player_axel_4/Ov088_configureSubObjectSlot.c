@@ -1,8 +1,14 @@
+#include "stubs.h"
 /* Draws one sub-object slot in its visible states: loads its matrix for the entry, sets the polygon
  * id from the slot index, sends its scale and matrix to the geometry FIFO and runs its animation
  * channels. */
 
-extern void MI_Copy48B(int a, int b);
+#include "nitro/mi/memory.h"
+#include "nnsys/g3d/glbstate.h"
+#include "nnsys/g3d/model.h"
+#include "nnsys/g3d/sbc.h"
+
+
 
 
 
@@ -19,13 +25,13 @@ void Ov088_configureSubObjectSlot(int this, int entry, int p3) {
     case 6:
         switch (*(int *)entry) {
         case 0:
-            MI_Copy48B(this + 0x528, entry + 0x88);
+            MI_Copy48B((const void *)(this + 0x528), (void *)(entry + 0x88));
             break;
         case 1:
-            MI_Copy48B(this + 0x558, entry + 0x88);
+            MI_Copy48B((const void *)(this + 0x558), (void *)(entry + 0x88));
             break;
         }
-        NNS_G3dMdlSetMdlPolygonID(*(int *)(entry + 0x80), 2, p3 + 5);
+        NNS_G3dMdlSetMdlPolygonID((NNSG3dResMdl *)(*(int *)(entry + 0x80)), 2, p3 + 5);
         val = *(int *)(*(int *)(entry + 0x2c) + 0x1c);
         buf[0] = val;
         buf[1] = val;
@@ -33,7 +39,7 @@ void Ov088_configureSubObjectSlot(int this, int entry, int p3) {
         GX_SendFifoWords(0x1b, buf, 3);
         NNS_G3dGlbFlush();
         GX_SendFifoWords(0x17, (int *)(entry + 0x88), 0xc);
-        NNS_G3dDraw(entry + 0x28);
+        NNS_G3dDraw((void *)(entry + 0x28));
         break;
     default:
         break;

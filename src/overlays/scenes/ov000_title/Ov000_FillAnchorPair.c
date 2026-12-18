@@ -7,7 +7,7 @@ extern void Ov000_SetEntryPosition(int param_1, int param_2, void *buf);
 struct bf3 { unsigned int b0:1, b1:1, b2:1; };
 void Ov000_FillAnchorPair(int param_1, int param_2) {
     int buf[2];
-    int *r = (int *)Ov000_GetEntryPosition(param_1, param_2);
+    int *r = (int *)Ov000_GetEntryPosition(param_1, (int *)param_2);
     if (((struct bf3 *)(param_2 + 0x64))->b2) {
         buf[0] = r[0];
     } else {

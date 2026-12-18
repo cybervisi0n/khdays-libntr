@@ -3,20 +3,18 @@
  * offset 0x20 (3 groups x 2 lanes) reading each into a scratch buffer. Returns 1 when every access
  * succeeds, 0 on the first failure. Frees the scratch buffer on the way out. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
+#include "stubs.h"
 
 typedef struct Ov000ProbeTemplate {
     void *reserved;
     const void *source8;
 } Ov000ProbeTemplate;
 
-extern void *NNS_FndAllocFromDefaultExpHeapEx(
-    unsigned int size,
-    unsigned int alignment
-);
 extern void NNSi_FndFreeFromDefaultHeap(void *memory);
-extern void MI_CpuCopy8(const void *source, void *destination, unsigned int size);
-extern void MIi_CpuClearFast(int value, void *destination, unsigned int size);
 extern int Ov000_BackupWrite(
     unsigned int offset,
     void *buffer,

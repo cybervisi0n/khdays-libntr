@@ -1,5 +1,8 @@
 /* Copy or erase a clipped Mission Mode tilemap rectangle and mark its cell
  * buffer dirty for the next VRAM flush. */
+
+#include "nitro/mi/memory.h"
+
 #pragma opt_strength_reduction off
 #pragma opt_dead_assignments off
 
@@ -44,8 +47,6 @@ typedef struct Ov006CharacterSelectContext {
 
 extern Ov006CharacterSelectContext *data_ov006_02056664;
 extern void MIi_CpuCopy16(const void *source, void *destination, u32 size);
-extern void MIi_CpuClear16(u16 value, void *destination, u32 size);
-
 void Ov006_BlitCellBufferRegion(int entryAddress, int copy) {
     NNSG2dScreenData *screen;
     int row;

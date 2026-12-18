@@ -1,6 +1,8 @@
 /* Stores the spawn position and marks it set. */
 
-extern void MI_CpuCopy8();
+#include "nitro/mi/memory.h"
+
+
 extern int data_ov002_0207f62c;
 
 void Ov002_Field_SetSpawnPos(int arg0) {

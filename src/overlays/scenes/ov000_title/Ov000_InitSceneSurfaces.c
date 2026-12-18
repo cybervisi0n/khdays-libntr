@@ -12,6 +12,9 @@
  * rather than forking a rival name.
  */
 
+#include "nnsys/g2d/g2d_Font.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -52,7 +55,7 @@ void Ov000_InitSceneSurfaces(void) {
     Ov000SceneContext *context = NNSi_FndGetCurrentRootHeap();
 
     Ov000_InitResourceRecord(context->object_0088, gOv000UiThrThrTextPath);
-    NNS_G2dFontInitUTF16(context->resource_9658,
+    NNS_G2dFontInitUTF16((NNSG2dFont *)context->resource_9658,
                   data_ov000_0205ac3c->resource_9660);
 
     config.pPixels = context->resource_9658;

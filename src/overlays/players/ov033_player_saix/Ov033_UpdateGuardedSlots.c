@@ -2,8 +2,10 @@
  * the main effect (copying the owner's matrix) until its tracks finish, and ticks the six secondary
  * slots. */
 
+#include "nitro/mi/memory.h"
+
+
 extern int Ov022_IsState9Or6WithFlag200(int a);
-extern void MI_Copy48B(int dst, int src);
 extern unsigned short Sequence_UpdateTracks(int a, int b);
 extern void Ov033_ClearStateIfReadyWhenActive(int a, int b);
 
@@ -21,7 +23,7 @@ void Ov033_UpdateGuardedSlots(Self *self, int *node) {
         if (Ov022_IsState9Or6WithFlag200((int)self + 0x2f8 + 0x2000) == 0) node[0] = 0;
     }
     if (node[0] == 1) {
-        MI_Copy48B((int)self + 0x158 + 0x400, (int)node + 0x8c);
+        MI_Copy48B((const void *)((const void *)((int)self + 0x158 + 0x400)), (void *)((void *)((int)node + 0x8c)));
         if (Sequence_UpdateTracks((int)node + 0xc, self->f2aba) != 0) {
             node[0] = 2;
         }

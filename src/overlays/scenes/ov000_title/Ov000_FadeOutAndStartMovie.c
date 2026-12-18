@@ -12,6 +12,10 @@
  * and the function is 4 bytes short.
  */
 
+#include "nitro/fs/file.h"
+#include "nitro/fs/overlay.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

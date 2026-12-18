@@ -4,29 +4,27 @@
  * along the actor's heading (+0xa8), and builds its orientation at +0x84 as identity rotated by
  * the heading about Y and by the given roll about Z. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct { int m[9]; } Mtx33;
 
 extern void BindAnimTrack(void *animation, int track, void *table, short mode);   /* BindAnimTrack */
 extern void Anim_SetFrameWrapped(void *animation, int track, int frame);                /* Anim_SetFrameWrapped */
 extern void func_ov022_020ad44c(VecFx32 *out, char *self);
 
-extern void MTX_Identity33_(Mtx33 *m);
-extern void MTX_RotY33_(Mtx33 *m, int s, int c);
-extern void MTX_RotZ33_(Mtx33 *m, int s, int c);
-extern void MTX_Concat33(const Mtx33 *a, const Mtx33 *b, Mtx33 *out);
-extern void MI_Copy36B(const void *src, void *dst);
 extern short data_0203d210[];
 
 void Ov080_LaunchProjectile(char *self, char *slots, int roll, int mode)
 {
     VecFx32 pos;
     VecFx32 dir;
-    Mtx33 m;
-    Mtx33 mz;
-    Mtx33 my;
+    MtxFx33 m;
+    MtxFx33 mz;
+    MtxFx33 my;
     char *slot = 0;
     int i;
     char *p;

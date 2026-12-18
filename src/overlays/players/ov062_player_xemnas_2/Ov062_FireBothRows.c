@@ -2,6 +2,9 @@
  * slot position (4ef0), aims along the normalised +0x340 vector of the row, kind 7 from a slot,
  * speed 0x1100, and is handed to Ov022_SendPlacementMessage. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 /* One object, not two: the position vector is its head and the projectile fields are its
  * tail, which is why the ROM passes a single pointer. */
 

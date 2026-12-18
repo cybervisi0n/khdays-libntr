@@ -1,5 +1,7 @@
 /* Sets the orbit angle, recomputes the camera position and re-aims. */
 
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct {
@@ -30,7 +32,7 @@ extern const short data_0203d210[];
 extern void Ov002_TickCameraTransition(Ov002Actor *actor);
 extern void Ov002_ReaimActor(Ov002Actor *actor, int reaim);
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -52,9 +54,9 @@ void Ov002_Camera_SetOrbitAngle(Ov002Actor *actor, int angle)
     motion = actor->motion;
     motion->orbit.angle = angle;
     tableIndex = (motion->orbit.angle >> 4) * 2;
-    cosOffset = FX_Mul(data_0203d210[tableIndex + 1], motion->orbit.radius);
+    cosOffset = Local_FX_Mul(data_0203d210[tableIndex + 1], motion->orbit.radius);
     computedX = motion->base.x +
-                FX_Mul(data_0203d210[tableIndex], motion->orbit.radius);
+                Local_FX_Mul(data_0203d210[tableIndex], motion->orbit.radius);
     computedZ = motion->base.z + cosOffset;
     computedY = motion->base.y + motion->orbit.verticalTargetOffset;
     motion->computed.x = computedX;

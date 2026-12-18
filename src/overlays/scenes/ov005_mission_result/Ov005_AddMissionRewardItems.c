@@ -1,6 +1,9 @@
 /* Adds a mission's reward items: the completion reward when newly completed, the clear rewards when
  * newly cleared, and a random pick from each of its weighted tables. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov005MenuItemHeader {char data[0x24c];} Ov005MenuItemHeader;
@@ -11,7 +14,6 @@ extern Ov005Config data_ov005_0205b85c;
 extern CompletionCounts data_0204c32c;
 extern u8 data_0204c240;
 extern char *data_ov005_0205b80c;
-extern void MI_CpuFill8(void *,u8,u32);
 extern void MIi_CpuCopy16(const void *,void *,u32);
 extern u32 GameState_GetField(u32,u32);
 extern int GameState_IsFlagSet(u32);

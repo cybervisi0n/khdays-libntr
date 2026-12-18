@@ -1,5 +1,8 @@
 /* Allocates and loads page A, blits it, sets mode 2 and registers the per-frame tick. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov009MenuContext {
@@ -24,7 +27,6 @@ extern const char gOv009CampmenumngrName[];
 extern void  Ov009_SetHandlerA(int initArg);
 extern u32   Ov009_HandlerA_GetField10(void);
 extern void *NNSi_FndAllocFromDefaultExpHeap(u32 size);
-extern void  MI_CpuFill8(void *destination, int value, u32 size);
 extern void *Ov009_InvokeHandlerA(void *page);
 extern void  Ov009_HandlerA_Call2(void *page);
 extern void  Ov009_BlitConfigRegion(int sourceOffset, int size);

@@ -36,6 +36,9 @@
  * The +4 slot index is volatile: the ROM reloads it at every single use while happily
  * caching +2 right next to it, which is what a volatile field looks like. */
 
+#include "nitro/os/common/tick.h"
+
+
 extern long long Math_DivMod(int a, int b);
 extern unsigned long long func_02020374(unsigned long long a, unsigned long long b);
 

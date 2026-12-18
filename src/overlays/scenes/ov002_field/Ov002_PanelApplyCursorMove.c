@@ -2,6 +2,9 @@
  * then clears the old row's highlight and draws the new one for the panel's class (primary rows,
  * grid, item lists, entries). */
 
+#include "nnsys/fnd/list.h"
+
+
 #pragma opt_common_subs off
 #pragma opt_dead_assignments off
 

@@ -20,6 +20,9 @@
  * THUMB.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -44,7 +47,6 @@ extern const int data_ov002_0207e480[];
 extern int gOv002UiBtlBl101Path;
 
 extern Ov002MapPage *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *pDest, u8 nValue, u32 nSize);
 extern void Ov002_ForwardToSubDc_6(int nMode);
 extern void Ov002_FillMapRows(int a, int b, int c, int d, int e);
 extern int Ov002_ForwardToSubDc(int nId);

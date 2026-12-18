@@ -1,6 +1,10 @@
 /* State 0x21 handler: sends the attack command for the variant, faces the locked target (turning
  * the display object once) and returns the panel update step. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern void Ov085_PanelUpdate(void);
@@ -9,7 +13,6 @@ extern int func_ov022_020ad0c0(int self);
 
 
 
-extern int FX_Atan2Idx(int y, int x);
 
 void *Ov085_FaceTargetOnRequest21(int self, int req) {
     VecFx32 d;
@@ -24,7 +27,7 @@ void *Ov085_FaceTargetOnRequest21(int self, int req) {
             (*(void (**)(int, int))(self + 0x664))(self, 0x30);
         }
         if (Ov022_ValidateTargetRef(self) != 0) {
-            VEC_Subtract(func_ov022_020ad0c0(self), self + 0x8c + 0x400, &d);
+            VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(self)), (const VecFx32 *)(self + 0x8c + 0x400), &d);
             if (VEC_Mag(&d) != 0) {
                 VEC_Normalize(&d, &d);
             }

@@ -38,7 +38,7 @@ void Ov022_DestroyRoot(char *root) {
     Ov022Inner *in;
 
     ConstReturn1(root + 0x266c);
-    NNS_G3dRenderObjResetCallBack((Ov022Inner *)(*(char **)(root + 0x20) + 0x24));
+    NNS_G3dRenderObjResetCallBack((NNSG3dRenderObj *)(*(char **)(root + 0x20) + 0x24));
     in = (Ov022Inner *)(*(char **)(root + 0x20) + 0x24);
     if (in->f38 == 0) {
         in->flags &= ~1;

@@ -6,6 +6,9 @@
  * name, folds the three optional capability bits into the 64-bit flag word and hands the object
  * over. */
 
+#include "nnsys/g3d/binres/res_struct_accessor.h"
+
+
 #include "game/engine.h"
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
@@ -87,15 +90,15 @@ test:
     }
 
     b = bone(obj);
-    *(int *)(obj + 0x520) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, &gOv037LarxeneTgName) : -1;
+    *(int *)(obj + 0x520) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, (const NNSG3dResName *)(&gOv037LarxeneTgName)) : -1;
     b = bone(obj);
-    *(int *)(obj + 0x518) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, &gOv037LaHRName) : -1;
+    *(int *)(obj + 0x518) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, (const NNSG3dResName *)(&gOv037LaHRName)) : -1;
     b = bone(obj);
-    *(int *)(obj + 0x514) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, &gOv037LaHLName) : -1;
+    *(int *)(obj + 0x514) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, (const NNSG3dResName *)(&gOv037LaHLName)) : -1;
     b = bone(obj);
-    *(int *)(obj + 0x51c) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, &gOv037LarxeneRName) : -1;
+    *(int *)(obj + 0x51c) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, (const NNSG3dResName *)(&gOv037LarxeneRName)) : -1;
     b = bone(obj);
-    *(int *)(obj + 0x524) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, &gOv037Bip01Name) : -1;
+    *(int *)(obj + 0x524) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, (const NNSG3dResName *)(&gOv037Bip01Name)) : -1;
     if (cfg[3] != 0) {
         *(long long *)obj |= 0x20;
     }

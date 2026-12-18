@@ -1,14 +1,18 @@
 /* state entry for this boss: per message the flags/animation setup and the step function handed
  * back (0x21 -> Ov074_StepRiseState, 0x22 -> Ov074_VolleyStep). */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
+#include "stubs.h"
 
 extern int Ov022_IsSlotReady(unsigned int *obj);
 extern int *Anim_SetFrameWrapped(int node, int index, int value);
 
 
 
-extern int FX_Atan2Idx(int x, int z);
 extern int Ov022_ValidateTargetRef(char *self);
 extern VecFx32 *func_ov022_020ad0c0(char *self);
 extern char *data_ov074_020b9b80;
@@ -34,10 +38,10 @@ void *Ov074_EnterActorState(char *self, int msg) {
             (*(void (**)(char *, int))(self + 0x664))(self, 0x32);
         }
         if (Ov022_ValidateTargetRef(self) != 0) {
-            VEC_Subtract(func_ov022_020ad0c0(self), (const VecFx32 *)(self + 0x48c), &delta);
+            VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(self)), (const VecFx32 *)(self + 0x48c), &delta);
             delta.y = 0;
             if (VEC_Mag(&delta) != 0)
-                VEC_Normalize(&delta, &delta);
+                VEC_NormalizeRet(&delta, &delta);
             angle = (unsigned short)FX_Atan2Idx(-delta.x, -delta.z);
             node = *(int **)(self + 0x20);
             if ((node[0] & 0x20) == 0) {

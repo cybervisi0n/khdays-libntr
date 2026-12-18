@@ -10,6 +10,9 @@
  * ARM.
  */
 
+#include "nnsys/fnd/list.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

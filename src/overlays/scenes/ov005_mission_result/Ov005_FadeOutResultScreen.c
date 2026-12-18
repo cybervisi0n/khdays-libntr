@@ -1,5 +1,8 @@
 /* Fade out the sub-screen and advance to the finished result phase. */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

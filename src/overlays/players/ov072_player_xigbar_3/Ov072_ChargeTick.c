@@ -9,6 +9,9 @@
  * after raising bit 2 unless both bit 36 and +0x464 bit 7 hold). The timer advances by 0x1800
  * in single-player frames (3c40 == 1) or 0x1000. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -45,7 +48,7 @@ int Ov072_ChargeTick(char *self)
     }
     v = data_02041dc8;
     v.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &v, (VecFx32 *)(self + 0x98 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &v, (VecFx32 *)(self + 0x98 + 0x400));
     ((struct ActorBits *)(self + 0x694))->bFired = (*(int (**)(char *))(self + 0x668))(self);
     if (*(int *)(self + 0x4cc) >= 0x3000 && ((struct FlagBits2c30 *)(self + 0x2000 + 0xc30))->bReleased != 0) {
         func_ov022_0209190c(*(int *)(self + 0x2000 + 0x644));

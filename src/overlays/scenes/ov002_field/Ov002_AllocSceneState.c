@@ -17,12 +17,14 @@
  * 0x41<<2 materialisation the original uses.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 extern int  data_ov002_0207fa10;
 extern int  NNSi_FndAllocFromDefaultExpHeap(int size);
 extern void INITi_CpuClear32_0x01ff86fc(int data, void *dest, int size);
-extern void MI_CpuFill8(void *dest, int data, int size);
 
 void Ov002_AllocSceneState(void)
 {

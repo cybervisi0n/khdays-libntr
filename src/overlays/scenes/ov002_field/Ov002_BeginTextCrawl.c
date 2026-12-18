@@ -16,6 +16,9 @@
  * ARM.
  */
 
+#include "nitro/mi/memory.h"
+
+
 typedef struct {
     char pad0000[0x18];
     int nVramTarget;                    /* +0x18 */

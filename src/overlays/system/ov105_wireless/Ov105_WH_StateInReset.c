@@ -1,5 +1,7 @@
 /* WH_StateInReset (wh.c): go BUSY (3) and ask WM to reset (WM_Reset with
  * WH_StateOutReset); TRUE while the request runs, else record the error and FALSE. */
+
+
 extern void Ov105_WH_ChangeSysState(int mode);
 extern int Ov105_WM_Reset(void *cb);
 extern void Ov105_WH_SetError(int result);

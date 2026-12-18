@@ -5,6 +5,9 @@
  * variants 2..5 load a region-specific secondary resource into slot [2], and any
  * other value (0 or >5) is a fatal configuration error -> OS_Terminate. */
 
+#include "nitro/utest.h"
+
+
 #include "game/engine.h"
 
 extern void *NNSi_FndGetCurrentRootHeap(void);

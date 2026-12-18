@@ -3,13 +3,16 @@
  * -- turns the object to face it (FX_Atan2Idx of the normalised delta, minus half a turn) unless bit 5
  * of the node's flag word is already set. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 extern int func_ov022_020acf14();
 extern int Ov022_ValidateTargetRef();
 extern int func_ov022_020ad0c0();
 
 
 
-extern int FX_Atan2Idx();
 
 struct Obj {
     char pad0[0x20];
@@ -47,9 +50,9 @@ void Ov044_SetActionAnimation(struct Outer *outer, int sel)
     if (Ov022_ValidateTargetRef(obj) == 0) {
         return;
     }
-    VEC_Subtract(func_ov022_020ad0c0(obj), (char *)obj + 0x8c + 0x400, local);
-    if (VEC_Mag(local) != 0) {
-        VEC_Normalize(local, local);
+    VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(obj)), (const VecFx32 *)((char *)obj + 0x8c + 0x400), (VecFx32 *)local);
+    if (VEC_Mag((const VecFx32 *)local) != 0) {
+        VEC_Normalize((const VecFx32 *)local, (VecFx32 *)local);
     }
     {
         unsigned short v = (unsigned short)FX_Atan2Idx(-local[0], -local[2]);

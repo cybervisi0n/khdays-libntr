@@ -23,6 +23,9 @@
  * symbols. With one name the second read reuses the register already holding the
  * base and the second entry never exists. */
 
+#include "nnsys/fnd/list.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {

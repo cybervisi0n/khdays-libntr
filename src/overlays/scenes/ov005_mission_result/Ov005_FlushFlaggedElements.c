@@ -1,6 +1,6 @@
 /* Notify param_2 hook, then sweep ctx->items[] (base@+0xc, count@+0x30, stride
  * 0x38): for each element whose +0x14 word is nonzero, call
- * Ov005_InvokeElementCallback(ctx, element, arg). base/count reloaded per-iter (callees
+ * Ov005_InvokeElementCallback((int)ctx, element, arg). base/count reloaded per-iter (callees
  * may mutate *ctx). */
 extern void Ov005_ClearElementList(int ctx, int arg);
 extern void Ov005_InvokeElementCallback(int ctx, int element, int arg);

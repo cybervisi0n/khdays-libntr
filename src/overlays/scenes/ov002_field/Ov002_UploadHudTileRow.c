@@ -2,8 +2,10 @@
  * the far end of the table: index 3 - <current slot>. Ov105_WM_GetLinkLevel is
  * called twice and the first result discarded -- that is the ROM, not a
  * transcription slip. */
+
+#include "nitro/gx/gx_load.h"
+
 extern int Ov105_WM_GetLinkLevel(void);
-extern void GX_LoadBG3Char(void *src, unsigned int offset, unsigned int size);
 
 extern int data_ov002_0207fa18;
 

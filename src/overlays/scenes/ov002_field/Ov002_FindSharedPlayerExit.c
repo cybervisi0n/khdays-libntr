@@ -3,6 +3,9 @@
  * X/Y/Z calculation order, and bound-first comparisons for exact codegen.
  * Declarations k/i/j/context reproduce the original stack slot ordering. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct Ov002SessionActorFlags {
@@ -72,7 +75,7 @@ int Ov002_FindSharedPlayerExit(void)
                     if(nXMin<=pPos->x && nXMax>=pPos->x &&
                         nZMin<=pPos->z && nZMax>=pPos->z &&
                         nYMin<=pPos->y && nYMax>=pPos->y &&
-                        VEC_Distance(pPos,(VecFx32 *)(pShape+1))<=nRadius) {
+                        VEC_Distance(pPos,(const VecFx32 *)(pShape+1))<=nRadius) {
                         pCtx->aPlayerExitKeys[i]=pCtx->aapItems[j][k]->nKey;
                     }
                 }

@@ -1,7 +1,10 @@
 /* Maps all VRAM to LCDC and clears it, then clears OAM (hidden) and both palettes. */
 
+#include "nitro/gx/gx_vramcnt.h"
+#include "nitro/mi/memory.h"
 
-extern int MIi_CpuClearFast();
+
+
 
 
 void Ov001_ClearVideoMemory(void) {

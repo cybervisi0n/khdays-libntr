@@ -1,5 +1,5 @@
+#include "nitro/mi/memory.h"
 extern char *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *dst, int value, unsigned size);
 extern void *NNS_FndAllocFromDefaultExpHeapEx(unsigned size, int align);
 extern void MIi_CpuClearFast(int value, void *dst, unsigned size);
 extern void Ov002_AppendEntry(void *desc, void *handler, int arg);
@@ -15,6 +15,8 @@ extern int gOv002UiBtlBmLoBg002Path;
 
 /* Sets up the save/load page: clears the scene block, allocates and clears the 0x12c0-byte entry
  * table, builds the button, and registers the row renderer; returns the page's tick handler. */
+
+
 void *Ov002_SetupSaveSlotPage(void) {
     char *self = NNSi_FndGetCurrentRootHeap();
     data_ov002_0207f638 = self;

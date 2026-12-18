@@ -1,5 +1,8 @@
 /* Configure the main and sub display engines, fade registers, and cameras. */
 
+#include "nitro/gx/gx_vramcnt.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {

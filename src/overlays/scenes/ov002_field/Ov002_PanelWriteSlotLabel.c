@@ -17,6 +17,9 @@
  * what puts the resource pointer above the row in the callee-saved range.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 extern int Ov002_GetItemResource(int nItemId);

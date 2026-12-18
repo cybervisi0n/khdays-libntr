@@ -21,11 +21,14 @@
  * (Ghidra renders MsgDb_LoadDb with four arguments here. It takes TWO -- the ROM sets
  * only r0/r1, and there is a call between the first two uses that clobbers r2/r3.) */
 
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
+
+
 #include "game/engine.h"
 
 extern void Ov009_ClearStateFreeLists(int *self);
 extern int Ov009_LookupTypeCode(int a);
-extern void *NNS_FndGetNextListObject(void *list, void *cur);
 extern void MIi_CpuCopy32(const void *src, void *dst, unsigned int n);
 extern void Ov009_LayoutPanelEntry(int *self, int a, void *node, int idx);
 extern void Ov009_FoldPanelIntoTally(int *self, int base, unsigned long long covered, unsigned long long *m);
@@ -57,8 +60,8 @@ void Ov009_RebuildViewAndCountCells(int *self, int base, void *list, int p4) {
         MsgDb_LoadDb(0x13, 0xe);
         self[0x3a] = 1;
     }
-    for (node = NNS_FndGetNextListObject(list, 0); node != 0;
-         node = NNS_FndGetNextListObject(list, node)) {
+    for (node = NNS_FndGetNextListObject((NNSFndList *)list, (void *)0); node != 0;
+         node = NNS_FndGetNextListObject((NNSFndList *)list, (void *)node)) {
         Ov009_LayoutPanelEntry(self, *(unsigned short *)((char *)node + 0xa) * 0xa0 + base, node,
                             *(unsigned short *)((char *)node + 0xa));
         self[0] += *(unsigned short *)((char *)node + 8);
@@ -77,8 +80,8 @@ void Ov009_RebuildViewAndCountCells(int *self, int base, void *list, int p4) {
             }
         }
     }
-    for (node = NNS_FndGetNextListObject((char *)self + 8, 0); node != 0;
-         node = NNS_FndGetNextListObject((char *)self + 8, node)) {
+    for (node = NNS_FndGetNextListObject((NNSFndList *)(char *)self + 8, (void *)0); node != 0;
+         node = NNS_FndGetNextListObject((NNSFndList *)(char *)self + 8, (void *)node)) {
         if (*(int *)((char *)node + 0x14) == 0) {
             *(int *)((char *)node + 0x14) = 1;
         }

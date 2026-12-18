@@ -1,7 +1,9 @@
 /* Build a record via ov000_02056010, zero it (0x38 bytes), fill its fields from the args, attach
  * the ov000_02055fc0 result at +0x18, mark it active (+0x14=1) and return it. */
+
+#include "nitro/mi/memory.h"
+
 extern int Ov026_FindFreeElem(int a);
-extern void MI_CpuFill8(void *dst, int val, int size);
 extern int Ov026_FindActiveEntryById(int a, int b);
 int Ov026_AddElem(int a, int b, unsigned short c, unsigned short d, unsigned short e,
                         short f, short g, int h) {

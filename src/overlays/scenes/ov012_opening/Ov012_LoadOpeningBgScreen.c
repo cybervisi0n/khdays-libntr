@@ -1,6 +1,9 @@
 /* Loads the selected NNS G2D opening screen resource into BG0, BG1 or BG2 and advances the opening
  * timeline. */
 
+#include "nitro/gx/gx_load.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov012OpeningEvent {
@@ -17,9 +20,6 @@ typedef struct NNSG2dScreenData {
     u8 rawData[1];
 } NNSG2dScreenData;
 
-extern void GX_LoadBG0Scr(const void *pSource, u32 destinationOffset, u32 size);
-extern void GX_LoadBG1Scr(const void *pSource, u32 destinationOffset, u32 size);
-extern void GX_LoadBG2Scr(const void *pSource, u32 destinationOffset, u32 size);
 
 int Ov012_LoadOpeningBgScreen(void *pContext, u32 nThreadDelta,
                              Ov012OpeningEvent *pEvent) {

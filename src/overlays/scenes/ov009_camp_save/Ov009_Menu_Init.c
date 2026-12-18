@@ -1,6 +1,10 @@
 /* Allocates the menu context, opens the message containers, starts touch sampling, creates the
  * graphics objects, tile buffers and subsystems. */
 
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov009ObjectTemplate {
@@ -55,7 +59,6 @@ extern const char data_ov009_020562c0[];
 extern const char data_ov009_020562e0[];
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(u32 size);
-extern void  MI_CpuFill8(void *destination, int value, u32 size);
 extern void  LoadOverlaySync(int mode, int overlayId);
 extern void *Msg_OpenContainerAndReadHeader(const void *descriptor, int heapId);
 extern int   GetLanguage(void);
@@ -65,7 +68,6 @@ extern void *InstantiateClass(const void *descriptor, int value);
 extern void  Ov009_PushCannedDescriptors(void);
 extern void  Ov009_ClearActiveHandlers(void);
 extern void *NNS_FndAllocFromDefaultExpHeapEx(u32 size, int alignment);
-extern void  MIi_CpuClear16(int value, void *destination, u32 size);
 extern void  Tween_Clear(void *tween);
 extern void  Ov009_Container_Init(
     void *object, const Ov009ObjectTemplate *objectTemplate);
@@ -112,7 +114,7 @@ void Ov009_Menu_Init(void)
     data_ov009_020563e4[1]->field_9628 = 1;
     data_ov009_020563e4[1]->field_962c = 1;
     NNS_FndInitList(
-        data_ov009_020563e4[1]->activeWidgetList, 4);
+        (NNSFndList *)data_ov009_020563e4[1]->activeWidgetList, 4);
 
     data_ov009_020563e4[1]->brightness = -0x10000;
     data_ov009_020563e4[1]->blitPending = 1;

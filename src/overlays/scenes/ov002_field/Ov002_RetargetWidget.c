@@ -5,6 +5,9 @@
  * The chain is written as three separate assignments, each RE-READING the field
  * it just wrote -- the ROM rebuilds the address every time, so a held pointer or
  * a single value reused across the three loses it. */
+
+#include "nnsys/g3d/model.h"
+
 extern void RegisterSeqAndInit(void *self, int owner, int flags, int style);
 
 
@@ -19,7 +22,7 @@ typedef struct {
 
 void Ov002_RetargetWidget(Ov002Widget *self, int owner, void *source, int depth) {
     RegisterSeqAndInit(self, owner, 1, 0xe);
-    NNS_G3dMdlSetMdlPolygonIDAll(self->pRenderer, source);
+    NNS_G3dMdlSetMdlPolygonIDAll((NNSG3dResMdl *)self->pRenderer, source);
 
     self->nDepth2 = depth;
     self->nDepth1 = self->nDepth2;

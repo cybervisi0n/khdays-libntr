@@ -1,6 +1,9 @@
 
 /* The collision cast block, as the matched sources in src/calls spell it. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -76,7 +79,7 @@ void Ov002_PlaceSlotMarkerOnGround(Ov002PieceElement *pSlot)
         /* Written as a mask where another call truncates with a cast: mwcc would otherwise compute the
          * truncation once and keep it, while the ROM truncates again at each call. */
         if (EntityMgr_RayCastWithParams(nId & 0xffff, &params) == 0) {
-            VEC_Add(&vDown, &data_ov002_0207fa28[1]->aSpots[pSlot->nRow],
+            VEC_Add(&vDown, (const VecFx32 *)(&data_ov002_0207fa28[1]->aSpots[pSlot->nRow]),
                     &vAt);
         } else {
             vAt = data_ov002_0207fa28[1]->aSpots[pSlot->nRow];

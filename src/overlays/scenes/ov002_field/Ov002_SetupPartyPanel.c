@@ -1,7 +1,8 @@
+#include "nitro/mi/memory.h"
+#include "nnsys/g2d/load/g2d_NCL_load.h"
 typedef struct { int w[10]; } PanelCfg;
 
 extern char *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *dst, int value, unsigned size);
 extern int Obj_GetCurrent(void);
 extern int Archive_LoadFile(void *name, int slot);
 
@@ -18,6 +19,8 @@ extern int gOv002UiBtlFacePath;
 
 /* Sets the party panel up from the template config: clears the 0x7e8-byte block, opens the
  * roster (or marks it preloaded), builds the row renderer and loads the icon set. */
+
+
 void *Ov002_SetupPartyPanel(int preloaded) {
     PanelCfg cfg = data_ov002_0207de90;
     char *self = NNSi_FndGetCurrentRootHeap();

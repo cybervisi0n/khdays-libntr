@@ -2,6 +2,9 @@
  * far or too long, or has hit, bursts it (spawn effect, triple spread, local rumble), marks it
  * finished and releases its rig slots. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 struct bits1 { unsigned char b0 : 1; };
@@ -30,7 +33,7 @@ int Ov031_HomingApproachTriggerStep(void *param_1, int param_2, int param_3) {
     *(VecFx32 *)(param_2 + 0xcc) = s;
     func_ov022_02091540(param_2 + 0x28, param_3);
     if (*(char *)(param_2 + 2) != 3) {
-        if (VEC_Distance(param_2 + 0x10, &s) > iVar5[5]) {
+        if (VEC_Distance((const VecFx32 *)(param_2 + 0x10), &s) > iVar5[5]) {
             *(char *)(param_2 + 2) = 4;
         }
     }

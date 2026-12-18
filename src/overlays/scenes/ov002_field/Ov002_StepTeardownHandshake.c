@@ -2,6 +2,8 @@
 #include "nitro/types.h"
 #include "game/engine.h"
 
+#pragma opt_common_subs off
+#pragma opt_common_subs on
 extern char *data_ov002_0207fa14;   /* g_pOv002ObjectContext */
 
 extern void Ov002_SetCurrentSlotFlag1(int nArg);  /* Ov002_SetCurrentSlotFlag1 */
@@ -33,7 +35,6 @@ extern int Ov002_BuildSessionCommand(int nKind, void *pCmd);  /* send, or 0xffff
  * A send that comes back 0xffff could not reach the network, and the pass is
  * simply dropped so the next frame tries again.
  */
-#pragma opt_common_subs off
 int Ov002_StepTeardownHandshake(void)
 {
     char *pCtx;
@@ -75,4 +76,3 @@ int Ov002_StepTeardownHandshake(void)
     }
     return bDone;
 }
-#pragma opt_common_subs on

@@ -14,14 +14,15 @@
  *
  * THUMB -- verify with --thumb. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "game/engine.h"
 
 #include "game/config.h"
 extern void *data_0204be14;
 extern void *gGameState;
 
-extern void *MI_CpuFill8(void *dst, unsigned char v, unsigned int n);
-extern void MIi_CpuClear16(unsigned short v, void *dst, unsigned int n);
 extern void INITi_CpuClear32_0x01ff86fc(unsigned int v, void *dst, unsigned int n);
 
 void Ov000_SetupWorkArea(int slot) {

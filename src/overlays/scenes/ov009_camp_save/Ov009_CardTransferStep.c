@@ -22,6 +22,10 @@ extern void *data_0204be14;
  *    debris left in r2.
  *  - the context global must be written out at every use.  Caching it in a
  *    local `ctx` is hand-CSE and moves it from r1 to r2. */
+
+#include "nitro/card/backup.h"
+#include "nitro/card/common.h"
+
 int Ov009_CardTransferStep(void) {
     int rc;
     unsigned int done;

@@ -1,16 +1,10 @@
 /* Arms a periodic alarm that re-arms itself (used by the protection checks). */
 
+#include "nitro/os/common/tick.h"
+#include "nitro/os/common/alarm.h"
+
+
 #include "nitro/types.h"
-
-typedef void (*OSAlarmHandler)(void *arg);
-
-typedef struct OSAlarm {
-    OSAlarmHandler handler;
-    void *arg;
-    u32 pad_08[5];
-    s64 period;
-    s64 fire;
-} OSAlarm;
 
 typedef struct Ov004Context {
     char pad_0000[0x55ec];
@@ -22,8 +16,6 @@ extern Ov004Context *data_ov004_02051384;
 
 
 
-extern void OS_SetPeriodicAlarm(OSAlarm *alarm, s64 fire, s64 period,
-                          OSAlarmHandler handler, void *arg);
 
 void Ov004_RearmIdleAlarm(void *arg) {
     register char *alarmBase;

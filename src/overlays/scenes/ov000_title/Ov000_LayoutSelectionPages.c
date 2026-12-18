@@ -14,6 +14,9 @@
  * register) -- same demotion-ladder crack as Ov000_MatchRecipeAndApply. vec must be
  * declared before pos. */
 
+#include "nitro/utest.h"
+
+
 #include "nitro/types.h"
 #include "game/archive.h"
 

@@ -2,6 +2,7 @@
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
+#include "nitro/fx/fx_vec.h"
 extern char *Ov002_ClaimPoolEntry(char *pClass, int nSlot);
 extern int Ov002_GetCtxTableByte(int nSlot);
 extern int Actor_ArmWithMessage(int nNode, int nZero, void *pObj, void *pParams,
@@ -22,6 +23,8 @@ extern void *Ov002_ElementPhase_WatchStateBit(char *pElement);
  * copied in, the slot, handler, game-state descriptor and name are stamped,
  * and the class's kind decides which of the four modes get a track.
  */
+
+
 char *Ov002_SpawnActorElement(char *pClass, int nSlot, int nRoom,
                           u16 wStateField, unsigned char bStateWidth,
                           const char *pName, signed char bTrackIndex,

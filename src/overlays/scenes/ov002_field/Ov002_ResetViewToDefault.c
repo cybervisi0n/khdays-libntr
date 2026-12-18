@@ -16,6 +16,11 @@
  * zero-stores go in descending offset order within every vector.
  */
 
+#include "nitro/fx/fx_mtx43.h"
+#include "nitro/fx/fx_mtx44.h"
+#include "nnsys/g3d/glbstate.h"
+
+
 /* Global camera-commit state (GX dirty flags + cached vectors, NNS_G3dGlb). */
 
 #include "nitro/fx/fx.h"
@@ -32,10 +37,6 @@ extern struct {
 extern char data_0204739c[];   /* projection matrix output */
 extern char data_020473e0[];   /* view (look-at) matrix output */
 
-extern void MTX_OrthoW(int a, int b, int c, int d, int e, int f, int g,
-                          void *projOut);
-extern void MTX_LookAt(const VecFx32 *pos, const VecFx32 *up,
-                          const VecFx32 *target, void *viewOut);
 
 void Ov002_ResetViewToDefault(void)
 {

@@ -9,6 +9,13 @@
  * far is handed back and the caller is told the movie will not play.
  */
 
+#include "nitro/fs/file.h"
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/tick.h"
+#include "nitro/os/common/system.h"
+#include "nitro/os/common/alarm.h"
+
+
 #include "nitro/types.h"
 
 #define TICK_BASE   0x00ffb0ffu
@@ -72,7 +79,6 @@ extern int gOv024MobiclipIntrName;
 extern struct MobiClipFrameTimer *data_ov024_02093a3c[3];
 
 
-extern void MI_CpuFill8(void *pDest, int nValue, u32 nSize);
 
 extern void *NNS_FndAllocFromDefaultExpHeapEx(u32 nSize, int nAlignment);
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);
@@ -107,7 +113,7 @@ int Ov024_MobiClip_OpenStreams(struct MobiClipOpenRequest *pRequest)
     pBank = &data_ov024_02093a48;
     ((int *)&data_ov024_0209ba48)[0x39] = 0;
     for (i = 0; i < 3; i++) {
-        FS_InitFile(pBank->aFiles[i]);
+        FS_InitFile((FSFile *)pBank->aFiles[i]);
         apSlots[i] = 0;
     }
 
@@ -200,7 +206,7 @@ int Ov024_MobiClip_OpenStreams(struct MobiClipOpenRequest *pRequest)
         apSlots[i]->nFrontBuffer = 0;
         apSlots[i]->bPresented = 1;
         OS_InitAlarm();
-        OS_CreateAlarm(apSlots[i]->alarm);
+        OS_CreateAlarm((OSAlarm *)apSlots[i]->alarm);
         apSlots[i]->nConsumed = 0;
         apSlots[i]->nDecoded = 0;
         apSlots[i]->nPresented = 0;

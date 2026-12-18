@@ -3,6 +3,9 @@
  * splice the record into the list in ascending key order. Fails when the key
  * has no slot, the slot index is out of range or every record is taken. */
 
+#include "nnsys/fnd/list.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {
@@ -40,11 +43,6 @@ extern Ov002PanelSession *data_ov002_0207f620;
 
 extern Ov002PanelSubEntry *NNS_FndGetNextListObject(NNSFndList *pList,
                                                     Ov002PanelSubEntry *pPrev);
-extern void NNS_FndAppendListObject(NNSFndList *pList,
-                                    Ov002PanelSubEntry *pObject);
-extern void NNS_FndInsertListObject(NNSFndList *pList,
-                                    Ov002PanelSubEntry *pBefore,
-                                    Ov002PanelSubEntry *pObject);
 extern int Ov002_FindSlotByKey(unsigned int nKey);
 extern int Ov002_CountSecondListEntries(void);
 

@@ -7,6 +7,7 @@
  * pool layout in the ov106 event scene; the ov023 source is the analysed one. */
 
 #include "nitro/types.h"
+#include "stubs.h"
 
 typedef struct Fx32Pair {
     int  x;                   /* 0x00 */

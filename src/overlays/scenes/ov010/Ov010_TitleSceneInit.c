@@ -12,6 +12,11 @@
  * fix is the palette header: one 4-byte struct copy, not two halfword stores.
  */
 
+#include "nitro/gx/gx_load.h"
+#include "nitro/gx/gx_vramcnt.h"
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/heap.h"
 
@@ -62,7 +67,6 @@ extern void SetGameMode(int value);
 
 
 extern void *G2_GetBG3ScrPtr(void);
-extern void MIi_CpuClearFast(int value, void *dest, int size);
 
 extern void Ov010_BindResourceHandle(Ov010Context *context, char *name);
 extern void *Ov010_GetVarRecordByIndex(Ov010Context *context, int flag);

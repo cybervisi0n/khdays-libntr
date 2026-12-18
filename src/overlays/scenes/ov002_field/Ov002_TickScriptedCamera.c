@@ -5,6 +5,8 @@ extern void *NNSi_FndGetCurrentRootHeap(void);
 extern int QueryActiveStateOrDelegate(void);
 extern int *GetEntryField20ByIndex(int nPlayer);
 extern void *Obj_GetCurrent(void);   /* the active scene */
+
+
 extern int GetFrameRateMode(void);     /* 0: 30 fps, 1: 20 fps, 2: 60 fps */
 extern int Session_IsActive(void);     /* session active */
 
@@ -28,7 +30,7 @@ extern int Ov002_UpdateCameraDistance(int nSelector);
 extern unsigned char data_0204be04;
 extern short data_0203d210[];   /* angle sin/cos table, 4 bytes per entry */
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -200,9 +202,9 @@ void *Ov002_TickScriptedCamera(void)
         nCos = data_0203d210[(nAngle >> 4) * 2 + 1];
         switch (pEntry[3]) {
         case 2:
-            nZ = vAnchor.z - FX_Mul(nCos, 0x2000);
+            nZ = vAnchor.z - Local_FX_Mul(nCos, 0x2000);
             nY = vAnchor.y;
-            nX = vAnchor.x - FX_Mul(nSin, 0x2000);
+            nX = vAnchor.x - Local_FX_Mul(nSin, 0x2000);
             vAnchor.x = nX;
             vAnchor.y = nY;
             vAnchor.z = nZ;

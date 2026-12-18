@@ -13,6 +13,9 @@
  * ARM.
  */
 
+#include "nnsys/g2d/g2d_Font.h"
+
+
 #include "nnsys/g2d.h"
 
 extern int data_ov002_0207f624;

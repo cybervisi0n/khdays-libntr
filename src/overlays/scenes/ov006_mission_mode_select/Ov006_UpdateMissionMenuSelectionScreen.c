@@ -1,6 +1,9 @@
 /* Mission selection screen: reads the menu input, requests the chosen menu state with a sound, and
  * draws the option text rows and cursor; returns the next state. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -46,7 +49,6 @@ extern void *Ov006_GetVarRecordByIndex(void *resource, u32 index);
 extern void Ov006_MissionDrawTextRunFwd(void *text, int x, int y, int style, int layer, int align,
                                         int visible);
 extern u16 Ov006_GetMissionOptionMask(void);
-extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern void Ov006_CopyMissionOptionTextRows(void *destination);
 extern void Ov006_MissionToggleSlotVisible(int visible);
 extern void Ov006_SetMissionCursorSelection(int selection);

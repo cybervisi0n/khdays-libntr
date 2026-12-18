@@ -1,13 +1,11 @@
 /* vecAim + phase.vecMark rotated about Y by the node heading (angle - 0x8000 + 0x8000, /16 into the
  * sin/cos table); struct return. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
-
-typedef struct { int m[9]; } MtxFx33;
-
-extern void MTX_RotY33_(MtxFx33 *m, int s, int c);
-extern void MTX_MultVec33(const VecFx32 *v, const MtxFx33 *m, VecFx32 *out);
-
 extern char *data_ov074_020b9b80;
 extern short data_0203d210[];
 
@@ -26,7 +24,7 @@ VecFx32 Ov074_GetMarkPoint(char *self) {
     a = (unsigned short)(*(unsigned short *)(*(char **)(self + 0x20) + 0x80) - 0x8000) + 0x8000;
     i = a >> 4;
     MTX_RotY33_(&m, data_0203d210[i * 2], data_0203d210[i * 2 + 1]);
-    MTX_MultVec33((VecFx32 *)(blk2 + 0x124), &m, &v);
+    MTX_MultVec33((const VecFx32 *)((VecFx32 *)(blk2 + 0x124)), &m, (VecFx32 *)&v);
     VEC_Add(&v, &p, &p);
     return p;
 }

@@ -10,6 +10,9 @@
  * Lever: the slot callback takes (self, 0) -- the zero of the six velocity stores is still live
  * in r1 at the blx, which is why the ROM colours it r1 and re-materialises it for state 0. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -42,7 +45,7 @@ void *Ov086_HoverStep(char *self)
     }
     step = sample;
     step.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
     (*(int (**)(char *))(self + 0x668))(self);
     if ((*(u16 *)(self + 0x1a) & 1) == 0 || Ov022_IsState9Or6WithFlag200(self + 0x2f8 + 0x2000) == 0) {
         if (*(int *)(rig + 0x358) > 1) {

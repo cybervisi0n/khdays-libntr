@@ -11,6 +11,10 @@
  * THUMB.
  */
 
+#include "nnsys/g2d/load/g2d_NCL_load.h"
+#include "nnsys/g2d/load/g2d_NSC_load.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {

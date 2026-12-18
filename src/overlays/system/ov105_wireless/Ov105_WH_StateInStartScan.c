@@ -1,3 +1,7 @@
+#define NITRO_WM_H_
+#define NITRO_MB_H_
+#define WM_NUM_MAX_CHILD 15
+#define WM_SIZE_CHILD_SSID 24
 
 #include "nitro/types.h"
 #include "nitro/os.h"
@@ -6,6 +10,11 @@ typedef void *OSMessage;
 typedef void (*WMCallbackFunc)(void *arg);
 
 /* NitroSDK WM (wireless manager) library, ARM9 side, as linked into ov105. */
+
+#include "nitro/gx/gx.h"
+#include "nitro/os/common/message.h"
+#include "nitro/pxi/common/fifo.h"
+
 #define WM_FIFO_BUF_SIZE        256
 #define WM_ARM9WM_BUF_SIZE      512
 #define WM_ARM7WM_BUF_SIZE      (256 + 512)

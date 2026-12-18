@@ -7,6 +7,10 @@
  * two body lines at 0x10/0xf and 0x10/0x1e) and enqueue the three surfaces.
  * config1's first word is decremented when flag +0x4acc is set. */
 
+#include "nitro/mi/memory.h"
+#include "nnsys/g2d/g2d_Font.h"
+
+
 #include "nitro/types.h"
 
 typedef struct TileSurfaceCfg {
@@ -40,7 +44,6 @@ extern Ov000TextSceneContext *data_ov000_0205ac24;
 
 extern void Ov000_InitResourceRecord(void *object, const char *resourceName);
 extern void *G2S_GetBG3ScrPtr(void);
-extern void MIi_CpuClearFast(int value, void *destination, u32 size);
 extern void TileSurface_InitAndUpload4bpp(void *surface, const TileSurfaceCfg *config);
 extern void Obj_InvokeInnerVtable4(void *surface);
 extern int *Ov000_GetVarRecordByIndex(void *object, int index);
@@ -58,7 +61,7 @@ void Ov000_BuildPageTextSurfaces(void)
         config1.nUnk00 -= 1;
     }
 
-    NNS_G2dFontInitUTF16(data_ov000_0205ac24->resourceStorage,
+    NNS_G2dFontInitUTF16((NNSG2dFont *)data_ov000_0205ac24->resourceStorage,
                   data_ov000_0205ac24->resource);
     Ov000_InitResourceRecord(data_ov000_0205ac24->messageArchive,
                         gOv000UiLoadLrdTextPath_2);

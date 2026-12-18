@@ -12,8 +12,11 @@
  * pair of induction variables, and the counter is declared before the node.
  */
 
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
+
+
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int nSize);
-extern void MI_CpuFill8(void *pDst, int nValue, unsigned int nSize);
 extern void *NNS_FndAllocFromDefaultExpHeapEx(unsigned int nSize, int nAlign);
 extern void MIi_CpuCopy16(void *pSrc, void *pDst, unsigned int nSize);
 extern void MIi_CpuClear16(int nValue, void *pDst, unsigned int nSize);

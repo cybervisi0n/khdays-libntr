@@ -17,6 +17,9 @@
  * register and sinks the +0xc load to the bottom of its block.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {

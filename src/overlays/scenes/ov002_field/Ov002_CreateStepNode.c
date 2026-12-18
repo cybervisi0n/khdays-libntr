@@ -1,7 +1,10 @@
 /* Allocate a 0x10-byte step node, zero it, store the caller's callback in its
  * first word and append it to the menu root's list at +0xa4. Returns the node. */
+
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
+
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
-extern void MI_CpuFill8(void *dst, unsigned char value, unsigned int size);
 
 
 extern char *data_ov002_0207f60c;

@@ -13,6 +13,9 @@ extern int data_ov057_020b74a0;
 
 /* Ticks the charge phase, then either advances to mode 0x22 or clears both
  * motion vectors and finishes the actor once its charge sequence ends. */
+
+#include "nitro/fx/fx_vec.h"
+
 int Ov057_TickChargeActor(int pActor)
 {
     VecFx32 zero;
@@ -38,7 +41,7 @@ int Ov057_TickChargeActor(int pActor)
 
     delta = zero;
     delta.y = 0;
-    VEC_Add((VecFx32 *)(pActor + 0x498), &delta,
+    VEC_Add((const VecFx32 *)(pActor + 0x498), &delta,
             (VecFx32 *)(pActor + 0x498));
     (*(ActorHook *)(pActor + 0x668))(pActor);
 

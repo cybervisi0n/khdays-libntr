@@ -5,6 +5,9 @@
  * ARM: 1220 bytes, 46 relocations, byte-exact.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 #include "game/archive.h"

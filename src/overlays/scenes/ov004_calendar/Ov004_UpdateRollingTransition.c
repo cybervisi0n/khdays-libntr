@@ -1,6 +1,9 @@
 /* Rolls the calendar digits towards the target day with an eased curve and moves on when it
  * arrives. */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 
 typedef struct { short nSin, nCos; } FxSinCos;

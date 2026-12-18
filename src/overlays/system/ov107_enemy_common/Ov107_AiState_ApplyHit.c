@@ -1,6 +1,9 @@
 /* Tentative reconstruction of the coordinate type; wrapper copies retain the
  * unread coordinate stores present in the ROM, as in Ov107_BuildAndSendUpdate. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -119,7 +122,7 @@ struct ReactionConstants { struct FourBytes masks, values; u8 field_08[8]; };
 extern const struct ReactionConstants data_ov107_020cb628;
 extern const struct Message12 data_ov107_020cb64c;
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -195,7 +198,7 @@ int Ov107_AiState_ApplyHit(struct Obj *obj, struct HitSource *source, struct Hit
         }
     }
     if (obj->field_1a0 != 0 && (packet->flagsLo & 8) && (packet->flagsHi & 4)) {
-        packet->normal.y = FX_Mul(packet->normal.y, obj->field_1a0->field_64 << 4);
+        packet->normal.y = Local_FX_Mul(packet->normal.y, obj->field_1a0->field_64 << 4);
     }
     if (obj->field_1d0 != 0) {
         VecFx32 savedNormal;
@@ -214,7 +217,7 @@ int Ov107_AiState_ApplyHit(struct Obj *obj, struct HitSource *source, struct Hit
                         int chance = packet->field_1c << 12;
                         if ((packet->flagsHi & (1 << masks[i])) &&
                             !(obj->field_1b0 & (1 << masks[i])) && !(values[i] & obj->field_1c4)) {
-                            chance = FX_Mul(chance, 0x1000 - obj->field_1b4[i]);
+                            chance = Local_FX_Mul(chance, 0x1000 - obj->field_1b4[i]);
                             if (chance < 0) chance = 0;
                             if (chance > 0x64000) chance = 0x64000;
                             if (RandRange(0x1000, 0x64000) <= chance) {
@@ -242,7 +245,7 @@ int Ov107_AiState_ApplyHit(struct Obj *obj, struct HitSource *source, struct Hit
                         case 8:
                             obj->field_2e0 = 0x6000;
                             if (obj->field_1a0 == 0) obj->field_2ec = 0x1000;
-                            else obj->field_2ec = FX_Mul(0x1000, obj->field_1a0->field_64 << 4);
+                            else obj->field_2ec = Local_FX_Mul(0x1000, obj->field_1a0->field_64 << 4);
                             break;
                         }
                     }
@@ -274,7 +277,7 @@ int Ov107_AiState_ApplyHit(struct Obj *obj, struct HitSource *source, struct Hit
                         before > obj->field_314[i].field_00 && obj->field_314[i].field_00 >= after &&
                         RandRange(0, 0x1000) <= obj->field_314[i].field_04) {
                         struct Manager *manager = Ov107_GetActorManager();
-                        accumulated += FX_Mul(FX_Mul(obj->field_1a0->field_50 * obj->field_314[i].field_08,
+                        accumulated += Local_FX_Mul(Local_FX_Mul(obj->field_1a0->field_50 * obj->field_314[i].field_08,
                                                       manager->field_8c), obj->field_2f8);
                     }
                 }

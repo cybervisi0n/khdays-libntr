@@ -3,10 +3,12 @@
  * u16 reads truncated to bytes). node[4] is a bool (source field 0xc == 1). Finally parse
  * four sub-values out of param_2 via Ov004_DupWideString, threading the cursor. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
-extern void MI_CpuFill8(void *dst, int val, unsigned int size);
 extern short *Ov004_DupWideString(short **cursor, short *in);
 unsigned int *Ov004_BuildRecordNode(int param_1, short *param_2) {
     short *cur;

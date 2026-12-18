@@ -1,8 +1,8 @@
+#include "nitro/os/ARM9/cache.h"
 /* Re-encrypt the instructions back to the range's opening key. */
 
 extern int Ov028_RC4_InitAndEncryptInstructions(int key, int data, int out, int nbytes);
 
-extern void IC_InvalidateRange(unsigned int addr, int size);
 
 void Ov028_DSProt_Encryptor_EndRange(unsigned int *ctx) {
     unsigned char key[16];
@@ -32,6 +32,6 @@ void Ov028_DSProt_Encryptor_EndRange(unsigned int *ctx) {
         w = ctx[i + 1];
     }
     if (i != 0) Ov028_RC4_InitAndEncryptInstructions((int)key, (int)(ctx + 1), (int)(ctx + 1), i << 2);
-    DC_FlushRange((unsigned int)(ctx + 1), i << 2);
-    IC_InvalidateRange((unsigned int)(ctx + 1), i << 2);
+    DC_FlushRange((const void *)(ctx + 1), i << 2);
+    IC_InvalidateRange((void *)(ctx + 1), i << 2);
 }

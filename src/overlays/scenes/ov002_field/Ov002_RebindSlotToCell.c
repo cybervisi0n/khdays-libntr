@@ -15,6 +15,9 @@
  * and +0x06 go through a signed short view, because the ROM reloads them with
  * ldrsh. */
 
+#include "nnsys/g3d/binres/res_struct_accessor.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

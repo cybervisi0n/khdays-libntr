@@ -9,6 +9,9 @@
  * ROM's two pool anchors and the unfolded `orr #0x1f; orr #0x20`; the loop counters need `col` at
  * function scope and row / counter / rowBase zeroed in that order. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/archive.h"
 

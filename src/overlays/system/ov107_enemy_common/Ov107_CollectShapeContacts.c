@@ -1,6 +1,9 @@
 /* Walks the shape list (boxes/cylinders), collecting the contact points and push direction for the
  * sphere. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct Quat {
@@ -134,10 +137,10 @@ void Ov107_CollectShapeContacts(Pair *pair, int step, ShapeList *list, int unuse
                 closest.x = x;
                 closest.y = y;
                 closest.z = z;
-                VEC_Subtract(&sphere->center, &box.center, &initialDifference);
-                VEC_Subtract(&sphere->center, &closest, &unusedDifference);
+                VEC_Subtract((const VecFx32 *)&sphere->center, (const VecFx32 *)&box.center, &initialDifference);
+                VEC_Subtract((const VecFx32 *)&sphere->center, &closest, &unusedDifference);
                 outPoints[*count] = closest;
-                VEC_Subtract(&closest, &box.center, &difference);
+                VEC_Subtract(&closest, (const VecFx32 *)&box.center, &difference);
                 VEC_Normalize(&difference, &difference);
                 VEC_Add(outDirection, &difference, outDirection);
                 VEC_Normalize(outDirection, outDirection);

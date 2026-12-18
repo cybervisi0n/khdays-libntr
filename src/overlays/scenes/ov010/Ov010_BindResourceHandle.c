@@ -10,7 +10,9 @@
  * for the result and `off` has to go somewhere else. Declaring it void let the
  * allocator reuse r0 and no rewriting of the body could ever undo that.
  */
-extern void MI_CpuFill8(void *dest, int val, int size);
+
+#include "nitro/mi/memory.h"
+
 
 typedef struct {
     int offset;   /* payload starts this many bytes into the file */

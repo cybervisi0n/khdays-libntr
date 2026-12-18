@@ -8,6 +8,10 @@
 /* Ov006_MissionPeerSyncState -- synchronize Mission Mode peer names and
  * presence latches while the scene connection state advances. */
 
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/ownerInfo.h"
+
+
 typedef void (*MissionCallback)(void);
 
 #define MISSION_CONTEXT (data_ov006_020565e4.pContext)
@@ -16,13 +20,11 @@ extern u16 data_ov006_02056600[];
 extern void Ov105_WH_SetGgid(u32 value);
 
 extern u16 *StrCopy16(u16 *dst, const u16 *src);
-extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 extern void Ov105_WH_StartMeasureChannel(void);
 extern void Ov006_MissionStartTransition(void);
 extern unsigned short WH_GetBitmap(void);
 extern int Ov006_GetPeerTileUploadPending(int peerIndex);
 extern void Ov006_UploadSlotTiles(int peerIndex, u16 *name, u32 size);
-extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern void Ov006_RefreshSelectionSendBlock(void);
 extern int Ov006_MissionIsTransitionDone(void);
 extern int Ov006_SendNetworkPacket(const void *payload, u32 payloadSize);

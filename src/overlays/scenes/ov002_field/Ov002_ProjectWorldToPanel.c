@@ -10,11 +10,11 @@
  * ARM.
  */
 
-#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_mtx43.h"
+#include "nitro/fx/fx_mtx44.h"
 
-typedef struct {
-    fx32 a[12];
-} MtxFx43;
+
+#include "nitro/fx/fx.h"
 
 typedef struct {
     fx32 a[16];
@@ -34,13 +34,6 @@ typedef struct {
 
 extern int data_ov002_0207f628;
 
-extern void MTX_LookAt(const VecFx32 *pCamPos, const VecFx32 *pCamUp,
-                          const VecFx32 *pTarget, MtxFx43 *pOut);
-extern void MTX_Copy43To44_(const MtxFx43 *pSrc, MtxFx44 *pDst);
-extern void MTX_Concat44(const MtxFx44 *pA, const MtxFx44 *pB, MtxFx44 *pDst);
-extern void MTX_Copy44To43_(const MtxFx44 *pSrc, MtxFx43 *pDst);
-extern void MTX_MultVec43(const VecFx32 *pVec, const MtxFx43 *pMtx,
-                          VecFx32 *pOut);
 
 void Ov002_ProjectWorldToPanel(VecFx32 *pOut, const VecFx32 *pIn,
                          const Ov002Camera *pCam)

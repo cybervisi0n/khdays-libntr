@@ -21,6 +21,10 @@
  * walker, which is what fixes the order the two initialisations come out in.
  */
 
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -53,7 +57,6 @@ extern int gOv002UiBtlMagicTextPath[];
 extern void *NNSi_FndGetCurrentRootHeap(void);
 
 
-extern void MI_CpuFill8(void *pDst, int nValue, unsigned int nSize);
 extern long long func_02020400(int nNum, int nDen);
 
 extern int Ov002_GetPanelField0058(void);
@@ -168,10 +171,10 @@ Ov002PanelStepFn Ov002_CreatePanelSession(Ov002PanelSetup *pReq)
     Ov002_LoadIconSet();
     Ov002_PanelRefreshCurrentMode();
 
-    i = Ov002_Ctx_FindActiveEntryByTag(2);
+    i = Ov002_Ctx_FindActiveEntryByTag((int)2);
     Ov002_Ctx_SetTagTrackerNodeArmed_6(i, 0);
     Ov002_Ctx_SetTagTrackerNodeArmed_5(i, 1);
-    Ov002_Ctx_SetTagTrackerNodeArmed_6(Ov002_Ctx_FindActiveEntryByTag(2), 0);
+    Ov002_Ctx_SetTagTrackerNodeArmed_6(Ov002_Ctx_FindActiveEntryByTag((int)2), 0);
 
     if (Ov002_GetPanelField0058() != 0) {
         Ov002_PanelSetHelpVisible(0);

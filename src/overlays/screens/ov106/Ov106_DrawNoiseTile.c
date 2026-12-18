@@ -7,7 +7,11 @@
  * PROVENANCE: byte-identical twin of ov023's Ov023_DrawNoiseTile (Ov023_DrawNoiseTile), same code and
  * pool layout in the ov106 event scene; the ov023 source is the analysed one. */
 
+#include "nnsys/g3d/glbstate.h"
+
+
 #include "nitro/types.h"
+#include "stubs.h"
 #include "nitro/fx/fx.h"
 
 typedef struct Fx32Pair {

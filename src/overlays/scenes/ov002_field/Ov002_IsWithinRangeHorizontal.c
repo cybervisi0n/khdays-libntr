@@ -7,6 +7,9 @@
  * the range param_1[0x20].
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 
@@ -20,5 +23,5 @@ int Ov002_IsWithinRangeHorizontal(int param_1, void *param_2)
     b = *(VecFx32 *)param_2;
     a.y = 0;
     b.y = 0;
-    return VEC_Distance(&a, &b, 0) <= *(int *)(param_1 + 0x20);
+    return VEC_Distance(&a, (const VecFx32 *)&b) <= *(int *)(param_1 + 0x20);
 }

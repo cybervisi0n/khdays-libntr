@@ -8,6 +8,9 @@
  * set it always runs RequestQueue_SetOrPushKind3(0x14); otherwise Session_IsActive gets to veto,
  * and only if that returns 0 does SetSelectionIfChanged(0x1e) run. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "game/engine.h"
 
 typedef struct {
@@ -25,7 +28,6 @@ typedef struct {
 } Ov005Config;
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *dst, unsigned char value, unsigned int size);
 extern void Ov005_InitializeGraphics(void);
 extern void Ov005_InitializeResultConfiguration(void);
 extern void *InstantiateClass(const void *res, int a);

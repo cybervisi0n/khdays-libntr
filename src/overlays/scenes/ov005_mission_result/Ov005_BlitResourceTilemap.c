@@ -1,6 +1,9 @@
 /* Copies (or clears) a rectangle of a resource tilemap into its row buffer, clipped to the screen,
  * and marks the buffer dirty. */
 
+#include "nitro/mi/memory.h"
+
+
 #pragma opt_strength_reduction off
 
 #include "nitro/types.h"

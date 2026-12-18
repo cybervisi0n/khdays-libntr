@@ -5,6 +5,9 @@
  * object, and clear the slot. Returns the harvested result, or -1 while still busy
  * (or if no thread is pending). Polled by Ov000_PollSaveLoad. */
 
+#include "nitro/os/common/thread.h"
+
+
 extern char data_ov009_020563f8[];
 
 extern void NNSi_FndFreeFromDefaultHeap(void *ptr);

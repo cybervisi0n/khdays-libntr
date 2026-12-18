@@ -34,7 +34,6 @@ typedef struct Ov006CharacterSelectContext {
 
 extern Ov006CharacterSelectContext *data_ov006_02056664;
 extern void Tween_Sample(Tween *tween, int *value);
-extern void G2x_SetBlendAlpha_(u32 reg, int plane1, int plane2, int eva, int evb);
 extern void Slot_ClearFlagBit1(void *slots, int entryId);
 
 void Ov006_UpdateCharacterSelectTweens(void) {
@@ -68,7 +67,7 @@ void Ov006_UpdateCharacterSelectTweens(void) {
     case 6:
         if (((context->blendAlphaTween.flags << 0x1d) >> 0x1f) == 0) {
             Tween_Sample(&context->blendAlphaTween, &blendAlpha);
-            G2x_SetBlendAlpha_(0x04000050, 1, 4, blendAlpha >> 12,
+            G2x_SetBlendAlpha_((u64)0x04000050, 1, 4, blendAlpha >> 12,
                                16 - (blendAlpha >> 12));
         }
         if (((data_ov006_02056664->bgOffsetTween.flags << 0x1d) >> 0x1f) == 0) {

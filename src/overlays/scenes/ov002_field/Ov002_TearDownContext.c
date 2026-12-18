@@ -2,10 +2,12 @@
  * field at +0xfc and the 0x80-byte block at +0x7c. The context pointer is read
  * once up front and is dead after the last clear, which is why the ROM advances
  * r4 in place instead of recomputing the base. */
+
+#include "nitro/mi/memory.h"
+
 extern void Ov002_ReleaseLinkCollections(void);
 extern void Ov002_FreeWorkBuffer(void);
 extern void Ov002_ReleaseContextBuffers(void);
-extern void MI_CpuFill8(void *dst, unsigned char value, unsigned int size);
 extern void INITi_CpuClear32_0x01ff86fc();
 
 extern int data_ov002_0207fa10;

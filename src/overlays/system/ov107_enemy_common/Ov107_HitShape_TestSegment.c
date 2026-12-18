@@ -1,5 +1,9 @@
 /* Overlap test of a hit shape against a segment query; contact point optionally written out. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -57,9 +61,10 @@ int Ov107_HitShape_TestSegment(HitShape *self, SegmentQuery *query, VecFx32 *out
                 point.x = (fx32)((along * query->dir.x + 0x80000000LL) >> 32);
                 point.y = (fx32)((along * query->dir.y + 0x80000000LL) >> 32);
                 point.z = (fx32)((along * query->dir.z + 0x80000000LL) >> 32);
-                VEC_Add(&query->start, &point, &point);
-                VEC_Subtract(&self->sphereCenter, &point, &delta);
-                separation = VEC_Normalize(&delta, &delta);
+                VEC_Add((const VecFx32 *)&query->start, &point, &point);
+                VEC_Subtract((const VecFx32 *)&self->sphereCenter, &point, &delta);
+                separation = VEC_Mag(&delta);
+                VEC_Normalize(&delta,&delta);
                 offset = (separation - self->sphereRadius)
                        + ((self->sphereRadius + query->radius - distance) >> 1);
                 ScaleVec3Fx12(offset, &delta, &delta);
@@ -93,7 +98,7 @@ int Ov107_HitShape_TestSegment(HitShape *self, SegmentQuery *query, VecFx32 *out
                                       + 0x80000000LL) >> 32);
                 selfPoint.z = (fx32)((selfAlong * self->capsuleAxis.dir.z
                                       + 0x80000000LL) >> 32);
-                VEC_Add(&self->capsuleAxis.p0, &selfPoint, &selfPoint);
+                VEC_Add((const VecFx32 *)&self->capsuleAxis.p0, &selfPoint, &selfPoint);
 
                 queryPoint.x = (fx32)((queryAlong * query->dir.x
                                        + 0x80000000LL) >> 32);
@@ -101,10 +106,11 @@ int Ov107_HitShape_TestSegment(HitShape *self, SegmentQuery *query, VecFx32 *out
                                        + 0x80000000LL) >> 32);
                 queryPoint.z = (fx32)((queryAlong * query->dir.z
                                        + 0x80000000LL) >> 32);
-                VEC_Add(&query->start, &queryPoint, &queryPoint);
+                VEC_Add((const VecFx32 *)&query->start, &queryPoint, &queryPoint);
 
                 VEC_Subtract(&queryPoint, &selfPoint, &delta);
-                separation = VEC_Normalize(&delta, &delta);
+                separation = VEC_Mag(&delta);
+                VEC_Normalize(&delta,&delta);
                 offset = (separation - self->shape.capsuleRadius)
                        + ((self->shape.capsuleRadius + query->radius
                            - FX_Sqrt(distance)) >> 1);
@@ -136,9 +142,10 @@ int Ov107_HitShape_TestSegment(HitShape *self, SegmentQuery *query, VecFx32 *out
                 boxPoint.y = boxY;
                 boxPoint.z = boxZ;
                 ScaleVec3Fx12(along, &query->dir, &point);
-                VEC_Add(&query->start, &point, &point);
+                VEC_Add((const VecFx32 *)&query->start, &point, &point);
                 VEC_Subtract(&point, &boxPoint, &delta);
-                separation = VEC_Normalize(&delta, &delta);
+                separation = VEC_Mag(&delta);
+                VEC_Normalize(&delta,&delta);
                 offset = (separation - query->radius)
                        + ((query->radius - distance) >> 1);
                 ScaleVec3Fx12(offset, &delta, &delta);

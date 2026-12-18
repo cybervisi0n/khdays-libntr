@@ -8,16 +8,19 @@
  * FS_ReadFile is the delinked name for the routine at 0x0200ae4c; by its use
  * here (file, buffer, length) -> bytes-or-(-1) it is the blocking file read, not a lock op. */
 
+#include "nitro/fs/file.h"
+
+
 
 
 
 int Ov024_MobiClip_StreamRead(int cur, void *dst, unsigned int len) {
     if (*(unsigned char *)(cur + 0x10) == 1) {
-        FS_WaitAsync(*(int *)(cur + 0xc));
-        FS_SeekFile(*(int *)(cur + 0xc), *(int *)(cur + 8), 0);
+        FS_WaitAsync((FSFile *)*(int *)(cur + 0xc));
+        FS_SeekFile((FSFile *)*(int *)(cur + 0xc), *(int *)(cur + 8), 0);
         *(unsigned char *)(cur + 0x10) = 0;
     }
-    if (FS_ReadFile(*(int *)(cur + 0xc), dst, len) == -1) {
+    if (FS_ReadFile((FSFile *)*(int *)(cur + 0xc), dst, len) == -1) {
         return 0;
     }
     *(int *)(cur + 8) += len;

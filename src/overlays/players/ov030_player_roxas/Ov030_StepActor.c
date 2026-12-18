@@ -11,6 +11,9 @@
  * of shuffling.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct { unsigned char b0 : 1, b1 : 1; } Flags;
@@ -31,7 +34,7 @@ int Ov030_StepActor(int self) {
 
     step = sample;
     step.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x498), &step, (VecFx32 *)(self + 0x498));
+    VEC_Add((const VecFx32 *)(self + 0x498), &step, (VecFx32 *)(self + 0x498));
 
     r = (*(int (**)(int))(self + 0x668))(self);
     ((Flags *)(self + 0x694))->b1 = (unsigned char)r;

@@ -7,6 +7,9 @@
  * a zero pair; the panel repaint passes 1 there for its third list class.
  */
 
+#include "nnsys/fnd/list.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {

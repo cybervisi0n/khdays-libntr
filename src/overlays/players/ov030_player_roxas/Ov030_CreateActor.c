@@ -7,6 +7,10 @@
  * yields -1 rather than being passed on.
  */
 
+#include "nitro/os/common/printf.h"
+#include "nnsys/g3d/binres/res_struct_accessor.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -119,19 +123,19 @@ void Ov030_CreateActor(struct PanelInitConfig *config)
 
     bone = Ov044_GetBoneBase(object);
     *(int *)(object + 0x520) = bone != 0
-        ? NNS_G3dGetResDictIdxByName((void *)bone, &gOv030RoxasTgName) : -1;
+        ? NNS_G3dGetResDictIdxByName((void *)bone, (const NNSG3dResName *)(&gOv030RoxasTgName)) : -1;
     bone = Ov044_GetBoneBase(object);
     *(int *)(object + 0x518) = bone != 0
-        ? NNS_G3dGetResDictIdxByName((void *)bone, &gOv030RoWTgRName) : -1;
+        ? NNS_G3dGetResDictIdxByName((void *)bone, (const NNSG3dResName *)(&gOv030RoWTgRName)) : -1;
     bone = Ov044_GetBoneBase(object);
     *(int *)(object + 0x514) = bone != 0
-        ? NNS_G3dGetResDictIdxByName((void *)bone, &gOv030RoWTgLName) : -1;
+        ? NNS_G3dGetResDictIdxByName((void *)bone, (const NNSG3dResName *)(&gOv030RoWTgLName)) : -1;
     bone = Ov044_GetBoneBase(object);
     *(int *)(object + 0x51c) = bone != 0
-        ? NNS_G3dGetResDictIdxByName((void *)bone, &gOv030RoxasRName) : -1;
+        ? NNS_G3dGetResDictIdxByName((void *)bone, (const NNSG3dResName *)(&gOv030RoxasRName)) : -1;
     bone = Ov044_GetBoneBase(object);
     *(int *)(object + 0x524) = bone != 0
-        ? NNS_G3dGetResDictIdxByName((void *)bone, &gOv030Bip01Name) : -1;
+        ? NNS_G3dGetResDictIdxByName((void *)bone, (const NNSG3dResName *)(&gOv030Bip01Name)) : -1;
 
     if (config->enableLowFlag != 0) {
         *(long long *)object |= 0x20;

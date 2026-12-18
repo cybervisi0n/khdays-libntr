@@ -11,6 +11,10 @@
  *
  * The global is re-read at every use instead of being cached in a local -- that
  * is what the ROM does and caching it costs the match. */
+
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/tick.h"
+
 typedef struct {
     char pad00[0x4bf4];
     long long llStartTick;      /* +0x4bf4 */
@@ -30,7 +34,6 @@ typedef struct {
 } Ov005Config;
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *dst, unsigned char value, unsigned int size);
 extern void Ov005_InitWithDefaultHandlers(int *sub, int *out);
 extern void Ov005_InitializeResultResources(void);
 extern void Ov005_InitializeRewardItems(void);

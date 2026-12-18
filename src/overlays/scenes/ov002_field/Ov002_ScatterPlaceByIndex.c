@@ -3,22 +3,18 @@
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
-typedef struct MtxFx33 {
-    int a[9];
-} MtxFx33;
-
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
 /* data_ov002_0207ef80 and data_ov002_0207ef80_offsets are the SAME address under
  * two names, and that is required rather than cosmetic: the ROM's literal pool
  * holds 0x0207ef80 in two separate entries, and mwcc emits two only for two
  * distinct symbols.  One view flattens entry 1, the other reads the table. */
+
+
 extern VecFx32 data_ov002_0207ef80[];
 extern VecFx32 data_ov002_0207ef80_offsets[];
 extern s16 data_0203d210[];             /* kSinCosTable */
 
-extern void MTX_Identity33_(MtxFx33 *pMtx);
-extern void MTX_RotY33_(MtxFx33 *pMtx, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *pVec, const MtxFx33 *pMtx,
-                          VecFx32 *pDst);
 
 
 /* Spreads one peer away from a shared place so several do not land on top of
@@ -42,6 +38,6 @@ void Ov002_ScatterPlaceByIndex(const VecFx32 *pPlace, int nAngle, int nIndex,
     MTX_Identity33_(&mtx);
     MTX_RotY33_(&mtx, data_0203d210[(nAngle >> 4) * 2],
                 data_0203d210[(nAngle >> 4) * 2 + 1]);
-    MTX_MultVec33(&vOffset, &mtx, &vOffset);
+    MTX_MultVec33((const VecFx32 *)&vOffset, &mtx, (VecFx32 *)&vOffset);
     VEC_Add(&vOffset, pPlace, pOut);
 }

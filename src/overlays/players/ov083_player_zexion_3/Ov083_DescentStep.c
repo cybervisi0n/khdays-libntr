@@ -7,6 +7,9 @@
  * marker, otherwise it stops, raises bit 2 and goes to state 2 (or tells the slot callback and
  * goes to state 0 when grounded). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -40,7 +43,7 @@ void *Ov083_DescentStep(char *self)
     }
     step = sample;
     step.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
     (*(int (**)(char *))(self + 0x668))(self);
     if ((*(u16 *)(self + 0x18) & 2) == 2) {
         *(int *)(rig + 0x118) = 1;

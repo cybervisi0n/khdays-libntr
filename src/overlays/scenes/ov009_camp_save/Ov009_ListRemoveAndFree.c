@@ -8,26 +8,27 @@
  * the fall-through after the compare and the list-advance as the out-of-line back-edge -- matching the
  * ROM's `cmp; bne <advance>` block order.
  */
-extern void *NNS_FndGetNextListObject(void *list, void *prev);
+
+#include "nnsys/fnd/list.h"
 
 extern void NNSi_FndFreeFromDefaultHeap(void *obj);
 extern int data_ov009_020563e4[];
 
 void Ov009_ListRemoveAndFree(void *obj) {
-    void *node = NNS_FndGetNextListObject((void *)(data_ov009_020563e4[1] + 0x9660), 0);
+    void *node = NNS_FndGetNextListObject((NNSFndList *)(void *)(data_ov009_020563e4[1] + 0x9660), (void *)0);
 
     if (node == 0) {
         return;
     }
     for (;;) {
         if (node == obj) {
-            NNS_FndRemoveListObject((void *)(data_ov009_020563e4[1] + 0x9660), obj);
+            NNS_FndRemoveListObject((NNSFndList *)(void *)(data_ov009_020563e4[1] + 0x9660), (void *)obj);
             if (obj != 0) {
                 NNSi_FndFreeFromDefaultHeap(obj);
             }
             return;
         }
-        node = NNS_FndGetNextListObject((void *)(data_ov009_020563e4[1] + 0x9660), node);
+        node = NNS_FndGetNextListObject((NNSFndList *)(void *)(data_ov009_020563e4[1] + 0x9660), (void *)node);
         if (node == 0) {
             return;
         }

@@ -2,12 +2,16 @@
  * resources, waits for the wireless session to wind down, fades both screens to white and hands the
  * session state on. */
 
+#include "nitro/memorymap.h"
+#include "nitro/os/common/reset.h"
+#include "nitro/gx/gx.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
 extern void Ov105_WH_End(void);
 extern void Ov105_WH_Finalize(void);
-extern u16 *GXx_SetMasterBrightness_(u16 *reg, int brightness);
 extern int Ov006_Link_GetField4F0(void);
 extern u16 Ov105_WH_GetLastError(void);
 extern u16 Ov105_WH_GetDisconnectReason(void);

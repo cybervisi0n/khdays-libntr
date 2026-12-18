@@ -1,7 +1,10 @@
 /* Initialises an element container: clears it, sets up its list and allocates its three zeroed
  * element pools from the given counts. */
 
-extern void MI_CpuFill8();
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
+
+
 
 extern void *NNSi_FndAllocFromDefaultExpHeap();
 
@@ -23,7 +26,7 @@ typedef struct {
 void Ov000_Container_Init(void *a, int *b) {
     Struct *s = (Struct *)a;
     MI_CpuFill8(s, 0, 76);
-    NNS_FndInitList(s, 44);
+    NNS_FndInitList((NNSFndList *)(long)(s), 44);
     s->field48 = b[0];
     s->field52 = b[1];
     s->field56 = b[2];

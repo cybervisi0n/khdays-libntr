@@ -21,12 +21,14 @@
  * 0x40-byte `Tile` (indexed, not `int* + i*0x40`) is what removed the earlier size gap.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Tile { int px[16]; } Tile;  /* 0x40 bytes = one 8x8 4bpp tile */
 
 extern int  data_ov011_0205e960[2];        /* [1] = pScene */
-extern void MIi_CpuCopy32(const void *src, void *dst, int size);
 extern int  GFXi_EnqueueCommand(int a, int b, int c, int d);
 
 /* The pane record pointer lives at pane+4; accessed inline (never cached in a local) so

@@ -1,6 +1,9 @@
 /* Returns the nearest live object of the actor's manager (by squared distance minus their radii),
  * and that distance. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 extern int *List_First(int list);
 extern int *List_Next(int list);
 
@@ -31,7 +34,7 @@ char *Ov107_FindNearestObject(char *actor, int *pDistSq)
             int delta[3];
             int distSq, radSq, diff;
 
-            VEC_Subtract((int *)(e + 0x74), (int *)(actor + 0x74), delta);
+            VEC_Subtract((const VecFx32 *)((int *)(e + 0x74)), (const VecFx32 *)((int *)(actor + 0x74)), (VecFx32 *)delta);
             distSq = FX_SqSum3(delta[0], delta[1], delta[2]);
             radSq = FX_SqSum2(*(int *)(actor + 0x80), *(int *)(e + 0x80));
             diff = distSq - radSq;

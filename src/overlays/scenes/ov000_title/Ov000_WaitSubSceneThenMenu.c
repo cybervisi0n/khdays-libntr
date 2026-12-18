@@ -11,6 +11,10 @@
  * integer the pool word disappears and the function comes out 4 bytes short.
  */
 
+#include "nitro/fs/file.h"
+#include "nitro/fs/overlay.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

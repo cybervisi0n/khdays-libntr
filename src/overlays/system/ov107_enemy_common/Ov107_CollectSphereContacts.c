@@ -4,6 +4,10 @@
  * The child-offset table is read-only in the ROM (rodata).
  */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -112,8 +116,8 @@ void Ov107_CollectSphereContacts(const Pair *pair, int scale, const CollisionGro
                         scratch.vertices[2] = (const VecFx32 *)((const u8 *)base + (vertexOffset + 2 * sizeof(VecFx32)));
                         if (FX_Sqrt(Tri_SqrDistToPoint(sphere, scratch.vertices,
                                                   &scratch.factorA, &scratch.factorB)) <= radius) {
-                            VEC_Subtract(scratch.vertices[1], scratch.vertices[0], &scratch.edgeA);
-                            VEC_Subtract(scratch.vertices[2], scratch.vertices[0], &scratch.edgeB);
+                            VEC_Subtract((const VecFx32 *)scratch.vertices[1], (const VecFx32 *)scratch.vertices[0], (VecFx32 *)&scratch.edgeA);
+                            VEC_Subtract((const VecFx32 *)scratch.vertices[2], (const VecFx32 *)scratch.vertices[0], (VecFx32 *)&scratch.edgeB);
 
                             scratch.edgeA.x = (int)((scratch.factorA * scratch.edgeA.x +
                                                      0x80000000LL) >> 32);
@@ -128,12 +132,12 @@ void Ov107_CollectSphereContacts(const Pair *pair, int scale, const CollisionGro
                             scratch.edgeB.z = (int)((scratch.factorB * scratch.edgeB.z +
                                                      0x80000000LL) >> 32);
 
-                            VEC_Add(&scratch.edgeA, &scratch.edgeB, &scratch.point);
-                            VEC_Add(&scratch.point, scratch.vertices[0], &scratch.point);
-                            VEC_Subtract(&sphere->center, &scratch.point, &scratch.delta);
-                            if (VEC_Mag(&scratch.delta) <= radius) {
+                            VEC_Add((const VecFx32 *)&scratch.edgeA, (const VecFx32 *)&scratch.edgeB, (VecFx32 *)&scratch.point);
+                            VEC_Add((const VecFx32 *)&scratch.point, (const VecFx32 *)scratch.vertices[0], (VecFx32 *)&scratch.point);
+                            VEC_Subtract((const VecFx32 *)&sphere->center, (const VecFx32 *)&scratch.point, (VecFx32 *)&scratch.delta);
+                            if (VEC_Mag((const VecFx32 *)&scratch.delta) <= radius) {
                                 outList[*count] = scratch.point;
-                                VEC_Add(outDir, &scratch.field_34, outDir);
+                                VEC_Add(outDir, (const VecFx32 *)&scratch.field_34, outDir);
                                 VEC_Normalize(outDir, outDir);
                                 if (++*count >= 4)
                                     return;

@@ -4,6 +4,9 @@
  * which the whole ov047 family leaves unused -- five bone lookups rather than four,
  * and an eight-entry handler table. */
 
+#include "nnsys/g3d/binres/res_struct_accessor.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -116,19 +119,19 @@ test:
 
     bone = Ov044_GetBoneBase(object);
     *(int *)(object + 0x520) = bone != 0
-        ? NNS_G3dGetResDictIdxByName((void *)bone, &gOv070AxelTgName) : -1;
+        ? NNS_G3dGetResDictIdxByName((void *)bone, (const NNSG3dResName *)(&gOv070AxelTgName)) : -1;
     bone = Ov044_GetBoneBase(object);
     *(int *)(object + 0x518) = bone != 0
-        ? NNS_G3dGetResDictIdxByName((void *)bone, &gOv070AxHRName) : -1;
+        ? NNS_G3dGetResDictIdxByName((void *)bone, (const NNSG3dResName *)(&gOv070AxHRName)) : -1;
     bone = Ov044_GetBoneBase(object);
     *(int *)(object + 0x514) = bone != 0
-        ? NNS_G3dGetResDictIdxByName((void *)bone, &gOv070AxHLName) : -1;
+        ? NNS_G3dGetResDictIdxByName((void *)bone, (const NNSG3dResName *)(&gOv070AxHLName)) : -1;
     bone = Ov044_GetBoneBase(object);
     *(int *)(object + 0x51c) = bone != 0
-        ? NNS_G3dGetResDictIdxByName((void *)bone, &gOv070AxelRName) : -1;
+        ? NNS_G3dGetResDictIdxByName((void *)bone, (const NNSG3dResName *)(&gOv070AxelRName)) : -1;
     bone = Ov044_GetBoneBase(object);
     *(int *)(object + 0x524) = bone != 0
-        ? NNS_G3dGetResDictIdxByName((void *)bone, &gOv070Bip01Name) : -1;
+        ? NNS_G3dGetResDictIdxByName((void *)bone, (const NNSG3dResName *)(&gOv070Bip01Name)) : -1;
 
     if (config->enableLowFlag != 0) {
         *(long long *)object |= 0x20;

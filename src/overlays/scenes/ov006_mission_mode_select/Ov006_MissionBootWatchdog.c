@@ -3,6 +3,10 @@
  * the result (Overlay105_Release) and requests shutdown/reset with code -2. The global is re-read
  * after the tick because the tick may replace the object. */
 
+#include "nitro/memorymap.h"
+#include "nitro/os/common/reset.h"
+
+
 #include "game/engine.h"
 
 extern void VeneerTo_Obj_Destroy(int *p);

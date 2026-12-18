@@ -6,9 +6,11 @@
  * to the select state, makes the row the active record and clears the input and work buffers;
  * otherwise goes idle and drives the sound; returns whether it committed. */
 
+#include "nitro/mi/memory.h"
+
+
 extern int Game_PollSceneAlive(void);
 extern void Obj_SetField14(void *instance, void (*callback)(void));
-extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern void Ov006_MissionDriveSound(void);
 extern void Ov006_MissionSelectStateCallback(void);
 extern void Ov006_MissionSceneIdleCallback(void);

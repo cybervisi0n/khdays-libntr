@@ -6,6 +6,13 @@
  * animation/sequence players (Bg_LoadPaletteForScreen/ae0), copies a 0x200-byte palette, and
  * returns the scene's running state fn. arg selects the entry variant (0=fresh). */
 
+#include "nitro/gx/gx.h"
+#include "nitro/gx/gx_vramcnt.h"
+#include "nitro/mi/memory.h"
+#include "nnsys/gfd/VramManager/gfd_FramePlttVramMan.h"
+#include "nnsys/gfd/VramManager/gfd_FrameTexVramMan.h"
+
+
 #include "nitro/types.h"
 #include "game/archive.h"
 
@@ -26,7 +33,6 @@ extern void  SetMasterBrightnessSub(int);
 
 
 
-extern void  GXS_SetGraphicsMode(int);
 extern void  RegisterSeqAndInit(void *, u32, int, int);
 extern void  BindAnimTrack(void *, int, void *, int);
 extern void  Projection_LoadDefaults(void *);
@@ -34,7 +40,6 @@ extern u32   Archive_LoadFile(u32 addr, int mode);
 extern void  Res_LoadSpriteSet(void *slot, u32 handle, int, int, int);
 extern void  Bg_LoadPaletteForScreen(int, void *, void *, int, int);
 extern void  Gfx_EnqueueTableCmdAt14(int, u32, int, u32);
-extern void  MIi_CpuCopy32(void *src, void *dst, int size);
 extern void  Ov000_Title_CreateLogoObjects(void);
 extern void  SetGameMode(int);
 extern void  Touch_StartAutoSampling(void);

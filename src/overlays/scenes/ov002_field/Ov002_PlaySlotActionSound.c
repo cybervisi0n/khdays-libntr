@@ -1,3 +1,5 @@
+#pragma opt_dead_assignments off
+#pragma opt_dead_assignments on
 extern int Session_GetLocalPlayerIndex(void);
 extern int QueryActiveStateOrDelegate(void);
 extern int Ov022_GetEntryField66(int nState);
@@ -22,7 +24,6 @@ extern void Slot_Spawn(int nBank, int nSound, void *pPos, int nOwner);
  * and lets it fill the load's delay slot; the pragma is what stops that store
  * from being propagated back into the call.
  */
-#pragma opt_dead_assignments off
 
 void Ov002_PlaySlotActionSound(int pOwner, int nKind)
 {
@@ -69,4 +70,3 @@ void Ov002_PlaySlotActionSound(int pOwner, int nKind)
     }
 }
 
-#pragma opt_dead_assignments on

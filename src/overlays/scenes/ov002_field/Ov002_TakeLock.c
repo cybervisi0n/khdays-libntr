@@ -2,6 +2,9 @@
  * flag at +0x5d8 and stamp the acquisition time at +0x5e0. A lock that is
  * already held is left alone and the caller is not told. */
 
+#include "nitro/os/common/tick.h"
+
+
 
 typedef struct {
     char pad0000[0x5d8];

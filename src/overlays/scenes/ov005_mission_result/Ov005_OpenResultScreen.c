@@ -1,6 +1,9 @@
 /* Opens the mission result screen: sets up its resources, graphics, sprites and text, shows the
  * result labels for the scene and draws the result gauge. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef void *(*Ov005ResultState)(void);
@@ -10,7 +13,6 @@ typedef struct Ov005ResultGaugeRequest {int firstTileId;short column;u16 row;int
 extern Ov005Config data_ov005_0205b85c;
 extern Ov005ResultContext *data_ov005_0205b810;
 extern Ov005ResultContext *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *,unsigned char,u32);
 extern void Ov005_InitResultResources(void),Ov005_LoadResultBackgroundGraphics(void),Ov005_InitializeResultResourceTracker(void),Ov005_InitializeMissionResultSprites(void),Ov005_InitializeResultTextSurfaces_2(void);
 extern void Ov005_SelectEntryById(u32),Ov005_DrawResultGauge(Ov005ResultGaugeRequest *),Ov005_UpdateResultLabels(void);
 extern void *Ov005_TickResultScreen(void);

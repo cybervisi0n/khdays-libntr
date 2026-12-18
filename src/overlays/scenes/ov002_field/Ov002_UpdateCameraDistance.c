@@ -16,6 +16,9 @@
  * registers the ROM uses.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "game/engine.h"
 
 extern char data_ov002_0207e764[];
@@ -38,11 +41,12 @@ int Ov002_UpdateCameraDistance(int nIndex) {
         int nLength;
         int nDot;
 
-        VEC_Subtract((int *)(nCam + 0x14), (int *)(nCam + 0x20), aAim);
-        VEC_Normalize(aAim, aAim);
-        VEC_Subtract((int *)(nCam + 0x8c), (int *)(nCam + 0x20), aTo);
-        nLength = VEC_Normalize(aTo, aTo);
-        nDot = VEC_DotProduct(aAim, aTo);
+        VEC_Subtract((const VecFx32 *)((int *)(nCam + 0x14)), (const VecFx32 *)((int *)(nCam + 0x20)), (VecFx32 *)aAim);
+        VEC_Normalize((const VecFx32 *)aAim, (VecFx32 *)aAim);
+        VEC_Subtract((const VecFx32 *)((int *)(nCam + 0x8c)), (const VecFx32 *)((int *)(nCam + 0x20)), (VecFx32 *)aTo);
+        nLength = VEC_Mag((const VecFx32 *)aTo);
+        VEC_Normalize((const VecFx32 *)aTo,(VecFx32 *)aTo);
+        nDot = VEC_DotProduct((const VecFx32 *)aAim, (const VecFx32 *)aTo);
 
         if (nDot > 0xa00 && nLength < 0x50000) {
             i = 0;

@@ -19,6 +19,9 @@
  * shares one copy of the advance and the function comes out four bytes short.
  */
 
+#include "nnsys/fnd/list.h"
+
+
 extern void *NNS_FndGetNextListObject(void *pList, void *pObj);
 
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);

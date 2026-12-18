@@ -18,6 +18,10 @@
  * THUMB.
  */
 
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -33,7 +37,6 @@ extern Ov002SlotContext *data_ov002_0207f99c;
 extern int data_ov002_0207eeb0;
 
 extern Ov002SlotContext *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *pDest, u8 nValue, u32 nSize);
 
 extern void Ov002_QueuePageCue(int nId, int nX, int nY, int nWidth, int nHeight,
                                 int nHeldId, void *pHandler);

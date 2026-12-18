@@ -1,4 +1,7 @@
 /* For each of the n records in the blob, alloc, copy its payload, and register it. */
+
+#include "nitro/mi/memory.h"
+
 extern void *NNS_FndAllocFromDefaultExpHeapEx(int size, int align);
 extern void MIi_CpuCopyFast(const void *src, void *dst, int size);
 extern void Ov002_AllocResourceEntry(int owner, void *obj, unsigned short kind);

@@ -1,12 +1,15 @@
 /* State 0x21 handler: picks the attack command by variant, faces the locked target (turning the
  * display object once) and returns the fire-attack step. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 extern int Ov022_ValidateTargetRef(int this);
 extern int func_ov022_020ad0c0(int this);
 
 
 
-extern int FX_Atan2Idx(int x, int z);
 extern void Ov031_ActorFireAttack(void);
 
 void *Ov031_enterState21ComputeAimAngle(int this, int param_2) {
@@ -22,9 +25,9 @@ void *Ov031_enterState21ComputeAimAngle(int this, int param_2) {
         if (Ov022_ValidateTargetRef(this) != 0) {
             unsigned short angle;
             int *obj;
-            VEC_Subtract((void *)func_ov022_020ad0c0(this), (void *)(this + 0x48c), local);
-            if (VEC_Mag(local) != 0) {
-                VEC_Normalize(local, local);
+            VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(this)), (const VecFx32 *)(this + 0x48c), (VecFx32 *)local);
+            if (VEC_Mag((const VecFx32 *)local) != 0) {
+                VEC_Normalize((const VecFx32 *)local, (VecFx32 *)local);
             }
             angle = (unsigned short)FX_Atan2Idx(-local[0], -local[2]);
             obj = *(int **)(this + 0x20);

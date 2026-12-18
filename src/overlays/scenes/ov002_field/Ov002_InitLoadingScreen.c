@@ -1,5 +1,10 @@
 /* Ov002_InitLoadingScreen: configure loading graphics and register the blink tick. */
 
+#include "nitro/gx/gx_load.h"
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov002BlinkState {u64 nLastTick;int nPhase,bHoldsPanel;u8 *pTileData;} Ov002BlinkState;
@@ -11,7 +16,6 @@ extern Ov002BlinkState *data_ov002_0207fa18;
 extern char gOv002UiNldgNldgPath[],gOv002UiSgBgPath[],gOv002UinowldtaskfuncName[];
 extern u8 data_0204c240;
 extern Ov002BlinkState *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *,int,u32);
 extern int Ov002_HasAssignedPeerId(void);
 extern void Ov002_HoldPanelScreen(int,int);
 extern void Ov002_World_SetField4(int);
@@ -19,7 +23,6 @@ extern void Ov002_SaveOrRestoreLcdSwap(int);
 extern void *Archive_LoadFile(char *,int);
 extern void Res_LoadSpriteSet(SpriteResSet *,void *,int,int,int);
 
-extern void GX_LoadBG3Char(void *,u32,u32);
 
 extern void NNSi_FndFreeFromDefaultHeap(void *);
 extern u16 *G2_GetBG3ScrPtr(void);

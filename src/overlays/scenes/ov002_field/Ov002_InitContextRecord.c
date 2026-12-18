@@ -9,10 +9,12 @@
  * runs); the single-byte fields (+0xbe/+0xb8/+0xbf) are byte stores.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 extern void INITi_CpuClear32_0x01ff86fc(int val, void *dst, int count);
-extern void MI_CpuFill8(void *dst, int val, int size);
 extern int  data_ov002_0207fa00;
 extern char data_0204c3d8[];
 

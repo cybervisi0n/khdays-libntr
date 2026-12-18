@@ -1,6 +1,11 @@
 /* Boot display setup: initialises the 3D engine, VRAM banks, graphics mode, backgrounds, blending,
  * viewport and the sub screen. */
 
+#include "nitro/gx/gx.h"
+#include "nitro/gx/gx_vramcnt.h"
+#include "nnsys/g3d/util.h"
+
+
 
 extern void G3X_InitMtxStack(void);
 

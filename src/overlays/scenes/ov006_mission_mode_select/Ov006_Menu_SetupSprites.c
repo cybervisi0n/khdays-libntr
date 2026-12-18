@@ -14,6 +14,9 @@
  * its second argument. Pages 8, 9, 12 and anything above 14 set up nothing.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "game/archive.h"
 
 typedef struct {
@@ -33,7 +36,6 @@ typedef struct {
 
 extern SpriteMgr *data_ov006_02056664;
 extern void Obj_Release(void *region);
-extern void MI_CpuFill8(void *dest, int val, int size);
 extern void ObjNode_InitFromDesc(void *region, OamReq *req, int z);
 extern void DispObjList_AddResource(void *region, unsigned int handle);
 

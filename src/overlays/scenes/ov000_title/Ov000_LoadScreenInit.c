@@ -1,6 +1,9 @@
 /* Load screen init: snapshots the game state, requests the font and resets the three slots; returns
  * the load tick. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef void (*OverlayCallback)(void);
@@ -32,7 +35,6 @@ extern GameState *gGameState;
 extern u8 gOv000TextFontEu10AllPath_2[];
 
 extern Ov000SceneContext *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *destination, u8 value, u32 size);
 extern void *Loader_RequestFile(const void *data, int id);
 extern void Ov000_TickLoadScene(void);
 

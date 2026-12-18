@@ -70,7 +70,7 @@ unsigned short Ov012_MobiClip_SubtitleNextChar(int stream) {
         *cursor = *cursor + 2;
         return r;
     }
-    if ((ch & 0xf0) != 0xe0) return;
+    if ((ch & 0xf0) != 0xe0) return (unsigned short)ch;
         unsigned short r = (unsigned short)(((unsigned short)(buf[*cursor + 1] & 0x3f) << 6) | ((unsigned short)(ch & 0xf) << 12) | (unsigned short)(buf[*cursor + 2] & 0x3f));
         *cursor = *cursor + 3;
         return r;

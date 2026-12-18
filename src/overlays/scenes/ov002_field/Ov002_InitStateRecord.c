@@ -10,10 +10,12 @@
  * for every width; it is re-materialized after the CpuClear/CpuFill calls clobber r0-r3.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 extern void INITi_CpuClear32_0x01ff86fc(int val, void *dst, int count);
-extern void MI_CpuFill8(void *dst, int val, int size);
 extern void MIi_CpuClear16(int val, void *dst, int size);
 extern void Ov002_SetStateRecordStage(void);
 extern int  data_ov002_0207fa00;

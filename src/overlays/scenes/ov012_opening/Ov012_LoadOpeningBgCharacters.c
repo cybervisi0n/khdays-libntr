@@ -1,6 +1,9 @@
 /* Loads the selected opening sprite character resource into BG0, BG1 or BG2, sets sub-screen
  * brightness to -16, and advances the opening timeline. */
 
+#include "nitro/gx/gx_load.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov012OpeningEvent {
@@ -17,9 +20,6 @@ typedef struct Ov002PageChars {
     void *pCharData;
 } Ov002PageChars;
 
-extern void GX_LoadBG0Char(void *pSource, u32 destinationOffset, u32 size);
-extern void GX_LoadBG1Char(void *pSource, u32 destinationOffset, u32 size);
-extern void GX_LoadBG2Char(void *pSource, u32 destinationOffset, u32 size);
 
 int Ov012_LoadOpeningBgCharacters(void *pContext, u32 nThreadDelta,
                              Ov012OpeningEvent *pEvent) {

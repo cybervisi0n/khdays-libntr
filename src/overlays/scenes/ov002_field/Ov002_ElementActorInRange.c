@@ -1,6 +1,7 @@
 
 #include "nitro/types.h"
 
+#include "nitro/fx/fx_vec.h"
 extern int Ov002_IsSessionOpen(void);
 extern int Ov002_GetRootField8b68Alt(void);
 extern int Ov002_GetSlotTableByte(int nHandle);
@@ -13,6 +14,8 @@ extern int Ov002_GetSlotTableByte(int nHandle);
  * that slot must be the entry's own bucket. What is left is a distance test
  * against the actor's position.
  */
+
+
 int Ov002_ElementActorInRange(char *pEntry, char *pActor)
 {
     int nFlags;
@@ -27,7 +30,7 @@ int Ov002_ElementActorInRange(char *pEntry, char *pActor)
         if (*(short *)(pActor + 0x66) >= 0
             && *(unsigned char *)(pEntry + 0x10)
                    == Ov002_GetSlotTableByte(*(short *)(pActor + 0x66))) {
-            if (VEC_Distance(pEntry + 0x1c, pActor + 0x48c) <= 0xc00) {
+            if (VEC_Distance((const VecFx32 *)(pEntry + 0x1c), (const VecFx32 *)(pActor + 0x48c)) <= 0xc00) {
                 return 1;
             }
         }

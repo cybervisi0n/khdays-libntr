@@ -1,7 +1,12 @@
+#include "stubs.h"
 /* Effect tick of the ov032 enemy (and its byte-identical twins): drives and places the +0x2e78
  * effect block, then, while bit 0 of the +0x694 flags is set in modes 0x1b/0x1c, winds the two
  * +0x2c34 animation blocks to the model's track-0 frame minus 2.0 (only inside the track's
  * length), refreshes the matrix stack from the +0x528 matrices and submits the +0x2c54 objects. */
+
+#include "nnsys/g3d/glbstate.h"
+#include "nnsys/g3d/sbc.h"
+
 extern void Ov032_EffectBlockTick(int self, char *block, int rate);
 extern void Ov032_EffectBlockPlace(int self, char *block);
 extern int Anim_GetFrame(void *anim, int track);                                 /* Anim_GetFrame */
@@ -41,7 +46,7 @@ void Ov032_EffectTick(int self)
             Anim_SetFrameWrapped(anim, 0, frame);
             NNS_G3dGlbFlush();
             GX_SendFifoWords(0x17, mtx, 0xc);
-            NNS_G3dDraw(obj);
+            NNS_G3dDraw((void *)obj);
         }
         anim += 0x108;
         mtx += 0x30;

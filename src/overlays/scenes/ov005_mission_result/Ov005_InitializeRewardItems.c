@@ -1,6 +1,9 @@
 /* Builds the reward list: the items obtained during the mission, its reward items, the special
  * items and the mode's special reward, then the two columns. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov005MenuItemHeader {char data[0x24c];} Ov005MenuItemHeader;
@@ -13,7 +16,6 @@ typedef struct Ov005Config {
 } Ov005Config;
 extern Ov005Config data_ov005_0205b85c;
 extern char *data_ov005_0205b80c;
-extern void MI_CpuFill8(void *,u8,u32);
 extern void Ov005_PopulateMenuItem(Ov005MenuItemHeader *,u32,int,int);
 extern void Ov005_AddMissionRewardItems(int);
 extern void Ov005_RebuildRewardRows(void *);

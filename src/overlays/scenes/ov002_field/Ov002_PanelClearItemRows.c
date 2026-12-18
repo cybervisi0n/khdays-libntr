@@ -1,6 +1,9 @@
 /* Blank the twelve item rows of both panel resources, plus the extra row the
  * second resource keeps at +0x2c0. Each row is a 0x40-byte record and only the
  * leading 0x1c bytes are cleared. */
+
+#include "nitro/mi/memory.h"
+
 extern void MIi_CpuClear16(int nValue, void *pDest, int nSize);
 extern void *Ov002_GetItemResource(int nResource);
 

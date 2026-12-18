@@ -1,6 +1,9 @@
 /* Initialises the reward list selection from the column counts (starting on the second column when
  * the first is empty) and the scrollbar. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov005Context {
@@ -11,7 +14,6 @@ typedef struct Ov005Context {
     int scrollThumbHeight;
 } Ov005Context;
 extern Ov005Context *data_ov005_0205b80c;
-extern void MI_CpuFill8(void *,int,unsigned int);
 extern void Ov005_InitScrollbar(void);
 void Ov005_InitRowSelection(int *rowItemCounts) {
     u8 row;

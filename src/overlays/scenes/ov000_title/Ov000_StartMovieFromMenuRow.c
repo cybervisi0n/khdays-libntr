@@ -11,8 +11,14 @@
  * a plain integer the pool word disappears and the function is 4 bytes short.
  */
 
+#include "nitro/fs/file.h"
+#include "nitro/fs/overlay.h"
+#include "nitro/os/common/printf.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
+#include <string.h>
 
 typedef u32 FSOverlayID;
 typedef void (*Ov000StateFn)(void);
@@ -60,7 +66,6 @@ extern void Ov000_TeardownTitle(void);
 extern Ov000SceneContext *data_ov000_0205ac3c;
 extern char gOv000UiThrMPath[];
 extern void *Msg_OpenContainerAndReadHeader(const void *descriptor, int mode);
-extern void strcpy(char *destination, const char *source);
 extern void Ov024_MobiClip_InstallStreamSourceVtbl(Ov000StreamInterface *stream);
 extern void Ov000_WaitSubSceneThenMenu(void);
 

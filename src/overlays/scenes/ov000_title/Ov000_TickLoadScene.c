@@ -7,6 +7,10 @@
  * selectedResult (0 when resultFlags set, else bestPhase), and returns the next scene callback
  * Ov000_TickSelectionScene. */
 
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 
 typedef void (*OverlayCallback)(void);

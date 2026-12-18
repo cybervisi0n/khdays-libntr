@@ -11,6 +11,9 @@
  * ARM.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {
@@ -41,7 +44,6 @@ typedef struct {
 
 extern Ov002PanelContext *data_ov002_0207f614;
 
-extern void MI_CpuFill8(void *pDst, int nValue, unsigned int nSize);
 extern Ov002PoolEntry *Ov002_CreateEntry(Ov002EntryDesc *pDesc);
 
 u8 Ov002_AddPanelValue(int nValue)

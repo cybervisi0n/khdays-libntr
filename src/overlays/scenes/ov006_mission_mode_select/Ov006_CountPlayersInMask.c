@@ -1,5 +1,8 @@
 /* Count the set bits among bits 0-3 of a 16-bit value: from *param_1 when the
  * pointer is non-null, else from OS_IsTickAvailable(). */
+
+#include "nitro/os/common/tick.h"
+
 extern unsigned short WH_GetBitmap(void);
 
 int Ov006_CountPlayersInMask(unsigned short *param_1) {

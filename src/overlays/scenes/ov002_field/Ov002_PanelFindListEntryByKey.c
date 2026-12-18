@@ -2,6 +2,9 @@
  * position through the optional out-parameter. Returns null when the key is not
  * on the list; the position then counts the whole list. */
 
+#include "nnsys/fnd/list.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {

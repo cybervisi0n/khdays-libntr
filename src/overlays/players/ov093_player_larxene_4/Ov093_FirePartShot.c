@@ -5,10 +5,13 @@
  * and marks the request 2 when the caller asks for the alternate shot and 1 for bit 1 of the
  * part's +0x14 byte. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-typedef struct { int m[9]; } Mtx33;
 typedef struct { u8 b0 : 1, b1 : 1; } PartBits;
 typedef struct {
     VecFx32 pos;
@@ -16,8 +19,6 @@ typedef struct {
     int f14, f18, f1c, f20, f24, f28;
 } Params;
 
-extern void MTX_RotY33_(Mtx33 *m, int s, int c);
-extern void MTX_MultVec33(const VecFx32 *v, const Mtx33 *m, VecFx32 *out);
 
 
 
@@ -29,17 +30,17 @@ int Ov093_FirePartShot(char *self, int unused, char *pPart, int bAlt)
 {
     Params p;
     VecFx32 v;
-    Mtx33 m;
+    MtxFx33 m;
     int idx;
 
     if ((*(unsigned long long *)self & 0x8000000ULL) == 0) {
         v = data_ov093_020bc2a4;
         idx = (unsigned short)(*(unsigned short *)(*(char **)(self + 0x20) + 0x80) - 0x8000) >> 4;
         MTX_RotY33_(&m, -data_0203d210[idx * 2], -data_0203d210[idx * 2 + 1]);
-        MTX_MultVec33((VecFx32 *)(pPart + 0x1c), &m, &v);
+        MTX_MultVec33((const VecFx32 *)((VecFx32 *)(pPart + 0x1c)), &m, (VecFx32 *)&v);
         p.f12 = (short)*(int *)pPart;
-        VEC_Add((VecFx32 *)(self + 0x8c + 0x400), &v, &p.pos);
-        MTX_MultVec33((VecFx32 *)(pPart + 0x28), &m, &v);
+        VEC_Add((const VecFx32 *)(self + 0x8c + 0x400), &v, (VecFx32 *)&p.pos);
+        MTX_MultVec33((const VecFx32 *)((VecFx32 *)(pPart + 0x28)), &m, (VecFx32 *)&v);
         if (VEC_Mag(&v) != 0) {
             VEC_Normalize(&v, &v);
         }

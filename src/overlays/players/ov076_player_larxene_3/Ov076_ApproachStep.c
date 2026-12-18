@@ -17,6 +17,10 @@
  * the local player and state 0x22 follows.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -28,7 +32,6 @@ extern VecFx32 *func_ov022_020ad0c0(char *self);
 
 
 
-extern int FX_Atan2Idx(int y, int x);
 extern int Ov022_StepAnchorDelta(char *self, void *out);
 
 extern int Ov022_IsSlotReady(char *chan);
@@ -58,7 +61,7 @@ void *Ov076_ApproachStep(char *self)
         *(unsigned long long *)(self + 0x46c) |= 0x10000;
     }
     if (Ov022_ValidateTargetRef(self) != 0) {
-        VEC_Subtract(func_ov022_020ad0c0(self), (VecFx32 *)(self + 0x8c + 0x400), &dir);
+        VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(self)), (const VecFx32 *)(self + 0x8c + 0x400), &dir);
         if (VEC_Mag(&dir) != 0) {
             VEC_Normalize(&dir, &dir);
         }
@@ -80,7 +83,7 @@ void *Ov076_ApproachStep(char *self)
     }
     step = sample;
     step.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
     if ((*(u16 *)(self + 0x18) & 1) != 0) {
         *(int *)(rig + 0x110) = 1;
     }

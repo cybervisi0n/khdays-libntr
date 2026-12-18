@@ -1,6 +1,9 @@
 /* Adds a spawn slot with its id, mask, mode and owner tag (up to 8, terminating otherwise); returns
  * its index. */
 
+#include "nitro/utest.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {

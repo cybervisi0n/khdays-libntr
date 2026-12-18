@@ -1,5 +1,8 @@
 /* Fades the reward menu in over time and moves to state 1 when done. */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

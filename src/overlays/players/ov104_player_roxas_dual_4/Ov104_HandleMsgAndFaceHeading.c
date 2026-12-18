@@ -19,11 +19,14 @@
  *    the `next` variable plus `break` gives.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 
 
-extern int FX_Atan2Idx(int x, int z);
 extern unsigned char data_0204c240;
 extern void Ov104_HoverStep(void);
 extern void Ov104_PollHitAndFlagLanded(void);

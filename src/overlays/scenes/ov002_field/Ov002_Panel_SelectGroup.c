@@ -1,6 +1,9 @@
 /* Latch param_1 as the current byte at (*global)+4, then resolve the object at
  * (*global)+0x498 for that byte via NNS_FndGetNthListObject and cache the result at +0x4a4. */
 
+#include "nnsys/fnd/list.h"
+
+
 extern int data_ov002_0207f620;
 
 void Ov002_Panel_SelectGroup(int param_1) {

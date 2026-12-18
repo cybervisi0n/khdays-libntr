@@ -1,6 +1,10 @@
 #include "nitro/types.h"
 #include "game/engine.h"
 
+#include "nitro/fx/fx_vec.h"
+#pragma push
+#pragma opt_lifetimes off
+#pragma pop
 typedef struct Ov002Vec3 { int x, y, z; } Ov002Vec3;
 typedef struct VecFx16 { s16 x, y, z; } VecFx16;
 typedef struct Ov002PieceClass { char pad000[0x4c]; u16 wClassFlags; } Ov002PieceClass;
@@ -69,12 +73,13 @@ extern int Ov002_GetCtxTableByte(int);
 
 
 
-extern int VEC_DotProductFx16(const Ov002Vec3 *, const VecFx16 *);
 extern void Ov002_ReleaseSlotOwner(Ov002Spawned *);
 extern void Ov002_PlaceSlotMarkerOnGround(Ov002Spawned *);
 extern Ov002Vec3 *Ov002_GetElementVelocity(Ov002PieceElement *);
 /* Defined taking argument 0 as int: declared narrower here, which is what makes mwcc truncate the
  * argument at the call as the ROM does (declared as defined, the code comes out different). */
+
+
 extern Hit *EntityMgr_RayCastWithParams(u16, CollCastParams *);
 /* Defined taking the first argument as int: declared narrower here, which is what makes mwcc
  * convert the argument at the call as the ROM does (declared as defined, the code comes out
@@ -90,8 +95,6 @@ static inline int Abs(int a) { return a < 0 ? -a : a; }
  * bindings with lifetime optimization disabled. Together they retain the ROM's
  * callee-saved register allocation. The qualified gravity expression and const
  * stage binding also preserve the scalar stack-slot order. */
-#pragma push
-#pragma opt_lifetimes off
 void Ov002_UpdateSpawnedSpots(void)
 {
     int nCtx;
@@ -137,8 +140,9 @@ void Ov002_UpdateSpawnedSpots(void)
             if (pRow->pActionOwner != 0) {
                 vAttract = pRow->pActionOwner->vAttractPosition;
                 vAttract.y += pRow->pActionOwner->nAttractHeight;
-                VEC_Subtract(&vAttract, &pRow->vPos, &vDirection);
-                nDistance = VEC_Normalize(&vDirection, &vDirection);
+                VEC_Subtract((const VecFx32 *)&vAttract, (const VecFx32 *)&pRow->vPos, (VecFx32 *)&vDirection);
+                nDistance = VEC_Mag((const VecFx32 *)&vDirection);
+                VEC_Normalize((const VecFx32 *)&vDirection,(VecFx32 *)&vDirection);
                 pRow->nSpin += nScale >> 4;
                 if (pRow->nSpin > 0x1000) pRow->nSpin = 0x1000;
                 if (pRow->nSpin >= 0x1000 && nDistance < 0x800) {
@@ -183,7 +187,7 @@ void Ov002_UpdateSpawnedSpots(void)
                     if (pHit != 0) {
                         if (pHit->pState != 0 && (pElementResting = pHit->pState->pPassOwner->pElement) != 0) {
                             pGroundVelocity = Ov002_GetElementVelocity(pElementResting);
-                            if (pGroundVelocity != 0) VEC_Add(&pRow->vPos, pGroundVelocity, &pRow->vPos);
+                            if (pGroundVelocity != 0) VEC_Add((const VecFx32 *)&pRow->vPos, (const VecFx32 *)pGroundVelocity, (VecFx32 *)&pRow->vPos);
                             pRow->pGroundElement = pElementResting;
                         }
                     } else {
@@ -245,7 +249,7 @@ void Ov002_UpdateSpawnedSpots(void)
                         }
                     }
                 }
-                VEC_Add(&pRow->vPos, &pRow->vVel, &pRow->vPos);
+                VEC_Add((const VecFx32 *)&pRow->vPos, (const VecFx32 *)&pRow->vVel, (VecFx32 *)&pRow->vPos);
                 pRow->vVel.y -= nGravity;
             } else if (nGroundFraction >= 0 && (nWallFraction < 0 || nGroundFraction <= nWallFraction)) {
                 vGround = pRow->vPos;
@@ -258,14 +262,14 @@ void Ov002_UpdateSpawnedSpots(void)
                 nDot = VEC_DotProductFx16(&vGround, (const VecFx16 *)&pGroundInfo->nX) - pGroundInfo->nPlaneDistance;
                 if (nDot >= 0) {
                     vGroundNormal.x = 0;
-                    vGroundNormal.y = pRow->nSpeed - Abs(nDot);
+                    vGroundNormal.y = pRow->nSpeed - Abs((int)nDot);
                     vGroundNormal.z = 0;
                 } else {
                     vGroundNormal.x = 0;
-                    vGroundNormal.y = -Abs(nDot);
+                    vGroundNormal.y = -Abs((int)nDot);
                     vGroundNormal.z = 0;
                 }
-                VEC_Add(&vGroundNormal, &vGround, &vGround);
+                VEC_Add((const VecFx32 *)&vGroundNormal, (const VecFx32 *)&vGround, (VecFx32 *)&vGround);
                 nDot = VEC_DotProductFx16(&pRow->vVel, (const VecFx16 *)&pGroundInfo->nX);
                 vGroundNormal.x = pGroundInfo->nX;
                 vGroundNormal.y = pGroundInfo->nY;
@@ -287,7 +291,7 @@ void Ov002_UpdateSpawnedSpots(void)
                 pRow->vVel = vReflected;
             } else {
 apply_velocity:
-                VEC_Add(&pRow->vPos, &pRow->vVel, &pRow->vPos);
+                VEC_Add((const VecFx32 *)&pRow->vPos, (const VecFx32 *)&pRow->vVel, (VecFx32 *)&pRow->vPos);
                 pRow->vVel.y -= nGravity;
             }
             if (pRow->vPos.y < -0x64000) {
@@ -301,4 +305,3 @@ copy_position:
     }
 }
 
-#pragma pop

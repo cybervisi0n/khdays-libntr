@@ -6,6 +6,9 @@
  * one with text allocates one buffer for both UTF-16 strings and copies them.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 #define RECORD_KIND_REWARD 3
@@ -61,7 +64,6 @@ typedef struct Ov008ParamTable {
 
 extern Ov008ParamTable *data_ov026_0209136c;
 extern void *NNSi_FndAllocFromDefaultExpHeap(u32 nSize);              /* AllocDefault */
-extern void MI_CpuCopy8(const void *pSrc, void *pDst, u32 nSize);
 
 void Ov026_FillRewardRecord(Ov008RewardRecord *pOut, Ov008RawRewardRecord *pRaw, u16 nIndex)
 {

@@ -3,6 +3,9 @@
  * the slot array at +0xa110 of the scene context (rows 9..18), and raises bit 1 of the transfer
  * flags so the next frame consumes them. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov000TransferSource {

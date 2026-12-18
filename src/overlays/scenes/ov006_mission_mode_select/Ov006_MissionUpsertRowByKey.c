@@ -5,8 +5,10 @@
 /* Inserts or updates a mission row by its six-byte key: an existing row is overwritten, otherwise
  * the record is appended while there is room (four rows). */
 
+#include "nitro/mi/memory.h"
+
+
 #define MISSION_CONTEXT (data_ov006_020565e4.pContext)
-extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 
 void Ov006_MissionUpsertRowByKey(const MissionRecord *record) {
     MissionContext *context = MISSION_CONTEXT;

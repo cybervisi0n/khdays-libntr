@@ -8,6 +8,9 @@
  * (02030788 / ov002 0206d8a0).  Finally the published scene work is cleared and the scene handle
  * (second word of the static block data_ov027_02083ee0) becomes -1. */
 
+#include "nitro/gx/gx.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/heap.h"

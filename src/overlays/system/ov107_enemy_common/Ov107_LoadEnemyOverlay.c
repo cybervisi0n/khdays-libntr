@@ -1,6 +1,11 @@
 /* First call resets the six shared enemy overlays; then loads the enemy overlay of table row idx /
  * column base, runs its init and returns how many columns it uses. */
 
+#include "nitro/fs/file.h"
+#include "nitro/fs/overlay.h"
+#include "nitro/utest.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -37,10 +42,10 @@ int Ov107_LoadEnemyOverlay(int idx, int base, Info *info) {
         for (i = 0; i < 6; i++) {
             Loader_LoadOverlayInfo(localInfo, 0, ids.w[i]);
             Loader_LoadOverlayImage((int)localInfo);
-            FS_StartOverlay(localInfo);
+            FS_StartOverlay((FSOverlayInfo *)localInfo);
             *(char *)ptrs.w[i] = 0;
-            FS_EndOverlay(localInfo);
-            FS_UnloadOverlayImage(localInfo);
+            FS_EndOverlay((FSOverlayInfo *)localInfo);
+            FS_UnloadOverlayImage((FSOverlayInfo *)localInfo);
         }
     }
 
@@ -57,7 +62,7 @@ int Ov107_LoadEnemyOverlay(int idx, int base, Info *info) {
             return -1;
         }
         Loader_LoadOverlayImage((int)info);
-        FS_StartOverlay(info);
+        FS_StartOverlay((FSOverlayInfo *)info);
         ((void (*)(void))info->field_4)();
         return r4;
     }

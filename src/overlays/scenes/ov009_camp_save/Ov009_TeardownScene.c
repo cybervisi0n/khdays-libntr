@@ -11,11 +11,13 @@ extern void Ov009_ReleaseIfMarked(int a);
 extern void *G2_GetBG1ScrPtr(void);
 extern void *G2_GetBG2ScrPtr(void);
 extern void *G2_GetBG3ScrPtr(void);
-extern void MIi_CpuClearFast(int value, void *dst, unsigned size);
 extern void G3X_SetHOffset(int off);
 
 /* Scene teardown: releases the sub-allocators, unwinds the active object, blanks the three
  * tiled BG screens and resets the 3D horizontal offset. */
+
+#include "nitro/mi/memory.h"
+
 void Ov009_TeardownScene(char *self) {
     int a;
     int b;

@@ -3,15 +3,16 @@
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
+#include "nitro/fx/fx_vec.h"
 extern void NNSi_FndGetCurrentRootHeap(void);
 /* out = origin + t * disp, in fx32. */
+
+
 /* Surface attribute record for one slot id of a hit, or 0. */
 extern int Actor_GetRecord(void *hit, int slotId);
 /* Distance between two points, through the hardware square root. */
 
 
-extern void VEC_MultAdd(int k, const VecFx32 *a, const VecFx32 *b,
-                        VecFx32 *out);
 
 
 

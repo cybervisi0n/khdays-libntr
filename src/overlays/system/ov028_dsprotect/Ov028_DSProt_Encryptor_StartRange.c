@@ -1,6 +1,6 @@
+#include "nitro/os/ARM9/cache.h"
 extern int Ov028_RC4_InitAndDecryptInstructions(int key, int data, int out, int nbytes);
 
-extern void IC_InvalidateRange(unsigned int addr, int size);
 
 /* Anti-tamper DECRYPTOR (MATCHED). Rebuilds a 16-byte XOR key from the 4-byte
  * marker at ctx[-1] (byte i%4, inverted at i%15==0), finds the encrypted run
@@ -28,6 +28,6 @@ void Ov028_DSProt_Encryptor_StartRange(unsigned int *ctx) {
     w = *ctx;
     while (marker != w) { n++; w = ctx[n]; }
     if (n != 0) Ov028_RC4_InitAndDecryptInstructions((int)key, (int)ctx, (int)ctx, n << 2);
-    DC_FlushRange((unsigned int)ctx, n << 2);
-    IC_InvalidateRange((unsigned int)ctx, n << 2);
+    DC_FlushRange((const void *)ctx, n << 2);
+    IC_InvalidateRange((void *)ctx, n << 2);
 }

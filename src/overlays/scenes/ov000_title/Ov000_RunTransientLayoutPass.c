@@ -4,6 +4,9 @@
  * PlayRecord_FoldFrame for the caller's object, post-processed, and released again before returning --
  * nothing survives the call. */
 
+#include "nnsys/fnd/list.h"
+
+
 extern void Ov000_InitRecordContext(void *state, int v);
 extern void Ov000_BuildMenuGrid(void *state, void *work, void *list, int arg);
 extern void Ov000_RebuildViewAndCountCells(void *state, void *work, void *list);
@@ -16,7 +19,7 @@ void Ov000_RunTransientLayoutPass(int obj, int arg) {
     char work[0x1e0];
     char state[0x100];
 
-    NNS_FndInitList(list, 0x28);
+    NNS_FndInitList((NNSFndList *)(long)(list), 0x28);
     Ov000_InitRecordContext(state, 0);
     Ov000_BuildMenuGrid(state, work, list, arg);
     Ov000_RebuildViewAndCountCells(state, work, list);

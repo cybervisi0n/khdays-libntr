@@ -25,6 +25,8 @@
 
 #include "nitro/types.h"
 
+#pragma opt_propagation off
+#pragma opt_propagation on
 typedef struct Ov002SessionScreen {
     char pad0000[0x8b44];
     void (*pCallback)(int);
@@ -48,7 +50,6 @@ extern int Ov022_GetEntryField12(int a);
 extern void PauseMenu_SetAllowed(int a);
 extern void Ov002_SessionTick(void);
 
-#pragma opt_propagation off
 void *Ov002_SessionResumeState(void)
 {
     Ov002SessionScreen *pSess;
@@ -87,4 +88,3 @@ void *Ov002_SessionResumeState(void)
     pSess->nMask &= ~0x20;
     return Ov002_SessionTick;
 }
-#pragma opt_propagation on

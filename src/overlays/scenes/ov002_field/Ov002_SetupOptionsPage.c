@@ -1,8 +1,8 @@
 #include "game/engine.h"
 
+#include "nitro/mi/memory.h"
 extern char *Ov002_Field_GetBlock194(void);
 extern char *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *dst, int value, unsigned size);
 extern void Ov002_BuildOptionsPage(void);
 extern int InstantiateClass(void *desc, int a);
 extern void *NNS_FndAllocFromDefaultExpHeapEx(unsigned size, int align);
@@ -19,6 +19,8 @@ extern int data_ov002_0207edf4;
 
 /* Sets the options page up: clears the state, builds the page, allocates the two 0x20-byte
  * scratch blocks and -- on the debug build -- adds the two extra rows. */
+
+
 void *Ov002_SetupOptionsPage(void) {
     char *page = Ov002_Field_GetBlock194();
     char *self = NNSi_FndGetCurrentRootHeap();

@@ -8,6 +8,12 @@
  * the boot sub-mode returned to the scene ctor: 3 if Ov000_IdentifyBackup says "fresh",
  * 5 if Ov000_VerifySaveSignature says "recover", else 0. Re-locks and returns the mode. */
 
+#include "nitro/card/common.h"
+#include "nitro/card/backup.h"
+#include "nitro/os/common/spinLock.h"
+#include "nitro/utest.h"
+
+
 extern void          *data_0204be14;
 extern unsigned short  data_0204be10;
 extern void          *gMainHeap;

@@ -40,7 +40,7 @@ void *Ov023_SceneEnter(Ov023SceneRequest *pRequest)
     Session_GetSetup();
     data_ov023_0208a780 = pContext;
     pContext->nStatus = 1;
-    strcpy(&args, pRequest);
+    strcpy((char *)&args, (const char *)pRequest);
     args.nKind = pRequest->nKind;
     pContext->pMain = InstantiateClass(data_ov023_0208a038, &args);
     return Ov023_FirstFrameGate;

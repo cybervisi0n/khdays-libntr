@@ -11,6 +11,10 @@ extern char data_ov105_020bfa20;
 
 /* Shuts the wireless stack down: refuses if a session is still up, otherwise unhooks the PXI
  * handler and clears the session slot. */
+
+#include "nitro/gx/gx.h"
+#include "nitro/pxi/common/fifo.h"
+
 int Ov105_ShutdownWireless(void) {
     int enabled = OS_DisableInterrupts();
     int err;

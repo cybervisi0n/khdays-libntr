@@ -7,6 +7,9 @@
  * (Ov039_FireStoredShot); the shot level (+4) goes up and, once it reaches the count at +0,
  * the shot fires charged and the record is closed. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -35,7 +38,7 @@ void Ov095_StepStoredShot(char *self, char *shot, int dt)
         *(int *)(shot + 8) = 0;
     }
     if (Ov022_ValidateTargetRef(self) != 0) {
-        VEC_Subtract(func_ov022_020ad0c0(self), (VecFx32 *)(shot + 0x14), &vMove);
+        VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(self)), (const VecFx32 *)(shot + 0x14), &vMove);
         speed = *(int *)(shot + 0xc);
         if (VEC_Mag(&vMove) <= speed) {
             speed = VEC_Mag(&vMove);
@@ -53,7 +56,7 @@ void Ov095_StepStoredShot(char *self, char *shot, int dt)
     if (hit != 0) {
         Vec3ScaleAddQ27(*(int *)(hit + 0xc), &vMove, (VecFx32 *)(shot + 0x14), (VecFx32 *)(shot + 0x14));
     } else {
-        VEC_Add((VecFx32 *)(shot + 0x14), &vMove, (VecFx32 *)(shot + 0x14));
+        VEC_Add((const VecFx32 *)(shot + 0x14), &vMove, (VecFx32 *)(shot + 0x14));
     }
     *(int *)(shot + 0x10) += dt;
     if (*(int *)(shot + 0x10) < 0x6000) {

@@ -5,13 +5,13 @@
  * angle at +0x80 of the +0x20 node), with the lap count at +0x2fdc, progress 0, the owner id
  * from +0x66 and the running flag at +0x2fe4. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
-typedef struct { int m[9]; } Mtx33;
-
 extern void func_ov022_020ad44c(VecFx32 *pOut, char *self);
-extern void MTX_RotY33_(Mtx33 *m, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *v, const Mtx33 *m, VecFx32 *out);
 
 
 extern char *data_ov039_020b5600;
@@ -20,7 +20,7 @@ extern short data_0203d210[];
 void Ov039_StartFlight(char *self)
 {
     VecFx32 vDir;
-    Mtx33 mFacing;
+    MtxFx33 mFacing;
     VecFx32 vFrom;
     char *flight = data_ov039_020b5600 + 0xd4 + 0x2c00;
     int bStart = 1;
@@ -57,7 +57,7 @@ void Ov039_StartFlight(char *self)
     vDir.x = 0;
     vDir.y = 0;
     vDir.z = 0x1000;
-    MTX_MultVec33(&vDir, &mFacing, &vDir);
+    MTX_MultVec33((const VecFx32 *)&vDir, &mFacing, (VecFx32 *)&vDir);
     if (VEC_Mag(&vDir) == 0) {
         *(VecFx32 *)(flight + 0x328) = vDir;
     } else {

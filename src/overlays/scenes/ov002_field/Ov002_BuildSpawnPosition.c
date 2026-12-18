@@ -1,6 +1,8 @@
 
 /* The 0x14 placement record ov002_PlaceElementNode fills in. */
 
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct {
@@ -11,7 +13,7 @@ typedef struct {
     int nAngle;                     /* +0x10 */
 } Ov002PlaceParams;                 /* 0x14 */
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -29,13 +31,13 @@ void Ov002_BuildSpawnPosition(VecFx32 *pOut, const VecFx32 *pPos,
     switch (pParams->nKind) {
     case 0:
     case 3:
-        pOut->y = pPos->y + FX_Mul(pParams->nParamB, 0x800);
+        pOut->y = pPos->y + Local_FX_Mul(pParams->nParamB, 0x800);
         break;
     case 1:
-        pOut->y = pPos->y + FX_Mul(pParams->nParamA + pParams->nParamB, 0x800);
+        pOut->y = pPos->y + Local_FX_Mul(pParams->nParamA + pParams->nParamB, 0x800);
         break;
     case 2:
-        pOut->y = pPos->y + FX_Mul(pParams->nParamA, 0x800);
+        pOut->y = pPos->y + Local_FX_Mul(pParams->nParamA, 0x800);
         break;
     }
 }

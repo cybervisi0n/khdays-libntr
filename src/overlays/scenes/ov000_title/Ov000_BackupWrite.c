@@ -2,6 +2,9 @@
 /* Ov000_BackupWrite -- issue a save-backup WRITE command, ov000. Runs the CARD backup transfer
  * (CARDi_RequestStreamCommand, mode 8/0xa/2) and stashes its result code at
  * data_ov000_0205ac2c[+4]. Returns the result code. */
+
+#include "nitro/card/common.h"
+
 extern void CARDi_RequestStreamCommand(void *, int, int, int, int, int, int, int, int);
 
 extern char data_ov000_0205ac2c[];

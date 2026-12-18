@@ -1,5 +1,6 @@
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
 extern char *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *dst, int value, unsigned size);
 
 extern void Ov002_LoadArchiveResource(int a);
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned size);
@@ -9,6 +10,8 @@ extern char *data_ov002_0207f61c;
 
 /* Sets the panel page up from the caller's descriptor: clears the state, starts the entry list,
  * copies the 0xe0-byte layout out of the archive and returns the page's tick handler. */
+
+
 void *Ov002_SetupPanelPage(int *desc) {
     char *self = NNSi_FndGetCurrentRootHeap();
     data_ov002_0207f61c = self;

@@ -2,6 +2,9 @@
  * gauge slots (uploading their graphics and flashing icons when their hold expires) and handles the
  * pending prompt sound; returns whether everything is idle. */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

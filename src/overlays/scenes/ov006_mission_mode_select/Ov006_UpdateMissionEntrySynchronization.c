@@ -6,6 +6,9 @@
 /* Synchronises the chosen mission members with the peers: writes the chosen characters to the slot
  * table (resolving duplicates), sends and confirms the entries, then moves on. */
 
+#include "nitro/mi/memory.h"
+
+
 typedef void (*MissionCallback)(void);
 
 typedef struct {
@@ -13,7 +16,6 @@ typedef struct {
     int resourceSlot;
 } MissionResourceSlot;
 
-extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern int Ov006_SelectPlaceToCharacter(int characterId);
 extern int Ov006_CanAdvancePastIntro(void);
 extern void Ov006_MissionResolveDuplicateIds(void);

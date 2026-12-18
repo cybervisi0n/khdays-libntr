@@ -12,6 +12,9 @@
  * extra zero register, and the total size still comes out right because mwcc then
  * reuses that zero for the following argument. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "game/engine.h"
 
 typedef struct {
@@ -33,7 +36,6 @@ typedef struct {
 } Ov002SceneContext;
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *dst, unsigned char value, unsigned int size);
 extern void *Msg_OpenContainerAndReadHeader(const void *res, int a);
 extern void Ov002_InitResourceRecord(void *dst, const void *src);
 extern int Ov002_ForwardToSubDc(int id);

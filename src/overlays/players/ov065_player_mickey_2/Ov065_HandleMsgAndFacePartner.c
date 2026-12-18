@@ -21,12 +21,15 @@
  *    Checklist item 5, and the tell is a `bl` with no visible use of its result.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 
 
 
-extern int FX_Atan2Idx(int x, int z);
 extern int Ov022_ValidateTargetRef(char *self);
 extern VecFx32 *func_ov022_020ad0c0(char *self);
 extern char *data_ov065_020b7340;
@@ -59,7 +62,7 @@ void *Ov065_HandleMsgAndFacePartner(char *self, int msg) {
             (*(void (**)(char *, int))(self + 0x664))(self, 0x30);
         }
         if (Ov022_ValidateTargetRef(self) != 0) {
-            VEC_Subtract(func_ov022_020ad0c0(self), (const VecFx32 *)(self + 0x48c), &d);
+            VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(self)), (const VecFx32 *)(self + 0x48c), &d);
             if (VEC_Mag(&d) != 0) {
                 VEC_Normalize(&d, &d);
             }

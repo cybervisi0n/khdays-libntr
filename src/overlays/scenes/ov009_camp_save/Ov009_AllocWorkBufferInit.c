@@ -11,11 +11,13 @@
  * 3.0/139 reuses the just-stored value / a precomputed address. The volatile forces the reload;
  * behaviour is identical.
  */
+
+#include "nitro/mi/memory.h"
+
 extern void Ov009_HandlerA_Call2(int obj);
 extern void Ov009_SetHandlerB(int a);
 extern int Ov009_HandlerB_GetField0C(void);
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned size);
-extern void MI_CpuFill8(void *dst, int val, unsigned size);
 extern int Ov009_InvokeHandlerB(int buffer);
 extern void Ov009_SetCtxField95cc(int phase);
 extern void Ov009_BlitConfigRegion(int a, int b);

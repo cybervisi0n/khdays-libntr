@@ -12,6 +12,9 @@
  * ARM.
  */
 
+#include "nnsys/g2d/g2d_Font.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

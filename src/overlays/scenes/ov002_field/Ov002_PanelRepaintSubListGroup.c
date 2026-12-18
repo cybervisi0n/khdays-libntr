@@ -15,6 +15,9 @@
  * expression, a recomputed one means hoist the base.
  */
 
+#include "nnsys/fnd/list.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {

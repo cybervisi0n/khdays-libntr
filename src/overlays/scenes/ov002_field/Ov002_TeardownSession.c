@@ -1,6 +1,9 @@
 /* Tear down the ov002 session at data_ov002_0207f99c: run the pre-teardown pass,
  * destroy the object whose handle is at +0, free every object on the list at
  * +8 (taking each successor before freeing), then drop the pointer. */
+
+#include "nnsys/fnd/list.h"
+
 extern int data_ov002_0207f99c;
 
 extern void Ov002_FreeCueTable(void);

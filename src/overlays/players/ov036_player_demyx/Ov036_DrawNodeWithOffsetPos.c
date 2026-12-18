@@ -1,6 +1,9 @@
 /* When the effect node is in one of its visible states, places it at the character's position plus
  * its offset, turns it with the character and draws it. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 
@@ -23,7 +26,7 @@ void Ov036_DrawNodeWithOffsetPos(int self, Node *node) {
     if (node->kind != 2 && node->kind != 3) return;
     v = *(VecFx32 *)(self + 0x8c + 0x400);
     a = *(unsigned short *)(*(int *)(self + 0x20) + 0x80);
-    VEC_Add(&node->off, &v, &v);
+    VEC_Add((const VecFx32 *)&node->off, &v, &v);
     node->angle = (unsigned short)(a - 0x8000) + 0x8000;
     node->flags |= 0x20;
     node->vec = v;

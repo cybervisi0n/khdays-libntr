@@ -40,7 +40,7 @@ void Ov008_Menu_BindScenePanels(int obj, int *pCharacter)
         if (*(int *)(obj + 0x5c) != 0) dict = *(int *)(obj + 0x5c) + 0x40;
         else dict = 0;
         if (dict == 0) idx = 0xffffffff;
-        else idx = NNS_G3dGetResDictIdxByName((void *)dict, e->name1);
+        else idx = NNS_G3dGetResDictIdxByName((void *)dict, (const NNSG3dResName *)(e->name1));
         *(unsigned int *)(obj + 0x148) = idx;
         *(int *)(obj + 0x140) = 1;
         Ov008_ClearBytes01AndWord160(obj + 0x1b8);
@@ -53,7 +53,7 @@ void Ov008_Menu_BindScenePanels(int obj, int *pCharacter)
         if (*(int *)(obj + 0x5c) != 0) dict = *(int *)(obj + 0x5c) + 0x40;
         else dict = 0;
         if (dict == 0) idx = 0xffffffff;
-        else idx = NNS_G3dGetResDictIdxByName((void *)dict, e->name2);
+        else idx = NNS_G3dGetResDictIdxByName((void *)dict, (const NNSG3dResName *)(e->name2));
         *(unsigned int *)(obj + 0x14c) = idx;
         *(int *)(obj + 0x144) = 1;
         Ov008_ClearBytes01AndWord160(obj + 0x31c);
@@ -66,7 +66,7 @@ void Ov008_Menu_BindScenePanels(int obj, int *pCharacter)
         if (*(int *)(obj + 0x5c) != 0) dict = *(int *)(obj + 0x5c) + 0x40;
         else dict = 0;
         if (dict == 0) idx = 0xffffffff;
-        else idx = NNS_G3dGetResDictIdxByName((void *)dict, e->name3);
+        else idx = NNS_G3dGetResDictIdxByName((void *)dict, (const NNSG3dResName *)(e->name3));
         *(unsigned int *)(obj + 0x148) = idx;
         *(int *)(obj + 0x140) = 1;
         Ov008_ClearBytes01AndWord160(obj + 0x1b8);

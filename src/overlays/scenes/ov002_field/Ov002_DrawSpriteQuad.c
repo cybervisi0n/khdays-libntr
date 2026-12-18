@@ -12,6 +12,11 @@
  * frame*width and (frame+1)*width.
  */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/mi/memory.h"
+#include "nnsys/g3d/glbstate.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct {
@@ -32,7 +37,7 @@ typedef struct {
     unsigned char  nAlpha : 5;  /* +0x2a, low 5 bits */
 } Sprite;
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -47,20 +52,13 @@ extern struct {
 
    /* set primary camera target */
    /* set secondary camera target */
-extern void MTX_RotZ33_(int *m, int nSin, int nCos);
-extern void MTX_Identity33_(int *m);
-extern void MTX_RotY33_(int *m, int nSin, int nCos);
-extern void MTX_Concat33(const int *a, const int *b, int *out);
-extern void MI_Copy36B(const int *src, void *dst);
 
-extern void GX_SendFifoWords(unsigned int nCmd, const void *pSrc,
-                          unsigned int nWords);   /* GX_SendFifoWords */
 
 void Ov002_DrawSpriteQuad(Sprite *p, int bBlend)
 {
     VecFx32 vPos;
     VecFx32 vScale;
-    int mRot[9];
+    MtxFx33 mRot;
     /* The Y matrix is preceded by two halfwords the ROM clears at the top of
      * the function, so they belong to one object with it. */
     short aPad[2] = {0, 0};
@@ -98,8 +96,8 @@ void Ov002_DrawSpriteQuad(Sprite *p, int bBlend)
     vScale.z = 0x1000;
     vScale.x = nW12;
     vScale.y = nH12;
-    vScale.x = FX_Mul(p->nScaleX, nW12);
-    vScale.y = FX_Mul(p->nScaleY, nH12);
+    vScale.x = Local_FX_Mul(p->nScaleX, nW12);
+    vScale.y = Local_FX_Mul(p->nScaleY, nH12);
     NNS_G3dGlbSetBaseScale(&vScale);
 
     nDepth = p->nDepth;
@@ -114,13 +112,13 @@ void Ov002_DrawSpriteQuad(Sprite *p, int bBlend)
     NNS_G3dGlbSetBaseTrans(&vPos);
 
     nIdx = p->nAngleZ >> 4;
-    MTX_RotZ33_(mRot, data_0203d210[nIdx * 2], data_0203d210[nIdx * 2 + 1]);
+    MTX_RotZ33_(&mRot, data_0203d210[nIdx * 2], data_0203d210[nIdx * 2 + 1]);
     if (p->nAngleY != 0) {
-        MTX_Identity33_(yaw.m);
+        MTX_Identity33_((MtxFx33 *)yaw.m);
         nIdx = p->nAngleY >> 4;
-        MTX_RotY33_(yaw.m, data_0203d210[nIdx * 2],
+        MTX_RotY33_((MtxFx33 *)yaw.m, data_0203d210[nIdx * 2],
                       data_0203d210[nIdx * 2 + 1]);
-        MTX_Concat33(mRot, yaw.m, mRot);
+        MTX_Concat33(&mRot, (const MtxFx33 *)yaw.m, &mRot);
     }
     MI_Copy36B(mRot, data_02047428);
     NNS_G3dGlb.flags &= ~0xa4;

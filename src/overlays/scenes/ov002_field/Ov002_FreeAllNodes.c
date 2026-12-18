@@ -1,5 +1,6 @@
 #include "game/engine.h"
 
+#include "nnsys/fnd/list.h"
 extern void *NNS_FndGetNextListObject(void *list, void *obj);
 extern void Ov002_RemoveAndFreeNode(void *obj);
 
@@ -10,6 +11,8 @@ extern char gOv002BguivbfuncName[];
  * Ov002_RemoveAndFreeNode, which unlinks it from that same list and frees it.
  * `next` is fetched BEFORE the node is destroyed -- reading it afterwards would
  * be a use-after-free, which is why the loop carries two pointers. */
+
+
 void Ov002_FreeAllNodes(void) {
     char *ctx = *(char **)&data_ov002_0207f60c;
     void *node;

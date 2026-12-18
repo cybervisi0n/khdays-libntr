@@ -2,6 +2,9 @@
  * the value and the start timestamp only when it is not already running -- an
  * armed countdown keeps its own clock. */
 
+#include "nitro/os/common/tick.h"
+
+
 
 typedef struct {
     unsigned short wStart;          /* +0 */

@@ -1,5 +1,8 @@
 /* Whether the global element list is empty. */
 
+#include "nnsys/fnd/list.h"
+
+
 
 extern int data_ov002_0207f608;
 

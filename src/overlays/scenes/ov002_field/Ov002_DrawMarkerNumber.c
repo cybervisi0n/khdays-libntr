@@ -12,6 +12,9 @@
  * ARM.
  */
 
+#include "nnsys/g3d/model.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct {
@@ -54,8 +57,8 @@ void Ov002_DrawMarkerNumber(int nArg, int nValue, int nAlpha, int nLift)
     vPos.x += (nDigits + 1) * 0x7000 / 2;
     vPos.y += nLift;
 
-    NNS_G3dMdlSetMdlPolygonIDAll(s->markerWidget.nList, 0x37);
-    NNS_G3dMdlSetMdlAlphaAll(s->markerWidget.nList,
+    NNS_G3dMdlSetMdlPolygonIDAll((NNSG3dResMdl *)s->markerWidget.nList, 0x37);
+    NNS_G3dMdlSetMdlAlphaAll((NNSG3dResMdl *)s->markerWidget.nList,
                   0x1f - nSteps * 0x1f / 100);
 
     if (nValue < 0) {

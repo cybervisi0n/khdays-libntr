@@ -7,6 +7,9 @@
  * Ov024_MobiClip_StreamRead knows to settle the transfer and re-seek before reading normally.
  * Returns 0 if the read could not be issued. */
 
+#include "nitro/fs/file.h"
+
+
 
 
 int Ov024_MobiClip_StreamReadAhead(int cur, void *dst, unsigned int len) {
@@ -18,8 +21,8 @@ int Ov024_MobiClip_StreamReadAhead(int cur, void *dst, unsigned int len) {
     if (total & 0x1ff) {
         total = (total & -0x200) + 0x200;
     }
-    FS_SeekFile(*(int *)(cur + 0xc), base, 0);
-    if (FS_ReadFileAsync(*(int *)(cur + 0xc), dst, total) == -1) {
+    FS_SeekFile((FSFile *)*(int *)(cur + 0xc), base, 0);
+    if (FS_ReadFileAsync((FSFile *)*(int *)(cur + 0xc), dst, total) == -1) {
         return 0;
     }
     *(int *)(cur + 8) += len;

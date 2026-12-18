@@ -1,5 +1,7 @@
 /* If flagged pending, flush the +0x24 block to the target; otherwise (re)register it. Returns 1 unless stale. */
-extern void MI_CpuCopy8(void *src, void *dst, int size);
+
+#include "nitro/mi/memory.h"
+
 extern int Ov006_CopySourceBlock(int target);
 extern void Ov006_Touch_GetLatestValidSample(int self, int target);
 struct f2c { unsigned char b0 : 1, b1 : 1, b2 : 1; };

@@ -1,14 +1,16 @@
 /* Creates the calendar's objects: records the start and target day (as rolling values), loads its
  * text and graphics, and starts the first state. */
 
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 
 extern char *data_ov004_02051384;
 extern char gOv004UiCalTtlPath[];
 
 extern char *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *dst, int value, u32 size);
-extern void MI_CpuCopy8(void *src, void *dst, u32 size);
 extern void Ov004_InitResourceRecord(void *object, void *resource);
 extern void Ov004_LoadSceneGraphics(void);
 

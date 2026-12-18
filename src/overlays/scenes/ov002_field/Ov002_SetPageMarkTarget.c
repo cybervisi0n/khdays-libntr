@@ -12,6 +12,9 @@
  * ARM.
  */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "game/engine.h"
 
 typedef struct {

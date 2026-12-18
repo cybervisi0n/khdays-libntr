@@ -1,3 +1,4 @@
+#include "nitro/os/ARM9/cache.h"
 /* MobiClip: hand the decoded audio to the two hardware channels.
  *
  * The stream keeps its left and right sample buffers separate. Both are pushed
@@ -5,6 +6,11 @@
  * buffer as a looping 16-bit stream, and an alarm is armed to fire every half
  * buffer so the decoder can refill the half that just played.
  */
+
+#include "nitro/snd/ARM9/interface.h"
+#include "nitro/snd/common/alarm.h"
+#include "nitro/snd/common/command.h"
+
 
 #include "nitro/types.h"
 
@@ -22,13 +28,6 @@ struct MobiClipAudioStream {
 
 extern int Math_DivMod(u32 nBase, int nSampleRate);
 
-
-extern void SND_SetupChannelPcm(int nChannel, int nFormat, const void *pData,
-                                int nLoop, int nLoopStart, int nLoopLength,
-                                int nVolume, int nShift, int nTimer, int nPan);
-
-extern void SND_StartTimer(u32 nChannelMask, u32 nCaptureMask,
-                           u32 nAlarmMask, u32 nFlags);
 
 extern void Ov024_MuteChannel3(void);
 

@@ -1,6 +1,9 @@
 
 /* One of the four members a wireless session can hold. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

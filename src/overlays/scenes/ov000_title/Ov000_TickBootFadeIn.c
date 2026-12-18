@@ -8,6 +8,9 @@
  * counter here (the reading the type's +0 comment records).
  */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

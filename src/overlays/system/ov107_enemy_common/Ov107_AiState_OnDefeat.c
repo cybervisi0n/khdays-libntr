@@ -17,6 +17,9 @@
  * data_ov107_020cb628 is in ov107's .rodata range, so its declaration is const.
  */
 
+#include "twl/code16.h"
+
+
 #include "nitro/types.h"
 #include "game/actor.h"
 #include "game/engine.h"

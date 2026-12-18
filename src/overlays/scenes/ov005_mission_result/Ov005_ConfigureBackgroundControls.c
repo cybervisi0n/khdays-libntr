@@ -1,8 +1,9 @@
 /* Set tile and screen bases for the result/menu backgrounds on both engines. */
 
-#include "nitro/types.h"
+#include "nitro/gx/gx.h"
 
-extern void GXS_SetGraphicsMode(int);
+
+#include "nitro/types.h"
 
 void Ov005_ConfigureBackgroundControls(void) {
     volatile u16 *subBg1=(volatile u16 *)0x0400100a;

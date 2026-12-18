@@ -5,30 +5,26 @@
  * identity rotated by the heading about Y and, unless grounded, by random pitch and roll within
  * +/- 0x1555. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
-typedef struct { int m[9]; } Mtx33;
-
 extern int Ov022_PlayEntityVoice(char *self, int nSeqArc, int nSeq);
 extern void BindAnimTrack(void *animation, int track, void *table, short mode);   /* BindAnimTrack */
 extern void Anim_SetFrameWrapped(void *animation, int track, int frame);                /* Anim_SetFrameWrapped */
-extern void MTX_Identity33_(Mtx33 *m);
-extern void MTX_RotY33_(Mtx33 *m, int s, int c);
-extern void MTX_RotX33_(Mtx33 *m, int s, int c);
-extern void MTX_RotZ33_(Mtx33 *m, int s, int c);
-extern void MTX_Concat33(const Mtx33 *a, const Mtx33 *b, Mtx33 *out);
-extern void MI_Copy36B(const void *src, void *dst);
 extern char *data_ov071_020b9a60;
 extern short data_0203d210[];
 
 void Ov071_LaunchProjectile(VecFx32 *pos, int angle, int kind, int grounded)
 {
-    Mtx33 m;
-    Mtx33 mx;
-    Mtx33 mz;
-    Mtx33 my;
+    MtxFx33 m;
+    MtxFx33 mx;
+    MtxFx33 mz;
+    MtxFx33 my;
     char *base = data_ov071_020b9a60;
     char *rig = base + 0x2c + 0x2c00;
     char *slot = 0;

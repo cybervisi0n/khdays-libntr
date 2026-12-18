@@ -2,6 +2,10 @@
  * finds the nearest player within its keep-near distance (+0x114) and, when the spawn conditions
  * hold, runs the spawn step; with no player near, its enemies are called back. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -122,8 +126,8 @@ void Ov107_Spawner_Tick(Ov107Object *self, int delta)
                 long long distSq;
                 int scaledDist;
 
-                VEC_Subtract((int *)&actor->position, (int *)&self->position104,
-                             (int *)&deltaVec);
+                VEC_Subtract((const VecFx32 *)((int *)&actor->position), (const VecFx32 *)((int *)&self->position104),
+                             (VecFx32 *)((int *)&deltaVec));
                 distSq = (long long)deltaVec.x * deltaVec.x
                        + (long long)deltaVec.y * deltaVec.y
                        + (long long)deltaVec.z * deltaVec.z;

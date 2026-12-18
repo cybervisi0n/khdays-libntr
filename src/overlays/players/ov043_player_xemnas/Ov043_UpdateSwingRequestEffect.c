@@ -1,13 +1,12 @@
 /* Updates one swinging request effect: computes its slot and swept collision position, arms the
  * visual row, advances animation, and tears it down when its state changes. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct {
-    int m[9];
-} MtxFx33;
-
 struct Ov043Model {
     u8 pad000[0x80];
     u16 heading080;
@@ -71,9 +70,7 @@ extern char *data_ov043_020b58e0;
 extern short data_0203d210[];
 
 extern void Ov043_ComputeSlotPosition(struct Ov043Actor *pActor, int slot, VecFx32 *pOut);
-extern void MTX_RotY33_(MtxFx33 *pMtx, int nSin, int nCos);
 extern void Ov043_SwingRequestEffect(struct Ov043RequestEffect *pEffect, VecFx32 *pOut);
-extern void MTX_MultVec33(const VecFx32 *pVec, const MtxFx33 *pMtx, VecFx32 *pOut);
 extern void ScaleVec3Fx12(int scale, const VecFx32 *pVec, VecFx32 *pOut);
 
 
@@ -121,17 +118,17 @@ int Ov043_UpdateSwingRequestEffect(struct Ov043EffectGroup *pGroup,
                 -data_0203d210[index * 2 + 1]);
     Ov043_SwingRequestEffect(pEffect, &swing);
     pEffect->elapsed004 += dt;
-    MTX_MultVec33(&swing, &rotation, &swing);
+    MTX_MultVec33((const VecFx32 *)&swing, &rotation, (VecFx32 *)&swing);
     ScaleVec3Fx12(0x6000, &swing, &swing);
 
     sweep.start = slotPosition;
-    VEC_Add(&sweep.start, &swing, &sweep.end);
+    VEC_Add((const VecFx32 *)&sweep.start, &swing, (VecFx32 *)&sweep.end);
     sweep.config = pConfig->collisionParam00C;
     sweep.zero1 = 0;
     sweep.kind = pEffect->collisionKind008;
     sweep.zero2 = 0;
     if (func_ov022_020a1c80(pActor, &sweep, &hit) != 0) {
-        VEC_Subtract(&hit.position00C, &slotPosition, &swing);
+        VEC_Subtract((const VecFx32 *)&hit.position00C, &slotPosition, &swing);
         length = VEC_Mag(&swing);
         finalPosition = hit.position00C;
     } else {

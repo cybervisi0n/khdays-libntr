@@ -16,6 +16,9 @@
  * call, and the ROM does it before.
  */
 
+#include "nnsys/fnd/list.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {

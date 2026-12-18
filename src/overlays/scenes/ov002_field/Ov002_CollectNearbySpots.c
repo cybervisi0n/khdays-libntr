@@ -2,6 +2,9 @@
  * replicated command; free spots begin homing toward their action owner.
  * Keep the declaration order: it preserves the target's register reuse. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -103,7 +106,7 @@ void Ov002_CollectNearbySpots(int nCtxIndex, Ov002SpotActionOwner *pOwner, u32 n
         nRadius = pRow->nRadius + nOwnerRadius;
         if (pRow->nKind >= 6) nRadius /= 2;
         else if (pRow->nKind == 0) nRadius /= 2;
-        if (VEC_Distance(&pRow->vPos, &vAttractPosition) > nRadius) continue;
+        if (VEC_Distance((const VecFx32 *)&pRow->vPos, &vAttractPosition) > nRadius) continue;
         if (pRow->bPlaced) {
             if (pRow->nKind != 13 && pRow->nKind != 15 && Slot_AllEntriesFilled(nPlayerIndex)) {
                 if (!bNotifiedFull) {

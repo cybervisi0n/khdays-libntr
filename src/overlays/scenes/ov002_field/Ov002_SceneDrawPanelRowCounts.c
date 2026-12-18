@@ -19,6 +19,9 @@
  * ARM.
  */
 
+#include "nnsys/g3d/model.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -72,7 +75,7 @@ void Ov002_SceneDrawPanelRowCounts(void)
     *(int *)((char *)ctx + 0x97c) = nValue;
     *(int *)((char *)ctx + 0x980) = nValue;
     *(int *)((char *)ctx + 0x984) = nValue;
-    NNS_G3dMdlSetMdlAlphaAll(*(int *)((char *)ctx + 0x944), nDepth >> 12);
+    NNS_G3dMdlSetMdlAlphaAll((NNSG3dResMdl *)(*(int *)((char *)ctx + 0x944)), nDepth >> 12);
 
     pSlide = (Ov002Tween *)((char *)ctx + 0xb28);
     pFade = (Ov002Tween *)((char *)ctx + 0xc40);
@@ -108,8 +111,8 @@ void Ov002_SceneDrawPanelRowCounts(void)
                         (char *)ctx + 0x9d4,
                         Ov002_ExtractDecimalDigit(j, ctx[i + 0x364]));
                 }
-                NNS_G3dMdlSetMdlPolygonIDAll(*(int *)((char *)ctx + 0xa4c), 0x3e);
-                NNS_G3dMdlSetMdlAlphaAll(*(int *)((char *)ctx + 0xa4c), aFade[i] >> 12);
+                NNS_G3dMdlSetMdlPolygonIDAll((NNSG3dResMdl *)(*(int *)((char *)ctx + 0xa4c)), 0x3e);
+                NNS_G3dMdlSetMdlAlphaAll((NNSG3dResMdl *)(*(int *)((char *)ctx + 0xa4c)), aFade[i] >> 12);
                 v.x = (Ov002_CountDecimalDigits_2(ctx[i + 0x364])
                        - j) * 0x44c - 0x1f40;
                 v.y = (aSlide[i] >> 12) + 0x2d50;

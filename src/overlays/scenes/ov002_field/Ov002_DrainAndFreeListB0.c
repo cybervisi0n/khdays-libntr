@@ -2,6 +2,9 @@
  * successor first, unlink it, free the buffer its first word points at, then
  * free the object itself. Both frees are null-checked even though the loop
  * condition already proves the object non-null. */
+
+#include "nnsys/fnd/list.h"
+
 extern int data_ov002_0207f60c;
 
 extern void *NNS_FndGetNextListObject(void *list, void *obj);

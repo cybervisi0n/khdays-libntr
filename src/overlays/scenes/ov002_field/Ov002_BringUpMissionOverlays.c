@@ -10,6 +10,10 @@
  * context holds is initialised and then called.
  */
 
+#include "nitro/fs/file.h"
+#include "nitro/fs/overlay.h"
+
+
 #include "nitro/types.h"
 
 typedef u32 FSOverlayID;

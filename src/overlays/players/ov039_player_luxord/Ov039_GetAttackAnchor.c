@@ -4,13 +4,14 @@
  * enemy's facing (angle at +0x80 of the +0x20 node, biased by 0x8000, /16 into the sin/cos
  * table, both components negated) and added to the enemy's origin at +0x48c. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
-typedef struct { int m[9]; } Mtx33;
 typedef struct { VecFx32 v[2]; } Ov039SidePair;
 
-extern void MTX_RotY33_(Mtx33 *m, int nSin, int nCos);
-extern void MTX_MultVec33(const VecFx32 *v, const Mtx33 *m, VecFx32 *out);
 
 extern char *data_ov039_020b5600;
 extern const VecFx32 data_ov039_020b5390;               /* the plain anchor offset */
@@ -19,7 +20,7 @@ extern short data_0203d210[];
 
 void Ov039_GetAttackAnchor(char *self, int side, VecFx32 *out)
 {
-    Mtx33 mFacing;
+    MtxFx33 mFacing;
     VecFx32 vDefault;
     Ov039SidePair sides;
     int nIndex;
@@ -38,6 +39,6 @@ void Ov039_GetAttackAnchor(char *self, int side, VecFx32 *out)
     }
     nIndex = (unsigned short)(*(unsigned short *)(*(char **)(self + 0x20) + 0x80) - 0x8000) >> 4;
     MTX_RotY33_(&mFacing, -data_0203d210[nIndex * 2], -data_0203d210[nIndex * 2 + 1]);
-    MTX_MultVec33(out, &mFacing, out);
-    VEC_Add((VecFx32 *)(self + 0x8c + 0x400), out, out);
+    MTX_MultVec33((const VecFx32 *)out, &mFacing, (VecFx32 *)out);
+    VEC_Add((const VecFx32 *)(self + 0x8c + 0x400), out, out);
 }

@@ -2,6 +2,9 @@
 /* Ov000_EmitCommandAndStoreHandle -- issue a save-backup READ command, ov000. Runs the CARD backup
  * transfer (CARDi_RequestStreamCommand, mode 6/1) and stashes its result code at
  * data_ov000_0205ac2c[+4]. Returns the result code. */
+
+#include "nitro/card/common.h"
+
 extern void CARDi_RequestStreamCommand(int, void *, int, int, int, int, int, int, int);
 
 extern char data_ov000_0205ac2c[];

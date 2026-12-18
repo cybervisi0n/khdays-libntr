@@ -6,6 +6,9 @@
  * record 5 on the emitter at +0x2648: the +0x26c8 muzzle jittered by 0x99a/0x4cd/0x99a, the
  * actor's heading, a random variant, cue 0xcf, kind 2. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -75,9 +78,9 @@ void Ov093_ReleaseCharge(char *self)
     dir.z = -data_0203d210[idx * 2 + 1];
     dir.y = 0;
     ScaleVec3Fx12(0x2000, &dir, &tmp);
-    VEC_Add(&tmp, &anchor, &emit.vPosA);
+    VEC_Add(&tmp, &anchor, (VecFx32 *)&emit.vPosA);
     ScaleVec3Fx12(-0x2000, &dir, &tmp);
-    VEC_Add(&tmp, &anchor, &emit.vPosB);
+    VEC_Add(&tmp, &anchor, (VecFx32 *)&emit.vPosB);
     emit.nRange = 0x1400;
     emit.pAnchor = self + 0x2bd4;
     emit.nOwner = *(short *)(self + 0x66);

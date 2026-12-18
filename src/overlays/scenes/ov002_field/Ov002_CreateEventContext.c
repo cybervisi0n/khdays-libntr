@@ -12,6 +12,9 @@
  * view below stays flat: the nested shape does not reproduce the shared index.
  */
 
+#include "nitro/mi/memory.h"
+
+
 typedef struct {
     short nVersion;                     /* +0x000 */
     short aHandles[4];                  /* +0x002, filled with 0xffff */

@@ -2,6 +2,9 @@
 /* The overlay's stopwatch.  Only the first three words matter here; the rest
  * of the context carries the total, the run, the split and the laps. */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

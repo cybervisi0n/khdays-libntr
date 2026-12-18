@@ -2,7 +2,6 @@
 
 
 extern int Ov000_EmitCommandAndStoreHandle(int a, int *out, int b);
-extern void MI_CpuFill8(void *dst, int value, unsigned size);
 extern int Ov000_BackupWrite(int off, void *buf, unsigned size);
 
 
@@ -10,6 +9,12 @@ extern unsigned short data_0204be10;
 extern void *data_0204be14;
 
 /* Writes both copies of one save slot's header. Returns 0 if the card refuses at any point. */
+
+#include "nitro/card/common.h"
+#include "nitro/card/backup.h"
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/system.h"
+
 int Ov000_WriteSlotHeaders(int slot) {
     int scratch;
     Sleep_Block();

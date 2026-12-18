@@ -7,6 +7,10 @@
  * that follows.
  */
 
+#include "nitro/gx/gx.h"
+#include "nitro/os/common/system.h"
+
+
 #include "nitro/types.h"
 
 #define REG_KEYINPUT   (*(volatile u16 *)0x04000130)
@@ -45,7 +49,6 @@ extern int Game_RunActionScript(void *pStream);
 extern void Obj_ResetBothSubBlocksAndArm(void *pStream);
 
 extern void DispCnt_ApplyPendingMode(void);
-extern int GXx_GetMasterBrightness_(unsigned int nRegister);
 extern int PM_SetLCDPower(int bResume);
 extern int GetMasterBrightnessMain(void);
 extern void SetMasterBrightnessMain(int brightness);
@@ -153,7 +156,7 @@ teardown:
     player->nFadeStep = 0xf;
     OS_WaitVBlankIntr();
     Ov024_MobiClip_StepScreenFade(player);
-    SetMasterBrightnessMain(GXx_GetMasterBrightness_(0x0400006c));
-    SetMasterBrightnessSub(GXx_GetMasterBrightness_(0x0400106c));
+    SetMasterBrightnessMain(GXx_GetMasterBrightness_((vu16 *)0x0400006c));
+    SetMasterBrightnessSub(GXx_GetMasterBrightness_((vu16 *)0x0400106c));
     return (void *)&Ov024_MobiClip_PlaybackIdleState;
 }

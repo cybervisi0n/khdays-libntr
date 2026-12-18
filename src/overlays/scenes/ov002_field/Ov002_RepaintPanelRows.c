@@ -6,6 +6,9 @@
  * pending and from the row count otherwise, and bit 3 of bStateFlags is raised so the tick pushes
  * the result. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {

@@ -2,6 +2,9 @@
  * -1) into the entry's mappedResult, latches it into publishedResult if still unset (-1), and on
  * success (result 0) builds the entry's working lists. */
 
+#include "nnsys/fnd/list.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -73,7 +76,7 @@ void Ov000_RecordLoadResult(int index, int result) {
         return;
     }
 
-    NNS_FndInitList(list, 0x28);
+    NNS_FndInitList((NNSFndList *)(long)(list), 0x28);
     Ov000_InitRecordContext(state, 0);
     Ov000_BuildMenuGrid(state, work, list,
                         gGameState->menuIds);

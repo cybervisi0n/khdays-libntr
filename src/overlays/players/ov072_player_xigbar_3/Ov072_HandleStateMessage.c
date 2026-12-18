@@ -9,6 +9,10 @@
  * to face it unless locked. 0x23 tells 0x31 and hands over to the fire attempt; 0x24 sets the
  * +0x64 halfword to 0x1800, tells 0x30 (+0x2e78 set) or 0x32 and hands over to the shot. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -24,7 +28,6 @@ extern VecFx32 *func_ov022_020ad0c0(char *self);
 
 
 
-extern int FX_Atan2Idx(int x, int z);
 extern void Ov072_ChargeTick(void);
 extern void Ov072_HoverStep(void);
 extern void Ov072_TryFire(void);
@@ -83,7 +86,7 @@ void *Ov072_HandleStateMessage(char *self, int msg)
         *(int *)(self + 0x2000 + 0xe7c) = 0;
         *(int *)(self + 0x2000 + 0xe80) = 0;
         if (Ov022_ValidateTargetRef(self) != 0 && msg != 0x25) {
-            VEC_Subtract(func_ov022_020ad0c0(self), (VecFx32 *)(self + 0x8c + 0x400), &d);
+            VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(self)), (const VecFx32 *)(self + 0x8c + 0x400), &d);
             if (VEC_Mag(&d) != 0) {
                 VEC_Normalize(&d, &d);
             }

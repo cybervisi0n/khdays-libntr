@@ -11,6 +11,9 @@
  * THUMB.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 #include "game/archive.h"
@@ -22,7 +25,6 @@ extern char gOv002UiBtlttrTtrPath_2[];
 extern char gOv002UiBtlttrTtrPath_3[];
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *pDst, int nValue, int nSize);
 extern void Ov002_InitResourceRecord(int pWriter, int pResource);
 extern void Ov002_FillMapRows(int nSlot, int nX, int nY, short nWidth,
                                 short nHeight);

@@ -1,6 +1,9 @@
 /* Starts the exit synchronisation task: the host waits for every client's exit message, clients
  * wait for the host; registers the exit message handler. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef void *(*ExitTaskState)(void);
@@ -14,7 +17,6 @@ typedef struct Ov005ExitTask {
 } Ov005ExitTask;
 extern Ov005ExitTask *data_ov005_0205b8d0;
 extern Ov005ExitTask *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *,int,unsigned);
 extern unsigned Session_GetLocalPlayerIndex(void);
 extern void *Ov005_UpdateClientExit(void),*Ov005_UpdateHostExit(void);
 extern void Ov005_ReceiveExitMessage(const void *,int);

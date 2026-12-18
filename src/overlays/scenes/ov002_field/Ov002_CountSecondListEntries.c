@@ -2,6 +2,9 @@
  * Ov002_CountPanelListEntries over the list at +0x480; the global is likewise re-read on
  * every iteration. ARM cannot encode 0x498 as one immediate, so the +0x98/+0x400
  * split is forced rather than chosen. */
+
+#include "nnsys/fnd/list.h"
+
 extern void *NNS_FndGetNextListObject(void *list, void *from);
 
 extern char *data_ov002_0207f620;

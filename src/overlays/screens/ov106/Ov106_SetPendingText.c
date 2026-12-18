@@ -1,5 +1,8 @@
 /* Formats a pending text into the ov106 context and flags it. */
 
+#include "nitro/os/common/printf.h"
+
+
 
 extern int data_ov106_020b8b60;
 

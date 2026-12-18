@@ -4,6 +4,10 @@
  * the +0x48c origin, normalised, atan2 of the negated x/z, +0x8000) unless the node's bit 0x20
  * says the facing is locked; then hands over to the per-frame step. Other messages are refused. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -13,7 +17,6 @@ extern VecFx32 *func_ov022_020ad0c0(char *self);
 
 
 
-extern int FX_Atan2Idx(int x, int z);
 extern void Ov081_AttackStep(void);
 
 void *Ov081_HandleMessage(char *self, int msg)
@@ -35,7 +38,7 @@ void *Ov081_HandleMessage(char *self, int msg)
         *(int *)(trail + 0xc) = 0;
         *(int *)(trail + 0x10) = 0;
         if (Ov022_ValidateTargetRef(self) != 0) {
-            VEC_Subtract(func_ov022_020ad0c0(self), (VecFx32 *)(self + 0x8c + 0x400), &d);
+            VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(self)), (const VecFx32 *)(self + 0x8c + 0x400), &d);
             if (VEC_Mag(&d) != 0) {
                 VEC_Normalize(&d, &d);
             }

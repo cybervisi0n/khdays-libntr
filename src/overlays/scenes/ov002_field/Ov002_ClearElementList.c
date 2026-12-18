@@ -1,6 +1,9 @@
 /* Empties the element list: clears the active bit of every element and removes it from the list,
  * then clears the list's current element (+0x18). */
 
+#include "nnsys/fnd/list.h"
+
+
 
 extern int *NNS_FndGetNextListObject();
 

@@ -34,19 +34,11 @@
  *    function the way the ROM has it.
  */
 
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
+
+
 #include "nitro/types.h"
-
-typedef struct NNSFndLink {
-    void *prev;
-    void *next;
-} NNSFndLink;
-
-typedef struct NNSFndList {
-    void *head;
-    void *tail;
-    u16   numObjects;
-    u16   offset;
-} NNSFndList;
 
 typedef struct Ov000TallySlot {
     int a;
@@ -107,7 +99,6 @@ typedef struct Ov000PanelView {
     u64 cellMask[3];
 } Ov000PanelView;
 
-extern void MI_CpuFill8(void *dst, int value, unsigned int size);
 
 
 extern void Ov009_TallySlots(void *self, Ov000TallyEntry *entry, Ov000GridCell *cell);
@@ -143,7 +134,7 @@ void Ov009_LayoutPanelEntry(Ov000PanelView *self, Ov000GridCell **grid, Ov000Vie
     for (i = 0; i < 10; i++) {
         MI_CpuFill8(&entries[i], 0, 0xdc);
         entries[i].id = -1;
-        NNS_FndInitList(&entries[i].list, 4);
+        NNS_FndInitList((NNSFndList *)&entries[i].list, 4);
     }
 
     entries[0].id = cell->id;
@@ -163,7 +154,7 @@ void Ov009_LayoutPanelEntry(Ov000PanelView *self, Ov000GridCell **grid, Ov000Vie
     coords[0].x = node->cursorX;
     coords[0].y = node->cursorY;
     n = n + 1;
-    NNS_FndAppendListObject(&entries[0].list, &coords[0]);
+    NNS_FndAppendListObject((NNSFndList *)&entries[0].list, (void *)&coords[0]);
 
     for (i = 0; i < node->height; i++) {
         for (x = 0; x < node->width; x++) {
@@ -208,7 +199,7 @@ void Ov009_LayoutPanelEntry(Ov000PanelView *self, Ov000GridCell **grid, Ov000Vie
                                             Ov009_TallyScaledSlots(self, &entries[k], other, 1);
                                         }
                                     }
-                                    NNS_FndAppendListObject(&entries[k].list, cp);
+                                    NNS_FndAppendListObject((NNSFndList *)&entries[k].list, (void *)cp);
                                     break;
                                 }
                                 if (slot == -1 && entries[k].id < 0) {
@@ -225,7 +216,7 @@ void Ov009_LayoutPanelEntry(Ov000PanelView *self, Ov000GridCell **grid, Ov000Vie
                                 } else {
                                     Ov009_TallyScaledSlots(self, &entries[slot], other, 0);
                                 }
-                                NNS_FndAppendListObject(&entries[slot].list, cp);
+                                NNS_FndAppendListObject((NNSFndList *)&entries[slot].list, (void *)cp);
                             }
                         }
                     }

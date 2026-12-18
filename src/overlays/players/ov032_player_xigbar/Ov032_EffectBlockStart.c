@@ -3,6 +3,9 @@
  * and 1 against the owner's +0x22f8 period from zero, resets the three +0xbc scales to 1.0 and
  * enters state 1. */
 
+#include "nnsys/g3d/kernel.h"
+
+
 #include "nitro/types.h"
 
 
@@ -18,7 +21,7 @@ void Ov032_EffectBlockStart(int self, int *block)
     }
     for (i = 0; i < 5; i++) {
         if (block[i + 6] != 0) {
-            NNS_G3dRenderObjRemoveAnmObj((char *)block + 0x2c, block[i + 6]);
+            NNS_G3dRenderObjRemoveAnmObj((NNSG3dRenderObj *)((char *)block + 0x2c), (NNSG3dAnmObj *)(block[i + 6]));
             block[i + 6] = 0;
         }
     }

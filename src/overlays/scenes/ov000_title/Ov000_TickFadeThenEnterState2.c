@@ -1,5 +1,8 @@
 /* Fades the sub screen in over time and, when done, enters state 2. */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

@@ -1,5 +1,8 @@
 /* Maps the sub BG/OBJ VRAM banks and enables the sub engine's 1D OBJ mapping. */
 
+#include "nitro/gx/gx_vramcnt.h"
+
+
 
 
 

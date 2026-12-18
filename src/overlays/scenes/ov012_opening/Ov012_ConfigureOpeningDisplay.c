@@ -2,6 +2,10 @@
  * ov024 display teardown, assigns main BG VRAM, and sets BG0/BG1/BG2 control and LCD power routing.
  */
 
+#include "nitro/gx/gx.h"
+#include "nitro/gx/gx_vramcnt.h"
+
+
 #include "game/engine.h"
 
 extern void Ov024_RunDisplayTeardownSteps(int doMain, int doSub);

@@ -6,11 +6,14 @@
  * puts the backgrounds back in priority order.
  */
 
+#include "nitro/fx/fx_mtx22.h"
+#include "nitro/gx/gx.h"
+#include "nitro/gx/gx_vramcnt.h"
+
+
 #include "nitro/types.h"
 
-struct Mtx22 {
-    int m[4];
-};
+
 
 
 
@@ -19,13 +22,12 @@ struct Mtx22 {
  * argument at the call as the ROM does (declared as defined, the code comes out different). */
 
 extern void Ov024_MobiClip_LoadSpriteGrid(int bMainScreen);
-extern void MTX_Identity22_(struct Mtx22 *pMtx);
-extern void G2x_SetBGyAffine_(volatile void *pReg, const struct Mtx22 *pMtx,
+extern void G2x_SetBGyAffine_(volatile void *pReg, const MtxFx22 *pMtx,
                               int nCentreX, int nCentreY, int nX, int nY);
 
 void Ov024_MobiClip_SetUpMainEngine(void)
 {
-    struct Mtx22 mtx;
+    MtxFx22 mtx;
 
     GX_SetBankForBG(1);
     GX_SetBankForOBJ(2);

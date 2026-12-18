@@ -6,10 +6,12 @@
  * clears the input and work buffers (returns 1); otherwise goes idle and drives the sound (returns
  * 0). */
 
+#include "nitro/mi/memory.h"
+
+
 #define MISSION_CONTEXT (*(MissionContext *volatile *)&data_ov006_020565e4.pContext)
 extern int Game_PollSceneAlive(void);
 extern void Obj_SetField14(void *instance, void (*callback)(void));
-extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern void Ov006_MissionDriveSound(void);
 extern void Ov006_MissionPeerSyncState(void);
 extern void Ov006_MissionSceneIdleCallback(void);

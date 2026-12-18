@@ -1,5 +1,8 @@
 /* Find the first entry in the context's list at +0x10 whose leading byte is the
  * 0xff empty marker. Returns it, or 0 when the list has none. */
+
+#include "nnsys/fnd/list.h"
+
 extern void *NNS_FndGetNextListObject(void *list, void *from);
 
 extern char *data_ov002_0207f61c;

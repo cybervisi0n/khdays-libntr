@@ -14,6 +14,10 @@
  * (found with decomp-permuter).
  */
 
+#include "nitro/gx/gx_load.h"
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 struct MobiClipPlayer {
@@ -36,10 +40,8 @@ struct MobiClipOpenArgs {
 };
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *dst, int value, int size);
 extern void Font_LoadUTF16(void *dst, void *src);
 
-extern void GXS_LoadBGPltt(const void *src, int offset, int size);
 extern void StoreGlobalArrayEntry(int slot, void *table);
 extern void Ov002_FormatEventScriptName(int index, char *out);
 extern int Ov002_GetRootSub04(void);

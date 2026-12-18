@@ -86,10 +86,10 @@ void Ov026_DrawShopDetailPanel(void)
     Obj_InvokeInnerVtable8(pSurface, 0x28, 0x38, 0xb0, 0x50);
     Ov026_DrawStringShadowed(pSurface, pPanel->pRecord->pItemDef->pName, 0x92 - ((pPanel->nTitleWidth + 0x10) >> 1), 0x3b, TEXT_STYLE, 8);
     Ov026_DrawStringShadowed(pSurface, pPanel->apLabel[pPanel->nSelection], 0x80, 0x4e, TEXT_STYLE, 0x10);
-    Slot_SetVisible(hSlots, ctx->aChoiceCell[0], pPanel->nSelection == 0 && pPanel->nChoice == 0);
-    Slot_SetVisible(hSlots, ctx->aChoiceCell[1], pPanel->nSelection == 0 && pPanel->nChoice != 0);
-    Slot_SetVisible(hSlots, ctx->aChoiceCell[2], pPanel->nSelection == 0 && pPanel->nChoice == 1);
-    Slot_SetVisible(hSlots, ctx->aChoiceCell[3], pPanel->nSelection == 0 && pPanel->nChoice != 1);
+    Slot_SetVisible((int)hSlots, ctx->aChoiceCell[0], pPanel->nSelection == 0 && pPanel->nChoice == 0);
+    Slot_SetVisible((int)hSlots, ctx->aChoiceCell[1], pPanel->nSelection == 0 && pPanel->nChoice != 0);
+    Slot_SetVisible((int)hSlots, ctx->aChoiceCell[2], pPanel->nSelection == 0 && pPanel->nChoice == 1);
+    Slot_SetVisible((int)hSlots, ctx->aChoiceCell[3], pPanel->nSelection == 0 && pPanel->nChoice != 1);
     if (pPanel->nSelection != 0) {
         return;
     }

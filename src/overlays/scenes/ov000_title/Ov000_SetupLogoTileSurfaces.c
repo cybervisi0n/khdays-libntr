@@ -3,6 +3,10 @@
  * via TileSurface_InitAndUpload4bpp, and arms the three surface slots with
  * Ov000_DispatchLogoAction(i, 2). */
 
+#include "nitro/mi/memory.h"
+#include "nnsys/g2d/g2d_Font.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -34,7 +38,6 @@ extern Ov000LogoSceneContext *volatile data_ov000_0205ac28;
 
 extern void Ov000_InitResourceRecord(void *object, const void *config);
 extern void *G2S_GetBG3ScrPtr(void);
-extern void MIi_CpuClearFast(int value, void *destination, u32 size);
 extern void Ov000_DispatchLogoAction(int selector, int argument);
 
 void Ov000_SetupLogoTileSurfaces(void) {
@@ -43,7 +46,7 @@ void Ov000_SetupLogoTileSurfaces(void) {
     TileSurfaceCfg config1 = data_ov000_0205a884;
     TileSurfaceCfg config0 = data_ov000_0205a8ac;
 
-    NNS_G2dFontInitUTF16(context->resourceStorage, context->resource);
+    NNS_G2dFontInitUTF16((NNSG2dFont *)context->resourceStorage, context->resource);
     Ov000_InitResourceRecord(data_ov000_0205ac28->variantObject,
                         gOv000UiNewgameNgmTextPath);
     MIi_CpuClearFast(0, G2S_GetBG3ScrPtr(), 0x800);

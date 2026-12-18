@@ -2,8 +2,12 @@
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
+#include "nitro/fx/fx_vec.h"
+#include "stubs.h"
 typedef struct {
     VecFx32 *pOrigin;   /* +0x00 */
+
+
     VecFx32 *pDir;      /* +0x04 */
     int nRadius;        /* +0x08, left alone by a ray cast */
     u16 wDirIsUnit;     /* +0x0c */
@@ -70,7 +74,7 @@ int Ov002_CastRayAlongMotion(VecFx32 *pStart, VecFx32 *pMotion, void *pHitPos,
         pOutNormal->x = 0;
     }
 
-    VEC_Normalize(pMotion, &vUnitDir);
+    VEC_NormalizeRet(pMotion, &vUnitDir);
 
     for (nTry = 0; nTry < 3; nTry++) {
         params.pOrigin = &vOrigin;

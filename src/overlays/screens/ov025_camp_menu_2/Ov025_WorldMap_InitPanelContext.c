@@ -140,7 +140,7 @@ panel_loop_test:
     if (dictionary == 0) {
         value = 0xffffffff;
     } else {
-        value = NNS_G3dGetResDictIdxByName(dictionary, gOv025Dummy00Name);
+        value = NNS_G3dGetResDictIdxByName(dictionary, (const NNSG3dResName *)(gOv025Dummy00Name));
     }
     Ov025_DecodeResourceTransform(&menu->decodedTransforms[0], resourceBase, value);
 
@@ -151,7 +151,7 @@ panel_loop_test:
     if (dictionary == 0) {
         value = 0xffffffff;
     } else {
-        value = NNS_G3dGetResDictIdxByName(dictionary, gOv025Dummy01Name);
+        value = NNS_G3dGetResDictIdxByName(dictionary, (const NNSG3dResName *)(gOv025Dummy01Name));
     }
     Ov025_DecodeResourceTransform(&menu->decodedTransforms[1], resourceBase, value);
 
@@ -162,7 +162,7 @@ panel_loop_test:
     if (dictionary == 0) {
         value = 0xffffffff;
     } else {
-        value = NNS_G3dGetResDictIdxByName(dictionary, gOv025Dummy02Name);
+        value = NNS_G3dGetResDictIdxByName(dictionary, (const NNSG3dResName *)(gOv025Dummy02Name));
     }
     Ov025_DecodeResourceTransform(&menu->decodedTransforms[2], resourceBase, value);
 
@@ -173,7 +173,7 @@ panel_loop_test:
     if (dictionary == 0) {
         value = 0xffffffff;
     } else {
-        value = NNS_G3dGetResDictIdxByName(dictionary, gOv025Dummy03Name);
+        value = NNS_G3dGetResDictIdxByName(dictionary, (const NNSG3dResName *)(gOv025Dummy03Name));
     }
     Ov025_DecodeResourceTransform(&menu->decodedTransforms[3], resourceBase, value);
 
@@ -184,7 +184,7 @@ panel_loop_test:
     if (dictionary == 0) {
         value = 0xffffffff;
     } else {
-        value = NNS_G3dGetResDictIdxByName(dictionary, gOv025Dummy04Name);
+        value = NNS_G3dGetResDictIdxByName(dictionary, (const NNSG3dResName *)(gOv025Dummy04Name));
     }
     Ov025_DecodeResourceTransform(&menu->decodedTransforms[4], resourceBase, value);
 
@@ -195,7 +195,7 @@ panel_loop_test:
     if (dictionary == 0) {
         value = 0xffffffff;
     } else {
-        value = NNS_G3dGetResDictIdxByName(dictionary, gOv025Dummy05Name);
+        value = NNS_G3dGetResDictIdxByName(dictionary, (const NNSG3dResName *)(gOv025Dummy05Name));
     }
     Ov025_DecodeResourceTransform(&menu->decodedTransforms[5], resourceBase, value);
 
@@ -206,7 +206,7 @@ panel_loop_test:
     if (dictionary == 0) {
         value = 0xffffffff;
     } else {
-        value = NNS_G3dGetResDictIdxByName(dictionary, gOv025Dummy09Name);
+        value = NNS_G3dGetResDictIdxByName(dictionary, (const NNSG3dResName *)(gOv025Dummy09Name));
     }
     Ov025_DecodeResourceTransform(&menu->decodedTransforms[9], resourceBase, value);
 
@@ -217,7 +217,7 @@ panel_loop_test:
     if (dictionary == 0) {
         value = 0xffffffff;
     } else {
-        value = NNS_G3dGetResDictIdxByName(dictionary, gOv025Dummy08Name);
+        value = NNS_G3dGetResDictIdxByName(dictionary, (const NNSG3dResName *)(gOv025Dummy08Name));
     }
     Ov025_DecodeResourceTransform(&menu->decodedTransforms[8], resourceBase, value);
 
@@ -255,7 +255,7 @@ brightness_loop_test:
     if (dictionary == 0) {
         value = 0xffffffff;
     } else {
-        value = NNS_G3dGetResDictIdxByName(dictionary, gOv025Dummy12Name);
+        value = NNS_G3dGetResDictIdxByName(dictionary, (const NNSG3dResName *)(gOv025Dummy12Name));
     }
     Ov025_DecodeResourceTransform(&menu->decodedTransforms[12], resourceBase, value);
 

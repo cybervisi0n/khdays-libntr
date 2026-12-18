@@ -11,6 +11,9 @@
  * with the context left busy (cleared later by the callback); if the send call reports failure
  * it clears the busy flag again and returns 0. */
 
+#include "nitro/mi/memory.h"
+
+
 typedef struct Ov008SendCtx {
     char *buf;       /* 0x00: packet buffer: word[0]=seq counter, [4..]=payload */
     int   seq;       /* 0x04: outgoing sequence counter */
@@ -19,7 +22,6 @@ typedef struct Ov008SendCtx {
 } Ov008SendCtx;
 
 #define MISSION_CONTEXT (data_ov006_020565e4.pContext)
-extern void MI_CpuCopy8(const void *src, void *dst, unsigned int size);
 extern int  Ov105_WH_SendData(void *buf, int size, void *callback);
 extern void Ov006_PacketSentCallback(void);
 

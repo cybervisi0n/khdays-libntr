@@ -13,6 +13,9 @@
  * callback) or 2.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -59,7 +62,7 @@ void *Ov058_ChargeStep(char *self)
     }
     step = sample;
     step.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
     limit = *(int *)rig != 0 ? 0xf000 : 0x6000;
     if (*(int *)(self + 0x7b0) >= limit && *(int *)(rig + 4) == 0) {
         Ov058_StartFlight(self);

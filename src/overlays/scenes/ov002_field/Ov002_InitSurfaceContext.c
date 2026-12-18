@@ -18,6 +18,9 @@
  * match.
  */
 
+#include "nitro/mi/memory.h"
+
+
 typedef struct { int nA; int nB; int nC; } Ov002SurfaceSource;
 
 extern void MIi_CpuClearFast(unsigned int nValue, void *pDst,

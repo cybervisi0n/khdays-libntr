@@ -1,5 +1,5 @@
 /* Sweep ctx->items[] (stride 0x10, count at +0x38); for each element whose +0xc
- * word is nonzero, notify Ov000_FreeElementBuffer(ctx, element). base/count reloaded
+ * word is nonzero, notify Ov000_FreeElementBuffer((int)ctx, element). base/count reloaded
  * each iteration because the callee may mutate *ctx. */
 extern void Ov000_FreeElementBuffer(int ctx, int element);
 struct Elem2 { unsigned char _pad[0xc]; int field_c; };

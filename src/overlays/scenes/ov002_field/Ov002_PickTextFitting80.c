@@ -3,6 +3,9 @@
  * over (param_2, *(param_1+0x24), param_4); if it returns more than 0x4f, replace
  * the field with param_3 instead.
  */
+
+#include "nnsys/g2d/g2d_Font.h"
+
 extern int NNSi_G2dFontGetStringWidth(int a, int b, int c, int d);
 
 void Ov002_PickTextFitting80(int param_1, int param_2, int param_3, int param_4) {

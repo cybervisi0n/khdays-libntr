@@ -24,6 +24,9 @@
  * one(0x20) -> flag25(0x25) -> b10(0x10); the `t = reqB.flag25` read only has to precede its
  * write, so the b10 store goes last. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 
@@ -89,10 +92,10 @@ void Ov044_RequestSpawnAtObject(int *base, Obj *obj, int unused, char *r3p)
 
     reqB.f0c = flag;
     reqB.f08 = 0x625;
-    if (VEC_Mag(r3p) == 0) {
+    if (VEC_Mag((const VecFx32 *)r3p) == 0) {
         reqB.v = *(VecFx32 *)r3p;
     } else {
-        VEC_Normalize(r3p, &reqB.v);
+        VEC_Normalize((const VecFx32 *)r3p, &reqB.v);
     }
 
     t = reqB.flag25;

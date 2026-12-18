@@ -1,5 +1,8 @@
+#include "nitro/os/common/tick.h"
 typedef struct {
     unsigned long long nLastTick;       /* +0x00 */
+
+
     int nPhase;                         /* +0x08 */
     int pad0c;
     int nPending;                       /* +0x10 */

@@ -1,6 +1,10 @@
 /* Applies the brightness tween to the screens and updates the active widgets (dropping the finished
  * ones). */
 
+#include "nnsys/fnd/list.h"
+#include "nitro/cp/context.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -26,10 +30,8 @@ extern Ov009MenuContext *volatile data_ov009_020563e4[];
 #define OV009_CONTEXT (data_ov009_020563e4[1])
 
 
-extern void  CPi_RestoreContext(const void *context);
 extern void  Tween_Sample(void *tween, int *value);
 extern int   Ov009_GetCtxField95cc(void);
-extern void *NNS_FndGetNextListObject(void *list, void *previous);
 extern void  Ov009_ListRemoveAndFree(void *widget);
 
 static volatile unsigned short *const REG_DIVCNT =
@@ -37,7 +39,7 @@ static volatile unsigned short *const REG_DIVCNT =
 
 void Ov009_Menu_VBlankTick(void)
 {
-    u32 cpContext[7];
+    CPContext cpContext;
     int brightness;
     Ov009Widget *widget;
     Ov009Widget *next;
@@ -45,14 +47,14 @@ void Ov009_Menu_VBlankTick(void)
     OV009_CONTEXT->field_95f4 = 0;
 
     if (OV009_CONTEXT->skipBrightnessUpdate == 0) {
-        CP_SaveContext(cpContext);
+        CP_SaveContext(&cpContext);
         {
             Ov009MenuContext *context = OV009_CONTEXT;
             Tween_Sample(
                 context->brightnessTween,
                 &context->brightness);
         }
-        CPi_RestoreContext(cpContext);
+        CPi_RestoreContext(&cpContext);
 
         while ((*REG_DIVCNT & 0x8000) != 0) {
         }
@@ -70,14 +72,14 @@ void Ov009_Menu_VBlankTick(void)
     }
 
     widget = NNS_FndGetNextListObject(
-        OV009_CONTEXT->activeWidgetList, 0);
+        (NNSFndList *)OV009_CONTEXT->activeWidgetList, (void *)0);
     if (widget == 0) {
         return;
     }
 
     do {
         next = NNS_FndGetNextListObject(
-            OV009_CONTEXT->activeWidgetList, widget);
+            (NNSFndList *)OV009_CONTEXT->activeWidgetList, (void *)widget);
         if (widget->update() == 0) {
             Ov009_ListRemoveAndFree(widget);
         }

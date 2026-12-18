@@ -2,6 +2,9 @@
  * counter (scene block @+0x4b08) is below 3, advances Ov000_PollSaveCheck; on its
  * result 3 it sets the "done" flag (@+0x6a48). Otherwise (or on completion) it stamps
  * the current tick (@+0x4ae4) and moves to phase 8 (@+0x4ad0). */
+
+#include "nitro/os/common/tick.h"
+
 extern char *data_ov000_0205ac24;
 extern int  Ov000_PollSaveCheck(void);
 

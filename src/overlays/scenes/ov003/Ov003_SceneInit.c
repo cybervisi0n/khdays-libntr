@@ -1,3 +1,4 @@
+#include "nitro/os/ARM9/cache.h"
 
 #include "game/archive.h"
 #pragma opt_strength_reduction off
@@ -19,6 +20,13 @@
  *  e35c=data_0204f8f8  e360=data_0204f8d0  e364=data_0204f8bc(cell/anim tables)
  *  e368=data_0204f958  e36c=data_0204f964  e370=0x182  e374=0x04000060(REG_MOSAIC, held)
  *  e378=data_0204f978  e37c=&Ov003_DisplaySetup(callback)  e380=&Ov003_StateActivateLayers(ret) */
+
+#include "nitro/gx/gx.h"
+#include "nitro/gx/gx_vramcnt.h"
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/printf.h"
+#include "nnsys/gfd/VramManager/gfd_FramePlttVramMan.h"
+
 typedef struct {
     unsigned int mode;
     unsigned int value;
@@ -93,7 +101,6 @@ extern void BindAnimTrack(int obj, int slot, int a, int b);
 extern unsigned int Archive_LoadFile(unsigned int vram, int heap);
 extern int GetLanguage(void);
 extern void Ov003_LoadCharResource(unsigned int *out, int root, int a, int b, int c); /* LoadCharResource */
-extern void MIi_CpuClear16(int a, int dst, int len);
 extern void Res_LoadSpriteSet(unsigned int *out, int *res, int a, int b, int c);
 extern void Ov003_LayoutHudRow(int i);                  /* LayoutHudPanelRow */
 
@@ -104,7 +111,6 @@ extern void Gfx_EnqueueTableCmdAtC(int a, int b, int c, int d);
 extern void FrameStep_UpdateTaskQueue(void);
 extern void Callbacks_RunTableEntryB(int a, int b, int c, int d);
 extern void Callbacks_RunTableEntryC(int a, int b, int c, int d);
-extern int G2S_GetBG0ScrPtr(void);
 extern void func_02013484(int a, unsigned short *b, int c, int d, int e, int f, int g, int h, int i, int j);
 extern void FSi_BindCardTransfer(int a);
 extern void Res_RequestIdPair(int a);
@@ -261,7 +267,7 @@ int Ov003_SceneInit(int param_1) {
         *(unsigned int *)(root + 0xede) = uVar7;
     }
     Ov003_LoadCharResource((unsigned int *)(root + 0xee0), (int)root, 0, 0, 0);
-    MIi_CpuClear16(0, (int)(root + 0xbdc), 0x600);
+    MIi_CpuClear16(0, (void *)(root + 0xbdc), 0x600);
     Res_LoadSpriteSet((unsigned int *)(root + 0xee6), *(int **)(root + 0xedc), 1, -1, -1);
     iVar6 = 0;
     if ((int)(unsigned int)*root > 0) {
@@ -270,7 +276,7 @@ int Ov003_SceneInit(int param_1) {
             iVar6 = iVar6 + 1;
         } while (iVar6 < (int)(unsigned int)*root);
     }
-    DC_FlushRange((int)((char *)data_ov003_0204f9a0 + 0x17b8), 0x600);
+    DC_FlushRange((const void *)((char *)data_ov003_0204f9a0 + 0x17b8), 0x600);
     {
         int *resource = *(int **)(root + 0xee4);
         Bg_LoadPaletteForScreen(1, resource, *(int **)(root + 0xee0), 0, resource[2]);
@@ -295,8 +301,8 @@ int Ov003_SceneInit(int param_1) {
         *(unsigned short *)((char *)tileBase + tileOffset) =
             *(unsigned short *)((char *)tileBase + tileOffset) + 0x60;
     } while (iVar6 < 0x40);
-    Gfx_EnqueueTableCmdAt14(2, *(int *)(root + 0xeee), 0xc00, *(int *)(*(int *)(root + 0xeee) + 0x10));
-    Gfx_EnqueueTableCmdAtC(2, *(int *)(root + 0xeec), 0, *(int *)(*(int *)(root + 0xeec) + 8));
+    Gfx_EnqueueTableCmdAt14((int)2, *(int *)(root + 0xeee), 0xc00, *(int *)(*(int *)(root + 0xeee) + 0x10));
+    Gfx_EnqueueTableCmdAtC((int)2, *(int *)(root + 0xeec), 0, *(int *)(*(int *)(root + 0xeec) + 8));
     Gfx_EnqueueTableCmdAt14(6, *(int *)(root + 0xeee), 0xc00, *(int *)(*(int *)(root + 0xeee) + 0x10));
     Gfx_EnqueueTableCmdAtC(6, *(int *)(root + 0xeec), 0, *(int *)(*(int *)(root + 0xeec) + 8));
     Ov003_LoadCharResource((unsigned int *)(root + 0xef2), (int)root, 2, 1, 0);
@@ -339,7 +345,7 @@ int Ov003_SceneInit(int param_1) {
     Gfx_EnqueueTableCmdAt14(6, *(int *)(root + 0xeee), 0xc00, *(int *)(*(int *)(root + 0xeee) + 0x10));
     Gfx_EnqueueTableCmdAtC(6, *(int *)(root + 0xeec), 0, *(int *)(*(int *)(root + 0xeec) + 8));
     Gfx_EnqueueTableCmdAt14(4, *(int *)(root + 0xef4), 0x1000, *(int *)(*(int *)(root + 0xef4) + 0x10));
-    iVar6 = G2S_GetBG0ScrPtr();
+    iVar6 = (int)G2S_GetBG0ScrPtr();
     func_02013484(iVar6, *(unsigned short **)(root + 0xef2), 0, 0, 8, 0x16, 0x20, 0x18, 0x10, 2);
     FrameStep_UpdateTaskQueue();
     FSi_BindCardTransfer(0);

@@ -1,9 +1,12 @@
 /* Zeroes the 0x100-byte context, installs the fetch/dispatch callbacks (defaults MsgDb_FetchRecord
  * / DispatchByNodeKind) and inits its three lists. */
 
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
+
+
 #include "game/engine.h"
 
-extern void MI_CpuFill8();
 
 
 typedef struct {
@@ -26,7 +29,7 @@ void Ov000_InitRecordContext(void *a, void **b) {
         s->field248 = b[0] ? b[0] : (void *)MsgDb_FetchRecord;
         s->field252 = b[1] ? b[1] : (void *)DispatchByNodeKind;
     }
-    NNS_FndInitList(s->field8, 0x18);
-    NNS_FndInitList(s->field20, 0x18);
-    NNS_FndInitList(s->field32, 0x10);
+    NNS_FndInitList((NNSFndList *)(long)(s->field8), 0x18);
+    NNS_FndInitList((NNSFndList *)(long)(s->field20), 0x18);
+    NNS_FndInitList((NNSFndList *)(long)(s->field32), 0x10);
 }

@@ -1,10 +1,12 @@
 /* Follows the bound joint's position, updating the node's previous position and motion delta. */
 
+#include "nitro/fx/fx_vec.h"
+#include "nnsys/g3d/util.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
-
-typedef struct { fx32 rot[9]; VecFx32 pos; } MtxFx43;
 
 extern void Obj_RenderModel(void *self, int region);
 
@@ -53,8 +55,11 @@ void Ov107_TrackJointMotion(char *self, int region)
         MtxFx43 mtx;
         void *renderObj = (char *)*(void **)(self + 0x88) + 0x20;
 
-        if (NNS_G3dGetResultMtx(renderObj, &mtx, 0, (u16)node->id) != 0) {
-            VecFx32 tmpPos = mtx.pos;
+        if (NNS_G3dGetResultMtx((const NNSG3dRenderObj *)renderObj, (MtxFx43 *)&mtx, (MtxFx33 *)0, (u16)node->id) != 0) {
+            VecFx32 tmpPos;
+            tmpPos.x = mtx.m[3][0];
+            tmpPos.y = mtx.m[3][1];
+            tmpPos.z = mtx.m[3][2];
 
             if (node->flags04.bit0) {
                 node->field_04 = (unsigned char)(node->field_04 & ~1);
@@ -64,8 +69,9 @@ void Ov107_TrackJointMotion(char *self, int region)
                 return;
             }
 
-            VEC_Subtract(&tmpPos, &node->f08, &node->f2c);
-            node->f38 = VEC_Normalize(&node->f2c, &node->f14);
+            VEC_Subtract((const VecFx32 *)&tmpPos, (const VecFx32 *)&node->f08, (VecFx32 *)&node->f2c);
+            node->f38 = VEC_Mag((const VecFx32 *)&node->f2c);
+            VEC_Normalize((const VecFx32 *)&node->f2c,(VecFx32 *)&node->f14);
 
             if (gObjSystem == 1) {
                 node->f38 = (int)(((long long)node->f38 * 0xaaa + 0x800) >> 12);

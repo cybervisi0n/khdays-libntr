@@ -6,6 +6,11 @@
  * Ov001_SetupDisplayRegs DISPCNT setup, Ov001_InitTouchPanel misc, Ov001_SeedMathRandContexts RNG
  * seed). */
 
+#include "nitro/gx/gx.h"
+#include "nitro/os/common/tick.h"
+#include "twl/os/common/interrupt.h"
+
+
 #include "game/engine.h"
 
 extern void BootInitHookNoOp(void);

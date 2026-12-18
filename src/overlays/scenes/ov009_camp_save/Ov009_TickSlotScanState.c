@@ -1,6 +1,9 @@
 /* Scans the save slots at startup: loads each slot's summary and picks the latest one, then builds
  * the save menu's layout and text. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -36,7 +39,6 @@ extern void Ov009_InitSubScreenGraphics(void);
 extern void *G2_GetBG1ScrPtr(void);
 extern void *G2_GetBG2ScrPtr(void);
 extern void *G2_GetBG3ScrPtr(void);
-extern void MIi_CpuClearFast(int value, void *dst, unsigned int size);
 extern void Ov009_InitResourceRecord(void *resource, const char *path);
 extern int Ov009_TickSaveSlotPrep(Ov009SaveContext *ctx, int slot);
 extern void Ov009_LoadMenuBgWithVariantChars(void);

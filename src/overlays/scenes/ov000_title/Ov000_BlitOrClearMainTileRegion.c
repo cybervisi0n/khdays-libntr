@@ -23,6 +23,9 @@
  * The declaration order below is load-bearing (mwccarm hands out callee-saved
  * registers by declaration rank), and so is `layer` living in the inner block.
  */
+
+#include "nitro/mi/memory.h"
+
 #pragma opt_strength_reduction off
 
 #include "nitro/types.h"

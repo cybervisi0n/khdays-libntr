@@ -13,6 +13,10 @@
  * counter is declared first so the three locals take the ROM's registers.
  */
 
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
+
+
 extern void *NNS_FndGetNextListObject(void *pList, void *pObj);
 extern void MIi_CpuCopy16(void *pSrc, void *pDst, unsigned int nSize);
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);

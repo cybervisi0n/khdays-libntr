@@ -19,7 +19,7 @@ extern int QueryActiveStateOrDelegate(void);
 extern int Ov022_GetEntryField66(int nIndex);
 extern int Ov002_GetSlotTableByte(int nHandle);
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -34,6 +34,8 @@ static inline int FX_Mul(int a, int b)
  * to the idle handler. Whatever happened, each claimed actor that has not been
  * told yet is sent its message.
  */
+
+
 void *Ov002_ElementGatherActors(char *pElement)
 {
     unsigned char aStart[6];
@@ -75,7 +77,7 @@ void *Ov002_ElementGatherActors(char *pElement)
                                        * 0x14000 + 0x800) >> 12);
                         Ov002_AddMissionTally(
                             i, 7,
-                            (FX_Mul(data_ov002_0207e6fc[nClaimed], nDist)
+                            (Local_FX_Mul(data_ov002_0207e6fc[nClaimed], nDist)
                              + 0xfff) >> 12);
 
                         *(u8 *)(pOwner + 0x88) |= 1 << i;

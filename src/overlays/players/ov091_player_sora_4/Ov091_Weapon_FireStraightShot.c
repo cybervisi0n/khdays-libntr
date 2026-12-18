@@ -1,16 +1,17 @@
 /* Sends a placement for a straight shot from the muzzle (bigger in mode 2). */
 
-#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
 
-typedef struct { int m[9]; } MtxFx33;
+
+#include "nitro/fx/fx.h"
+#include "stubs.h"
 typedef struct {
     VecFx32 pos;
     short sx, sy, sz, scale;
     int f14, f18, f1c, f20, f24, f28;
 } Placement;
 
-extern void MTX_RotY33_(MtxFx33 *, int, int);
-extern void MTX_MultVec33(const VecFx32 *, const MtxFx33 *, VecFx32 *);
 
 
 
@@ -39,11 +40,11 @@ void Ov091_Weapon_FireStraightShot(char *self)
     i = a >> 4;
     MTX_RotY33_(&mtx, -data_0203d210[i * 2], -data_0203d210[i * 2 + 1]);
     temp.z += 0x99a;
-    MTX_MultVec33(&temp, &mtx, &req.pos);
-    VEC_Add(&req.pos, (VecFx32 *)(self + 0x8c + 0x400), &req.pos);
-    MTX_MultVec33(&v, &mtx, &v);
+    MTX_MultVec33((const VecFx32 *)&temp, &mtx, (VecFx32 *)&req.pos);
+    VEC_Add((const VecFx32 *)&req.pos, (const VecFx32 *)(self + 0x8c + 0x400), (VecFx32 *)&req.pos);
+    MTX_MultVec33((const VecFx32 *)&v, &mtx, (VecFx32 *)&v);
     if (VEC_Mag(&v) != 0)
-        VEC_Normalize(&v, &v);
+        VEC_NormalizeRet(&v, &v);
     req.sx = v.x;
     req.sy = v.y;
     req.sz = v.z;

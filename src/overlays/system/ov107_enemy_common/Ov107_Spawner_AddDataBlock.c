@@ -1,7 +1,9 @@
 /* Copies a data block into the spawner's next block slot (up to 8); returns its index or -1. */
 
+#include "nitro/mi/memory.h"
+
+
 extern void *CallocInstance(int size);
-extern void MI_CpuCopy8(const void *src, void *dst, unsigned int size);
 
 int Ov107_Spawner_AddDataBlock(void *self, int size, void *src) {
     short idx = *(short *)((char *)self + 0xb0);

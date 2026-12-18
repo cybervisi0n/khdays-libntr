@@ -9,6 +9,8 @@
  * at the top of the function (the ROM's second instruction) instead of after the switch
  * compare. */
 
+
+
 #include "game/engine.h"
 
 extern void Ov043_HoverStep(void);
@@ -16,7 +18,7 @@ extern void Ov043_ChargeStep(void);
 extern void Ov043_LandingStep(void);
 extern char *data_ov043_020b58e0;
 
-static inline int FX_Mul(int a, int b)
+static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
@@ -36,7 +38,7 @@ void *Ov043_ResolveStateHandler(char *self, int nState)
         *(int *)(pBlock + 0xc) = 0xf6;
         pHandler = (void *)&Ov043_ChargeStep;
         if (GetFrameRateMode() == 1) {
-            *(int *)(pBlock + 0xc) = FX_Mul(*(int *)(pBlock + 0xc), 0x1800);
+            *(int *)(pBlock + 0xc) = Local_FX_Mul(*(int *)(pBlock + 0xc), 0x1800);
         }
         *(int *)(pBlock + 4) = 0;
         *(int *)(pBlock + 0x124) = 0;

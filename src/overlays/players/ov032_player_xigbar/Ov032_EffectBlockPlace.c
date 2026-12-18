@@ -4,19 +4,21 @@
  * hands in the local offset {0x148, 0x1429, 0x6e1} rotated by the heading and added to the
  * actor's +0x48c position at +0xb0. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 struct b1 { unsigned char b0 : 1; };
 
-extern void MTX_RotY33_(int *m, int s, int c);
-extern void MTX_MultVec33(VecFx32 *v, int *m, VecFx32 *out);
 
 extern void Scene_DrawNode(void *p);
 extern const short data_0203d210[];
 
 void Ov032_EffectBlockPlace(int self, unsigned char *block)
 {
-    int m[9];
+    MtxFx33 m;
     VecFx32 v;
     int heading;
     int idx;
@@ -41,9 +43,9 @@ void Ov032_EffectBlockPlace(int self, unsigned char *block)
     v.x = 0x148;
     v.y = 0x1429;
     v.z = 0x6e1;
-    MTX_RotY33_(m, -s, -c);
-    MTX_MultVec33(&v, m, &v);
-    VEC_Add(&v, (VecFx32 *)(self + 0x48c), &v);
+    MTX_RotY33_(&m, -s, -c);
+    MTX_MultVec33((const VecFx32 *)&v, &m, (VecFx32 *)&v);
+    VEC_Add(&v, (const VecFx32 *)(self + 0x48c), &v);
     *(VecFx32 *)(block + 0xb0) = v;
     Scene_DrawNode(block + 0xc);
 }

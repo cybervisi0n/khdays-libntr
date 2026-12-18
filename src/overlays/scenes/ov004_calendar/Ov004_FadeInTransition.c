@@ -1,5 +1,8 @@
 /* Fades the calendar in and, when done, sets the rolling speed from the number of days to roll. */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

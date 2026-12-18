@@ -28,8 +28,12 @@
  * schedules the pool load of the next state ahead of the counter store.
  */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
+#include "nitro/gx/g2.h"
 
 typedef void         *StateFn;
 
@@ -59,7 +63,6 @@ extern unsigned short gPadPressed;
 extern Ov000MenuContext *NNSi_FndGetCurrentRootHeap(void);
 extern void      Ov000_FadeStateHookNoOp(void);
 extern int       Ov000_StepMenuSelection(void *input, int selection, int group);
-extern void      G2x_SetBlendAlpha_(u32 reg, int a, int b, int c, int d);
 extern void      Ov000_RefreshMenuLayout(void);
 extern void      Ov000_RegisterLogoObjects(void);
 extern void      Camera_CommitMatricesEx(void *bounds, int a, int b, int c, int d);

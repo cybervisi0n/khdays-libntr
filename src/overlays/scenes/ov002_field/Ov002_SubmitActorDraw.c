@@ -12,8 +12,10 @@
  * read once and both bits tested off that one load.
  */
 
-extern void GX_SendFifoWords(unsigned int nCmd, const void *pSrc,
-                          unsigned int nWords);   /* GX_SendFifoWords */
+#include "nnsys/g3d/glbstate.h"
+#include "nnsys/g3d/sbc.h"
+
+
                   /* submit the cached block */
 extern void MaterialColorScale_SetRgb555(unsigned int nValue);
 

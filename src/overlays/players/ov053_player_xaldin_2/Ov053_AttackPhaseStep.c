@@ -6,6 +6,9 @@
  * player, sets bit 1 of +0x464. Once that bit is set the enemy hands over to state 0x21 while
  * the emitter at +0x22f8 is busy, otherwise to state 0x25. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -38,7 +41,7 @@ void *Ov053_AttackPhaseStep(char *self)
     }
     step = sample;
     step.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
     Ov053_FireHeavyBurst(self);
     r = (*(int (**)(char *))(self + 0x668))(self);
     ((Flags *)(self + 0x694))->b1 = (unsigned char)r;

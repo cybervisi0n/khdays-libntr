@@ -27,6 +27,9 @@ typedef struct Ov264List {
 typedef struct Ov264Entity {
     int field0;
     void *manager;          /* +0x4, must match the owning manager for the entity to be live */
+
+#include "nitro/fx/fx_cp.h"
+
     char pad08[0x74 - 8];
     Sphere sphere;           /* +0x74 */
 } Ov264Entity;

@@ -1,6 +1,9 @@
 /* Ov000_ArmAutoAdvanceTimer -- arm the logo auto-advance timer, ov000. Sets the pending mode
  * (@+0x6a44 = 2 if Ov000_WriteSlotHeaders reports active, else 0) and latches the deadline
  * ((tick*64)/0x82ea + 0x5dc) into the scene block @+0x6a58. */
+
+#include "nitro/os/common/tick.h"
+
 extern int Ov000_WriteSlotHeaders(int);
 
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);

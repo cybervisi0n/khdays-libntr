@@ -14,6 +14,9 @@
  * THUMB.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "game/engine.h"
 
 typedef struct {
@@ -33,7 +36,6 @@ extern int data_0204c240;
 
 extern void GetResourceSubBlock_CHAR(int nId, void **ppOut);
 extern void MIi_CpuCopyFast(const void *pSrc, void *pDst, unsigned int nSize);
-extern void MI_CpuCopy8(const void *pSrc, void *pDst, unsigned int nSize);
 extern void *TileSurface_AddCanvas(void *pCtx, int nFlags);
 
 extern void Ov002_DestroyOwnedEntry(void *pNode, int nMode);

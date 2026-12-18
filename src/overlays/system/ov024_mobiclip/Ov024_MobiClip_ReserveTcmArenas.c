@@ -25,14 +25,16 @@
  * OS_GetDTCMAddress(). Folded into one expression, mwcc evaluates left to right and calls them
  * the other way round.
  */
+
+#include "nitro/hw/ARM9/mmap_global.h"
+#include "nitro/mi/memory.h"
+#include "nitro/os/ARM9/tcm.h"
+#include "nitro/os/common/arena.h"
+
 extern int Ov024_MobiClip_GetDecoderCodeSize(void);
 extern int Ov024_MobiClip_GetTableArenaSize(void);
 extern void Ov024_MobiClip_ArenaInitCode(unsigned int base, unsigned int size);
 extern void Ov024_MobiClip_ArenaInitData(int base, unsigned int size);
-extern void *OS_GetArenaHi(int id);
-extern void *OS_GetArenaLo(int id);
-extern void *OS_GetDTCMAddress(void);
-extern void MIi_CpuCopy32(const void *src, void *dest, unsigned int size);
 extern char data_ov024_02093a48[];
 extern unsigned int data_ov024_0209ba48[];
 

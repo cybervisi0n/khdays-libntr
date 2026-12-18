@@ -8,7 +8,9 @@
  * re-read from the global INSIDE the loop into a local, the slot array is subscripted off that
  * local, and the mask byte is reached through a SECOND, separate read of the global (the
  * original loads it twice per iteration, once for the clear and once for the mask). */
-extern void MIi_CpuClear16(int data, void *dest, unsigned int size);
+
+#include "nitro/mi/memory.h"
+
 extern int data_ov009_020563e4[];
 
 void Ov009_ClearCellsLow(void) {

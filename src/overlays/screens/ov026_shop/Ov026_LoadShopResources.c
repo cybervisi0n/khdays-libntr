@@ -13,6 +13,9 @@
  * the config copy's source pointer).
  */
 
+#include "nitro/gx/gx_load.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 #include "game/archive.h"
@@ -68,7 +71,6 @@ extern void *Archive_LoadFile(u32 nHandle, int nHeap);               /* Archive_
 
 extern void  GetResourceSubBlock_CHAR2(void *pFile, Ov008CharacterBlock **ppBlock); /* GetResourceSubBlock_CHAR2 */
 
-extern void  GX_LoadBG2Char(const void *pSrc, u32 nOffset, u32 nSize);
 extern void  NNSi_FndFreeFromDefaultHeap(void *pBlock);
 extern void  GXS_LoadBGPltt(const void *pSrc, u32 nOffset, u32 nSize);
 extern void  GXS_LoadBG1Char(const void *pSrc, u32 nOffset, u32 nSize);

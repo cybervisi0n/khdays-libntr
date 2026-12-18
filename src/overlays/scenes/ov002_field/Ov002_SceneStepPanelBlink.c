@@ -15,6 +15,10 @@
  * ARM.
  */
 
+#include "nitro/os/common/tick.h"
+#include "nnsys/g3d/model.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -112,8 +116,8 @@ void Ov002_SceneStepPanelBlink(void)
         return;
     }
 
-    NNS_G3dMdlSetMdlPolygonIDAll(s->alertWidget.nList, 0x38);
-    NNS_G3dMdlSetMdlAlphaAll(s->alertWidget.nList, nLevel >> 12);
+    NNS_G3dMdlSetMdlPolygonIDAll((NNSG3dResMdl *)s->alertWidget.nList, 0x38);
+    NNS_G3dMdlSetMdlAlphaAll((NNSG3dResMdl *)s->alertWidget.nList, nLevel >> 12);
 
     v.x = -0x5dc;
     v.y = 0x1770;

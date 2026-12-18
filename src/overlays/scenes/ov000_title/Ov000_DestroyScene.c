@@ -10,6 +10,9 @@
  * Publishing NULL to the context global last is what makes the scene unreachable.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

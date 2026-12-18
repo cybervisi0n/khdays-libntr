@@ -1,6 +1,8 @@
 /* Loads a resource file into a record: its data, count and table address. */
 
-extern void MI_CpuFill8();
+#include "nitro/mi/memory.h"
+
+
 extern int *Archive_LoadFile();
 
 typedef struct {

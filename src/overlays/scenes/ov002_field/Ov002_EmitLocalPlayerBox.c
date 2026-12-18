@@ -10,11 +10,13 @@
  * Ghidra carries the box as Ov002EmitBox.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
 extern void *func_ov022_020881f8(int player);
-extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 extern int Ov002_GetPanelField0134(void);
 extern void Ov002_ProjectWorldToPanel(int *out, int *box, int arg);
 

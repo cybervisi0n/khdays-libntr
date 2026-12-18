@@ -13,6 +13,9 @@
  * Ghidra carries the layout as Ov002OwnedEntry.
  */
 
+#include "nnsys/fnd/list.h"
+
+
 #include "nitro/types.h"
 
 extern char *data_ov002_0207f608;

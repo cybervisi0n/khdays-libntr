@@ -17,6 +17,9 @@
  * overlay's own callees and globals and verified byte-exact here.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 #define CATEGORY_ANY (-1)
@@ -49,7 +52,6 @@ typedef struct GameState {
 extern Ov008ParamTable *data_ov026_0209136c;
 extern GameState *gGameState;
 extern void *NNSi_FndAllocFromDefaultExpHeap(u32 nSize);                /* AllocDefault */
-extern void  MI_CpuCopy8(const void *pSrc, void *pDst, u32 nSize);
 extern int   Ov026_IsValidItemId(int nItemId);                          /* item is sellable */
 extern void  NNSi_FndFreeFromDefaultHeap(void *pBlock);
 extern void  Ov026_SortParamRecordsByItemOrder(Ov008ParamRecord **apRecords, int nCount); /* Ov008_SortParamRecordsByItemOrder */

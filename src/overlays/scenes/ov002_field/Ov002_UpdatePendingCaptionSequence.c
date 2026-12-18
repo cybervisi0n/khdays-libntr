@@ -7,6 +7,8 @@
  * folds it into the callee argument and changes the ROM register liveness.
  * The display loop is bottom-tested, as in the ROM.
  */
+#pragma opt_propagation off
+#pragma opt_propagation on
 typedef struct Ov002PendingCaptionState {
     unsigned char pad00[0x51];
     unsigned char bPhase;
@@ -36,7 +38,6 @@ extern int func_ov022_020886d0(int nIndex);
 extern int Ov022_GetEntryField12(int nIndex);
 extern void PauseMenu_SetAllowed(int bEnabled);
 
-#pragma opt_propagation off
 int Ov002_UpdatePendingCaptionSequence(void)
 {
     Ov002PendingCaptionState *pState =
@@ -116,4 +117,3 @@ int Ov002_UpdatePendingCaptionSequence(void)
         PauseMenu_SetAllowed(1);
     return bBusy;
 }
-#pragma opt_propagation on

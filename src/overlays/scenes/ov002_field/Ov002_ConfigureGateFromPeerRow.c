@@ -3,6 +3,9 @@
  * The five-slot codegen view has a placement in slot0 and four model slots.
  * Preserve the effect pointer across the tint/flag writes to avoid a reload. */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"

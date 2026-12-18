@@ -7,6 +7,10 @@
  * tick, and they disarm again once the gate closes.
  */
 
+#include "nitro/os/common/tick.h"
+#include "nnsys/fnd/list.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {

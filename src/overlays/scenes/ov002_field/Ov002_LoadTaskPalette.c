@@ -1,3 +1,4 @@
+#include "nitro/mi/memory.h"
 extern int data_ov002_0207f634;
 
 extern void Ov002_DestroyOwnedEntry(int pTask, int nResult);
@@ -8,6 +9,8 @@ extern void Ov002_EnqueueAndRecordCommand(int nKind, int nFlags, int pData, int 
 
 /* Load the palette block for the task's resource: copy 0x40 bytes out of the
  * resource body into a fresh heap block, register it, and finish the task. */
+
+
 void Ov002_LoadTaskPalette(int pTask)
 {
     int pInfo;

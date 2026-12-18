@@ -68,6 +68,9 @@ struct Ov044Controller4c14 {
  * +0x2d90 counter is still 2 or more, otherwise clear both accumulated vectors and finish with
  * mode 0 (after the +0x664 callback) or 2 depending on the +0x24 bit. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 extern int Ov022_IsState9Or6WithFlag200(void *context);
 extern void *Ov022_ActorSetState(struct Ov044Actor *actor, int mode);
 extern char *data_ov046_020b4b40;
@@ -98,7 +101,7 @@ void *Ov046_StepAttackEnd(struct Ov044Actor *actor)
     }
     vectors.horizontal = vectors.movement;
     vectors.horizontal.y = 0;
-    VEC_Add(&actor->accumulated498, &vectors.horizontal, &actor->accumulated498);
+    VEC_Add((const VecFx32 *)&actor->accumulated498, (const VecFx32 *)&vectors.horizontal, (VecFx32 *)&actor->accumulated498);
     actor->callback668(actor);
     if ((actor->flags1a & 1) == 0) {
         finishAllowed = 1;

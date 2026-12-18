@@ -14,6 +14,9 @@
  * ARM.
  */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

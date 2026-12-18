@@ -2,6 +2,9 @@
 /* The path node this predicate belongs to; it is one of the step functions
  * Ov002_CreateTaskNodePath installs at +0x14. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct Ov002TaskNodePath {

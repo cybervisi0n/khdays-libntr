@@ -13,6 +13,9 @@
  * the context in r5, the record pointer in r6 and the column in r4. Reordering
  * the declarations changes the register allocation and breaks the match. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {

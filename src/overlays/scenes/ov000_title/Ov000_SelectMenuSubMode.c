@@ -2,6 +2,9 @@
  * the fade via PlaySound only on an actual change). Any other input dispatches on the external code
  * (gPadPressed) into a mode (2/5/...), restarting the fade as needed. */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

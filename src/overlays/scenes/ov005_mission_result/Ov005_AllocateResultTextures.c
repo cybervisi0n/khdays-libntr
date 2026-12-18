@@ -1,6 +1,10 @@
 /* Sets up the result screen's texture VRAM, loads the icon archive and reserves texture and palette
  * space for every icon, and places the reward list quads. */
 
+#include "nnsys/gfd/VramManager/gfd_FramePlttVramMan.h"
+#include "nnsys/gfd/VramManager/gfd_FrameTexVramMan.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov005TextureResource {void *resource;u32 textureKey,paletteKey;} Ov005TextureResource;

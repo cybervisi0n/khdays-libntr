@@ -22,12 +22,15 @@
  * callback takes `(self, 0)`: the 0 is the zero already in r1 from the velocity clears.
  */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
 typedef struct { unsigned char b0 : 1, b1 : 1; } Flags;
-typedef struct { int m[9]; } Mtx33;
 typedef struct { int a[3]; } Angles;
 typedef struct { int v[6][3]; } PermTable;
 typedef struct {
@@ -38,8 +41,6 @@ typedef struct {
 
 extern int Ov022_StepAnchorDelta(char *self, void *out);
 
-extern void MTX_RotY33_(Mtx33 *m, int s, int c);
-extern void MTX_MultVec33(const VecFx32 *v, const Mtx33 *m, VecFx32 *out);
 
 
 extern void Ov022_SendPlacementMessage(char *self, Params *p);
@@ -57,7 +58,7 @@ void *Ov042_AttackStep(char *self)
     PermTable perm;
     VecFx32 sample;
     VecFx32 muzzle;
-    Mtx33 m;
+    MtxFx33 m;
     Params p;
     Angles angles;
     VecFx32 v;
@@ -86,7 +87,7 @@ void *Ov042_AttackStep(char *self)
     }
     step = sample;
     step.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
     limit = *(int *)(rig + 8) != 0 ? 0x1b000 : 0xf000;
     if (*(int *)(self + 0x4cc) >= limit && *(int *)(rig + 4) == 0) {
         muzzle = data_ov042_020b46a8;
@@ -112,8 +113,8 @@ void *Ov042_AttackStep(char *self)
         }
         idx = (u16)(*(u16 *)(*(char **)(self + 0x20) + 0x80) - 0x8000) >> 4;
         MTX_RotY33_(&m, -data_0203d210[idx * 2], -data_0203d210[idx * 2 + 1]);
-        MTX_MultVec33(&muzzle, &m, &p.pos);
-        VEC_Add(&p.pos, (VecFx32 *)(self + 0x8c + 0x400), &p.pos);
+        MTX_MultVec33((const VecFx32 *)&muzzle, &m, (VecFx32 *)&p.pos);
+        VEC_Add((const VecFx32 *)&p.pos, (const VecFx32 *)(self + 0x8c + 0x400), (VecFx32 *)&p.pos);
         for (i = 0; i < count; i++) {
             v = data_ov042_020b469c;
             if (*(int *)(rig + 8) != 0) {
@@ -123,7 +124,7 @@ void *Ov042_AttackStep(char *self)
             }
             idx = (u16)(angles.a[i] + (u16)(*(u16 *)(*(char **)(self + 0x20) + 0x80) - 0x8000)) >> 4;
             MTX_RotY33_(&m, -data_0203d210[idx * 2], -data_0203d210[idx * 2 + 1]);
-            MTX_MultVec33(&v, &m, &v);
+            MTX_MultVec33((const VecFx32 *)&v, &m, (VecFx32 *)&v);
             if (VEC_Mag(&v) != 0) {
                 VEC_Normalize(&v, &v);
             }

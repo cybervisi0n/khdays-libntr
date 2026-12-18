@@ -4,6 +4,9 @@
  * Ov011_StepPaneScroll passes five arguments. It stays a parameter because mwcc allocates
  * parameters first: declared as a local, the registers come out different. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov011Tileset {

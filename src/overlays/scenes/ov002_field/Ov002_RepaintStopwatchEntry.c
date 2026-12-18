@@ -11,6 +11,9 @@
  * as a zero.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {
@@ -37,7 +40,6 @@ extern Ov002EntryPool *data_ov002_0207f61c;
 extern u8 data_0204c240;
 
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
-extern void MI_CpuFill8(void *pDest, int nValue, unsigned int nSize);
 extern void Ov002_PanelBlitGlyph(Ov002PoolEntry *pEntry, int nColumn, char cGlyph,
                                 int bLower, int nWords);
 extern void GFXi_EnqueueCommand(int nQueue, int nTarget, void *pSrc, int nSize);

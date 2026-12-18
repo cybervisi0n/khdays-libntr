@@ -1,6 +1,9 @@
 /* Mission result display state: draws the stat grid, slides the table in and animates the
  * characters, then waits for input to fade out. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "game/engine.h"
 
 typedef struct Ov003RootTail {
@@ -11,7 +14,6 @@ typedef struct Ov003RootTail {
 extern int NNSi_FndGetCurrentRootHeap(void);
 extern int Ov105_WM_GetLinkLevel(void);
 extern void Ov003_UpdateLayers(void *p);
-extern void MIi_CpuClear16(int a, void *b, int c);
 extern void Ov003_DrawStatGrid(void);
 extern void func_02013484(void *a, void *b, int c, int d, int e, int f, int g, int h, int i, int j);
 extern void GFXi_EnqueueCommand(int a, int b, void *p, int n);

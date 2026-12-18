@@ -22,13 +22,15 @@
  * exactly where the ROM zeroes it.
  */
 
+#include "nitro/fx/fx_mtx44.h"
+#include "nnsys/g3d/glbstate.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern int func_ov022_02083f0c(void);
 extern void Ov002_ResetViewToDefault(void);          /* reset the view */
 extern void Ov002_ResourceEntryCallback(int nName);     /* draw the scene's own quad */
-extern void MTX_OrthoW(int a, int b, int c, int d, int e, int f, int g,
-                          void *pProjOut);
     /* secondary camera target */
     /* primary camera target */
 

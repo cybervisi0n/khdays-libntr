@@ -15,6 +15,9 @@
  * ARM.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {
@@ -48,7 +51,6 @@ typedef struct {
 extern Ov002PanelSession *data_ov002_0207f620;
 extern int gGameState;
 
-extern void MI_CpuFill8(void *pDst, int nValue, unsigned int nSize);
 extern Ov002PanelSubEntry *Ov002_PanelFindListEntryByKey(int nGroup, unsigned int nKey);
 extern int Ov002_PanelFindGroupSlot(unsigned int nGroup, unsigned int nKey);
 

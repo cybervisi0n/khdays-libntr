@@ -1,5 +1,12 @@
 /* Resets the texture VRAM managers and configures DISPCNT and the BG layers for the sub screen. */
 
+#include "nitro/gx/gx.h"
+#include "nitro/gx/gx_vramcnt.h"
+#include "nitro/mi/memory.h"
+#include "nnsys/gfd/VramManager/gfd_FramePlttVramMan.h"
+#include "nnsys/gfd/VramManager/gfd_FrameTexVramMan.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -17,8 +24,6 @@
 
 extern void  Ov009_SetRenderModeWord(int arg);
 extern void *G2_GetBG1CharPtr(void);
-extern void  MIi_CpuClearFast(u32 value, void *dst, u32 size);
-
 typedef struct DisplayRegisters {
     volatile u32 dispcnt;
     u8 pad_04[4];

@@ -2,6 +2,9 @@
  * axis by the cell size at +0x10 and bias by the origin halfwords at +0 and +2,
  * shifted into Q12. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 
 extern char *data_ov002_0207f638;
 

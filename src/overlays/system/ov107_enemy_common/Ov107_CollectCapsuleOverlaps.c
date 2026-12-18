@@ -1,6 +1,9 @@
 /* Collects the owner's container entries whose capsule (+0x78 of their shape) is within its radius
  * of the position. */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "game/actor.h"
 #include "game/engine.h"
 

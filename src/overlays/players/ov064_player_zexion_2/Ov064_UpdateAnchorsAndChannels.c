@@ -1,3 +1,4 @@
+#include "stubs.h"
 /*
  * Per-frame update of the actor's UI anchors and animation channels.
  *
@@ -16,6 +17,10 @@
  * of the two secondary binds (`lsl/asr` per call), which a `(short)` cast at the call sites CSEs
  * into one truncation.
  */
+
+#include "nnsys/g3d/glbstate.h"
+#include "nnsys/g3d/sbc.h"
+
 
 #include "nitro/types.h"
 #include "game/engine.h"
@@ -108,9 +113,9 @@ void Ov064_UpdateAnchorsAndChannels(char *self)
                 if ((*(u16 *)blk & 0x40) != 0) {
                     MaterialColorScale_SetRgb555(*(u16 *)(blk + 0x104));
                 }
-                GX_SendFifoWords(0x17, self + 0x2b4 + 0xc00, 0xc);
+                GX_SendFifoWords(0x17, (const void *)(self + 0x2b4 + 0xc00), 0xc);
                 MaterialColorScale_SetRgb555(*(u16 *)(anim + 0x104));
-                NNS_G3dDraw(anim + 0x20);
+                NNS_G3dDraw((void *)(anim + 0x20));
             }
         } else {
             if (*(signed char *)(self + 0xf0d) != 0) {
@@ -128,9 +133,9 @@ void Ov064_UpdateAnchorsAndChannels(char *self)
                 aMaterial2[2] = material;
                 GX_SendFifoWords(0x1b, aMaterial2, 3);
                 NNS_G3dGlbFlush();
-                GX_SendFifoWords(0x17, self + 0x2b4 + 0xc00, 0xc);
+                GX_SendFifoWords(0x17, (const void *)(self + 0x2b4 + 0xc00), 0xc);
                 MaterialColorScale_SetRgb555(*(u16 *)(self + 0x2d00 + 0x34));
-                NNS_G3dDraw(self + 0xc50 + 0x2000);
+                NNS_G3dDraw((void *)(self + 0xc50 + 0x2000));
             }
         }
     }

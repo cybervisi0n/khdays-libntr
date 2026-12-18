@@ -26,6 +26,10 @@
  * ARM.
  */
 
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov002MapScene {

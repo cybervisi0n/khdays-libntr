@@ -109,7 +109,7 @@ void Ov025_ModelActor_Init(Ov025ModelActor *pActor, Ov025ModelParams *pParams)
     NNS_G3dRenderObjSetCallBack(&pActor->nCtrl058, Ov025_RefreshMatchingMatrices, 0, 6, 3);
     Ov025_LoadCharacterMsgAndWeapon(pActor, pParams->nSceneId, gPartyMembers[4]);
     pDict = pActor->pResource != 0 ? (u8 *)pActor->pResource + 0x40 : 0;
-    pActor->nDictIndex = pDict != 0 ? NNS_G3dGetResDictIdxByName(pDict, gOv025RoWTgRName) : -1;
+    pActor->nDictIndex = pDict != 0 ? NNS_G3dGetResDictIdxByName(pDict, (const NNSG3dResName *)(gOv025RoWTgRName)) : -1;
     pActor->nField144 = 1;
     Ov025_ClearBytes01AndWord160(pActor->panel);
     Ov025_Menu_InitPanelSubObject(pActor->panel, pActor->pModelFile, 0, pParams->nSceneId, pActor->weaponRow[0], 2);

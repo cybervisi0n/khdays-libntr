@@ -1,6 +1,7 @@
 
 #include "nitro/types.h"
 
+#include "nitro/fx/fx_vec.h"
 extern int Ov002_IsSessionOpen(void);
 extern int Ov002_IsPlayerInTriggerRadius(char *pEntry);
 extern unsigned short QueryActiveStateOrDelegate(void);
@@ -42,6 +43,8 @@ extern void Ov002_SetFieldBit0(char *pEntry, int nMode);
  * it, pushes every distant entry away. Phases 4 and 5 queue a record and drop
  * back to phase 1, and phase 6 tears the entry down and writes its state back.
  */
+
+
 int Ov002_SpareEntryStep(char *pEntry)
 {
     char *pOwner;
@@ -101,7 +104,7 @@ int Ov002_SpareEntryStep(char *pEntry)
                                 if ((*(unsigned long long *)pEntryI & 0x10000)
                                     != 0) {
                                     nOther = VEC_Distance(
-                                        pSelf, func_ov022_020881f8(i));
+                                        (const VecFx32 *)pSelf, (const VecFx32 *)(func_ov022_020881f8(i)));
                                     if (nOther >= 0x3000) {
                                         Ov022_RequestGuardBreak(pEntryI);
                                     }

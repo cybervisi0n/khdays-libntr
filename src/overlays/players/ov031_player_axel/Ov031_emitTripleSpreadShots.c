@@ -1,6 +1,10 @@
 /* Fires three shots spread 120 degrees apart around the direction, each through a placement message
  * to the battle module. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 extern int data_ov031_020b4dc0;
 extern short data_0203d210[];
 
@@ -26,8 +30,6 @@ struct frame {
     struct spawn_desc desc;     /* 0x30 */
 };
 
-extern void MTX_RotY33_(int *mtx, int cos, int sin);
-extern void MTX_MultVec33(struct v3 *dst, int *mtx, struct v3 *src);
 
 
 extern void Ov022_SendPlacementMessage(int global, void *desc);
@@ -50,10 +52,10 @@ void Ov031_emitTripleSpreadShots(int this, int param2) {
     for (i = 0; i < 3; i++) {
         int idx = angle >> 4;
         f.buf0 = *(struct v3 *)param2;
-        MTX_RotY33_(f.mtx, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
-        MTX_MultVec33(&f.buf0, f.mtx, &f.buf0);
-        if (VEC_Mag(&f.buf0) != 0) {
-            VEC_Normalize(&f.buf0, &f.buf0);
+        MTX_RotY33_((MtxFx33 *)f.mtx, data_0203d210[idx * 2], data_0203d210[idx * 2 + 1]);
+        MTX_MultVec33((const VecFx32 *)&f.buf0, (const MtxFx33 *)f.mtx, (VecFx32 *)&f.buf0);
+        if (VEC_Mag((const VecFx32 *)&f.buf0) != 0) {
+            VEC_Normalize((const VecFx32 *)&f.buf0, (VecFx32 *)&f.buf0);
         }
         f.desc.sx = (short)f.buf0.x;
         f.desc.sy = (short)f.buf0.y;

@@ -2,8 +2,12 @@
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
+#include "nitro/fx/fx_vec.h"
+#include "stubs.h"
 typedef struct {
     VecFx32 *pOrigin;   /* +0x00 */
+
+
     VecFx32 *pDir;      /* +0x04 */
     int nRadius;        /* +0x08 */
     u16 wDirIsUnit;     /* +0x0c */
@@ -77,7 +81,7 @@ int Ov002_SweepSphereAlongMotion(VecFx32 *pStart, VecFx32 *pMotion, void *pHitPo
         pOutNormal->x = 0;
     }
 
-    VEC_Normalize(pMotion, &vUnitDir);
+    VEC_NormalizeRet(pMotion, &vUnitDir);
     nLen = VEC_Mag(pMotion);
     ScaleVec3Fx12(nLen - 0x500, &vUnitDir, &vDisp);
 

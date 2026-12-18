@@ -9,6 +9,10 @@
  * the local player, sets bit 1 of +0x464; while active the velocities are cleared, bit 2 is
  * raised and the enemy lands (state 0 with the slot callback when grounded, else state 2). */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -22,7 +26,6 @@ extern VecFx32 *func_ov022_020ad0c0(char *self);
 
 
 
-extern int FX_Atan2Idx(int x, int z);
 extern void Anim_SetFrameWrapped(void *animation, int track, int frame);              /* Anim_SetFrameWrapped */
 extern void Ov054_Weapon_FireSpreadShot(char *self);
 extern void Ov054_Weapon_FireStraightShot(char *self);
@@ -46,7 +49,7 @@ void *Ov054_VolleyStep(char *self)
         *(unsigned long long *)(self + 0x46c) |= 0x10000;
     }
     if (*(signed char *)(rig + 0xc) == 0 && Ov022_ValidateTargetRef(self) != 0) {
-        VEC_Subtract(func_ov022_020ad0c0(self), (VecFx32 *)(self + 0x8c + 0x400), &d);
+        VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(self)), (const VecFx32 *)(self + 0x8c + 0x400), &d);
         d.y = 0;
         if (VEC_Mag(&d) != 0) {
             VEC_Normalize(&d, &d);
@@ -67,7 +70,7 @@ void *Ov054_VolleyStep(char *self)
     }
     step = sample;
     step.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
     if (*(int *)(self + 0x7b0) == 0x3000 && *(signed char *)(rig + 0xc) < *(signed char *)(rig + 0xd)) {
         Anim_SetFrameWrapped(*(char **)(self + 0x20) + 4, 0, 0);
         *(int *)(self + 0x7b0) = 0;

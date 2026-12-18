@@ -1,5 +1,8 @@
 /* Fades the reward menu out over time, then requests the next scene and moves to state 8. */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

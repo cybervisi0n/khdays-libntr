@@ -19,6 +19,10 @@
  * `(a ^ b) == 0` but if-converts a plain `a == b` into the preceding branch (292 B).
  * The notify callback takes an argument -- that is why the ROM keeps r0 live and
  * loads the payload into r1. */
+
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
+
 typedef void (*fn0)(void);
 typedef void (*fn1)(int);
 struct key { unsigned short a, b, c, d; };
@@ -26,7 +30,6 @@ struct bit0 { unsigned int b : 1; };
 extern int Ov002_FlushOrRegisterBlock(int obj, struct key *out);
 extern void *NNS_FndGetNextListObject(void *list, void *prev);
 extern int Ov002_IsPointInBox(unsigned int a, unsigned int b, int e);
-extern void MI_CpuCopy8(void *dst, void *src, unsigned int n);
 void Ov002_ResolveHoveredEntryAndNotify(unsigned int *param_1, unsigned int param_2, unsigned int param_3,
                          unsigned int param_4) {
     struct key k;

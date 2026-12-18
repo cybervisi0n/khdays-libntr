@@ -1,12 +1,14 @@
 /* Checks the equipment grid against the inventory and removes equipped items beyond what the player
  * still owns. */
 
+#include "nnsys/fnd/list.h"
+
+
 #include "nitro/types.h"
 
 extern unsigned char *gGameState;
 
 
-extern void *NNS_FndGetNextListObject(void *list, void *object);
 extern void Ov004_InitRecordContext(void *state, void *callbacks);
 extern void Ov004_BuildMenuGrid(void *state, void *work, void *list, u16 *ids);
 extern void Ov004_RebuildViewAndCountCells(void *state, void *work, void *list);
@@ -23,13 +25,13 @@ void Ov004_BuildMissionObjectLists(void) {
     u16 *entry;
     int remaining;
 
-    NNS_FndInitList(list, 0x28);
+    NNS_FndInitList((NNSFndList *)list, 0x28);
     Ov004_InitRecordContext(state, 0);
     Ov004_BuildMenuGrid(state, work, list, (u16 *)(gGameState + 0xee0));
     Ov004_RebuildViewAndCountCells(state, work, list);
 
-    for (node = NNS_FndGetNextListObject(state + 0x20, 0); node != 0;
-         node = NNS_FndGetNextListObject(state + 0x20, node)) {
+    for (node = NNS_FndGetNextListObject((NNSFndList *)state + 0x20, (void *)0); node != 0;
+         node = NNS_FndGetNextListObject((NNSFndList *)state + 0x20, (void *)node)) {
         if (*(int *)node >= 2 && *(int *)node <= 11) {
             entry = Table_FindKey(0, *(int *)node);
             if (entry == 0) {

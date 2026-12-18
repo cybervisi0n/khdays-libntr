@@ -34,19 +34,11 @@
  *    function the way the ROM has it.
  */
 
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
+
+
 #include "nitro/types.h"
-
-typedef struct NNSFndLink {
-    void *prev;
-    void *next;
-} NNSFndLink;
-
-typedef struct NNSFndList {
-    void *head;
-    void *tail;
-    u16   numObjects;
-    u16   offset;
-} NNSFndList;
 
 typedef struct Ov000TallySlot {
     int a;
@@ -107,7 +99,6 @@ typedef struct Ov000PanelView {
     u64 cellMask[3];
 } Ov000PanelView;
 
-extern void MI_CpuFill8(void *dst, int value, unsigned int size);
 
 
 extern void Ov069_TallySlots(void *self, Ov000TallyEntry *entry, Ov000GridCell *cell);

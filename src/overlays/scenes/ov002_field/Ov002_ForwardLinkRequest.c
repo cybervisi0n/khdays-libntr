@@ -1,6 +1,9 @@
 
 /* One eight-byte link request as it arrives from the session. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -17,7 +20,6 @@ extern char *data_ov002_0207fa00;
 
 extern int Ov002_PublishStateChange(int nHandle, int nKind, int nTag);
 extern void *NNSi_FndAllocFromDefaultExpHeap(int nSize);
-extern void MI_CpuCopy8(const void *pSrc, void *pDst, unsigned int nSize);
 
 void Ov002_ForwardLinkRequest(Ov002LinkRequest *pRequest)
 {

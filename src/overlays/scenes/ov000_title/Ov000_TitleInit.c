@@ -9,6 +9,9 @@
  * Ov000_FreshBootGfxSetup for the real logo setup. Heap word indices:
  *   [0x1311] re-enter flag, [0x1313] boot sub-mode, [0x1317] mode-5 flag. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "game/engine.h"
 
 typedef void *StateFn;
@@ -16,7 +19,6 @@ typedef void *StateFn;
 extern void *NNSi_FndGetCurrentRootHeap(void);
 extern int   Ov000_InitSaveSystem(void);
 extern int   Ov000_BackupAccessGate(int mode);
-extern void  MI_CpuFill8(void *dst, int val, int size);
 extern StateFn Ov000_FreshBootGfxSetup(int arg);
 extern void  Ov000_ShowErrorAndHalt(void);   /* state fn (returned by address) */
 extern void  Ov000_HoldTimerState(void);   /* state fn */

@@ -1,6 +1,9 @@
 /* Redraws one of the reward menu's text surfaces: the header message, the item names and
  * quantities, the column labels or the selected item's description. */
 
+#include "nnsys/g2d/g2d_Font.h"
+
+
 #include "nitro/types.h"
 
 typedef struct FontInfo { int opaque[3]; } FontInfo;
@@ -50,7 +53,6 @@ extern void Obj_InvokeInnerVtable4(TileSurface *);
 extern u16 *Ov005_GetVarRecordByIndex(Ov005TextTable *,unsigned int);
 extern void Ov005_DrawShadowedText(TileSurface *,const u16 *,int,int,int,unsigned int,int);
 extern void Text_FormatUtf16(u16 *dst, unsigned int len, const u16 *fmt, ...);
-extern int NNSi_G2dFontGetTextWidth(FontInfo *,int,const u16 *);
 extern void TextCanvas_DrawShadowedAt(TileSurface *,int,int,int,int,const u16 *);
 extern void EnqueueObjGfxCommand(TileSurface *);
 void Ov005_RenderTextSurface(int surfaceIndex) {
@@ -82,7 +84,7 @@ void Ov005_RenderTextSurface(int surfaceIndex) {
                 item=data_ov005_0205b80c->firstItemSlot[row][index];
                 if(item->itemId==0)continue;
                 Text_FormatUtf16(quantityText,8,data_ov005_0205b504,item->quantities[row]);
-                narrow=NNSi_G2dFontGetTextWidth(surface->font,surface->textMetricArg,item->name)>=72;
+                narrow=NNSi_G2dFontGetTextWidth((const NNSG2dFont *)surface->font,surface->textMetricArg,item->name)>=72;
                 if(narrow)surface->font=&data_ov005_0205b80c->fonts[1];
                 Ov005_DrawShadowedText(surface,item->name,row*112+20,line*16+3,1,0x209,1);
                 if(narrow)surface->font=&data_ov005_0205b80c->fonts[0];

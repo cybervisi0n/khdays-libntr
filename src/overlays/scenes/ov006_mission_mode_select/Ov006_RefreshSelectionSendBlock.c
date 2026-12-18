@@ -8,10 +8,12 @@
  * initial assignments emit no code under this pragma and reproduce the retail
  * register allocation. */
 
+#include "nitro/mi/memory.h"
+
+
 #define MISSION_CONTEXT (data_ov006_020565e4.pContext)
 extern const u16 data_ov006_020563d4[];
 extern unsigned short WH_GetBitmap(void);
-extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern u32 VBlank_GetCount(void);
 extern void StrCopy16(u16 *dst, const u16 *src);
 extern u32 Ov006_IsMissionMenuBusy(void);

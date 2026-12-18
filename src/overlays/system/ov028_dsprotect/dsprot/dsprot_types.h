@@ -34,9 +34,8 @@ typedef struct OSOwnerInfo {
 } OSOwnerInfo;
 
 
-
-
-           /* OS_GetOwnerInfo */
+extern void OS_GetOwnerInfo(OSOwnerInfo * info);
+extern void OS_GetMacAddress(u8 * macAddress);
 
 
 

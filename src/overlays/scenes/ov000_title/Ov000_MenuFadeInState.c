@@ -22,6 +22,9 @@
  * ROM's one-instruction-shorter form.
  */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 
 typedef void         *StateFn;

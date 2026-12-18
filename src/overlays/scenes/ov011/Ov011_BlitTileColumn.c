@@ -17,6 +17,9 @@
  *     pane itself, which is why the ROM builds two bases four bytes apart instead of one.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov011Tileset {

@@ -1,6 +1,10 @@
 /* Initialises the player actor from its configuration: model, bones and named resources, entity
  * links, and its handler table. */
 
+#include "nitro/os/common/printf.h"
+#include "nnsys/g3d/binres/res_struct_accessor.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -132,16 +136,16 @@ test:
 
     bone = Ov063_GetBoneBase(object);
     *(int *)(object + 0x520) = bone != 0
-        ? NNS_G3dGetResDictIdxByName((void *)bone, &gOv063XionTgName) : -1;
+        ? NNS_G3dGetResDictIdxByName((void *)bone, (const NNSG3dResName *)(&gOv063XionTgName)) : -1;
     bone = Ov063_GetBoneBase(object);
     *(int *)(object + 0x518) = bone != 0
-        ? NNS_G3dGetResDictIdxByName((void *)bone, &gOv063XoHRName) : -1;
+        ? NNS_G3dGetResDictIdxByName((void *)bone, (const NNSG3dResName *)(&gOv063XoHRName)) : -1;
     bone = Ov063_GetBoneBase(object);
     *(int *)(object + 0x51c) = bone != 0
-        ? NNS_G3dGetResDictIdxByName((void *)bone, &gOv063XionRName) : -1;
+        ? NNS_G3dGetResDictIdxByName((void *)bone, (const NNSG3dResName *)(&gOv063XionRName)) : -1;
     bone = Ov063_GetBoneBase(object);
     *(int *)(object + 0x524) = bone != 0
-        ? NNS_G3dGetResDictIdxByName((void *)bone, &gOv063Bip01Name) : -1;
+        ? NNS_G3dGetResDictIdxByName((void *)bone, (const NNSG3dResName *)(&gOv063Bip01Name)) : -1;
 
     if (config->enableLowFlag != 0) {
         *(long long *)object |= 0x20;

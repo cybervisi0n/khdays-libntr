@@ -2,6 +2,9 @@
  * transitions through state 0x22 when the scene phase is above 1 or clears both motion vectors and
  * returns the actor to mode 0 or 2. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -39,7 +42,7 @@ int Ov038_WaitForActionCompletion(int actor)
 
     delta = zero;
     delta.y = 0;
-    VEC_Add((VecFx32 *)(actor + 0x498), &delta,
+    VEC_Add((const VecFx32 *)(actor + 0x498), &delta,
             (VecFx32 *)(actor + 0x498));
     (*(ActorHook *)(actor + 0x668))(actor);
 

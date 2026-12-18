@@ -2,6 +2,7 @@
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
+#include "nitro/fx/fx_vec.h"
 extern void *NNSi_FndGetCurrentRootHeap(void);
 extern int Ov022_GetEntryField66(int nPlayer);
 extern int Ov002_GetSlotTableByte(int nWorldId);
@@ -9,8 +10,6 @@ extern int Ov002_GetPeerRecordValue(int nSlot);
 
 
 
-extern void VEC_MultAdd(int k, const VecFx32 *a, const VecFx32 *b,
-                        VecFx32 *out);
 
 
 extern int Ov002_CastRayAlongMotion(VecFx32 *pStart, VecFx32 *pMotion,
@@ -42,6 +41,8 @@ extern int Ov002_CastRayForContactPoint(VecFx32 *pOrigin, VecFx32 *pDir,
  * which mwcc accepts here and which is why no return register is written on that
  * path. That is what the ROM does; giving it a value costs an instruction.
  */
+
+
 int Ov002_ResolveCameraAgainstCollision(VecFx32 *pOutFocus, VecFx32 *pOutCamera,
                         VecFx32 *pFocus, VecFx32 *pCamera)
 {
@@ -134,7 +135,7 @@ int Ov002_ResolveCameraAgainstCollision(VecFx32 *pOutFocus, VecFx32 *pOutCamera,
     }
 
     if (bHit) {
-        VEC_Subtract(&vCam, (VecFx32 *)((char *)pCtx + 0x20), &vToCam);
+        VEC_Subtract(&vCam, (const VecFx32 *)((char *)pCtx + 0x20), &vToCam);
         VEC_Subtract(pFocus, pCamera, &vDir);
         if (VEC_Mag(&vToCam) > 0x3000
             && VEC_DotProduct(&vToCam, &vDir) > 0) {

@@ -6,6 +6,11 @@
 #include "dsprot_types.h"
 #include "dsprot_ranges.h"
 
+extern s32 OS_GetLockID(void);
+extern void OS_ReleaseLockID(u16 lockID);
+extern void CARD_LockRom(u16 lock_id);
+extern void CARD_UnlockRom(u16 lock_id);
+
 #define KEY_ROM_UTIL_READ   0x1cfc
 #define KEY_ROM_UTIL_CRC    0x4f55
 

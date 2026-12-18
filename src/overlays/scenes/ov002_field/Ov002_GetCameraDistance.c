@@ -16,6 +16,9 @@
  * operands come out the other way round.
  */
 
+#include "nitro/fx/fx_cp.h"
+
+
 #include "game/engine.h"
 
 extern char data_ov002_0207e76c[];

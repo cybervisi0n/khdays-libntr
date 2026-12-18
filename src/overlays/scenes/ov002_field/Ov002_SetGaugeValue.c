@@ -2,6 +2,9 @@
  * tweens the main gauge or redraws the gauge cells (the first gauge also records its shown and
  * target counts). */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {

@@ -25,6 +25,9 @@
  * THUMB.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 #include "game/archive.h"
@@ -145,8 +148,6 @@ extern char data_ov002_0207ebb0[];
 extern char data_ov002_0207eca0[];
 extern u8 data_0204c240;
 
-extern void MI_CpuCopy8(const void *pSrc, void *pDst, unsigned int nSize);
-extern void MI_CpuFill8(void *pDst, int nValue, unsigned int nSize);
 extern void *NNS_FndAllocFromDefaultExpHeapEx(unsigned int nSize, int nAlign);
 extern void *NNSi_FndGetCurrentRootHeap(void);
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);

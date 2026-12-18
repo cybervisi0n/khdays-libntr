@@ -1,5 +1,8 @@
 /* Formats the world's path string from its index. */
 
+#include "nitro/os/common/printf.h"
+
+
 
 extern char gOv002StrIntFmt[];
 extern char gOv002PentName[];

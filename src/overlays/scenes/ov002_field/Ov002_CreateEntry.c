@@ -11,6 +11,11 @@
  * 0/1 flag rather than an entry pointer. That is what the ROM does.
  */
 
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/tick.h"
+#include "nnsys/fnd/list.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {
@@ -58,7 +63,6 @@ typedef struct {
 extern Ov002EntryPool *data_ov002_0207f61c;
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int nSize);
-extern void MI_CpuFill8(void *pDest, int nValue, unsigned int nSize);
 
 
 extern void *Ov002_FindFreeListEntry(void);

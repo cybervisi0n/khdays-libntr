@@ -32,6 +32,9 @@
  * only together do they come out exact.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 extern void GXS_SetGraphicsMode(int nMode);

@@ -3,6 +3,9 @@
  * along the unit direction of the move, at `origin` plus the direction scaled by what was left
  * over from the previous drop (0x2000 - carry), consuming 0x2000 per drop. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 

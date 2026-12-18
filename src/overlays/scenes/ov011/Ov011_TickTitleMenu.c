@@ -21,6 +21,9 @@
  *      loads {nTimer, pScene} together is emitted -- the last 16 words of the residue.
  */
 
+#include "nitro/gx/gx.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -52,7 +55,6 @@ extern volatile u16 gPadPressed;
 
 
 extern void DispCnt_ApplyPendingMode(void);
-extern int  PM_SetLCDPower(int a);
 extern void Ov011_TickLayoutAnimator(void);
 extern void Ov011_BuildTitleLayout0(void);
 extern void Ov011_EnterMode2(void);

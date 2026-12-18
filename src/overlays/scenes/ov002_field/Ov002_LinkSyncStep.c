@@ -8,6 +8,9 @@
  * 0x40 of each record -- the "just published" mark. Always ends by clearing the
  * mirror-ready bit, and always reports 0. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "game/engine.h"
 
 typedef struct {
@@ -19,7 +22,6 @@ typedef struct {
     unsigned char bMirrorReady : 1; /*       bit 2 */
 } Ov002LinkSyncCtx;
 
-extern void MI_CpuCopy8(const void *src, void *dst, unsigned int size);
 
 extern Ov002LinkSyncCtx *data_ov002_0207f9f4;
 

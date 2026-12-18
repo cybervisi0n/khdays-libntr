@@ -1,13 +1,16 @@
 /* Scene entry: the context IS the current root heap block, so publish it and
  * zero all 0x18 bytes -- which is exactly the two NNS_FndList headers it then
  * initialises, both with a link offset of 0x14. Returns the next scene step. */
+
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
+
 typedef struct {
     char aPrimary[0xc];     /* +0x00 NNS_FndList */
     char aSecondary[0xc];   /* +0x0c NNS_FndList */
 } Ov002ListPairContext;
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *dst, unsigned char value, unsigned int size);
 
 extern void Ov002_ListPairSceneLoadStep(void);
 

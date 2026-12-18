@@ -8,6 +8,9 @@
  * Ghidra carries the object as Ov002EntryPool.
  */
 
+#include "nnsys/fnd/list.h"
+
+
 extern char *data_ov002_0207f61c;
 extern void *NNS_FndGetNextListObject(void *list, void *node);
 extern void NNSi_FndFreeFromDefaultHeap(void *block);

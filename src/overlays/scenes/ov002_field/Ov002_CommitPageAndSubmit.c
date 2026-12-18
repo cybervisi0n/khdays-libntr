@@ -5,6 +5,9 @@
  * stopped. The 0x412 tag-tracker refresh runs unless the global at
  * data_0204c240 has a non-zero value with bit 0 clear. */
 
+#include "nnsys/g2d/load/g2d_NCL_load.h"
+
+
 #include "game/engine.h"
 
 extern int data_ov002_0207f634;

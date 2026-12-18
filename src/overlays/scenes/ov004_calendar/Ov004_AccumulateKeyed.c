@@ -1,7 +1,8 @@
 /* Adds amt and ORs flag into the list node with this key; appends a new 28-byte node when none
  * exists. */
 
-extern int *NNS_FndGetNextListObject();
+#include "nnsys/fnd/list.h"
+
 
 extern void *NNSi_FndAllocFromDefaultExpHeap();
 
@@ -20,7 +21,7 @@ typedef struct Obj {
 void Ov004_AccumulateKeyed(Obj *obj, int key, int amt, int flag) {
     Node *node;
 
-    node = (Node *)NNS_FndGetNextListObject(&obj->list32, 0);
+    node = (Node *)NNS_FndGetNextListObject((NNSFndList *)&obj->list32, (void *)0);
     if (node != 0) {
         for (;;) {
             if (node->field0 == key) {
@@ -28,7 +29,7 @@ void Ov004_AccumulateKeyed(Obj *obj, int key, int amt, int flag) {
                 node->field8 |= flag;
                 break;
             }
-            node = (Node *)NNS_FndGetNextListObject(&obj->list32, node);
+            node = (Node *)NNS_FndGetNextListObject((NNSFndList *)&obj->list32, (void *)node);
             if (node == 0) {
                 break;
             }
@@ -44,5 +45,5 @@ void Ov004_AccumulateKeyed(Obj *obj, int key, int amt, int flag) {
     node->field4 = amt;
     node->field8 = flag;
     node->field12 = 0;
-    NNS_FndAppendListObject(&obj->list32, node);
+    NNS_FndAppendListObject((NNSFndList *)&obj->list32, (void *)node);
 }

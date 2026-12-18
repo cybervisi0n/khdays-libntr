@@ -5,6 +5,9 @@
  * submits the pair; if the submit takes and busy bit 0 of +0x26bc is clear, it draws a random
  * (discarded) and marshals record 0 (kind 1) at the +0x26c8 muzzle with the actor's heading. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -59,9 +62,9 @@ void Ov097_FireTwinBurst(char *self)
     dir.z = -data_0203d210[idx * 2 + 1];
     dir.y = 0;
     ScaleVec3Fx12(0x1800, &dir, &tmp);
-    VEC_Add(&tmp, &anchor, &emit.vPosA);
+    VEC_Add(&tmp, &anchor, (VecFx32 *)&emit.vPosA);
     ScaleVec3Fx12(-0x1800, &dir, &tmp);
-    VEC_Add(&tmp, &anchor, &emit.vPosB);
+    VEC_Add(&tmp, &anchor, (VecFx32 *)&emit.vPosB);
     emit.nRange = 0x1000;
     emit.pAnchor = self + 0x2bd4;
     emit.nOwner = *(short *)(self + 0x66);

@@ -15,10 +15,15 @@
  * in-place redefinition is what puts the subtraction ahead of them, as in
  * ROM. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/enemy_common.h"
 #include "game/engine.h"
+#include "stubs.h"
 
 typedef struct Segment {
     VecFx32 p0;
@@ -104,8 +109,9 @@ int Ov107_AiState_HitShapeOverlap(AiState *self, AiState *other)
                     fx32 dist;
                     fx32 reach;
 
-                    VEC_Subtract(&a->sphereCenter, &b->sphereCenter, &delta);
-                    dist = VEC_Normalize(&delta, &delta);
+                    VEC_Subtract((const VecFx32 *)&a->sphereCenter, (const VecFx32 *)&b->sphereCenter, &delta);
+                    dist = VEC_Mag(&delta);
+                    VEC_Normalize(&delta,&delta);
                     reach = a->sphereRadius + b->sphereRadius;
                     if (dist <= reach) {
                         Ov107_ApplySeparationPush(reach - dist, &delta, (Actor *)self, (Actor *)other);
@@ -127,8 +133,8 @@ int Ov107_AiState_HitShapeOverlap(AiState *self, AiState *other)
                         point.x = (fx32)((along * b->capsuleAxis.dir.x + 0x80000000LL) >> 32);
                         point.y = (fx32)((along * b->capsuleAxis.dir.y + 0x80000000LL) >> 32);
                         point.z = (fx32)((along * b->capsuleAxis.dir.z + 0x80000000LL) >> 32);
-                        VEC_Add(&b->capsuleAxis.p0, &point, &point);
-                        VEC_Subtract(&a->sphereCenter, &point, &delta);
+                        VEC_Add((const VecFx32 *)&b->capsuleAxis.p0, &point, &point);
+                        VEC_Subtract((const VecFx32 *)&a->sphereCenter, &point, &delta);
                         VEC_Normalize(&delta, &delta);
                         Ov107_ApplySeparationPush(dist, &delta, (Actor *)self, (Actor *)other);
                         return 1;
@@ -151,7 +157,7 @@ int Ov107_AiState_HitShapeOverlap(AiState *self, AiState *other)
                         boxPoint.x = x;
                         boxPoint.y = y;
                         boxPoint.z = z;
-                        VEC_Subtract(&a->sphereCenter, &boxPoint, &delta);
+                        VEC_Subtract((const VecFx32 *)&a->sphereCenter, &boxPoint, &delta);
                         VEC_Normalize(&delta, &delta);
                         Ov107_ApplySeparationPush(depth, &delta, (Actor *)self, (Actor *)other);
                         return 1;
@@ -187,8 +193,8 @@ int Ov107_AiState_HitShapeOverlap(AiState *self, AiState *other)
                         point.x = (fx32)((along * a->capsuleAxis.dir.x + 0x80000000LL) >> 32);
                         point.y = (fx32)((along * a->capsuleAxis.dir.y + 0x80000000LL) >> 32);
                         point.z = (fx32)((along * a->capsuleAxis.dir.z + 0x80000000LL) >> 32);
-                        VEC_Add(&a->capsuleAxis.p0, &point, &point);
-                        VEC_Subtract(&point, &b->sphereCenter, &delta);
+                        VEC_Add((const VecFx32 *)&a->capsuleAxis.p0, &point, &point);
+                        VEC_Subtract(&point, (const VecFx32 *)&b->sphereCenter, &delta);
                         VEC_Normalize(&delta, &delta);
                         Ov107_ApplySeparationPush(dist, &delta, (Actor *)self, (Actor *)other);
                         return 1;
@@ -211,11 +217,11 @@ int Ov107_AiState_HitShapeOverlap(AiState *self, AiState *other)
                         pointA.x = (fx32)((alongA * a->capsuleAxis.dir.x + 0x80000000LL) >> 32);
                         pointA.y = (fx32)((alongA * a->capsuleAxis.dir.y + 0x80000000LL) >> 32);
                         pointA.z = (fx32)((alongA * a->capsuleAxis.dir.z + 0x80000000LL) >> 32);
-                        VEC_Add(&a->capsuleAxis.p0, &pointA, &pointA);
+                        VEC_Add((const VecFx32 *)&a->capsuleAxis.p0, &pointA, &pointA);
                         pointB.x = (fx32)((alongB * b->capsuleAxis.dir.x + 0x80000000LL) >> 32);
                         pointB.y = (fx32)((alongB * b->capsuleAxis.dir.y + 0x80000000LL) >> 32);
                         pointB.z = (fx32)((alongB * b->capsuleAxis.dir.z + 0x80000000LL) >> 32);
-                        VEC_Add(&b->capsuleAxis.p0, &pointB, &pointB);
+                        VEC_Add((const VecFx32 *)&b->capsuleAxis.p0, &pointB, &pointB);
                         VEC_Subtract(&pointA, &pointB, &delta);
                         VEC_Normalize(&delta, &delta);
                         Ov107_ApplySeparationPush(dist, &delta, (Actor *)self, (Actor *)other);
@@ -242,7 +248,7 @@ int Ov107_AiState_HitShapeOverlap(AiState *self, AiState *other)
                         boxPoint.y = y;
                         boxPoint.z = z;
                         ScaleVec3Fx12(along, &a->capsuleAxis.dir, &point);
-                        VEC_Add(&a->capsuleAxis.p0, &point, &point);
+                        VEC_Add((const VecFx32 *)&a->capsuleAxis.p0, &point, &point);
                         VEC_Subtract(&boxPoint, &point, &delta);
                         VEC_Normalize(&delta, &delta);
                         Ov107_ApplySeparationPush(depth, &delta, (Actor *)self, (Actor *)other);
@@ -281,7 +287,7 @@ int Ov107_AiState_HitShapeOverlap(AiState *self, AiState *other)
                         boxPoint.x = x;
                         boxPoint.y = y;
                         boxPoint.z = z;
-                        VEC_Subtract(&boxPoint, &b->sphereCenter, &delta);
+                        VEC_Subtract(&boxPoint, (const VecFx32 *)&b->sphereCenter, &delta);
                         VEC_Normalize(&delta, &delta);
                         Ov107_ApplySeparationPush(depth, &delta, (Actor *)self, (Actor *)other);
                         return 1;
@@ -307,7 +313,7 @@ int Ov107_AiState_HitShapeOverlap(AiState *self, AiState *other)
                         boxPoint.y = y;
                         boxPoint.z = z;
                         ScaleVec3Fx12(along, &b->capsuleAxis.dir, &point);
-                        VEC_Add(&b->capsuleAxis.p0, &point, &point);
+                        VEC_Add((const VecFx32 *)&b->capsuleAxis.p0, &point, &point);
                         VEC_Subtract(&boxPoint, &point, &delta);
                         VEC_Normalize(&delta, &delta);
                         Ov107_ApplySeparationPush(depth, &delta, (Actor *)self, (Actor *)other);
@@ -333,7 +339,7 @@ int Ov107_AiState_HitShapeOverlap(AiState *self, AiState *other)
                         pointB.y = y;
                         pointB.z = z;
                         VEC_Subtract(&pointB, &pointA, &delta);
-                        Ov107_ApplySeparationPush(VEC_Normalize(&delta, &delta), &delta, (Actor *)self, (Actor *)other);
+                        Ov107_ApplySeparationPush(VEC_NormalizeRet(&delta, &delta), &delta, (Actor *)self, (Actor *)other);
                         return 1;
                     }
                     break;

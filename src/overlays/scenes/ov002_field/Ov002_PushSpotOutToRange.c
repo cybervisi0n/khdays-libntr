@@ -1,6 +1,9 @@
 
 /* A stored spot: a position plus the index of the party slot it belongs to. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct {
@@ -36,7 +39,7 @@ void Ov002_PushSpotOutToRange(int nObj, const Ov002Spot *pSpot, int nRange,
         nSlot = pSpot->bSlot;
         if (nSlot < func_ov022_020882f8()) {
             pFrom = Ov002_Element_CallHook2C(nObj);
-            VEC_Subtract(pFrom, func_ov022_020881f8(nSlot), pOut);
+            VEC_Subtract(pFrom, (const VecFx32 *)(func_ov022_020881f8(nSlot)), pOut);
             VEC_Normalize(pOut, pOut);
             ScaleVec3Fx12(nRange, pOut, pOut);
         }

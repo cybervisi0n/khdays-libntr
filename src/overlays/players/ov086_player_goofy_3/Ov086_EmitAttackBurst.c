@@ -9,6 +9,9 @@
  * when busy or step 1 outside pattern 2, 2 asks for step 1, 4 asks for step 2 unless +0x26c0
  * says 2. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -124,9 +127,9 @@ int Ov086_EmitAttackBurst(struct Actor *self)
     dir.z = -data_0203d210[idx * 2 + 1];
     dir.y = 0;
     ScaleVec3Fx12(0x800, &dir, &tmp);
-    VEC_Add(&tmp, &anchor, &emit.vPosA);
+    VEC_Add(&tmp, &anchor, (VecFx32 *)&emit.vPosA);
     ScaleVec3Fx12(-0x1800, &dir, &tmp);
-    VEC_Add(&tmp, &anchor, &emit.vPosB);
+    VEC_Add(&tmp, &anchor, (VecFx32 *)&emit.vPosB);
     emit.nRange = 0x1800;
     emit.pAnchor = &self->uAttackAnchor;
     emit.nOwner = self->nOwnerId;

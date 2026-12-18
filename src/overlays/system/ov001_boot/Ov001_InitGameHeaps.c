@@ -1,21 +1,27 @@
 /* Creates the main and sub expanded heaps and their allocators, points gMainHeap and gSubHeap at
  * them and makes the sub heap current (game/heap.h). */
 
+#include "nitro/os/common/arena.h"
+#include "nitro/os/common/alloc.h"
+#include "nitro/types.h"
+#include "nnsys/fnd/allocator.h"
+
+
 #include "game/heap.h"
 
-extern void Ov001_CreateMainAndSubHeaps(struct NNSiFndHeapHead **outMainHeap, struct NNSiFndHeapHead **outSubHeap);
+extern void Ov001_CreateMainAndSubHeaps(NNSFndHeapHandle *outMainHeap, NNSFndHeapHandle *outSubHeap);
 
 extern GameHeap *gMainHeap;
 extern GameHeap *gCurrentHeap;
 extern GameHeap *gSubHeap;
-extern struct NNSiFndHeapHead *gSubHeapHandle;
-extern int gSubHeapAllocator;
-extern struct NNSiFndHeapHead *gMainHeapHandle;
-extern int gMainHeapAllocator;
+extern NNSFndHeapHandle gSubHeapHandle;
+extern NNSFndAllocator gSubHeapAllocator;
+extern NNSFndHeapHandle gMainHeapHandle;
+extern NNSFndAllocator gMainHeapAllocator;
 
 void Ov001_InitGameHeaps(void) {
-    struct NNSiFndHeapHead *mainHeap;
-    struct NNSiFndHeapHead *subHeap;
+    NNSFndHeapHandle mainHeap;
+    NNSFndHeapHandle subHeap;
 
     Ov001_CreateMainAndSubHeaps(&mainHeap, &subHeap);
     gMainHeapHandle = mainHeap;

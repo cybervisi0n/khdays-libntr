@@ -24,12 +24,9 @@
  * struct is what keeps `add r0,r0,r6,lsl #3 ; ldr r0,[r0,#0x28]` instead of a second walking
  * pointer. */
 
-typedef struct {
-    void *head;
-    void *tail;
-    unsigned short count;
-    unsigned short offset;
-} NNSFndList;
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
+
 
 typedef struct {
     int id;
@@ -45,10 +42,6 @@ typedef struct {
     int baseCost;
     Ingredient slots[5];
 } Recipe;
-
-extern void *MI_CpuFill8(void *dst, unsigned char v, unsigned int n);
-
-extern void *NNS_FndGetNextListObject(NNSFndList *list, void *obj);
 
 extern int Ov069_FindKeyedByte(int id, int *owner);
 extern void Ov069_RecipeVisitHookNoOp(int self, Recipe *entry, int units);

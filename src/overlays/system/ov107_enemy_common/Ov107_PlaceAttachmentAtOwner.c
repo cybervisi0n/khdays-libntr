@@ -12,6 +12,9 @@
  * functions in the game carry the same unread copy.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 
 typedef struct { int value; } Fx32;
@@ -54,7 +57,7 @@ void Ov107_PlaceAttachmentAtOwner(struct AiState *self, struct AttachNode *node)
         return;
     }
 
-    VEC_Add(&self->vec74, &node->offset, &sum);
+    VEC_Add((const VecFx32 *)&self->vec74, (const VecFx32 *)&node->offset, (VecFx32 *)&sum);
     pos.x = sum.x;
     PackFx24(&packed[0], pos.x.value);
     pos.y = sum.y;

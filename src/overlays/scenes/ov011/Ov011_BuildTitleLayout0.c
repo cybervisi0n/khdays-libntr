@@ -6,6 +6,9 @@
  * IR budget; without it the pane base `pTop + 0x10000` is kept across the fade calls and every
  * register in the display block shifts. */
 
+#include "nitro/gx/gx.h"
+
+
 #include "nitro/types.h"
 #include "game/archive.h"
 
@@ -57,22 +60,22 @@ extern void  Ov011_VBlankApplyBgScroll(void);
 #define reg_GX_DISPCNT      (*(volatile u32 *)0x04000000)
 #define reg_GXS_DB_DISPCNT  (*(volatile u32 *)0x04001000)
 
-static inline void GX_SetVisiblePlane(int plane)
+static inline void LocalGX_SetVisiblePlane(int plane)
 {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0x1f00) | (plane << 8);
 }
 
-static inline void GXS_SetVisiblePlane(int plane)
+static inline void LocalGXS_SetVisiblePlane(int plane)
 {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | (plane << 8);
 }
 
-static inline void GX_SetVisibleWnd(int window)
+static inline void LocalGX_SetVisibleWnd(int window)
 {
     reg_GX_DISPCNT = (reg_GX_DISPCNT & ~0xe000) | (window << 13);
 }
 
-static inline void GXS_SetVisibleWnd(int window)
+static inline void LocalGXS_SetVisibleWnd(int window)
 {
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | (window << 13);
 }
@@ -96,10 +99,10 @@ void Ov011_BuildTitleLayout0(void)
         ARCHIVE_HANDLE(data_ov011_0205e960.pScene->nArchiveBase, 3), 0xe);
     GFXi_EnqueueCommand(0xa, 0, data_ov011_0205e960.pScene->aPalette, 0x800);
     GFXi_EnqueueCommand(0x1a, 0, data_ov011_0205e960.pScene->aPalette, 0x800);
-    GX_SetVisiblePlane(0x17);
-    GXS_SetVisiblePlane(0x17);
-    GX_SetVisibleWnd(1);
-    GXS_SetVisibleWnd(1);
+    LocalGX_SetVisiblePlane(0x17);
+    LocalGXS_SetVisiblePlane(0x17);
+    LocalGX_SetVisibleWnd(1);
+    LocalGXS_SetVisibleWnd(1);
     *(volatile u16 *)0x04000050 = 0;
     *(volatile u16 *)0x04001050 = 0;
     pTop->nFlag = 0;

@@ -1,6 +1,9 @@
 /* Ov002_InitAndAppendTracker -- initialise a tracker node and append it to the owner's list.
  * Stores the four bytes at node+0x1c..0x1f and the user word at node+0x24; resolves the bound tag
  * (node+0x28), where 0xffff means "no tag" -> 0. */
+
+#include "nnsys/fnd/list.h"
+
 extern int  Ov002_FindEntryByTag(int owner, unsigned int tag);
 
 

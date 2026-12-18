@@ -16,7 +16,11 @@
  * Returns the next scene callback, as the rest of this chain does.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
+#include "stubs.h"
 
 typedef void (*OverlayCallback)(void);
 
@@ -35,9 +39,6 @@ extern Ov000SubSceneContext *volatile data_ov000_0205ac28;
 extern u8 gOv000UiNewgameResPath[];
 extern u8 gOv000TextFontEu10AllPath_3[];
 extern Ov000SubSceneContext *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *dst, int value, u32 size);
-extern void *NNS_FndAllocFromDefaultExpHeapEx(u32 size, int alignment);
-extern void MIi_CpuClear16(int value, void *dst, u32 size);
 extern void *Msg_OpenContainerAndReadHeader(const void *data, int id);
 extern void *Loader_RequestFile(const void *data, int id);
 extern void Ov000_WaitLoadThenBuildMenu(void);

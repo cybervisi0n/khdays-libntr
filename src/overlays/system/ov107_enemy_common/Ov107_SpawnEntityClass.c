@@ -1,6 +1,9 @@
 /* Spawns an entity of the class id: on first use loads the enemy overlay and spawn record, then
  * calls the registered factory. */
 
+#include "nitro/utest.h"
+
+
 #include "game/enemy_common.h"
 
 typedef struct Actor Actor;

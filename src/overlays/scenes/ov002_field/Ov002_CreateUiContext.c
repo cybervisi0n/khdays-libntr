@@ -16,8 +16,11 @@
  * THUMB. Returns the per-frame entry point the caller installs.
  */
 
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
+
+
 extern void *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *pDst, int nValue, unsigned int nSize);
 
 extern void Ov002_Container_Init(void *pRunner, int *pSetup);
 extern void Ov002_StorePairAt0x44(void *pRunner, void *pfnA, void *pfnB);

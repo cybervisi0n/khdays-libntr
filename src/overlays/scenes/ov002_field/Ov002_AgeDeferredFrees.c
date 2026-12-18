@@ -13,6 +13,9 @@
  * what colours the three the ROM's way.
  */
 
+#include "nnsys/fnd/list.h"
+
+
 extern void *NNS_FndGetNextListObject(void *pList, void *pObj);
 
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);

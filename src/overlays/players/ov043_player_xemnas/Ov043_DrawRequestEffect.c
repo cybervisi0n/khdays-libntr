@@ -5,6 +5,13 @@
  * into the global orientation matrix, the camera's two targets are set from the effect's scale
  * and position, and the model is submitted. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+#include "nitro/mi/memory.h"
+#include "nnsys/g3d/glbstate.h"
+#include "nnsys/g3d/sbc.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -20,18 +27,9 @@ struct Effect {
 
 extern char data_02047428[];     /* G3D globals: the base rotation */
 
-extern struct {
-    char _p00[0xd4];
-    unsigned int flags;          /* 0xd4 */
-} NNS_G3dGlb;
 
-extern void MTX_Identity33_(int *m);
    /* VEC_Normalize */
-extern void MTX_RotY33_(int *m, int nSin, int nCos);
-extern void MTX_RotX33_(int *m, int nSin, int nCos);
-extern void MTX_Concat33(const int *a, const int *b, int *out);
    /* NNS_G3dGlbSetBaseScale */
-extern void MI_Copy36B(const int *src, void *dst);
    /* NNS_G3dGlbSetBaseTrans */
 extern void Gfx_ApplyBaseTransform(void);               /* apply the base transform */
            /* NNS_G3dDraw */
@@ -39,30 +37,30 @@ extern char *data_ov043_020b58e0;
 
 void Ov043_DrawRequestEffect(struct Effect *pEffect)
 {
-    int mYaw[9];
-    int mPitch[9];
-    int mRot[9];
+    MtxFx33 mYaw;
+    MtxFx33 mPitch;
+    MtxFx33 mRot;
     VecFx32 vDir;
     char *pRow = data_ov043_020b58e0 + 0x264 + 0x2c00 + pEffect->nRow * 0x240;
 
-    MTX_Identity33_(mRot);
-    VEC_Normalize((VecFx32 *)(pRow + 0x224), &vDir);
+    MTX_Identity33_(&mRot);
+    VEC_Normalize((const VecFx32 *)(pRow + 0x224), &vDir);
     if (vDir.x != 0 || vDir.z != 0) {
-        MTX_RotY33_(mYaw, vDir.x, vDir.z);
-        MTX_Concat33(mYaw, mRot, mRot);
+        MTX_RotY33_(&mYaw, vDir.x, vDir.z);
+        MTX_Concat33(&mYaw, &mRot, &mRot);
     }
     if (vDir.y != 0) {
         if (vDir.z != 0) {
-            MTX_RotX33_(mPitch, -vDir.y, 0x1000);
+            MTX_RotX33_(&mPitch, -vDir.y, 0x1000);
         } else {
-            MTX_RotX33_(mPitch, -vDir.y, 0);
+            MTX_RotX33_(&mPitch, -vDir.y, 0);
         }
-        MTX_Concat33(mPitch, mRot, mRot);
+        MTX_Concat33(&mPitch, &mRot, &mRot);
     }
     NNS_G3dGlbSetBaseScale(&pEffect->vecScale);
-    MI_Copy36B(mRot, data_02047428);
-    NNS_G3dGlb.flags &= ~0xa4;
+    MI_Copy36B((const void *)&mRot, data_02047428);
+    NNS_G3dGlb.flag &= ~0xa4;
     NNS_G3dGlbSetBaseTrans(&pEffect->vecPos);
     Gfx_ApplyBaseTransform();
-    NNS_G3dDraw(&pEffect->renderObj);
+    NNS_G3dDraw((void *)&pEffect->renderObj);
 }

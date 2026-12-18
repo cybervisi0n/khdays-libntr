@@ -9,6 +9,9 @@
  * ARM.
  */
 
+#include "nitro/mi/memory.h"
+
+
 typedef struct {
     char pad000[0x14];
     char *pTiles;

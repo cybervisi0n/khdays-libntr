@@ -8,6 +8,9 @@
  * to state 0x23, otherwise the actor's hook runs and becoming active either hands over to 0x23
  * (quiet emitter) or winds the animation and timer to 0x9000. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -62,7 +65,7 @@ void *Ov043_ChargeStep(char *self)
     }
     flat = step;
     flat.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &flat, (VecFx32 *)(self + 0x98 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &flat, (VecFx32 *)(self + 0x98 + 0x400));
     if (*(int *)(pBlock + 4) == 0 && *(int *)(self + 0x7b0) >= 0x9000) {
         Ov043_FireBothRows(self);
         if ((*(int *)self & 0x10000) == 0) {

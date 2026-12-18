@@ -9,6 +9,10 @@
  * is refused (null). Codegen: `next` is assigned before the zero stores of a case, which keeps
  * the shared zero (next's initial value) ahead of the self copy in the prologue schedule. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -19,7 +23,6 @@ extern VecFx32 *func_ov022_020ad0c0(char *self);
 
 
 
-extern int FX_Atan2Idx(int x, int z);
 extern void Ov039_StartFlight(char *self);                                    /* Ov039_StartFlight */
 extern char *data_ov039_020b5600;
 extern void Ov039_IdleStep(void);
@@ -45,7 +48,7 @@ void *Ov039_HandleMsg(char *self, int msg)
             (*(void (**)(char *, int))(self + 0x664))(self, 0x32);
         }
         if (Ov022_ValidateTargetRef(self) != 0) {
-            VEC_Subtract(func_ov022_020ad0c0(self), (VecFx32 *)(self + 0x8c + 0x400), &d);
+            VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(self)), (const VecFx32 *)(self + 0x8c + 0x400), &d);
             if (VEC_Mag(&d) != 0) {
                 VEC_Normalize(&d, &d);
             }

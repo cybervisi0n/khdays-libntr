@@ -18,6 +18,9 @@
  * entry pointer above the glyph block in the callee-saved range.
  */
 
+#include "nnsys/fnd/list.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {

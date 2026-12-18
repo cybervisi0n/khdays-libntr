@@ -3,6 +3,9 @@
  * commit either way. The turn is skipped in the boot mode where data_0204be04
  * is set. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -16,7 +19,7 @@ void Ov002_ReaimActor(char *self, int reaim) {
     VecFx32 delta;
 
     if (reaim != 0) {
-        VEC_Subtract((VecFx32 *)(actor + 0x14), (VecFx32 *)(actor + 0x20), &delta);
+        VEC_Subtract((const VecFx32 *)(actor + 0x14), (const VecFx32 *)(actor + 0x20), &delta);
 
         if (data_0204be04 == 0) {
             SoundMgr_SetListener((VecFx32 *)(actor + 0x20), &delta, (VecFx32 *)(actor + 0x2c));

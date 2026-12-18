@@ -16,6 +16,12 @@
  * tick delta shifted left 6 is what turns elapsed ticks into the stored unit.
  */
 
+#include "nitro/card/common.h"
+#include "nitro/card/backup.h"
+#include "nitro/os/common/tick.h"
+#include "nitro/math/dgt.h"
+
+
 #include "game/engine.h"
 
 #pragma thumb on
@@ -32,7 +38,6 @@ typedef struct {
 extern int Ov009_EmitCommandAndStoreHandle(int a, void *buf, int size);
 
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
-extern void MATH_CalcSHA1(void *digest, const void *data, int len);
 extern void Ov009_EmitCommandVariantA(int a, int b, int c);
 
 extern unsigned short data_0204be10;

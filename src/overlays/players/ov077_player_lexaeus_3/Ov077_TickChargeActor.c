@@ -1,6 +1,9 @@
 /* Ticks the actor charge phase, waits for the charge sequence or action gate, then transitions to
  * mode 0x22 or clears both motion positions and finishes the actor. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -38,7 +41,7 @@ int Ov077_TickChargeActor(int actor)
 
     delta = zero;
     delta.y = 0;
-    VEC_Add((VecFx32 *)(actor + 0x498), &delta,
+    VEC_Add((const VecFx32 *)(actor + 0x498), &delta,
             (VecFx32 *)(actor + 0x498));
     (*(ActorHook *)(actor + 0x668))(actor);
 

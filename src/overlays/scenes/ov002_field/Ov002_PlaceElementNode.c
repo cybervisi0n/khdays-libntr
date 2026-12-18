@@ -2,6 +2,9 @@
 /* The 20 byte placement record this helper builds on the stack, hands to the
  * scene-node placement call and then copies back to the caller's scratch. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {
@@ -14,7 +17,6 @@ typedef struct {
 
 extern int Actor_ArmWithMessage(int nNode, int nZero, void *pObj,
                          Ov002PlaceParams *pParams, int nFlag);
-extern void MI_CpuCopy8(const void *pSrc, void *pDst, unsigned int nSize);
 
 /* Place a spawned element's scene node.
  *

@@ -11,6 +11,10 @@
  * Codegen: the part stride is written UNSIGNED (`i * 0x1c8u`); the signed product becomes an
  * induction pointer, the ROM multiplies every iteration. The loop is the `goto test` shape. */
 
+#include "nnsys/g3d/binres/res_struct_accessor.h"
+#include "nnsys/g3d/kernel.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 #include "game/archive.h"
@@ -139,7 +143,7 @@ void Ov072_CreateSubObject(char *self)
 body:
     part = *(char **)(*(char **)(self + 0x2644) + 0xc) + i * 0x1c8u;
     *(char **)(part + 0x74) = part;
-    NNS_G3dRenderObjSetCallBack(part + 0x48, Ov072_DrawTrail, 0, 6, 3);
+    NNS_G3dRenderObjSetCallBack((NNSG3dRenderObj *)(part + 0x48), (NNSG3dSbcCallBackFunc)Ov072_DrawTrail, 0, 6, 3);
     i++;
 test:
     if (i < count) {
@@ -147,11 +151,11 @@ test:
     }
     rig = *(char **)(*(char **)(self + 0x2644) + 0xc);
     b = bone(rig);
-    *(int *)(self + 0x2e68) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, &gOv072EfB00Name) : -1;
+    *(int *)(self + 0x2e68) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, (const NNSG3dResName *)(&gOv072EfB00Name)) : -1;
     b = bone(rig);
-    *(int *)(self + 0x2e6c) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, &gOv072EfB01Name) : -1;
+    *(int *)(self + 0x2e6c) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, (const NNSG3dResName *)(&gOv072EfB01Name)) : -1;
     b = bone(rig);
-    *(int *)(self + 0x2e70) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, &gOv072EfB02Name) : -1;
+    *(int *)(self + 0x2e70) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, (const NNSG3dResName *)(&gOv072EfB02Name)) : -1;
     b = bone(rig);
-    *(int *)(self + 0x2e74) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, &gOv072EfB03Name) : -1;
+    *(int *)(self + 0x2e74) = b != 0 ? NNS_G3dGetResDictIdxByName((void *)b, (const NNSG3dResName *)(&gOv072EfB03Name)) : -1;
 }

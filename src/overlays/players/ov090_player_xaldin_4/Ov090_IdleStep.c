@@ -7,6 +7,9 @@
  * the animation, clears the timer and raises bit 29; finally a +0x1c state of 5 or 6 hands over
  * to state 0x22. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -65,7 +68,7 @@ void *Ov090_IdleStep(char *self)
     }
     flat = step;
     flat.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &flat, (VecFx32 *)(self + 0x98 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &flat, (VecFx32 *)(self + 0x98 + 0x400));
     Ov090_FireRapidBurst(self);
     if (Ov022_IsState9Or6WithFlag200(self + 0x2f8 + 0x2000) == 0) {
         next = Ov022_ActorSetState(self, 0x25);

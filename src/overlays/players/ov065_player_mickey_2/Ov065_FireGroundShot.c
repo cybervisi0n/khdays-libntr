@@ -4,11 +4,14 @@
  * and a record request is built there: kind 7, the rig's pattern (+0x2d a4) as its tag, and a
  * speed of 0x1980 / 0x2200 / 0x2400 by pattern (pattern 2 also sets the homing flag). */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
-typedef struct { int m[9]; } Mtx33;
 typedef struct {
     VecFx32 pos;
     short f0c, f0e, f10, f12;
@@ -19,8 +22,6 @@ extern int Ov022_ValidateTargetRef(char *self);
 extern VecFx32 *func_ov022_020ad0c0(char *self);
 
 
-extern void MTX_RotY33_(Mtx33 *m, int s, int c);
-extern void MTX_MultVec33(const VecFx32 *v, const Mtx33 *m, VecFx32 *out);
 
 extern char *EntityMgr_RunRayCast(unsigned int mask, VecFx32 *from, VecFx32 *dir, void *node);
 extern void Ov022_SendPlacementMessage(char *self, Params *p);
@@ -33,7 +34,7 @@ void Ov065_FireGroundShot(char *self)
     VecFx32 pos;
     VecFx32 origin;
     VecFx32 down;
-    Mtx33 m;
+    MtxFx33 m;
     VecFx32 d;
     char *rig = data_ov065_020b7340 + 0x2c80;
     int bTarget = 0;
@@ -43,7 +44,7 @@ void Ov065_FireGroundShot(char *self)
 
     origin = *(VecFx32 *)(self + 0x8c + 0x400);
     if (Ov022_ValidateTargetRef(self) != 0) {
-        VEC_Subtract(func_ov022_020ad0c0(self), &origin, &d);
+        VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(self)), &origin, &d);
         if (VEC_Mag(&d) <= 0x9000) {
             pos = *func_ov022_020ad0c0(self);
             bTarget = 1;
@@ -55,7 +56,7 @@ void Ov065_FireGroundShot(char *self)
         pos.x = 0;
         pos.y = 0;
         pos.z = 0x2000;
-        MTX_MultVec33(&pos, &m, &pos);
+        MTX_MultVec33((const VecFx32 *)&pos, &m, (VecFx32 *)&pos);
         VEC_Add(&origin, &pos, &pos);
     }
     down.x = 0;

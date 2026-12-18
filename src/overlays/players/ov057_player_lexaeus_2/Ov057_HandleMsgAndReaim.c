@@ -12,12 +12,15 @@
  * offset even though the ROM splits it into +0x8c and +0x400.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 
 
 
-extern int FX_Atan2Idx(int x, int z);
 extern void Ov022_FillEightHalvesMinus1At0x2bd4(char *self);
 extern int Ov022_ValidateTargetRef(char *self);
 extern VecFx32 *func_ov022_020ad0c0(char *self);
@@ -48,7 +51,7 @@ void *Ov057_HandleMsgAndReaim(char *self, int msg) {
         (*(void (**)(char *, int))(self + 0x664))(self, code);
         Ov022_FillEightHalvesMinus1At0x2bd4(self);
         if (Ov022_ValidateTargetRef(self) != 0) {
-            VEC_Subtract(func_ov022_020ad0c0(self), (const VecFx32 *)(self + 0x48c), &d);
+            VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(self)), (const VecFx32 *)(self + 0x48c), &d);
             if (VEC_Mag(&d) != 0) {
                 VEC_Normalize(&d, &d);
             }

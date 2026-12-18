@@ -3,10 +3,12 @@
  * to finish and then advances to Ov006_MissionInitVideoScene. Once open, a committed selection
  * (Ov006_MissionCommitEntry) clears the 8-byte selection block at OBJ+0x38, stops the menu tweens
  * and the cursor, and advances to Ov006_UpdateMissionMenuOptionScreen. */
+
+#include "nitro/mi/memory.h"
+
 extern int  Ov006_Link_GetField49C(void);
 extern int  Ov006_Link_GetField4F0(void);
 extern int  Ov006_MissionCommitEntry(void);
-extern void MI_CpuFill8(void *dst, int data, unsigned int size);
 extern void Ov006_RequestMenuState(int a, int b, int c);
 extern void Ov006_MissionScene_SetByte95AC(int a);
 extern void Ov006_MissionInitVideoScene(void);

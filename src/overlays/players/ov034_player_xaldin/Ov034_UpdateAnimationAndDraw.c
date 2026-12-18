@@ -1,3 +1,4 @@
+#include "stubs.h"
 /*
  * Per-frame update of the actor's UI animation (three-track variant with a sequence table).
  *
@@ -15,6 +16,10 @@
  * and the draw is submitted (material triple from +0xdd0, cached block, optional +0xeb0
  * parameter, the +0xeb4 matrix, then the channels at +0xf30).
  */
+
+#include "nnsys/g3d/glbstate.h"
+#include "nnsys/g3d/sbc.h"
+
 
 #include "nitro/types.h"
 #include "game/engine.h"
@@ -152,8 +157,8 @@ void Ov034_UpdateAnimationAndDraw(char *self)
         if ((*(u16 *)blk & 0x40) != 0) {
             MaterialColorScale_SetRgb555(*(u16 *)(blk + 0x104));
         }
-        GX_SendFifoWords(0x17, self + 0x2b4 + 0xc00, 0xc);
-        NNS_G3dDraw(self + 0xf30);
+        GX_SendFifoWords(0x17, (const void *)(self + 0x2b4 + 0xc00), 0xc);
+        NNS_G3dDraw((void *)(self + 0xf30));
     } else {
         if (*(signed char *)(self + 0xf0d) != 0) {
             *(u8 *)(self + 0xf0c) &= ~1;

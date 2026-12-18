@@ -38,6 +38,6 @@ void Ov002_RemoveEntryAndReopen(unsigned int kind, unsigned int value) {
     }
     if (Ov002_ClassifyCode(&out, session->bMode) == 3) {
         Ov002_PanelApplyCursorMove(session->bKind, (int)(func_02020400(session->bKey, 6) >> 32));
-        Ov002_PanelRepaintSubListGroup(out);
+        Ov002_PanelRepaintSubListGroup((int)out);
     }
 }

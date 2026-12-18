@@ -12,6 +12,13 @@
  * graphics mode 0 with VRAM bank 0x180 for its BGs, BG1 control 0x1508 and DISPCNT showing
  * BG1 only. */
 
+#include "nitro/gx/gx.h"
+#include "nitro/gx/gx_vramcnt.h"
+#include "nitro/mi/memory.h"
+#include "nnsys/gfd/VramManager/gfd_FramePlttVramMan.h"
+#include "nnsys/gfd/VramManager/gfd_FrameTexVramMan.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -25,7 +32,6 @@ static volatile u32 *const REG_DB_DISPCNT = (volatile u32 *)0x04001000;
 static volatile u16 *const REG_DB_BG1CNT = (volatile u16 *)0x0400100a;
 
 
-extern void MIi_CpuClearFast(u32 nValue, void *pDst, u32 nSize);
 
 
 
@@ -37,8 +43,6 @@ extern void MIi_CpuClearFast(u32 nValue, void *pDst, u32 nSize);
 
 
 extern void Ov002_SetDisplaySwap(int bTop);                          /* ov002: put the display on the top screen */
-extern void G2x_SetBlendAlpha_(volatile u16 *pReg, int nPlane1, int nPlane2, int nEva, int nEvb);
-extern void GXS_SetGraphicsMode(int nMode);
 
 extern u8   data_0204c240;                                          /* session bits */
 
@@ -70,7 +74,7 @@ void Ov027_SetupGraphics(void)
     NNS_GfdInitFrmPlttVramManager(0x8000, 1);
     Ov002_SetDisplaySwap(1);
     SetGameMode(0);
-    G2x_SetBlendAlpha_(REG_BLDCNT, 1, 0x26, 0, 0x10);
+    G2x_SetBlendAlpha_((u64)(unsigned long)REG_BLDCNT, 1, 0x26, 0, 0x10);
     GXS_SetGraphicsMode(0);
     GX_SetBankForSubBG(0x180);
     *REG_DB_BG1CNT = (*REG_DB_BG1CNT & 0x43) | 0x1508;

@@ -1,3 +1,4 @@
+#include "stubs.h"
 /* Trail draw of the ov032 enemy: the drawing key is the +0xae byte while bit 4 of the +8 flags is set
  * (else -1); only the four keys listed at +0x2e68 of the scene block draw. The current matrix is read
  * back (NNS_G3dGetCurrentMtx); the first key seeds the ten-point trail of the +0x2c part (+0x14c,
@@ -6,11 +7,13 @@
  * Both matrices are loaded back into the geometry engine (projection, then position), and the last
  * key advances the count and the ring head. */
 
+#include "nitro/fx/fx_vec.h"
+#include "nnsys/g3d/util.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-typedef struct { int m[4][3]; } MtxFx43;
-typedef struct { int m[3][3]; } MtxFx33;
 typedef struct {
     VecFx32 pos[10];
     short count;
@@ -20,13 +23,6 @@ typedef struct {
 
 
 extern char *data_ov032_020b58c0;
-
-static inline void VEC_Set(VecFx32 *v, int x, int y, int z)
-{
-    v->x = x;
-    v->y = y;
-    v->z = z;
-}
 
 void Ov032_DrawTrail(char *self)
 {

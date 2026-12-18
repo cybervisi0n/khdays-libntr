@@ -1,7 +1,10 @@
 /* Construct the 0x4c-byte container at param_1 from the config at param_2: zero it, init
  * its embedded list (link offset 0x2c), copy the five counts/config words to +0x30..+0x40,
  * then allocate and zero the three element arrays (counts * 0x38 / 0x30 / 0x10) at +0xc/+0x10/+0x14. */
-extern void MI_CpuFill8(void *dst, int val, int size);
+
+#include "nitro/mi/memory.h"
+#include "nnsys/fnd/list.h"
+
 
 extern int NNSi_FndAllocFromDefaultExpHeap(int size);
 void Ov002_Container_Init(int param_1, int param_2) {

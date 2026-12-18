@@ -20,11 +20,13 @@
  *    swapped -- and that was the last two bytes.
  */
 
+#include "nitro/fx/fx_trig.h"
+
+
 #include "nitro/fx/fx.h"
 
 extern void BindAnimTrack(char *p, int i, char *tbl, short m);
 extern void Anim_SetFrameWrapped(char *p, int i, int z);
-extern int FX_Atan2Idx(int x, int z);
 extern char *data_ov098_020bbda0;
 
 void Ov098_ClaimSlotAndLaunch(VecFx32 *pos, VecFx32 *dir) {

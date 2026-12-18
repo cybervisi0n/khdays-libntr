@@ -1,3 +1,4 @@
+#include "nitro/os/ARM9/cache.h"
 /* MobiClip: lay the movie out as a grid of bitmap sprites on one screen.
  *
  * Builds a whole OAM image in scratch memory: every entry parked off screen
@@ -6,6 +7,9 @@
  * handed to the requested engine, and the scratch buffer is given straight
  * back.
  */
+
+#include "nitro/gx/gx_load.h"
+
 
 #include "nitro/types.h"
 

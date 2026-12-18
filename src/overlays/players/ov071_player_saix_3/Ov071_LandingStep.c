@@ -6,6 +6,9 @@
  * raised and the enemy hands over to state 0 when grounded (also telling the slot callback 0),
  * otherwise to state 2; a hand-over also drops bit 16 of the +0x46c flags. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -32,7 +35,7 @@ void *Ov071_LandingStep(char *self)
     Ov022_StepAnchorDelta(self, &sample);
     step = sample;
     step.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
     r = (*(int (**)(char *))(self + 0x668))(self);
     ((Flags *)(self + 0x694))->b1 = (unsigned char)r;
     if (((Flags *)(self + 0x694))->b1) {

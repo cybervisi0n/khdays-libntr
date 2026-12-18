@@ -3,10 +3,12 @@
  * param_5, then allocate a param_4-entry index and fill it by resolving each u16 tag in
  * param_3 through Ov000_FindEntryByTag. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 extern void *Ov000_FindFirstUnusedEntry(int a);
-extern void MI_CpuFill8(void *dst, int val, unsigned int size);
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
 extern int Ov000_FindEntryByTag(int a, unsigned int tag);
 unsigned int *Ov000_BuildTagTrackerNode(int param_1, u16 param_2, int param_3, int param_4,

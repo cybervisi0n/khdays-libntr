@@ -4,6 +4,9 @@
  * which is what confirms the pairing. Distinct from Ov006_MissionSceneDtor, which tears down the
  * scene rather than this context. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -35,7 +38,6 @@ typedef struct {
 extern Ov006RootContext *data_ov006_02056664;
 extern void Ov006_SweepElements(void *object);
 extern void Ov006_ReleaseThreeBuffers(void *object);
-extern void MIi_CpuClear16(int value, void *destination, unsigned size);
 extern void NNSi_FndFreeFromDefaultHeap(void *memory);
 
 void Ov006_MissionDestroyContext(void) {

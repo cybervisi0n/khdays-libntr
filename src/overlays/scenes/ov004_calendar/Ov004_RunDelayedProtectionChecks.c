@@ -1,6 +1,9 @@
 /* After a delay, loads ov028 and runs its three DS Protect checks, arming the alarm when one fails,
  * then unloads it and moves on. */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

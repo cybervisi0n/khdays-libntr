@@ -73,7 +73,6 @@ extern void ZeroHalfThenFree(void *pContainer);
 extern void BindAnimTrack(struct Anim *pAnim, int nTrack, void *pBind,
                           int nGroup);
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);
-                          int nTiming);
 
 void Ov022_SetUpWindEffect(struct WindEffect *pEffect, int nCount,
                          struct Actor *pActor)

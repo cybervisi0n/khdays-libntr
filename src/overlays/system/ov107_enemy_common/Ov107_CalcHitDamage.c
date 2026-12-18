@@ -2,7 +2,7 @@
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-static inline fx32 FX_Mul(fx32 a, fx32 b)
+static inline fx32 Local_FX_Mul(fx32 a, fx32 b)
 {
     return (fx32)(((long long)a * b + 0x800) >> 12);
 }
@@ -17,6 +17,9 @@ struct HitSlotBits {
 };
 
 /* Partial: only the fields this function reads. */
+
+#include "nitro/fx/fx_vec.h"
+
 struct HitTable {
     int field_00;
     struct HitSlotBits aSlots[12];      /* +0x04 */
@@ -181,7 +184,7 @@ int Ov107_CalcHitDamage(Actor *self, struct HitEvent *hit)
         if (flagsLo & 8) {
             sum = SumTableBits(self, flagsHi);
             amount = Ov107_CalcDamageScale(self, hit->field_10 << 12, resist);
-            amount = (amount + FX_Mul(hit->field_10 << 12, 0x1000 - sum)) >> 1;
+            amount = (amount + Local_FX_Mul(hit->field_10 << 12, 0x1000 - sum)) >> 1;
         } else {
             amount = Ov107_CalcDamageScale(self, hit->field_10 << 12, resist);
         }
@@ -200,7 +203,7 @@ int Ov107_CalcHitDamage(Actor *self, struct HitEvent *hit)
                 }
             }
         }
-        amount = FX_Mul(hit->field_10 << 12, 0x1000 - sum);
+        amount = Local_FX_Mul(hit->field_10 << 12, 0x1000 - sum);
     } else {
         amount = 0;
     }

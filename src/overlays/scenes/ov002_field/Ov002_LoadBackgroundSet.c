@@ -3,6 +3,10 @@
  * BG3, then close the archive and release the page. Finally raise the context's
  * pending event -- through the hook at +0x1a8 when one is installed, otherwise
  * Ov002_RetargetSceneTween -- and park the context state at 2. */
+
+#include "nnsys/g2d/load/g2d_NCL_load.h"
+#include "nnsys/g2d/load/g2d_NSC_load.h"
+
 extern int data_ov002_0207f9fc;
 
 extern int Ov002_GetWord8(int page);

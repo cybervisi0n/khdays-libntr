@@ -13,6 +13,9 @@
  * declaration order is what colours the eight locals the ROM's way.
  */
 
+#include "nnsys/fnd/list.h"
+
+
 #include "nitro/types.h"
 
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);

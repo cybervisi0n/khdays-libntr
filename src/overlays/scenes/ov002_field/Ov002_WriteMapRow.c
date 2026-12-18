@@ -16,10 +16,12 @@
  * ARM. Always returns 1.
  */
 
+#include "nitro/mi/memory.h"
+
+
 extern int Ov002_ItemIdToSlot(int nDest);
 extern void GFXi_EnqueueCommand(int nDest, int nOffset, void *pRow,
                                 unsigned int nBytes);
-extern void MI_CpuCopy8(void *pSrc, void *pDst, unsigned int nSize);
 
 extern int data_ov002_0207f60c;
 

@@ -1,7 +1,10 @@
 /* Build a record via ov000_02056094, zero it (0x10 bytes), store the key/owner, register it via
  * 02011a6c, mark it active (+0xc=1) and return it. */
+
+#include "nitro/mi/memory.h"
+#include "nnsys/g2d/load/g2d_NSC_load.h"
+
 extern int Ov002_FindFirstUnusedElem(int a);
-extern void MI_CpuFill8(void *dst, int val, int size);
 
 int Ov002_AllocResourceEntry(int a, int b, unsigned short c) {
     int obj = Ov002_FindFirstUnusedElem(a);

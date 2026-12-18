@@ -4,6 +4,9 @@
  * data_ov024_0208c8c4 is position-independent CODE: once copied it is entered through the
  * decoder context's function pointer. Ov024_MobiClip_GetDecoderCodeSize returns the same 0x659c length.
  * If the arena cannot hold it, the overlay's own copy is used in place. */
+
+#include "nitro/mi/memory.h"
+
 extern void MIi_CpuCopyFast(const void *src, void *dest, unsigned int size);
 extern int data_ov024_0209bb30[];
 extern unsigned char data_ov024_0208c8c4[];

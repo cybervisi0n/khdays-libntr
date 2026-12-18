@@ -5,11 +5,11 @@
  * row 2 yaws by minus three times it and row 3 by three times it, both then pitching by the
  * angle less the bound. The effect's +0x1c offset rotated by the result is written to out. */
 
+#include "nitro/fx/fx_mtx33.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct { int m[9]; } MtxFx33;
-
 struct SwingRow {
     char pad000[0x220];
     int nBound;               /* 0x220 */
@@ -18,11 +18,6 @@ struct SwingRow {
     int nSpeed;               /* 0x234 */
 };
 
-extern void MTX_Identity33_(MtxFx33 *m);
-extern void MTX_RotY33_(MtxFx33 *m, int nSin, int nCos);
-extern void MTX_RotX33_(MtxFx33 *m, int nSin, int nCos);
-extern void MTX_Concat33(const MtxFx33 *a, const MtxFx33 *b, MtxFx33 *out);
-extern void MTX_MultVec33(const VecFx32 *v, const MtxFx33 *m, VecFx32 *out);
 extern char *data_ov062_020b80e0;
 extern const short data_0203d210[];
 
@@ -73,5 +68,5 @@ void Ov062_SwingRequestEffect(char *pEffect, VecFx32 *out)
         MTX_Concat33(&mPitch, &m, &m);
         break;
     }
-    MTX_MultVec33((VecFx32 *)(pEffect + 0x1c), &m, out);
+    MTX_MultVec33((const VecFx32 *)((VecFx32 *)(pEffect + 0x1c)), &m, (VecFx32 *)out);
 }

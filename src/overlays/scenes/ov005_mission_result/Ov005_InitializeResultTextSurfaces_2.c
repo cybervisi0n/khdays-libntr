@@ -1,5 +1,8 @@
 /* Initialize the result font and two text surfaces sharing the selected row buffer. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -20,7 +23,6 @@ typedef struct Ov005ResultContext {
 } Ov005ResultContext;
 extern Ov005ResultContext *data_ov005_0205b810;
 extern char gOv005TextFontEu10Path_2[];
-extern void MI_CpuFill8(void *,u8,u32);
 extern void *Ov005_FindResultRowBuffer(int,int *);
 extern void *G2_GetBG2ScrPtr(void),*G2S_GetBG2CharPtr(void);
 extern void MIi_CpuClearFast(u32,void *,u32);

@@ -8,6 +8,9 @@
  * selection block, takes the peers' uploaded selections and, once they have started, moves to the
  * confirmation state; sends the local selection when the transition is done. */
 
+#include "nitro/os/common/ownerInfo.h"
+
+
 #define MISSION_CONTEXT (data_ov006_020565e4.pContext)
 
 

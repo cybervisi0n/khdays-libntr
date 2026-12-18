@@ -12,6 +12,9 @@
  * THUMB.
  */
 
+#include "nnsys/g3d/model.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/archive.h"
 
@@ -48,7 +51,7 @@ void Ov002_SceneResetPanelWidgets(void)
     Ov002_RetargetWidget((char *)ctx + 0x508,
                         ARCHIVE_HANDLE(*(int *)((char *)ctx + 0x3c), 3),
                         0x3c, 0x5ec);
-    NNS_G3dMdlSetMdlAlphaAll(*(int *)((char *)ctx + 0x580), 0x16);
+    NNS_G3dMdlSetMdlAlphaAll((NNSG3dResMdl *)(*(int *)((char *)ctx + 0x580)), 0x16);
 
     Ov002_RetargetWidget((char *)ctx + 0x1f0,
                         ARCHIVE_HANDLE(*(int *)((char *)ctx + 0x3c), 2),
@@ -58,7 +61,7 @@ void Ov002_SceneResetPanelWidgets(void)
     Ov002_RetargetWidget((char *)ctx + 0x2f8,
                         ARCHIVE_HANDLE(*(int *)((char *)ctx + 0x3c), 4),
                         0x39, 0x800);
-    NNS_G3dMdlSetMdlAlphaAll(*(int *)((char *)ctx + 0x370), 0);
+    NNS_G3dMdlSetMdlAlphaAll((NNSG3dResMdl *)(*(int *)((char *)ctx + 0x370)), 0);
 
     v.x = -0x4718;
     v.y = 0x3520;

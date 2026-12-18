@@ -6,6 +6,10 @@
  * the fall speed to 0x180 (0x240 at 20 fps), the node turns to face the target unless locked,
  * and the attack step takes over. 0x23/0x24 tell 0x31/0x30 and hand over to the landing step. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -17,7 +21,6 @@ extern VecFx32 *func_ov022_020ad0c0(char *self);
 
 
 
-extern int FX_Atan2Idx(int x, int z);
 extern char *data_ov067_020b7380;
 extern void Ov067_HoverStep(void);
 extern void Ov067_AttackStep(void);
@@ -68,7 +71,7 @@ void *Ov067_HandleMessage(char *self, int msg)
         }
         *(int *)(self + 0x4b0) = GetFrameRateMode() == 1 ? 0x240 : 0x180;
         if (Ov022_ValidateTargetRef(self) != 0) {
-            VEC_Subtract(func_ov022_020ad0c0(self), (VecFx32 *)(self + 0x8c + 0x400), &d);
+            VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(self)), (const VecFx32 *)(self + 0x8c + 0x400), &d);
             if (VEC_Mag(&d) != 0) {
                 VEC_Normalize(&d, &d);
             }

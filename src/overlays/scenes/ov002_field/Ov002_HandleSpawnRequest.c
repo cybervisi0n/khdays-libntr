@@ -1,6 +1,9 @@
 
 /* One twelve-byte spawn request as it arrives from the session. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov002SpawnRequest {
@@ -18,7 +21,6 @@ extern char *data_ov002_0207fa00;
 extern int Session_GetLocalPlayerIndex(void);
 extern unsigned int Ov002_BuildSessionCommand(int nOp, Ov002SpawnRequest *pRequest);
 extern void *NNSi_FndAllocFromDefaultExpHeap(int nSize);
-extern void MI_CpuCopy8(const void *pSrc, void *pDst, unsigned int nSize);
 extern void Slot_Spawn(int nId, int nSub, int *pPos, int nFlag);
 
 /* Run one spawn request: either spawn it here, or hand it to the session.

@@ -4,6 +4,9 @@
  * actor is not touched -- the caller passes it only because every routine in
  * the family takes it first. */
 
+#include "nnsys/g3d/kernel.h"
+
+
 #include "nitro/types.h"
 
 
@@ -30,7 +33,7 @@ void Ov094_RearmSequenceSlots(int self, int *block, int mode)
     }
     for (i = 0; i < 5; i++) {
         if (block[i + 4] != 0) {
-            NNS_G3dRenderObjRemoveAnmObj((char *)block + 0x24, block[i + 4]);
+            NNS_G3dRenderObjRemoveAnmObj((NNSG3dRenderObj *)((char *)block + 0x24), (NNSG3dAnmObj *)(block[i + 4]));
             block[i + 4] = 0;
         }
         BindAnimTrack((char *)block + 4, (u16)i,

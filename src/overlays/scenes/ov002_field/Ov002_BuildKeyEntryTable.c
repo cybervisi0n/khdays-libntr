@@ -9,6 +9,9 @@
  * it: the root-pointer load overwrites r0 before any use.
  */
 
+#include "nitro/mi/memory.h"
+
+
 /* Codegen notes, all measured. Both counted loops are guarded by comparing the
  * int counter against the byte field rather than testing the field against
  * zero: mwcc knows a u8 cannot be negative and folds `field > 0` into an
@@ -46,7 +49,6 @@ typedef struct {
 extern Ov002RootContext *data_ov002_0207fa00;
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int nSize);
-extern void MI_CpuFill8(void *pOut, int nValue, unsigned int nSize);
 extern void StrCopy16(u16 *pOut, const u16 *pIn);
 
 int Ov002_BuildKeyEntryTable(void)

@@ -2,7 +2,10 @@
  * of the byte at actor offset 0x694. On completion it wakes the actor node,
  * clears both motion accumulators, and returns the actor to mode 0 or mode 2.
  * The finish hook takes the actor and the zero mode value as two arguments.
- */typedef struct { int x, y, z; } Vec3;
+ */
+
+#include "nitro/fx/fx_vec.h"
+typedef struct { int x, y, z; } Vec3;
 typedef struct { unsigned char b0 : 1; unsigned char b1 : 1; } Flags694;
 typedef int (*Hook)(int obj);
 typedef void (*FinishHook)(int obj, int mode);
@@ -35,7 +38,7 @@ int Ov040_FinishActionTick(int obj) {
     }
     v = q;
     v.y = 0;
-    VEC_Add((Vec3 *)(obj + 0x498), &v, (Vec3 *)(obj + 0x498));
+    VEC_Add((const VecFx32 *)((Vec3 *)(obj + 0x498)), (const VecFx32 *)&v, (VecFx32 *)((Vec3 *)(obj + 0x498)));
     Ov040_AttackBurstTick(obj);
     ((Flags694 *)(obj + 0x694))->b1 = (*(Hook *)(obj + 0x668))(obj);
     if (((Flags694 *)(obj + 0x694))->b1) {

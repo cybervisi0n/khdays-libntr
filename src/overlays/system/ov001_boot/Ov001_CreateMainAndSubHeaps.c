@@ -15,13 +15,15 @@
  * r4/r5/r6 and the match is lost.
  */
 
+#include "nitro/card/rom.h"
+#include "nitro/fs/file.h"
+#include "nitro/fs/overlay.h"
+#include "nitro/mi/exMemory.h"
+#include "nitro/os/common/arena.h"
+#include "nnsys/fnd/expheap.h"
+
+
 #include "nitro/types.h"
-
-typedef u32 FSOverlayID;
-typedef void *NNSFndHeapHandle;
-
-typedef enum { MI_PROCESSOR_ARM9 = 0, MI_PROCESSOR_ARM7 = 1 } MIProcessor;
-typedef enum { OS_ARENA_MAIN = 0 } OSArenaId;
 
 /* FS_EXTERN_OVERLAY(ov028) -- dsd names the absolute symbol OVERLAY_28_ID. */
 extern u32 OVERLAY_28_ID[1];
@@ -29,9 +31,6 @@ extern u32 OVERLAY_28_ID[1];
 
 
 
-extern void *OS_AllocFromArenaLo(OSArenaId id, u32 size, u32 align);
-extern void *OS_GetArenaLo(OSArenaId id);
-extern void *OS_GetArenaHi(OSArenaId id);
 
 
 /* Self-decrypting anti-tamper predicates living in ov028's encrypted .rodata

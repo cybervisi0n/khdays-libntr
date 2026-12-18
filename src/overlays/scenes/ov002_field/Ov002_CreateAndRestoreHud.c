@@ -3,6 +3,7 @@
 #include "game/class_descriptor.h"
 #include "game/engine.h"
 
+#include "nitro/mi/memory.h"
 typedef struct Ov002PanelSlot {
     int nId, nIcon;
     u16 wRecordedValue, wCurrentValue, wState, wReserved;
@@ -94,7 +95,6 @@ extern void Ov002_StartHudTimer(int, int);
 extern void Ov002_SetPanelField01b8(int);
 extern void Ov002_Field_RequestTransfer(int, int);
 extern void Ov002_ForwardWithOptionalPublish(int, int);
-extern void MI_CpuFill8(void *, int, u32);
 extern void Ov002_Hud_RefreshUnless8(int);
 
 static inline int IsExcludedSlot(u16 nId)
@@ -111,6 +111,8 @@ static inline int IsExcludedSlot(u16 nId)
 /* Creates the gameplay HUD, ordering the local player first, then restores
  * participant values, enabled channels, entries, totals and pending requests.
  * Member header and recorded-value cursors are deliberately separate. */
+
+
 void Ov002_CreateAndRestoreHud(void)
 {
     Ov002PanelParams params;

@@ -2,12 +2,14 @@
 
 extern void Ov005_RegisterAnimTables(void);
 extern void VeneerTo_Obj_Destroy(int h);
-extern void MI_CpuFill8(void *dst, int value, unsigned size);
 extern int **data_ov005_0205b808;
 extern int data_0204c32c;
 
 /* Mission-result teardown: drops the three widgets, forces the capture bit in POWCNT, releases
  * the two node handles and clears the shared result block. */
+
+#include "nitro/mi/memory.h"
+
 void Ov005_TeardownMissionResult(void) {
     Ov005_RegisterAnimTables();
     ResSlot_Release_2(0x15);

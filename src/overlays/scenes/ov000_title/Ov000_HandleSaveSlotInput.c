@@ -21,6 +21,9 @@
  * case stops being the fall-through and needs its own branch.
  */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

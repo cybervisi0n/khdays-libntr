@@ -4,6 +4,9 @@
  * copied and a private allocation filled from it, which raises that gauge's bit in bStateFlags so
  * the tick repaints it. Every gauge, empty or not, is handed to the shared setter with mode 7. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct {

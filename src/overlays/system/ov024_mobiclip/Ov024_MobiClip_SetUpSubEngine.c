@@ -6,23 +6,24 @@
  * hide-everything-then-reorder finish.
  */
 
+#include "nitro/fx/fx_mtx22.h"
+#include "nitro/gx/gx_vramcnt.h"
+
+
 #include "nitro/types.h"
 
-struct Mtx22 {
-    int m[4];
-};
+
 
 
 
 extern void GXS_SetGraphicsMode(int nMode);
 extern void Ov024_MobiClip_LoadSpriteGrid(int bMainScreen);
-extern void MTX_Identity22_(struct Mtx22 *pMtx);
-extern void G2x_SetBGyAffine_(volatile void *pReg, const struct Mtx22 *pMtx,
+extern void G2x_SetBGyAffine_(volatile void *pReg, const MtxFx22 *pMtx,
                               int nCentreX, int nCentreY, int nX, int nY);
 
 void Ov024_MobiClip_SetUpSubEngine(void)
 {
-    struct Mtx22 mtx;
+    MtxFx22 mtx;
 
     GX_SetBankForSubBG(4);
     GX_SetBankForSubOBJ(8);

@@ -8,6 +8,9 @@
  * The sprite manager is bound to a local at the top of the tag branch: mwcc then computes its
  * base and index parts before the search loop, as the ROM does. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct UiLayoutPos {

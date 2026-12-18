@@ -2,6 +2,9 @@
  * each advanced by their own leading u16 size). For every record whose predicate
  * param_4(rec, param_3) is nonzero, build a node via Ov026_BuildRecordNode and append it
  * to the list at param_1+0x18; return how many appended nodes had node[4]==0. */
+
+#include "nnsys/fnd/list.h"
+
 extern int *Ov026_BuildRecordNode(unsigned short *rec, short *sub);
 
 unsigned short Ov026_WalkRecordsAppendMatching(int param_1, unsigned short *param_2, int param_3,
@@ -12,7 +15,7 @@ unsigned short Ov026_WalkRecordsAppendMatching(int param_1, unsigned short *para
     for (i = 0; i < count; i++) {
         if (param_4(param_2, param_3)) {
             int *node = Ov026_BuildRecordNode(param_2, (short *)(param_2 + 0x18));
-            NNS_FndAppendListObject((void *)(param_1 + 0x18), node);
+            NNS_FndAppendListObject((NNSFndList *)(void *)(param_1 + 0x18), (void *)node);
             if (node[4] == 0) {
                 added++;
             }

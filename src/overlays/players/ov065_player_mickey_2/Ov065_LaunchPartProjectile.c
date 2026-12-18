@@ -4,6 +4,9 @@
  * part's +0x110 anchor; the hit parameters get flags 0x625 and an extent of {0xa00, 0x66, 0xa00}
  * with both busy bits cleared, and the spin comes from the object's 0x2400 pair. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -55,7 +58,7 @@ void Ov065_LaunchPartProjectile(char *part)
     vLift.x = 0;
     vLift.y = 0xa000;
     vLift.z = 0;
-    VEC_Add(&launch.vFrom, &vLift, &launch.vTo);
+    VEC_Add((const VecFx32 *)&launch.vFrom, &vLift, (VecFx32 *)&launch.vTo);
     prm.uFlags = 0x625;
     Ov022_ScaleMoveDamage(obj, 0x2400, &prm.pA, &prm.pB);
     prm.b25 &= ~1;

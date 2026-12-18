@@ -2,6 +2,13 @@
  * palette VRAM banks, then loads the font resource, the tile-text renderer, the message archive and
  * the text frame for the given mode. */
 
+#include "nitro/gx/gx.h"
+#include "nitro/gx/gx_load.h"
+#include "nitro/gx/gx_vramcnt.h"
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/system.h"
+
+
 #include "nitro/types.h"
 #include "game/heap.h"
 
@@ -41,7 +48,6 @@ extern void SetMasterBrightnessSub(int brightness);
 
 
 extern void *G2_GetBG3ScrPtr(void);
-extern void MIi_CpuClearFast(int value, void *destination, unsigned int size);
 extern void Ov000_InitResourceRecord(Ov000MessageArchive *archive,
                                 const char *resourceName);
 extern void Font_LoadUTF16(Ov000FontResource *font, const char *resourceName);

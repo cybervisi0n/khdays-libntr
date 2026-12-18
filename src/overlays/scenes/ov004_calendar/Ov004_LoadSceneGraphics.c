@@ -1,6 +1,9 @@
 /* Loads the calendar's graphics: the ten digit models, the camera, the sprites, the label text
  * renderer and the palette. */
 
+#include "nitro/gx/gx_load.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Fx32Pair {

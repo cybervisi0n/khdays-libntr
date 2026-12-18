@@ -11,6 +11,9 @@
  * unless the shutdown hook has already taken over.
  */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

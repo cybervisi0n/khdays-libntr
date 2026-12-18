@@ -1,9 +1,12 @@
 /* Transforms the hit shape (sphere, capsule or box) into world space and refreshes its bounds. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
-static inline fx32 FX_Mul(fx32 a, fx32 b) {
+static inline fx32 Local_FX_Mul(fx32 a, fx32 b) {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
@@ -34,7 +37,7 @@ void Ov107_HitShape_UpdateWorld(unsigned char *self)
     switch (((Sel *)self)->sel) {
     case 0:
         Obj_LocalToWorld((VecFx32 *)(self + 0x68), (XformObj *)(self + 0x10), (VecFx32 *)(self + 0x58));
-        *(fx32 *)(self + 0x74) = FX_Mul(*(fx32 *)(self + 0x64), *(fx32 *)(self + 0x2c));
+        *(fx32 *)(self + 0x74) = Local_FX_Mul(*(fx32 *)(self + 0x64), *(fx32 *)(self + 0x2c));
         *work = *(VecFx32 *)(self + 0x68);
         SphereToAABB((int *)(self + 0x3c), (int *)(self + 0x68));
         return;
@@ -43,11 +46,11 @@ void Ov107_HitShape_UpdateWorld(unsigned char *self)
 
         Obj_LocalToWorld((VecFx32 *)(self + 0x78), (XformObj *)(self + 0x10), (VecFx32 *)(self + 0x58));
         Vec3TransformViaTempMtx((VecFx32 *)(self + 0x84), (XformObj *)(self + 0x10), (VecFx32 *)(self + 0x64));
-        *(fx32 *)(self + 0x90) = FX_Mul(*(fx32 *)(self + 0x70), *(fx32 *)(self + 0x2c));
-        *(fx32 *)(self + 0x94) = FX_Mul(*(fx32 *)(self + 0x74), *(fx32 *)(self + 0x2c));
+        *(fx32 *)(self + 0x90) = Local_FX_Mul(*(fx32 *)(self + 0x70), *(fx32 *)(self + 0x2c));
+        *(fx32 *)(self + 0x94) = Local_FX_Mul(*(fx32 *)(self + 0x74), *(fx32 *)(self + 0x2c));
         half = *(fx32 *)(self + 0x90) / 2;
         ScaleVec3Fx12(half, (VecFx32 *)(self + 0x84), work);
-        VEC_Add((VecFx32 *)(self + 0x78), work, work);
+        VEC_Add((const VecFx32 *)(self + 0x78), work, work);
         Capsule_GetBounds((int *)(self + 0x3c), (VecFx32 *)(self + 0x78));
         return;
     }
@@ -62,7 +65,7 @@ void Ov107_HitShape_UpdateWorld(unsigned char *self)
         srcv = (VecFx32 *)(self + 0xa0);
         for (; i < 3; i++) {
             Vec3TransformViaTempMtx(srcv, (XformObj *)(self + 0x10), dstv);
-            ((fx32 *)(self + 0xc4))[i] = FX_Mul(((fx32 *)(self + 0x88))[i], *(fx32 *)(self + 0x2c));
+            ((fx32 *)(self + 0xc4))[i] = Local_FX_Mul(((fx32 *)(self + 0x88))[i], *(fx32 *)(self + 0x2c));
             dstv++;
             srcv++;
         }

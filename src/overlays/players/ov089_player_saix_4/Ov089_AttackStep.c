@@ -8,6 +8,9 @@
  * +0x464), and once that bit is set the enemy hands over to state 0x21 while the emitter at
  * +0x22f8 is busy, otherwise to state 0x23. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -53,7 +56,7 @@ void *Ov089_AttackStep(char *self)
     }
     step = sample;
     step.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
     if (*(int *)(rig + 4) == 0) {
         Ov089_FireRecoilBurst(self);
     } else {

@@ -15,6 +15,9 @@
  * THUMB.
  */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov002Rec {

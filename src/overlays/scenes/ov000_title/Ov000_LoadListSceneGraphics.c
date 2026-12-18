@@ -4,6 +4,11 @@
  * archive subfile #3, and the sub-screen palette/char from subfile #0. Sets graphicsFlags|=4,
  * clears a 0x40 span of BG2 char and fills the sub-screen map with 0xc8. */
 
+#include "nitro/gx/gx_load.h"
+#include "nitro/mi/memory.h"
+#include "nitro/utest.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 #include "game/archive.h"
@@ -51,7 +56,6 @@ extern void *Archive_LoadFile(u32 handle, int heapId);
 
 extern void GetResourceSubBlock_CHAR2(void *resource, Ov000CharacterBlock **block);
 
-extern void GX_LoadBG3Char(const void *source, u32 offset, u32 size);
 extern void NNSi_FndFreeFromDefaultHeap(void *allocation);
 extern void MIi_CpuCopy32(
     const void *source, void *destination, u32 size);

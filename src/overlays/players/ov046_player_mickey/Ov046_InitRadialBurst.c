@@ -2,12 +2,13 @@
  * phase 1 can arm the local pending trigger. When the scene spawn bit is set, spawn slot id 0xd6.
  */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-typedef struct MtxFx33 {
-    int m[3][3];
-} MtxFx33;
 
 typedef struct Ov046RadialBurstFrame {
     MtxFx33 mRotation;
@@ -53,8 +54,6 @@ typedef struct Ov046SceneState {
 extern Ov046SceneState *data_ov046_020b4b40;
 extern const short data_0203d210[];
 
-extern void MTX_RotY33_(MtxFx33 *m, int nSin, int nCos);
-extern void MTX_MultVec33(VecFx32 *src, MtxFx33 *m, VecFx32 *dst);
 
 extern void Ov046_BindFreeSlotAtPos(int slotPool, VecFx32 *position);
 extern int Session_GetLocalPlayerIndex(void);
@@ -85,11 +84,11 @@ int Ov046_InitRadialBurst(void *pContext, Ov046EffectPart *pPart, int nDelta)
             f.vRadialOffset.x = 0;
             f.vRadialOffset.y = 0;
             f.vRadialOffset.z = 0x3000;
-            MTX_RotY33_(pRotation,
+            MTX_RotY33_((MtxFx33 *)pRotation,
                         -pSinCosTable[nTrigIndex * 2],
                         -pSinCosTable[nTrigIndex * 2 + 1]);
-            MTX_MultVec33(&f.vRadialOffset, pRotation, &f.vRadialOffset);
-            VEC_Add(&f.vRadialOffset, &f.vOrigin, &f.vSpawnPosition);
+            MTX_MultVec33((const VecFx32 *)&f.vRadialOffset, (const MtxFx33 *)pRotation, (VecFx32 *)&f.vRadialOffset);
+            VEC_Add((const VecFx32 *)&f.vRadialOffset, (const VecFx32 *)&f.vOrigin, (VecFx32 *)&f.vSpawnPosition);
             Ov046_BindFreeSlotAtPos((int)pScene->aSlotPool, &f.vSpawnPosition);
             nAngle = (u16)(nAngle + 0x5555);
             nSpawnVariant++;

@@ -19,6 +19,9 @@
  * done the model is rewound to 0 and the state stays, else state 0x22 follows.
  */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -83,7 +86,7 @@ void *Ov075_IdleStep(char *self)
     }
     step = sample;
     step.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &step, (VecFx32 *)(self + 0x98 + 0x400));
     if (Ov022_IsSlotReady(self + 0x2f8 + 0x2000) != 0) {
         *(int *)rig = 1;
     }

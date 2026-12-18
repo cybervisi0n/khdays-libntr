@@ -8,13 +8,15 @@
  * Ov006_MissionCreateContext measures, so they are the last fields of the object rather than
  * something past its end. */
 
+#include "nitro/mi/memory.h"
+
+
 typedef void (*MissionCallback)(void);
 
 extern void Ov105_WH_SetSsid(u8 *mode, int value);
 extern int Ov105_WH_ChildConnect(int value, MissionRecord *record);
 extern void Ov105_WH_SetReceiver(MissionCallback callback);
 extern u16 Ov105_WH_GetLastError(void);
-extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern void Ov006_UpdateAndGetIdleHandler(void);
 extern void Ov006_UpdateSlotCache_2(void);
 extern void Ov006_MissionUpdateSelectionState(void);

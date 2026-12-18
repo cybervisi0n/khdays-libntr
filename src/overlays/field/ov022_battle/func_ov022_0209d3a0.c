@@ -47,7 +47,7 @@ void func_ov022_0209d3a0(int param_1) {
     *(unsigned short *)(param_1 + 0x850) =
         (unsigned short)(*(unsigned short *)(*(int *)(param_1 + 0x20) + 0x80) - 0x8000) + 0x8000;
     *(unsigned short *)(param_1 + 0x7d4) = *(unsigned short *)(param_1 + 0x7d4) | 0x20;
-    NNS_G3dMdlSetMdlCullMode((NNSG3dResMdl *)(*(int *)(param_1 + 0x84c)), 1, 0, iVar2);
+    NNS_G3dMdlSetMdlCullMode((NNSG3dResMdl *)(*(int *)(param_1 + 0x84c)), 1, 0);
     Scene_DrawNode((unsigned short *)(param_1 + 0x7d4));
     NNS_G3dMdlSetMdlCullModeAll((NNSG3dResMdl *)(*(int *)(param_1 + 0x84c)), 3);
 }

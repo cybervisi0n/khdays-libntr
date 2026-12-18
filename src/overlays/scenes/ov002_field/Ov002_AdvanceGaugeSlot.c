@@ -1,8 +1,11 @@
 
 #include "nitro/types.h"
 
+#include "nitro/os/common/tick.h"
 typedef struct {
     unsigned long long qwStart;         /* +0x00 */
+
+
     unsigned long long qwInterval;      /* +0x08 */
     int bActive;                        /* +0x10 */
     int nPhase;                         /* +0x14 */

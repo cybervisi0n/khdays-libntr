@@ -20,6 +20,9 @@
  * Writing both the same way puts a `strgt` where the ROM has `str` and the function
  * misses by one byte at 0xff.
  */
+
+#include "nnsys/fnd/list.h"
+
 typedef struct {
     char pad00[0x24];
     unsigned char cap;
@@ -42,8 +45,6 @@ typedef struct {
     void (*close)(TallyInfo2 **);
 } TallyOwner2;
 
-extern void *NNS_FndGetNextListObject(void *list, void *obj);
-
 extern void *NNSi_FndAllocFromDefaultExpHeap(int size);
 
 void Ov009_AddToSecondaryTally(TallyOwner2 *owner, int id, int qtyA, int qtyB, int flag) {
@@ -51,7 +52,7 @@ void Ov009_AddToSecondaryTally(TallyOwner2 *owner, int id, int qtyA, int qtyB, i
     TallyNode2 *node;
     int total;
 
-    node = (TallyNode2 *)NNS_FndGetNextListObject(&owner->list, 0);
+    node = (TallyNode2 *)NNS_FndGetNextListObject((NNSFndList *)&owner->list, (void *)0);
     if (node) {
         do {
             if (node->id == id) {
@@ -60,7 +61,7 @@ void Ov009_AddToSecondaryTally(TallyOwner2 *owner, int id, int qtyA, int qtyB, i
                 node->flags = node->flags | flag;
                 break;
             }
-            node = (TallyNode2 *)NNS_FndGetNextListObject(&owner->list, node);
+            node = (TallyNode2 *)NNS_FndGetNextListObject((NNSFndList *)&owner->list, (void *)node);
         } while (node);
     }
 
@@ -71,7 +72,7 @@ void Ov009_AddToSecondaryTally(TallyOwner2 *owner, int id, int qtyA, int qtyB, i
         node->totalB = qtyB;
         node->flags = flag;
         node->unk0c = 0;
-        NNS_FndAppendListObject(&owner->list, node);
+        NNS_FndAppendListObject((NNSFndList *)&owner->list, (void *)node);
     }
 
     owner->open(&info, 0x13, id, 0xe);

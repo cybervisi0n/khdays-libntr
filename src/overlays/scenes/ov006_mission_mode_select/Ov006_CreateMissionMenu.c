@@ -2,6 +2,9 @@
  * input header and resource record, creates the scene object, selects the immediate/session/local
  * setup path and returns the next state callback. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef void (*MissionState)(void);
@@ -25,7 +28,6 @@ extern u8 data_ov006_0205652c[];
 extern u8 gOv006UiMltMltTextPath[];
 
 extern MissionMenuContext *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern int GameState_IsFlagSet(u32 id);
 extern int Header_InitWithLimits(void *header, short *limits);
 extern void *InstantiateClass(void *descriptor, void *parameter);

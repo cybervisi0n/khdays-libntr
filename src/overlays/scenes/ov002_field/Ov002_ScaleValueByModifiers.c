@@ -2,6 +2,8 @@
  * contributes a proportional bonus (0x19a per point) and property 0x57 doubles
  * the result. Rounds up on the way back out of Q12. Values that start at or
  * below zero are returned untouched. */
+
+
 extern int Slot_EvalPackedParam(void *self, int prop);
 
 

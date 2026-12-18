@@ -21,11 +21,14 @@
  * not the encoding.
  */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 
 
-extern int FX_Atan2Idx(int x, int z);
 extern void Ov030_SetActionAnimation(char *slots, int msg);
 extern unsigned char data_0204c240;
 extern void Ov030_StepActor(void);

@@ -19,13 +19,15 @@
  * Case order from tools/switchorder.py: {2,3,4,5} share one body, {0,1} share the
  * default's -- only the first group is written. */
 
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 struct b1 { unsigned char b0 : 1; };
 
 extern void func_ov022_020ad44c(VecFx32 *out, int self);
-extern void MTX_RotY33_(int *m, int s, int c);
-extern void MTX_MultVec33(VecFx32 *v, int *m, VecFx32 *out);
 
 extern void Scene_DrawNode(void *p);
 extern short data_0203d210[];
@@ -33,7 +35,7 @@ extern short data_0203d210[];
 void Ov087_PlaceTrailMarker(int self, signed char *msg) {
     VecFx32 out;
     VecFx32 v;
-    int m[9];
+    MtxFx33 m;
     unsigned short biased;
     unsigned int idx;
 
@@ -52,8 +54,8 @@ void Ov087_PlaceTrailMarker(int self, signed char *msg) {
             v.x = -0x6f;
             v.y = 0x1768;
             v.z = 0x29;
-            MTX_RotY33_(m, -data_0203d210[idx * 2], -data_0203d210[idx * 2 + 1]);
-            MTX_MultVec33(&v, m, &v);
+            MTX_RotY33_(&m, -data_0203d210[idx * 2], -data_0203d210[idx * 2 + 1]);
+            MTX_MultVec33((const VecFx32 *)&v, &m, (VecFx32 *)&v);
             VEC_Add(&out, &v, &out);
         }
         *(unsigned short *)(msg + 0x80) = biased + 0x8000;

@@ -1,5 +1,8 @@
 /* Fade in the sub-screen and start the first result-count animation. */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -20,6 +23,8 @@ typedef struct Ov005ResultContext {
 extern Ov005ResultContext *data_ov005_0205b810;
 
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
+extern void Ov005_ConfigureResultTweens(void);
+extern void Tween_Start(void *tween);
 extern void Ov005_SelectAndShowResultSprite(int, int);
 extern void *Ov005_FindEntryById(Ov005SpriteManager *, int);
 extern void Ov005_ReleaseTwoSlots_2(Ov005SpriteManager *, void *);

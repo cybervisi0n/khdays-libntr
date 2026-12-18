@@ -4,6 +4,9 @@
  * i.e. a byte clamp with a 64-entry negative guard band (input range -64..319), the usual
  * way to saturate a signed transform result without branching.
  * Same lazy-cache shape as Ov024_MobiClip_GetDecodeTableCached; its carved pointer lives in slot +0x20. */
+
+#include "nitro/mi/memory.h"
+
 extern void MIi_CpuCopyFast(const void *src, void *dest, unsigned int size);
 extern int data_ov024_0209bb30[];
 extern unsigned char data_ov024_020933ac[];

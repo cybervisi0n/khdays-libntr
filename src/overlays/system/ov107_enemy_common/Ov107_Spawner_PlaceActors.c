@@ -20,6 +20,9 @@
  * roll helper hoists `-half` ahead of the width. Tentative reconstruction of
  * how the original split its random-in-range routine. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -129,7 +132,7 @@ void Ov107_Spawner_PlaceActors(Self *self, TargetList *list)
 
         if (mode == 2) {
             ScaleVec3Fx12(-half, &data_02042270, &start);
-            VEC_Add(&self->pos, &start, &start);
+            VEC_Add((const VecFx32 *)&self->pos, &start, &start);
             factor = func_02020400(self->spread, total);
             ScaleVec3Fx12(factor, &data_02042270, &step);
         } else if (mode == 3) {
@@ -138,7 +141,7 @@ void Ov107_Spawner_PlaceActors(Self *self, TargetList *list)
             ScaleVec3Fx12(factor, &data_02042264, &step);
         } else if (mode == 4) {
             ScaleVec3Fx12(-half, &data_02042258, &start);
-            VEC_Add(&self->pos, &start, &start);
+            VEC_Add((const VecFx32 *)&self->pos, &start, &start);
             factor = func_02020400(self->spread, total);
             ScaleVec3Fx12(factor, &data_02042258, &step);
         }

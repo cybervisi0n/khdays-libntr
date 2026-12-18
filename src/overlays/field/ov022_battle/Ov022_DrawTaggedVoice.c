@@ -88,5 +88,5 @@ void Ov022_DrawTaggedVoice(struct ActionTable *pTable, int nTag, int nFrame,
     }
     NNS_G3dGlbFlush();
     GX_SendFifoWords(0x17, pMtx, 12);
-    NNS_G3dDraw(&pTable->renderObj);
+    NNS_G3dDraw((NNSG3dRenderObj *)&pTable->renderObj);
 }

@@ -5,21 +5,19 @@
 #include "nnsys/fnd/list.h"
 
 
-extern void *NNS_FndGetNextListObject(void *list, void *object);
-
 extern void Ov302_FreeWorkBuffers(void *object);
 extern void NNSi_FndFreeFromDefaultHeap(void *ptr);
 
 void Ov302_DestroyAllListObjects(int this_) {
-    void *object = NNS_FndGetNextListObject((void *)(this_ + 0x18), 0);
+    void *object = NNS_FndGetNextListObject((NNSFndList *)(this_ + 0x18), 0);
     void *next;
 
     if (object == 0) return;
 
     do {
-        next = NNS_FndGetNextListObject((void *)(this_ + 0x18), object);
+        next = NNS_FndGetNextListObject((NNSFndList *)(this_ + 0x18), object);
         Ov302_FreeWorkBuffers(object);
-        NNS_FndRemoveListObject((void *)(this_ + 0x18), object);
+        NNS_FndRemoveListObject((NNSFndList *)(this_ + 0x18), object);
         if (object != 0) {
             NNSi_FndFreeFromDefaultHeap(object);
         }

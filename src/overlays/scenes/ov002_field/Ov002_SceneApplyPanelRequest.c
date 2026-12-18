@@ -35,6 +35,10 @@
  * Ov002_PanelStepCursor, which steps the panel cursor for this same screen.
  */
 
+#include "nitro/mi/memory.h"
+#include "nnsys/g2d/g2d_Font.h"
+
+
 #include "nitro/types.h"
 #include "game/archive.h"
 

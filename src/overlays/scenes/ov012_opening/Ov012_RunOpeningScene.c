@@ -2,6 +2,10 @@
  * waits for the brightness transition, then resets the script/display state and selects the next
  * scene. */
 
+#include "nitro/gx/gx.h"
+#include "nitro/os/common/system.h"
+
+
 #include "nitro/types.h"
 
 extern void *NNSi_FndGetCurrentRootHeap(void);

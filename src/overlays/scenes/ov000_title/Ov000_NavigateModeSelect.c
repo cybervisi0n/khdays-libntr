@@ -2,6 +2,9 @@
  * three entries, restarts the fade (PlaySound) and refreshes the mode slots via
  * Ov000_DispatchLogoAction. */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

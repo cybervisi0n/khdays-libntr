@@ -1,7 +1,9 @@
 /* Copies the current 8-byte source block into the buffer; returns the buffer, or 0 when there is no
  * source. */
 
-extern void MI_CpuCopy8();
+#include "nitro/mi/memory.h"
+
+
 extern int data_ov002_0207f610;
 
 int Ov002_CopySourceBlock(int arg0) {

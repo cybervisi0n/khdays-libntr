@@ -2,6 +2,8 @@
 #include "nitro/types.h"
 #include "game/engine.h"
 
+#pragma opt_dead_assignments off
+#pragma opt_dead_assignments on
 extern u8 data_0204be04;                /* the step is skipped while this is set */
 extern u8 data_0204c240;                /* g_modeAndDayClock */
 
@@ -37,7 +39,6 @@ extern void *Ov002_RunPendingCallbacks(void);
  * call and dropped.  Ov002_Camera_UpdateFollow uses the same pair for the same
  * reason.
  */
-#pragma opt_dead_assignments off
 void *Ov002_StepSessionEvent(void)
 {
     char *pRoot;
@@ -106,4 +107,3 @@ void *Ov002_StepSessionEvent(void)
     }
     return pNext;
 }
-#pragma opt_dead_assignments on

@@ -27,6 +27,10 @@
  * case bodies in source order, so the cases are listed 5,6,4,0x6c,0x6f,0x514,0x72,0x515 to match.
  */
 
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/printf.h"
+
+
 #include "nitro/types.h"
 
 extern int   data_ov002_0207fa00;
@@ -49,7 +53,6 @@ extern int  Session_IsActive(void);
 extern int  Session_GetSetup(void);
 extern int  Session_GetLocalPlayerIndex(void);
 extern void Ov002_InitPlayRecord(void);
-extern void MI_CpuFill8(void *dest, int data, int size);
 extern void Game_ApplyModeFlags(void);
 extern void GameState_SetField(int a, int b, int c);
 
@@ -105,7 +108,7 @@ void *Ov002_ConstructGameplayScene(void *param_1)
         Ov002_SetLazyClassEnabled(1);
     }
     *(int *)heap = Obj_GetCurrent();
-    StoreGlobalArrayEntry(2, &data_ov002_0207f134);
+    StoreGlobalArrayEntry((int)2, &data_ov002_0207f134);
     *(int *)(heap + 0x8b58) = -1;
     *(int *)(heap + 0x8b4c) = -1;
     *(u16 *)(heap + 0x8da0) = 0;

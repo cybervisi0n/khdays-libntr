@@ -9,6 +9,10 @@
    accumulator (field_16c), each side's counter (field_178) is bumped, and
    each side's flag (field_17a bit 4) is marked. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 #include "game/actor.h"
 
@@ -32,14 +36,14 @@ void Ov107_ApplySeparationPush(int nFactor, VecFx32 *pDelta, Actor *pA, Actor *p
     } else if (pA->field_054 == 0) {
         ScaleVec3Fx12(-nFactor, pDelta, &vPushB);
         if (((unsigned int)pB->contact17a.raw << 30) >> 31) {
-            if (VEC_DotProduct(&pB->vContactNormal, &vPushB) < 0) {
+            if (VEC_DotProduct((const VecFx32 *)&pB->vContactNormal, &vPushB) < 0) {
                 vPushB = data_02041dc8;
             }
         }
     } else if (pB->field_054 == 0) {
         ScaleVec3Fx12(nFactor, pDelta, &vPushA);
         if (((unsigned int)pA->contact17a.raw << 30) >> 31) {
-            if (VEC_DotProduct(&pA->vContactNormal, &vPushA) < 0) {
+            if (VEC_DotProduct((const VecFx32 *)&pA->vContactNormal, &vPushA) < 0) {
                 vPushA = data_02041dc8;
             }
         }
@@ -63,9 +67,9 @@ void Ov107_ApplySeparationPush(int nFactor, VecFx32 *pDelta, Actor *pA, Actor *p
     pA->contact17a.raw |= 0x10;
     pB->contact17a.raw |= 0x10;
 
-    VEC_Add(&pA->field_16c, &vPushA, &pA->field_16c);
+    VEC_Add((const VecFx32 *)&pA->field_16c, &vPushA, (VecFx32 *)&pA->field_16c);
     pA->field_178 = pA->field_178 + 1;
 
-    VEC_Add(&pB->field_16c, &vPushB, &pB->field_16c);
+    VEC_Add((const VecFx32 *)&pB->field_16c, &vPushB, (VecFx32 *)&pB->field_16c);
     pB->field_178 = pB->field_178 + 1;
 }

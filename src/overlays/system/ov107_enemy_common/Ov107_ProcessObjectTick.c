@@ -9,6 +9,10 @@
  * Both external vector constants are in their modules' .rodata sections.
  */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -283,13 +287,14 @@ void Ov107_ProcessObjectTick(struct AiState *self, int delta)
         if (self->field_308 > 0) {
             VecFx32 direction;
             int length;
-            VEC_Subtract(&self->field_2fc, &self->field_074, &direction);
+            VEC_Subtract((const VecFx32 *)&self->field_2fc, (const VecFx32 *)&self->field_074, &direction);
             direction.y = 0;
-            length = VEC_Normalize(&direction, &direction);
+            length = VEC_Mag(&direction);
+            VEC_Normalize(&direction,&direction);
             if (self->field_308 - length <= self->field_80) {
                 ScaleVec3Fx12(self->field_80 - (self->field_308 - length),
                               &direction, &direction);
-                VEC_Add(&self->field_0e4, &direction, &self->field_0e4);
+                VEC_Add((const VecFx32 *)&self->field_0e4, &direction, (VecFx32 *)&self->field_0e4);
             }
         }
         if (((struct FlagByte *)&self->field_17a)->bit0 != 0) {

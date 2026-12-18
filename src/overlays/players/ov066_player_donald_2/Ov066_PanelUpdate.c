@@ -7,6 +7,9 @@
  * registered predicate at +0x668 decides whether the panel has finished: if it has, the
  * cached vectors are cleared and the teardown handler runs. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -58,7 +61,7 @@ int Ov066_PanelUpdate(char *self)
      * ROM materialises the literal zero twice rather than sharing one register. */
     vTmp = vDelta;
     vTmp.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &vTmp,
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &vTmp,
             (VecFx32 *)(self + 0x98 + 0x400));
 
     if (*(int *)(blk + 8) == 0) {

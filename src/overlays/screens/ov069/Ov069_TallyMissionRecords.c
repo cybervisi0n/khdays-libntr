@@ -5,6 +5,9 @@
  * (their +2 id x 3 + 0x28e4 at kind-3 level 2 or more) and [0] how many are both. The overlay is
  * loaded around the walk. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 struct RecordInit {
@@ -22,7 +25,6 @@ struct Record {
     u8 nFlags14;            /* +0x14 */
 };
 
-extern void MI_CpuFill8(void *dst, int value, int size);
 extern int Ov069_IsLevelFlagSet(void);
 extern unsigned int GameState_GetField(int id, int kind);
 extern void LoadOverlaySync(int processor, int overlay);

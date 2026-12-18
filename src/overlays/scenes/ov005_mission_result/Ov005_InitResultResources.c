@@ -1,6 +1,10 @@
 /* Initialises the result screen: allocates its row buffers, resets its tweens, loads its text and
  * archives, and computes the gauge range. */
 
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

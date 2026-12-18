@@ -2,7 +2,9 @@
 /* Ov006_UploadSlotTiles -- upload slot param_1's tile data, then clear its pending pointer.
  * If param_2 is non-null, copy param_3 bytes from the slot's source (ctx[param_1].src at
  * ctx+param_1*8+8) into param_2; then zero the per-slot word at ctx+param_1*4+0x30. */
-extern void MI_CpuCopy8(const void *src, void *dst, unsigned int size);
+
+#include "nitro/mi/memory.h"
+
 #define MISSION_CONTEXT (data_ov006_020565e4.pContext)
 
 void Ov006_UploadSlotTiles(int param_1, unsigned short *param_2, unsigned int param_3) {

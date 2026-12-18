@@ -14,6 +14,9 @@
  * buffer at sp+8.
  */
 
+#include "nitro/os/common/printf.h"
+
+
 #include "game/engine.h"
 
 typedef void (*Ov002TickFn)(void);

@@ -11,6 +11,9 @@
  * Declaration order resource < alternate < container is register-allocation
  * load-bearing (r4/r5/r6). */
 
+#include "nitro/utest.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 #include "game/archive.h"

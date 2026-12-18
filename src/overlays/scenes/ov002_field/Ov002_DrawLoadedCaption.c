@@ -13,6 +13,10 @@
  * THUMB.
  */
 
+#include "nitro/mi/memory.h"
+#include "nnsys/g2d/g2d_Font.h"
+
+
 #include "game/engine.h"
 
 typedef struct {
@@ -30,7 +34,6 @@ extern int data_ov002_0207f62c;
 extern const char gOv002TextFontEu10SPath_2[];
 
 extern void GetResourceSubBlock_CHAR(int nId, void **ppOut);
-extern void MI_CpuCopy8(const void *pSrc, void *pDst, unsigned int nSize);
 extern int NNSi_G2dFontGetStringWidth(int nFont, int nFontAlt, void *pText, int *pOut);
 
 extern void Ov002_DestroyOwnedEntry(void *pNode, int nMode);

@@ -2,8 +2,11 @@
 #include "nitro/types.h"
 #include "game/engine.h"
 
+#include "nitro/mi/memory.h"
 extern char data_0204c300[];
 extern int gGameState;     /* an address kept as an integer */
+
+
 
 extern char *NNSi_FndGetCurrentRootHeap(void);               /* the overlay root */
 extern void Ov002_BuildWrapUpReport(void *pReport);  /* Ov002_BuildWrapUpReport */

@@ -4,6 +4,9 @@
  * actor is not touched -- the caller passes it only because every routine in
  * the family takes it first. */
 
+#include "nnsys/g3d/kernel.h"
+
+
 #include "nitro/types.h"
 
 
@@ -30,7 +33,7 @@ void Ov057_BindSwingSequencePhase(int pActor, int *pSwing, int phase)
     }
     for (trackIndex = 0; trackIndex < 5; trackIndex++) {
         if (pSwing[trackIndex + 4] != 0) {
-            NNS_G3dRenderObjRemoveAnmObj((char *)pSwing + 0x24, pSwing[trackIndex + 4]);
+            NNS_G3dRenderObjRemoveAnmObj((NNSG3dRenderObj *)((char *)pSwing + 0x24), (NNSG3dAnmObj *)(pSwing[trackIndex + 4]));
             pSwing[trackIndex + 4] = 0;
         }
         BindAnimTrack((char *)pSwing + 4, (u16)trackIndex,

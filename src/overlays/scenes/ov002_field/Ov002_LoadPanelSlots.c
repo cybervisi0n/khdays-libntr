@@ -34,6 +34,10 @@
  * an induction variable and sits below the help-palette walker.
  */
 
+#include "nitro/mi/memory.h"
+#include "nnsys/g2d/load/g2d_NCL_load.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 #include "game/archive.h"
@@ -73,7 +77,6 @@ typedef struct {
 } Ov002PanelCtx;
 
 extern void *Archive_LoadFile(unsigned int nHandle, int nHeap);
-extern void MI_CpuCopy8(const void *pSrc, void *pDst, unsigned int nSize);
 extern void Ov002_PrintHelpPage(int nPage, int *pCursor);
 
 extern void Ov002_PlayCaptionCues(int a, int b);

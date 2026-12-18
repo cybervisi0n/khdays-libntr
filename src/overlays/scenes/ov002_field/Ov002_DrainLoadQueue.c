@@ -17,6 +17,9 @@
  * the lower register.
  */
 
+#include "nnsys/fnd/list.h"
+
+
 #include "game/engine.h"
 
 extern void *NNS_FndGetNextListObject(void *pList, void *pObj);

@@ -1,6 +1,8 @@
 
 #include "nitro/types.h"
 
+#pragma opt_strength_reduction off
+#pragma opt_strength_reduction on
 extern char *data_ov002_0207fa00;   /* the ov002 root context */
 
 extern char *Session_GetSetup(void);  /* its +4 is the slot count */
@@ -22,7 +24,6 @@ extern char *Slot4_GetIfOccupied(int nSlot);  /* Slot4_GetIfOccupied */
  * register on it, which costs the slot the loop counter needs.  The same
  * pragma is already used around Ov002_FillScreenBlock and two ov000 functions.
  */
-#pragma opt_strength_reduction off
 void Ov002_BuildWrapUpReport(u16 *pReport)
 {
     char *pSetup;
@@ -61,4 +62,3 @@ void Ov002_BuildWrapUpReport(u16 *pReport)
     }
     *pReport = (u16)nCount;
 }
-#pragma opt_strength_reduction on

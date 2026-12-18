@@ -1,5 +1,8 @@
 /* Notifies each active actor that has left the trigger sphere (calls its exit callback with 2). */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -42,8 +45,8 @@ void Ov107_TriggerSphere_NotifyExits(char *self) {
                     int tmp0;
                     if (Ov107_FindNearestObject(node, &tmp0)) {
                         int diff[3];
-                        VEC_Subtract((int *)(self + 0x1c), (int *)(node + 0x74), diff);
-                        if (VEC_Mag(diff) > *(int *)(self + 0x28) + *(int *)(node + 0x80)) {
+                        VEC_Subtract((const VecFx32 *)((int *)(self + 0x1c)), (const VecFx32 *)((int *)(node + 0x74)), (VecFx32 *)diff);
+                        if (VEC_Mag((const VecFx32 *)diff) > *(int *)(self + 0x28) + *(int *)(node + 0x80)) {
                             void (*cb)(void *, int) = *(void (**)(void *, int))(node + 0x1cc);
                             if (cb != 0) {
                                 cb(node, 2);

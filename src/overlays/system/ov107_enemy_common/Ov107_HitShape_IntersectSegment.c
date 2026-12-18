@@ -1,6 +1,10 @@
 /* Tests a segment against the hit shape (sphere, capsule or box); stores the contact point. Returns
  * 1 on a hit. */
 
+#include "nitro/fx/fx_cp.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -37,7 +41,7 @@ int Ov107_HitShape_IntersectSegment(HitShape *self, Segment *seg, VecFx32 *out)
                 out->x = (fx32)((along * seg->dir.x + 0x80000000LL) >> 32);
                 out->y = (fx32)((along * seg->dir.y + 0x80000000LL) >> 32);
                 out->z = (fx32)((along * seg->dir.z + 0x80000000LL) >> 32);
-                VEC_Add(&seg->p0, out, out);
+                VEC_Add((const VecFx32 *)&seg->p0, out, out);
             }
             return 1;
         }
@@ -52,7 +56,7 @@ int Ov107_HitShape_IntersectSegment(HitShape *self, Segment *seg, VecFx32 *out)
                 out->x = (fx32)((along * seg->dir.x + 0x80000000LL) >> 32);
                 out->y = (fx32)((along * seg->dir.y + 0x80000000LL) >> 32);
                 out->z = (fx32)((along * seg->dir.z + 0x80000000LL) >> 32);
-                VEC_Add(&seg->p0, out, out);
+                VEC_Add((const VecFx32 *)&seg->p0, out, out);
             }
             return 1;
         }
@@ -63,7 +67,7 @@ int Ov107_HitShape_IntersectSegment(HitShape *self, Segment *seg, VecFx32 *out)
         if (Capsule_ClosestToBox(seg, &self->capsuleRadius, &t, 0, 0, 0) <= 8) {
             if (out != 0) {
                 ScaleVec3Fx12(t, &seg->dir, out);
-                VEC_Add(&seg->p0, out, out);
+                VEC_Add((const VecFx32 *)&seg->p0, out, out);
             }
             return 1;
         }

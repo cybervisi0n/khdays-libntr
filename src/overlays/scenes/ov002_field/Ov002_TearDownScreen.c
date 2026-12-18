@@ -2,9 +2,12 @@
 #include "nitro/types.h"
 #include "game/engine.h"
 
+#include "nitro/mi/memory.h"
 typedef struct Ov002ScreenCtx {
     char pad000[0xc];
     void *pOverlay;             /* 0x0c */
+
+
     void *pBuffer;              /* 0x10 */
 } Ov002ScreenCtx;
 

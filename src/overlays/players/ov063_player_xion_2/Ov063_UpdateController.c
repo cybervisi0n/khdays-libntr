@@ -1,6 +1,10 @@
 /* Special attack controller step: flags the actor, locks its action at the end of the timeline,
  * turns it towards its target at the key frame and emits the timeline effects. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #pragma opt_propagation off
 #pragma opt_common_subs off
 
@@ -73,14 +77,9 @@ struct Ov063Controller4908 {
 
 extern int Ov022_ValidateTargetRef(struct Ov063Actor *actor);
 extern VecFx32 *func_ov022_020ad0c0(struct Ov063Actor *actor);
-extern void VEC_Subtract(const VecFx32 *a, const VecFx32 *b,
-                         VecFx32 *out);
 
 
-extern int FX_Atan2Idx(int y, int x);
 extern void Ov022_StepAnchorDelta(struct Ov063Actor *actor, VecFx32 *out);
-extern void VEC_Add(const VecFx32 *a, const VecFx32 *b,
-                    VecFx32 *out);
 extern void Ov063_EmitTimelineEffect(struct Ov063Controller4908 *self);
 extern void *Ov022_ActorSetState(struct Ov063Actor *actor, int mode);
 
@@ -113,10 +112,10 @@ void *Ov063_UpdateController(struct Ov063Controller4908 *self)
         struct Ov063Node *node;
         u16 angle;
 
-        VEC_Subtract(func_ov022_020ad0c0(actor), &actor->anchor48c,
-                     &vectors.direction);
-        if (VEC_Mag(&vectors.direction) != 0) {
-            VEC_Normalize(&vectors.direction, &vectors.direction);
+        VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(actor)), (const VecFx32 *)&actor->anchor48c,
+                     (VecFx32 *)&vectors.direction);
+        if (VEC_Mag((const VecFx32 *)&vectors.direction) != 0) {
+            VEC_Normalize((const VecFx32 *)&vectors.direction, (VecFx32 *)&vectors.direction);
         }
         angle = (u16)FX_Atan2Idx(-vectors.direction.x, -vectors.direction.z);
         node = actor->node20;
@@ -140,8 +139,8 @@ void *Ov063_UpdateController(struct Ov063Controller4908 *self)
 
     vectors.horizontal = vectors.movement;
     vectors.horizontal.y = 0;
-    VEC_Add(&actor->accumulated498, &vectors.horizontal,
-            &actor->accumulated498);
+    VEC_Add((const VecFx32 *)&actor->accumulated498, (const VecFx32 *)&vectors.horizontal,
+            (VecFx32 *)&actor->accumulated498);
     Ov063_EmitTimelineEffect(self);
 
     actor->bits694.callbackActive = actor->callback668(actor);

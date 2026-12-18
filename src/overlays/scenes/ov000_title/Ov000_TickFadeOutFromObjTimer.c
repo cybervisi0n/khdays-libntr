@@ -4,6 +4,9 @@
  * SetMasterBrightnessSub with a NEGATIVE brightness. 16 is the DS master brightness range -- the
  * same 0x10 Game_RunSceneLoop writes. */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

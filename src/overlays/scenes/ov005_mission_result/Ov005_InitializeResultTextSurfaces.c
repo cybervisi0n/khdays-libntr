@@ -1,5 +1,8 @@
 /* Loads the reward menu's two fonts and sets up its four text surfaces. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -9,7 +12,6 @@ typedef struct TileSurfaceCfg {int nUnk00,nUnk04,nWidthTiles,nHeightTiles,nRowTi
 typedef struct Ov005Context {char pad0[0x4ad8];FontInfo fonts[2];TileSurface surfaces[4];int activeBufferIndex;} Ov005Context;
 extern Ov005Context *data_ov005_0205b80c;
 extern char gOv005TextFontEu10Path[],gOv005TextFontEu10SPath[];
-extern void MI_CpuFill8(void *,u8,u32);
 extern void *Ov005_GetRowBuffer(int,int *);
 extern void *G2S_GetBG2ScrPtr(void);
 extern void *G2S_GetBG2CharPtr(void);

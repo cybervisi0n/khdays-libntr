@@ -2,6 +2,9 @@
  * [rec[3],rec[4]] range contains param_3+1 (or that starts above param_3), preferring the
  * smallest rec[3]; if one is found, build a node via Ov005_BuildRecordNode and append it to
  * the list at param_1+0x18. Returns whether a record was appended. */
+
+#include "nnsys/fnd/list.h"
+
 extern int *Ov005_BuildRecordNode(unsigned short *rec, short *sub);
 
 int Ov005_FindBestRecordAppend(int param_1, unsigned short *param_2, unsigned int param_3) {

@@ -5,6 +5,9 @@
  * origin itself; 0x31 shoots at 0xc000 from the anchor sample (kind 2, always grounded). The
  * common post-update runs afterwards. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"

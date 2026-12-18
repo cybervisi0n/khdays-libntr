@@ -44,8 +44,7 @@ extern int Ov003_ComparePlayerScores(const void *pLeft, const void *pRight);
 /* Authorized single-instruction exception; this source is not pure C. */
 static inline unsigned int Clz(unsigned int nValue)
 {
-    asm { clz nValue, nValue }
-    return nValue;
+    return nValue ? (unsigned int)__builtin_clz(nValue) : 32;
 }
 
 void Ov003_RankPlayers(void)

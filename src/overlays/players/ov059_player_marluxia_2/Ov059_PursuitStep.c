@@ -6,6 +6,10 @@
  * airborne enemy raises bit 46 and clears the speed. Past 0x18000 on the +0x4cc counter, or once
  * in range, it hands over to state 0x22. */
 
+#include "nitro/fx/fx_trig.h"
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -14,7 +18,6 @@ extern int Ov022_ValidateTargetRef(char *self);
 extern VecFx32 *func_ov022_020ad0c0(char *self);
 
 
-extern int FX_Atan2Idx(int x, int z);
 
 extern void ScaleVec3Fx12(int scale, const VecFx32 *v, VecFx32 *out);         /* ScaleVec3Fx12 */
 
@@ -56,7 +59,7 @@ void *Ov059_PursuitStep(char *self)
             step.y = 0;
             step.z = -data_0203d210[idx * 2 + 1];
         } else {
-            VEC_Subtract(func_ov022_020ad0c0(self), (VecFx32 *)(self + 0x8c + 0x400), &d);
+            VEC_Subtract((const VecFx32 *)(func_ov022_020ad0c0(self)), (const VecFx32 *)(self + 0x8c + 0x400), &d);
             dist = VEC_Mag(&d);
             if (dist >= 0x1800) {
                 a = (u16)FX_Atan2Idx(-d.x, -d.z);
@@ -88,7 +91,7 @@ void *Ov059_PursuitStep(char *self)
     }
     flat = step;
     flat.y = 0;
-    VEC_Add((VecFx32 *)(self + 0x98 + 0x400), &flat, (VecFx32 *)(self + 0x98 + 0x400));
+    VEC_Add((const VecFx32 *)(self + 0x98 + 0x400), &flat, (VecFx32 *)(self + 0x98 + 0x400));
     if (*(int *)(self + 0x4cc) >= 0x18000 || bClose != 0) {
         next = Ov022_ActorSetState(self, 0x22);
     }

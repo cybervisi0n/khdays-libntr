@@ -79,7 +79,7 @@ void Ov002_HudSetSlotValue(int key, int value) {
         break;
     case 1:
         Ov002_HudRefreshMemberPanel(ctx);
-        Ov002_PanelRepaintGroup(out);
+        Ov002_PanelRepaintGroup((int)out);
         Ov002_DrawListSpanStrip(out + 1, ctx->bRow, 7, 0xb);
         Ov002_HudRefreshMemberPanel(ctx);
         break;

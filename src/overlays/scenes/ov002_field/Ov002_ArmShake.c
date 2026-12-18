@@ -1,3 +1,4 @@
+#include "nitro/os/common/tick.h"
 extern char *data_ov002_0207f628;
 
 
@@ -6,6 +7,8 @@ extern void Tween_Clear(char *pEmitter);
 /* Arm the shake for the given duration: record it with the current tick, raise
  * the two active flags, and pick the profile. Short shakes take the simple
  * path; long ones clear it and restart the emitter. */
+
+
 void Ov002_ArmShake(unsigned long long nTicks)
 {
     unsigned int nDuration = (unsigned int)nTicks;

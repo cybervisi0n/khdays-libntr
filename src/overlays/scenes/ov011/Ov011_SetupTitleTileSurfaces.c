@@ -5,6 +5,9 @@
  * 0x89c, 0x109dc, 0x111dc). pScene is read by name on every use. Returns what the last
  * Ov011_InitTitleTileSurface returns. */
 
+#include "nnsys/g2d/g2d_Font.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov011Globals { u32 nTimer; u8 *pScene; } Ov011Globals;
@@ -15,9 +18,9 @@ extern int Ov011_InitTitleTileSurface(int a, int b, int c, int d);
 
 int Ov011_SetupTitleTileSurfaces(void)
 {
-    NNS_G2dFontInitUTF16((int *)(data_ov011_0205e960.pScene + 0x23a94),
+    NNS_G2dFontInitUTF16((NNSG2dFont *)(data_ov011_0205e960.pScene + 0x23a94),
                   *(int **)(data_ov011_0205e960.pScene + 0x23a9c));
-    NNS_G2dFontInitUTF16((int *)(data_ov011_0205e960.pScene + 0x23aa0),
+    NNS_G2dFontInitUTF16((NNSG2dFont *)(data_ov011_0205e960.pScene + 0x23aa0),
                   *(int **)(data_ov011_0205e960.pScene + 0x23aa8));
     Ov011_InitTitleTileSurface((int)(data_ov011_0205e960.pScene + 0x24), 0x20,
                         (int)(data_ov011_0205e960.pScene + 0x9c), 5);

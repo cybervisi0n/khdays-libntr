@@ -2,6 +2,9 @@
  * (0xfc -> 0x108, 0xcc -> 0xfc), accumulate the offset at 0xe4 into the new
  * 0xfc slot, reset 0xe4 to its default, snapshot 0xfc into 0x16c, and clear
  * the reset/dirty flag bits. */
+
+#include "nitro/fx/fx_vec.h"
+
 typedef struct { int w[3]; } Blk12;
 
 
@@ -35,7 +38,7 @@ void Ov107_RollTransformHistory(int self)
     Node *n = (Node *)self;
     n->f_108 = n->f_fc;
     n->f_fc = n->f_cc;
-    VEC_Add((int *)&n->f_fc, (int *)&n->f_e4, (int *)&n->f_fc);
+    VEC_Add((const VecFx32 *)((int *)&n->f_fc), (const VecFx32 *)((int *)&n->f_e4), (VecFx32 *)((int *)&n->f_fc));
     n->f_e4 = *(Blk12 *)data_02041dc8;
     n->f_16c = n->f_fc;
     n->byte_178 = 0;

@@ -22,6 +22,9 @@
  *     involved, the call has to be spelled with the address symbol the config uses.
  */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

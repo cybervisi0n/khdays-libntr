@@ -1,5 +1,8 @@
 /* Fades the calendar out over time and moves to the final phase. */
 
+#include "nitro/os/common/tick.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 

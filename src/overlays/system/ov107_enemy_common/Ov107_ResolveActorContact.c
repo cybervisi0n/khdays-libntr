@@ -1,5 +1,8 @@
 /* Contact between two overlapping actors: pushes the non-player one back with a knock-back hit. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
@@ -55,7 +58,7 @@ int Ov107_ResolveActorContact(struct Obj *a, struct Obj *b)
             (b->field_1c4 & 4) != 0) {
             VecFx32 deltaA;
 
-            VEC_Subtract(&a->pos_b0, &b->pos_b0, &deltaA);
+            VEC_Subtract((const VecFx32 *)&a->pos_b0, (const VecFx32 *)&b->pos_b0, &deltaA);
             VEC_Normalize(&deltaA, &deltaA);
             ScaleVec3Fx12(0x800, &deltaA, &deltaA);
             struct HitPacket packetA = {0};
@@ -76,7 +79,7 @@ int Ov107_ResolveActorContact(struct Obj *a, struct Obj *b)
             (a->field_1c4 & 4) != 0) {
             VecFx32 deltaB;
 
-            VEC_Subtract(&b->pos_b0, &a->pos_b0, &deltaB);
+            VEC_Subtract((const VecFx32 *)&b->pos_b0, (const VecFx32 *)&a->pos_b0, &deltaB);
             VEC_Normalize(&deltaB, &deltaB);
             ScaleVec3Fx12(0x800, &deltaB, &deltaB);
             struct HitPacket packetB = {0};
@@ -101,7 +104,7 @@ int Ov107_ResolveActorContact(struct Obj *a, struct Obj *b)
                    (b->field_1c4 & 4) != 0) {
             VecFx32 deltaC;
 
-            VEC_Subtract(&a->pos_b0, &b->pos_b0, &deltaC);
+            VEC_Subtract((const VecFx32 *)&a->pos_b0, (const VecFx32 *)&b->pos_b0, &deltaC);
             VEC_Normalize(&deltaC, &deltaC);
             ScaleVec3Fx12(0x800, &deltaC, &deltaC);
             struct HitPacket packetC = {0};

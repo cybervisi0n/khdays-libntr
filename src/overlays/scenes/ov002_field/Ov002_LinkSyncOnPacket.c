@@ -7,6 +7,9 @@
  * That slot index is the evidence aSlots is four 4-byte records rather than one
  * 0x10-byte blob -- see Ov002_EnterLinkSyncScene, whose MI_CpuFill8 measures the
  * whole object at 0x25 bytes. */
+
+#include "nitro/mi/memory.h"
+
 typedef struct {
     unsigned char bLocal[4];        /* +0x00 this machine's record */
     unsigned char aPeers[0x10];     /* +0x04 last full broadcast received, 4 records */
@@ -21,7 +24,6 @@ typedef struct {
     unsigned char nSlot : 3;
 } Ov002LinkRecord;
 
-extern void MI_CpuCopy8(const void *src, void *dst, unsigned int size);
 
 extern Ov002LinkSyncCtx *data_ov002_0207f9f4;
 

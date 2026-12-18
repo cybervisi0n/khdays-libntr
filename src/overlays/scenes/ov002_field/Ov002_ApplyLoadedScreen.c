@@ -25,6 +25,10 @@
  * THUMB.
  */
 
+#include "nitro/mi/memory.h"
+#include "nnsys/g2d/load/g2d_NSC_load.h"
+
+
 #include "nitro/types.h"
 
 typedef struct NNSG2dScreenData {

@@ -13,6 +13,9 @@ extern void Ov022_ReleaseRigSlots(int a, int b);
  * sub-state. If still approaching (state 2) commit the new offset back; otherwise
  * latch state 4, reset the timer to 0x3000, clear the 8-slot history to -1, and
  * hand off to 020914a0. */
+
+#include "nitro/fx/fx_vec.h"
+
 int Ov050_HomingApproachStep(void *param_1, int param_2, int param_3, int param_4) {
     VecFx32 s;
     VecFx32 out;
@@ -23,7 +26,7 @@ int Ov050_HomingApproachStep(void *param_1, int param_2, int param_3, int param_
     Ov022_ResolveShotHit(param_1, param_2, &s, &out);
     func_ov022_02091540(param_2 + 0x28, param_3);
     if (*(char *)(param_2 + 2) != 3) {
-        if (VEC_Distance(param_2 + 0x10, &s) > iVar3[5] ||
+        if (VEC_Distance((const VecFx32 *)(param_2 + 0x10), &s) > iVar3[5] ||
             *(int *)(param_2 + 4) >= iVar3[6]) {
             *(char *)(param_2 + 2) = 4;
         }

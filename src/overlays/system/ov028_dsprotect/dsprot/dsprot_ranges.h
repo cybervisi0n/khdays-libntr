@@ -11,28 +11,8 @@
 extern void Ov028_DSProt_Encryptor_StartRange(unsigned int *pRange);   /* Encryptor_StartRange */
 extern void Ov028_DSProt_Encryptor_EndRange(unsigned int *pRange);   /* Encryptor_EndRange */
 
-#define DSPROT_RANGE_BEGIN(key)                 \
-    asm {                                       \
-        stmfd sp!, {r0-r7};                     \
-        mov r0, #6;                             \
-        add r0, pc, r0, lsl #1;                 \
-        bl Ov028_DSProt_Encryptor_StartRange;                 \
-        ldmia sp!, {r0-r7};                     \
-        b @begin_##key;                         \
-        dcd 0xEB000000 + key;                   \
-    @begin_##key:                               \
-    }
-
-#define DSPROT_RANGE_END(key)                   \
-    asm {                                       \
-        b @end_##key;                           \
-        dcd 0xEB000000 + key;                   \
-    @end_##key:                                 \
-        stmfd sp!, {r0};                        \
-        mov r0, pc;                             \
-        sub r0, r0, #0x14;                      \
-        bl Ov028_DSProt_Encryptor_EndRange;                 \
-        ldmfd sp!, {r0};                        \
-    }
+/* ARM-encoded range markers are DS-only; the PC port compiles the marked code normally. */
+#define DSPROT_RANGE_BEGIN(key)
+#define DSPROT_RANGE_END(key)
 
 #endif

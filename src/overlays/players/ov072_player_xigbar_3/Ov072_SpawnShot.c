@@ -5,9 +5,11 @@
  * descriptor's +0x28 vector rotated and normalised. Flag 1 marks a kind-1/2 shot, bit 1 of
  * the descriptor's +0x14 adds mode bit 0 and the +0x19 byte gives the last field. Always 0. */
 
-#include "nitro/fx/fx.h"
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/fx/fx_vec.h"
 
-typedef struct { int m[9]; } MtxFx33;
+
+#include "nitro/fx/fx.h"
 typedef struct {
     VecFx32 pos;
     short sx, sy, sz, scale;
@@ -27,8 +29,6 @@ struct ShotDesc {
 
 struct b2 { unsigned char b0 : 1, b1 : 1; };
 
-extern void MTX_RotY33_(MtxFx33 *, int, int);
-extern void MTX_MultVec33(const VecFx32 *, const MtxFx33 *, VecFx32 *);
 
 
 
@@ -48,8 +48,8 @@ int Ov072_SpawnShot(char *self, VecFx32 *pos, struct ShotDesc *desc, int flag)
         if (desc->vOffset.x != 0 || desc->vOffset.y != 0 || desc->vOffset.z != 0) {
             i = biased >> 4;
             MTX_RotY33_(&mtx, -data_0203d210[i * 2], -data_0203d210[i * 2 + 1]);
-            MTX_MultVec33(&desc->vOffset, &mtx, &req.pos);
-            VEC_Add(&req.pos, (VecFx32 *)(self + 0x8c + 0x400), &req.pos);
+            MTX_MultVec33((const VecFx32 *)&desc->vOffset, &mtx, (VecFx32 *)&req.pos);
+            VEC_Add((const VecFx32 *)&req.pos, (const VecFx32 *)(self + 0x8c + 0x400), (VecFx32 *)&req.pos);
         } else {
             req.pos = *pos;
         }
@@ -57,7 +57,7 @@ int Ov072_SpawnShot(char *self, VecFx32 *pos, struct ShotDesc *desc, int flag)
         if (!(desc->vDir.x == 0 && desc->vDir.y == 0 && desc->vDir.z == 0)) {
             i = biased >> 4;
             MTX_RotY33_(&mtx, -data_0203d210[i * 2], -data_0203d210[i * 2 + 1]);
-            MTX_MultVec33(&desc->vDir, &mtx, &dir);
+            MTX_MultVec33((const VecFx32 *)&desc->vDir, &mtx, (VecFx32 *)&dir);
             if (VEC_Mag(&dir) != 0) {
                 VEC_Normalize(&dir, &dir);
             }

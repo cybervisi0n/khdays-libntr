@@ -1,5 +1,9 @@
 /* Black both screens, clear VRAM, and configure the overlay's graphics banks. */
 
+#include "nitro/gx/gx_vramcnt.h"
+#include "nitro/mi/memory.h"
+
+
 #include "game/engine.h"
 
 

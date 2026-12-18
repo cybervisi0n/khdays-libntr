@@ -1,6 +1,8 @@
 /* Init the 0xc-byte record at param_1: zero it, acquire resource 0xe from param_2, store
  * the handle at +0, its second word at +4, and (handle + its first word) at +8. */
-extern void MI_CpuFill8(void *dst, int val, int size);
+
+#include "nitro/mi/memory.h"
+
 extern int Archive_LoadFile(int a, int b);
 void Ov002_InitResourceRecord(int param_1, int param_2) {
     int r, lo;

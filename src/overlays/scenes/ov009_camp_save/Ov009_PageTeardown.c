@@ -1,47 +1,14 @@
 /* Tears down the page: cancels the pending request, frees the tile buffers and restores the saved
  * BG controls and display state. */
 
+#include "nitro/misc.h"
+#include "nitro/memorymap.h"
+#include "nitro/gx/gx_bgcnt.h"
+#include "nitro/mi/memory.h"
+#include "nitro/os/common/reset.h"
+
+
 #include "nitro/types.h"
-
-typedef union GXBg01Control {
-    u16 raw;
-    struct {
-        u16 priority : 2;
-        u16 charBase : 4;
-        u16 mosaic : 1;
-        u16 colorMode : 1;
-        u16 screenBase : 5;
-        u16 bgExtPltt : 1;
-        u16 screenSize : 2;
-    };
-} GXBg01Control;
-
-typedef enum {
-    GX_BG_SCRSIZE_TEXT_256x256 = 0,
-    GX_BG_SCRSIZE_TEXT_512x256 = 1,
-    GX_BG_SCRSIZE_TEXT_256x512 = 2,
-    GX_BG_SCRSIZE_TEXT_512x512 = 3
-} GXBGScrSizeText;
-
-typedef enum {
-    GX_BG_COLORMODE_16 = 0,
-    GX_BG_COLORMODE_256 = 1
-} GXBGColorMode;
-
-typedef enum {
-    GX_BG_SCRBASE_0x0000 = 0,
-    GX_BG_SCRBASE_0xf800 = 31
-} GXBGScrBase;
-
-typedef enum {
-    GX_BG_CHARBASE_0x00000 = 0,
-    GX_BG_CHARBASE_0x3c000 = 15
-} GXBGCharBase;
-
-typedef enum {
-    GX_BG_EXTPLTT_01 = 0,
-    GX_BG_EXTPLTT_23 = 1
-} GXBGExtPltt;
 
 typedef struct Ov009DisplayState {
     u8 pad_00[2];
@@ -89,7 +56,6 @@ extern void  Ov009_ResetActiveHandlers(void);
 extern int   ConstReturn1_2(void *inputHeader);
 extern void  Ov009_ResetFourChannels(void);
 extern void *G2_GetBG3CharPtr(void);
-extern void  MIi_CpuClearFast(u32 value, void *destination, u32 size);
 extern void  G3X_SetClearColor(
     u32 color, u32 alpha, u32 depth, u32 polygonId, int fog);
 extern void *VeneerTo_Obj_Destroy(void *handle);
@@ -110,7 +76,7 @@ static volatile u32 *const REG_DISPCNT_SUB =
 static volatile u32 *const REG_SUB_BG_OFFSETS =
     (volatile u32 *)0x04001010;
 
-static inline void G2_SetBG1Control(
+static inline void LocalG2_SetBG1Control(
     GXBGScrSizeText screenSize,
     GXBGColorMode colorMode,
     GXBGScrBase screenBase,
@@ -124,7 +90,7 @@ static inline void G2_SetBG1Control(
         | (bgExtPltt << 13));
 }
 
-static inline void G2S_SetBG0Control(
+static inline void LocalG2S_SetBG0Control(
     GXBGScrSizeText screenSize,
     GXBGColorMode colorMode,
     GXBGScrBase screenBase,
@@ -138,7 +104,7 @@ static inline void G2S_SetBG0Control(
         | (bgExtPltt << 13));
 }
 
-static inline void G2S_SetBG1Control(
+static inline void LocalG2S_SetBG1Control(
     GXBGScrSizeText screenSize,
     GXBGColorMode colorMode,
     GXBGScrBase screenBase,
@@ -188,7 +154,7 @@ void Ov009_PageTeardown(void)
     MIi_CpuClearFast(0, (u8 *)G2_GetBG3CharPtr() + 0x4000, 0x20);
 
     {
-    G2_SetBG1Control(
+    LocalG2_SetBG1Control(
         data_ov009_020563e4[1]->
             displayState.savedMainBg1Control.screenSize,
         data_ov009_020563e4[1]->
@@ -200,7 +166,7 @@ void Ov009_PageTeardown(void)
         data_ov009_020563e4[1]->
             displayState.savedMainBg1Control.bgExtPltt);
 
-    G2S_SetBG0Control(
+    LocalG2S_SetBG0Control(
         data_ov009_020563e4[1]->
             displayState.savedSubBg0Control.screenSize,
         data_ov009_020563e4[1]->
@@ -212,7 +178,7 @@ void Ov009_PageTeardown(void)
         data_ov009_020563e4[1]->
             displayState.savedSubBg0Control.bgExtPltt);
 
-    G2S_SetBG1Control(
+    LocalG2S_SetBG1Control(
         data_ov009_020563e4[1]->
             displayState.savedSubBg1Control.screenSize,
         data_ov009_020563e4[1]->

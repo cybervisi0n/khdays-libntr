@@ -24,6 +24,9 @@
  * registers by declaration rank), and so is `layer` living in the inner block.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov000TileSource {

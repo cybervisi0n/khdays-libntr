@@ -5,9 +5,11 @@
  * wiped, the pending-transition slot at obj+0x28 is cleared and the sound is silenced.
  * Otherwise it moves to the cancel state (Ov006_MissionSceneIdleCallback) and runs the scene tick.
  * Returns whether the entry was accepted. */
+
+#include "nitro/mi/memory.h"
+
 extern int  Game_PollSceneAlive(void);
 extern void Obj_SetField14(int scene, int next);
-extern void MI_CpuFill8(void *dst, int data, unsigned int size);
 extern void Ov105_WH_SetReceiver(int a);
 extern void Ov006_MissionDriveSound(void);
 extern void Ov006_MissionExpireRows(void);

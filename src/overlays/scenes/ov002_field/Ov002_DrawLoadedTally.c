@@ -13,6 +13,9 @@
  * THUMB.
  */
 
+#include "nitro/mi/memory.h"
+
+
 typedef struct {
     char pad000[0x138];
     char lineCtx[0x18];

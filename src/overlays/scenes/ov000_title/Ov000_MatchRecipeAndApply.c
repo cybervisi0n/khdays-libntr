@@ -26,6 +26,9 @@
  *  - `item` must be declared after `j2`.
  */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 
 typedef struct Ov000RecipeIngredient {
@@ -74,7 +77,6 @@ typedef struct Ov000PanelView {
 
 extern u8   data_0204c240;
 extern int  Ov000_LookupTypeCode(int out);
-extern void MI_CpuFill8(void *dst, int value, unsigned int size);
 extern int  Ov000_TagListHasFbAtLeast3(Ov000TallyEntry *groups);
 extern void Ov000_AddToTally(Ov000PanelView *self, int id, unsigned int qtyA,
                                 unsigned int qtyB, int flag);

@@ -5,6 +5,9 @@
  * caller's target delta (+0xc), and folds the caller's own position into it. Returns the
  * new record. */
 
+#include "nitro/fx/fx_vec.h"
+
+
 #include "nitro/fx/fx.h"
 
 typedef struct { int w[8]; } Blk32;
@@ -24,6 +27,6 @@ void *Ov107_Mover_New(VecFx32 *pReq) {
     *(Blk32 *)(alloc + 0x78) = *(Blk32 *)pReq;
     SrtTransform_SetIdentity(alloc + 0x10);
     ScaleVec3Fx12(*(int *)((char *)pReq + 0x18) >> 1, (int *)((char *)pReq + 0xc), (int *)(alloc + 4));
-    VEC_Add(pReq, (VecFx32 *)(alloc + 4), (VecFx32 *)(alloc + 4));
+    VEC_Add(pReq, (const VecFx32 *)(alloc + 4), (VecFx32 *)(alloc + 4));
     return alloc;
 }

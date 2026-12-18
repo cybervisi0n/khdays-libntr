@@ -1,5 +1,8 @@
 /* Fills the pose message (gauge flags, part visibility bits, HP, action) and sends it. */
 
+#include "nitro/mi/memory.h"
+
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -30,7 +33,6 @@ typedef struct {
     unsigned int flags : 8;
 } ListItem;
 
-extern void MI_CpuFill8(void *dst, int value, int size);
 extern int List_First(void *listObj);
 extern void Ov107_SendPoseMessage(int self, Msg *msg, int arg);
 
