@@ -9,6 +9,8 @@
  * Ov008_LoadLayoutResource, and registers cells for tags {0,1}. Resource-cell / character-block
  * layout matches Ov008_SetupMenuBgCells; Res_LoadSpriteSet takes five args. */
 
+#include "nitro/gx/gx_load.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -28,7 +30,6 @@ extern u32   Ov008_PackHandleTag(int subfile);
 extern void *Archive_LoadFile(u32 handle, int heapId);
 extern void  GetResourceSubBlock_CHAR2(void *resource, Ov008CharacterBlock **block);
 
-extern void  GX_LoadBG3Char(const void *source, u32 offset, u32 size);
 
 extern void  NNSi_FndFreeFromDefaultHeap(void *allocation);
 extern void  Ov008_LoadLayoutResource(void *ctx, void *desc);

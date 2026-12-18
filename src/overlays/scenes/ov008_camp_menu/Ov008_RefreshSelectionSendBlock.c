@@ -1,3 +1,5 @@
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 #include "game/ov008_camp_menu.h"
@@ -5,7 +7,6 @@
 #define MISSION_CONTEXT (data_ov008_02090f24.pContext)
 extern const u16 data_ov008_02090bc4[];
 extern unsigned short WH_GetBitmap(void);
-extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern u32 VBlank_GetCount(void);
 extern void StrCopy16(u16 *dst, const u16 *src);
 extern u32 Ov008_IsMissionMenuBusy(void);

@@ -12,7 +12,6 @@
 
 
 
-extern void GXS_SetGraphicsMode(int);
 
 
 void Ov008_SetupMenuDisplay(void) {

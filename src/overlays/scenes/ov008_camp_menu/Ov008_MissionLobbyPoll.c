@@ -1,3 +1,5 @@
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 #include "game/ov008_camp_menu.h"
@@ -26,7 +28,6 @@ typedef struct Ov008SlotInfo {
 } Ov008SlotInfo;
 
 #define MISSION_CONTEXT (data_ov008_02090f24.pContext)
-extern void  MI_CpuFill8(void *pDst, int nValue, u32 nSize);
 extern int   Ov008_SelectPlaceToCharacter(int nEntry);                     /* Ov008_SelectPlaceToCharacter */
 extern void  Ov008_MissionResolveDuplicateIds(void);                           /* lobby refresh */
 extern void *Ov008_RefreshListView(void);                           /* next lobby state */

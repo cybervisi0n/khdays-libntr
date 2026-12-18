@@ -9,6 +9,8 @@
  * (500 + row) is shown while any copy is placed, hidden otherwise.
  */
 
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
 
 #define ROW_COUNT       8
@@ -48,8 +50,7 @@ typedef struct Ov008MenuContext {
 } Ov008MenuContext;
 
 extern int   Ov025_GetContext(void);                                  /* Ov008_GetContext */
-extern Ov008InventoryItem *NNS_FndGetNthListObject(void *pList, int nIndex);       /* List_GetNthObject */
-extern Ov008InventoryItem *NNS_FndGetNextListObject(void *pList, void *pObject);
+/* List_GetNthObject */
 extern void  Ov025_UploadTileSlot(Ov008MenuContext *pCtx, int nRow, void *pText, int nColour); /* Ov008_UploadTileSlot */
 extern void  Ov025_DrawRowCountDigits(Ov008MenuContext *pCtx, int nRow, int nPlaced, int nCount); /* draw the counts */
 extern void *Ov025_FindEntryById(int nCtx, int nId);                     /* FindEntryById */

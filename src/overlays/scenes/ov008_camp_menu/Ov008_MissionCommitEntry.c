@@ -1,3 +1,5 @@
+#include "nitro/mi/memory.h"
+
 #include "game/ov008_camp_menu.h"
 /* Ov008_MissionCommitEntry -- commit or cancel the highlighted menu entry.
  * When the scene reports state 1 the entry is accepted: the scene object moves to the
@@ -17,7 +19,6 @@
  */
 extern int  Game_PollSceneAlive(void);
 extern void Obj_SetField14(int scene, int next);
-extern void MI_CpuFill8(void *dst, int data, unsigned int size);
 extern void Ov105_WH_SetReceiver(int a);
 extern void Ov008_MissionDriveSound(void);
 extern void Ov008_MissionExpireRows(void);

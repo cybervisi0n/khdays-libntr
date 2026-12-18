@@ -1,12 +1,8 @@
 /* Allocates and fills a 0x9c-byte widget from its descriptor: slots, tweens, position and
  * visibility. */
 
-typedef struct {
-    void *head;
-    void *tail;
-    unsigned short count;
-    unsigned short offset;
-} NNSFndList;
+#include "nnsys/fnd/list.h"
+#include "nitro/mi/memory.h"
 
 typedef struct {
     unsigned b0 : 1;
@@ -63,8 +59,6 @@ struct Widget {
 };
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
-extern void *MI_CpuFill8(void *dst, unsigned char v, unsigned int n);
-extern void *MI_CpuCopy8(const void *src, void *dst, unsigned int n);
 extern void Tween_Clear(void *p);
 extern int VeneerTo_SlotTable_AddEntry(Root *self, int key, int a);
 extern void SlotTable_SetEntryVelocity(Root *self, int slot, int prio);

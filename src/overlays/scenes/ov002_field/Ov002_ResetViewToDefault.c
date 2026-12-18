@@ -25,17 +25,6 @@
 
 #include "nitro/fx/fx.h"
 
-extern struct {
-    char    _p00[0xd4];
-    int     flags;          /* +0xd4 */
-    char    _pd8[0x218 - 0xd8];
-    VecFx32 cachePos;       /* +0x218 (data_020475ac) */
-    VecFx32 cacheUp;        /* +0x224 (data_020475b8) */
-    VecFx32 cacheTarget;    /* +0x230 (data_020475c4) */
-} NNS_G3dGlb;
-
-extern char data_0204739c[];   /* projection matrix output */
-extern char data_020473e0[];   /* view (look-at) matrix output */
 
 
 void Ov002_ResetViewToDefault(void)
@@ -45,20 +34,20 @@ void Ov002_ResetViewToDefault(void)
     VecFx32 vUp;
 
     MTX_OrthoW(0, 0xc0000, 0, 0x100000, 0, 0x3000, 0x400000,
-                  data_0204739c);
-    NNS_G3dGlb.flags &= ~0x50;
+                  &NNS_G3dGlb.projMtx);
+    NNS_G3dGlb.flag &= ~0x50;
     vPos.z = 0x400000;
     vPos.y = 0;
     vPos.x = 0;
-    NNS_G3dGlb.cachePos = vPos;
+    NNS_G3dGlb.camPos = vPos;
     vUp.z = 0;
     vUp.y = 0x1000;
     vUp.x = 0;
-    NNS_G3dGlb.cacheUp = vUp;
+    NNS_G3dGlb.camUp = vUp;
     vTarget.z = 0;
     vTarget.y = 0;
     vTarget.x = 0;
-    NNS_G3dGlb.cacheTarget = vTarget;
-    MTX_LookAt(&vPos, &vUp, &vTarget, data_020473e0);
-    NNS_G3dGlb.flags &= ~0xe8;
+    NNS_G3dGlb.camTarget = vTarget;
+    MTX_LookAt(&vPos, &vUp, &vTarget, &NNS_G3dGlb.cameraMtx);
+    NNS_G3dGlb.flag &= ~0xe8;
 }

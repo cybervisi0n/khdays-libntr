@@ -20,6 +20,7 @@
  * ARM.
  */
 
+#include "nitro/os/ARM9/cache.h"
 #include "nitro/gx/gx_load.h"
 #include "nitro/mi/memory.h"
 

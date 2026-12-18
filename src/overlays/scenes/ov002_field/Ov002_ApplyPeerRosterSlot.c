@@ -1,3 +1,4 @@
+#include <string.h>
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
@@ -31,7 +32,6 @@ typedef struct Ov002RootContext {
 
 extern Ov002RootContext *data_ov002_0207fa00;
 
-extern void strcpy(unsigned int *pDst, unsigned int *pSrc);
 
 /* Apply a roster slot a peer sent us.  The host ignores it -- only a machine
  * whose player index is non-zero takes the update -- then the message's seat
@@ -52,7 +52,7 @@ void Ov002_ApplyPeerRosterSlot(char *pMsg)
     pSlot->nSeatId = pMsg[2];
     pSlot->vecBase = *(VecFx32 *)(pMsg + 4);
     pSlot->nBaseValue = *(int *)(pMsg + 0x10);
-    strcpy((unsigned int *)pSlot->aSeatData, (unsigned int *)(pMsg + 0x14));
+    strcpy((char *)pSlot->aSeatData, (const char *)(pMsg + 0x14));
 
     pRoster->bSeatMask |= 1 << pMsg[1];
 }

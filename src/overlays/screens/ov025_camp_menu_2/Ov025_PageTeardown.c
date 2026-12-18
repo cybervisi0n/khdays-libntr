@@ -1,6 +1,8 @@
 /* Tears down the page: cancels the pending request, frees the tile buffers and restores the saved
  * BG controls and display state. */
 
+#include "nitro/memorymap.h"
+#include "nitro/os/common/reset.h"
 #include "nitro/types.h"
 
 typedef union GXBg01Control {

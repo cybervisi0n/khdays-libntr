@@ -10,7 +10,8 @@
  *   - Declaration order is i, cur, node, list. mwcc colours the callee-saved registers in
  *     declaration order (r5, r6, r7, r8), and the list pointer is the LAST of the four in the
  *     ROM even though it is the first thing assigned. */
-extern void *NNS_FndGetNextListObject(void *list, void *prev);
+
+#include "nnsys/fnd/list.h"
 
 extern void  NNSi_FndFreeFromDefaultHeap(int p);
 
@@ -23,11 +24,11 @@ void Ov025_FreeAllWidgetLists(int obj) {
     i = 0;
     list = (int *)(obj + 0x304);
     do {
-        cur = (int)NNS_FndGetNextListObject(list, 0);
+        cur = (int)NNS_FndGetNextListObject((NNSFndList *)list, 0);
         if (cur != 0) {
             do {
-                node = (int)NNS_FndGetNextListObject(list, (void *)cur);
-                NNS_FndRemoveListObject(list, (void *)cur);
+                node = (int)NNS_FndGetNextListObject((NNSFndList *)list, (void *)cur);
+                NNS_FndRemoveListObject((NNSFndList *)list, (void *)cur);
                 if (cur != 0) {
                     NNSi_FndFreeFromDefaultHeap(cur);
                 }

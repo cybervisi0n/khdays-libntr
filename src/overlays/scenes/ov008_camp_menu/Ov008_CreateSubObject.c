@@ -1,7 +1,8 @@
 /* Ov008_CreateSubObject -- allocate an 8-byte title sub-object, instantiate its class into it,
  * and return the object's update entry (Ov008_TopState). */
+#include "nitro/mi/memory.h"
+
 extern int  NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *dst, int val, unsigned int size);
 extern int  InstantiateClass(int class_desc, int arg);   /* InstantiateClass */
 extern int  data_ov008_02090fa8;   /* holds the allocated object pointer */
 extern int  data_ov008_02090bd4;   /* class descriptor */

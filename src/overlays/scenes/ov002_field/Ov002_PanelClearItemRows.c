@@ -4,7 +4,6 @@
 
 #include "nitro/mi/memory.h"
 
-extern void MIi_CpuClear16(int nValue, void *pDest, int nSize);
 extern void *Ov002_GetItemResource(int nResource);
 
 void Ov002_PanelClearItemRows(void) {

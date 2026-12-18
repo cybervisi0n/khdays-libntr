@@ -8,6 +8,7 @@
  * control value, drives the scroll (Ov008_ScrollMenuMoveTo), plays a click, hides entry 5, and marks
  * ctx+0x14 dirty. */
 
+#include "nnsys/fnd/list.h"
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -45,8 +46,8 @@ void Ov008_ScrollPageDown(void)
     base = *(int *)(ctx + 0x3c) - 8;
     bound = pt[1] + base % 16;
     total = bound / 16 + base / 16;
-    for (entry = NNS_FndGetNextListObject((void *)(ctx + 0x1cc), 0); entry != 0;
-         entry = NNS_FndGetNextListObject((void *)(ctx + 0x1cc), entry))
+    for (void *node = NNS_FndGetNextListObject((void *)(ctx + 0x1cc), 0); node != 0;
+         node = NNS_FndGetNextListObject((void *)(ctx + 0x1cc), node))
         count++;
     if (count <= 8 && total + base / 16 >= count)
         return;

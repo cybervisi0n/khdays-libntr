@@ -8,6 +8,7 @@
  * the surface) after flushing them from the cache.  Always returns 1.
  */
 
+#include "nitro/os/ARM9/cache.h"
 #include "nitro/types.h"
 
 #define ROW_COUNT   6

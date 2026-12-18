@@ -25,7 +25,7 @@ extern void NNSi_FndFreeFromDefaultHeap(void *block);
 void Ov002_DestroyOwnedEntry(char *self, int freeOwned) {
     u32 buffer;
 
-    NNS_FndRemoveListObject(data_ov002_0207f608 + 0xc, self);
+    NNS_FndRemoveListObject((NNSFndList *)(data_ov002_0207f608 + 0xc), self);
     if (freeOwned != 0 && *(void **)(self + 8) != 0) {
         NNSi_FndFreeFromDefaultHeap(*(void **)(self + 8));
         *(void **)(self + 8) = 0;

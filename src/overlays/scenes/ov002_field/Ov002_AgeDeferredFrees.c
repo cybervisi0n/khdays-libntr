@@ -16,7 +16,6 @@
 #include "nnsys/fnd/list.h"
 
 
-extern void *NNS_FndGetNextListObject(void *pList, void *pObj);
 
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);
 
@@ -29,15 +28,15 @@ void Ov002_AgeDeferredFrees(void)
     unsigned char *pUi;
 
     pUi = *(unsigned char **)&data_ov002_0207f60c;
-    pNode = (int *)NNS_FndGetNextListObject(pUi + 0xb0, 0);
+    pNode = (int *)NNS_FndGetNextListObject((NNSFndList *)(pUi + 0xb0), 0);
     if (pNode == 0) {
         return;
     }
 
     do {
-        pNext = (int *)NNS_FndGetNextListObject(pUi + 0xb0, pNode);
+        pNext = (int *)NNS_FndGetNextListObject((NNSFndList *)(pUi + 0xb0), pNode);
         if (++*((unsigned char *)pNode + 4) >= 2) {
-            NNS_FndRemoveListObject(pUi + 0xb0, pNode);
+            NNS_FndRemoveListObject((NNSFndList *)(pUi + 0xb0), pNode);
             if (pNode[0] != 0) {
                 NNSi_FndFreeFromDefaultHeap((void *)pNode[0]);
                 pNode[0] = 0;

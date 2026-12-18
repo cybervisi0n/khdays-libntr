@@ -20,8 +20,12 @@ extern Ov002SpotHolder data_ov002_0207fa28;
  * See config/arm9/asm_exceptions.json. */
 static inline u32 Clz(u32 nValue)
 {
+#ifdef SDK_PORT
+    return nValue != 0 ? (u32)__builtin_clz(nValue) : 32;
+#else
     asm { clz nValue, nValue }
     return nValue;
+#endif
 }
 
 /* Finds the lowest free spot id, or -1 when the band is full.  The bitmap is

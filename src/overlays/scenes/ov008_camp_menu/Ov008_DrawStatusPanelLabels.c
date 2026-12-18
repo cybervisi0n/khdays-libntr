@@ -10,6 +10,8 @@
  * and the panel refreshed (0206f35c).
  */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 #define PAIR_COUNT   4
@@ -50,7 +52,6 @@ extern int   GetLanguage(void);
 extern void *Ov008_GetCtxBlock968c(void);                                   /* Ov008_GetCtxBlock968c */
 extern void *Ov008_GetDescriptor3(void);                                   /* wide glyph set */
 extern int   Ov008_GetCtxBlock4a80(void);                                   /* Ov008_GetCtxBlock4a80 */
-extern void  MI_CpuCopy8(const void *pSrc, void *pDst, u32 nSize);
 extern void *Ov008_FindEntryById(int nCtx, int nId);                      /* FindEntryById */
 extern void  Ov008_Widget_SetPoint(int nCtx, void *pEntry, UiLayoutPos *pPos); /* set the base position */
 extern void  Obj_InvokeInnerVtable4(void *pSurface);                               /* Obj_InvokeInnerVtable4: clear */

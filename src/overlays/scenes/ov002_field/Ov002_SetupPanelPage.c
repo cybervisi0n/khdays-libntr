@@ -16,7 +16,7 @@ void *Ov002_SetupPanelPage(int *desc) {
     char *self = NNSi_FndGetCurrentRootHeap();
     data_ov002_0207f61c = self;
     MI_CpuFill8(self, 0, 0x20);
-    NNS_FndInitList(self + 0x10, 0x54);
+    NNS_FndInitList((NNSFndList *)(self + 0x10), 0x54);
     *(int *)(self + 0xc) = desc[1];
     Ov002_LoadArchiveResource(desc[0]);
     *(void **)(self + 4) = NNSi_FndAllocFromDefaultExpHeap(0xe0);

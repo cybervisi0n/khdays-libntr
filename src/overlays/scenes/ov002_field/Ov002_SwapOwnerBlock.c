@@ -1,3 +1,4 @@
+#include "nitro/os/ARM9/cache.h"
 extern int data_ov002_0207f638;
 
 extern void Ov002_DestroyOwnedEntry(int pTask, int nResult);

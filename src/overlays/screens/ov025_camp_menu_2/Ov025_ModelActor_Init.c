@@ -12,6 +12,12 @@
  * (+0x480) built (0208c65c), its byte 0 taking bit 0 when its byte 1 is set.  Codegen: the "ro"
  * name in a local shared by the three OS_SPrintf calls (as the ov008 twin). */
 
+#include "nnsys/g3d/binres/res_struct_accessor.h"
+#include "nnsys/g3d/binres/res_struct.h"
+#include "nnsys/g3d/kernel.h"
+#include "nnsys/gfd/VramManager/gfd_FrameTexVramMan.h"
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -48,14 +54,13 @@ typedef struct Ov025ModelParams {
     int  nSceneId;            /* 0x00 */
 } Ov025ModelParams;
 
-extern void  MI_CpuFill8(void *pDst, int nValue, u32 nSize);
 extern void  Camera_CommitMatrices(Ov025ModelActor *pActor);                /* Camera_CommitMatrices */
 
 extern void  GFXi_SaveStateTo(void *pState);
 
 extern void  BindAnimTrack(void *pSequence, int nTrack, void *pBlend, int nArg); /* BindAnimTrack */
  /* Obj_SetValueAndTwoBytes */
-extern void  Ov025_RefreshMatchingMatrices(int nNode);                        /* the matrix re-read callback */
+extern void  Ov025_RefreshMatchingMatrices(struct NNSG3dRS_ *state);                        /* the matrix re-read callback */
 extern void  Ov025_LoadCharacterMsgAndWeapon(Ov025ModelActor *pActor, int nSceneId, int nKind); /* load the model file */
  /* ResDict_FindIndexByName */
 extern void  Ov025_ClearBytes01AndWord160(void *pPanel);                     /* clear the panel header */
@@ -86,7 +91,7 @@ void Ov025_ModelActor_Init(Ov025ModelActor *pActor, Ov025ModelParams *pParams)
     pActor->nField028 = 0x2800;
     pActor->nSceneId = pParams->nSceneId;
     Camera_CommitMatrices(pActor);
-    NNS_GfdGetFrmTexVramState(pActor->matrix);
+    NNS_GfdGetFrmTexVramState((NNSGfdFrmTexVramState *)(pActor->matrix));
     GFXi_SaveStateTo(pActor->gfxState);
     pszName = gOv025RoName;
     switch (pParams->nSceneId) {
@@ -106,7 +111,7 @@ void Ov025_ModelActor_Init(Ov025ModelActor *pActor, Ov025ModelParams *pParams)
     RegisterSeqAndInit(pActor->sequence, szPath, 1, 0xe);
     BindAnimTrack(pActor->sequence, 0, pActor->blendTable, 0);
     pActor->pOwner = pActor;
-    NNS_G3dRenderObjSetCallBack(&pActor->nCtrl058, Ov025_RefreshMatchingMatrices, 0, 6, 3);
+    NNS_G3dRenderObjSetCallBack((NNSG3dRenderObj *)&pActor->nCtrl058, Ov025_RefreshMatchingMatrices, 0, 6, NNS_G3D_SBC_CALLBACK_TIMING_C);
     Ov025_LoadCharacterMsgAndWeapon(pActor, pParams->nSceneId, gPartyMembers[4]);
     pDict = pActor->pResource != 0 ? (u8 *)pActor->pResource + 0x40 : 0;
     pActor->nDictIndex = pDict != 0 ? NNS_G3dGetResDictIdxByName(pDict, (const NNSG3dResName *)(gOv025RoWTgRName)) : -1;

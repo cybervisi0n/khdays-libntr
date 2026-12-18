@@ -1,6 +1,9 @@
 /* Builds the save page layout: loads the background characters (keeping a backup) and palette, the
  * layout resource, and installs the touch trackers of the list and grid. */
 
+#include "nnsys/g2d/load/g2d_NCL_load.h"
+#include "nitro/gx/gx_load.h"
+
 #include "nitro/types.h"
 
 typedef struct Ov008CharacterBlock { u8 pad0000[0x10]; u32 size; void *data; } Ov008CharacterBlock;
@@ -17,7 +20,6 @@ extern u32 Ov008_PackSlotTag(int slot);
 extern void *Archive_LoadFile(u32 handle, int heapId);
 extern int GetResourceSubBlock_CHAR(void *resource, Ov008CharacterBlock **block);
 
-extern void GX_LoadBG3Char(const void *source, u32 offset, u32 size);
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(u32 size);
 extern void MIi_CpuCopyFast(const void *source, void *destination, u32 size);
@@ -63,7 +65,7 @@ void Ov008_InitializeSavePageLayout(Ov008MenuContext *context)
     if (resource != 0) NNSi_FndFreeFromDefaultHeap(resource);
 
     resource = Archive_LoadFile(Ov008_PackSlotTag(0x1c), 0xe);
-    NNS_G2dGetUnpackedPaletteData(resource, &palette);
+    NNS_G2dGetUnpackedPaletteData(resource, (NNSG2dPaletteData **)(&palette));
     GX_LoadBGPltt(palette->data, 0, palette->size);
     if (resource != 0) NNSi_FndFreeFromDefaultHeap(resource);
 

@@ -19,7 +19,6 @@
 #include "nitro/types.h"
 
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);
-extern void *NNS_FndGetNextListObject(void *pList, void *pObj);
 extern void Ov002_DrainAndFreeListB0(void);
 extern void Ov002_FreeAllNodes(void);
 extern void Ov002_SweepReleasePendingElements(void *pRunner);
@@ -52,9 +51,9 @@ void Ov002_DestroyUiContext(void)
         pSlot = pSlot + 4;
     }
 
-    pNode = (int *)NNS_FndGetNextListObject(pUi + 0x98, 0);
+    pNode = (int *)NNS_FndGetNextListObject((NNSFndList *)(pUi + 0x98), 0);
     while (pNode != 0) {
-        pNext = (int *)NNS_FndGetNextListObject(pUi + 0x98, pNode);
+        pNext = (int *)NNS_FndGetNextListObject((NNSFndList *)(pUi + 0x98), pNode);
         for (j = 0, pEntry = pNode; j < 6; j++) {
             pBlock = (void *)pEntry[1];
             if (pBlock != 0) {

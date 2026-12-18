@@ -1,9 +1,10 @@
 /* Binds the widget reference to widget id value and copies its position. */
 
+#include "nitro/mi/memory.h"
+
 extern void *Ov025_GetContext(void);
 extern void *Ov025_FindEntryById(void *context, int arg1);
 extern void *Ov025_ApplyFirstValidSlot(void *context, void *entry);
-extern void MI_CpuCopy8(void *src, void *dst, int size);
 
 void Ov025_WidgetRef_Init(void *out, short value)
 {

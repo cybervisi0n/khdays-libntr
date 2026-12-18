@@ -56,7 +56,6 @@ typedef struct {
 
 extern Ov002PanelSession *data_ov002_0207f620;
 
-extern void *NNS_FndGetNextListObject(void *pList, void *pObject);
 
 
 extern long long func_02020400(int nNum, int nDen);
@@ -95,24 +94,24 @@ void Ov002_PanelSetEntryTag(unsigned int nKey, unsigned short nTag)
 
     if (pEntry == 0) {
         if (nTag != 0) {
-            pEntry = (Ov002PanelEntry *)NNS_FndGetNextListObject(s->aSpareList,
+            pEntry = (Ov002PanelEntry *)NNS_FndGetNextListObject((NNSFndList *)(s->aSpareList),
                                                                  pEntry);
             while (pEntry != 0) {
                 if (pEntry->wKey == nKey) {
                     break;
                 }
                 pEntry = (Ov002PanelEntry *)NNS_FndGetNextListObject(
-                    s->aSpareList, pEntry);
+                    (NNSFndList *)(s->aSpareList), pEntry);
             }
             if (pEntry == 0) {
-                pEntry = (Ov002PanelEntry *)NNS_FndGetNextListObject(s->aSpareList,
+                pEntry = (Ov002PanelEntry *)NNS_FndGetNextListObject((NNSFndList *)(s->aSpareList),
                                                                     0);
             }
             pEntry->wKey = nKey;
             pEntry->nSlotWord = *(int *)((char *)s + nSlot * 0xc + 0x4bc);
             pEntry->wTag = nTag;
-            NNS_FndRemoveListObject(s->aSpareList, pEntry);
-            NNS_FndAppendListObject(s->aFirstList, pEntry);
+            NNS_FndRemoveListObject((NNSFndList *)(s->aSpareList), pEntry);
+            NNS_FndAppendListObject((NNSFndList *)(s->aFirstList), pEntry);
             s->bListRowBase = (u8)func_02020400(Ov002_CountPanelListEntries() + 5, 6);
         }
     } else {
@@ -128,8 +127,8 @@ void Ov002_PanelSetEntryTag(unsigned int nKey, unsigned short nTag)
                 i++;
                 pGroup++;
             } while (i < 4);
-            NNS_FndRemoveListObject(s->aFirstList, pEntry);
-            NNS_FndAppendListObject(s->aSpareList, pEntry);
+            NNS_FndRemoveListObject((NNSFndList *)(s->aFirstList), pEntry);
+            NNS_FndAppendListObject((NNSFndList *)(s->aSpareList), pEntry);
             if (nPos > 0 && nPos <= s->bListIndex) {
                 s->bListIndex--;
             }

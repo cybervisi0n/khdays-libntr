@@ -4,6 +4,7 @@
  * not yet maxed), and 0 once the entries run out.
  */
 
+#include "nitro/os/common/tick.h"
 #include "nitro/types.h"
 
 typedef struct Ov008MissionListEntry {

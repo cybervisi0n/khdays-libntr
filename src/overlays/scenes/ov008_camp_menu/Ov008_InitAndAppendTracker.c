@@ -1,6 +1,7 @@
 /* Ov008_InitAndAppendTracker -- initialise a tracker node and append it to the owner's list.
  * Stores the four bytes at node+0x1c..0x1f and the user word at node+0x24; resolves the bound tag
  * (node+0x28), where 0xffff means "no tag" -> 0. */
+#include "nnsys/fnd/list.h"
 extern int  Ov008_FindEntryByTag(int owner, unsigned int tag);
 
 
@@ -19,5 +20,5 @@ void Ov008_InitAndAppendTracker(int *param_1, int param_2, unsigned char param_3
         entry = Ov008_FindEntryByTag((int)param_1, param_7);
     }
     *(int *)(param_2 + 0x28) = entry;
-    NNS_FndAppendListObject(param_1, (void *)param_2);
+    NNS_FndAppendListObject((NNSFndList *)param_1, (void *)param_2);
 }

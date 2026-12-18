@@ -16,16 +16,14 @@
  * table is a 22-word struct copy; nOld is declared before nNew.
  */
 
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
 #define CATEGORY_COUNT 14
 #define KIND_NONE      0
 #define KIND_DEFAULT   0x13
-
-typedef struct NNSFndList {
-    u8 pad[12];
-} NNSFndList;
 
 typedef struct Ov008SummaryEntryA {
     int nId;                  /* 0x00 */
@@ -94,7 +92,6 @@ extern SessionSlotInfo *Slot4_GetIfOccupied(int nSlot);                 /* Slot4
 extern void  Ov008_LoadCharacterWeapon(Ov008WeaponBuf *pOut, int nKind, int nWeaponId); /* Ov008_LoadCharacterWeapon */
 extern int   Ov008_CountChildEntries(Ov008GridSummary *pSummary);     /* count the entries */
 extern int   Ov008_CountListNodes(Ov008GridSummary *pSummary);     /* Ov008_CountListNodes */
-extern void *NNS_FndGetNextListObject(NNSFndList *pList, void *pObject);
 extern void  Ov008_GetPlayerSlotConfig(int *pOutValue, int *pOutKind);  /* read the player's slot config */
 
 int Ov008_ComputeGridChanges(Ov008GridChanges *pOut, Ov008GridSummary *pOld, Ov008GridSummary *pNew)

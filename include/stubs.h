@@ -14,6 +14,9 @@ extern fx32 VEC_DotProductFx16(const VecFx32 *point, const VecFx16 *normal);
 // Not found in libntrsystem: NNS_FndAppendDoubleListObject
 extern void NNS_FndAppendDoubleListObject(void *list, void *object);
 
+// Not found in libntr: SND_RegisterSeq
+extern int SND_RegisterSeq(const void *path, int arg);
+
 // Not found in libntr: GX_SendFifoWords
 extern void GX_SendFifoWords(unsigned int command, const void *src, unsigned int words);
 

@@ -21,13 +21,6 @@
 #include "nitro/types.h"
 
 typedef struct {
-    void *pHead;
-    void *pTail;
-    u16 nCount;
-    u16 nLinkOffset;
-} NNSFndList;
-
-typedef struct {
     u16 nKey;               /* +0x00 */
     u16 nTag;               /* +0x02 */
 } Ov002PanelEntry;
@@ -49,9 +42,6 @@ extern int Ov002_ForwardToSubDc(int nTag);
 extern void Ov002_PositionSubDcHandle_2(int nHandle, int nValue, int nKind);
 extern void Ov002_Ctx_InvokeTagTrackerCallback(int nHandle);
 extern void Ov002_SelectEntry(int nItemId);
-extern Ov002PanelEntry *NNS_FndGetNthListObject(NNSFndList *pList, u16 nIndex);
-extern Ov002PanelEntry *NNS_FndGetNextListObject(NNSFndList *pList,
-                                                 Ov002PanelEntry *pObject);
 
 void Ov002_PanelRepaintSubListGroup(int nGroup) {
     int i;

@@ -6,6 +6,8 @@
  * as a count would exceed that item's per-item limit (base + itemId + 0x810) it stops and returns 1
  * (over capacity); otherwise it returns 0. The counter buffer is freed on both exits. */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 typedef struct SlotEntry {
@@ -21,7 +23,6 @@ typedef struct Ov008SlotCtx {
 
 extern char *gGameState;
 extern void *NNSi_FndAllocFromDefaultExpHeap(int size);
-extern void  MI_CpuFill8(void *dst, int val, unsigned int n);
 extern void  NNSi_FndFreeFromDefaultHeap(void *p);
 
 int Ov008_CheckPageItemLimits(Ov008SlotCtx *ctx, int page)

@@ -8,15 +8,11 @@
  * a switch so the compiler lays the four stores out of line (sparse cmp-chain) rather than
  * predicating them inline. */
 
+#include "nnsys/fnd/list.h"
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
-
-typedef struct NNSFndList {
-    u16   numObjects;
-    u16   offset;
-    void *head;
-    void *tail;
-} NNSFndList;
 
 typedef struct Ov008IterFrame {
     NNSFndList list;   /* 0x000 */
@@ -36,7 +32,6 @@ typedef struct MenuEntry {
 } MenuEntry;
 
 extern char *gGameState;
-extern void  MI_CpuFill8(void *dst, int v, unsigned int n);
 
 extern void  Ov025_InitRecordContext(void *self, int a);
 extern void  Ov025_BuildMenuGrid(void *self, void *entries, NNSFndList *list, void *ids);

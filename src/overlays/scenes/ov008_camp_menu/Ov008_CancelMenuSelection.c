@@ -5,6 +5,8 @@
  * decrementing, and on the unavailable path it refreshes first (Ov008_RefreshMenuPage) then plays
  * the cue (PlaySound(0,4)). See the confirm twin for the addressing-form notes. */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -19,7 +21,6 @@ extern Ov008SelCtx *Ov008_GetMenuContext(void);
 extern int  Ov008_MenuEntrySubCount(int index);
 extern int  Ov008_ClampWrapIndex(int a, int b, int c);
 extern void Ov008_RefreshMenuPage(void);
-extern void MI_CpuCopy8(const void *src, void *dst, unsigned int size);
 typedef struct Ov008ConfigValue {
     s16 nId;                  /* 0x00 */
     u8  nText;                /* 0x02: its name, a cfg_&.s record */

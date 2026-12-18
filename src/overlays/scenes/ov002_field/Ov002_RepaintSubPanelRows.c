@@ -38,7 +38,6 @@ typedef struct {
 
 extern Ov002SceneCtx *data_ov002_0207f618;
 
-extern void MIi_CpuCopyFast(void *pSrc, void *pDst, int nSize);
 extern void Ov002_DrawLayoutRow(int nHandle, int nCell, int nMode);
 extern void Ov002_DrawGaugeSpan(int nHandle, int nCell, int nCount, int nA, int nB,
                                 int nC, int nD);

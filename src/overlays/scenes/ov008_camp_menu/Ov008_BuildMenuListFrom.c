@@ -7,15 +7,9 @@
  * zero runs GameState_ClearFlag, both with 0x2010. Ends by collecting (Ov008_ReleaseHandleGridAndList) and
  * finalizing (func_02053464). */
 
+#include "nnsys/fnd/list.h"
 #include "nitro/types.h"
 #include "game/engine.h"
-
-typedef struct NNSFndList {
-    u16   numObjects;
-    u16   offset;
-    void *head;
-    void *tail;
-} NNSFndList;
 
 typedef struct Ov008IterFrame {
     NNSFndList list;   /* 0x000 */

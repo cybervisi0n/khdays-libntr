@@ -9,7 +9,11 @@ int *Ov025_ClampValueToLimitAndNotify(int *param_1, int param_2, int param_3, in
     int sel = 0;
     int result = 0;
     if (param_1 == 0 || param_2 == 0 || param_4 == 0) {
+#ifdef SDK_PORT
+        return param_1;
+#else
         return;
+#endif
     }
     {
         int r = Ov025_LayoutAndMeasureA((int)param_1, param_2);

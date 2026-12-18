@@ -4,7 +4,6 @@
 
 #include "nnsys/fnd/list.h"
 
-extern unsigned short *NNS_FndGetNthListObject(void *table, unsigned short key);
 
 typedef struct {
     char pad0000[1];
@@ -31,7 +30,7 @@ int Ov002_LookupRowLabel(void) {
         key = ctx->bKeyA;
     }
 
-    found = NNS_FndGetNthListObject(ctx->table, (unsigned short)key);
+    found = NNS_FndGetNthListObject((NNSFndList *)(ctx->table), (unsigned short)key);
     if (found != 0) {
         label = *found;
     }

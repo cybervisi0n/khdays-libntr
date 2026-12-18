@@ -3,7 +3,6 @@
 #include "nitro/mi/memory.h"
 
 extern void *NNS_FndAllocFromDefaultExpHeapEx(int size, int align);
-extern void MIi_CpuCopyFast(const void *src, void *dst, int size);
 extern void Ov002_AllocResourceEntry(int owner, void *obj, unsigned short kind);
 void Ov002_LoadLayoutResources(int param_1, int param_2) {
     unsigned int n = *(unsigned int *)param_2;

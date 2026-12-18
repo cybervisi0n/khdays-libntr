@@ -8,6 +8,9 @@
  * and freed.
  */
 
+#include <stdint.h>
+#include "nnsys/g2d/load/g2d_NSC_load.h"
+#include "nnsys/g2d/load/g2d_NCL_load.h"
 #include "nitro/types.h"
 #include "game/archive.h"
 
@@ -61,9 +64,9 @@ void Ov008_LoadPageBRowGraphics(void)
         pFile = Archive_LoadFile(ARCHIVE_ID(pPage->hArchive, nEntry & ENTRY_MEMBER_MASK), 0xe);
     }
     Obj_RelocateSections(pFile, 1);
-    NNS_G2dGetUnpackedPaletteData(Archive_GetMember(pFile, 0, 0), &pPalette);
+    NNS_G2dGetUnpackedPaletteData((void *)(intptr_t)(Archive_GetMember(pFile, 0, 0)), (NNSG2dPaletteData **)(&pPalette));
     GetResourceSubBlock_CHAR(Archive_GetMember(pFile, 1, 0), &pCharacter);
-    NNS_G2dGetUnpackedScreenData(Archive_GetMember(pFile, 6, 0), &pScreen);
+    NNS_G2dGetUnpackedScreenData((void *)(intptr_t)(Archive_GetMember(pFile, 6, 0)), (NNSG2dScreenData **)(&pScreen));
     GXS_LoadBGPltt(pPalette->pData, 0, pPalette->nSize);
     GXS_LoadBG1Char(pCharacter->pData, 0, pCharacter->nSize);
     GXS_LoadBG1Scr(pScreen->aData, 0, pScreen->nSize);

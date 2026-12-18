@@ -3,6 +3,9 @@
  * matrix command at +0x10c and submit the object's queued gfx. */
 
 
+#include "nnsys/g3d/glbstate.h"
+#include "nnsys/g3d/sbc.h"
+#include "stubs.h"
 extern void MaterialColorScale_SetRgb555(unsigned int pal);
 
 

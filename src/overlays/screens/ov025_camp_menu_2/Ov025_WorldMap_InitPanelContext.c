@@ -1,6 +1,11 @@
 /* Initialises the world map's panel context: clears its transforms and brightness tweens and
  * decodes the panel widgets' transforms and resources for the game mode. */
 
+#include "nnsys/g3d/binres/res_struct_accessor.h"
+#include "nnsys/g3d/binres/res_struct.h"
+#include "nnsys/gfd/VramManager/gfd_FrameTexVramMan.h"
+#include "nitro/mi/memory.h"
+
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
@@ -56,7 +61,6 @@ extern u8 gOv025Dummy00Name[];
 extern u8 gOv025Dummy12Name[];
 extern u8 gOv025Dummy04Name[];
 
-extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern void Tween_Clear(void *tween);
 extern s32 GetFrameRateMode(void);
 
@@ -102,7 +106,7 @@ void Ov025_WorldMap_InitPanelContext(Ov008MenuContext *menu, s32 nReserved)
         break;
     }
 
-    NNS_GfdGetFrmTexVramState(context + 0x492);
+    NNS_GfdGetFrmTexVramState((NNSGfdFrmTexVramState *)(context + 0x492));
     GFXi_SaveStateTo(context + 0x49c);
     Projection_LoadDefaults(context + 1);
 
@@ -140,7 +144,7 @@ panel_loop_test:
     if (dictionary == 0) {
         value = 0xffffffff;
     } else {
-        value = NNS_G3dGetResDictIdxByName(dictionary, (const NNSG3dResName *)(gOv025Dummy00Name));
+        value = NNS_G3dGetResDictIdxByName((const NNSG3dResDict *)dictionary, (const NNSG3dResName *)(gOv025Dummy00Name));
     }
     Ov025_DecodeResourceTransform(&menu->decodedTransforms[0], resourceBase, value);
 
@@ -151,7 +155,7 @@ panel_loop_test:
     if (dictionary == 0) {
         value = 0xffffffff;
     } else {
-        value = NNS_G3dGetResDictIdxByName(dictionary, (const NNSG3dResName *)(gOv025Dummy01Name));
+        value = NNS_G3dGetResDictIdxByName((const NNSG3dResDict *)dictionary, (const NNSG3dResName *)(gOv025Dummy01Name));
     }
     Ov025_DecodeResourceTransform(&menu->decodedTransforms[1], resourceBase, value);
 
@@ -162,7 +166,7 @@ panel_loop_test:
     if (dictionary == 0) {
         value = 0xffffffff;
     } else {
-        value = NNS_G3dGetResDictIdxByName(dictionary, (const NNSG3dResName *)(gOv025Dummy02Name));
+        value = NNS_G3dGetResDictIdxByName((const NNSG3dResDict *)dictionary, (const NNSG3dResName *)(gOv025Dummy02Name));
     }
     Ov025_DecodeResourceTransform(&menu->decodedTransforms[2], resourceBase, value);
 
@@ -173,7 +177,7 @@ panel_loop_test:
     if (dictionary == 0) {
         value = 0xffffffff;
     } else {
-        value = NNS_G3dGetResDictIdxByName(dictionary, (const NNSG3dResName *)(gOv025Dummy03Name));
+        value = NNS_G3dGetResDictIdxByName((const NNSG3dResDict *)dictionary, (const NNSG3dResName *)(gOv025Dummy03Name));
     }
     Ov025_DecodeResourceTransform(&menu->decodedTransforms[3], resourceBase, value);
 
@@ -184,7 +188,7 @@ panel_loop_test:
     if (dictionary == 0) {
         value = 0xffffffff;
     } else {
-        value = NNS_G3dGetResDictIdxByName(dictionary, (const NNSG3dResName *)(gOv025Dummy04Name));
+        value = NNS_G3dGetResDictIdxByName((const NNSG3dResDict *)dictionary, (const NNSG3dResName *)(gOv025Dummy04Name));
     }
     Ov025_DecodeResourceTransform(&menu->decodedTransforms[4], resourceBase, value);
 
@@ -195,7 +199,7 @@ panel_loop_test:
     if (dictionary == 0) {
         value = 0xffffffff;
     } else {
-        value = NNS_G3dGetResDictIdxByName(dictionary, (const NNSG3dResName *)(gOv025Dummy05Name));
+        value = NNS_G3dGetResDictIdxByName((const NNSG3dResDict *)dictionary, (const NNSG3dResName *)(gOv025Dummy05Name));
     }
     Ov025_DecodeResourceTransform(&menu->decodedTransforms[5], resourceBase, value);
 
@@ -206,7 +210,7 @@ panel_loop_test:
     if (dictionary == 0) {
         value = 0xffffffff;
     } else {
-        value = NNS_G3dGetResDictIdxByName(dictionary, (const NNSG3dResName *)(gOv025Dummy09Name));
+        value = NNS_G3dGetResDictIdxByName((const NNSG3dResDict *)dictionary, (const NNSG3dResName *)(gOv025Dummy09Name));
     }
     Ov025_DecodeResourceTransform(&menu->decodedTransforms[9], resourceBase, value);
 
@@ -217,7 +221,7 @@ panel_loop_test:
     if (dictionary == 0) {
         value = 0xffffffff;
     } else {
-        value = NNS_G3dGetResDictIdxByName(dictionary, (const NNSG3dResName *)(gOv025Dummy08Name));
+        value = NNS_G3dGetResDictIdxByName((const NNSG3dResDict *)dictionary, (const NNSG3dResName *)(gOv025Dummy08Name));
     }
     Ov025_DecodeResourceTransform(&menu->decodedTransforms[8], resourceBase, value);
 
@@ -255,7 +259,7 @@ brightness_loop_test:
     if (dictionary == 0) {
         value = 0xffffffff;
     } else {
-        value = NNS_G3dGetResDictIdxByName(dictionary, (const NNSG3dResName *)(gOv025Dummy12Name));
+        value = NNS_G3dGetResDictIdxByName((const NNSG3dResDict *)dictionary, (const NNSG3dResName *)(gOv025Dummy12Name));
     }
     Ov025_DecodeResourceTransform(&menu->decodedTransforms[12], resourceBase, value);
 

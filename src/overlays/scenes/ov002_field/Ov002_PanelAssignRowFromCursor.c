@@ -37,7 +37,6 @@ typedef struct {
 
 extern Ov002PanelSession *data_ov002_0207f620;
 
-extern Ov002PanelEntry *NNS_FndGetNthListObject(void *pList, unsigned int nIndex);
 
 extern int Ov002_ClassifyCode(int *pOut, int nIndex);
 extern void Ov002_DrawListSpanStrip(int nFirst, int nLast, int nGroup, int nKind);
@@ -61,7 +60,7 @@ void Ov002_PanelAssignRowFromCursor(int nRow)
         break;
 
     case 2:
-        pEntry = NNS_FndGetNthListObject(s->aFirstList, s->bListIndex);
+        pEntry = NNS_FndGetNthListObject((NNSFndList *)(s->aFirstList), s->bListIndex);
         if (pEntry != 0) {
             Ov002_PanelAssignGroupRow(nRow, 3, pEntry->wKey);
             Ov002_PanelRepaintListGroup(s->bMode);

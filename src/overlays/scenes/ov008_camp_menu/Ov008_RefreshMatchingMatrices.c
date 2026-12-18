@@ -2,15 +2,17 @@
  * and whose stored owner key (0x148 / 0x14c) matches this node's key: its 0xae byte when flag bit
  * 4 is set, else -1. */
 
+#include "nnsys/g3d/sbc.h"
+#include "nnsys/g3d/util.h"
 #include "nitro/types.h"
 
 
 
-void Ov008_RefreshMatchingMatrices(int node) {
-    int ctx = *(int *)(*(int *)(node + 4) + 0x2c);
+void Ov008_RefreshMatchingMatrices(NNSG3dRS *state) {
+    u8 *ctx = state->pRenderObj->ptrUser;
     u32 key;
     if (*(int *)(ctx + 0x140) != 0) {
-        key = (*(u32 *)(node + 8) & 0x10) ? *(u8 *)(node + 0xae) : 0xffffffff;
+        key = (state->flag & NNS_G3D_RSFLAG_CURRENT_NODEDESC_VALID) ? state->currentNodeDesc : 0xffffffff;
         if (*(u32 *)(ctx + 0x148) == key) {
             NNS_G3dGetCurrentMtx((void *)(ctx + 0x150), (void *)0);
         }
@@ -18,7 +20,7 @@ void Ov008_RefreshMatchingMatrices(int node) {
     if (*(int *)(ctx + 0x144) == 0) {
         return;
     }
-    key = (*(u32 *)(node + 8) & 0x10) ? *(u8 *)(node + 0xae) : 0xffffffff;
+    key = (state->flag & NNS_G3D_RSFLAG_CURRENT_NODEDESC_VALID) ? state->currentNodeDesc : 0xffffffff;
     if (*(u32 *)(ctx + 0x14c) != key) {
         return;
     }

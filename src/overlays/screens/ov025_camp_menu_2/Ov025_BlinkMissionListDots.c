@@ -9,6 +9,7 @@
  * rest 0x25 / 0x23 / 0x20 / 0x22 / 0x24 (row 2).  The step tick is stored.
  */
 
+#include "nitro/os/common/tick.h"
 #include "nitro/types.h"
 
 #define BLINK_TICKS  0x1991b

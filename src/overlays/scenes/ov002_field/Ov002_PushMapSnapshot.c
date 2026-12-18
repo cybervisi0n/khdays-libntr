@@ -18,8 +18,6 @@
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int nSize);
 extern void *NNS_FndAllocFromDefaultExpHeapEx(unsigned int nSize, int nAlign);
-extern void MIi_CpuCopy16(void *pSrc, void *pDst, unsigned int nSize);
-extern void MIi_CpuClear16(int nValue, void *pDst, unsigned int nSize);
 
 
 extern int data_ov002_0207f60c;
@@ -45,5 +43,5 @@ void Ov002_PushMapSnapshot(int nKey)
         pUi[0x52] = pUi[0x52] | 1 << i;
     }
 
-    NNS_FndPrependListObject(pUi + 0x98, pNode);
+    NNS_FndPrependListObject((NNSFndList *)(pUi + 0x98), pNode);
 }

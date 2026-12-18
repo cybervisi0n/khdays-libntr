@@ -1,3 +1,5 @@
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 #include "nitro/os.h"
 
@@ -15,13 +17,11 @@ extern u16 data_ov008_02090f40[];
 extern void Ov105_WH_SetGgid(u32 value);
 
 extern u16 *StrCopy16(u16 *dst, const u16 *src);
-extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 extern void Ov105_WH_StartMeasureChannel(void);
 extern void Ov008_MissionStartTransition(void);
 extern unsigned short WH_GetBitmap(void);
 extern int Ov008_GetPeerTileUploadPending(int peerIndex);
 extern void Ov008_UploadSlotTiles(int peerIndex, u16 *name, u32 size);
-extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern void Ov008_RefreshSelectionSendBlock(void);
 extern int Ov008_MissionIsTransitionDone(void);
 extern int Ov008_SendPacket(const void *payload, u32 payloadSize);

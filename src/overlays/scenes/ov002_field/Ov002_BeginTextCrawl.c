@@ -50,7 +50,6 @@ extern Ov002SurfaceCfg data_ov002_0207dc10;
 
 extern void *G2_GetBG1ScrPtr(void);
 extern void *G2_GetBG3ScrPtr(void);
-extern void MIi_CpuCopy16(void *pSrc, void *pDst, unsigned int nSize);
 extern void TileSurface_InitAndUpload4bpp(int *pSurface, const Ov002SurfaceCfg *pCfg);
 extern void EnqueueObjGfxCommand(int *pSurface);
 extern int TextWindow_GetTextWidth(int *pSurface, int nSource);

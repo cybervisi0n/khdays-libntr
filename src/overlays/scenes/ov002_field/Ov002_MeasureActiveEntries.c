@@ -3,12 +3,12 @@
  * entry is passed to the measure helper as its third argument, alongside the shared source at
  * +0x6f0 and channel 0. */
 
+#include "stdint.h"
 #include "nnsys/g2d/g2d_Font.h"
 
 
 extern int data_ov002_0207f624;
 
-extern int NNSi_G2dFontGetTextWidth(int pSource, int nChannel, int nEntry);
 
 int Ov002_MeasureActiveEntries(int *pnMax)
 {
@@ -32,7 +32,7 @@ int Ov002_MeasureActiveEntries(int *pnMax)
             break;
         }
 
-        nValue = NNSi_G2dFontGetTextWidth(pSource, 0, nEntry);
+        nValue = NNSi_G2dFontGetTextWidth((const NNSG2dFont *)(intptr_t)pSource, 0, (const void *)(intptr_t)nEntry);
         if (nMax < nValue) {
             nMax = nValue;
         }

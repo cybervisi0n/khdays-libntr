@@ -14,6 +14,7 @@
  */
 
 
+#include "stubs.h"
 #define PACK(v) ((unsigned int)(unsigned short)((v) << 22 >> 16))
 
 void Ov002_DrawFlatRect(int nX0, int nY0, int nX1, int nY1, int nZ)

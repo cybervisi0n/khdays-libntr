@@ -1,6 +1,8 @@
 /* Handles a menu message from a peer: records its header and, by type, stores its player record,
  * input, transfer chunk or acknowledgement in the menu context. */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -74,7 +76,6 @@ typedef struct Ov008MenuContext {
 
 extern Ov008MenuContext *data_ov008_02090f00;
 extern int Ov008_IsSessionReady(void);
-extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 
 #define context data_ov008_02090f00
 

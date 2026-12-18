@@ -1,3 +1,4 @@
+#include "stdint.h"
 #include "nitro/mi/memory.h"
 #include "nnsys/g2d/load/g2d_NCL_load.h"
 typedef struct { int w[10]; } PanelCfg;
@@ -29,7 +30,7 @@ void *Ov002_SetupPartyPanel(int preloaded) {
     *(int *)(self + 0x6a4) = Obj_GetCurrent();
     if (preloaded == 0) {
         *(int *)(self + 4) = Archive_LoadFile(&gOv002UiBtlStUpBg002Path, 0xe);
-        NNS_G2dGetUnpackedPaletteData(*(int *)(self + 4), self + 8);
+        NNS_G2dGetUnpackedPaletteData((void *)(intptr_t)(*(int *)(self + 4)), (NNSG2dPaletteData **)(self + 8));
     } else {
         *(int *)(self + 0x664) = 1;
         cfg.w[8] = Ov002_Hud_GetBlock30();

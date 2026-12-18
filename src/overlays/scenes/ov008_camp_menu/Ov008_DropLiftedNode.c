@@ -18,6 +18,8 @@
  * Codegen: both inner conditions are written with the reset case first.
  */
 
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
 
 #define CATEGORY_FIXED 6
@@ -90,7 +92,6 @@ extern int   Ov008_CanPlaceRecord(Ov008MenuContext *pCtx, Ov008Message15Record *
 extern void  Ov008_ProcessAndCleanup(Ov008MenuContext *pCtx, unsigned int nPage, u32 nCol, u32 nRow); /* Ov008_ProcessAndCleanup */
 extern int   Ov008_PlaceNodeOnPage(Ov008MenuContext *pCtx, Ov008Message15Record *pRecord, u32 nPage, u32 nCol, u16 nRow); /* place at cell */
 extern void  Ov008_BumpRowCounter(Ov008MenuContext *pCtx, int nItemId, int nDelta); /* Ov008_BumpRowCounter */
-extern Ov008LiftedCell *NNS_FndGetNextListObject(void *pList, void *pObject);
 extern void  Ov008_ResetGridDrag(Ov008MenuContext *pCtx, int nArg);              /* Ov008_ResetGridDrag */
 extern void  Ov008_ClearTrackedGridCells(Ov008MenuContext *pCtx);                        /* Ov008_ClearTrackedGridCells */
 extern char  Ov008_CountGridEntriesForOwner(Ov008MenuContext *pCtx, int nItemId);           /* Ov008_CountGridEntriesForOwner */
@@ -128,8 +129,8 @@ int Ov008_DropLiftedNode(Ov008MenuContext *pCtx)
             Ov008_ProcessAndCleanup(pCtx, (u16)pCtx->nDragPage, pCtx->nHomeCol, pCtx->nHomeRow);
             Ov008_PlaceNodeOnPage(pCtx, pCtx->pListNode, pCtx->nVisiblePage, pCtx->nCursorCol, pCtx->nCursorRow);
             Ov008_BumpRowCounter(pCtx, pCtx->pListNode->nItemId, (char)1);
-            for (pCell = NNS_FndGetNextListObject(pCtx->liftedList, 0); pCell != 0;
-                 pCell = NNS_FndGetNextListObject(pCtx->liftedList, pCell)) {
+            for (pCell = NNS_FndGetNextListObject((NNSFndList *)(pCtx->liftedList), 0); pCell != 0;
+                 pCell = NNS_FndGetNextListObject((NNSFndList *)(pCtx->liftedList), pCell)) {
                 Ov008_PlaceNodeOnPage(pCtx, pCell->pRecord, pCtx->nVisiblePage, (u16)(pCtx->nCursorCol + pCell->nColOffset), pCtx->nCursorRow + pCell->nRowOffset);
                 Ov008_BumpRowCounter(pCtx, pCell->pRecord->nItemId, (char)1);
             }

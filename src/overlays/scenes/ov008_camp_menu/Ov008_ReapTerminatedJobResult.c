@@ -1,5 +1,6 @@
 /* When the background job's thread has finished, frees it and returns its result; otherwise -1. */
 
+#include "nitro/os/common/thread.h"
 extern char data_ov008_02090fb4[];
 
 extern void NNSi_FndFreeFromDefaultHeap(void *block);

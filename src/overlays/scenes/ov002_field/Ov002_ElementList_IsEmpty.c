@@ -1,5 +1,6 @@
 /* Whether the global element list is empty. */
 
+#include "stdint.h"
 #include "nnsys/fnd/list.h"
 
 
@@ -11,5 +12,5 @@ int Ov002_ElementList_IsEmpty(void) {
     if (p == 0) {
         return 0;
     }
-    return NNS_FndGetNextListObject(p, 0) == 0;
+    return NNS_FndGetNextListObject((NNSFndList *)(intptr_t)p, 0) == 0;
 }

@@ -42,8 +42,6 @@ typedef struct {
 } Ov002SceneContext;
 
 extern void TP_RequestAutoSamplingStopAsync(void);
-extern void TP_WaitBusy(int a);
-extern void TP_CheckError(int a);
 extern void Ov002_RemoveAndFreeNode(void *obj);
 extern void NNSi_FndFreeFromDefaultHeap(void *p);
 extern void FreeAllListNodeSubBuffers(TileSurface *s);
@@ -53,7 +51,7 @@ extern void VeneerTo_Obj_Destroy(void *obj);
 extern char *data_ov002_0207f62c;
 
 void Ov002_ExitDimmedScene(void) {
-    Ov002SceneContext *ctx = (Ov002SceneContext *)(&data_ov002_0207f62c)[1];
+    Ov002SceneContext *ctx = (Ov002SceneContext *)&data_ov002_0207f62c[1];
 
     TP_RequestAutoSamplingStopAsync();
     TP_WaitBusy(4);

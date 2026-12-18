@@ -1,6 +1,7 @@
 /* Draws a textured menu quad with the 3D engine (dimmed or full colour), offset by the draw origin.
  */
 
+#include "stubs.h"
 #include "nitro/types.h"
 
 typedef struct Ov008TextureParams {

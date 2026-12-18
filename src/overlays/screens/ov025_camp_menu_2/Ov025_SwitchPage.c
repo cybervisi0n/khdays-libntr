@@ -2,7 +2,9 @@
  * Points obj+0x300 at that page's list (obj+0x304 + page*0xc) and obj+0x78 at its header
  * (obj+page*4+0x7c); then refreshes every node's cached counter byte (+5) from the per-row
  * counters at obj+0x1bf0. */
-extern int *NNS_FndGetNextListObject(void *list, int obj);
+
+#include <stdint.h>
+#include "nnsys/fnd/list.h"
 
 void Ov025_SwitchPage(int param_1, int param_2) {
     int header;
@@ -20,7 +22,7 @@ void Ov025_SwitchPage(int param_1, int param_2) {
             do {
                 *(unsigned char *)((int)n + 5) =
                     *(unsigned char *)(param_1 + *(int *)(*n + 0x14) + 0x1bf0);
-                n = NNS_FndGetNextListObject(*(void **)(param_1 + 0x300), (int)n);
+                n = NNS_FndGetNextListObject(*(void **)(param_1 + 0x300), (void *)(intptr_t)((int)n));
             } while (n != 0);
         }
     }

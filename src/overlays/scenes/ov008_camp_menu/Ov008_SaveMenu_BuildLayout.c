@@ -38,8 +38,6 @@ extern void        Ov008_InitFromDescAndMark(int object,
 extern void        Ov008_LoadBlockProcessAndFree(int object, const void *resource,
                                       int value);
 extern void        Ov008_StoreWordAt0x4a50(int object, int value);
-extern void        G2x_SetBlendAlpha_(volatile void *reg, int firstTarget,
-                                     int secondTarget, int eva, int evb);
 extern int        *Ov008_FindEntryById(int object, int id);
 extern void        Ov008_ReleaseTwoSlots(int object, int *entry);
 extern Ov009Pair  *Ov008_GetEntryPos(int object, int *entry);
@@ -68,7 +66,7 @@ void Ov008_SaveMenu_BuildLayout(Ov009PageContext *context)
     Ov008_LoadBlockProcessAndFree(object, gOv008UiCmCmSavePath, 0x24);
     Ov008_StoreWordAt0x4a50(object, (int)func_ov008_020698ec);
     ClampToRange0to16At0x4628(object, 8);
-    G2x_SetBlendAlpha_((volatile void *)0x04000050, 4, 0x10, 8, 8);
+    G2_SetBlendAlpha(4, 0x10, 8, 8);
 
     entry = Ov008_FindEntryById(object, 0x0b);
     Ov008_ReleaseTwoSlots(object, entry);

@@ -2,32 +2,14 @@
  * and zero translation, and a camera on the z axis looking at the origin; then flushes the G3D
  * state. */
 
+#include "nitro/fx/fx_mtx43.h"
+#include "nnsys/g3d/glbstate.h"
+#include "nitro/fx/fx_mtx44.h"
+#include "nitro/fx/fx_mtx33.h"
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct MtxFx33 {int m[9];} MtxFx33;
-typedef struct MtxFx43 {int m[12];} MtxFx43;
-typedef struct MtxFx44 {int m[16];} MtxFx44;
-typedef struct NNSG3dGlb {
-    u32 cmd0,mtxmode_proj;
-    MtxFx44 projMtx;
-    u32 mtxmode_posvec;
-    MtxFx43 cameraMtx;
-    unsigned char opaque7c[0x18];
-    MtxFx33 prmBaseRot;
-    VecFx32 prmBaseTrans,prmBaseScale;
-    u32 prmTexImageParam,flag;
-    unsigned char opaqueD8[0x140];
-    VecFx32 cameraPos,cameraUp,cameraTarget;
-} NNSG3dGlb;
-extern NNSG3dGlb NNS_G3dGlb;
-
-
-extern void MTX_Identity33_(MtxFx33 *);
-extern void MI_Copy36B(const void *,void *);
-
-
-
 
 static inline void setProjection(int top,int bottom,int left,int right,int near,int far) {
     MTX_OrthoW(top,bottom,left,right,near,far,0x1000,&NNS_G3dGlb.projMtx);
@@ -51,10 +33,10 @@ void Ov025_SetupMenuCamera(void) {
     up.x = up.z = target.x = target.y = target.z = camera.x = camera.y = 0;
     camera.z = 0xa000;
     up.y = -0x1000;
-    NNS_G3dGlb.cameraPos = camera;
-    NNS_G3dGlb.cameraUp = up;
-    NNS_G3dGlb.cameraTarget = target;
-    MTX_LookAt(&camera,&up,&target,&NNS_G3dGlb.cameraMtx);
+    NNS_G3dGlb.camPos = camera;
+    NNS_G3dGlb.camUp = up;
+    NNS_G3dGlb.camTarget = target;
+    MTX_LookAt(&camera,&up,&target,(MtxFx43 *)&NNS_G3dGlb.cameraMtx);
     NNS_G3dGlb.flag &= ~0xe8u;
     NNS_G3dGlbFlushP();
 }

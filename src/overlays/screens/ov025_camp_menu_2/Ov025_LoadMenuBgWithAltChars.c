@@ -8,6 +8,8 @@
  * return fires when it is TRUE, so the alternate path runs for every mode EXCEPT 1.
  * Res_LoadSpriteSet takes five args; resource-cell layout matches Ov008_SetupMenuBgCells. */
 
+#include "nitro/gx/gx_load.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -25,7 +27,6 @@ extern u32   Ov025_PackHandleTag(int subfile);
 extern void *Archive_LoadFile(u32 handle, int heapId);
 extern void  GetResourceSubBlock_CHAR2(void *resource, Ov008CharacterBlock **block);
 
-extern void  GX_LoadBG3Char(const void *source, u32 offset, u32 size);
 
 extern void  NNSi_FndFreeFromDefaultHeap(void *allocation);
 

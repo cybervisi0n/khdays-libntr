@@ -1,6 +1,7 @@
 /* Draws a textured menu quad through the geometry FIFO: colour (dimmed or full), texture, polygon
  * attributes and the four textured vertices relative to the screen origin. */
 
+#include "stubs.h"
 #include "nitro/types.h"
 
 typedef struct Ov005TextureParams {u32 texImageParam,texPlttBase;} Ov005TextureParams;

@@ -10,6 +10,8 @@
  * category.
  */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 #define CATEGORY_COUNT 8
@@ -58,7 +60,6 @@ extern const Ov008CategoryFilter data_ov025_020b3d68;
 extern GameState *gGameState;
 extern int   Ov025_IsGridItemEligible(int nItemId);                          /* Ov008_IsGridItemEligible */
 extern void *NNSi_FndAllocFromDefaultExpHeap(u32 nSize);                /* AllocDefault */
-extern void  MI_CpuFill8(void *pDst, int nValue, u32 nSize);
 extern char  Ov025_CountGridEntriesForOwner(Ov008MenuContext *pCtx, int nItemId);  /* Ov008_CountGridEntriesForOwner */
 extern void  Ov025_InsertWidgetByDepth(Ov008MenuContext *pCtx, NNSFndList *pList, Ov008InventoryItem *pItem); /* append */
 

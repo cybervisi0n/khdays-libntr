@@ -1,6 +1,8 @@
 
 /* The 3-page x 8-row x 5-column panel grid also used by ov000's tally subsystem. */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 typedef struct Ov008PanelRevealCtx {
@@ -14,7 +16,6 @@ typedef struct Ov008PanelRevealCtx {
     u8  gridShadow[0x78];
 } Ov008PanelRevealCtx;
 
-extern void MI_CpuCopy8(void *src, void *dst, unsigned int n);
 extern int  Ov008_GetContext(void);
 extern int  Ov008_FindEntryById(int ctx, int id);
 extern void Ov008_SetEntrySlotsVisible(int ctx, int entry, int visible);

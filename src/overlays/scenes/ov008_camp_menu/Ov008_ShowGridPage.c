@@ -14,6 +14,8 @@
  * the store (hoisted); the page switch lists case 3 before case 2.
  */
 
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -96,7 +98,6 @@ extern void *Ov008_FindEntryByTag(int nTracker, u32 nTag);                /* ov0
 extern void  Ov008_TagTracker_InvokeCallback(int nTracker, void *pCell);             /* Ov008_TagTracker_InvokeCallback */
 extern Ov008TextureEntry *Ov008_FindEntryBy1BasedTag(Ov008MenuContext *pCtx, u32 nTag); /* Ov008_FindEntryBy1BasedTag */
 extern void  Ov008_GetTextureParams(int *pParams, int *pTexture);           /* Ov008_GetTextureParams */
-extern Ov008LiftedCell *NNS_FndGetNextListObject(void *pList, void *pObject);
 extern void  Ov008_RebuildGridHits(Ov008MenuContext *pCtx);                /* Ov008_RebuildGridHits */
 extern int   Ov008_MoveGridCursor(Ov008MenuContext *pCtx, int nColumn, int nRow, int nStep); /* move the cursor */
 
@@ -147,8 +148,8 @@ void Ov008_ShowGridPage(Ov008MenuContext *pCtx, int nPage, int bSound)
     }
     if (pCtx->pListNode != 0 && pCtx->pListNode->nPlacedSlot >= 0) {
         nPalette = nPage == pCtx->nDragPage ? PALETTE_DRAG : PALETTE_NORMAL;
-        for (pLifted = NNS_FndGetNextListObject(pCtx->liftedList, 0); pLifted != 0;
-             pLifted = NNS_FndGetNextListObject(pCtx->liftedList, pLifted)) {
+        for (pLifted = NNS_FndGetNextListObject((NNSFndList *)(pCtx->liftedList), 0); pLifted != 0;
+             pLifted = NNS_FndGetNextListObject((NNSFndList *)(pCtx->liftedList), pLifted)) {
             pCtx->gridDisplayCells[pCtx->nHomeRow + pLifted->nRowOffset][pCtx->nHomeCol + pLifted->nColOffset].nPalette = nPalette;
         }
     }

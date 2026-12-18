@@ -3,8 +3,9 @@
  * snaps the highlight box straight to the slot rect (MI_CpuCopy8 of obj+0x70+slot*0x40 into
  * obj+0x18) and shows it (Ov008_MenuCursor_UpdateShadowProj); afterwards it animates toward the slot
  * (Ov008_MenuCursor_TweenToSlot). Records the slot as the new previous. */
+#include "nitro/mi/memory.h"
+
 extern void Ov008_MenuCursor_TweenToSlot(int obj, unsigned int *rect, unsigned int mode);
-extern void MI_CpuCopy8(unsigned short *src, unsigned short *dst, int size);
 extern void Ov008_MenuCursor_UpdateShadowProj(int obj);
 
 void Ov008_MenuCursor_MoveToSlot(int obj, int slot, unsigned int mode) {

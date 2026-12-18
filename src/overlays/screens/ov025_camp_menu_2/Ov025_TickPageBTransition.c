@@ -11,6 +11,10 @@
  * Ov025_OffsetActiveListEntries is 3-arg (owner, &point, 0): the ROM's r3 at the call still holds the
  * 0x04001010 register pointer from the scroll writes, which Ghidra mistook for a 4th argument. */
 
+#include <stdint.h>
+#include "nitro/os/ARM9/cache.h"
+#include "nitro/fx/fx_cp.h"
+#include "nitro/cp/context.h"
 #include "nitro/types.h"
 
 typedef struct Point { int x, y; } Point;
@@ -32,7 +36,6 @@ typedef struct Ov008PageBCtx {
 
 extern Ov008PageBCtx *Ov025_GetPageB(void);
 
-extern void  CPi_RestoreContext(const void *ctx);
 extern void  Tween_Sample(void *tween, int *out);
 extern void  Ov025_SetCtxField962c(int a);
 extern int   Ov025_GetBlock4a80(void);
@@ -53,7 +56,7 @@ int Ov025_TickPageBTransition(void)
     struct { Point pt; int sample; } v;
     Ov008PageBCtx *ctx = Ov025_GetPageB();
 
-    CP_SaveContext(cpctx);
+    CP_SaveContext((CPContext *)cpctx);
     if (ctx->field34.bit2 == 0) {
         volatile u32 *reg = (volatile u32 *)0x04001010;
         int e2c, e2b, iVar9, inv, owner;
@@ -87,8 +90,8 @@ int Ov025_TickPageBTransition(void)
         void *p;
         ctx->field3c = ctx->field40;
         p = Ov025_LookupEntry(0x1a);
-        DC_FlushRange((u32)p, 0x800);
-        DC_FlushRange((u32)ctx->field1a8->vram, 0xa000);
+        DC_FlushRange((const void *)(intptr_t)((u32)p), 0x800);
+        DC_FlushRange((const void *)(intptr_t)((u32)ctx->field1a8->vram), 0xa000);
         p = Ov025_LookupEntry(0x1a);
         GXS_LoadBG2Scr(p, 0, 0x800);
         GXS_LoadBG2Char(ctx->field1a8->vram, 0x4000, 0xa000);
@@ -99,7 +102,7 @@ int Ov025_TickPageBTransition(void)
         reg[0] = ((ctx->field38 - 8) & 0x1ff) | (0x1ff0000 & ((ctx->field3c - 8) << 16));
         reg[1] = (ctx->field38 & 0x1ff) | (0x1ff0000 & ((ctx->field3c - 8) << 16));
     }
-    CPi_RestoreContext(cpctx);
+    CPi_RestoreContext((const CPContext *)cpctx);
     while (*(volatile u16 *)0x04000280 & 0x8000)
         ;
     return 1;

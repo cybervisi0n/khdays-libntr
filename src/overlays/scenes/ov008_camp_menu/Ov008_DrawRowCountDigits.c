@@ -15,6 +15,8 @@
  * the first loop (5040-permutation sweep).
  */
 
+#include "nnsys/g2d/g2d_Font.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -34,11 +36,6 @@ typedef struct Font {
     FontHeader *pHeader;      /* 0x00 */
 } Font;
 
-typedef struct GlyphInfo {
-    u8 pad_00[2];
-    signed char nWidth;       /* 0x02 */
-} GlyphInfo;
-
 typedef struct TileSurface {
     void *pPixels;            /* 0x00 */
     u8  pad_04[0x3c - 4];
@@ -51,8 +48,8 @@ typedef struct Ov008MenuContext {
 
 extern Font *Ov008_GetDescriptor3(void);                                   /* wide glyph set */
 extern void *Ov008_GetCtxBlock968c(void);                                   /* Ov008_GetCtxBlock968c */
-                       /* glyph index of a character */
-extern GlyphInfo *NNS_G2dFontGetCharWidthsFromIndex(Font *pFont, u32 nGlyph);                 /* glyph info */
+
+
 
 void Ov008_DrawRowCountDigits(Ov008MenuContext *pCtx, int nRow, int nPlaced, int nOwned)
 {
@@ -72,11 +69,11 @@ void Ov008_DrawRowCountDigits(Ov008MenuContext *pCtx, int nRow, int nPlaced, int
     do {
         nDigit = nOwned % 10;
         nDigit += '0';
-        nGlyph = NNS_G2dFontFindGlyphIndex(pFont, nDigit);
+        nGlyph = NNS_G2dFontFindGlyphIndex((const NNSG2dFont *)pFont, nDigit);
         if (nGlyph == GLYPH_MISSING) {
             nGlyph = pFont->pHeader->nDefaultGlyph;
         }
-        nLeft = nX - NNS_G2dFontGetCharWidthsFromIndex(pFont, nGlyph)->nWidth;
+        nLeft = nX - NNS_G2dFontGetCharWidthsFromIndex((const NNSG2dFont *)pFont, nGlyph)->charWidth;
         Obj_ForwardInnerPayload(&pCtx->panelSurfaceA, nLeft + 1, nY + 4, 0xf0, nDigit);
         Obj_ForwardInnerPayload(&pCtx->panelSurfaceA, nLeft, nY + 3, 0xf1, nDigit);
         nX -= DIGIT_STEP;
@@ -92,11 +89,11 @@ void Ov008_DrawRowCountDigits(Ov008MenuContext *pCtx, int nRow, int nPlaced, int
         do {
             nDigit2 = nSpare % 10;
             nDigit2 += '0';
-            nGlyph = NNS_G2dFontFindGlyphIndex(pFont, nDigit2);
+            nGlyph = NNS_G2dFontFindGlyphIndex((const NNSG2dFont *)pFont, nDigit2);
             if (nGlyph == GLYPH_MISSING) {
                 nGlyph = pFont->pHeader->nDefaultGlyph;
             }
-            nLeft2 = nX - NNS_G2dFontGetCharWidthsFromIndex(pFont, nGlyph)->nWidth;
+            nLeft2 = nX - NNS_G2dFontGetCharWidthsFromIndex((const NNSG2dFont *)pFont, nGlyph)->charWidth;
             Obj_ForwardInnerPayload(&pCtx->panelSurfaceA, nLeft2 + 1, nY + 4, 0xf2, nDigit2);
             Obj_ForwardInnerPayload(&pCtx->panelSurfaceA, nLeft2, nY + 3, 0xf3, nDigit2);
             nX -= DIGIT_STEP;

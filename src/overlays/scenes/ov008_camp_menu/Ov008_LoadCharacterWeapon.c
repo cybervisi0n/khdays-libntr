@@ -1,3 +1,4 @@
+#include "nitro/os/common/printf.h"
 
 extern void *Archive_LoadFile(void *path, int heap);
 extern void Ov008_PackTableRow(void *dst, void *file, int slot, int arg);

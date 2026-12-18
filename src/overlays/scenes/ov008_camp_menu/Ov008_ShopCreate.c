@@ -14,6 +14,8 @@
  * the tick function 02087cac.
  */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 #define CONTEXT_SIZE   0xc608
@@ -51,7 +53,6 @@ typedef struct Ov008PanelContext {
 
 extern Ov008PanelContext *data_ov008_02090fac;
 extern void *NNSi_FndGetCurrentRootHeap(void);
-extern void  MI_CpuFill8(void *pDst, int nValue, u32 nSize);
 extern u32   GameState_GetField(int nField, int nBits);                        /* GameState_GetField */
 extern int   GetLanguage(void);
 extern void  Ov008_SetupShopDisplay(void);                                   /* Ov008_SetupShopDisplay */

@@ -11,7 +11,6 @@
 #include "nitro/mi/memory.h"
 
 
-extern void MIi_CpuClear16(int val, void *dst, int size);
 extern void INITi_CpuClear32_0x01ff86fc(int val, void *dst, int count);
 extern int  data_ov002_0207fa00;
 

@@ -22,5 +22,5 @@ void Ov002_InitAndAppendTracker(int *param_1, int param_2, unsigned char param_3
         entry = Ov002_FindEntryByTag((int)param_1, param_7);
     }
     *(int *)(param_2 + 0x28) = entry;
-    NNS_FndAppendListObject(param_1, (void *)param_2);
+    NNS_FndAppendListObject((NNSFndList *)param_1, (void *)param_2);
 }

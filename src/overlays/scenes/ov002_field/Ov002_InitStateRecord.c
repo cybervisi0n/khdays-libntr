@@ -16,7 +16,6 @@
 #include "nitro/types.h"
 
 extern void INITi_CpuClear32_0x01ff86fc(int val, void *dst, int count);
-extern void MIi_CpuClear16(int val, void *dst, int size);
 extern void Ov002_SetStateRecordStage(void);
 extern int  data_ov002_0207fa00;
 

@@ -28,7 +28,6 @@ typedef void (*fn1)(int);
 struct key { unsigned short a, b, c, d; };
 struct bit0 { unsigned int b : 1; };
 extern int Ov002_FlushOrRegisterBlock(int obj, struct key *out);
-extern void *NNS_FndGetNextListObject(void *list, void *prev);
 extern int Ov002_IsPointInBox(unsigned int a, unsigned int b, int e);
 void Ov002_ResolveHoveredEntryAndNotify(unsigned int *param_1, unsigned int param_2, unsigned int param_3,
                          unsigned int param_4) {
@@ -41,8 +40,8 @@ void Ov002_ResolveHoveredEntryAndNotify(unsigned int *param_1, unsigned int para
     if ((k.c ^ snap->c) == 0) goto done;
     if (k.c != 0) {
         if (k.d == 0) {
-            for (e = (int)NNS_FndGetNextListObject(param_1, 0); e != 0;
-                 e = (int)NNS_FndGetNextListObject(param_1, (void *)e)) {
+            for (e = (int)NNS_FndGetNextListObject((NNSFndList *)param_1, 0); e != 0;
+                 e = (int)NNS_FndGetNextListObject((NNSFndList *)param_1, (void *)e)) {
                 if (*(int *)(e + 0x24) != 0 && ((struct bit0 *)(e + 0x20))->b == 0 &&
                     Ov002_IsPointInBox(k.a, k.b, e)) {
                     MI_CpuCopy8(&k, snap, 8);

@@ -17,6 +17,8 @@
  * `addne; moveq` (the zero-branch-first spelling gives `moveq; addne`).
  */
 
+#include "nnsys/g3d/binres/res_struct_accessor.h"
+#include "nnsys/g3d/binres/res_struct.h"
 typedef struct {
     int  value;
     char name1[0x10];

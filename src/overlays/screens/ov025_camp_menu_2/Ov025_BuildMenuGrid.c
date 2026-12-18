@@ -24,9 +24,11 @@
  * it produced seven adjacent-instruction differences that all read like irreducible scheduler
  * noise -- they were one wrong source form. */
 
+#include "nnsys/fnd/list.h"
+#include "nitro/mi/memory.h"
+
 #include "game/engine.h"
 
-extern void *MI_CpuFill8(void *dst, unsigned char v, unsigned int n);
 extern int Ov025_LookupTypeCode(int a);
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
 extern void Ov025_GetGridMaskExtent(int a, short *out1, short *out2);

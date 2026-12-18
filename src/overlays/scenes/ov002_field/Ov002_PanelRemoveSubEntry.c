@@ -13,13 +13,6 @@ typedef struct {
 } Ov002PanelEntry;
 
 typedef struct {
-    void *pHead;
-    void *pTail;
-    u16 nCount;
-    u16 nLinkOffset;
-} NNSFndList;
-
-typedef struct {
     u8 pad0000[0x480];
     NNSFndList lists[3];            /* +0x480 */
     Ov002PanelEntry *pCachedEntry;  /* +0x4a4 */
@@ -29,8 +22,6 @@ typedef struct {
 
 extern Ov002PanelSession *data_ov002_0207f620;
 
-extern Ov002PanelEntry *NNS_FndGetNextListObject(NNSFndList *pList,
-                                                 Ov002PanelEntry *pPrev);
 
 extern int Ov002_CountSecondListEntries(void);
 

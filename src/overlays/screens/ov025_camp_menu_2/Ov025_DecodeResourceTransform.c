@@ -1,12 +1,11 @@
 /* Decodes one variable-size resource transform record into scale, rotation, and translation fields,
  * applying identity defaults for omitted components. */
 
+#include "nitro/mi/memory.h"
+#include "nitro/fx/fx_mtx33.h"
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct MtxFx33 {
-    int m[9];
-} MtxFx33;
 
 typedef struct Ov008DecodedTransform {
     u32 resourceIndex;
@@ -15,8 +14,6 @@ typedef struct Ov008DecodedTransform {
     VecFx32 translation;
 } Ov008DecodedTransform;
 
-extern void MI_CpuFill8(void *dst, int value, unsigned int size);
-extern void MTX_Identity33_(MtxFx33 *matrix);
 
 static inline u32 *GetTransformIndexEntry(u8 *dictionaryBase, u32 recordIndex)
 {
@@ -70,14 +67,14 @@ transform_found:
         } else {
             short *matrixValues = (short *)payload;
             MTX_Identity33_(&outTransform->rotation);
-            outTransform->rotation.m[1] = matrixValues[0];
-            outTransform->rotation.m[2] = matrixValues[1];
-            outTransform->rotation.m[3] = matrixValues[2];
-            outTransform->rotation.m[4] = matrixValues[3];
-            outTransform->rotation.m[5] = matrixValues[4];
-            outTransform->rotation.m[6] = matrixValues[5];
-            outTransform->rotation.m[7] = matrixValues[6];
-            outTransform->rotation.m[8] = matrixValues[7];
+            outTransform->rotation.a[1] = matrixValues[0];
+            outTransform->rotation.a[2] = matrixValues[1];
+            outTransform->rotation.a[3] = matrixValues[2];
+            outTransform->rotation.a[4] = matrixValues[3];
+            outTransform->rotation.a[5] = matrixValues[4];
+            outTransform->rotation.a[6] = matrixValues[5];
+            outTransform->rotation.a[7] = matrixValues[6];
+            outTransform->rotation.a[8] = matrixValues[7];
             payload += 4;
         }
     }

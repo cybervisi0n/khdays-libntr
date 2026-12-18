@@ -18,6 +18,12 @@ void NNS_FndAppendDoubleListObject(void *list, void *object)
     (void)list; (void)object;
 }
 
+int SND_RegisterSeq(const void *path, int arg)
+{
+    (void)path; (void)arg;
+    return 0;
+}
+
 void GX_SendFifoWords(unsigned int command, const void *src, unsigned int words)
 {
     (void)command; (void)src; (void)words;

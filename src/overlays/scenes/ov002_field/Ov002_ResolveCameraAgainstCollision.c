@@ -79,7 +79,7 @@ int Ov002_ResolveCameraAgainstCollision(VecFx32 *pOutFocus, VecFx32 *pOutCamera,
     vFocus = *pFocus;
     nResult = 0;
     if (nPlayer < 0 || nWorldId < 0) {
-        return;
+        return nResult;
     }
 
     if (GetEntryField20ByIndex(nPlayer) != 0) {

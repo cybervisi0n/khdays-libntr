@@ -14,11 +14,11 @@
 #include "nitro/types.h"
 
 extern int ScriptVm_ReadOperandInt(void *vm, char *operand);
-extern void Ov002_ResetPendingIds(void *items, int count);
+extern void Ov002_ResetPendingIds(const int *items, int count);
 extern u8 data_0204c240;
 
 int Ov002_CmdApplyOperandList(void *vm, char *table) {
-    void *items[8];
+    int items[8];
     int count;
     int i;
     char *first = table;
@@ -27,7 +27,7 @@ int Ov002_CmdApplyOperandList(void *vm, char *table) {
     count = ScriptVm_ReadOperandInt(vm, first);
     if ((data_0204c240 & 4) == 0) {
         for (i = 0; i < count; i++) {
-            void *x = ScriptVm_ReadOperandInt(vm, table);
+            int x = ScriptVm_ReadOperandInt(vm, table);
             table += 8;
             items[i] = x;
         }

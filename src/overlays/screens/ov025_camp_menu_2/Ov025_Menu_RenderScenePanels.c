@@ -15,13 +15,14 @@
  * scale constants Ghidra threads into SubmitObjectGfx are only live on the state-0xd path.
  */
 
+#include "nitro/fx/fx_mtx43.h"
+
 #include "nitro/types.h"
 
 extern void Sequence_UpdateTracks(u16 *node, int scrollBase);
 extern void Scene_DrawNode(u16 *node);
 extern int  Anim_GetFrame(u16 *node, int a);
 extern void Ov025_WidgetScrollCommit(int panel, int out, int scrollBase, int frame);
-extern void MTX_ScaleApply43(int *dst, u32 *src, int sx, int sy, int sz);
 extern void Ov025_SetMatrix43(void *panel, void *mtx);
 extern void Ov025_SubmitObjectGfx(u8 *panel);
 
@@ -37,7 +38,7 @@ void Ov025_Menu_RenderScenePanels(int obj)
         scrollBase = *(int *)(obj + 0x1b0);
         Ov025_WidgetScrollCommit(obj + 0x1b8, obj + 0x480, scrollBase, frame);
         if (*(int *)(obj + 0x524) == 0xd) {
-            MTX_ScaleApply43((int *)(obj + 0x150), (u32 *)(obj + 0x150), 0x64000, 0x64000, 0x64000);
+            MTX_ScaleApply43((const MtxFx43 *)(obj + 0x150), (MtxFx43 *)(obj + 0x150), 0x64000, 0x64000, 0x64000);
         }
         Ov025_SetMatrix43((void *)(obj + 0x1b8), (void *)(obj + 0x150));
         Ov025_SubmitObjectGfx((u8 *)(obj + 0x1b8));
@@ -47,7 +48,7 @@ void Ov025_Menu_RenderScenePanels(int obj)
         scrollBase = *(int *)(obj + 0x1b0);
         Ov025_WidgetScrollCommit(obj + 0x31c, obj + 0x480, scrollBase, frame);
         if (*(int *)(obj + 0x524) == 0xd) {
-            MTX_ScaleApply43((int *)(obj + 0x180), (u32 *)(obj + 0x180), 0x64000, 0x64000, 0x64000);
+            MTX_ScaleApply43((const MtxFx43 *)(obj + 0x180), (MtxFx43 *)(obj + 0x180), 0x64000, 0x64000, 0x64000);
         }
         Ov025_SetMatrix43((void *)(obj + 0x31c), (void *)(obj + 0x180));
         Ov025_SubmitObjectGfx((u8 *)(obj + 0x31c));

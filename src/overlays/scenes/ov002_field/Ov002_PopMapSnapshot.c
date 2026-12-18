@@ -17,8 +17,6 @@
 #include "nnsys/fnd/list.h"
 
 
-extern void *NNS_FndGetNextListObject(void *pList, void *pObj);
-extern void MIi_CpuCopy16(void *pSrc, void *pDst, unsigned int nSize);
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);
 
 
@@ -31,7 +29,7 @@ void Ov002_PopMapSnapshot(void)
     unsigned char *pUi;
 
     pUi = *(unsigned char **)&data_ov002_0207f60c;
-    pNode = (unsigned char *)NNS_FndGetNextListObject(pUi + 0x98, 0);
+    pNode = (unsigned char *)NNS_FndGetNextListObject((NNSFndList *)(pUi + 0x98), 0);
     if (pNode == 0) {
         return;
     }
@@ -53,7 +51,7 @@ void Ov002_PopMapSnapshot(void)
         }
     }
 
-    NNS_FndRemoveListObject(pUi + 0x98, pNode);
+    NNS_FndRemoveListObject((NNSFndList *)(pUi + 0x98), pNode);
     if (pNode != 0) {
         NNSi_FndFreeFromDefaultHeap(pNode);
     }

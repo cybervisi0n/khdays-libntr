@@ -5,6 +5,8 @@
  * (02084d50: its CHAR block 020119d4 is flushed from the cache and sent to BG3), else from the
  * member's own character block (GX_LoadBG3Char); the files are freed again. */
 
+#include "nitro/gx/gx_load.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -27,7 +29,6 @@ extern void *Archive_LoadFile(u32 nTag, int nHeap);                    /* Res_Op
 extern void  GetResourceSubBlock_CHAR2(void *pFile, Ov008CharacterBlock **ppBlock); /* GetResourceSubBlock_CHAR2 */
 
 
-extern void  GX_LoadBG3Char(const void *pSource, u32 nOffset, u32 nSize);
 extern void  NNSi_FndFreeFromDefaultHeap(void *pBlock);
 
 void Ov025_Tutorial_LoadBackground(void)

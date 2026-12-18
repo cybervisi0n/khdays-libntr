@@ -38,14 +38,8 @@ extern void Ov002_DrawFlatRect(int nX0, int nY0, int nX1, int nY1, int nZ);
 extern void *Ov002_GetWord20(int nHandle);
 extern void Camera_CommitMatrices(void *pCam);          /* commit the matrices */
 
-extern char data_0204739c[];                    /* projection matrix output */
 extern int data_ov002_0207db5c[];               /* the fixed secondary target */
 extern int data_ov002_0207f600;                 /* slot holding the scene context */
-
-extern struct {
-    char         _p00[0xd4];
-    unsigned int flags;                         /* +0xd4 */
-} NNS_G3dGlb;
 
 void Ov002_UpdateSceneFrame(void)
 {
@@ -73,8 +67,8 @@ void Ov002_UpdateSceneFrame(void)
         VecFx32 vTarget = {0, 0, 0};
 
         pCtx = (int *)data_ov002_0207f600;
-        MTX_OrthoW(0, 0x3000, 0, 0x4000, 0, 0x1000, 0x400000, data_0204739c);
-        NNS_G3dGlb.flags &= ~0x50;
+        MTX_OrthoW(0, 0x3000, 0, 0x4000, 0, 0x1000, 0x400000, &NNS_G3dGlb.projMtx);
+        NNS_G3dGlb.flag &= ~0x50;
 
         nHalfX = (int)*(short *)((char *)pCtx + 0x14)
                  * *(int *)((char *)pCtx + 0x28) / 2;

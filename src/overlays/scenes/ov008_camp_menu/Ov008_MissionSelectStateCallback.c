@@ -1,3 +1,5 @@
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 #include "game/ov008_camp_menu.h"
@@ -14,7 +16,6 @@ extern void Ov105_WH_SetSsid(u8 *mode, int value);
 extern int Ov105_WH_ChildConnect(int value, MissionRecord *record);
 extern void Ov105_WH_SetReceiver(MissionCallback callback);
 extern u16 Ov105_WH_GetLastError(void);
-extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern void Ov008_MissionIdleStateNoOp(void);
 extern void Ov008_UpdateSlotCache_2(void);
 extern void Ov008_MissionUpdateSelectionState(void);

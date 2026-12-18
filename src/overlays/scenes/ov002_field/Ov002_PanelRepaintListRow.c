@@ -24,13 +24,6 @@
 #include "nitro/types.h"
 
 typedef struct {
-    void *pHead;
-    void *pTail;
-    u16 nCount;
-    u16 nLinkOffset;
-} NNSFndList;
-
-typedef struct {
     u16 nKey;               /* +0x00 */
     u16 nTag;               /* +0x02 */
     int nState;             /* +0x04 */
@@ -46,7 +39,6 @@ extern Ov002PanelSession *data_ov002_0207f620;
 extern int data_ov002_0207de50[];
 extern int data_ov002_0207de60[];
 
-extern Ov002PanelEntry *NNS_FndGetNthListObject(NNSFndList *pList, u16 nIndex);
 extern int Ov002_PanelFindGroupSlot(int nGroup, int nKey);
 extern void Ov002_PanelWriteSlotLabel(int nSlot, int nColumn, int nTile,
                                 int nPalette, int bRightAlign);

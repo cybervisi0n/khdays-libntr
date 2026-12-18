@@ -1,6 +1,5 @@
 #include "nitro/mi/memory.h"
 extern void Ov002_NotifyAllEventEntries(void);
-extern void MIi_CpuClear16(int value, void *dst, int size);
 extern char *data_ov002_0207fa04;
 /* Run the pre-step, then (unless already in state 2) enter it and blank the 8-byte id array. */
 

@@ -1,6 +1,8 @@
 /* Sends the session snapshot to the peers in chunks (host) or receives it (clients): player
  * records, thresholds, rules and configuration, then moves on once everyone has it. */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -70,7 +72,6 @@ extern void Ov008_UpdateCursorSprite(void);
 extern int Ov008_IsSessionReady(void);
 extern u32 Ov008_GetSlotPresenceMask(void);
 extern void Ov008_SendMenuMessage(u8 messageType);
-extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 extern void Ov008_WaitForSnapshotTransferState(void);
 
 void *Ov008_TransferSessionSnapshotState(void)

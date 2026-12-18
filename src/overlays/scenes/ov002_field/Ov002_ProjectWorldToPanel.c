@@ -17,10 +17,6 @@
 #include "nitro/fx/fx.h"
 
 typedef struct {
-    fx32 a[16];
-} MtxFx44;
-
-typedef struct {
     char pad000[0x14];
     VecFx32 vTarget;
     VecFx32 vEye;

@@ -11,6 +11,7 @@
  * arguments this state actually sets; the trailing register args they also read are left as the
  * caller's residue, matching the ROM. */
 
+#include "nnsys/fnd/list.h"
 #include "nitro/types.h"
 
 typedef struct Ov008State {
@@ -43,7 +44,7 @@ int Ov025_TickMenuState(Ov008State *p, int a2, int a3, int a4)
     switch (p->state) {
     case 0:
         Ov025_SetupSubBgLayers();
-        NNS_FndInitList((char *)p + 0x1cc, 0x24);
+        NNS_FndInitList((NNSFndList *)(p + 0x1cc), 0x24);
         Tween_Clear((char *)p + 0x1c);
         *(int *)((char *)p + 0xc) = 1;
         Ov025_AcquireMsgDb(0x15);

@@ -7,6 +7,7 @@
  * memory, then frees the per-surface sub-buffers.
  */
 
+#include "nitro/os/ARM9/cache.h"
 #include "nitro/gx/gx_load.h"
 
 

@@ -2,6 +2,8 @@
  * (dimming the main screen in the save mode), then runs the update callbacks, dropping the ones
  * that finish. */
 
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -23,11 +25,9 @@ extern int data_ov025_020b5744[];
 #define CTXV (*(volatile int *)((char *)data_ov025_020b5744 + 4))
 
 
-extern void CPi_RestoreContext(void *context);
 extern void Tween_Sample(void *value, void *state);
 extern int Ov025_GetCtxField95cc(void);
 extern int Ov025_IsContextMode4(void);
-extern void *NNS_FndGetNextListObject(void *list, void *previous);
 extern void Ov025_ListRemoveAndFree(void *node);
 
 #define REG_DIV_CNT (*(volatile u16 *)0x04000280)
@@ -45,11 +45,11 @@ void Ov025_UpdateBrightnessAndCallbacks(void)
     if (((Ov008DisplayFlags *)(CTXV + 0x95f0))->bits.skipBrightnessUpdate == 0) {
         int tweenContext;
 
-        CP_SaveContext(cpContext);
+        CP_SaveContext((CPContext *)cpContext);
         tweenContext = CTXV;
         Tween_Sample((void *)(tweenContext + 0x95d8),
                       (void *)(tweenContext + 0x95d4));
-        CPi_RestoreContext(cpContext);
+        CPi_RestoreContext((const CPContext *)cpContext);
 
         divControl = &REG_DIV_CNT;
         while ((*divControl & 0x8000) != 0) {

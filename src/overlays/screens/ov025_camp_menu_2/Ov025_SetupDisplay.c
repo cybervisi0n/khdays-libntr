@@ -18,7 +18,6 @@ static volatile u16 *const REG_DB_BG1CNT = (volatile u16 *)0x0400100a;
 static volatile u16 *const REG_DB_BG2CNT = (volatile u16 *)0x0400100c;
 static volatile u16 *const REG_DB_BG3CNT = (volatile u16 *)0x0400100e;
 
-extern void  GXS_SetGraphicsMode(int nMode);
 extern void  Ov002_SetDisplaySwap(int bTop);                         /* ov002: put the display on the top screen */
 
 void Ov025_SetupDisplay(void)

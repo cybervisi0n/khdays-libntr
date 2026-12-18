@@ -1,10 +1,11 @@
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 #include "game/ov008_camp_menu.h"
 #define MISSION_CONTEXT (data_ov008_02090f24.pContext)
 extern int Game_PollSceneAlive(void);
 extern void Obj_SetField14(void *instance, void (*callback)(void));
-extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern void Ov008_MissionDriveSound(void);
 extern void Ov008_MissionSelectStateCallback(void);
 extern void Ov008_MissionSceneIdleCallback(void);

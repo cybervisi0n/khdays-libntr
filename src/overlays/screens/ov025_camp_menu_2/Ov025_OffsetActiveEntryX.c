@@ -1,6 +1,9 @@
 /* Moves every visible layout entry horizontally by an offset from its base position (or from zero),
  * keeping its height. */
 
+#include "nnsys/fnd/list.h"
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 typedef struct Point {
@@ -13,9 +16,6 @@ typedef struct Ov008ListEntry {
     u32 flags;
 } Ov008ListEntry;
 
-extern void *NNS_FndGetNextListObject(void *list, void *previous);
-extern void MI_CpuFill8(void *destination, int value, int size);
-extern void MI_CpuCopy8(const void *source, void *destination, int size);
 extern Point *Ov025_ApplyFirstValidSlot(int owner, Ov008ListEntry *entry);
 extern Point *Ov025_GetEntryBlock2c(int owner, Ov008ListEntry *entry);
 extern void Ov025_ReleaseTwoSlotsEx(

@@ -8,6 +8,9 @@
  *   Attract states {4,5,6,7}: main-pack cells idx 3, then idx 4, then idx 2; language variant
  *     uses sub-resource 4. Other states do nothing but free the pack. */
 
+#include <stdint.h>
+#include "nitro/gx/gx_load.h"
+
 #include "game/engine.h"
 #include "game/archive.h"
 
@@ -17,12 +20,7 @@ struct Cell { int f0; struct Src *pChar; struct Src *pPltt; };
 extern int  *data_ov008_02090fa4;
 extern void *Archive_LoadFile(unsigned int entry, int mode, int a);      /* Archive_LoadFile */
      /* func_02007154 */
-extern void  GX_LoadBG1Char(void *src, int off, unsigned int len);
-extern void  GXS_LoadBG1Char(void *src, int off, unsigned int len);
-extern void  GX_LoadBG2Char(void *src, int off, unsigned int len);
-extern void  GXS_LoadBG2Char(void *src, int off, unsigned int len);
-extern void  GX_LoadBG0Char(void *src, int off, unsigned int len);          /* func_0200770c */
-extern void  GXS_LoadBGPltt(unsigned int src, int off, unsigned int len);
+/* func_0200770c */
 extern void  NNSi_FndFreeFromDefaultHeap(void *p);
 
 void Ov008_UploadTextCells(int state, int p2, int p3, int param4) {
@@ -45,49 +43,49 @@ void Ov008_UploadTextCells(int state, int p2, int p3, int param4) {
     case 13:
     case 14:
         Res_LoadSpriteSet(&info1, piVar1, -1, 1, 1);
-        GX_LoadBGPltt(info1.pPltt->a[3], 0, info1.pPltt->a[2]);
+        GX_LoadBGPltt((const void *)(intptr_t)(info1.pPltt->a[3]), 0, info1.pPltt->a[2]);
         iVar2 = GetLanguage() == 1;
         if (iVar2) {
-            GX_LoadBG1Char(info1.pChar->a[5], 0, info1.pChar->a[4]);
+            GX_LoadBG1Char((const void *)(intptr_t)(info1.pChar->a[5]), 0, info1.pChar->a[4]);
         } else {
             unsigned int b = (unsigned int)data_ov008_02090fa4[1] + 0x8000;
             piVar3 = (struct Cell *)Archive_LoadFile(((b & 0xfffffc) << 7) | 0x80000003, 0xe, b);
             Res_LoadSpriteSet(&info2, piVar3, -1, 0, -1);
-            GX_LoadBG1Char(info2.pChar->a[5], 0, info2.pChar->a[4]);
+            GX_LoadBG1Char((const void *)(intptr_t)(info2.pChar->a[5]), 0, info2.pChar->a[4]);
             if (piVar3 != 0) {
                 NNSi_FndFreeFromDefaultHeap(piVar3);
             }
         }
         Res_LoadSpriteSet(&info1, piVar1, -1, 0, 0);
-        GXS_LoadBGPltt(info1.pPltt->a[3], 0, info1.pPltt->a[2]);
-        GXS_LoadBG1Char(info1.pChar->a[5], 0, info1.pChar->a[4]);
+        GXS_LoadBGPltt((const void *)(intptr_t)(info1.pPltt->a[3]), 0, info1.pPltt->a[2]);
+        GXS_LoadBG1Char((const void *)(intptr_t)(info1.pChar->a[5]), 0, info1.pChar->a[4]);
         goto done;
     case 4:
     case 5:
     case 6:
     case 7:
         Res_LoadSpriteSet(&info1, piVar1, -1, 3, 3);
-        GX_LoadBGPltt(info1.pPltt->a[3], 0, info1.pPltt->a[2]);
+        GX_LoadBGPltt((const void *)(intptr_t)(info1.pPltt->a[3]), 0, info1.pPltt->a[2]);
         iVar2 = GetLanguage() == 1;
         if (iVar2) {
-            GX_LoadBG1Char(info1.pChar->a[5], 0, info1.pChar->a[4]);
-            GX_LoadBG2Char(info1.pChar->a[5], 0, info1.pChar->a[4]);
+            GX_LoadBG1Char((const void *)(intptr_t)(info1.pChar->a[5]), 0, info1.pChar->a[4]);
+            GX_LoadBG2Char((const void *)(intptr_t)(info1.pChar->a[5]), 0, info1.pChar->a[4]);
         } else {
             unsigned int b = (unsigned int)data_ov008_02090fa4[1] + 0x8000;
             piVar3 = (struct Cell *)Archive_LoadFile(((b & 0xfffffc) << 7) | 0x80000004, 0xe, b);
             Res_LoadSpriteSet(&info2, piVar3, -1, 0, -1);
-            GX_LoadBG1Char(info2.pChar->a[5], 0, info2.pChar->a[4]);
-            GX_LoadBG2Char(info2.pChar->a[5], 0, info2.pChar->a[4]);
+            GX_LoadBG1Char((const void *)(intptr_t)(info2.pChar->a[5]), 0, info2.pChar->a[4]);
+            GX_LoadBG2Char((const void *)(intptr_t)(info2.pChar->a[5]), 0, info2.pChar->a[4]);
             if (piVar3 != 0) {
                 NNSi_FndFreeFromDefaultHeap(piVar3);
             }
         }
         Res_LoadSpriteSet(&info1, piVar1, -1, 4, -1);
-        GX_LoadBG0Char(info1.pChar->a[5], 0, info1.pChar->a[4]);
+        GX_LoadBG0Char((const void *)(intptr_t)(info1.pChar->a[5]), 0, info1.pChar->a[4]);
         Res_LoadSpriteSet(&info1, piVar1, -1, 2, 2);
-        GXS_LoadBGPltt(info1.pPltt->a[3], 0, info1.pPltt->a[2]);
-        GXS_LoadBG1Char(info1.pChar->a[5], 0, info1.pChar->a[4]);
-        GXS_LoadBG2Char(info1.pChar->a[5], 0, info1.pChar->a[4]);
+        GXS_LoadBGPltt((const void *)(intptr_t)(info1.pPltt->a[3]), 0, info1.pPltt->a[2]);
+        GXS_LoadBG1Char((const void *)(intptr_t)(info1.pChar->a[5]), 0, info1.pChar->a[4]);
+        GXS_LoadBG2Char((const void *)(intptr_t)(info1.pChar->a[5]), 0, info1.pChar->a[4]);
         goto done;
     default:
         break;

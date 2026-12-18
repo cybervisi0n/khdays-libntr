@@ -8,7 +8,6 @@ extern int data_ov002_0207f99c;
 
 extern void Ov002_FreeCueTable(void);
 extern void VeneerTo_Obj_Destroy(int handle);
-extern void *NNS_FndGetNextListObject(void *list, void *obj);
 extern void NNSi_FndFreeFromDefaultHeap(void *p);
 
 void Ov002_TeardownSession(void) {
@@ -18,9 +17,9 @@ void Ov002_TeardownSession(void) {
     Ov002_FreeCueTable();
     VeneerTo_Obj_Destroy(*(int *)self);
 
-    node = (void **)NNS_FndGetNextListObject(self + 8, 0);
+    node = (void **)NNS_FndGetNextListObject((NNSFndList *)(self + 8), 0);
     while (node != 0) {
-        void **next = (void **)NNS_FndGetNextListObject(self + 8, node);
+        void **next = (void **)NNS_FndGetNextListObject((NNSFndList *)(self + 8), node);
 
         if (node != 0) {
             NNSi_FndFreeFromDefaultHeap(node);

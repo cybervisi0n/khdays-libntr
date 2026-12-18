@@ -8,6 +8,8 @@
  * BG1..BG3 get their control words (0x4604 / 0x4c00 / 0x4e00 over the two preserved bits), the
  * 95d0 mode becomes 1 (02084ab4) and the first BG1 character tile is cleared. */
 
+#include "nnsys/gfd/VramManager/gfd_FramePlttVramMan.h"
+#include "nnsys/gfd/VramManager/gfd_FrameTexVramMan.h"
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -27,7 +29,6 @@ static volatile u16 *const REG_POWCNT1 = (volatile u16 *)0x04000304;
 
 
 
-extern void  G3X_SetClearColor(int nColour, int nAlpha, int nDepth, int nPolyId, int bFog);
 
 
 

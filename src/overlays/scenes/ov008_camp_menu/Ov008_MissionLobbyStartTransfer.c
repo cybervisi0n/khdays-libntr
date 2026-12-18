@@ -1,3 +1,5 @@
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 #include "game/ov008_camp_menu.h"
@@ -28,7 +30,6 @@ typedef struct SessionSlotInfo {
 } SessionSlotInfo;
 
 #define MISSION_CONTEXT (data_ov008_02090f24.pContext)
-extern void  MI_CpuFill8(void *pDst, int nValue, u32 nSize);
 extern SessionSlotInfo *Slot4_GetIfOccupied(int nSlot);                 /* Slot4_GetIfOccupied */
 extern int   Ov008_CharacterToSelectPlace(int nMemberKind);                /* member kind -> packet target */
 extern void *Ov008_MissionLobbyPoll(void);                           /* Ov008_MissionLobbyPoll */

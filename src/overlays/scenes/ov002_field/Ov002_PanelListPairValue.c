@@ -13,13 +13,6 @@
 #include "nitro/types.h"
 
 typedef struct {
-    void *pHead;
-    void *pTail;
-    u16 nCount;
-    u16 nLinkOffset;
-} NNSFndList;
-
-typedef struct {
     u16 nKey;               /* +0x00 */
     u16 nTag;               /* +0x02 */
 } Ov002PanelEntry;
@@ -31,9 +24,6 @@ typedef struct {
 
 extern Ov002PanelSession *data_ov002_0207f620;
 
-extern Ov002PanelEntry *NNS_FndGetNthListObject(NNSFndList *pList, u16 nIndex);
-extern Ov002PanelEntry *NNS_FndGetNextListObject(NNSFndList *pList,
-                                                 Ov002PanelEntry *pObject);
 extern int Ov002_ClassifyCell(int nFirst, int nSecond, int nKind);
 
 int Ov002_PanelListPairValue(NNSFndList *pList, int nIndex, int nKind,

@@ -8,6 +8,7 @@
 
 
 void Ov002_ResetFrmVramStates(int arg0) {
-    NNS_GfdResetFrmTexVramState(arg0);
+    (void)arg0;
+    NNS_GfdResetFrmTexVramState();
     NNS_GfdResetFrmPlttVramState();
 }

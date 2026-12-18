@@ -17,6 +17,8 @@
  * the variables; the category test is written !(a != 4 && a != 5).
  */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 #define GRID_PAGES  3
@@ -80,7 +82,6 @@ typedef struct GameState {
 } GameState;
 
 extern GameState *gGameState;
-extern void  MI_CpuFill8(void *pDst, int nValue, u32 nSize);
 extern void *NNSi_FndAllocFromDefaultExpHeap(int nSize);
 extern void  Ov008_AssignTrackedNodeId(Ov008MenuContext *pCtx, Ov008TrackedNode *pNode); /* Ov008_AssignTrackedNodeId */
 extern int   Ov008_PlaceNodeShape(Ov008MenuContext *pCtx, Ov008TrackedNode *pNode, int nPage, int nCol, int nRow, int nArg); /* register the node */

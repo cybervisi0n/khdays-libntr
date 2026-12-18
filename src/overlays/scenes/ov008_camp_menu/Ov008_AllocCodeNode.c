@@ -1,8 +1,10 @@
 /* Ov008_AllocCodeNode -- allocate and register a 0x10-byte UI-code node holding param_1.
  * Returns 0 for a zero code; otherwise allocs+zeros the node, stores the code, appends it to the
  * shared code list (ctx+0x9660), and returns it. */
+#include "nnsys/fnd/list.h"
+#include "nitro/mi/memory.h"
+
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
-extern void MI_CpuFill8(void *dst, int val, unsigned int size);
 
 extern int  data_ov008_02090f04[];   /* [1] -> shared screen context */
 

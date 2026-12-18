@@ -12,6 +12,7 @@
  * frame*width and (frame+1)*width.
  */
 
+#include "stubs.h"
 #include "nitro/fx/fx_mtx33.h"
 #include "nitro/mi/memory.h"
 #include "nnsys/g3d/glbstate.h"
@@ -44,11 +45,6 @@ static inline int Local_FX_Mul(int a, int b)
 
 extern short data_0203d210[];   /* shared sin/cos table, [i*2]=sin, [i*2+1]=cos */
 extern char data_02047428[];    /* global 3x3 orientation matrix */
-
-extern struct {
-    char         _p00[0xd4];
-    unsigned int flags;         /* +0xd4 */
-} NNS_G3dGlb;
 
    /* set primary camera target */
    /* set secondary camera target */
@@ -120,8 +116,8 @@ void Ov002_DrawSpriteQuad(Sprite *p, int bBlend)
                       data_0203d210[nIdx * 2 + 1]);
         MTX_Concat33(&mRot, (const MtxFx33 *)yaw.m, &mRot);
     }
-    MI_Copy36B(mRot, data_02047428);
-    NNS_G3dGlb.flags &= ~0xa4;
+    MI_Copy36B(&mRot, data_02047428);
+    NNS_G3dGlb.flag &= ~0xa4;
     NNS_G3dGlbFlushP();
 
     GX_SendFifoWords(0x2b2a, &p->nTexParam, 2);

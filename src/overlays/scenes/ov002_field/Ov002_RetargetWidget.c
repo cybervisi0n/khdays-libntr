@@ -20,9 +20,9 @@ typedef struct {
     int nDepth2;        /* +0xb8 */
 } Ov002Widget;
 
-void Ov002_RetargetWidget(Ov002Widget *self, int owner, void *source, int depth) {
+void Ov002_RetargetWidget(Ov002Widget *self, int owner, int polygonId, int depth) {
     RegisterSeqAndInit(self, owner, 1, 0xe);
-    NNS_G3dMdlSetMdlPolygonIDAll((NNSG3dResMdl *)self->pRenderer, source);
+    NNS_G3dMdlSetMdlPolygonIDAll((NNSG3dResMdl *)self->pRenderer, polygonId);
 
     self->nDepth2 = depth;
     self->nDepth1 = self->nDepth2;

@@ -4,6 +4,8 @@
  * Return 1 if a lookup succeeds, 0 otherwise.
  */
 
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
 
 #define GRID_PAGES 3
@@ -42,7 +44,6 @@ typedef struct Ov008MenuContext {
     u8  aGrid[GRID_PAGES][GRID_ROWS][GRID_COLS]; /* 0x1e88 */
 } Ov008MenuContext;
 
-extern Ov008TrackedNode *NNS_FndGetNextListObject(void *pList, void *pObject);
 extern Ov008Message15Record *Ov025_FindSpareSingleForNode(Ov008MenuContext *pCtx, Ov008TrackedNode *pNode);
 extern Ov008Message15Record *Ov025_FindSpareItemOfKind(Ov008MenuContext *pCtx, Ov008TrackedNode *pNode, Ov008Message15Record *pAnchor);
 extern Ov008Message15Record *Ov025_FindBestSpareItemForNode(Ov008MenuContext *pCtx, Ov008Message15Record *pAnchor); /* Ov008_FindBestSpareItemForNode */
@@ -57,8 +58,8 @@ int Ov025_CanFillNodeGap(Ov008MenuContext *pCtx)
     Ov008Message15Record *pSpare;
 
     nId = pCtx->aGrid[pCtx->nVisiblePage][pCtx->nRowSel][pCtx->nColumn];
-    for (pNode = NNS_FndGetNextListObject(pCtx->trackedNodeList, 0); pNode != 0;
-         pNode = NNS_FndGetNextListObject(pCtx->trackedNodeList, pNode)) {
+    for (pNode = NNS_FndGetNextListObject((NNSFndList *)(pCtx->trackedNodeList), 0); pNode != 0;
+         pNode = NNS_FndGetNextListObject((NNSFndList *)(pCtx->trackedNodeList), pNode)) {
         if (pNode->nId == nId) {
             break;
         }

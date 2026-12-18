@@ -6,6 +6,8 @@
  * entry from it.  Either way phase 2 is "done".  Returns the phase.
  */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 #define ENTRY_COUNT 3
@@ -33,7 +35,6 @@ typedef struct Ov008SaveMenu {
 #define READ_NO_CARD     3
 #define MODE_UNKNOWN     -1
 
-extern void MI_CpuFill8(void *pDst, int nValue, unsigned int nSize);
 extern void Ov008_StartCardTransfer(Ov008SaveMenu *pMenu, int nSlot);             /* start the slot read */
 extern int Ov008_PollSaveCardOp(Ov008SaveMenu *pMenu, int nSlot, int nPhase, int nArg); /* poll the slot read */
 extern void Ov008_BuildSaveSlotEntry(Ov008SaveMenu *pMenu, int nSlot, int nResult); /* Ov008_BuildSaveSlotEntry */

@@ -10,6 +10,8 @@
  * the row is highlighted relative to the scroll row.  Returns 1.
  */
 
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -43,14 +45,13 @@ typedef struct Ov008MenuContext {
 
 extern int  Ov008_GetContext(void);                                    /* Ov008_GetContext */
 extern int  Ov008_ScrollMenuRowsTo(Ov008MenuContext *pCtx, int nRow, int nFirst, int nTotal, int nTrackEnd, int nVisible); /* Ov008_ScrollMenuRowsTo */
-extern Ov008InventoryItem *NNS_FndGetNthListObject(void *pList, int nIndex);        /* List_GetNthObject */
+/* List_GetNthObject */
 extern void Ov008_SetBitInBitset(Ov008MenuContext *pCtx, int nItemId);     /* Ov008_SetBitInBitset */
 extern void Ov008_RefreshInventoryRows(Ov008MenuContext *pCtx, int nRowBase, int nFirst); /* rebuild the visible rows */
 extern void *Ov008_FindEntryById(int nCtx, int nId);                      /* FindEntryById */
 extern void Ov008_SetEntrySlotsVisible(int nCtx, void *pEntry, int bVisible);    /* SetEntrySlotsVisible */
 extern int  Ov008_TestBitInBitset(Ov008MenuContext *pCtx, int nItemId);     /* TestBitInBitset */
 extern void Ov008_ReleaseTwoSlotsEx(int nCtx, void *pEntry, int nFrame);      /* Ov008_ReleaseTwoSlotsEx */
-extern Ov008InventoryItem *NNS_FndGetNextListObject(void *pList, void *pObject);
 extern void Ov008_HighlightListRow(Ov008MenuContext *pCtx, int nRow);        /* highlight a visible row */
 
 int Ov008_SelectListRow(Ov008MenuContext *pCtx, int nRow)

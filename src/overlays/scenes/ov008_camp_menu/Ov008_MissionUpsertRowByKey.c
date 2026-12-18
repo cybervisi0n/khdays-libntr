@@ -1,3 +1,5 @@
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 #include "game/ov008_camp_menu.h"
@@ -6,7 +8,6 @@
  * the record is appended while there is room (four rows). */
 
 #define MISSION_CONTEXT (data_ov008_02090f24.pContext)
-extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 
 void Ov008_MissionUpsertRowByKey(const MissionRecord *record) {
     MissionContext *context = MISSION_CONTEXT;

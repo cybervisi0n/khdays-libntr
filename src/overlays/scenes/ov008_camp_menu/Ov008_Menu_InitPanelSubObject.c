@@ -26,6 +26,8 @@
  * SceneNode_SetFlag40 takes 2, Archive_LoadFile (Archive_LoadFile) takes 2.
  */
 
+#include <stdint.h>
+#include "nnsys/g3d/model.h"
 #include "nitro/types.h"
 #include "game/archive.h"
 
@@ -57,7 +59,7 @@ void Ov008_Menu_InitPanelSubObject(u8 *panel, int resBase, int subId, int sceneI
     }
     descriptor = ARCHIVE_HANDLE(resBase, 0);
     RegisterSeqAndInit((u16 *)(panel + 4), descriptor | (0xfffffc >> 0xf & charFlags), 1, panel[2] + 7);
-    NNS_G3dMdlSetMdlPolygonIDAll(*(int *)(panel + 0x7c), 0x3f);
+    NNS_G3dMdlSetMdlPolygonIDAll((NNSG3dResMdl *)(intptr_t)(*(int *)(panel + 0x7c)), 0x3f);
     SceneNode_SetFlag40((u16 *)(panel + 4), 1);
     Widget_SetTagWord((int)(panel + 4), 0x7fff);
     variant = -1;

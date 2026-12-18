@@ -22,6 +22,8 @@
  * bools negated in a second step; the seen-list search is a for loop.
  */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 #define ROW_COUNT       13
@@ -83,9 +85,7 @@ typedef struct Ov008MissionListEntry {
 
 extern const u16 data_ov025_020b545c[];                                  /* separator row text */
 extern const u16 data_ov025_020b5460[];                                  /* item name separator */
-extern void  MI_CpuFill8(void *pDst, int nValue, u32 nSize);
 extern void  MIi_CpuCopy16(const void *pSrc, void *pDst, u32 nSize);
-extern void  MI_CpuCopy8(const void *pSrc, void *pDst, u32 nSize);
 extern void  MsgDb_FetchRecord(void *ppRecord, int nDb, u32 nIndex, int nSlot); /* MsgDb_FetchRecord */
 extern void  DispatchByNodeKind(void *ppRecord);                              /* release a raw db record */
 extern u16  *Ov025_GetVarRecordByIndex(void *pRecords, int nIndex);            /* GetVarRecordByIndex */

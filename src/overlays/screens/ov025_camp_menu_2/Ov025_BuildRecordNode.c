@@ -4,6 +4,8 @@
  * texts out of pTexts with Ov025_DupWideString, threading the cursor: the name, the briefing, the
  * objective and the format. */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 /* A record of the missions' list, led by its size. */
@@ -75,7 +77,6 @@ typedef struct Ov008MissionListEntry {
 } Ov008MissionListEntry;
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
-extern void MI_CpuFill8(void *dst, int val, unsigned int size);
 extern short *Ov025_DupWideString(short **cursor, short *in);
 Ov008MissionListEntry *Ov025_BuildRecordNode(const Ov008MissionListRecord *pRecord, short *pTexts) {
     short *cur;

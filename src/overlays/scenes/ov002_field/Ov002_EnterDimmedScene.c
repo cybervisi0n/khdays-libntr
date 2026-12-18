@@ -44,7 +44,6 @@ extern void Ov002_SetUpSubScreen(void);
 extern void Ov002_UploadFileToSubBg1Char(void);
 extern void Ov002_OpenCaptionSurfaces(void);
 extern void Tween_Clear(void *tween);
-extern void G2x_SetBlendBrightness_(unsigned int reg, int planeMask, int ev);
 extern void *InstantiateClass(const void *res, int a);
 extern void *Ov002_CreateStepNode(void *fn);
 extern void Ov002_ForwardToSubDc_5(int a);

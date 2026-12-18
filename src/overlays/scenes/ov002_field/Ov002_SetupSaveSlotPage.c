@@ -1,7 +1,6 @@
 #include "nitro/mi/memory.h"
 extern char *NNSi_FndGetCurrentRootHeap(void);
 extern void *NNS_FndAllocFromDefaultExpHeapEx(unsigned size, int align);
-extern void MIi_CpuClearFast(int value, void *dst, unsigned size);
 extern void Ov002_AppendEntry(void *desc, void *handler, int arg);
 extern void Ov002_QueueScreenLoad(void);
 extern int Ov002_Field_GetHalf84(void);

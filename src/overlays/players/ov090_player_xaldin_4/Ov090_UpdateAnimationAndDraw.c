@@ -22,7 +22,8 @@
 
 
 #include "nitro/types.h"
-#include "game/engine.h"
+
+extern int Anim_GetFrame(char *animation, int track);
 
 typedef struct { unsigned char b0 : 1, b1 : 1; } Flags;
 

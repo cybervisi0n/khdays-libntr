@@ -12,6 +12,8 @@
  * otherwise.
  */
 
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -20,10 +22,6 @@
 #define GRID_COLS  5
 #define CATEGORY_SINGLE 1
 #define CATEGORY_KIND   4
-
-typedef struct NNSFndList {
-    u8 pad_00[0xc];
-} NNSFndList;
 
 typedef struct Ov008Message15Record {
     u8  pad_00[0x14];
@@ -56,7 +54,6 @@ typedef struct Ov008MenuContext {
     u8  aGrid[GRID_PAGES][GRID_ROWS][GRID_COLS]; /* 0x1e88 */
 } Ov008MenuContext;
 
-extern Ov008TrackedNode *NNS_FndGetNextListObject(NNSFndList *pList, void *pObject);
 extern Ov008Message15Record *Ov025_FindSpareSingleForNode(Ov008MenuContext *pCtx, Ov008TrackedNode *pNode); /* Ov008_FindSpareSingleForNode */
 extern Ov008Message15Record *Ov025_FindSpareItemOfKind(Ov008MenuContext *pCtx, Ov008TrackedNode *pNode, Ov008Message15Record *pAnchor);
 extern Ov008Message15Record *Ov025_FindBestSpareItemForNode(Ov008MenuContext *pCtx, Ov008Message15Record *pAnchor); /* Ov008_FindBestSpareItemForNode */

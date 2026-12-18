@@ -7,6 +7,7 @@
  * (Ov008_RefreshEquipPanel) and of Ov008_AddListEntry.
  * The scale is written to self+0x4c three times (once per clamp step, matching the ROM), and the
  * loop-invariant (scale-0x20)/8 keeps its final arithmetic shift inside the per-iteration compare. */
+#include "nnsys/fnd/list.h"
 extern int  func_02020400(int a, int b);
 
 extern int  Ov025_GetBlock4a80(void);
@@ -16,9 +17,9 @@ extern void Ov025_SetEntrySlotsVisible(int obj, int entry, int n);
 void Ov025_UpdateScrollGauge(int self)
 {
     int count = 0;
-    int q, block, base, id, entry, obj;
+    int q, block, base, id, entry;
 
-    for (obj = NNS_FndGetNextListObject((void *)(self + 0x1cc), 0); obj != 0;
+    for (void *obj = NNS_FndGetNextListObject((void *)(self + 0x1cc), 0); obj != 0;
          obj = NNS_FndGetNextListObject((void *)(self + 0x1cc), obj))
         count++;
     q = func_02020400(0x800, count << 1);

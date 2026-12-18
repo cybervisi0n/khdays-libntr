@@ -9,6 +9,8 @@
  * Ov008_ScrollMenuMoveTo.
  * Obj_InvokeInnerVtable4 takes only the object pointer here (the trailing params Ghidra shows are the
  * caller's r1-r3 left in place); c36c/eb64's trailing args are likewise the %16 sign byproduct. */
+#include <stdint.h>
+#include "nnsys/fnd/list.h"
 extern void Obj_InvokeInnerVtable4(int obj);
 extern void Ov025_ClearGridRows(int a, int b, int c, int d, int e);
 
@@ -26,7 +28,7 @@ int Ov025_DrawListWindow(int self, int center, int param_3, int param_4)
     Ov025_ClearGridRows(0x1a, 0, 0, 3, 0x20);
     Ov025_ClearGridRows(0x1a, 0xf, 0, 4, 0x20);
     for (piVar2 = (int *)NNS_FndGetNextListObject((void *)(self + 0x1cc), 0); piVar2 != 0;
-         piVar2 = (int *)NNS_FndGetNextListObject((void *)(self + 0x1cc), (int)piVar2)) {
+         piVar2 = (int *)NNS_FndGetNextListObject((void *)(self + 0x1cc), (void *)(intptr_t)((int)piVar2))) {
         if (piVar2[8] != 0) {
             if (center - 1 <= iVar4 && iVar4 < center + 0xf)
                 Ov025_DrawListEntryRow(self, iVar4 % 16, piVar2);

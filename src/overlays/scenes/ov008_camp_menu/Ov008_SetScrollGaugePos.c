@@ -6,6 +6,8 @@
  * refreshed for nPos.
  */
 
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
 
 #define ROWS_VISIBLE  8
@@ -25,7 +27,6 @@ typedef struct Ov008ScrollMenu {
 } Ov008ScrollMenu;
 
 extern int  Ov008_GetCtxBlock4a80(void);                                   /* Ov008_GetCtxBlock4a80 */
-extern void *NNS_FndGetNextListObject(void *pList, void *pObject);
 extern int  func_02020400(int nNum, int nDen);                           /* _s32_div_f */
 extern void Ov008_ClearSlotBit(int nSlot);                              /* Ov008_ClearSlotBit */
 extern void *Ov008_FindEntryById(int nBlock, int nId);                   /* FindEntryById */
@@ -44,8 +45,8 @@ void Ov008_SetScrollGaugePos(Ov008ScrollMenu *pMenu, int nPos)
 
     nCount = 0;
     nBlock = Ov008_GetCtxBlock4a80();
-    for (pObject = NNS_FndGetNextListObject(pMenu->list, 0); pObject != 0;
-         pObject = NNS_FndGetNextListObject(pMenu->list, pObject)) {
+    for (pObject = NNS_FndGetNextListObject((NNSFndList *)(pMenu->list), 0); pObject != 0;
+         pObject = NNS_FndGetNextListObject((NNSFndList *)(pMenu->list), pObject)) {
         nCount++;
     }
     nSpan = GAUGE_SPAN - pMenu->nGaugeScale;

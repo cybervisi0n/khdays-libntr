@@ -1,6 +1,7 @@
 /* Initialises a cursor over a resource block: its data, table and entry count. */
 
-extern void MI_CpuFill8();
+
+#include "nitro/mi/memory.h"
 
 void Ov025_InitBlockCursor(int *arg0, int *arg1) {
     int v;

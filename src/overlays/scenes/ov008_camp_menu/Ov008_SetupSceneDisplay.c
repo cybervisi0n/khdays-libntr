@@ -2,15 +2,13 @@
  * programs main/sub display controls and BG layers, clears BG1 character data, and configures
  * window 0 bounds and masks. */
 
+#include "nnsys/gfd/VramManager/gfd_FramePlttVramMan.h"
+#include "nnsys/gfd/VramManager/gfd_FrameTexVramMan.h"
 #include "nitro/types.h"
 #include "game/engine.h"
 
 
 
-extern void G2x_SetBlendAlpha_(volatile u16 *reg, int firstTarget,
-                              int secondTarget, int eva, int evb);
-extern void G3X_SetClearColor(int red, int green, int blue, int alpha,
-                             int polygonId);
 
 
 
@@ -65,7 +63,7 @@ void Ov008_SetupSceneDisplay(void)
     REG_DISP3DCNT = REG_DISP3DCNT & 0xffffcffd;
     REG_DISP3DCNT = REG_DISP3DCNT & 0xcffb;
     REG_DISP3DCNT = (REG_DISP3DCNT & ~0x3000) | 8;
-    G2x_SetBlendAlpha_((volatile u16 *)0x04000050, 1, 10, 0, 0x10);
+    G2_SetBlendAlpha(1, 10, 0, 0x10);
     G3X_SetClearColor(0, 0, 0x7fff, 0x3f, 0);
 
     NNS_GfdResetFrmTexVramState();

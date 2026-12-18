@@ -1,5 +1,7 @@
 /* Allocate and populate the five message-record caches used by the main menu. */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -21,7 +23,6 @@ typedef struct Ov008MessageCacheContextView {
 } Ov008MessageCacheContextView;
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(u32 size);
-extern void MI_CpuFill8(void *dst, int value, u32 size);
 
 void Ov025_InitMessageRecordCaches(Ov008MessageCacheContextView *context)
 {

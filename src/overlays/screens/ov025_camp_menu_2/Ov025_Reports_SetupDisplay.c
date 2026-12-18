@@ -41,7 +41,6 @@ extern void  MIi_CpuClearFast(u32 nValue, void *pDst, u32 nSize);
 
 
 
-extern void  GXS_SetGraphicsMode(int nMode);
 extern void  Ov025_SetMode95d0(int nMode);                        /* Ov008_SetRenderModeWord */
 
 void Ov025_Reports_SetupDisplay(void)

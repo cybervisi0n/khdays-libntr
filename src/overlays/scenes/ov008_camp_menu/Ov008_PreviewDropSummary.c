@@ -28,6 +28,8 @@
  * kind 3 passes the old HP twice.
  */
 
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -38,10 +40,6 @@
 #define KIND_NONE   0
 #define KIND_DEFAULT 0x13
 #define WIDGET_SUBITEM 100
-
-typedef struct NNSFndList {
-    u8 pad[12];
-} NNSFndList;
 
 typedef struct Ov008Message15Record {
     u8  pad_00[0x14];
@@ -158,7 +156,6 @@ typedef struct Ov008MenuContext {
 
 extern int   Ov008_GetContext(void);                                 /* Ov008_GetContext */
 extern Ov008TrackedNode *Ov008_FindGridHit(Ov008MenuContext *pCtx, u32 nPage, u32 nCol, u32 nRow); /* Ov008_FindGridHit */
-extern void *NNS_FndGetNextListObject(NNSFndList *pList, void *pObject);
 
 extern void  Ov008_InitRecordContext(Ov008GridSummary *pSummary, void *pHooks); /* init a summary */
 extern void  Ov008_BuildMenuGrid(Ov008GridSummary *pSummary, u32 *pCells, NNSFndList *pList, u16 *pGrid); /* fill the summary from a grid */

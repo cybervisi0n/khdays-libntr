@@ -162,6 +162,6 @@ void *Ov002_CreateEntry(Ov002EntryDesc *pDesc) {
         break;
     }
 
-    NNS_FndAppendListObject(pPool->listEntries, pEntry);
+    NNS_FndAppendListObject((NNSFndList *)(pPool->listEntries), pEntry);
     return pEntry;
 }

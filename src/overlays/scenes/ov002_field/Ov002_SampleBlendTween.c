@@ -17,13 +17,13 @@
  * gives the ROM's lsl #29 / lsrs #31 pair instead of a tst.
  */
 
+#include "nitro/cp/context.h"
 typedef struct {
     unsigned int pad0 : 2;
     unsigned int bFinished : 1;   /* set by the sampler when the tween ends */
 } Ov002TweenFlags;
 
 
-extern void CPi_RestoreContext(void *pContext);
 extern void Tween_Sample(void *pTween, int *pValue);
 
 extern int data_ov002_0207f60c;
@@ -33,7 +33,7 @@ void Ov002_SampleBlendTween(void)
     volatile unsigned short *pRegDivCnt = (volatile unsigned short *)0x04000280;
     unsigned char *pUi;
     int nSample;
-    int nContext[7];
+    CPContext context;
 
     pUi = *(unsigned char **)&data_ov002_0207f60c;
     nSample = 0;
@@ -41,9 +41,9 @@ void Ov002_SampleBlendTween(void)
         return;
     }
 
-    CP_SaveContext(nContext);
+    CP_SaveContext(&context);
     Tween_Sample(pUi + 0xc0, &nSample);
-    CPi_RestoreContext(nContext);
+    CPi_RestoreContext(&context);
     while ((*pRegDivCnt & 0x8000) != 0) {
     }
 

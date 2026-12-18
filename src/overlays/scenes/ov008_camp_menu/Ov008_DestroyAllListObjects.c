@@ -1,6 +1,7 @@
 /* Destroys every object of the list at +0x4a38. */
 
-extern void *NNS_FndGetNextListObject(void *list, void *object);
+#include "nnsys/fnd/list.h"
+
 extern void Ov008_DestroyObject(void *context, void *entry);
 
 typedef struct {
@@ -10,13 +11,13 @@ typedef struct {
 
 void Ov008_DestroyAllListObjects(void *context)
 {
-    void *entry = NNS_FndGetNextListObject(&((Unk020546ec *)context)->list, 0);
+    void *entry = NNS_FndGetNextListObject((NNSFndList *)(&((Unk020546ec *)context)->list), 0);
 
     if (entry != 0) {
         int offset = 0x4a38;
 
         do {
-            void *next = NNS_FndGetNextListObject((char *)context + offset, entry);
+            void *next = NNS_FndGetNextListObject((NNSFndList *)(context + offset), entry);
 
             Ov008_DestroyObject(context, entry);
             entry = next;

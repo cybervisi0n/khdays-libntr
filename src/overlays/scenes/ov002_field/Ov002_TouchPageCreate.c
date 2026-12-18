@@ -60,7 +60,7 @@ void *Ov002_TouchPageCreate(void)
     pCtx = NNSi_FndGetCurrentRootHeap();
     data_ov002_0207f99c = pCtx;
     MI_CpuFill8(pCtx, 0, 0x2c);
-    NNS_FndInitList(pCtx->list, 0x14);
+    NNS_FndInitList((NNSFndList *)(pCtx->list), 0x14);
 
     Ov002_QueuePageCue(0x4b3, 0, 0x60, 0x10, 0x30, 0xffff, Ov002_SetPageReady);
     Ov002_QueuePageCue(0x44c, 0x30, 0x90, 0x10, 0x10, 0xffff, Ov002_TouchPageCallback);

@@ -5,10 +5,11 @@
  *
  * The buffer is FOUR entries, not five -- the ROM reserves 0x20 bytes of frame. `i` is declared
  * before the count so the count lands in ip and the loop counter in r3, as the ROM colours them. */
+#include "nitro/mi/memory.h"
+
 struct HitEntry { unsigned short w[4]; };
 
 extern int  Touch_GetRecentSamples(int buf);
-extern void MI_CpuCopy8(unsigned short *src, unsigned short *dst, int size);
 extern int  data_ov025_020b5754;
 
 void Ov025_CopyActiveHitToCursor(void) {

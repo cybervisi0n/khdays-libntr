@@ -16,6 +16,7 @@
  * THUMB.
  */
 
+#include "stdint.h"
 #include "nnsys/g2d/g2d_Font.h"
 
 
@@ -57,7 +58,6 @@ extern void TileSurface_SetCurrentItem(void *pSurface, void *pItem, int a);
 extern void Text_DrawDirectional_2(void *pSurface, int nX, int nY, int nMode,
                           unsigned int nFlags, int *pRec);
 extern void *Obj_GetWord18(void *pSurface);
-extern int NNSi_G2dFontGetStringWidth(int a, int b, int *pRec, int d);
 extern void Obj_InvokeInnerVtable4(void *pSurface);
 
 extern int Ov002_Hud_GetBlock24(void);
@@ -134,7 +134,7 @@ void Ov002_BuildPanelLabels(void)
             nShift = 0;
             TileSurface_SetCurrentItem(pSurface, pWalk->apCells[0], nShift);
             Ov002_PickTextFitting80(pSurface, nFont, aBind, pRec);
-            if (NNSi_G2dFontGetStringWidth(ctx->pFont, ctx->pFontData, pRec, nShift) >= 0x50) {
+            if (NNSi_G2dFontGetStringWidth((const NNSG2dFont *)(intptr_t)(ctx->pFont), ctx->pFontData, pRec, (const void **)(intptr_t)nShift) >= 0x50) {
                 nShift = 1;
             }
             Text_DrawDirectional_2(pSurface, nShift + 0x50, 1, 1, 0x821, pRec);

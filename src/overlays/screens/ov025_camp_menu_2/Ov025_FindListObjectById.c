@@ -1,6 +1,7 @@
 /* Search the linked list at param_1+0x18 for the first object whose u16 id at
  * +2 equals param_2; return it, or NULL. */
-extern void *NNS_FndGetNextListObject(void *list, void *obj);
+
+#include "nnsys/fnd/list.h"
 
 void *Ov025_FindListObjectById(int param_1, int param_2) {
     void *obj = NNS_FndGetNextListObject((void *)(param_1 + 0x18), 0);

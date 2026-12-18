@@ -5,6 +5,7 @@
    at +0x40.  They are reached here through a walking byte offset rather than
    an index, which is what keeps the multiply out of the loops. */
 
+#include <string.h>
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
@@ -53,7 +54,6 @@ extern int Ov002_GetCtxTableByte(int nId);
 extern int Ov002_GetWidgetStateByte(int nId);
 extern int Ov002_FindSeatByKind(int nId);
 extern int func_ov022_020882f8(void);
-extern void strcpy(char *pDst, const char *pSrc);
 extern int Ov002_BuildSessionCommand(int nKind, void *pCmd);
 
 /* Brings the roster up and tells the caller whether it is settled.

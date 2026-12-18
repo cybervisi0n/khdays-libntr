@@ -13,10 +13,11 @@
  * scene label is not. The offsets and logic below are this function's -- the code is
  * byte-identical to the rep.
  */
+#include "nitro/mi/memory.h"
+
 extern int  Ov008_Link_GetField49C(void);
 extern int  Ov008_Link_GetField4F0(void);
 extern int  Ov008_MissionCommitEntry(void);
-extern void MI_CpuFill8(void *dst, int data, unsigned int size);
 extern void Ov008_RequestMenuState(int a, int b, int c);
 extern void Ov008_MissionScene_SetByte95AC(int a);
 extern void Ov008_MissionInitVideoScene(void);

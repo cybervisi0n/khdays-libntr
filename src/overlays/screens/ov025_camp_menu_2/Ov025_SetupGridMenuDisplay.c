@@ -47,7 +47,6 @@ extern void *G2_GetBG1ScrPtr(void);
 extern void *G2_GetBG2ScrPtr(void);
 extern void *G2_GetBG3ScrPtr(void);
 extern void *G2_GetBG1CharPtr(void);
-extern int   MIi_CpuClearFast(u32 nValue, void *pDst, u32 nSize);    /* declared with a result: see Codegen */
 
 
 

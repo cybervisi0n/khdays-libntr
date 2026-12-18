@@ -43,7 +43,6 @@ typedef struct {
 extern Ov002CrawlCtx *data_ov002_0207f624;
 
 
-extern void *NNS_G2dFontGetCharWidthsFromIndex(Ov002Font *pFont, int nGlyph);
 
 int Ov002_StepCrawlChar(void)
 {
@@ -76,11 +75,11 @@ int Ov002_StepCrawlChar(void)
 
         if (wChar != 0) {
             Obj_ForwardInnerPayload(&ctx->pFont, ctx->nPenX, ctx->nPenY, 8, wChar);
-            nGlyph = NNS_G2dFontFindGlyphIndex(pFont, pText[ctx->nIndex]);
+            nGlyph = NNS_G2dFontFindGlyphIndex((const NNSG2dFont *)pFont, pText[ctx->nIndex]);
             if (nGlyph == 0xffff) {
                 nGlyph = pFont->pHeader->wFallback;
             }
-            ctx->nPenX += ((signed char *)NNS_G2dFontGetCharWidthsFromIndex(pFont, nGlyph))[2];
+            ctx->nPenX += NNS_G2dFontGetCharWidthsFromIndex((const NNSG2dFont *)pFont, nGlyph)->charWidth;
             ctx->nIndex++;
         } else {
             nRet = 0;

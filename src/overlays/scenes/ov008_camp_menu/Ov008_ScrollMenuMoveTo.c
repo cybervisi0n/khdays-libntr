@@ -26,6 +26,8 @@
  * the division helper is called explicitly (remainder from the high word).
  */
 
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -77,14 +79,13 @@ typedef struct Ov008ScrollMenu {
 
 extern int   Ov008_GetCtxBlock4a80(void);                                  /* Ov008_GetCtxBlock4a80 */
 extern long long func_02020400(int nNum, int nDen);                      /* _s32_div_f: quotient, remainder in the high word */
-extern void *NNS_FndGetNextListObject(void *pList, void *pObject);
 extern void *Ov008_FindEntryById(int nCtx, int nId);                     /* FindEntryById */
 extern void  Ov008_Widget_SetPoint(int nCtx, void *pEntry, UiLayoutPos *pPos); /* set the base position */
 extern void  Ov008_SetEntryPos(int nCtx, void *pEntry, UiLayoutPos *pPos); /* Ov008_SetEntryPos */
 extern int   Ov008_DrawListWindow(Ov008ScrollMenu *pMenu, int nTop, int bFinal, int nArg); /* Ov008_DrawListWindow */
 extern void  Ov008_LayoutScrollGauge(Ov008ScrollMenu *pMenu, int nPos);      /* Ov008_LayoutScrollGauge */
 extern void  Ov008_SetEntrySlotsVisible(int nCtx, void *pEntry, int bVisible);  /* SetEntrySlotsVisible */
-extern Ov008ListNode *NNS_FndGetNthListObject(void *pList, int nIndex);          /* List_GetNthObject */
+/* List_GetNthObject */
 extern int Ov008_DrawPageBElement(int param_1, int param_2, ...); /* cursor mode / text request */
 extern void *Ov008_GetVarRecordByIndex(void *pRecords, int nIndex);            /* GetVarRecordByIndex */
 extern u16   Ov008_GetLocalPlayerStatB(void);                                  /* text db of the page */
@@ -117,7 +118,7 @@ int Ov008_ScrollMenuMoveTo(Ov008ScrollMenu *pMenu, int nRow, int bDraw, int nArg
         int nCtx;
 
         nCtx = Ov008_GetCtxBlock4a80();
-        for (pNode = NNS_FndGetNextListObject(pMenu->list, 0); pNode != 0; pNode = NNS_FndGetNextListObject(pMenu->list, pNode)) {
+        for (pNode = NNS_FndGetNextListObject((NNSFndList *)(pMenu->list), 0); pNode != 0; pNode = NNS_FndGetNextListObject((NNSFndList *)(pMenu->list), pNode)) {
             nCount++;
         }
         nRow = (int)(func_02020400(nRow + nCount, nCount) >> 32);
@@ -174,7 +175,7 @@ int Ov008_ScrollMenuMoveTo(Ov008ScrollMenu *pMenu, int nRow, int bDraw, int nArg
         }
     }
     if (bDraw != 0) {
-        pItem = NNS_FndGetNthListObject(pMenu->list, (u16)nRow);
+        pItem = NNS_FndGetNthListObject((NNSFndList *)(pMenu->list), (u16)nRow);
         switch (pItem->nKind) {
         case 1:
         case 5:

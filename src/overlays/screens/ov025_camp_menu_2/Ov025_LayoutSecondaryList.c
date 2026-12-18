@@ -6,6 +6,8 @@
  * its column-header cell (+0x1858/+0x185a, 0x28 apart) at origin + 16 * (col, row).
  */
 
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
 
 typedef struct UiLayoutPos {
@@ -54,7 +56,6 @@ extern int Ov025_GetContext(void);                               /* Ov008_GetCon
 extern int Ov025_FindEntryById(int nCtx, int nId);                  /* FindEntryById */
 extern UiLayoutPos *Ov025_ApplyFirstValidSlot(int nCtx, int nEntry);      /* Ov008_GetEntryPos */
 extern void Ov025_ReleaseTwoSlotsEx(int nCtx, int nEntry, UiLayoutPos *pPos); /* Ov008_SetEntryPos */
-extern void *NNS_FndGetNextListObject(void *pList, void *pObject);
 
 void Ov025_LayoutSecondaryList(Ov008MenuContext *pCtx)
 {
@@ -80,8 +81,8 @@ void Ov025_LayoutSecondaryList(Ov008MenuContext *pCtx)
     /* the ROM walks the context pointer itself in cell steps (0x28) and folds the
      * first column-header cell's x/y (ctx+0x1858/0x185a) into the offsets */
     pWalk = (u8 *)pCtx;
-    for (pNode = NNS_FndGetNextListObject(pCtx->trackedNodeList, 0); pNode != 0;
-         pNode = NNS_FndGetNextListObject(pCtx->trackedNodeList, pNode)) {
+    for (pNode = NNS_FndGetNextListObject((NNSFndList *)(pCtx->trackedNodeList), 0); pNode != 0;
+         pNode = NNS_FndGetNextListObject((NNSFndList *)(pCtx->trackedNodeList), pNode)) {
         *(s16 *)(pWalk + 0x1858) = nOriginX + pNode->columnOffset * CELL_PX;
         *(s16 *)(pWalk + 0x185a) = nOriginY + pNode->rowOffset * CELL_PX;
         pWalk += sizeof(Ov008GridDisplayCell);

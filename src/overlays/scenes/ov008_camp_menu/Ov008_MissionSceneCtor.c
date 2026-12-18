@@ -22,6 +22,12 @@
  * byte-identical to the rep.
  */
 
+#include "stubs.h"
+#include "nitro/os/common/tick.h"
+#include "nitro/gx/gx.h"
+#include "nitro/gx/gx_vramcnt.h"
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 struct S5 { int w[5]; };
@@ -32,17 +38,14 @@ extern int gOv008UiMltResPath_2, gOv008UiMltResPath_3;
 extern struct S5 data_ov008_0208fd58;
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *dst, int data, unsigned int size);
 extern void Gfx_Reset2DEngines(void);
 extern void SetGameMode(int a);
 
 
 
 
-extern void GXS_SetGraphicsMode(int a);
 
 
-extern void MIi_CpuClear16(int val, int dst, int size);
 extern void Font_LoadUTF16(int dst, int desc);
 extern int Msg_OpenContainerAndReadHeader(int path, int mode);
 extern void Ov008_Container_Init(int *dst, struct S5 *src);
@@ -94,8 +97,9 @@ void *Ov008_MissionSceneCtor(int arg) {
 
     i = 0;
     do {
-        *(int *)(OBJ + i * 4 + 0x94cc) = NNS_FndAllocFromDefaultExpHeapEx(0x600, 2);
-        MIi_CpuClear16(0, *(int *)(OBJ + i * 4 + 0x94cc), 0x600);
+        void *buffer = NNS_FndAllocFromDefaultExpHeapEx(0x600, 2);
+        ((void **)(OBJ + 0x94cc))[i] = buffer;
+        MIi_CpuClear16(0, buffer, 0x600);
         i = i + 1 & 0xff;
     } while (i < 8);
 

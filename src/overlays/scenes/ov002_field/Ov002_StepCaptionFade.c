@@ -11,6 +11,7 @@
  * ARM.
  */
 
+#include "nitro/cp/context.h"
 typedef struct {
     int aWords[6];
     unsigned int pad0 : 2;
@@ -25,7 +26,6 @@ typedef struct {
 extern int data_ov002_0207f62c;
 
 
-extern void CPi_RestoreContext(const void *pContext);
 extern void Tween_Sample(Ov002Tween *pTween, int *pOut);
 extern void G2x_ChangeBlendBrightness_(int nReg, int nLevel);
 
@@ -33,7 +33,7 @@ extern int Ov002_GetPanelField01b0(void);
 
 void Ov002_StepCaptionFade(void)
 {
-    char aCpContext[0x1c];
+    CPContext context;
     int nLevel;
     Ov002TextScene *s;
     volatile unsigned short *reg_divcnt = (volatile unsigned short *)0x04000280;
@@ -46,9 +46,9 @@ void Ov002_StepCaptionFade(void)
         return;
     }
 
-    CP_SaveContext(aCpContext);
+    CP_SaveContext(&context);
     Tween_Sample(&s->tweenFade, &nLevel);
-    CPi_RestoreContext(aCpContext);
+    CPi_RestoreContext(&context);
 
     while (*reg_divcnt & 0x8000) ;
     G2x_ChangeBlendBrightness_(0x04001050, nLevel >> 12);

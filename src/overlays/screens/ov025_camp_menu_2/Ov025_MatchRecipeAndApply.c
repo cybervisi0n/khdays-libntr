@@ -1,3 +1,5 @@
+#include "nitro/mi/memory.h"
+
 #pragma opt_dead_assignments off
 #pragma opt_loop_invariants off
 /*
@@ -74,7 +76,6 @@ typedef struct Ov000PanelView {
 
 extern u8   data_0204c240;
 extern int  Ov025_LookupTypeCode(int out);
-extern void MI_CpuFill8(void *dst, int value, unsigned int size);
 extern int  Ov025_TagListHasFbAtLeast3(Ov000TallyEntry *groups);
 extern void Ov025_AddToTally(Ov000PanelView *self, int id, unsigned int qtyA,
                                 unsigned int qtyB, int flag);

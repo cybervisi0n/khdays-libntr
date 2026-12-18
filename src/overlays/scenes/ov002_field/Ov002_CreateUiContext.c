@@ -32,7 +32,6 @@ extern int LoadGlobalU16At0(void);
 extern void Ov002_CreateStepNode(void *pfnStep);
 extern void Ov002_LoadAndInitResourceSections(void *pRunner, char *pName);
 extern void *NNS_FndAllocFromDefaultExpHeapEx(unsigned int nSize, int nAlign);
-extern void MIi_CpuClear16(int nValue, void *pDst, unsigned int nSize);
 
 extern void Ov002_UiBlitTilesA(void);
 extern void Ov002_UiBlitTilesB(void);
@@ -58,9 +57,9 @@ void *Ov002_CreateUiContext(int *pDesc)
     MI_CpuFill8(pUi, 0, 0x128);
     *(int *)(pUi + 0xbc) = -1;
 
-    NNS_FndInitList(pUi + 0x98, 0x34);
-    NNS_FndInitList(pUi + 0xa4, 4);
-    NNS_FndInitList(pUi + 0xb0, 8);
+    NNS_FndInitList((NNSFndList *)(pUi + 0x98), 0x34);
+    NNS_FndInitList((NNSFndList *)(pUi + 0xa4), 4);
+    NNS_FndInitList((NNSFndList *)(pUi + 0xb0), 8);
 
     aSetup[0] = 0x140;
     aSetup[1] = 0x1c;

@@ -5,18 +5,17 @@
 
 
 
-extern int *NNS_FndGetNextListObject();
 
 void Ov002_ClearElementList(int *r6) {
     int *r5;
     int *r4;
 
-    r5 = NNS_FndGetNextListObject(r6, 0);
+    r5 = NNS_FndGetNextListObject((NNSFndList *)r6, 0);
     if (r5 != 0) {
         do {
-            r4 = NNS_FndGetNextListObject(r6, r5);
+            r4 = NNS_FndGetNextListObject((NNSFndList *)r6, r5);
             r5[8] &= ~1;
-            NNS_FndRemoveListObject(r6, r5);
+            NNS_FndRemoveListObject((NNSFndList *)r6, r5);
             r5 = r4;
         } while (r4 != 0);
     }

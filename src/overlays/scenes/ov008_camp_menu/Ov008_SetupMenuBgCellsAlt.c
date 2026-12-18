@@ -8,6 +8,8 @@
  * the temp, fetch the cell-list ctx (02050c28), attach subfile 0x15 (02055534), and register
  * cells for tags {0,2}. Resource-cell layout matches Ov008_SetupMenuBgCells. */
 
+#include "nitro/gx/gx_load.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -25,7 +27,6 @@ extern u32   Ov008_PackHandleTag(int subfile);
 extern void *Archive_LoadFile(u32 handle, int heapId);
 extern void *Ov008_GetCtxBlock9500(void);
 
-extern void  GX_LoadBG3Char(const void *source, u32 offset, u32 size);
 extern void  NNSi_FndFreeFromDefaultHeap(void *allocation);
 extern void  Ov008_LoadLayoutResource(void *ctx, u32 handle);
 extern void *Ov008_FindEntryByTag(void *ctx, int tag);

@@ -13,6 +13,8 @@
  * text loader (+0x60) is released and re-pointed at "UI/mlt/mlt_%s.z".
  */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 typedef void (*MissionState)(void);
@@ -50,7 +52,6 @@ extern MissionMenuContext *data_ov008_02090fa0;
 extern u8 data_ov008_02090d1c;                                          /* scene object class */
 extern const char gOv008UiMltMltTextPath[];                                 /* "UI/mlt/mlt_%s.z" */
 extern void *NNSi_FndGetCurrentRootHeap(void);
-extern void  MI_CpuFill8(void *pDst, int nValue, u32 nSize);
 extern int   GameState_IsFlagSet(int nFlag);                                   /* GameState_IsFlagSet */
 extern int   Header_InitWithLimits(void *pHeader, short *pLimits);               /* Header_InitWithLimits */
 extern void *InstantiateClass(void *pClass, int nArg);                      /* InstantiateClass */

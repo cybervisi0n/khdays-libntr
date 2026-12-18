@@ -45,7 +45,6 @@ typedef struct {
 
 extern Ov002PanelSession *data_ov002_0207f620;
 
-extern Ov002PanelSubEntry *NNS_FndGetNthListObject(void *pList, unsigned int nIndex);
 
 extern int Ov002_GetPanelField0058(void);
 extern int Ov002_CountPanelListEntries(void);
@@ -86,7 +85,7 @@ int Ov002_PanelActivateSlot(void)
         break;
 
     case 3:
-        pEntry = NNS_FndGetNthListObject(s->aLists, s->bListIndex);
+        pEntry = NNS_FndGetNthListObject((NNSFndList *)(s->aLists), s->bListIndex);
         if (pEntry == 0
             || Ov002_Panel_IsSlotEnabledA(0, pEntry->wKey) == 0
             || Ov002_Panel_IsSlotEnabledB(0, pEntry->wKey) == 0) {
@@ -108,7 +107,7 @@ int Ov002_PanelActivateSlot(void)
 
     case 4:
         nGroup = 7;
-        s->pCachedEntry = NNS_FndGetNthListObject(s->aThirdList, s->bKey);
+        s->pCachedEntry = NNS_FndGetNthListObject((NNSFndList *)(s->aThirdList), s->bKey);
         pEntry = s->pCachedEntry;
         nKey = pEntry->wKey;
         if (pEntry == 0) {

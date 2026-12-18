@@ -36,8 +36,6 @@ typedef struct {
 
 extern Ov002EntryPool *data_ov002_0207f61c;
 
-extern Ov002PoolEntry *NNS_FndGetNextListObject(void *pList,
-                                                Ov002PoolEntry *pPrev);
 extern int Ov002_GetPanelField01b0(void);
 extern int Ov002_Link_IsFlag2(void);
 extern int Ov002_Link_IsFlag8(void);
@@ -51,11 +49,11 @@ int Ov002_TickEntryPool(void) {
     Ov002PoolEntry *pEntry;
     Ov002PoolEntry *pNext;
 
-    pEntry = NNS_FndGetNextListObject(pPool->listEntries, 0);
+    pEntry = NNS_FndGetNextListObject((NNSFndList *)(pPool->listEntries), 0);
 
     if (Ov002_GetPanelField01b0() == 0) {
         while (pEntry != 0) {
-            pNext = NNS_FndGetNextListObject(pPool->listEntries, pEntry);
+            pNext = NNS_FndGetNextListObject((NNSFndList *)(pPool->listEntries), pEntry);
 
             switch (pEntry->nKind) {
             case 1:

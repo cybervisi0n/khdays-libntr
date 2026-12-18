@@ -1,3 +1,4 @@
+#include "stubs.h"
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -6,7 +7,6 @@
 #pragma opt_lifetimes off
 #pragma pop
 typedef struct Ov002Vec3 { int x, y, z; } Ov002Vec3;
-typedef struct VecFx16 { s16 x, y, z; } VecFx16;
 typedef struct Ov002PieceClass { char pad000[0x4c]; u16 wClassFlags; } Ov002PieceClass;
 typedef struct Ov002PieceElement { char pad000[8]; Ov002PieceClass *pOwner; } Ov002PieceElement;
 typedef struct Ov002SpotActionOwner {
@@ -153,13 +153,13 @@ void Ov002_UpdateSpawnedSpots(void)
                 vBlend.x = MulRound(-vDirection.z, (0x1000 - pRow->nSpin) * pRow->nSpinDirection);
                 vBlend.z = MulRound(vDirection.x, (0x1000 - pRow->nSpin) * pRow->nSpinDirection);
                 vBlend.y = 0;
-                VEC_MultAdd(pRow->nSpin, &vDirection, &vBlend, &vBlend);
+                VEC_MultAdd(pRow->nSpin, (const VecFx32 *)&vDirection, (const VecFx32 *)&vBlend, (VecFx32 *)&vBlend);
                 nDistance *= 2;
                 if (nDistance > 0x800) nDistance = 0x800;
                 pRow->vVel.x = MulRound(vBlend.x, nDistance);
                 pRow->vVel.y = MulRound(vBlend.y, nDistance);
                 pRow->vVel.z = MulRound(vBlend.z, nDistance);
-                VEC_MultAdd(nScale, &pRow->vVel, &pRow->vPos, &pRow->vPos);
+                VEC_MultAdd(nScale, (const VecFx32 *)&pRow->vVel, (const VecFx32 *)&pRow->vPos, (VecFx32 *)&pRow->vPos);
                 goto copy_position;
             }
             if (pRow->nPower > 0) pRow->nPower--;
@@ -236,11 +236,11 @@ void Ov002_UpdateSpawnedSpots(void)
                             if (vOrigin.y >= pRow->vPos.y) {
                                 pGroundVelocity = Ov002_GetElementVelocity(pElement);
                                 pRow->vPos.y = vOrigin.y;
-                                nDot = VEC_DotProductFx16(&pRow->vVel, (const VecFx16 *)&pHit->pInfo->nX);
+                                nDot = VEC_DotProductFx16((const VecFx32 *)&pRow->vVel, (const VecFx16 *)&pHit->pInfo->nX);
                                 vBounceNormal.x = pHit->pInfo->nX;
                                 vBounceNormal.y = pHit->pInfo->nY;
                                 vBounceNormal.z = pHit->pInfo->nZ;
-                                VEC_MultAdd(-2 * nDot, &vBounceNormal, &pRow->vVel, &pRow->vVel);
+                                VEC_MultAdd(-2 * nDot, (const VecFx32 *)&vBounceNormal, (const VecFx32 *)&pRow->vVel, (VecFx32 *)&pRow->vVel);
                                 if (pRow->vVel.y < 0) pRow->vVel.y = -pRow->vVel.y;
                                 if (pGroundVelocity != 0 && pGroundVelocity->y > 0)
                                     pRow->vVel.y += pGroundVelocity->y * 2;
@@ -259,7 +259,7 @@ void Ov002_UpdateSpawnedSpots(void)
                     if (pGroundVelocity != 0 && pGroundVelocity->y > 0) vGround.y += pGroundVelocity->y;
                     pRow->pGroundElement = pElementGround;
                 }
-                nDot = VEC_DotProductFx16(&vGround, (const VecFx16 *)&pGroundInfo->nX) - pGroundInfo->nPlaneDistance;
+                nDot = VEC_DotProductFx16((const VecFx32 *)&vGround, (const VecFx16 *)&pGroundInfo->nX) - pGroundInfo->nPlaneDistance;
                 if (nDot >= 0) {
                     vGroundNormal.x = 0;
                     vGroundNormal.y = pRow->nSpeed - Abs((int)nDot);
@@ -270,11 +270,11 @@ void Ov002_UpdateSpawnedSpots(void)
                     vGroundNormal.z = 0;
                 }
                 VEC_Add((const VecFx32 *)&vGroundNormal, (const VecFx32 *)&vGround, (VecFx32 *)&vGround);
-                nDot = VEC_DotProductFx16(&pRow->vVel, (const VecFx16 *)&pGroundInfo->nX);
+                nDot = VEC_DotProductFx16((const VecFx32 *)&pRow->vVel, (const VecFx16 *)&pGroundInfo->nX);
                 vGroundNormal.x = pGroundInfo->nX;
                 vGroundNormal.y = pGroundInfo->nY;
                 vGroundNormal.z = pGroundInfo->nZ;
-                VEC_MultAdd(-2 * nDot, &vGroundNormal, &pRow->vVel, &pRow->vVel);
+                VEC_MultAdd(-2 * nDot, (const VecFx32 *)&vGroundNormal, (const VecFx32 *)&pRow->vVel, (VecFx32 *)&pRow->vVel);
                 pRow->vVel.x /= 2;
                 pRow->vVel.y /= 2;
                 pRow->vVel.z /= 2;
@@ -284,7 +284,7 @@ void Ov002_UpdateSpawnedSpots(void)
                 vNegative.x = -pRow->vVel.x;
                 vNegative.y = -pRow->vVel.y;
                 vNegative.z = -pRow->vVel.z;
-                nDot = 2 * VEC_DotProductFx16(&vNegative, (const VecFx16 *)&pWallInfo->nX);
+                nDot = 2 * VEC_DotProductFx16((const VecFx32 *)&vNegative, (const VecFx16 *)&pWallInfo->nX);
                 vReflected.x = (int)((((s64)nDot * pWallInfo->nX) >> 12) - vNegative.x);
                 vReflected.y = (int)((((s64)nDot * pWallInfo->nY) >> 12) - vNegative.y);
                 vReflected.z = (int)((((s64)nDot * pWallInfo->nZ) >> 12) - vNegative.z);

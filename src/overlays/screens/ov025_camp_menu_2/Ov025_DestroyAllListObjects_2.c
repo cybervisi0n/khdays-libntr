@@ -1,5 +1,6 @@
 /* Walk the +0x18 list, running Ov025_FreeWorkBuffers on each node then removing and freeing it. */
-extern void *NNS_FndGetNextListObject(void *list, void *obj);
+#include "nnsys/fnd/list.h"
+
 extern void Ov025_FreeWorkBuffers(int node);
 
 extern void NNSi_FndFreeFromDefaultHeap(void *obj);

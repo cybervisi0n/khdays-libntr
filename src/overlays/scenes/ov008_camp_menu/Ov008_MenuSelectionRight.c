@@ -7,6 +7,8 @@
  * Either way the cursor cue plays and the menu refreshes.
  */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -24,7 +26,6 @@ typedef struct Ov008SelCtx {
 #define KIND_COUNT  1
 
 extern Ov008SelCtx *Ov008_GetMenuContext(void);
-extern void MI_CpuCopy8(const void *pSrc, void *pDst, unsigned int nSize);
 extern void *Ov008_GetPageItem(int nListId, int nSelection);        /* item ring lookup (result unused) */
 extern int  Ov008_MenuEntrySubCount(int nIndex);                         /* item max count */
 extern int  Ov008_ClampWrapIndex(int nValue, int nMin, int nMax);     /* ClampWrapIndex */

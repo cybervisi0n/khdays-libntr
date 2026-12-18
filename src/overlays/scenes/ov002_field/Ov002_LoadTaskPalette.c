@@ -4,7 +4,6 @@ extern int data_ov002_0207f634;
 extern void Ov002_DestroyOwnedEntry(int pTask, int nResult);
 extern void GetResourceSubBlock_CHAR(int nHandle, int *ppInfo);
 extern void *NNS_FndAllocFromDefaultExpHeapEx(int nSize, int nAlign);
-extern void MIi_CpuCopyFast(const void *pSource, void *pDest, int nSize);
 extern void Ov002_EnqueueAndRecordCommand(int nKind, int nFlags, int pData, int pMeta, int nHandle);
 
 /* Load the palette block for the task's resource: copy 0x40 bytes out of the

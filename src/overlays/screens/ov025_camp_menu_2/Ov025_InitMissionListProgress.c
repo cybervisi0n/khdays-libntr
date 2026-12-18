@@ -13,6 +13,7 @@
  * at 0x47 or more runs ov008_helper_6fe4c.
  */
 
+#include "nitro/os/common/tick.h"
 #include "nitro/types.h"
 
 #define FIELD_RANK_BASE 0x28e4

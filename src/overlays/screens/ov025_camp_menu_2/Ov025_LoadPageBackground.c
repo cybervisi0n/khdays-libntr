@@ -7,6 +7,8 @@
  * deliberately skipped) by looking each up (02055808) and adding it (0205589c).
  * Resource-cell layout mirrors the ov000 loader (screen/character/palette pointer trio). */
 
+#include "nitro/gx/gx_load.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -24,7 +26,6 @@ extern void *Ov025_GetCtxBlock9500(void);
 extern u32   Ov025_PackSlotTag(int subfile);
 extern void *Archive_LoadFile(u32 handle, int heapId);
 
-extern void  GX_LoadBG3Char(const void *source, u32 offset, u32 size);
 extern void  NNSi_FndFreeFromDefaultHeap(void *allocation);
 extern void  Ov025_LoadBlockDispatchThreeThenFree(void *ctx, u32 handle);
 extern void *Ov025_FindEntryByTag(void *ctx, int tag);

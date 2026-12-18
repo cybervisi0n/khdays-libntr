@@ -1,3 +1,4 @@
+#include "stubs.h"
 
 extern void InstallHandlerPairByFlag(int a);
 extern int ResSlot_Acquire(int h, int a);

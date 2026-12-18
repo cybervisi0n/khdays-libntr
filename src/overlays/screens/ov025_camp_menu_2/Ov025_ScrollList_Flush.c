@@ -6,6 +6,7 @@
  * upload each of the eleven row surfaces' current tiles (+0x30, 0x3c bytes each: the block's
  * data at +0x18 / +0x20, size +0xc, character offset +0x10; GXS_LoadBG2Char).  Returns 1. */
 
+#include "nitro/os/ARM9/cache.h"
 #include "nitro/types.h"
 
 typedef struct TileBlock {

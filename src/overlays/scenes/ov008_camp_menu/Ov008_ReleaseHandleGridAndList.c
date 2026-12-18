@@ -1,6 +1,7 @@
 /* Releases the 3x40 handle grid and every node of the list (DispatchByNodeKind on each), freeing
  * the nodes. */
 
+#include "nnsys/fnd/list.h"
 #include "game/engine.h"
 
 
@@ -27,14 +28,14 @@ void Ov008_ReleaseHandleGridAndList(int unused, int **a, int *b) {
         return;
     }
 
-    cur = (int *)NNS_FndGetNextListObject(b, 0);
+    cur = (int *)NNS_FndGetNextListObject((NNSFndList *)b, 0);
     if (cur == 0) {
         return;
     }
 
     for (;;) {
-        next = (int *)NNS_FndGetNextListObject(b, cur);
-        NNS_FndRemoveListObject(b, cur);
+        next = (int *)NNS_FndGetNextListObject((NNSFndList *)b, cur);
+        NNS_FndRemoveListObject((NNSFndList *)b, cur);
         DispatchByNodeKind(cur + 9);
         if (cur != 0) {
             NNSi_FndFreeFromDefaultHeap(cur);

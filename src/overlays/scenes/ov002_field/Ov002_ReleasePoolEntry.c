@@ -19,7 +19,7 @@ void Ov002_ReleasePoolEntry(char *node, int notify) {
     if (notify != 0) {
         Ov002_ForwardToSubDc_2(*(int *)(node + 0x20));
     }
-    NNS_FndRemoveListObject(self + 0x10, node);
+    NNS_FndRemoveListObject((NNSFndList *)(self + 0x10), node);
 
     if (*(void **)(node + 0x10) != 0) {
         NNSi_FndFreeFromDefaultHeap(*(void **)(node + 0x10));

@@ -13,6 +13,8 @@
  * becomes the selected row (+0x9c).
  */
 
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -71,7 +73,7 @@ typedef struct Ov008MenuContext {
 extern Ov008MenuContext *Ov008_GetMenuContext(void);                       /* Ov008_GetMenuContext */
 extern int  Ov008_GetContext(void);                                    /* Ov008_GetContext */
 extern void Ov008_CopySourceBlock(void *pOut);                              /* touch record */
-extern Ov008InventoryItem *NNS_FndGetNthListObject(void *pList, int nIndex);        /* List_GetNthObject */
+/* List_GetNthObject */
 extern int  Ov008_PickUpListItem(Ov008MenuContext *pCtx, Ov008InventoryItem *pItem, u16 nSlot); /* Ov008_PickUpListItem */
 extern void Ov008_SetBitInBitset(Ov008MenuContext *pCtx, int nItemId);     /* Ov008_SetBitInBitset */
 extern void Ov008_UpdateMenuButton5(int nArg);                                /* Ov008_UpdateMenuButton5 */

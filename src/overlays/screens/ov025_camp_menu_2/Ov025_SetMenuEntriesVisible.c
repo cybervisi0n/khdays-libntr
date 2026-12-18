@@ -2,6 +2,7 @@
  * counter and the play time (saved time plus the ticks since it was latched), otherwise runs the
  * closing callback of tag 2. */
 
+#include "nitro/os/common/tick.h"
 #include "nitro/types.h"
 
 typedef struct Ov009GameState {

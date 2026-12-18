@@ -75,7 +75,6 @@ extern void  GXS_LoadBGPltt(const void *pSrc, u32 nOffset, u32 nSize);
 extern void  GXS_LoadBG3Char(const void *pSrc, u32 nOffset, u32 nSize);
 
 extern void  NNSi_FndFreeFromDefaultHeap(void *pBlock);
-extern u8   *G2S_GetBG2CharPtr(void);
 extern void *G2S_GetBG2ScrPtr(void);
 extern void  MIi_CpuClearFast(u32 nValue, void *pDst, u32 nSize);
 extern const Ov025ReportDetailSet  data_ov025_020b4960[];

@@ -9,6 +9,8 @@
  * (02088420) -- with sub-item set 1 pushed on both (020887c0) while the sub LCD is off (POWCNT1
  * bit 15).  The four panel entries of data_ov025_020b4370 give the positions +0x21c. */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -46,7 +48,6 @@ extern UiLayoutPos *Ov025_GetEntryBlock2c(int nCtx, void *pEntry);    /* Ov008_G
 extern void  Ov025_ApplyOffsetSum(int nCtx, void *pEntry, UiLayoutPos *pOffset); /* Ov025_SetEntryOffset */
 extern void  Ov025_ReleaseTwoSlots(int nCtx, void *pEntry);           /* Ov025_ReleaseTwoSlots */
 extern void  Ov025_ReleaseTwoSlotsEx_2(int nCtx, void *pEntry, int nCell); /* Ov025_SetEntryCell */
-extern void  MI_CpuCopy8(const void *pSrc, void *pDst, u32 nSize);
 extern void  Ov025_SetEntrySlotsVisible(int nCtx, void *pEntry, int bVisible); /* SetEntrySlotsVisible */
 extern void  Ov025_ResolveEntryStoreWord(int nCtx, int nId, void *pCallback); /* Ov008_ResolveEntryStoreWord */
 extern void  Ov025_PageB_SelectPrev(void);

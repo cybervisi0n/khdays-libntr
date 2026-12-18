@@ -12,13 +12,12 @@
 
 
 extern char *data_ov002_0207f61c;
-extern void *NNS_FndGetNextListObject(void *list, void *node);
 extern void NNSi_FndFreeFromDefaultHeap(void *block);
 extern void Ov002_ReleasePoolEntry(void *node, int flag);
 
 void Ov002_DestroyEntryPool(void) {
     char *self = data_ov002_0207f61c;
-    void *node = NNS_FndGetNextListObject(self + 0x10, 0);
+    void *node = NNS_FndGetNextListObject((NNSFndList *)(self + 0x10), 0);
 
     if (*(void **)self != 0) {
         NNSi_FndFreeFromDefaultHeap(*(void **)self);
@@ -30,7 +29,7 @@ void Ov002_DestroyEntryPool(void) {
         void *next;
 
         do {
-            next = NNS_FndGetNextListObject(self + 0x10, node);
+            next = NNS_FndGetNextListObject((NNSFndList *)(self + 0x10), node);
 
             Ov002_ReleasePoolEntry(node, 0);
             node = next;

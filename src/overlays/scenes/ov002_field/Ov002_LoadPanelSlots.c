@@ -175,12 +175,12 @@ int Ov002_LoadPanelSlots(Ov002PanelSlot *pSlots, SpriteResSet *pDst,
         if (ctx->ahHelpPltA[j] == 0) {
             ctx->ahHelpPltA[j] = Archive_LoadFile(
                 ARCHIVE_HANDLE(ctx->nArchiveGroup, data_ov002_0207dba8[j] & 0x1ff), 0xe);
-            NNS_G2dGetUnpackedPaletteData(ctx->ahHelpPltA[j], &ctx->aHelpPltA[j]);
+            NNS_G2dGetUnpackedPaletteData(ctx->ahHelpPltA[j], (NNSG2dPaletteData **)(&ctx->aHelpPltA[j]));
         }
         if (ctx->ahHelpPltB[j] == 0) {
             ctx->ahHelpPltB[j] = Archive_LoadFile(
                 ARCHIVE_HANDLE(ctx->nArchiveGroup, data_ov002_0207dbb8[j] & 0x1ff), 0xe);
-            NNS_G2dGetUnpackedPaletteData(ctx->ahHelpPltB[j], &ctx->aHelpPltB[j]);
+            NNS_G2dGetUnpackedPaletteData(ctx->ahHelpPltB[j], (NNSG2dPaletteData **)(&ctx->aHelpPltB[j]));
         }
     }
 

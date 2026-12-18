@@ -18,10 +18,6 @@
 #include "game/archive.h"
 
 typedef struct {
-    fx32 a[16];
-} MtxFx44;
-
-typedef struct {
     char pad000[0x78];
     int nList;
     char pad07c[0x28];

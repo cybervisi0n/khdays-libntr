@@ -20,13 +20,6 @@ typedef enum {
 } Ov002PanelClass;
 
 typedef struct {
-    void *pHead;
-    void *pTail;
-    u16 nCount;
-    u16 nLinkOffset;
-} NNSFndList;
-
-typedef struct {
     u16 nKey;
     u16 nTag;
     int nState;
@@ -70,12 +63,9 @@ extern void Ov002_PanelRefreshRowHeader(int nSlot, int nValue, int nFlag);
 extern int Ov002_PanelAnyCellAvailable(void);
 extern void Ov002_Panel_DrawCounterAlt(int a, int b, int c, int d);
 extern void Ov002_Panel_DrawCounter(int a, int b, int c, int d);
-extern Ov002PanelEntry *NNS_FndGetNextListObject(NNSFndList *pList,
-                                                 Ov002PanelEntry *pPrev);
 extern int Ov002_PanelAnyListEntryAvailable(void);
 extern int Ov002_Panel_IsSlotUsable(int nIndex);
 extern void Ov002_PanelRepaintRow(int nIndex, int nSub, int a, int b, int c);
-extern Ov002PanelEntry *NNS_FndGetNthListObject(NNSFndList *pList, u16 nIndex);
 extern int Ov002_Panel_IsSlotEnabledA(int a, int nKey);
 extern int Ov002_Panel_IsSlotEnabledB(int a, int nKey);
 extern int Ov002_FindSlotByKey(int nKey);

@@ -8,6 +8,8 @@
  * again, entry 0x15 gets its saved slots back and entry 9 takes the overrides, the hover and the
  * focus. */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 typedef struct Ov025HubScene {
@@ -33,7 +35,6 @@ extern void Obj_InvokeInnerVtable4(void *pSurface);                             
 extern void Text_DrawWithShadow(void *pSurface, int nX, int nY, int nColour, void *pText, int nFlag);
 extern void EnqueueObjGfxCommand(void *pSurface);
 extern void *Ov025_ApplyFirstValidSlot(int nCtx, void *pEntry);               /* first valid slot */
-extern void MI_CpuCopy8(const void *pSrc, void *pDst, unsigned int nSize);
 extern void Ov025_SwapParamOverrides(int nCtx, void *pEntry);                /* swap parameter overrides */
 extern void Ov025_Hub_OnEntryHover(void *pEntry, int nFlags);              /* hover */
 extern void Ov025_Hub_InitEntries(Ov025HubScene *pScene);                 /* init the hub entries */

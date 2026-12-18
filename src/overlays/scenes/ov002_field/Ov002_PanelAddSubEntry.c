@@ -16,13 +16,6 @@ typedef struct {
 } Ov002PanelSubEntry;
 
 typedef struct {
-    void *pHead;
-    void *pTail;
-    u16 nCount;
-    u16 nLinkOffset;
-} NNSFndList;
-
-typedef struct {
     void *pObject;
     u8 pad0004[8];
 } Ov002PanelSlotRecord;
@@ -41,8 +34,6 @@ typedef struct {
 
 extern Ov002PanelSession *data_ov002_0207f620;
 
-extern Ov002PanelSubEntry *NNS_FndGetNextListObject(NNSFndList *pList,
-                                                    Ov002PanelSubEntry *pPrev);
 extern int Ov002_FindSlotByKey(unsigned int nKey);
 extern int Ov002_CountSecondListEntries(void);
 

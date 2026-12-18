@@ -2,14 +2,16 @@
  * positive, or 0 if none. */
 
 
+#include <stdint.h>
+#include "nnsys/fnd/list.h"
 int Ov025_FirstPositiveCountNode(int param_1) {
-    int n = NNS_FndGetNextListObject((void *)(param_1 + 0x18), 0);
+    intptr_t n = (intptr_t)NNS_FndGetNextListObject((void *)(param_1 + 0x18), 0);
     if (n != 0) {
         do {
             if (*(int *)(n + 0x10) > 0) {
                 break;
             }
-            n = NNS_FndGetNextListObject((void *)(param_1 + 0x18), n);
+            n = (intptr_t)NNS_FndGetNextListObject((void *)(param_1 + 0x18), (void *)(intptr_t)n);
         } while (n != 0);
     }
     return n;

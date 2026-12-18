@@ -1,7 +1,8 @@
 /* Ov008_DestroyAllRegistryEntries -- tear down every entry in the menu's active-widget list, ov008.
  * Walks the intrusive list at base+0x9660 and releases each node via Ov008_ListRemoveAndFree,
  * fetching the next link before freeing the current one. */
-extern void *NNS_FndGetNextListObject(void *list, void *prev);
+#include "nnsys/fnd/list.h"
+
 extern void  Ov008_ListRemoveAndFree(int node);
 extern int   data_ov008_02090f04[];
 

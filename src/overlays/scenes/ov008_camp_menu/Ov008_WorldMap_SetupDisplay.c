@@ -19,13 +19,14 @@
  * clear-colour argument, matching the ROM's single pooled constant + runtime lsr.
  */
 
+#include "nnsys/gfd/VramManager/gfd_FramePlttVramMan.h"
+#include "nnsys/gfd/VramManager/gfd_FrameTexVramMan.h"
 #include "nitro/types.h"
 #include "game/engine.h"
 
 
 
 
-extern void  G3X_SetClearColor(int r, int g, int b, int a, int e);
 
 
 
@@ -85,7 +86,7 @@ void Ov008_WorldMap_SetupDisplay(void)
 
     mtx[0] = 0; mtx[1] = 0x20000; mtx[2] = 0; mtx[3] = 0x20000; mtx[4] = 0;
     mtx[5] = 0; mtx[6] = 0; mtx[7] = 0x20000; mtx[8] = 0; mtx[9] = 0x20000;
-    NNS_GfdSetFrmTexVramState(mtx);
+    NNS_GfdSetFrmTexVramState((const NNSGfdFrmTexVramState *)mtx);
     NNS_GfdResetFrmPlttVramState();
     NNS_GfdInitFrmPlttVramManager(0x10000, 1);
 

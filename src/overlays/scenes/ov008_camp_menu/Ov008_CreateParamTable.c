@@ -8,6 +8,8 @@
  * 0x44e is 6, and runs the post-load pass (02089e94).
  */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -48,7 +50,6 @@ typedef struct GameState {
 extern Ov008ParamTable *data_ov008_02090fb0;
 extern GameState *gGameState;
 extern void *NNSi_FndAllocFromDefaultExpHeap(u32 nSize);                /* AllocDefault */
-extern void  MI_CpuFill8(void *pDst, int nValue, u32 nSize);
 extern int   Ov008_LoadParamRecords(u32 *pCount, Ov008ParamRecord **ppRecords, Ov008FillRecordFn pfnFill, int nDbId); /* Ov008_LoadParamRecords */
 extern void  Ov008_InitSlotFromSource(Ov008ParamRecord *pRecord, void *pRaw, int nIndex);   /* shop record */
 extern void  Ov008_BuildSlotPacketA(Ov008ParamRecord *pRecord, void *pRaw, int nIndex);   /* item list record */

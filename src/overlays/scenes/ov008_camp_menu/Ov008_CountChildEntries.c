@@ -1,7 +1,8 @@
 /* Ov008_CountChildEntries -- count the total entries in a node's two child lists, ov008.
  * Walks the intrusive list at obj+8 and the one at obj+0x14 (NNS_FndGetNextListObject),
  * returning the combined node count. */
-extern void *NNS_FndGetNextListObject(void *list, void *prev);
+
+#include "nnsys/fnd/list.h"
 
 int Ov008_CountChildEntries(int obj) {
     int count = 0;

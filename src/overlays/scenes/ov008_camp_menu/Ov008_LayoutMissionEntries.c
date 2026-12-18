@@ -12,6 +12,8 @@
  * Session_IsActive (session-active) takes Session_Exists's result implicitly: the ROM leaves it in r0,
  * so both read as zero-arg calls here. */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -38,7 +40,6 @@ extern void  Ov008_ReleaseTwoSlotsEx(int obj, int entry, int n);
 extern void  Ov008_SetEntrySlotsVisible(int obj, int entry, int n);
 extern void  Ov008_PushSubitemSet(int obj, int entry, int n);
 extern void  Ov008_ResolveEntryStoreWord(int obj, int id, void *fn);
-extern void  MI_CpuCopy8(void *dst, void *src, int n);
 
 void Ov008_LayoutMissionEntries(int ctx)
 {

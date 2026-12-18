@@ -11,6 +11,8 @@
  * forwarded and the context callback word cleared.
  */
 
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
 
 #define GRID_PAGES 3
@@ -54,7 +56,6 @@ extern void  Ov008_InvokeMethod8(void *pObject);                          /* ov0
 extern void  Ov008_FreeAllWidgetLists(Ov008MenuContext *pCtx);                /* Ov008_FreeAllWidgetLists */
 extern void  Ov008_ReleaseSubObjects(Ov008MenuContext *pCtx);                /* free the embedded sub-objects */
 extern void  Ov008_RebuildPanelRevealMask(Ov008MenuContext *pCtx);                /* Ov008_RebuildPanelRevealMask */
-extern void *NNS_FndGetNextListObject(void *pList, void *pObject);
 extern void  Ov008_RemoveAndFreeBlock(Ov008MenuContext *pCtx, void *pNode);   /* unlink a tracked node */
 extern void  func_ov008_02053464(Ov008GridSummary *pSummary);    /* release a summary */
 extern void  Ov008_FreeResourceRecordBuffer(void *pRecords);                         /* release a text cache */
@@ -84,9 +85,9 @@ void Ov008_DestroyGridMenu(Ov008MenuContext *pCtx)
     Ov008_FreeAllWidgetLists(pCtx);
     Ov008_ReleaseSubObjects(pCtx);
     Ov008_RebuildPanelRevealMask(pCtx);
-    pNode = NNS_FndGetNextListObject(pCtx->trackedNodeList, 0);
+    pNode = NNS_FndGetNextListObject((NNSFndList *)(pCtx->trackedNodeList), 0);
     while (pNode != 0) {
-        pNext = NNS_FndGetNextListObject(pCtx->trackedNodeList, pNode);
+        pNext = NNS_FndGetNextListObject((NNSFndList *)(pCtx->trackedNodeList), pNode);
         Ov008_RemoveAndFreeBlock(pCtx, pNode);
         pNode = pNext;
     }

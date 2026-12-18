@@ -7,7 +7,6 @@
 
 extern int data_ov002_0207f60c;
 
-extern void *NNS_FndGetNextListObject(void *list, void *obj);
 
 extern void NNSi_FndFreeFromDefaultHeap(void *p);
 
@@ -15,11 +14,11 @@ void Ov002_DrainAndFreeListB0(void) {
     void **node;
     char *ctx = (char *)*(int *)&data_ov002_0207f60c;
 
-    node = (void **)NNS_FndGetNextListObject(ctx + 0xb0, 0);
+    node = (void **)NNS_FndGetNextListObject((NNSFndList *)(ctx + 0xb0), 0);
     while (node != 0) {
-        void **next = (void **)NNS_FndGetNextListObject(ctx + 0xb0, node);
+        void **next = (void **)NNS_FndGetNextListObject((NNSFndList *)(ctx + 0xb0), node);
 
-        NNS_FndRemoveListObject(ctx + 0xb0, node);
+        NNS_FndRemoveListObject((NNSFndList *)(ctx + 0xb0), node);
         if (node[0] != 0) {
             NNSi_FndFreeFromDefaultHeap(node[0]);
         }

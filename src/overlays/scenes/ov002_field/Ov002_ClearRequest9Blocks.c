@@ -4,7 +4,6 @@
 #include "nitro/mi/memory.h"
 
 extern char *Ov002_GetItemResource(int kind);
-extern void MIi_CpuClear16(int value, void *dst, int size);
 extern void Ov002_SelectEntry(int kind);
 
 void Ov002_ClearRequest9Blocks(void) {

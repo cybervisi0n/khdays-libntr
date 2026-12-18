@@ -13,6 +13,8 @@
  * 4), state 0 entered and sound 1 played.
  */
 
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -67,7 +69,7 @@ extern int Ov008_DrawPageBElement(int param_1, int param_2, ...); /* cursor mode
 extern void Ov008_PageB_UploadSurface154(void);                                    /* grid refresh */
 extern int  Ov008_DropLiftedNode(Ov008MenuContext *pCtx);                  /* drop the lifted node */
 extern void Ov008_RebuildGridHits(Ov008MenuContext *pCtx);                  /* Ov008_RebuildGridHits */
-extern Ov008InventoryItem *NNS_FndGetNthListObject(void *pList, int nIndex);        /* List_GetNthObject */
+/* List_GetNthObject */
 extern int  Ov008_PickUpListItem(Ov008MenuContext *pCtx, Ov008InventoryItem *pItem, u16 nSlot); /* Ov008_PickUpListItem */
 extern void Ov008_EnterMenuState(Ov008MenuContext *pCtx, int nState);      /* Ov008_EnterMenuState */
 

@@ -42,7 +42,6 @@ extern Ov002GaugeRow data_ov002_0207ddfc[];
 
 extern void Ov002_DuplicateBlock(void *pDst, void *pSrc, int nSize);
 extern void *NNSi_FndAllocFromDefaultExpHeap(int nSize);
-extern void MIi_CpuCopyFast(void *pSrc, void *pDst, int nSize);
 extern void Ov002_SetGaugeValue(int nIndex, int nValue, int nMode, int nFlagA,
                                 int nFlagB);
 

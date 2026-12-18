@@ -1,6 +1,8 @@
 /* Sends the shared snapshot in chunks as the slowest peer acknowledges them (host) or collects it
  * (clients), then commits it. */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 typedef struct Ov008MessageHeader {
@@ -45,7 +47,6 @@ extern Ov008MenuContext *data_ov008_02090f00;
 extern u32 Ov008_GetSlotPresenceMask(void);
 extern void Ov008_UpdateCursorSprite(void);
 extern int Ov008_IsSessionReady(void);
-extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 extern void Ov008_SendMenuMessage(u8 messageType);
 extern void Ov008_CommitSynchronizedSnapshotState(void);
 

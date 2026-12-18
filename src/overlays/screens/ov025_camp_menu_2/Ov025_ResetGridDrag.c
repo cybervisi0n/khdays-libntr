@@ -11,6 +11,8 @@
  * (+0x28 / +0x2c / +0x50) are cleared.
  */
 
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
 
 #define DRAG_CELLS  9
@@ -73,7 +75,6 @@ typedef struct Ov008MenuContext {
 
 extern int  Ov025_PlaceNodeOnPage(Ov008MenuContext *pCtx, Ov008Message15Record *pRecord, u32 nPage, u32 nCol, u16 nRow); /* place a record back */
 extern void EnqueueObjGfxCommand(void *pSurface);                                /* EnqueueObjGfxCommand */
-extern Ov008LiftedCell *NNS_FndGetNextListObject(void *pList, void *pObject);
 extern void Ov025_ClearTrackedGridCells(Ov008MenuContext *pCtx);                  /* Ov008_ClearTrackedGridCells */
 extern int  Ov025_GetContext(void);                                    /* Ov008_GetContext */
 extern void *Ov025_FindEntryById(int nCtx, int nId);                      /* FindEntryById */
@@ -97,8 +98,8 @@ void Ov025_ResetGridDrag(Ov008MenuContext *pCtx, int bRestore)
         if (bRestore != 0) {
             Ov025_PlaceNodeOnPage(pCtx, pCtx->pListNode, pCtx->nDragNode, pCtx->nHomeCol, pCtx->nHomeRow);
             EnqueueObjGfxCommand(pCtx->panelSurfaceA);
-            for (pCell = NNS_FndGetNextListObject(pCtx->liftedList, 0); pCell != 0;
-                 pCell = NNS_FndGetNextListObject(pCtx->liftedList, pCell)) {
+            for (pCell = NNS_FndGetNextListObject((NNSFndList *)(pCtx->liftedList), 0); pCell != 0;
+                 pCell = NNS_FndGetNextListObject((NNSFndList *)(pCtx->liftedList), pCell)) {
                 Ov025_PlaceNodeOnPage(pCtx, pCell->pRecord, pCtx->nDragNode,
                                     (u16)(pCtx->nHomeCol + pCell->nColOffset), (u16)(pCtx->nHomeRow + pCell->nRowOffset));
             }

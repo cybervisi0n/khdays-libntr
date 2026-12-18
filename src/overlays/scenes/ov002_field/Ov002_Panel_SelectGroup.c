@@ -4,10 +4,10 @@
 #include "nnsys/fnd/list.h"
 
 
-extern int data_ov002_0207f620;
+extern unsigned char *data_ov002_0207f620;
 
 void Ov002_Panel_SelectGroup(int param_1) {
-    int base = *(int *)&data_ov002_0207f620;
+    unsigned char *base = data_ov002_0207f620;
     *(unsigned char *)(base + 4) = param_1;
-    *(int *)(base + 0x4a4) = NNS_FndGetNthListObject(base + 0x498, *(unsigned char *)(base + 4));
+    *(void **)(base + 0x4a4) = NNS_FndGetNthListObject((NNSFndList *)(base + 0x498), *(unsigned char *)(base + 4));
 }

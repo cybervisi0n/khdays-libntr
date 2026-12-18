@@ -10,11 +10,12 @@
  * whether the ctx's +0x78 slot was non-zero.
  */
 
+#include "nnsys/fnd/list.h"
+
 typedef struct { unsigned int a[8]; unsigned int b[8]; } PageTags;
 
 extern PageTags data_ov025_020b3e48;
 extern int Ov025_SwitchPage(int ctx, int page);
-extern void *NNS_FndGetNextListObject(void *list, void *prev);
 extern void Ov025_SetBitInBitset(int ctx, int bit);
 extern int Ov025_GetCtxBlock9500(void);
 extern int Ov025_FindEntryByTag(int tracker, unsigned int tag);

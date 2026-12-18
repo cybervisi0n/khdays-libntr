@@ -21,7 +21,7 @@ void *Ov002_EnterListPairScene(void) {
 
     data_ov002_0207f608 = ctx;
     MI_CpuFill8(ctx, 0, 0x18);
-    NNS_FndInitList(ctx->aPrimary, 0x14);
-    NNS_FndInitList(ctx->aSecondary, 0x14);
+    NNS_FndInitList((NNSFndList *)(ctx->aPrimary), 0x14);
+    NNS_FndInitList((NNSFndList *)(ctx->aSecondary), 0x14);
     return (void *)&Ov002_ListPairSceneLoadStep;
 }

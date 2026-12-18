@@ -25,5 +25,5 @@ void Ov002_EnqueueAndRecordCommand(int a, int b, int c, int d, int override) {
     }
     *(int *)record = c;
 
-    NNS_FndAppendListObject(data_ov002_0207f60c + 0xb0, record);
+    NNS_FndAppendListObject((NNSFndList *)(data_ov002_0207f60c + 0xb0), record);
 }

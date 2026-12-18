@@ -1,6 +1,8 @@
 /* Per-frame camp-menu manager: creates and runs the current page handler, starts the secondary
  * handler the story state calls for (tutorial cues, flags), and runs it. */
 
+#include "nitro/mi/memory.h"
+
 extern int data_ov008_02090f04[];
 
 #define CTXV (*(int *)((char *)data_ov008_02090f04 + 4))
@@ -23,7 +25,6 @@ typedef struct Ov008UiContextTail {
 extern int Ov008_SetHandlerA(int mode);
 extern int Ov008_HandlerA_GetField10(void);
 extern void *NNSi_FndAllocFromDefaultExpHeap(int size);
-extern void MI_CpuFill8(void *destination, int value, int size);
 extern int Ov008_InvokeHandlerA(int object);
 extern void Ov008_HandlerA_Call2(int object);
 extern int GameState_IsFlagSet(int flagId);

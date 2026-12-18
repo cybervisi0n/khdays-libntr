@@ -1,6 +1,7 @@
 
 /* The descriptor the caller fills in for one element class. */
 
+#include <string.h>
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -14,7 +15,6 @@ typedef struct {
 extern u8 data_0204c240;
 
 extern void *Ov002_CreateEntryPool(int headerSize, int entrySize, int count);
-extern char *strncpy(char *pDst, const char *pSrc, unsigned int nSize);
 extern int Wcslen(const u16 *pWide);
 extern void *NNSi_FndAllocFromDefaultExpHeap(int nSize);
 extern void StrNCopy16(u16 *pDst, const u16 *pSrc, int nLen);

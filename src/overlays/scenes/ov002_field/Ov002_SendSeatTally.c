@@ -10,7 +10,6 @@ extern int gGameState;     /* an address kept as an integer */
 
 extern char *NNSi_FndGetCurrentRootHeap(void);               /* the overlay root */
 extern void Ov002_BuildWrapUpReport(void *pReport);  /* Ov002_BuildWrapUpReport */
-extern void MIi_CpuClear16(int nValue, void *pDst, int nSize);
 extern int Ov002_BuildSessionCommand(int nKind, void *pCmd);  /* send, kind 8 */
 
 /* Builds the seat tally and sends it, once every seat has reported.

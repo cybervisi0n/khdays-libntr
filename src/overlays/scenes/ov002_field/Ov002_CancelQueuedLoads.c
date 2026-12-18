@@ -22,7 +22,6 @@
 #include "nnsys/fnd/list.h"
 
 
-extern void *NNS_FndGetNextListObject(void *pList, void *pObj);
 
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);
 extern void Ov002_DestroyOwnedEntry(int *pNode, int nFlag);
@@ -38,15 +37,15 @@ int Ov002_CancelQueuedLoads(void)
 
     bDrained = 1;
     pQueue = *(int **)&data_ov002_0207f608;
-    pNode = (int *)NNS_FndGetNextListObject(pQueue, 0);
+    pNode = (int *)NNS_FndGetNextListObject((NNSFndList *)pQueue, 0);
     while (pNode != 0) {
-        pNext = (int *)NNS_FndGetNextListObject(pQueue, pNode);
+        pNext = (int *)NNS_FndGetNextListObject((NNSFndList *)pQueue, pNode);
         if (pNode[0] == 1) {
             pNode = pNext;
             bDrained = 0;
             continue;
         }
-        NNS_FndRemoveListObject(pQueue, pNode);
+        NNS_FndRemoveListObject((NNSFndList *)pQueue, pNode);
         if ((pNode[1] & 0x80000000) != 0) {
             pNode[1] = 0;
         } else if (pNode[1] != 0) {
@@ -58,9 +57,9 @@ int Ov002_CancelQueuedLoads(void)
         pNode = pNext;
     }
 
-    pNode = (int *)NNS_FndGetNextListObject(pQueue + 3, 0);
+    pNode = (int *)NNS_FndGetNextListObject((NNSFndList *)(pQueue + 3), 0);
     while (pNode != 0) {
-        pNext = (int *)NNS_FndGetNextListObject(pQueue + 3, pNode);
+        pNext = (int *)NNS_FndGetNextListObject((NNSFndList *)(pQueue + 3), pNode);
         Ov002_DestroyOwnedEntry(pNode, 1);
         pNode = pNext;
     }

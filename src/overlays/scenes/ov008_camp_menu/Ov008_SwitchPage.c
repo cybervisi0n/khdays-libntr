@@ -12,7 +12,9 @@
  * scene label is not. The offsets and logic below are this function's -- the code is
  * byte-identical to the rep.
  */
-extern int *NNS_FndGetNextListObject(void *list, int obj);
+
+#include <stdint.h>
+#include "nnsys/fnd/list.h"
 
 void Ov008_SwitchPage(int param_1, int param_2) {
     int header;
@@ -30,7 +32,7 @@ void Ov008_SwitchPage(int param_1, int param_2) {
             do {
                 *(unsigned char *)((int)n + 5) =
                     *(unsigned char *)(param_1 + *(int *)(*n + 0x14) + 0x1bf0);
-                n = NNS_FndGetNextListObject(*(void **)(param_1 + 0x300), (int)n);
+                n = NNS_FndGetNextListObject(*(void **)(param_1 + 0x300), (void *)(intptr_t)((int)n));
             } while (n != 0);
         }
     }

@@ -9,6 +9,9 @@
  * with the texture of the record's 1-based tag (+0x20).
  */
 
+#include "nnsys/fnd/list.h"
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 #define GRID_PAGES 3
@@ -67,7 +70,6 @@ typedef struct Ov008MenuContext {
 
 extern void  Ov025_ClearTrackedGridCells(Ov008MenuContext *pCtx);                /* Ov008_ClearTrackedGridCells */
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int nSize);                 /* AllocDefault */
-extern void  MI_CpuFill8(void *pDst, int nValue, unsigned int nSize);
 
 extern Ov008TextureEntry *Ov025_FindEntryBy1BasedTag(Ov008MenuContext *pCtx, unsigned int nTag); /* Ov008_FindEntryBy1BasedTag */
 extern void  Ov025_ResolveTextureParams(int *pTexture, int *pParams);           /* Ov008_GetTextureParams */
@@ -103,7 +105,7 @@ void Ov025_LiftTrackedNode(Ov008MenuContext *pCtx, Ov008TrackedNode *pNode)
             pCell->pRecord = pCtx->apPageSlot[nPage][nGridRow * GRID_COLS + nGridCol];
             pCell->nColOffset = nCol - (pNode->nAnchorCol - pNode->nLeft);
             pCell->nRowOffset = nRow - (pNode->nAnchorRow - pNode->nTop);
-            NNS_FndAppendListObject(pCtx->liftedList, pCell);
+            NNS_FndAppendListObject((NNSFndList *)(pCtx->liftedList), pCell);
             pCtx->gridDisplayCells[nGridRow][nGridCol].displayState = CELL_STATE_LIFTED;
             pCtx->aDragCell[nLifted].isActive = 1;
             pCtx->aDragCell[nLifted].displayState = CELL_STATE_LIFTED;

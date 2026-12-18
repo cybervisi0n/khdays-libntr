@@ -1,7 +1,8 @@
+#include "nitro/mi/memory.h"
+
 #include "game/ov008_camp_menu.h"
 /* Copies a peer's uploaded slot data out and clears its pending flag. */
 
-extern void MI_CpuCopy8(void *src, void *dst, int size);
 
 void Ov008_UploadSlotTiles(int index, void *dst, int size)
 {

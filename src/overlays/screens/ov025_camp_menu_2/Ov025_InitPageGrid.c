@@ -4,6 +4,9 @@
  * then copied into the working grid.
  */
 
+#include "nnsys/fnd/list.h"
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 #define GRID_PAGES 3
@@ -11,10 +14,6 @@
 #define GRID_COLS  5
 #define CELL_FREE    0
 #define CELL_BLOCKED 0xff
-
-typedef struct NNSFndList {
-    u8 pad[12];
-} NNSFndList;
 
 typedef struct Ov008MenuContext {
     u8         pad_0000[0x1e74];
@@ -26,7 +25,6 @@ typedef struct Ov008MenuContext {
 } Ov008MenuContext;
 
 
-extern void MI_CpuCopy8(const void *pSrc, void *pDst, unsigned int nSize);
 
 void Ov025_InitPageGrid(Ov008MenuContext *pCtx)
 {

@@ -11,6 +11,7 @@
  * THUMB.
  */
 
+#include "stdint.h"
 #include "nnsys/g2d/load/g2d_NCL_load.h"
 #include "nnsys/g2d/load/g2d_NSC_load.h"
 
@@ -62,9 +63,9 @@ void Ov002_ShowPageSpread(int pObj)
 
     hObj = Ov002_GetWord8(pObj);
     Obj_RelocateSections(hObj, 1);
-    NNS_G2dGetUnpackedPaletteData(Archive_GetMember(hObj, 0, 0), &pPal);
+    NNS_G2dGetUnpackedPaletteData((void *)(intptr_t)(Archive_GetMember(hObj, 0, 0)), (NNSG2dPaletteData **)(&pPal));
     GetResourceSubBlock_CHAR(Archive_GetMember(hObj, 1, 0), &pChars);
-    NNS_G2dGetUnpackedScreenData(Archive_GetMember(hObj, 6, 0), &pMap);
+    NNS_G2dGetUnpackedScreenData((void *)(intptr_t)(Archive_GetMember(hObj, 6, 0)), (NNSG2dScreenData **)(&pMap));
 
     Ov002_RecolourGaugeBlock(pMap);
     GFXi_EnqueueCommand(0x1f, 0, pPal->nPalette, 0x140);

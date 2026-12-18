@@ -35,6 +35,7 @@
  * Ov002_PanelStepCursor, which steps the panel cursor for this same screen.
  */
 
+#include "stdint.h"
 #include "nitro/mi/memory.h"
 #include "nnsys/g2d/g2d_Font.h"
 
@@ -53,7 +54,6 @@ extern void Res_LoadSpriteSet(int *pSet, int pFile, int a, int b, int c);
 extern void MIi_CpuCopyFast(const void *pSrc, void *pDst, unsigned int nSize);
 extern void Resource_BindByName(int *pBind, const int *pTable);
 extern void FreeFieldAt8(int *pBind);
-extern int NNSi_G2dFontGetStringWidth(int nFont, int nOpts, int nText, int *pOut);
 extern void Text_DrawDirectional_2(void *pSurface, int nX, int nY, int nPalette,
                           int nFlags, int nText);
 
@@ -105,8 +105,8 @@ void Ov002_SceneApplyPanelRequest(int *pReq)
         nHandle = Ov002_Hud_GetBlock30();
         f.pText = Ov002_GetVarRecordByIndex((int *)((char *)ctx + 0x7ac),
                                     data_ov002_0207deba[pReq[5] * 2]);
-        nWidth = NNSi_G2dFontGetStringWidth(*(int *)((char *)ctx + 0x790),
-                               *(int *)((char *)ctx + 0x794), (int)f.pText, 0);
+        nWidth = NNSi_G2dFontGetStringWidth((const NNSG2dFont *)(intptr_t)(*(int *)((char *)ctx + 0x790)),
+                               *(int *)((char *)ctx + 0x794), (const void *)(intptr_t)((int)f.pText), 0);
         if (nWidth > 0x3c) {
             bWide = 1;
         } else {

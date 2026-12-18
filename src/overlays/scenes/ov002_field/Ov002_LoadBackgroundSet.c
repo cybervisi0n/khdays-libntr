@@ -4,6 +4,7 @@
  * pending event -- through the hook at +0x1a8 when one is installed, otherwise
  * Ov002_RetargetSceneTween -- and park the context state at 2. */
 
+#include "stdint.h"
 #include "nnsys/g2d/load/g2d_NCL_load.h"
 #include "nnsys/g2d/load/g2d_NSC_load.h"
 
@@ -15,9 +16,6 @@ extern int Archive_GetMember(int arc, int member, int a);
 
 extern int GetResourceSubBlock_CHAR(int block, void *out);
 
-extern void GXS_LoadBGPltt(void *src, int offset, unsigned int size);
-extern void GXS_LoadBG3Char(void *src, int offset, unsigned int size);
-extern void GXS_LoadBG3Scr(void *src, int offset, unsigned int size);
 extern void ResGroup_Release(int arc);
 extern void Ov002_DestroyOwnedEntry(int page, int a);
 extern void Ov002_RetargetSceneTween(int arg, int a);
@@ -30,9 +28,9 @@ void Ov002_LoadBackgroundSet(int page) {
     int arc = Ov002_GetWord8(page);
 
     Obj_RelocateSections(arc, 1);
-    NNS_G2dGetUnpackedPaletteData(Archive_GetMember(arc, 0, 0), &pltt);
+    NNS_G2dGetUnpackedPaletteData((void *)(intptr_t)(Archive_GetMember(arc, 0, 0)), (NNSG2dPaletteData **)(&pltt));
     GetResourceSubBlock_CHAR(Archive_GetMember(arc, 1, 0), &chr);
-    NNS_G2dGetUnpackedScreenData(Archive_GetMember(arc, 6, 0), &scr);
+    NNS_G2dGetUnpackedScreenData((void *)(intptr_t)(Archive_GetMember(arc, 6, 0)), (NNSG2dScreenData **)(&scr));
 
     GXS_LoadBGPltt((void *)pltt[3], 0, pltt[2]);
     GXS_LoadBG3Char((void *)chr[5], 0, chr[4]);

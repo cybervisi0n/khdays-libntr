@@ -4,20 +4,19 @@
 
 #include "nnsys/fnd/list.h"
 
-extern void *NNS_FndGetNextListObject(void *list, void *from);
 
 extern char *data_ov002_0207f60c;
 
 void Ov002_SelectEntryByKey(int key) {
     char *ctx = data_ov002_0207f60c;
-    int *node = NNS_FndGetNextListObject(ctx + 0x98, 0);
+    int *node = NNS_FndGetNextListObject((NNSFndList *)(ctx + 0x98), 0);
 
     while (node != 0) {
         if (*node == key) {
             *(int **)(ctx + 0x94) = node;
             break;
         }
-        node = NNS_FndGetNextListObject(ctx + 0x98, node);
+        node = NNS_FndGetNextListObject((NNSFndList *)(ctx + 0x98), node);
     }
 
     if (node == 0) {

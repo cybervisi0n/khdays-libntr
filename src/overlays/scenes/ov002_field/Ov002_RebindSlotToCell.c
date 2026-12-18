@@ -24,20 +24,20 @@
 
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);
 
-static inline void *Ov002_GetSection(int nSec, int nCountOff, int nTableOff, u32 nIndex) {
+static inline void *Ov002_GetSection(const u8 *nSec, int nCountOff, int nTableOff, u32 nIndex) {
     u32 nStride;
-    int nTable;
+    const u8 *nTable;
 
-    if (nSec != 0 && nIndex < *(u8 *)(nSec + nCountOff)) {
-        nTable = nSec + *(u16 *)(nSec + nTableOff);
-        nStride = *(u16 *)nTable;
+    if (nSec != 0 && nIndex < *(const u8 *)(nSec + nCountOff)) {
+        nTable = nSec + *(const u16 *)(nSec + nTableOff);
+        nStride = *(const u16 *)nTable;
         return (void *)(nTable + 4 + nStride * nIndex);
     }
     return 0;
 }
 
 void Ov002_RebindSlotToCell(u16 *p, int bFree, int nStop, u32 nIndex) {
-    int nRes;
+    const u8 *nRes;
     u32 *pCell;
     u16 *pAttr;
     u32 nX;
@@ -52,25 +52,25 @@ void Ov002_RebindSlotToCell(u16 *p, int bFree, int nStop, u32 nIndex) {
 
     *(u8 *)(p + 0x15) = (u8)(*(u8 *)(p + 0x15) & ~0xe0);
 
-    nRes = NNS_G3dGetTex(*(void **)(p + 0x16));
+    nRes = (const u8 *)NNS_G3dGetTex(*(void **)(p + 0x16));
     if (nRes != 0) {
         pCell = (u32 *)Ov002_GetSection(nRes + 0x3c, 1, 6, nIndex);
     } else {
         pCell = 0;
     }
 
-    if (nRes != 0 && *(u16 *)(nRes + 0x34) != 0) {
-        pAttr = (u16 *)Ov002_GetSection(nRes + *(u16 *)(nRes + 0x34), 1, 6, 0);
+    if (nRes != 0 && *(const u16 *)(nRes + 0x34) != 0) {
+        pAttr = (u16 *)Ov002_GetSection(nRes + *(const u16 *)(nRes + 0x34), 1, 6, 0);
     } else {
         pAttr = 0;
     }
 
-    nY = *(u32 *)(nRes + 0x2c) & 0xffff;
+    nY = *(const u32 *)(nRes + 0x2c) & 0xffff;
     nX = pAttr[0];
     if ((u8)((pCell[0] & 0x1c000000) >> 26) == 5) {
-        nOrigin = *(u32 *)(nRes + 0x18) & 0xffff;
+        nOrigin = *(const u32 *)(nRes + 0x18) & 0xffff;
     } else {
-        nOrigin = *(u32 *)(nRes + 8) & 0xffff;
+        nOrigin = *(const u32 *)(nRes + 8) & 0xffff;
     }
     if ((pAttr[1] & 1) == 0) {
         nX = (nX << 0xf) >> 0x10;

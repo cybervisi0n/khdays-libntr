@@ -32,7 +32,6 @@ typedef struct {
 extern int Ov025_EmitCommandAndStoreHandle(int a, void *buf, int size);
 
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor);
-extern void MATH_CalcSHA1(void *digest, const void *data, int len);
 extern void Ov025_EmitCommandVariantA(int a, int b, int c);
 
 extern unsigned short data_0204be10;

@@ -4,11 +4,9 @@
  * or appended at the end.  Returns the id, or 0 when all 255 are taken.
  */
 
-#include "nitro/types.h"
+#include "nnsys/fnd/list.h"
 
-typedef struct NNSFndList {
-    u8 pad[12];
-} NNSFndList;
+#include "nitro/types.h"
 
 typedef struct Ov008IdListOwner {
     u8         pad_0000[0x1e7c];
@@ -18,7 +16,6 @@ typedef struct Ov008IdListOwner {
 #define ID_FIRST 1
 #define ID_LAST  0xff
 
-extern void *NNS_FndGetNextListObject(NNSFndList *pList, void *pObject);
 
 
 

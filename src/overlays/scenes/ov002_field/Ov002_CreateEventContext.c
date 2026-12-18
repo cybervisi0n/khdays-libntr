@@ -33,7 +33,6 @@ typedef int (*Ov002EventTickProc)(void);
 extern Ov002EventContext *data_ov002_0207fa04;
 
 extern Ov002EventContext *NNSi_FndGetCurrentRootHeap(void);
-extern void MIi_CpuClear16(unsigned short nValue, void *pDest, int nSize);
 extern int Ov002_GetRetryCallbackIfBusy(void);
 
 Ov002EventTickProc Ov002_CreateEventContext(void)

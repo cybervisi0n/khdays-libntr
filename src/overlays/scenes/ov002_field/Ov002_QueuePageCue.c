@@ -72,5 +72,5 @@ void Ov002_QueuePageCue(u32 nCue, int nX, int nY, int nWidth, u8 nHeight,
         pNode->nGroup = -1;
     }
 
-    NNS_FndAppendListObject(ctx->aList, pNode);
+    NNS_FndAppendListObject((NNSFndList *)(ctx->aList), pNode);
 }

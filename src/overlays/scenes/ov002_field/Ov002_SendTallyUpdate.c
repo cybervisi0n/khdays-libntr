@@ -72,7 +72,7 @@ int Ov002_SendTallyUpdate(void)
     pOut = cmd.aBody;
     nMask = pCtx->nTallyChangedMask;
     if (nMask == 0) {
-        return;
+        return 0;
     }
 
     cmd.nMask = (u8)nMask;

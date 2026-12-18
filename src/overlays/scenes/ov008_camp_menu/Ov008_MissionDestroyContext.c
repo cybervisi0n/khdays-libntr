@@ -32,7 +32,6 @@ typedef struct {
 extern Ov006RootContext *data_ov008_02090fa4;
 extern void Ov008_SweepElements(void *object);
 extern void Ov008_ReleaseThreeBuffers(void *object);
-extern void MIi_CpuClear16(int value, void *destination, unsigned size);
 extern void NNSi_FndFreeFromDefaultHeap(void *memory);
 
 void Ov008_MissionDestroyContext(void) {

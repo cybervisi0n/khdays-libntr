@@ -1,7 +1,6 @@
 #include "game/engine.h"
 
 #include "nnsys/fnd/list.h"
-extern void *NNS_FndGetNextListObject(void *list, void *obj);
 extern void Ov002_RemoveAndFreeNode(void *obj);
 
 extern int data_ov002_0207f60c;
@@ -18,10 +17,10 @@ void Ov002_FreeAllNodes(void) {
     void *node;
     void *next;
 
-    node = NNS_FndGetNextListObject(ctx + 0xa4, 0);
+    node = NNS_FndGetNextListObject((NNSFndList *)(ctx + 0xa4), 0);
     if (node != 0) {
         do {
-            next = NNS_FndGetNextListObject(ctx + 0xa4, node);
+            next = NNS_FndGetNextListObject((NNSFndList *)(ctx + 0xa4), node);
             Ov002_RemoveAndFreeNode(node);
             node = next;
         } while (next != 0);

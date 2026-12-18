@@ -23,6 +23,8 @@
  * The tell was there from the caller side: OvNNN_TallyScaledSlots does `str r7, [sp]`
  * before the bl, which is a fifth argument and nothing else.
  */
+#include "nnsys/fnd/list.h"
+
 typedef struct {
     char pad00[0x18];
     int enabled;
@@ -51,7 +53,6 @@ typedef struct {
     void (*close)(TallyInfo **);
 } TallyOwner;
 
-extern void *NNS_FndGetNextListObject(void *list, void *obj);
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(int size);
 
@@ -64,7 +65,7 @@ void Ov008_AddToTally(TallyOwner *owner, int id, int qtyA, int qtyB, int flag) {
     if (id == 0x59) owner->sawId59 = 1;
     if (id == 0x42) owner->sawId42 = 1;
 
-    node = (TallyNode *)NNS_FndGetNextListObject(&owner->list, 0);
+    node = (TallyNode *)NNS_FndGetNextListObject((NNSFndList *)&owner->list, 0);
     if (node) {
         do {
             if (node->id == id) {
@@ -75,7 +76,7 @@ void Ov008_AddToTally(TallyOwner *owner, int id, int qtyA, int qtyB, int flag) {
                 node->stamp = info->stamp;
                 break;
             }
-            node = (TallyNode *)NNS_FndGetNextListObject(&owner->list, node);
+            node = (TallyNode *)NNS_FndGetNextListObject((NNSFndList *)&owner->list, node);
         } while (node);
     }
 
@@ -88,7 +89,7 @@ void Ov008_AddToTally(TallyOwner *owner, int id, int qtyA, int qtyB, int flag) {
         node->flags = flag;
         node->unk10 = 0;
         node->stamp = info->stamp;
-        NNS_FndAppendListObject(&owner->list, node);
+        NNS_FndAppendListObject((NNSFndList *)&owner->list, node);
     }
 
     if (info->enabled != 0) {

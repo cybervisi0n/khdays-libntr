@@ -1,17 +1,11 @@
 /* Merges two sorted lists into the destination list with the comparison function. */
 
-#include "nitro/types.h"
+#include "nnsys/fnd/list.h"
 
-typedef struct NNSFndList {
-    void *head;
-    void *tail;
-    u16 count;
-    u16 linkOffset;
-} NNSFndList;
+#include "nitro/types.h"
 
 typedef int (*NNSFndCompare)(void *left, void *right);
 
-extern void *NNS_FndGetNextListObject(NNSFndList *list, void *object);
 
 
 
@@ -27,25 +21,25 @@ void Ov008_MergeSortedLists(NNSFndList *destination, NNSFndList *leftList,
         if (left == 0) {
             right = NNS_FndGetNextListObject(rightList, 0);
             if (right != 0) {
-                *(void **)((char *)destination->tail +
-                           destination->linkOffset + 4) = right;
-                *(void **)((char *)right + rightList->linkOffset) =
-                    destination->tail;
-                destination->tail = rightList->tail;
-                destination->count =
-                    (u16)(destination->count + rightList->count);
+                *(void **)((char *)destination->tailObject +
+                           destination->offset + offsetof(NNSFndLink, nextObject)) = right;
+                *(void **)((char *)right + rightList->offset) =
+                    destination->tailObject;
+                destination->tailObject = rightList->tailObject;
+                destination->numObjects =
+                    (u16)(destination->numObjects + rightList->numObjects);
             }
             break;
         } else if (right == 0) {
             left = NNS_FndGetNextListObject(leftList, 0);
             if (left != 0) {
-                *(void **)((char *)destination->tail +
-                           destination->linkOffset + 4) = left;
-                *(void **)((char *)left + leftList->linkOffset) =
-                    destination->tail;
-                destination->tail = leftList->tail;
-                destination->count =
-                    (u16)(destination->count + leftList->count);
+                *(void **)((char *)destination->tailObject +
+                           destination->offset + offsetof(NNSFndLink, nextObject)) = left;
+                *(void **)((char *)left + leftList->offset) =
+                    destination->tailObject;
+                destination->tailObject = leftList->tailObject;
+                destination->numObjects =
+                    (u16)(destination->numObjects + leftList->numObjects);
             }
             break;
         } else if (compare(left, right) != 0) {

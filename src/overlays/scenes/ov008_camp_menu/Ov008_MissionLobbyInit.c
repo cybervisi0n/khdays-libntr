@@ -1,3 +1,6 @@
+#include "nitro/mi/memory.h"
+#include "stubs.h"
+
 #include "nitro/types.h"
 
 #include "game/ov008_camp_menu.h"
@@ -22,13 +25,11 @@ typedef void *(*Ov008StateFn)(void);
 
 #define MISSION_CONTEXT (data_ov008_02090f24.pContext)
 extern void *NNSi_FndGetCurrentRootHeap(void);
-extern void MI_CpuFill8(void *pDst, int nValue, u32 nSize);
 extern int  GameState_IsFlagSet(int nFlag);                         /* GameState_IsFlagSet */
 extern int  Session_Exists(void);                              /* Session_Exists */
 extern int  Session_IsActive(void);                              /* Session_IsActive */
 extern void StoreToGlobalPtr4Field28(int nState);                        /* StoreToGlobalPtr4Field28 */
 extern void StoreGlobalPtrArray4At0c(int nGate, void *pHandler);          /* StoreGlobalPtrArray4At0c */
-extern void *NNS_FndAllocFromDefaultExpHeapEx(int nSize, int nAlign);
 extern void Overlay105_Load(void);
 extern void *Ov008_MissionSceneIdleCallback(void);
 extern void *Ov008_MissionApplyEntryUpdate(void);

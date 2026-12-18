@@ -1,6 +1,7 @@
 /* Loads the variable table file and sets its count and entry pointer. */
 
-extern void MI_CpuFill8(void *dst, int value, unsigned int size);
+#include "nitro/mi/memory.h"
+
 extern char *Archive_LoadFile(void *source, int count);
 
 void Ov008_VarTable_Load(void *object, void *source)

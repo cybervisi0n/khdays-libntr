@@ -7,13 +7,11 @@
  * and the new one is positive.
  */
 
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
 
 #define CATEGORY_COUNT 14
-
-typedef struct NNSFndList {
-    u8 pad[12];
-} NNSFndList;
 
 typedef struct Ov008SummaryEntryA {
     int nId;                  /* 0x00 */
@@ -38,7 +36,6 @@ typedef struct Ov008GridSummary {
     int aCount[CATEGORY_COUNT];    /* 0x94 */
 } Ov008GridSummary;
 
-extern void *NNS_FndGetNextListObject(NNSFndList *pList, void *pObject);
 
 void Ov025_DiffGridSummary(Ov008GridSummary *pNew, Ov008GridSummary *pOld)
 {

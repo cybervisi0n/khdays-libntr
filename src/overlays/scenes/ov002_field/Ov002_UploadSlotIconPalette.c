@@ -17,6 +17,7 @@
  * register and sinks the +0xc load to the bottom of its block.
  */
 
+#include "stdint.h"
 #include "nitro/mi/memory.h"
 
 
@@ -45,7 +46,6 @@ typedef struct {
 extern Ov002PanelContext *data_ov002_0207f614;
 
 extern void GFXi_EnqueueCommand(int nKind, int nDest, int nSource, int nSize);
-extern void MIi_CpuCopy16(int nSource, int nDest, int nSize);
 
 void Ov002_UploadSlotIconPalette(int nSlot, int nMode)
 {
@@ -70,7 +70,7 @@ void Ov002_UploadSlotIconPalette(int nSlot, int nMode)
     nDest = nSlot * 32 + 64;
     if (pCtx->nHeld != 0) {
         if (pCtx->hSavedBg2Plt != 0) {
-            MIi_CpuCopy16(nBank + nSource, (int)pCtx->hSavedBg2Plt + nDest, 0x20);
+            MIi_CpuCopy16((const void *)(intptr_t)(nBank + nSource), (void *)(intptr_t)((int)pCtx->hSavedBg2Plt + nDest), 0x20);
         }
     } else {
         GFXi_EnqueueCommand(0xf, nDest, nBank + nSource, 0x1e);

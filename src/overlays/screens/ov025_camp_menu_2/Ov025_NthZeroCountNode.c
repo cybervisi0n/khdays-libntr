@@ -2,9 +2,11 @@
  * zero-count ones (+0x10 == 0), or 0 if there are fewer than that. */
 
 
+#include <stdint.h>
+#include "nnsys/fnd/list.h"
 int Ov025_NthZeroCountNode(int param_1, int param_2) {
     int idx = 0;
-    int n = NNS_FndGetNextListObject((void *)(param_1 + 0x18), 0);
+    intptr_t n = (intptr_t)NNS_FndGetNextListObject((void *)(param_1 + 0x18), 0);
     if (n != 0) {
         do {
             if (*(int *)(n + 0x10) == 0) {
@@ -13,7 +15,7 @@ int Ov025_NthZeroCountNode(int param_1, int param_2) {
                 }
                 idx = idx + 1;
             }
-            n = NNS_FndGetNextListObject((void *)(param_1 + 0x18), n);
+            n = (intptr_t)NNS_FndGetNextListObject((void *)(param_1 + 0x18), (void *)(intptr_t)n);
         } while (n != 0);
     }
     return n;

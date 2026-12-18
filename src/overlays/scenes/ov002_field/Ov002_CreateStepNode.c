@@ -14,6 +14,6 @@ void *Ov002_CreateStepNode(void *callback) {
 
     MI_CpuFill8(node, 0, 0x10);
     *(void **)node = callback;
-    NNS_FndAppendListObject(data_ov002_0207f60c + 0xa4, node);
+    NNS_FndAppendListObject((NNSFndList *)(data_ov002_0207f60c + 0xa4), node);
     return node;
 }

@@ -3,7 +3,9 @@
  * (func_02020400(0x3c000, budget)) at +0x4a74, init the sub-object at +0x4a54 and the list
  * at +0x4a38. If a template (param_2) is given, apply it (Ov025_InitFromDescAndMark) and, when it
  * carries a non-empty payload (param_2[5], param_2[4]>0), load it via Ov025_LoadBlockProcessAndFree. */
-extern void MI_CpuFill8(void *dst, int val, unsigned int n);
+#include "nnsys/fnd/list.h"
+#include "nitro/mi/memory.h"
+
 extern int func_02020400(int a, int b);
 extern void Tween_Clear(void *p);
 
@@ -21,7 +23,7 @@ int Ov025_InitSubsystemObject(char *param_1, int *param_2, int param_3, int para
     }
     *(int *)(param_1 + 0x4a74) = func_02020400(0x3c000, budget);
     Tween_Clear(param_1 + 0x4a54);
-    NNS_FndInitList(param_1 + 0x4a38, 0);
+    NNS_FndInitList((NNSFndList *)(param_1 + 0x4a38), 0);
     if (param_2 != 0) {
         Ov025_InitFromDescAndMark(param_1, param_2);
         if (param_2[5] != 0 && param_2[4] > 0) {

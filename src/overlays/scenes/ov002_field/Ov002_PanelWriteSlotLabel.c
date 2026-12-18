@@ -17,13 +17,13 @@
  * what puts the resource pointer above the row in the callee-saved range.
  */
 
+#include "stdint.h"
 #include "nitro/mi/memory.h"
 
 
 #include "nitro/types.h"
 
 extern int Ov002_GetItemResource(int nItemId);
-extern void MIi_CpuClear16(int nValue, int pDest, int nSize);
 
 void Ov002_PanelWriteSlotLabel(int nSlot, int nColumn, int nTile, int nPalette,
                          int bRightAlign) {
@@ -37,8 +37,8 @@ void Ov002_PanelWriteSlotLabel(int nSlot, int nColumn, int nTile, int nPalette,
     nRow = 0x18 - (6 - nSlot) * 2;
     nIndent = bRightAlign ? 2 : 1;
 
-    MIi_CpuClear16(0, pRes + nRow * 0x40, 0x16);
-    MIi_CpuClear16(0, pRes + (nRow + 1) * 0x40, 0x16);
+    MIi_CpuClear16(0, (void *)(intptr_t)(pRes + nRow * 0x40), 0x16);
+    MIi_CpuClear16(0, (void *)(intptr_t)(pRes + (nRow + 1) * 0x40), 0x16);
 
     nLower = nTile + 8;
     for (i = 0; i < 8; i++) {

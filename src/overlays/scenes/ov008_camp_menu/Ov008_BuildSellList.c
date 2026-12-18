@@ -14,6 +14,8 @@
  * table address r5.
  */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 #define CATEGORY_ANY (-1)
@@ -46,7 +48,6 @@ typedef struct GameState {
 extern Ov008ParamTable *data_ov008_02090fb0;
 extern GameState *gGameState;
 extern void *NNSi_FndAllocFromDefaultExpHeap(u32 nSize);                /* AllocDefault */
-extern void  MI_CpuCopy8(const void *pSrc, void *pDst, u32 nSize);
 extern int   Ov008_IsValidItemId(int nItemId);                          /* item is sellable */
 extern void  NNSi_FndFreeFromDefaultHeap(void *pBlock);
 extern void  Ov008_SortParamRecordsByItemOrder(Ov008ParamRecord **apRecords, int nCount); /* Ov008_SortParamRecordsByItemOrder */

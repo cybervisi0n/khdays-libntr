@@ -1,6 +1,7 @@
 
 /* One entry of the session screen's marker table. */
 
+#include <string.h>
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -23,7 +24,6 @@ extern void Ov002_ResolveNamedPlacement(const char *pName, int nSlot,
                                 VecFx32 *pPlace, int *pOwner, int nIndex);
 extern void Ov002_ScatterPlaceByIndex(VecFx32 *pPlace, int nOwner, int nIndex,
                                 VecFx32 *pOut);
-extern void strcpy(char *pDst, const char *pSrc);
 
 /* Fills in one marker of the session screen's table and always returns 1.  An
    nIndex of -1 means take the slot QueryActiveStateOrDelegate hands back, but only the table

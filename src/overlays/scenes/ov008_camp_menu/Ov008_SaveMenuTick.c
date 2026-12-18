@@ -15,6 +15,8 @@
  * phase 5 and clears field 95fc.  The page scroll and the slot rows tick last.
  */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -53,7 +55,6 @@ extern long long Ov008_GetLatchedTick(void);                              /* tic
 extern unsigned long long func_02020368(unsigned long long dividend, unsigned long long divisor); /* _ll_udiv */
 extern void Ov008_RenderTimeDigits(u32 nSeconds);                           /* Ov008_RenderTimeDigits */
 extern int  Ov008_PollSaveCardOp(Ov008SaveMenu *pMenu);                   /* Ov008_PollSaveCardOp */
-extern void MI_CpuCopy8(const void *pSrc, void *pDst, u32 nSize);
 extern void Ov008_LatchTick(void);                                   /* disarm the card poll */
 extern u8   Ov008_StepSaveSlotLoad(Ov008SaveMenu *pMenu, int nSlot);        /* Ov008_StepSaveSlotLoad */
 extern void Ov008_SaveMenu_RefreshRows(Ov008SaveMenu *pMenu);                   /* rebuild the slot rows */

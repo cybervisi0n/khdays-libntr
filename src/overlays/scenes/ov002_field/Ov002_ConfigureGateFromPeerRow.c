@@ -3,6 +3,7 @@
  * The five-slot codegen view has a placement in slot0 and four model slots.
  * Preserve the effect pointer across the tint/flag writes to avoid a reload. */
 
+#include <string.h>
 #include "nitro/os/common/printf.h"
 
 
@@ -48,7 +49,6 @@ extern u8 data_0204c240;
 extern Ov002GateModelEntry *Ov002_FindEntryAddrByKey(int nKey);
 extern void Ov002_BuildModelSlot(Ov002ModelDesc *,int,int);
 
-extern unsigned int strlen(const char *);
 extern void Ov002_RebindGroupAnimations(char *,unsigned int,int,int);
 extern Ov002NamedEntry *SymbolGroup_FindName(int, char *);
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int);

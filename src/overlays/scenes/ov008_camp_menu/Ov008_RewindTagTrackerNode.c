@@ -2,6 +2,7 @@
  * (+0x14/+0x18), stamp the current time (+0x1c), rewind to frame 0 (+4) and hand
  * that frame to the resolver. See Ov008_TickTagTrackerNodes for the ticker. */
 
+#include "nitro/os/common/tick.h"
 extern void Ov008_TagTracker_InvokeCallback(int owner, int tag);
 
 void Ov008_RewindTagTrackerNode(int param_1, int param_2) {

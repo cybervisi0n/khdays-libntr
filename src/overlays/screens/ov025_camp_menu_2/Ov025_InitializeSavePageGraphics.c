@@ -11,13 +11,10 @@
 
 
 
-extern void GXS_SetGraphicsMode(int bgMode);
 
 
 
 
-extern void G2x_SetBlendAlpha_(
-    volatile u16 *reg, int firstTarget, int secondTarget, int eva, int evb);
 
 typedef struct DisplayRegisters {
     volatile u32 dispcnt;
@@ -94,6 +91,6 @@ void Ov025_InitializeSavePageGraphics(void)
     GX_SetBankForBGExtPltt(0);
     GX_SetBankForSubOBJExtPltt(0);
     GX_SetBankForSubBGExtPltt(0);
-    G2x_SetBlendAlpha_((volatile u16 *)0x04000050, 1, 0x1e, 0x10, 0x10);
+    G2_SetBlendAlpha(1, 0x1e, 0x10, 0x10);
 }
 

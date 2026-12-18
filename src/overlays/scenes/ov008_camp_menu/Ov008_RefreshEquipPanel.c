@@ -1,6 +1,9 @@
 /* Redraws the equipment panel: the level and stats of the current character, the equipped weapon,
  * the stat bars and the item list, then uploads the page's surfaces. */
 
+#include <stdint.h>
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -19,7 +22,6 @@ extern void  LevelTable_ReadEntry(int a, int b, void *out);
 extern void  Ov008_LoadWeaponStats(int id, int flag);
 extern int Ov008_DrawPageBElement(int param_1, int param_2, ...);
 extern void  Ov008_DrawPageBElementAt(int a, int b, int idx);
-extern int  *NNS_FndGetNthListObject(void *list, int key);
 extern void  Ov008_ForEachNode(int self);
 extern int   Ov008_GetLocalPlayerStatB(void);
 extern int   Ov008_GetVarRecordByIndex(int base, int id);
@@ -90,21 +92,21 @@ void Ov008_RefreshEquipPanel(int *self)
         MsgDb_FetchRecord(&local_90, 0x13, node[0], 0xe);
         Ov008_AddListEntry(root, node[0], 1, node[4], node[5], node[2], node[3], 1, *(int *)(local_90 + 0xc), 0);
         DispatchByNodeKind(&local_90);
-        node = (int *)NNS_FndGetNextListObject((void *)(self + 2), (int)node);
+        node = (int *)NNS_FndGetNextListObject((void *)(self + 2), (void *)(intptr_t)((int)node));
     }
     node = (int *)NNS_FndGetNextListObject((void *)(self + 5), 0);
     while (node != 0) {
         MsgDb_FetchRecord(&local_90, 0x13, node[0], 0xe);
         Ov008_AddListEntry(root, node[0], 5, node[1], node[2], node[3], node[4], node[5], *(int *)(local_90 + 0xc), 0);
         DispatchByNodeKind(&local_90);
-        node = (int *)NNS_FndGetNextListObject((void *)(self + 5), (int)node);
+        node = (int *)NNS_FndGetNextListObject((void *)(self + 5), (void *)(intptr_t)((int)node));
     }
     node = (int *)NNS_FndGetNextListObject((void *)(self + 8), 0);
     while (node != 0) {
         MsgDb_FetchRecord(&local_94, 0x15, node[0], 0xe);
         Ov008_AddListEntry(root, node[0], 0, -1, node[1], node[2], node[3], 1, *(int *)(local_94 + 0xc), 0);
         DispatchByNodeKind(&local_94);
-        node = (int *)NNS_FndGetNextListObject((void *)(self + 8), (int)node);
+        node = (int *)NNS_FndGetNextListObject((void *)(self + 8), (void *)(intptr_t)((int)node));
     }
 
     tbl = data_ov008_0208f7f8;
@@ -125,7 +127,7 @@ void Ov008_RefreshEquipPanel(int *self)
             break;
         }
         finalIndex++;
-        puVar7 = (int *)NNS_FndGetNextListObject((void *)(root + 0x1cc), (int)puVar7);
+        puVar7 = (int *)NNS_FndGetNextListObject((void *)(root + 0x1cc), (void *)(intptr_t)((int)puVar7));
     }
     if (puVar7 == 0 && *(int *)(root + 0x50) >= finalIndex)
         *(int *)(root + 0x50) = finalIndex - 1;

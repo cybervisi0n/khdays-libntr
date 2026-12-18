@@ -11,6 +11,8 @@
  * the row remembered.
  */
 
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -58,7 +60,7 @@ typedef struct Ov008MenuContext {
 extern int  Ov008_GetContext(void);                                    /* Ov008_GetContext */
 extern void *Ov008_FindEntryById(int nCtx, int nId);                      /* FindEntryById */
 extern void Ov008_ApplyOffsetSum(int nCtx, void *pEntry, UiLayoutPos *pPos); /* Ov008_ApplyOffsetSum */
-extern Ov008InventoryItem *NNS_FndGetNthListObject(void *pList, int nIndex);        /* List_GetNthObject */
+/* List_GetNthObject */
 extern void Ov008_SetBitInBitset(Ov008MenuContext *pCtx, int nItemId);     /* Ov008_SetBitInBitset */
 extern int  Ov008_GetItemDescriptionForMember(int *pList, Ov008Message15Record *pRecord); /* text index of a record */
 extern void Ov008_RepaintTextRow(Ov008MenuContext *pCtx, int nRow, int nText, int nColour); /* Ov008_RepaintTextRow */

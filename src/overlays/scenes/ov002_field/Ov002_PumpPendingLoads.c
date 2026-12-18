@@ -24,7 +24,6 @@
 
 #include "game/engine.h"
 
-extern void *NNS_FndGetNextListObject(void *pList, void *pObj);
 
 
 extern int Loader_RequestFile(char *pName, int nKind);
@@ -37,7 +36,7 @@ void Ov002_PumpPendingLoads(void)
     int *pNode;
 
     pList = *(int **)&data_ov002_0207f608;
-    pNode = (int *)NNS_FndGetNextListObject(pList, 0);
+    pNode = (int *)NNS_FndGetNextListObject((NNSFndList *)pList, 0);
     if (pNode == 0) {
         return;
     }
@@ -56,8 +55,8 @@ void Ov002_PumpPendingLoads(void)
             return;
         }
         pNode[0] = 2;
-        NNS_FndRemoveListObject(pList, pNode);
-        NNS_FndAppendListObject(pList + 3, pNode);
+        NNS_FndRemoveListObject((NNSFndList *)pList, pNode);
+        NNS_FndAppendListObject((NNSFndList *)(pList + 3), pNode);
         if (pNode[4] != 0) {
             ((void (*)(int *, int))pNode[4])(pNode, pNode[3]);
         }

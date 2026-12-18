@@ -14,16 +14,11 @@
  * makes mwcc re-materialize the frame-relative text address fresh before each draw instead of
  * caching it in a callee-saved register -- the (int)-cast form is 8 bytes short. */
 
+#include "nnsys/g2d/g2d_Font.h"
+#include "nnsys/fnd/list.h"
 #include "nitro/types.h"
 
 typedef struct Tmpl3 { unsigned a, b, c; } Tmpl3;
-
-typedef struct NNSFndList {
-    u16   numObjects;
-    u16   offset;
-    void *head;
-    void *tail;
-} NNSFndList;
 
 typedef struct IterSelf {
     unsigned f00;              /* 0x00 */
@@ -50,13 +45,11 @@ extern void  Ov008_BuildMenuGrid(IterSelf *self, void *entries, NNSFndList *list
 extern void  Ov008_RebuildViewAndCountCells(IterSelf *self, void *entries, NNSFndList *list);
 extern int   Ov008_CountChildEntries(IterSelf *self);
 extern void  Ov008_ReleaseHandleGridAndList(IterSelf *self, void *entries, NNSFndList *list);
-extern void  MIi_CpuCopyFast(void *dst, void *src, unsigned n);
 extern int  *Ov008_GetVarRecordByIndex(int base, int idx);
 extern void  Text_DrawWithShadow(int dctx, int x, int y, int mode, int a5, void *a6);
 extern void  Text_DrawDirectional_2(int dctx, int x, int y, int mode, int a5, void *a6);
 extern void Text_FormatUtf16(u16 *dst, unsigned int len, const u16 *fmt, ...);
 extern int   GameState_IsFlagSet(int flagId);
-extern int   NNSi_G2dFontGetTextWidth(int a, int b, int c);
 extern int   Ov008_GetCtxBlock968c(void);
 extern int   Ov008_GetDescriptor3(void);
 extern int   Ov008_CheckPageItemLimits(int ctx, int page);
@@ -130,7 +123,7 @@ void Ov008_DrawSavePage(int ctx, int page)
         } else {
             rec = *(int **)(self.f74 * 0x3e0 + *(int *)(ctx + 0x208c) + 0xc);
         }
-        hi = NNSi_G2dFontGetTextWidth(*(int *)(ctx + 0x108), *(int *)(ctx + 0x10c), rec) >= 0x56;
+        hi = NNSi_G2dFontGetTextWidth(*(const NNSG2dFont **)(ctx + 0x108), *(int *)(ctx + 0x10c), rec) >= 0x56;
         if (hi) *(int *)(ctx + 0x108) = b;
         Text_DrawWithShadow(ctx + 0xe8, 8, 0x12, 0xf3, (int)rec, 0);
         if (hi) *(int *)(ctx + 0x108) = a;

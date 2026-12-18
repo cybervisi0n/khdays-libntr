@@ -9,6 +9,8 @@
  * p = &ctx->sel (r6) for the copy source AND the count accesses -- hence the pointer forms
  * (p+1)[p[0]] and *(p+p[0]+1) rather than ctx->counts[ctx->sel] (which would re-base on ctx). */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -23,7 +25,6 @@ extern Ov008SelCtx *Ov008_GetMenuContext(void);
 extern int  Ov008_MenuEntrySubCount(int index);
 extern int  Ov008_ClampWrapIndex(int a, int b, int c);
 extern void Ov008_RefreshMenuPage(void);
-extern void MI_CpuCopy8(const void *src, void *dst, unsigned int size);
 typedef struct Ov008ConfigValue {
     s16 nId;                  /* 0x00 */
     u8  nText;                /* 0x02: its name, a cfg_&.s record */

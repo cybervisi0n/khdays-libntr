@@ -52,7 +52,6 @@ typedef struct {
 extern Ov002TabSlot data_ov002_0207f9a0[];
 extern Ov002CueCtx *data_ov002_0207f99c;
 
-extern void *NNS_FndGetNextListObject(void *pList, void *pObject);
 
 extern void Ov002_Ctx_InvokeTagTrackerCallback(int nHandle);
 
@@ -70,7 +69,7 @@ void Ov002_HandlePageTouch(int nSlot, const Ov002TouchInput *pInput)
     }
 
     if (pInput->wButtons != 0) {
-        pNode = (Ov002CueNode *)NNS_FndGetNextListObject(ctx->aList, 0);
+        pNode = (Ov002CueNode *)NNS_FndGetNextListObject((NNSFndList *)(ctx->aList), 0);
         if (pNode == 0) {
             return;
         }
@@ -91,7 +90,7 @@ void Ov002_HandlePageTouch(int nSlot, const Ov002TouchInput *pInput)
                 pNode->pfn(nHandle);
                 return;
             }
-            pNode = (Ov002CueNode *)NNS_FndGetNextListObject(ctx->aList, pNode);
+            pNode = (Ov002CueNode *)NNS_FndGetNextListObject((NNSFndList *)(ctx->aList), pNode);
         } while (pNode != 0);
         return;
     }

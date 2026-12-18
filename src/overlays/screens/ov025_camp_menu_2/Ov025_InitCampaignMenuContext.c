@@ -2,6 +2,10 @@
  * starts touch sampling, instantiates its classes and lists, sets up its surfaces and header
  * limits, and restores the saved selections. */
 
+#include "nnsys/fnd/list.h"
+#include "nitro/mi/memory.h"
+#include "stubs.h"
+
 #include "nitro/types.h"
 
 typedef struct Ov008SurfaceConfig {
@@ -34,7 +38,6 @@ extern u16 gMissionNumber;
 #define REG_DISPCNT_SUB (*(volatile u32 *)0x04001000)
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(int size);
-extern void MI_CpuFill8(void *destination, int value, int size);
 extern void LoadOverlaySync(int async, int overlayId);
 extern void *Msg_OpenContainerAndReadHeader(const char *path, int heapId);
 extern int GetLanguage(void);
@@ -43,8 +46,6 @@ extern int InstantiateClass(void *descriptor, void *parent);
 
 extern void Ov025_PushCannedDescriptors(void);
 extern void Ov025_ClearActiveHandlers(void);
-extern void *NNS_FndAllocFromDefaultExpHeapEx(int size, int alignment);
-extern void MIi_CpuClear16(int value, void *destination, int size);
 extern void Tween_Clear(void *tween);
 extern void Ov025_Container_Init(void *surface, const Ov008SurfaceConfig *config);
 extern void Ov025_InitSubsystemObject(void *surface, void *parent);

@@ -14,13 +14,6 @@
 #include "nitro/types.h"
 
 typedef struct {
-    void *pHead;
-    void *pTail;
-    u16 nCount;
-    u16 nLinkOffset;
-} NNSFndList;
-
-typedef struct {
     u8 pad0000[0x480];
     NNSFndList lists[3];    /* +0x480 */
 } Ov002PanelSession;
@@ -36,7 +29,7 @@ int Ov002_PanelAnyListEntryAvailable(void) {
     int nResult = 0;
 
     if (Ov002_GetPanelField0058() != 0) {
-        int pEntry = NNS_FndGetNextListObject(&s->lists[0], 0);
+        void *pEntry = NNS_FndGetNextListObject(&s->lists[0], 0);
 
         if (pEntry == 0) {
             pEntry = NNS_FndGetNextListObject(&s->lists[2], 0);

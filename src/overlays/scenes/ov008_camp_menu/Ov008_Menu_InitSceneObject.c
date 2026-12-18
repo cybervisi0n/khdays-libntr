@@ -1,8 +1,11 @@
+#include "nnsys/g3d/kernel.h"
+#include "nnsys/gfd/VramManager/gfd_FrameTexVramMan.h"
+#include "nitro/mi/memory.h"
+
 
 #include "nitro/types.h"
 #include "game/engine.h"
 
-extern int  MI_CpuFill8(void *dest, int data, int size);
 extern void Ov008_InitLayoutMetrics(int *obj);
 extern void Camera_CommitMatrices(void *obj);
 
@@ -12,7 +15,7 @@ extern void BindAnimTrack(void *seq, int b, void *track, int d);
 
 extern void Ov008_Menu_LoadSceneText(int obj, int nCharacter, int c);
 extern void Ov008_Menu_BindScenePanels(int obj, int *pCharacter);
-extern void Ov008_RefreshMatchingMatrices(void);
+extern void Ov008_RefreshMatchingMatrices(struct NNSG3dRS_ *state);
 /* One per character: its data folder's code (ba/ch/<code>/), then the names of its weapon nodes
  * (Ov008_Menu_BindScenePanels looks them up). */
 typedef struct { int pszFolder; unsigned char aWeaponNodeNames[0x30]; } Ov008CampCharacterRecord;
@@ -46,7 +49,7 @@ void Ov008_Menu_InitSceneObject(int *pScene, int *pCharacter)
     pScene[0x149] = *pCharacter;
     Ov008_InitLayoutMetrics(pScene);
     Camera_CommitMatrices(pScene);
-    NNS_GfdGetFrmTexVramState(pScene + 0x13d);
+    NNS_GfdGetFrmTexVramState((NNSGfdFrmTexVramState *)(pScene + 0x13d));
     GFXi_SaveStateTo(pScene + 0x147);
 
     nCharacter = *pCharacter;
@@ -82,7 +85,7 @@ void Ov008_Menu_InitSceneObject(int *pScene, int *pCharacter)
     *(u16 *)((char *)pScene + 0xb4) = nTurn;
     *(u16 *)((char *)pScene + 0x38) |= 0x20;
     pScene[0x21] = (int)pScene;
-    NNS_G3dRenderObjSetCallBack((int)(pScene + 0x16), (int)&Ov008_RefreshMatchingMatrices, 0, 6, 3);
+    NNS_G3dRenderObjSetCallBack((NNSG3dRenderObj *)(pScene + 0x16), Ov008_RefreshMatchingMatrices, 0, 6, NNS_G3D_SBC_CALLBACK_TIMING_C);
     Ov008_Menu_LoadSceneText((int)pScene, *pCharacter, *(u8 *)((char *)&gPartyMembers + 4));
     Ov008_Menu_BindScenePanels((int)pScene, (int *)pCharacter);
 }

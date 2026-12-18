@@ -2,6 +2,7 @@
 
 
 
-int Ov025_CARD_TryWaitRomAsync(int arg0) {
-    return CARD_TryWaitRomAsync(arg0);
+#include "nitro/card/rom.h"
+BOOL Ov025_CARD_TryWaitRomAsync(void) {
+    return CARD_TryWaitRomAsync();
 }

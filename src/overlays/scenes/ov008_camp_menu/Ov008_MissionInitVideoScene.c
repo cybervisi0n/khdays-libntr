@@ -7,7 +7,6 @@
 
 extern void Ov105_WH_End(void);
 extern void Ov105_WH_Finalize(void);
-extern u16 *GXx_SetMasterBrightness_(u16 *reg, int brightness);
 extern int Ov008_Link_GetField4F0(void);
 extern u16 Ov105_WH_GetLastError(void);
 extern u16 Ov105_WH_GetDisconnectReason(void);

@@ -22,7 +22,6 @@
 
 #include "game/engine.h"
 
-extern void *NNS_FndGetNextListObject(void *pList, void *pObj);
 
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);
 extern void Ov002_DestroyOwnedEntry(int *pNode, int nFlag);
@@ -36,16 +35,16 @@ void Ov002_DrainLoadQueue(void)
     int *pNext;
 
     pQueue = *(int **)&data_ov002_0207f608;
-    pNode = (int *)NNS_FndGetNextListObject(pQueue, 0);
+    pNode = (int *)NNS_FndGetNextListObject((NNSFndList *)pQueue, 0);
     while (pNode != 0) {
-        pNext = (int *)NNS_FndGetNextListObject(pQueue, pNode);
+        pNext = (int *)NNS_FndGetNextListObject((NNSFndList *)pQueue, pNode);
         if (pNode[0] == 1) {
             Loader_SleepIfBusy();
             if (pNode[2] != 0) {
                 NNSi_FndFreeFromDefaultHeap((void *)pNode[2]);
             }
         }
-        NNS_FndRemoveListObject(pQueue, pNode);
+        NNS_FndRemoveListObject((NNSFndList *)pQueue, pNode);
         if ((pNode[1] & 0x80000000) != 0) {
             pNode[1] = 0;
         } else if (pNode[1] != 0) {
@@ -57,9 +56,9 @@ void Ov002_DrainLoadQueue(void)
         pNode = pNext;
     }
 
-    pNode = (int *)NNS_FndGetNextListObject(pQueue + 3, 0);
+    pNode = (int *)NNS_FndGetNextListObject((NNSFndList *)(pQueue + 3), 0);
     while (pNode != 0) {
-        pNext = (int *)NNS_FndGetNextListObject(pQueue + 3, pNode);
+        pNext = (int *)NNS_FndGetNextListObject((NNSFndList *)(pQueue + 3), pNode);
         Ov002_DestroyOwnedEntry(pNode, 1);
         pNode = pNext;
     }

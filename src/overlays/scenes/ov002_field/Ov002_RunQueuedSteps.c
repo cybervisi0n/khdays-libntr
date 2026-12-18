@@ -3,7 +3,6 @@
 
 #include "nnsys/fnd/list.h"
 
-extern void *NNS_FndGetNextListObject(void *list, void *from);
 
 extern char *data_ov002_0207f60c;
 
@@ -15,11 +14,11 @@ void Ov002_RunQueuedSteps(void) {
         return;
     }
 
-    node = NNS_FndGetNextListObject(ctx + 0xa4, 0);
+    node = NNS_FndGetNextListObject((NNSFndList *)(ctx + 0xa4), 0);
 
     while (node != 0) {
         (*(void (**)(void))node)();
-        node = NNS_FndGetNextListObject(ctx + 0xa4, node);
+        node = NNS_FndGetNextListObject((NNSFndList *)(ctx + 0xa4), node);
     }
 
     *(int *)ctx = 0;

@@ -17,6 +17,7 @@
  * order.
  */
 
+#include "stdint.h"
 #include "nitro/mi/memory.h"
 
 
@@ -43,7 +44,6 @@ extern void Ov002_PanelWriteSlotLabel(int nSlot, int nColumn, int nTile,
                                 int nPalette, int bRightAlign);
 extern void Ov002_PanelDrawCounter(int nSlot, int nValue, int nColumn,
                                 int bRightAlign, int bShowZero);
-extern void MIi_CpuClear16(int nValue, int pDest, int nSize);
 
 void Ov002_PanelRefreshRowHeader(int nRow, int bEnabled, int bRightAlign) {
     Ov002PanelSession *s = data_ov002_0207f620;
@@ -76,8 +76,8 @@ void Ov002_PanelRefreshRowHeader(int nRow, int bEnabled, int bRightAlign) {
         int pRes = Ov002_GetItemResource(0xb);
         int nCol = bRightAlign ? 0xb : 0xa;
 
-        MIi_CpuClear16(0, pRes + (nCol + 0x240) * 2, 2);
-        MIi_CpuClear16(0, pRes + (nCol + 0x260) * 2, 2);
+        MIi_CpuClear16(0, (void *)(intptr_t)(pRes + (nCol + 0x240) * 2), 2);
+        MIi_CpuClear16(0, (void *)(intptr_t)(pRes + (nCol + 0x260) * 2), 2);
     }
 
     Ov002_SelectEntry(9);

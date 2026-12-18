@@ -12,6 +12,7 @@
  * read once and both bits tested off that one load.
  */
 
+#include "stubs.h"
 #include "nnsys/g3d/glbstate.h"
 #include "nnsys/g3d/sbc.h"
 
@@ -43,5 +44,5 @@ void Ov002_SubmitActorDraw(unsigned char *pActor)
         MaterialColorScale_SetRgb555(*(unsigned short *)(pActor + 0x108));
     }
     GX_SendFifoWords(0x17, pActor + 0x10c, 0xc);
-    NNS_G3dDraw((unsigned int *)(pActor + 0x24));
+    NNS_G3dDraw((struct NNSG3dRenderObj_ *)(unsigned int *)(pActor + 0x24));
 }

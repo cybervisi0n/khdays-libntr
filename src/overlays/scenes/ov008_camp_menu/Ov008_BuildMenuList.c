@@ -6,14 +6,8 @@
  * func_02053464 finalizes. The iterator (0x100 B), list (NNSFndList) and buffer (0x1e0 B) live in
  * one stack frame so their offsets (0x0/0xc/0x10c) match the original layout. */
 
+#include "nnsys/fnd/list.h"
 #include "nitro/types.h"
-
-typedef struct NNSFndList {
-    u16 numObjects;
-    u16 offset;
-    void *head;
-    void *tail;
-} NNSFndList;
 
 typedef struct Ov008IterFrame {
     NNSFndList list;   /* 0x000 */

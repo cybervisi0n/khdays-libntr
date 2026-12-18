@@ -25,6 +25,8 @@
  * the table hit sets the result and jumps to the end.
  */
 
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
 
 #define GRID_PAGES 3
@@ -88,7 +90,6 @@ typedef struct Ov008MenuContext {
 
 extern int   Ov025_FindReactionCard(Ov008MenuContext *pCtx);               /* Ov008_FindReactionCard */
 extern int   Ov025_FindPanelCardOfKind(Ov008MenuContext *pCtx, int nKind);    /* Ov008_FindPanelCardOfKind */
-extern Ov008TrackedNode *NNS_FndGetNextListObject(void *pList, void *pObject);
 extern void *Ov025_GetVarRecordByIndex(void *pRecords, int nIndex);           /* GetVarRecordByIndex */
 
 int Ov025_CanPlaceRecord(Ov008MenuContext *pCtx, Ov008Message15Record *pRecord, u32 nPage, u16 nCol, u16 nRow, int bStrict)
@@ -128,8 +129,8 @@ int Ov025_CanPlaceRecord(Ov008MenuContext *pCtx, Ov008Message15Record *pRecord, 
                 }
             }
         } else {
-            for (pNode = NNS_FndGetNextListObject(pCtx->trackedNodeList, 0); pNode != 0;
-                 pNode = NNS_FndGetNextListObject(pCtx->trackedNodeList, pNode)) {
+            for (pNode = NNS_FndGetNextListObject((NNSFndList *)(pCtx->trackedNodeList), 0); pNode != 0;
+                 pNode = NNS_FndGetNextListObject((NNSFndList *)(pCtx->trackedNodeList), pNode)) {
                 if (pNode->nId == nId) {
                     break;
                 }

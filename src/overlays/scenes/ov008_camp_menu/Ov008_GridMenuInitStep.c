@@ -20,6 +20,7 @@
  * current-cell store).
  */
 
+#include "nnsys/fnd/list.h"
 #include "nitro/types.h"
 
 #define LIST_COUNT   8
@@ -126,9 +127,9 @@ int Ov008_GridMenuInitStep(Ov008MenuContext *pCtx)
     switch (pCtx->nInitStep) {
     case 0:
         for (i = 0; i < LIST_COUNT; i++) {
-            NNS_FndInitList(pCtx->aInventoryList[i], 8);
+            NNS_FndInitList((NNSFndList *)(pCtx->aInventoryList[i]), 8);
         }
-        NNS_FndInitList(pCtx->liftedList, 0xc);
+        NNS_FndInitList((NNSFndList *)(pCtx->liftedList), 0xc);
         pCtx->menuState = STATE_IDLE;
         pCtx->pCurrentCell = 0;
         pCtx->nScrollTargetA = pCtx->nScrollTargetB = SCROLL_SENTINEL;

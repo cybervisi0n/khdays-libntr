@@ -10,6 +10,7 @@
  * from day 357 on; 0208eaf8, kept at +0x14ec).  State 1 runs 0208d05c / 0208d2a4 / 0208d454
  * and stamps the opening tick (+0x14d4).  The sub-object ticks every call (0208ea58). */
 
+#include "nitro/os/common/tick.h"
 #include "nitro/types.h"
 
 typedef struct Ov008MissionResourceDescriptor {

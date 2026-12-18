@@ -2,6 +2,8 @@
  * file, build the 0x40-byte runtime entries (lengths, texts, sprite cells, name pointers) and, in
  * enemy mode, copy them into the second half of the allocation. */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -57,9 +59,7 @@ extern void *Archive_LoadFile(u32 path, int heap);
 
 extern u32 Ov025_PackSlotTag(int member);
 extern void *NNSi_FndAllocFromDefaultExpHeap(u32 size);
-extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern int Ov025_IsFlagRowFree(int index);
-extern void MI_CpuCopy8(const void *src, void *dst, u32 size);
 extern void NNSi_FndFreeFromDefaultHeap(void *ptr);
 
 extern char gOv025MiMiEidPath[];

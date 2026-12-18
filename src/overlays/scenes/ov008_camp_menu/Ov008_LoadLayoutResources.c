@@ -1,5 +1,6 @@
 /* For each of the n records in the blob, alloc, copy its payload, and register it. */
-extern void *NNS_FndAllocFromDefaultExpHeapEx(int size, int align);
+#include "stubs.h"
+
 extern void MIi_CpuCopyFast(const void *src, void *dst, int size);
 extern void Ov008_AllocResourceEntry(int owner, void *obj, unsigned short kind);
 void Ov008_LoadLayoutResources(int param_1, int param_2) {

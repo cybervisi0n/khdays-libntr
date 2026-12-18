@@ -19,6 +19,8 @@
  * swapped); an older variable keeps the id below it.
  */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -93,7 +95,6 @@ typedef struct GameState {
 } GameState;
 
 extern GameState *gGameState;
-extern void  MI_CpuFill8(void *pDst, int nValue, u32 nSize);
 extern char  Ov008_CountGridEntriesForOwner(Ov008MenuContext *pCtx, int nItemId);  /* Ov008_CountGridEntriesForOwner */
 
 Ov008Message15Record *Ov008_FindSpareItemOfKind(Ov008MenuContext *pCtx, Ov008TrackedNode *pNode, Ov008Message15Record *pAnchor)

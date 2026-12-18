@@ -1,6 +1,8 @@
 /* Clear and release the temporary grid cells tracked by the ov008 menu. */
 
 
+#include <stdint.h>
+#include "nnsys/fnd/list.h"
 extern void NNSi_FndFreeFromDefaultHeap(int p);
 
 typedef struct Ov008GridDisplayCell {
@@ -24,18 +26,18 @@ typedef struct Ov008TrackedGridNode {
 } Ov008TrackedGridNode;
 
 void Ov025_ClearTrackedGridCells(int param_1) {
-    int node = NNS_FndGetNextListObject((void *)(param_1 + 0x19b8), 0);
-    int next;
+    intptr_t node = (intptr_t)NNS_FndGetNextListObject((void *)(param_1 + 0x19b8), 0);
+    intptr_t next;
     int row;
     if (node != 0) {
         row = param_1;
         do {
-            next = NNS_FndGetNextListObject((void *)(param_1 + 0x19b8), node);
+            next = (intptr_t)NNS_FndGetNextListObject((void *)(param_1 + 0x19b8), (void *)(intptr_t)node);
             ((Ov008GridMenuContextView *)param_1)->gridDisplayCells
                 [(unsigned int)((Ov008GridMenuContextView *)param_1)->wRow + ((Ov008TrackedGridNode *)node)->rowOffset]
                 [(unsigned int)((Ov008GridMenuContextView *)param_1)->wCol + ((Ov008TrackedGridNode *)node)->columnOffset]
                 .displayState = 0x1f;
-            NNS_FndRemoveListObject((void *)(param_1 + 0x19b8), node);
+            NNS_FndRemoveListObject((void *)(param_1 + 0x19b8), (void *)(intptr_t)node);
             if (node != 0) {
                 NNSi_FndFreeFromDefaultHeap(node);
             }

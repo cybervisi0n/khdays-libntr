@@ -3,6 +3,8 @@
  * registers the menu message handler, seeds state (selected -1, region flag), and if a
  * pending sub-scene exists, primes it (Ov008_StoreSeatCampRecord). Returns the top state
  * Ov008_MainMenuTopState. */
+#include "nitro/mi/memory.h"
+
 extern void *NNSi_FndGetCurrentRootHeap(void);
 extern char *data_ov008_02090f00;
 extern void  Ov008_SetupMenuDisplay(void);
@@ -16,7 +18,6 @@ extern int   Ov008_GetPlayerMask(void);
 extern void  GameState_ClearFlag(int event);
 extern int   Session_GetLocalPlayerIndex(void);
 extern char *Slot4_GetIfOccupied(int);
-extern void  MI_CpuFill8(void *dst, int val, int size);
 extern void  Ov008_BuildMenuListFrom(void *anchor);
 extern char *gGameState;
 extern int   GameState_IsFlagSet(int);

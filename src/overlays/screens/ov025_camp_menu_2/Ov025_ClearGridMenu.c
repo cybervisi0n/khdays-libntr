@@ -6,6 +6,9 @@
  * and all nine column-header cells.
  */
 
+#include "nnsys/fnd/list.h"
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 #define GRID_PAGES 3
@@ -40,9 +43,7 @@ typedef struct Ov008MenuContext {
 
 extern void Ov025_ResetGridDrag(Ov008MenuContext *pCtx, int nArg);        /* grid reset */
 extern void Ov025_RebuildPanelRevealMask(Ov008MenuContext *pCtx);                  /* Ov008_RebuildPanelRevealMask */
-extern void *NNS_FndGetNextListObject(void *pList, void *pObject);
 extern void Ov025_RemoveAndFreeBlock(Ov008MenuContext *pCtx, void *pNode);     /* remove a tracked node */
-extern void MI_CpuFill8(void *pDst, int nValue, u32 nSize);
 extern void INITi_CpuClear32_0x01ff86fc(int nValue, void *pDst, u32 nSize);
 
 void Ov025_ClearGridMenu(Ov008MenuContext *pCtx)
@@ -54,9 +55,9 @@ void Ov025_ClearGridMenu(Ov008MenuContext *pCtx)
 
     Ov025_ResetGridDrag(pCtx, 0);
     Ov025_RebuildPanelRevealMask(pCtx);
-    pNode = NNS_FndGetNextListObject(pCtx->trackedNodeList, 0);
+    pNode = NNS_FndGetNextListObject((NNSFndList *)(pCtx->trackedNodeList), 0);
     while (pNode != 0) {
-        pNext = NNS_FndGetNextListObject(pCtx->trackedNodeList, pNode);
+        pNext = NNS_FndGetNextListObject((NNSFndList *)(pCtx->trackedNodeList), pNode);
         Ov025_RemoveAndFreeBlock(pCtx, pNode);
         pNode = pNext;
     }

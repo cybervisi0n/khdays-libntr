@@ -6,23 +6,12 @@
  * and the count taken over.  The symbol table split the function's shared epilogue off as
  * 0208a4b8; the size is 0x134. */
 
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
-
-typedef struct NNSFndList {
-    void *head;               /* 0x00 */
-    void *tail;               /* 0x04 */
-    u16  count;               /* 0x08 */
-    u16  linkOffset;          /* 0x0a */
-} NNSFndList;
-
-typedef struct NNSFndLink {
-    void *prev;               /* 0x00 */
-    void *next;               /* 0x04 */
-} NNSFndLink;
 
 typedef int (*NNSFndCompare)(void *pLeft, void *pRight);
 
-extern void *NNS_FndGetNextListObject(NNSFndList *pList, void *pObject);
 
 
 
@@ -40,10 +29,10 @@ void Ov025_MergeSortedLists(NNSFndList *pDest, NNSFndList *pLeftList, NNSFndList
             if (pFirst == 0) {
                 return;
             }
-            ((NNSFndLink *)((char *)pDest->tail + pDest->linkOffset))->next = pFirst;
-            ((NNSFndLink *)((char *)pFirst + pRightList->linkOffset))->prev = pDest->tail;
-            pDest->tail = pRightList->tail;
-            pDest->count += pRightList->count;
+            ((NNSFndLink *)((char *)pDest->tailObject + pDest->offset))->nextObject = pFirst;
+            ((NNSFndLink *)((char *)pFirst + pRightList->offset))->prevObject = pDest->tailObject;
+            pDest->tailObject = pRightList->tailObject;
+            pDest->numObjects += pRightList->numObjects;
             return;
         }
         if (pRight == 0) {
@@ -51,10 +40,10 @@ void Ov025_MergeSortedLists(NNSFndList *pDest, NNSFndList *pLeftList, NNSFndList
             if (pFirst == 0) {
                 return;
             }
-            ((NNSFndLink *)((char *)pDest->tail + pDest->linkOffset))->next = pFirst;
-            ((NNSFndLink *)((char *)pFirst + pLeftList->linkOffset))->prev = pDest->tail;
-            pDest->tail = pLeftList->tail;
-            pDest->count += pLeftList->count;
+            ((NNSFndLink *)((char *)pDest->tailObject + pDest->offset))->nextObject = pFirst;
+            ((NNSFndLink *)((char *)pFirst + pLeftList->offset))->prevObject = pDest->tailObject;
+            pDest->tailObject = pLeftList->tailObject;
+            pDest->numObjects += pLeftList->numObjects;
             return;
         }
         if (compare(pLeft, pRight)) {

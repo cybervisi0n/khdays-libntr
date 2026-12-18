@@ -15,6 +15,8 @@
  * (an inline bool is folded into the call after the entry lookup).
  */
 
+#include "nnsys/fnd/list.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -68,8 +70,7 @@ typedef struct Ov008MenuContext {
 } Ov008MenuContext;
 
 extern int   Ov008_GetContext(void);                                  /* Ov008_GetContext */
-extern Ov008InventoryItem *NNS_FndGetNthListObject(void *pList, int nIndex);       /* List_GetNthObject */
-extern Ov008InventoryItem *NNS_FndGetNextListObject(void *pList, void *pObject);
+/* List_GetNthObject */
 extern Ov008TextureEntry *Ov008_FindEntryBy1BasedTag(Ov008MenuContext *pCtx, u32 nTag); /* Ov008_FindEntryBy1BasedTag */
 extern void  Ov008_GetTextureParams(int *pParams, int *pTexture);           /* Ov008_GetTextureParams */
 extern void  Ov008_UploadTileSlot(Ov008MenuContext *pCtx, int nRow, void *pText, int nColour); /* Ov008_UploadTileSlot */

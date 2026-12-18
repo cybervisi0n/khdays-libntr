@@ -1,3 +1,5 @@
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 #include "game/ov008_camp_menu.h"
@@ -12,7 +14,6 @@
  * it clears the busy flag again and returns 0. */
 
 #define MISSION_CONTEXT (data_ov008_02090f24.pContext)
-extern void MI_CpuCopy8(const void *src, void *dst, unsigned int size);
 extern int  Ov105_WH_SendData(void *buf, int size, void *callback);
 extern void Ov008_PacketSentCallback(void);
 

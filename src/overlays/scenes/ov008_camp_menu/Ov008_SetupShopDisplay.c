@@ -12,6 +12,8 @@
  * MMIO through held volatile register pointers as in Ov008_WorldMap_SetupDisplay.
  */
 
+#include "nnsys/gfd/VramManager/gfd_FramePlttVramMan.h"
+#include "nnsys/gfd/VramManager/gfd_FrameTexVramMan.h"
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -39,7 +41,6 @@ static volatile u16 *const REG_POWCNT1 = (volatile u16 *)0x04000304;
 
 
 
-extern void  GXS_SetGraphicsMode(int nMode);
 
 void Ov008_SetupShopDisplay(void)
 {

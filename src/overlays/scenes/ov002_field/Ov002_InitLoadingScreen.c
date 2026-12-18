@@ -1,5 +1,6 @@
 /* Ov002_InitLoadingScreen: configure loading graphics and register the blink tick. */
 
+#include "nitro/os/ARM9/cache.h"
 #include "nitro/gx/gx_load.h"
 #include "nitro/mi/memory.h"
 #include "nitro/os/common/tick.h"
@@ -31,7 +32,6 @@ extern void *G2_GetBG3CharPtr(void);
 extern void MIi_CpuClearFast(u32,void *,u32);
 extern void Ov002_DrawTileCursor2x2(int);
 extern u8 *NNSi_FndAllocFromDefaultExpHeap(u32);
-extern void MIi_CpuCopyFast(void *,void *,u32);
 
 extern void RegisterNamedTask(int,char *,void (*)(void));
 extern void Ov002_TickBlink(void);

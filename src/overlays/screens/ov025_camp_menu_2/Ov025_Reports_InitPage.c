@@ -4,6 +4,8 @@
  * of field 0x45b (GameState_GetField, 16 bits each, 0x10 apart) into +0x248; the page starts in
  * state 1 (+0xc8). */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -44,7 +46,6 @@ typedef struct Ov025ReportsPage {
 } Ov025ReportsPage;           /* 0x278: a view of page A (Ov008_GetPageA) */
 
 extern Ov025ReportsPage *Ov025_GetPageA(void);                /* Ov008_GetPageA */
-extern void  MI_CpuFill8(void *pDst, u8 nValue, u32 nSize);
 extern int   Ov025_GetCtxField9768(void);                             /* Ov008_GetCtxField9768 */
 
 void Ov025_Reports_InitPage(void)

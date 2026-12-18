@@ -1,5 +1,7 @@
 /* Resets the texture VRAM managers and configures DISPCNT and the BG layers for the sub screen. */
 
+#include "nnsys/gfd/VramManager/gfd_FramePlttVramMan.h"
+#include "nnsys/gfd/VramManager/gfd_FrameTexVramMan.h"
 #include "nitro/types.h"
 #include "game/engine.h"
 

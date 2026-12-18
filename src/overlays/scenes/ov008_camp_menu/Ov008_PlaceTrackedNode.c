@@ -14,6 +14,8 @@
  * [sp+0x10]); with the counters declared last the two outer slots swap.
  */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 #define GRID_ROWS 8
@@ -53,7 +55,6 @@ typedef struct Ov008MenuContext {
 } Ov008MenuContext;
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(u32 nSize);                 /* AllocDefault */
-extern void  MI_CpuFill8(void *pDst, int nValue, u32 nSize);
 extern u8    Ov008_AssignTrackedNodeId(Ov008MenuContext *pCtx, Ov008TrackedNode *pNode); /* Ov008_AssignTrackedNodeId */
 extern int   Ov008_PlaceNodeShape(Ov008MenuContext *pCtx, Ov008TrackedNode *pNode, u32 nPage, int nLeft, int nTop, int nArg); /* place the node */
 extern void  Ov008_RemoveAndFreeBlock(Ov008MenuContext *pCtx, Ov008TrackedNode *pNode); /* unlink a tracked node */

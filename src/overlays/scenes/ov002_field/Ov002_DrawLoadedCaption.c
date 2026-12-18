@@ -13,6 +13,7 @@
  * THUMB.
  */
 
+#include "stdint.h"
 #include "nitro/mi/memory.h"
 #include "nnsys/g2d/g2d_Font.h"
 
@@ -34,7 +35,6 @@ extern int data_ov002_0207f62c;
 extern const char gOv002TextFontEu10SPath_2[];
 
 extern void GetResourceSubBlock_CHAR(int nId, void **ppOut);
-extern int NNSi_G2dFontGetStringWidth(int nFont, int nFontAlt, void *pText, int *pOut);
 
 extern void Ov002_DestroyOwnedEntry(void *pNode, int nMode);
 extern void *Ov002_Field_GetWordB4(void);
@@ -65,7 +65,7 @@ void Ov002_DrawLoadedCaption(void *pNode)
     if (pText != 0) {
         Resource_BindByName(aFont, gOv002TextFontEu10SPath_2);
         nFont = Ov002_Hud_GetBlock30();
-        bWide = NNSi_G2dFontGetStringWidth(s->nFont, s->nFontAlt, pText, 0) > 0x78;
+        bWide = NNSi_G2dFontGetStringWidth((const NNSG2dFont *)(intptr_t)(s->nFont), s->nFontAlt, pText, 0) > 0x78;
         if (bWide != 0) {
             s->nFont = (int)aFont;
         }

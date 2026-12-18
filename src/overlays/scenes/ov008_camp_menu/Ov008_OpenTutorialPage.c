@@ -8,6 +8,8 @@
  * on the sub display.
  */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 
 #define PAGE_B_SIZE 0x214
@@ -40,7 +42,6 @@ extern char gOv008UiBtlttrTtrPath[];                                  /* "UI/btl
 extern const int data_ov008_02090a54[];                             /* page index -> tutorial entry */
 
 extern Ov008PageB *Ov008_GetPageB(void);                        /* Ov008_GetPageB */
-extern void MI_CpuFill8(void *pDst, int nValue, u32 nSize);
 extern Ov008CueRequest *Ov008_GetCueRequest(void);                  /* Ov008_GetCueRequest */
 extern void *Archive_LoadFile(const char *pPath, int nChunks);         /* Archive_LoadFile */
 extern void Ov025_InitBlockCursor(void *pList, void *pArchive);

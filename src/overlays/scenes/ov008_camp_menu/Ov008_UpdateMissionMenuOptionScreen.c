@@ -1,6 +1,8 @@
 /* Processes confirm/cancel input, updates the cursor, redraws the four Mission Menu option labels
  * and returns the next state callback when leaving the screen. */
 
+#include "nitro/mi/memory.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -52,7 +54,6 @@ extern void Ov008_FlushTextLayers(void);
 extern void Ov008_ForwardSevenArgs(void *text, int x, int y, int style, int layer, int align,
                                    int visible);
 extern void *Ov008_GetVarRecordByIndex(void *resource, int index);
-extern void MI_CpuFill8(void *dst, int value, u32 size);
 extern void func_ov008_0207c498(void);
 extern void Ov008_OptionMenuNextStateNoOp(void);
 

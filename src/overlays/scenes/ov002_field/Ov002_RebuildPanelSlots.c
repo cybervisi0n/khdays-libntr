@@ -70,7 +70,6 @@ extern int Ov002_CountPanelListEntries(void);
 extern int Ov002_CountSecondListEntries(void);
 extern int Ov002_Panel_IsSlotEnabledA(int a, int nKey);
 
-extern void *NNS_FndGetNextListObject(void *pList, void *pObject);
 
 int Ov002_RebuildPanelSlots(int nRaw) {
     Ov002PanelSession *s = data_ov002_0207f620;
@@ -120,13 +119,13 @@ int Ov002_RebuildPanelSlots(int nRaw) {
             nCount = 6;
         }
         s->bSlotCount = (u8)nCount;
-        pObj = (void *)NNS_FndGetNthListObject(&s->lists[0], (u16)(nClass * 6));
+        pObj = (void *)NNS_FndGetNthListObject((NNSFndList *)(&s->lists[0]), (u16)(nClass * 6));
         for (i = 0; i < s->bSlotCount; i++) {
             if (pObj == 0) {
                 break;
             }
             s->aSlots[i] = 3;
-            pObj = NNS_FndGetNextListObject(&s->lists[0], pObj);
+            pObj = NNS_FndGetNextListObject((NNSFndList *)(&s->lists[0]), pObj);
         }
         for (; i < 6; i++) {
             s->aSlots[i] = 7;
@@ -144,13 +143,13 @@ int Ov002_RebuildPanelSlots(int nRaw) {
             nCount = 6;
         }
         s->bSlotCount = (u8)nCount;
-        pObj = (void *)NNS_FndGetNthListObject(&s->lists[2], (u16)(nClass * 6));
+        pObj = (void *)NNS_FndGetNthListObject((NNSFndList *)(&s->lists[2]), (u16)(nClass * 6));
         for (i = 0; i < s->bSlotCount; i++) {
             if (pObj == 0) {
                 break;
             }
             s->aSlots[i] = 4;
-            pObj = NNS_FndGetNextListObject(&s->lists[2], pObj);
+            pObj = NNS_FndGetNextListObject((NNSFndList *)(&s->lists[2]), pObj);
         }
         for (; i < 6; i++) {
             s->aSlots[i] = 7;

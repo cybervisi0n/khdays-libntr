@@ -127,8 +127,8 @@ Ov002PanelStepFn Ov002_CreatePanelSession(Ov002PanelSetup *pReq)
         } while (nCount < 0xf);
     }
 
-    NNS_FndInitList((char *)s + 0x480, 0xc);
-    NNS_FndInitList((char *)s + 0x48c, 0xc);
+    NNS_FndInitList((NNSFndList *)(s + 0x480), 0xc);
+    NNS_FndInitList((NNSFndList *)(s + 0x48c), 0xc);
     MI_CpuFill8((char *)s + 0x50, 0, 0x240);
     *(u16 *)((char *)s + 0x4ae) = pReq->wCount;
     MsgDb_LoadDb(0x15, 0xe);
@@ -148,7 +148,7 @@ Ov002PanelStepFn Ov002_CreatePanelSession(Ov002PanelSetup *pReq)
             *(u16 *)((char *)pWalk + 0x4b8) = 0;
         }
         *(int *)((char *)s + 0x4b4) = *(int *)((char *)s + 0x4b0);
-        NNS_FndAppendListObject((char *)s + 0x48c, pNode);
+        NNS_FndAppendListObject((NNSFndList *)(s + 0x48c), pNode);
         nOffset += 2;
         pWalk = (Ov002PanelSession *)((char *)pWalk + 0xc);
         pNode = (char *)pNode + 0x18;
@@ -156,7 +156,7 @@ Ov002PanelStepFn Ov002_CreatePanelSession(Ov002PanelSetup *pReq)
     } while (i < 0x18);
 
     ResSlot_Release_2(0x15);
-    NNS_FndInitList((char *)s + 0x498, 0xc);
+    NNS_FndInitList((NNSFndList *)(s + 0x498), 0xc);
 
     i = 0;
     pWalk = s;

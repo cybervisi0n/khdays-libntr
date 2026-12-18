@@ -1,5 +1,4 @@
 #include "nitro/mi/memory.h"
-extern void MIi_CpuCopy32(void *src, void *dst, int size);
 extern char *data_ov002_0207fa14;
 /* Copy the request's id (+0x10) and its 0x28-byte payload (+0x14) into the context, and stash the
  * low byte of its type (+2). */

@@ -1,6 +1,8 @@
 /* During character-select states 4-6, reloads BG0 portrait character tiles when the selected
  * portrait changes, retargets the portrait cell tag and records the uploaded index. */
 
+#include "nitro/gx/gx_load.h"
+
 #include "nitro/types.h"
 #include "game/engine.h"
 #include "game/archive.h"
@@ -27,7 +29,6 @@ typedef struct {
 
 extern CharacterSelectContext *data_ov008_02090fa4;
 extern void *Archive_LoadFile(u32 archiveEntry, int mode);
-extern void GX_LoadBG0Char(void *source, u32 offset, u32 size);
 extern void NNSi_FndFreeFromDefaultHeap(void *block);
 extern void Ov008_MissionRetargetCellByTag(u32 cellTag, int x, int y);
 

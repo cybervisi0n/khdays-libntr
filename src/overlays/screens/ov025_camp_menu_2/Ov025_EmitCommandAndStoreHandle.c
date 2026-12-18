@@ -1,5 +1,6 @@
 /* Requests a card stream command and stores its result code. Returns the result code. */
 
+#include "nitro/card/common.h"
 extern void CARDi_RequestStreamCommand();
 
 extern int data_ov025_020b5760;

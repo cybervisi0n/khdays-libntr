@@ -5,6 +5,7 @@
  * stopped. The 0x412 tag-tracker refresh runs unless the global at
  * data_0204c240 has a non-zero value with bit 0 clear. */
 
+#include "stdint.h"
 #include "nnsys/g2d/load/g2d_NCL_load.h"
 
 
@@ -37,7 +38,7 @@ void Ov002_CommitPageAndSubmit(int *page) {
         return;
     }
 
-    NNS_G2dGetUnpackedPaletteData(page[2], &hdr);
+    NNS_G2dGetUnpackedPaletteData((void *)(intptr_t)(page[2]), (NNSG2dPaletteData **)(&hdr));
     Ov002_EnqueueAndRecordCommand(0x1f, 0, hdr[3], hdr[2], page[2]);
     Ov002_DestroyOwnedEntry(page, 0);
 

@@ -4,6 +4,7 @@
  * below zero are returned untouched. */
 
 
+#include "nitro/fx/fx.h"
 extern int Slot_EvalPackedParam(void *self, int prop);
 
 

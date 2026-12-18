@@ -7,6 +7,9 @@
  * handler runs (so the handler can read it), otherwise on the way out.
  * Reports whether anything was hit. */
 
+#include "nnsys/fnd/list.h"
+#include "nitro/mi/memory.h"
+
 typedef struct {
     unsigned short x;
     unsigned short y;
@@ -16,9 +19,7 @@ typedef struct {
 
 extern int Ov008_CopySourceBlock(Ov000_Input *in);
 extern void Ov008_Touch_GetLatestValidSampleB(int self, Ov000_Input *in);
-extern void *NNS_FndGetNextListObject(void *list, void *obj);
 extern int Ov008_Widget_HitTest(int self, int x, int y, void *obj);
-extern void MI_CpuCopy8(const void *src, void *dst, unsigned int n);
 
 int Ov008_RouteNewPressToWidget(int self) {
     Ov000_Input in;

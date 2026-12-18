@@ -10,6 +10,9 @@
  * counters (mwcc strength-reduces them into its own induction registers).
  */
 
+#include "nnsys/g3d/kernel.h"
+#include "nnsys/g3d/binres/res_struct_accessor.h"
+
 #include "nitro/types.h"
 
 #define GRID_ROWS      8
@@ -19,8 +22,6 @@
 #define TEXTURE_MEMBER 7
 #define PALETTE_GRID   0x1f
 #define PALETTE_DRAG   0x10
-
-typedef struct NNSG3dResTex NNSG3dResTex;
 
 typedef struct Ov008GridCell {
     u8 pad_00[0x28];
@@ -55,7 +56,7 @@ extern void  InstallHandlerPairByFlag(int bPhase);                              
                       /* texture VRAM slot */
 extern u32   func_020111c0(int nSize, int a, int b);                      /* palette VRAM slot */
 extern void *Archive_GetMember(void *pFile, int nMember, int nSub);           /* Archive_GetMember */
-extern NNSG3dResTex *NNS_G3dGetTex(void *pResource);                      /* NNS_G3dGetTex */
+/* NNS_G3dGetTex */
 
 extern void  NNSG2d_SetOamManExDrawOrderType(NNSG3dResTex *pTex, u32 hPalSlot);
 extern void  Tex_LoadVram(NNSG3dResTex *pTex);
