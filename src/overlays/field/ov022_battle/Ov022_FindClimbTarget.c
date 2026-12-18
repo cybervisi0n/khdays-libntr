@@ -23,6 +23,8 @@
  */
 
 #include "nitro/fx/fx_mtx33.h"
+#include "game/collision_object.h"
+#include "game/actor_record.h"
 #include "nitro/fx/fx_trig.h"
 #include "nitro/fx/fx_vec.h"
 
@@ -47,11 +49,6 @@ struct HitPassOwner {
 };
 
 /* HitState */
-struct HitState {
-    u8 pad00[0x28];
-    struct HitPassOwner *pPassOwner;   /* 0x28 */
-};
-
 /* HitEdge: one polygon edge of a HitInfo */
 struct HitEdge {
     VecS16 vecNormal;            /* 0x00 */
@@ -72,35 +69,12 @@ struct HitInfo {
 };
 
 /* Hit: the collision record a cast returns (0x98 bytes; the ground block keeps a copy) */
-struct Hit {
-    void *pModel;                /* 0x00 */
-    struct HitInfo *pInfo;       /* 0x04 */
-    struct HitState *pState;     /* 0x08 */
-    int nNearestHit;             /* 0x0c */
-    u8 pad10[0x88];
-};
-
 /* CollSurfaceAttr */
-struct CollSurfaceAttr {
-    u8 pad00[0xc];
-    u8 aTags[4];                 /* 0x0c */
-    u8 pad10[4];
-};
-
 /* CollCastParams */
-struct CollCastParams {
-    VecFx32 *pOrigin;            /* 0x00 */
-    VecFx32 *pDir;               /* 0x04 */
-    int nRadius;                 /* 0x08 */
-    u16 wDirIsUnit;              /* 0x0c */
-    u16 wFlagE;                  /* 0x0e */
-    void *pExtra;                /* 0x10 */
-};
-
 /* Ov022GroundBlock */
 struct GroundBlock {
     VecFx32 vec;                 /* 0x00 */
-    struct Hit hit;              /* 0x0c */
+    struct unk_struct_Actor_GetRecord hit;              /* 0x0c */
     int nStepScratch;            /* 0xa4 */
     u16 nFacingAngle;            /* 0xa8 */
     u8 padaa[2];
@@ -154,19 +128,15 @@ extern const short data_02040210[];               /* kFxSinCosTable entry 3072 (
 
 
 extern void ScaleVec3Fx12(int nScale, VecFx32 *pIn, VecFx32 *pOut);             /* ScaleVec3Fx12 */
-extern struct Hit *EntityMgr_RunSphereCast(int nSlot, VecFx32 *pFrom, VecFx32 *pDir, int nRadius,
-                                           struct ActorNode *pNode);   /* sphere cast */
-extern int IsField1cEqualData42910(struct HitState *pState);                              /* IsField1cEqualData42910 */
+extern void (*data_02042910[])(void);
 extern void VecFx32FromVecS16(void *pModel, VecS16 *pPacked, VecFx32 *pOut);        /* VecFx32FromVecS16 */
 
 extern void Vec3ScaleAddQ27(int nT, VecFx32 *pDir, VecFx32 *pFrom, VecFx32 *pOut); /* Vec3ScaleAddQ27 */
 
 
                          /* VEC_Normalize */
-extern struct Hit *Ov022_FindGroundUnder(int nSlot, VecFx32 *pPos, VecFx32 *pOut, struct Hit **ppHit);   /* Ov022_FindGroundUnder */
-extern struct CollSurfaceAttr *Actor_GetRecord(struct Hit *pHit, int nTag);
-extern struct Hit *EntityMgr_SphereCastWithParams(int nSlot, struct CollCastParams *pParams);    /* CollCast (sphere) */
-extern struct Hit *EntityMgr_RayCastWithParams(int nSlot, struct CollCastParams *pParams);    /* CollCast (ray) */
+extern int Ov022_FindGroundUnder(int slot, const VecFx32 *pos, VecFx32 *out,
+                                struct unk_struct_Actor_GetRecord **hit);
 
 
 /* Keep the signed 16-bit return and explicit inline: changing the return to
@@ -187,17 +157,18 @@ int Ov022_FindClimbTarget(struct Actor *pActor)
     VecFx32 vecNormal;
     VecFx32 vecTo;
     VecFx32 vecOff;
-    struct CollCastParams params;
+    CollCastParams params = {0};
     MtxFx33 mtx;
     VecFx32 vecDelta;
     VecFx32 vecEdge;
     VecFx32 vecProbe;
     VecFx32 vecRot;
     VecFx32 vecDown;
-    struct Hit *apHit[2];
-    struct Hit *pHit;
-    struct HitState *pState;
-    struct CollSurfaceAttr *pAttr;
+    int foundGround;
+    struct unk_struct_Actor_GetRecord *groundHit;
+    struct unk_struct_Actor_GetRecord *pHit;
+    CollisionObject *pState;
+    struct unk_struct_Actor_GetRecord_entry *pAttr;
     int nTrig;
     int i;
     int nDiff;
@@ -232,20 +203,20 @@ int Ov022_FindClimbTarget(struct Actor *pActor)
     if (pHit == 0) {
         return 0;
     }
-    pState = pHit->pState;
+    pState = pHit->object;
     if (pState != 0) {
-        if (pState->pPassOwner->pElement == 0) {
+        if (pState->owner == 0 || ((struct HitPassOwner *)pState->owner)->pElement == 0) {
             return 0;
         }
-        if (IsField1cEqualData42910(pState)) {
+        if ((const void *)pState->vtable1c == (const void *)data_02042910) {
             return 0;
         }
     }
-    VecFx32FromVecS16(pHit->pModel, (VecS16 *)&pHit->pInfo->nX, &vecNormal);
+    VecFx32FromVecS16(pHit->model, (VecS16 *)&((struct HitInfo *)pHit->face)->nX, &vecNormal);
     if (VEC_DotProduct(&vecNormal, &vecDir) > WALL_FACING) {
         return 0;
     }
-    Vec3ScaleAddQ27(pHit->nNearestHit, &vecDir, &vecFrom, &vecHit);
+    Vec3ScaleAddQ27(pHit->distance, &vecDir, &vecFrom, &vecHit);
     vecTo = vecHit;
     vecTo = vecFrom;
     VEC_MultAdd(WALL_PUSH, &vecNormal, &vecTo, &vecTo);
@@ -258,31 +229,31 @@ int Ov022_FindClimbTarget(struct Actor *pActor)
     if (pHit == 0) {
         return 0;
     }
-    pState = pHit->pState;
+    pState = pHit->object;
     if (pState != 0) {
-        if (pState->pPassOwner->pElement == 0) {
+        if (pState->owner == 0 || ((struct HitPassOwner *)pState->owner)->pElement == 0) {
             return 0;
         }
-        if (IsField1cEqualData42910(pState)) {
+        if ((const void *)pState->vtable1c == (const void *)data_02042910) {
             return 0;
         }
     }
-    VecFx32FromVecS16(pHit->pModel, (VecS16 *)&pHit->pInfo->nX, &vecNormal);
+    VecFx32FromVecS16(pHit->model, (VecS16 *)&((struct HitInfo *)pHit->face)->nX, &vecNormal);
     if (VEC_DotProduct(&vecNormal, &vecDir) > BACK_FACING) {
         return 0;
     }
-    if (pHit->pInfo != 0) {
-        for (i = 0; i < pHit->pInfo->nEdgeCount; i++) {
-            VecFx32FromVecS16(pHit->pModel, &pHit->pInfo->aEdges[i].vecNormal, &vecEdge);
+    if (((struct HitInfo *)pHit->face) != 0) {
+        for (i = 0; i < ((struct HitInfo *)pHit->face)->nEdgeCount; i++) {
+            VecFx32FromVecS16(pHit->model, &((struct HitInfo *)pHit->face)->aEdges[i].vecNormal, &vecEdge);
             if (vecEdge.y <= -EDGE_TILT && vecEdge.y >= EDGE_TILT) {
-                VEC_Subtract(&vecFrom, (const VecFx32 *)&pHit->pInfo->aPoints[i], &vecDelta);
+                VEC_Subtract(&vecFrom, (const VecFx32 *)&((struct HitInfo *)pHit->face)->aPoints[i], &vecDelta);
                 if (VEC_DotProduct(&vecEdge, &vecDelta) <= 0) {
                     return 0;
                 }
             }
         }
     }
-    Vec3ScaleAddQ27(pHit->nNearestHit, &vecDir, &vecTo, &vecHit);
+    Vec3ScaleAddQ27(pHit->distance, &vecDir, &vecTo, &vecHit);
     vecTo = vecHit;
     pActor->ground.hit = *pHit;
     vecNormal.y = 0;
@@ -293,25 +264,26 @@ int Ov022_FindClimbTarget(struct Actor *pActor)
     VEC_MultAdd(STEP_IN, &vecClimb, &vecHit, &vecHit);
     vecFrom = vecHit;
     vecHit.y += GROUND_RAISE;
-    apHit[0] = Ov022_FindGroundUnder(pActor->nSlotIndex, &vecHit, &vecHit, &apHit[1]);
-    if (apHit[0] != 0 && apHit[1] != 0) {
+    groundHit = 0;
+    foundGround = Ov022_FindGroundUnder(pActor->nSlotIndex, &vecHit, &vecHit, &groundHit);
+    if (foundGround != 0 && groundHit != 0) {
         for (i = 1; i < 3; i++) {
-            pAttr = Actor_GetRecord(apHit[1], apHit[1]->pInfo->aSurfaceSlots[i]);
-            if (pAttr != 0 && pAttr->aTags[0] == TAG_NO_CLIMB) {
-                apHit[0] = 0;
+            pAttr = Actor_GetRecord(groundHit, ((const struct HitInfo *)groundHit->face)->aSurfaceSlots[i]);
+            if (pAttr != 0 && pAttr->tags[0] == TAG_NO_CLIMB) {
+                foundGround = 0;
                 break;
             }
         }
     }
-    if (apHit[0] != 0) {
+    if (foundGround != 0) {
         vecProbe = vecHit;
         vecProbe.y += PROBE_RAISE;
-        params.nRadius = PROBE_RADIUS;
-        params.pOrigin = &vecProbe;
-        params.pDir = &vecRot;
-        params.wDirIsUnit = 1;
-        params.wFlagE = 0;
-        params.pExtra = 0;
+        params.radius = PROBE_RADIUS;
+        params.origin = &vecProbe;
+        params.direction = &vecRot;
+        params.directionIsUnit = 1;
+        params.flags = 0;
+        params.exclude = 0;
         for (i = 0; i < 3; i++) {
             switch (i) {
             case 0:
@@ -337,12 +309,12 @@ int Ov022_FindClimbTarget(struct Actor *pActor)
             MTX_MultVec33((const VecFx32 *)&vecClimb, &mtx, (VecFx32 *)&vecRot);
             ScaleVec3Fx12(PROBE_RADIUS, &vecRot, &vecRot);
             if (EntityMgr_SphereCastWithParams((u16)pActor->nSlotIndex, &params) != 0) {
-                apHit[0] = 0;
+                foundGround = 0;
                 break;
             }
         }
     }
-    if (apHit[0] != 0) {
+    if (foundGround != 0) {
         nLimit = vecPos.y + TOP_MAX;
         if (nLimit < vecHit.y) {
             nDiff = vecHit.y - nLimit;
@@ -350,36 +322,36 @@ int Ov022_FindClimbTarget(struct Actor *pActor)
                 nDiff = -nDiff;
             }
             if (nDiff > TOP_TOLERANCE) {
-                apHit[0] = 0;
+                foundGround = 0;
             }
         } else if (vecPos.y > vecHit.y) {
-            apHit[0] = 0;
+            foundGround = 0;
         }
     }
-    if (apHit[0] != 0) {
+    if (foundGround != 0) {
         vecTo.y = vecHit.y - pActor->nCenterY;
         VEC_MultAdd(WALL_BACK, &vecClimb, &vecTo, &vecTo);
         vecDown.x = 0;
         vecDown.y = -RAY_DROP;
         vecDown.z = 0;
-        params.pOrigin = &vecTo;
-        params.pDir = &vecDown;
-        params.wFlagE = 0;
-        params.pExtra = 0;
-        params.wDirIsUnit = 1;
+        params.origin = &vecTo;
+        params.direction = &vecDown;
+        params.flags = 0;
+        params.exclude = 0;
+        params.directionIsUnit = 1;
         pHit = EntityMgr_RayCastWithParams((u16)pActor->nSlotIndex, &params);
         if (pHit != 0) {
             nTop = vecTo.y + pActor->nCenterY;
-            Vec3ScaleAddQ27(pHit->nNearestHit, &vecDown, &vecTo, &vecHit);
+            Vec3ScaleAddQ27(pHit->distance, &vecDown, &vecTo, &vecHit);
             nDiff = nTop - vecHit.y;
             if (nDiff < 0) {
                 nDiff = -nDiff;
             }
             if (nDiff < FLOOR_MIN) {
-                apHit[0] = 0;
+                foundGround = 0;
             }
         }
-        if (apHit[0] != 0) {
+        if (foundGround != 0) {
             pActor->ground.nFacingAngle = FX_Atan2Idx(vecNormal.x, vecNormal.z);
             nTrig = (pActor->ground.nFacingAngle >> 4) * 2;
             MTX_RotY33_(&mtx, data_0203d210[nTrig], data_0203d210[nTrig + 1]);

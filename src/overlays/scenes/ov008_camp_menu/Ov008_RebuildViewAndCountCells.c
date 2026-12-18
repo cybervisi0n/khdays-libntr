@@ -21,13 +21,13 @@
  * (Ghidra renders MsgDb_LoadDb with four arguments here. It takes TWO -- the ROM sets
  * only r0/r1, and there is a call between the first two uses that clobbers r2/r3.) */
 
+#include "nitro/mi/memory.h"
 #include "nnsys/fnd/list.h"
 
 #include "game/engine.h"
 
 extern void Ov008_ClearStateFreeLists(int *self);
 extern int Ov008_LookupTypeCode(int a);
-extern void MIi_CpuCopy32(const void *src, void *dst, unsigned int n);
 extern void Ov008_LayoutPanelEntry(int *self, int a, void *node, int idx);
 extern void Ov008_FoldPanelIntoTally(int *self, int base, unsigned long long covered, unsigned long long *m);
 

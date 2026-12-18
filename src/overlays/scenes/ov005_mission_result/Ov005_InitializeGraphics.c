@@ -7,7 +7,6 @@
 #include "game/engine.h"
 
 
-extern void MIi_CpuClearFast(unsigned int,void *,unsigned int);
 
 extern void Ov005_SetVramBankPlan(void);
 extern void Ov005_ConfigureBackgroundControls(void);

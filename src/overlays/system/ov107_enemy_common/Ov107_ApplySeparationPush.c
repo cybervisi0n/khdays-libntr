@@ -18,7 +18,6 @@
 
 extern void ScaleVec3Fx12(int factor, const VecFx32 *src, VecFx32 *dst); /* scale */
 
-extern long long FX_DivFx64c(int num, int denom); /* fixed-point divide */
 
 extern const VecFx32 data_02041dc8; /* zero vector */
 

@@ -16,9 +16,10 @@
  * an external call), so it is written as the project's one-line inline-asm helper.
  */
 
+#include "nitro/math/math.h"
 #include "game/engine.h"
 
-static inline unsigned int Clz(unsigned int x) { return x == 0 ? 32 : (unsigned int)__builtin_clz(x); }
+static inline unsigned int Clz(unsigned int x) { return x == 0 ? 32 : (unsigned int)MATH_CountLeadingZeros(x); }
 
 extern int *gMsgQueue;
 

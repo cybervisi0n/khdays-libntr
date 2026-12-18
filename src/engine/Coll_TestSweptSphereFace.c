@@ -3,6 +3,7 @@
  * lifetimes. The carrier holds an ARM9 pointer, not a new game-object layout. */
 
 #include "nitro/types.h"
+#include "game/collision_cast_state.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_vec.h"
 #include "nitro/fx/fx_cp.h"
@@ -16,19 +17,6 @@ typedef struct CollisionFace84 {
  VecFx32 vertices50[4];
  u8 pad80[4];
 } CollisionFace84;
-typedef struct CollCastState {
- u8 pad00[0x10];
- VecFx32 vRayStart,vDir;
- u8 pad28[0xc];
- s32 nBoundMaxA,nBoundMaxB,nBoundMinA,nBoundMinB;
- VecFx32 vUnitDir;
- s32 nDirLength;
- VecFx32 vRayEnd,vCandidateHit;
- s32 nCandidateT;
- CollisionPlane *pCachedPlane;
- s32 nRadius,nNearestHit;
-} CollCastState;
-
 extern void Vec3ScaleAddQ27(s32,const VecFx32*,const VecFx32*,VecFx32*);
 #include "stubs.h"
 extern s32 PickCloserAlongEdge(const VecFx32*,const VecFx32*,const VecFx32*,VecFx32*);
@@ -38,8 +26,7 @@ extern s32 Coll_ComputeSphereRayOffset(const VecFx32*,const VecFx32*,const VecFx
 s32 Coll_TestSweptSphereFace(CollisionFace84 *face,CollCastState *inputQuery)
 {
  VecFx32 shiftedStart,shiftedEnd,entryPoint,exitPoint,edgePoint,sphereOffset;
- s64 queryAddress;
- CollCastState *query;
+ CollCastState *query = inputQuery;
  s32 planeDistance;
  s32 startDistance;
  s32 endDistance;
@@ -56,15 +43,13 @@ s32 Coll_TestSweptSphereFace(CollisionFace84 *face,CollCastState *inputQuery)
  VecFx32 *vertex;
  VecFx32 *vertices;
  s32 fraction;
- queryAddress=(unsigned int)inputQuery;
- query=(CollCastState *)(unsigned int)queryAddress;
- if(query->nBoundMinA<face->minX00 || query->nBoundMinB<face->minZ04 ||
-    query->nBoundMaxA>face->maxX08 || query->nBoundMaxB>face->maxZ0c) return -4096;
- radius=query->nRadius;
- shiftedStart.x=query->vRayStart.x-(s32)(((s64)radius*face->plane.normal.x)>>12);
- shiftedStart.z=query->vRayStart.z-(s32)(((s64)radius*face->plane.normal.z)>>12);
- shiftedStart.y=query->vRayStart.y;
- VEC_Add(&shiftedStart,&query->vDir,&shiftedEnd);
+ if(query->maxX3c<face->minX00 || query->maxZ40<face->minZ04 ||
+    query->minX34>face->maxX08 || query->minZ38>face->maxZ0c) return -4096;
+ radius=query->radius74;
+ shiftedStart.x=query->modelStart10.x-(s32)(((s64)radius*face->plane.normal.x)>>12);
+ shiftedStart.z=query->modelStart10.z-(s32)(((s64)radius*face->plane.normal.z)>>12);
+ shiftedStart.y=query->modelStart10.y;
+ VEC_Add(&shiftedStart,&query->direction1c,&shiftedEnd);
  planeDistance=face->plane.distance;
  startDistance=DOT_XZ(shiftedStart,face->plane.normal);
  endDistance=DOT_XZ(shiftedEnd,face->plane.normal);
@@ -77,19 +62,19 @@ s32 Coll_TestSweptSphereFace(CollisionFace84 *face,CollCastState *inputQuery)
  centerStartDistance=startDistance+radius;
  centerEndDistance=endDistance+radius;
  if(startDistance<=0) {
-  if(query->nNearestHit<=0) return -4096;
+  if(query->nearestHit78<=0) return -4096;
   entryPoint=shiftedStart;
  } else {
-  if(startDistance >= (s32)(((s64)query->nNearestHit*denominator)>>27)) return -4096;
+  if(startDistance >= (s32)(((s64)query->nearestHit78*denominator)>>27)) return -4096;
   if(endDistance>=0) { entryPoint=shiftedEnd; fraction=1<<27; }
   else {
    fraction=(s32)(FX_DivFx64c(startDistance,denominator)>>5);
-   Vec3ScaleAddQ27(fraction,&query->vDir,&shiftedStart,&entryPoint);
+   Vec3ScaleAddQ27(fraction,&query->direction1c,&shiftedStart,&entryPoint);
   }
  }
  if(centerEndDistance<=0) {
-  if(centerEndDistance>=0) exitPoint=query->vRayEnd;
-  else Vec3ScaleAddQ27((s32)(FX_DivFx64c(centerStartDistance,centerStartDistance-centerEndDistance)>>5),&query->vDir,&query->vRayStart,&exitPoint);
+  if(centerEndDistance>=0) exitPoint=query->modelEnd54;
+  else Vec3ScaleAddQ27((s32)(FX_DivFx64c(centerStartDistance,centerStartDistance-centerEndDistance)>>5),&query->direction1c,&query->modelStart10,&exitPoint);
  }
  vertexCount=face->vertexCount12;
  edge=face->edges;
@@ -105,9 +90,9 @@ s32 Coll_TestSweptSphereFace(CollisionFace84 *face,CollCastState *inputQuery)
     nextIndex=edgeIndex+1;
     if(nextIndex>=vertexCount) nextIndex=0;
     if(PickCloserAlongEdge(&entryPoint,vertex,&vertices[nextIndex],&edgePoint)>=0 &&
-       Coll_ComputeSphereRayOffset(&edgePoint,&query->vUnitDir,&query->vRayStart,query->nRadius,&sphereOffset)) {
-     s32 hitFraction=(s32)(FX_DivFx64c(VEC_Mag(&sphereOffset),query->nDirLength)>>5);
-     if(hitFraction<query->nNearestHit) { query->nNearestHit=hitFraction; return hitFraction; }
+       Coll_ComputeSphereRayOffset(&edgePoint,&query->unitDirection44,&query->modelStart10,query->radius74,&sphereOffset)) {
+     s32 hitFraction=(s32)(FX_DivFx64c(VEC_Mag(&sphereOffset),query->directionLength50)>>5);
+     if(hitFraction<query->nearestHit78) { query->nearestHit78=hitFraction; return hitFraction; }
     }
    }
    if(centerEndDistance>0 || VEC_DotProductFx16(&exitPoint,&edge->normal)<edgeLimit) return -4096;
@@ -115,6 +100,6 @@ s32 Coll_TestSweptSphereFace(CollisionFace84 *face,CollCastState *inputQuery)
   edge++; vertex++; edgeIndex++;
  } while(edgeIndex<vertexCount);
  }
- query->nNearestHit=fraction;
+ query->nearestHit78=fraction;
  return fraction;
 }

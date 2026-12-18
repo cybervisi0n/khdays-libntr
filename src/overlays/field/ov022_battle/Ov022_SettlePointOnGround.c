@@ -10,35 +10,16 @@
  */
 
 #include "nitro/fx/fx_vec.h"
+#include "game/collision_object.h"
+#include "game/actor_record.h"
 
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
-struct CollCastParams {
-    VecFx32 *pOrigin;         /* 0x00 */
-    VecFx32 *pDir;            /* 0x04 */
-    int nRadius;                     /* 0x08 */
-    u16 wDirIsUnit;                  /* 0x0c */
-    u16 wFlagE;                      /* 0x0e */
-    void *pExtra;                    /* 0x10 */
-};
-
 struct HitInfo {
     u8 pad00[0x80];
     u8 aSurfaceSlots[4];             /* 0x80 */
-};
-
-struct Hit {
-    void *pModel;                    /* 0x00 */
-    struct HitInfo *pInfo;           /* 0x04 */
-    void *pState;                    /* 0x08 */
-    int nNearestHit;                 /* 0x0c */
-};
-
-struct CollSurfaceAttr {
-    u8 pad00[0xc];
-    u8 aTags[4];                     /* 0x0c */
 };
 
 struct ActorNode;
@@ -55,9 +36,6 @@ struct ReactionCtx {
     struct Actor *pActor;            /* 0x58 */
 };
 
-extern struct Hit *EntityMgr_SphereCastWithParams(int nGroup, struct CollCastParams *pCast);
-extern struct Hit *EntityMgr_RayCastWithParams(int nGroup, struct CollCastParams *pCast);
-extern struct CollSurfaceAttr *Actor_GetRecord(struct Hit *pHit, unsigned int nSlot);
 extern void Vec3ScaleAddQ27(int nScale, VecFx32 *pDir, VecFx32 *pBase,
                           VecFx32 *pOut);
 
@@ -74,27 +52,27 @@ void Ov022_SettlePointOnGround(VecFx32 *pOut, struct ReactionCtx *pCtx,
 {
     VecFx32 vecAt;
     VecFx32 vecDrop;
-    struct CollCastParams cast;
+    CollCastParams cast = {0};
     struct Actor *pActor;
     int nSlot;
     int bStopped;
-    struct Hit *pHit;
-    struct CollSurfaceAttr *pAttr;
+    struct unk_struct_Actor_GetRecord *pHit;
+    struct unk_struct_Actor_GetRecord_entry *pAttr;
 
     pActor = pCtx->pActor;
     bStopped = 0;
-    cast.wFlagE = CAST_FLAGS;
-    cast.pOrigin = pOrigin;
-    cast.pDir = pDir;
-    cast.wDirIsUnit = 0;
-    cast.pExtra = pActor->pNode;
-    cast.nRadius = nRadius;
+    cast.flags = CAST_FLAGS;
+    cast.origin = pOrigin;
+    cast.direction = pDir;
+    cast.directionIsUnit = 0;
+    cast.exclude = pActor->pNode;
+    cast.radius = nRadius;
     pHit = EntityMgr_SphereCastWithParams((u16)nGroup, &cast);
     if (pHit != 0) {
         nSlot = 0;
         do {
-            pAttr = Actor_GetRecord(pHit, pHit->pInfo->aSurfaceSlots[nSlot]);
-            if (pAttr != 0 && pAttr->aTags[0] == SURFACE_PASS_THROUGH) {
+            pAttr = Actor_GetRecord(pHit, ((const struct HitInfo *)pHit->face)->aSurfaceSlots[nSlot]);
+            if (pAttr != 0 && pAttr->tags[0] == SURFACE_PASS_THROUGH) {
                 pHit = 0;
                 break;
             }
@@ -102,7 +80,7 @@ void Ov022_SettlePointOnGround(VecFx32 *pOut, struct ReactionCtx *pCtx,
         } while (nSlot < SURFACE_SLOTS);
         if (pHit != 0) {
             bStopped = 1;
-            Vec3ScaleAddQ27(pHit->nNearestHit - nRadius, pDir, pOrigin, &vecAt);
+            Vec3ScaleAddQ27(pHit->distance - nRadius, pDir, pOrigin, &vecAt);
         }
     }
     if (bStopped == 0) {
@@ -112,16 +90,16 @@ void Ov022_SettlePointOnGround(VecFx32 *pOut, struct ReactionCtx *pCtx,
     vecDrop.x = 0;
     vecDrop.y = -GROUND_REACH;
     vecDrop.z = 0;
-    cast.pOrigin = &vecAt;
-    cast.wDirIsUnit = 0;
-    cast.pDir = &vecDrop;
-    cast.wFlagE = CAST_FLAGS;
-    cast.pExtra = pActor->pNode;
+    cast.origin = &vecAt;
+    cast.directionIsUnit = 0;
+    cast.direction = &vecDrop;
+    cast.flags = CAST_FLAGS;
+    cast.exclude = pActor->pNode;
     /* Written as a mask where another call truncates with a cast: mwcc would otherwise compute the
      * truncation once and keep it, while the ROM truncates again at each call. */
     pHit = EntityMgr_RayCastWithParams(nGroup & 0xffff, &cast);
     if (pHit != 0) {
-        Vec3ScaleAddQ27(pHit->nNearestHit, &vecDrop, &vecAt, &vecAt);
+        Vec3ScaleAddQ27(pHit->distance, &vecDrop, &vecAt, &vecAt);
     } else {
         vecAt.y = vecAt.y - GROUND_LIFT;
     }

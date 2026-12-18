@@ -1,4 +1,5 @@
 
+#include "nitro/math/math.h"
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -44,7 +45,7 @@ extern int Ov003_ComparePlayerScores(const void *pLeft, const void *pRight);
 /* Authorized single-instruction exception; this source is not pure C. */
 static inline unsigned int Clz(unsigned int nValue)
 {
-    return nValue ? (unsigned int)__builtin_clz(nValue) : 32;
+    return nValue ? (unsigned int)MATH_CountLeadingZeros(nValue) : 32;
 }
 
 void Ov003_RankPlayers(void)

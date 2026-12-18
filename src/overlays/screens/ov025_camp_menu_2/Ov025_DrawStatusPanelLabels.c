@@ -11,17 +11,13 @@
  */
 
 #include "nitro/mi/memory.h"
+#include "game/ov025_widget.h"
 
 #include "nitro/types.h"
 
 #define PAIR_COUNT   4
 #define LABEL_COLOUR 0xf2
 #define SHIFT_NARROW (-4)
-
-typedef struct UiLayoutPos {
-    int nX;
-    int nY;
-} UiLayoutPos;
 
 typedef struct Ov008WidgetPair {
     int nFirst;
@@ -53,7 +49,6 @@ extern void *Ov025_GetCtxBlock968c(void);                                   /* O
 extern void *Ov025_GetDescriptor3(void);                                   /* wide glyph set */
 extern int   Ov025_GetBlock4a80(void);                                   /* Ov008_GetCtxBlock4a80 */
 extern void *Ov025_FindEntryById(int nCtx, int nId);                      /* FindEntryById */
-extern void  Ov025_Widget_SetPoint(int nCtx, void *pEntry, UiLayoutPos *pPos); /* set the base position */
 extern void  Obj_InvokeInnerVtable4(void *pSurface);                               /* Obj_InvokeInnerVtable4: clear */
 extern void *Ov025_GetVarRecordByIndex(void *pRecords, int nIndex);             /* GetVarRecordByIndex */
 extern void  Text_DrawWithShadow(void *pSurface, int nX, int nY, int nColour, void *pText, int nShadow); /* Text_DrawWithShadow */

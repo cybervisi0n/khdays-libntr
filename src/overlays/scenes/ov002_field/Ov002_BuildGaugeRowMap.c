@@ -17,7 +17,6 @@ extern const unsigned char data_ov002_0207dda2;
 extern const unsigned char data_ov002_0207dd74;
 
 extern void Ov002_DrawWideLayoutRow(void *pRows, int nRow, const void *pPattern);
-extern void MIi_CpuCopyFast(const void *pSource, void *pDest, unsigned int nSize);
 
 void Ov002_BuildGaugeRowMap(int nLeadingRows)
 {

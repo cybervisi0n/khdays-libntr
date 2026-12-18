@@ -23,8 +23,6 @@
 
 typedef struct { int nA; int nB; int nC; } Ov002SurfaceSource;
 
-extern void MIi_CpuClearFast(unsigned int nValue, void *pDst,
-                             unsigned int nSize);
 extern void *NNS_FndAllocFromDefaultExpHeapEx(unsigned int nSize, int nAlign);
 extern void Ov002_EnqueueBothSurfaces(int nContext);   /* queue both surfaces */
 

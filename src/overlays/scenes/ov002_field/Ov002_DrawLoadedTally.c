@@ -30,7 +30,6 @@ typedef struct {
 extern int data_ov002_0207f62c;
 
 extern void GetResourceSubBlock_CHAR(int nId, void **ppOut);
-extern void MIi_CpuCopyFast(const void *pSrc, void *pDst, unsigned int nSize);
 extern int GameState_GetField(int a, int b);
 extern void Text_DrawDirectional_2(void *pCtx, int a, int b, int c, int d, void *pText);
 

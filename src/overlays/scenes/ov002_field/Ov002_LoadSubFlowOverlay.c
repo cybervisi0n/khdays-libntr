@@ -1,7 +1,7 @@
+#include "nitro/fs.h"
 #include "game/engine.h"
 
 typedef void (*Ov002OverlayHook)(void);
-typedef unsigned int FSOverlayID;
 
 #define FS_OVERLAY_ID_ov025 25u
 #define FS_OVERLAY_ID_ov026 26u

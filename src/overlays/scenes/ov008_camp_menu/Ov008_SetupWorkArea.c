@@ -22,7 +22,6 @@
 extern void *data_0204be14;
 extern void *gGameState;
 
-extern void MIi_CpuClear16(unsigned short v, void *dst, unsigned int n);
 extern void INITi_CpuClear32_0x01ff86fc(unsigned int v, void *dst, unsigned int n);
 
 void Ov008_SetupWorkArea(int slot) {

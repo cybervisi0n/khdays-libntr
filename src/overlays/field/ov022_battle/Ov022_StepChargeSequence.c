@@ -27,6 +27,7 @@
 /* Ov022ActorNode */
 
 #include "nitro/types.h"
+#include "game/actor_record.h"
 #include "nitro/fx/fx.h"
 
 struct ActorNode {
@@ -77,7 +78,10 @@ struct EffectPlace {
 
 /* Ov022SweepHit: the 40-byte hit context the command handlers take */
 struct SweepHit {
-    int nFace;                   /* 0x00: here the fan radius in whole units */
+    union {
+        int fanRadius;
+        struct unk_struct_Coll_ResolveModelBlobPointers *model;
+    };                           /* 0x00 */
     void *pPart;                 /* 0x04 */
     u32 nFlags;                  /* 0x08 */
     int nMatchMask;              /* 0x0c */
@@ -99,17 +103,11 @@ struct SweepContact {
     u8 pad09[3];
     VecFx32 vec;                 /* 0x0c */
     void *pOwner;                /* 0x18 */
-    struct SweepHit hit;         /* 0x1c: nFace is the collision handle, pPart the contact bytes */
+    struct SweepHit hit;         /* 0x1c: collision hit view */
     u8 pad44[0x70];
 };
 
 /* CollSurfaceAttr */
-struct CollSurfaceAttr {
-    u8 pad00[0xc];
-    u8 aTags[4];                 /* 0x0c */
-    u8 pad10[4];
-};
-
 /* Ov022Actor */
 struct Actor {
     u8 pad0000[9];
@@ -185,7 +183,6 @@ extern void func_ov022_020ad44c(VecFx32 *pOut, struct Actor *pActor);           
 extern int Ov022_RunCommandHandlers(struct Actor *pActor, struct EffectPlace *pPlace, struct SweepHit *pCtx);   /* Ov022_RunCommandHandlers */
 extern void ScaleVec3Fx12(int nScale, VecFx32 *pIn, VecFx32 *pOut);             /* ScaleVec3Fx12 */
 extern int func_ov022_020a1c28(struct Actor *pActor, struct EffectPlace *pPlace, struct SweepContact *pContact);   /* MarshalEightWords */
-extern struct CollSurfaceAttr *Actor_GetRecord(struct SweepHit *pHit, int nTag);
 extern void Ov022_FireChargeRelease(struct Actor *pActor);                          /* Ov022_FireChargeRelease */
 extern int Ov022_StepChargeState(struct Actor *pActor);                           /* a state step */
 
@@ -224,7 +221,7 @@ int Ov022_StepChargeSequence(struct Actor *pActor)
     struct ActorNode *pNode;
     u16 nAngle;
     int nTrig;
-    struct CollSurfaceAttr *pAttr;
+    struct unk_struct_Actor_GetRecord_entry *pAttr;
 
     /* Shared across disjoint cases: fixed-point total in case 7,
      * boolean hit result (initialized again) in case 0xb. */
@@ -332,7 +329,7 @@ int Ov022_StepChargeSequence(struct Actor *pActor)
                 func_ov022_020ad44c(&place.vecAt, pActor);
                 place.nScaleX = FAN_SCALE;
                 place.nSlotIndex = pActor->nSlotIndex;
-                ctx.nFace = nRadius >> 12;
+                ctx.fanRadius = nRadius >> 12;
                 ctx.nFlags = FAN_FLAGS;
                 ctx.nMatchMask = FAN_KIND;
                 ctx.vecPush = data_02041dc8;
@@ -367,8 +364,8 @@ int Ov022_StepChargeSequence(struct Actor *pActor)
                             }
                         } else {
                             for (i = 0; i < 4; i++) {
-                                pAttr = Actor_GetRecord(&contact.hit, ((u8 *)contact.hit.pPart)[i + 0x80]);
-                                if (pAttr != 0 && pAttr->aTags[0] == TAG_PASS_THROUGH) {
+                                pAttr = Actor_GetRecord((const struct unk_struct_Actor_GetRecord *)&contact.hit, ((u8 *)contact.hit.pPart)[i + 0x80]);
+                                if (pAttr != 0 && pAttr->tags[0] == TAG_PASS_THROUGH) {
                                     bHit = 0;
                                     break;
                                 }

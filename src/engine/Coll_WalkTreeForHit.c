@@ -3,29 +3,10 @@
  * nearest hit. */
 
 #include "nitro/types.h"
+#include "game/collision_object.h"
+#include "game/actor_record.h"
 
 typedef struct CollisionFace88 CollisionFace88;
-typedef struct CollisionRayQuery CollisionRayQuery;
-typedef struct CollisionObject CollisionObject;
-
-typedef struct CollisionObjectVtable {
-    void *slot00;
-    void *slot04;
-    s32 (*test08)(CollisionObject *, CollisionRayQuery *);
-    void *slot0c;
-    void (*finish10)(CollisionObject *, CollisionRayQuery *, void *);
-} CollisionObjectVtable;
-
-struct CollisionObject {
-    void *field00;
-    CollisionObject *next04;
-    u8 pad08[0x1c - 0x08];
-    CollisionObjectVtable *vtable1c;
-    u16 field20;
-    u16 rejectMask22;
-    u32 field24;
-    u32 rejectId28;
-};
 
 typedef struct CollisionNode {
     u16 flags00;
@@ -43,19 +24,6 @@ struct CollisionFace88 {
     u8 rest14[0x88 - 0x14];
 };
 
-struct CollisionRayQuery {
-    u32 flags00;
-    CollisionFace88 *faces04;
-    u8 pad08[0x34 - 0x08];
-    s32 bound34;
-    s32 bound38;
-    s32 bound3c;
-    s32 bound40;
-    u8 pad44[0x84 - 0x44];
-    u32 rejectId84;
-    u16 rejectMask88;
-};
-
 typedef struct CollisionTraversalFrame {
     s16 childIndex00;
     u16 nodeFlags02;
@@ -64,18 +32,11 @@ typedef struct CollisionTraversalFrame {
     s32 size0c;
 } CollisionTraversalFrame;
 
-typedef struct CollisionGlobalHit {
-    u32 pad00[2];
-    CollisionObject *object08;
-} CollisionGlobalHit;
-
-extern s32 Coll_TestRayFace(CollisionFace88 *, CollisionRayQuery *);
-extern u8 data_027e0774[];
-extern CollisionGlobalHit data_027e0764;
+extern s32 Coll_TestRayFace(CollisionFace88 *, CollCastState *);
 extern CollisionTraversalFrame *data_027e06e0;
 extern CollisionTraversalFrame data_027e06e4;
 
-void *Coll_WalkTreeForHit(CollisionNode *node, CollisionRayQuery *query)
+void *Coll_WalkTreeForHit(CollisionNode *node, CollCastState *query)
 {
     void *hit = 0;
     CollisionFace88 *face;
@@ -90,7 +51,6 @@ void *Coll_WalkTreeForHit(CollisionNode *node, CollisionRayQuery *query)
     u16 faceFlags;
     u16 siblingFlags;
     u16 rejectMask;
-    s32 rejectId;
     s32 quarter;
     s16 previousChild;
 
@@ -107,24 +67,23 @@ restart:
         } while ((faceFlags & 0x8000) == 0);
     }
 
-    if ((query->flags00 & 1) == 0) {
-        rejectId = (s32)query->rejectId84;
-        rejectMask = query->rejectMask88;
-        workValue = 0;
+    if ((query->mode00 & 1) == 0) {
+        CollisionObject *accepted = 0;
+        rejectMask = query->flags88;
         object = node->objects08;
         while (object != 0) {
-            if (object->rejectId28 != (u32)rejectId &&
+            if (object->owner != query->exclude84 &&
                 (object->rejectMask22 & rejectMask) == 0 &&
                 object->vtable1c->test08(object, query) >= 0) {
-                workValue = (u32)object;
+                accepted = object;
             }
             object = object->next04;
         }
-        if (workValue != 0) {
-            hit = data_027e0774;
-            ((CollisionObject *)workValue)->vtable1c->finish10(
-                (CollisionObject *)workValue, query, hit);
-            data_027e0764.object08 = (CollisionObject *)workValue;
+        if (accepted != 0) {
+            hit = data_027e0764.inlineFace;
+            accepted->vtable1c->finish10(
+                accepted, query, hit);
+            data_027e0764.object = accepted;
         }
     }
 
@@ -139,14 +98,14 @@ restart:
     frameSize = frame->size0c;
     workValue = (u32)frame->centerX04;
     quarter = frameSize / 4;
-    if (query->bound3c < (s32)workValue) {
+    if (query->maxX3c < (s32)workValue) {
         nodeFlags &= 0x5555;
-    } else if (query->bound34 > (s32)workValue) {
+    } else if (query->minX34 > (s32)workValue) {
         nodeFlags &= 0xaaaa;
     }
-    if (query->bound40 < frame->centerZ08) {
+    if (query->maxZ40 < frame->centerZ08) {
         nodeFlags &= 0x3333;
-    } else if (query->bound38 > frame->centerZ08) {
+    } else if (query->minZ38 > frame->centerZ08) {
         nodeFlags &= 0xcccc;
     }
 

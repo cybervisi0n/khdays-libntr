@@ -50,6 +50,7 @@
 /* Ov022ActorNode */
 
 #include "nitro/types.h"
+#include "game/actor_record.h"
 #include "nitro/fx/fx.h"
 
 struct ActorNode {
@@ -73,15 +74,9 @@ struct HitInfo {
 };
 
 /* CollSurfaceAttr */
-struct CollSurfaceAttr {
-    u8 pad00[0xc];
-    u8 aTags[4];                 /* 0x0c */
-    u8 pad10[4];
-};
-
 /* Ov022CollBlock */
 struct CollBlock {
-    int nHandle;                 /* 0x00 */
+    struct unk_struct_Coll_ResolveModelBlobPointers *model;                 /* 0x00 */
     struct HitInfo *pContacts;   /* 0x04 */
     void *pRide;                 /* 0x08 */
     u8 pad0c[0x8c];
@@ -262,9 +257,8 @@ extern VecFx32 *func_ov022_020ad0c0(struct Actor *pActor);                      
 extern u32 Ov022_ClampAngleTowardTarget(struct Actor *pActor, u32 nAngle);               /* Ov022_ClampAngleTowardTarget */
 extern int GetFrameRateMode(void);                                                 /* 0: 30 fps, 1: 20 fps, 2: 60 fps */
                              /* VEC_Distance */
-extern struct CollSurfaceAttr *Actor_GetRecord(struct CollBlock *pBlock, int nTag);
 
-extern void VecFx32FromVecS16(int nHandle, short *pPacked, VecFx32 *pOut);          /* VecFx32FromVecS16 */
+extern void VecFx32FromVecS16(void *nHandle, short *pPacked, VecFx32 *pOut);          /* VecFx32FromVecS16 */
 extern void Ov022_FillEffectBlocks(struct Actor *pActor, VecFx32 *pAt, struct EffectPlace *pPlace,
                                 struct EffectRequest *pRequest);                /* Ov022_FillEffectBlocks */
 extern int Ov022_RunCommandHandlers(struct Actor *pActor, struct EffectPlace *pPlace,
@@ -327,7 +321,7 @@ static inline int FxMulL(int nValue, s64 nScale)
     int nFloor;
     int nDist;
     int i;
-    struct CollSurfaceAttr *pAttr;
+    struct unk_struct_Actor_GetRecord_entry *pAttr;
     u16 nButtons2;
 
     nRet = 0;
@@ -466,14 +460,14 @@ static inline int FxMulL(int nValue, s64 nScale)
                 && pAim->y + LEDGE_ABOVE > pActor->collLedge.vecContact.y
                 && VEC_Distance(pAim, (const VecFx32 *)&pActor->collLedge.vecContact) <= LEDGE_REACH) {
                 for (i = 1; i < 3; i++) {
-                    pAttr = Actor_GetRecord(&pActor->collLedge, pActor->collLedge.pContacts->aSurfaceSlots[i]);
+                    pAttr = Actor_GetRecord((const struct unk_struct_Actor_GetRecord *)&pActor->collLedge, pActor->collLedge.pContacts->aSurfaceSlots[i]);
                     if (pAttr != 0) {
                         if (GetFrameRateMode() == 1) {
                             nRate = LEDGE_RATE_FAST;
                         } else {
                             nRate = LEDGE_RATE_SLOW;
                         }
-                        if (!(pAttr->aTags[0] != TAG_LEDGE_A && pAttr->aTags[0] != TAG_LEDGE_B)) {
+                        if (!(pAttr->tags[0] != TAG_LEDGE_A && pAttr->tags[0] != TAG_LEDGE_B)) {
                             pActor->nStepRate = nRate;
                         }
                     }
@@ -501,7 +495,7 @@ static inline int FxMulL(int nValue, s64 nScale)
         pActor->pfnPreDraw(pActor, PREDRAW_GLIDE);
         if ((pActor->nFlags & FLAG_BIT35) != 0) {
             if ((pActor->nInputMask & INPUT_BIT1) != 0 && pActor->collWallA.pContacts != 0) {
-                VecFx32FromVecS16(pActor->collWallA.nHandle, &pActor->collWallA.pContacts->nX, &vecWall);
+                VecFx32FromVecS16(pActor->collWallA.model, &pActor->collWallA.pContacts->nX, &vecWall);
                 nWallAngle = FX_Atan2Idx(vecWall.x, vecWall.z);
                 nDiff = (u16)(nWallAngle - nAngle);
                 if (nDiff < WALL_FACE_SPAN || nDiff > 0x10000 - WALL_FACE_SPAN) {
@@ -551,8 +545,8 @@ static inline int FxMulL(int nValue, s64 nScale)
             bLand = 1;
             if ((pActor->nFlags & FLAG_BIT36) != 0 && (pActor->nFlags2 & FLAG2_BIT7) != 0) {
                 for (i = 1; i < 3; i++) {
-                    pAttr = Actor_GetRecord(&pActor->collMain, pActor->collMain.pContacts->aSurfaceSlots[i]);
-                    if (pAttr != 0 && !(pAttr->aTags[0] != TAG_NO_LAND && pAttr->aTags[0] != TAG_LEDGE_A && pAttr->aTags[0] != TAG_LEDGE_B)) {
+                    pAttr = Actor_GetRecord((const struct unk_struct_Actor_GetRecord *)&pActor->collMain, pActor->collMain.pContacts->aSurfaceSlots[i]);
+                    if (pAttr != 0 && !(pAttr->tags[0] != TAG_NO_LAND && pAttr->tags[0] != TAG_LEDGE_A && pAttr->tags[0] != TAG_LEDGE_B)) {
                         bLand = 0;
                     }
                 }

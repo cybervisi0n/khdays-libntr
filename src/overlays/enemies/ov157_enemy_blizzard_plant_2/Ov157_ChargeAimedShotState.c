@@ -45,7 +45,6 @@
 #include "game/engine.h"
 
 extern void Ov157_ProbeGroundBelowNode(int *state, int *p);
-extern long long FX_DivFx64c(int a, int b);
 extern void Ov157_GroundSweep(int *state, long long t, int *p);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern int Ov107_FindNearestObject(int obj, int out);

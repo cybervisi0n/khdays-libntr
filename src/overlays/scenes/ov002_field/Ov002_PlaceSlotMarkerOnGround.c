@@ -2,19 +2,12 @@
 /* The collision cast block, as the matched sources in src/calls spell it. */
 
 #include "nitro/fx/fx_vec.h"
+#include "game/collision_object.h"
+#include "game/actor_record.h"
 
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
-
-typedef struct CollCastParams {
-    VecFx32 *origin;
-    VecFx32 *direction;
-    s32 radius;
-    u16 directionIsUnit;
-    u16 flags;
-    void *exclude;
-} CollCastParams;
 
 /* Only the fields this routine touches; the rest of the element is modelled in
  * Ghidra as Ov002PieceElement. */
@@ -39,8 +32,7 @@ typedef struct Ov002SpotStage {
 extern Ov002SpotStage *data_ov002_0207fa28[];
 
 extern int Ov002_GetCtxTableByte(int nSlot);
-extern void *EntityMgr_RayCastWithParams(int nId, CollCastParams *pParams);
-extern void ScaleVec3Fixed27(void *pObject, VecFx32 *pOut, VecFx32 *pIn);
+extern void ScaleVec3Fixed27(int factor, int *in, int *out);
 
 extern void Ov002_SpawnSpot(int nRow, int nColumn, int nId, int nSlot,
                                 VecFx32 *pAt, int nKind, int nFlags);
@@ -55,10 +47,10 @@ extern void Ov002_SpawnSpot(int nRow, int nColumn, int nId, int nSlot,
  */
 void Ov002_PlaceSlotMarkerOnGround(Ov002PieceElement *pSlot)
 {
-    CollCastParams params;
+    CollCastParams params = {0};
     VecFx32 vDown;
     VecFx32 vAt;
-    void *pHit;
+    struct unk_struct_Actor_GetRecord *pHit;
     int nId;
 
     nId = Ov002_GetCtxTableByte(pSlot->nSlot);
@@ -74,7 +66,7 @@ void Ov002_PlaceSlotMarkerOnGround(Ov002PieceElement *pSlot)
 
     pHit = EntityMgr_RayCastWithParams((u16)nId, &params);
     if (pHit != 0) {
-        ScaleVec3Fixed27(*(void **)((char *)pHit + 0xc), &vDown, &vDown);
+        ScaleVec3Fixed27(pHit->distance, &vDown.x, &vDown.x);
         vDown.y += 0x1000;
         /* Written as a mask where another call truncates with a cast: mwcc would otherwise compute the
          * truncation once and keep it, while the ROM truncates again at each call. */

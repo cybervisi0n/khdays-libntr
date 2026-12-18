@@ -1,30 +1,10 @@
 /* Moves the cast segment into the model's space and computes its XZ bounds. */
 
 #include "nitro/types.h"
+#include "game/collision_cast_state.h"
+#include "game/collision_model_blob.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_vec.h"
-
-typedef struct CollCastState {
-    s32 mode00;
-    void *modelDataA04;
-    void *modelDataB08;
-    u8 pad0c[4];
-    VecFx32 modelStart10;
-    VecFx32 direction1c;
-    VecFx32 origin28;
-    s32 minX34;
-    s32 minZ38;
-    s32 maxX3c;
-    s32 maxZ40;
-    VecFx32 unitDirection44;
-    s32 directionLength50;
-    VecFx32 modelEnd54;
-} CollCastState;
-
-typedef struct CollisionModelBlob {
-    u8 pad00[0x64];
-    VecFx32 castOffset64;
-} CollisionModelBlob;
 
 
 

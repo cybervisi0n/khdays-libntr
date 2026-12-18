@@ -4,7 +4,6 @@
 
 #include "nitro/mi/memory.h"
 
-extern void MIi_CpuCopy32(const void *src, void *dst, unsigned int size);
 extern int  data_ov024_0209ba48;
 extern int  data_ov024_02093b20;
 

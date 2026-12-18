@@ -17,14 +17,8 @@
 
 
 #include "nitro/types.h"
+#include "game/actor_record.h"
 #include "nitro/fx/fx.h"
-
-struct Surface {
-    u8 pad00[0xc];
-    u8 nTag;                     /* 0x0c */
-    u8 pad0d[3];
-    int nLandingId;              /* 0x10 */
-};
 
 struct RideOwner {
     u8 pad000[0x158];
@@ -44,7 +38,7 @@ struct Actor {
     u8 pad028[0x30];
     int nRecoil;                 /* 0x058 */
     u8 pad05c[0xc];
-    int nCollHandle;             /* 0x068 */
+    struct unk_struct_Coll_ResolveModelBlobPointers *model;             /* 0x068 */
     u8 *pContacts;               /* 0x06c */
     struct Ride *pRide;          /* 0x070 */
     u8 pad074[0x98];
@@ -61,17 +55,16 @@ struct Actor {
     int nLandingPoint;           /* 0x2668 */
 };
 
-extern struct Surface *Actor_GetRecord(int *pHandle, u32 nIndex);
 extern int Ov002_RunShutdownHook(void);
 extern int Session_GetLocalPlayerIndex(void);
-extern void VecFx32FromVecS16(int nHandle, short *pTri, VecFx32 *pOut);
+extern void VecFx32FromVecS16(void *nHandle, short *pTri, VecFx32 *pOut);
 
 extern void ScaleVec3Fx12(int nScale, const VecFx32 *pIn, VecFx32 *pOut);
 extern VecFx32 *Ov002_GetElementVelocity(void *pElement);
 
 void Ov022_ApplySurfaceReactions(struct Actor *pActor)
 {
-    struct Surface *pSurf;
+    struct unk_struct_Actor_GetRecord_entry *pSurf;
     int i;
     int nDrop;
     int nScale;
@@ -88,9 +81,9 @@ void Ov022_ApplySurfaceReactions(struct Actor *pActor)
         if (pActor->nContactMode != 2 || pActor->pRide != 0) {
             break;
         }
-        pSurf = Actor_GetRecord(&pActor->nCollHandle, pActor->pContacts[i + 0x80]);
+        pSurf = Actor_GetRecord((const struct unk_struct_Actor_GetRecord *)&pActor->model, pActor->pContacts[i + 0x80]);
         if (pSurf != 0) {
-            switch (pSurf->nTag) {
+            switch (pSurf->tags[0]) {
             case 0:
                 break;
             case 1:
@@ -98,7 +91,7 @@ void Ov022_ApplySurfaceReactions(struct Actor *pActor)
                     && (pActor->nInputMask & 4) != 0
                     && Ov002_RunShutdownHook() == 0
                     && pActor->nOwner == Session_GetLocalPlayerIndex() && i == 0) {
-                    pActor->nLandingPoint = pSurf->nLandingId;
+                    pActor->nLandingPoint = pSurf->landingId;
                 }
                 break;
             case 2:
@@ -127,7 +120,7 @@ void Ov022_ApplySurfaceReactions(struct Actor *pActor)
                     && ((pActor->nFlags & (1ULL << 36)) == 0
                         || (pActor->nFlags2 & (1ULL << 7)) == 0)
                     && (pActor->nInputMask & 4) != 0) {
-                    VecFx32FromVecS16(pActor->nCollHandle,
+                    VecFx32FromVecS16(pActor->model,
                                   (short *)(pActor->pContacts + 0x14),
                                   &vecNormal);
                     nDrop = vecNormal.y;

@@ -7,7 +7,6 @@
 #include "game/enemy_common.h"
 
 extern void Ov210_BindOwnerAndAttach(int a, int b, int c);
-extern long long FX_DivFx64c(int num, int denom);
 extern void SetIndexedSlot(int self, int idx, int cb);
 extern void Ov210_BurstTick(void);
 

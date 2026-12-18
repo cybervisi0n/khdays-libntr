@@ -2,45 +2,19 @@
  * distance, or NULL. */
 
 #include "nitro/types.h"
+#include "game/collision_cast_state.h"
+#include "game/actor_record.h"
 #include "nitro/fx/fx.h"
 
-typedef struct CollCastParams {
-    VecFx32 *origin;
-    VecFx32 *direction;
-    s32 radius;
-    u16 directionIsUnit;
-    u16 flags;
-    void *exclude;
-} CollCastParams;
-
-typedef struct CollCastState {
-    u8 pad00[0x78];
-    s32 nearestHit78;
-    u8 pad7c[0x10];
-} CollCastState;
-
-typedef struct CollisionWorld {
-    void *unknown00;
-    void **modelList;
-} CollisionWorld;
-
-typedef struct CollisionHitRecord {
-    void *model;
-    void *face;
-    s32 unknown08;
-    s32 distance;
-} CollisionHitRecord;
-
-extern void CollCast_Init(CollCastState *state, CollCastParams *params);
+extern void CollCast_Init(CollCastState *state, const CollCastParams *params);
 extern int CollCast_TestModel(CollCastState *state, void *modelList);
-extern CollisionHitRecord data_027e0764;
 
-CollisionHitRecord *Collision_CastNearest(CollisionWorld *world, CollCastParams *params)
+struct unk_struct_Actor_GetRecord *Collision_CastNearest(struct unk_struct_Collision_RunRayCast_world *world, const CollCastParams *params)
 {
     CollCastState state;
 
     CollCast_Init(&state, params);
-    if (CollCast_TestModel(&state, *world->modelList) != 0) {
+    if (CollCast_TestModel(&state, *world->models) != 0) {
         data_027e0764.distance = state.nearestHit78;
         return &data_027e0764;
     }

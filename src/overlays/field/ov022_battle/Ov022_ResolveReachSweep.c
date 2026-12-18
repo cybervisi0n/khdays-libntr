@@ -15,6 +15,7 @@
 
 
 #include "nitro/types.h"
+#include "game/actor_record.h"
 #include "nitro/fx/fx.h"
 
 #define STEEP_LIMIT 0x100
@@ -33,16 +34,11 @@ struct Owner {
 };
 
 struct Hit {
-    int nFace;                   /* 0x00 */
+    struct unk_struct_Coll_ResolveModelBlobPointers *model;                   /* 0x00 */
     struct Part *pPart;          /* 0x04 */
     struct Owner *pOwner;        /* 0x08 */
-    void *pShape;                /* 0x0c */
+    s32 distance;                /* 0x0c */
     u8 pad10[0x88];
-};
-
-struct Thing {
-    u8 pad00[0xc];
-    u8 nRole;                    /* 0x0c */
 };
 
 struct Ray {
@@ -73,10 +69,9 @@ extern struct Hit *EntityMgr_RunSphereCast(int nMask, struct Ray *pRay, VecFx32 
                                            void *pWorld);
 extern struct Hit *EntityMgr_RunRayCast(int nMask, struct Ray *pRay, VecFx32 *pFrom, void *pWorld);
 extern struct Hit *EntityMgr_RunCastSimple(int nMask, struct Ray *pRay, VecFx32 *pFrom, void *pWorld);
-extern struct Thing *Actor_GetRecord(struct Hit *pHit, int nId);
-extern void Vec3ScaleAddQ27(void *pShape, VecFx32 *pFrom, struct Ray *pRay,
+extern void Vec3ScaleAddQ27(s32 distance, VecFx32 *pFrom, struct Ray *pRay,
                           VecFx32 *pOut);
-extern void VecFx32FromVecS16(int nFace, u8 *pVerts, VecFx32 *pOut);
+extern void VecFx32FromVecS16(void *nFace, u8 *pVerts, VecFx32 *pOut);
 
 
 int Ov022_ResolveReachSweep(struct Scene *pScene, struct Ray *pRay,
@@ -101,17 +96,17 @@ int Ov022_ResolveReachSweep(struct Scene *pScene, struct Ray *pRay,
     if (pHit != 0) {
         if (pHit->pOwner == 0) {
             for (i = 0; i < PARTS_PER_HIT; i++) {
-                struct Thing *pThing = Actor_GetRecord(pHit,
+                struct unk_struct_Actor_GetRecord_entry *pThing = Actor_GetRecord((const struct unk_struct_Actor_GetRecord *)pHit,
                                                      pHit->pPart->aId[i]);
 
-                if (pThing != 0 && pThing->nRole == 2) {
+                if (pThing != 0 && pThing->tags[0] == 2) {
                     pHit = 0;
                     break;
                 }
             }
         }
         if (pHit != 0) {
-            Vec3ScaleAddQ27(pHit->pShape, &pRay->vec, pRay, &vPoint);
+            Vec3ScaleAddQ27(pHit->distance, &pRay->vec, pRay, &vPoint);
             nKind = 1;
         }
     }
@@ -124,11 +119,11 @@ int Ov022_ResolveReachSweep(struct Scene *pScene, struct Ray *pRay,
         vFrom.y = vFrom.y - pRay->nRadius;
         pHit = EntityMgr_RunRayCast((u16)pRay->nMask, pRay, &vFrom, pScene->pWorld);
         if (pHit != 0) {
-            VecFx32FromVecS16(pHit->nFace, pHit->pPart->verts, &vNormal);
+            VecFx32FromVecS16(pHit->model, pHit->pPart->verts, &vNormal);
             VEC_Normalize(&vNormal, &vNormal);
             if (vNormal.y >= STEEP_LIMIT || vNormal.y <= -STEEP_LIMIT) {
                 nKind = 2;
-                Vec3ScaleAddQ27(pHit->pShape, &vFrom, pRay, &vPoint);
+                Vec3ScaleAddQ27(pHit->distance, &vFrom, pRay, &vPoint);
                 if (vPoint.y > pRay->nLimit) {
                     nKind = 0;
                     pHit = 0;
@@ -148,7 +143,7 @@ int Ov022_ResolveReachSweep(struct Scene *pScene, struct Ray *pRay,
         pHit = EntityMgr_RunCastSimple((u16)pRay->nMask, pRay, &vFrom, pScene->pWorld);
         if (pHit != 0) {
             nKind = 3;
-            Vec3ScaleAddQ27(pHit->pShape, &vFrom, pRay, &vPoint);
+            Vec3ScaleAddQ27(pHit->distance, &vFrom, pRay, &vPoint);
             if (vPoint.y < pRay->nLimit) {
                 nKind = 0;
                 pHit = 0;

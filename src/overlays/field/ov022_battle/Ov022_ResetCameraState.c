@@ -2,6 +2,7 @@
  * handlers, loads the marker panels and ov029, sets up each player's state and the header limits;
  * returns the scene dispatch step. */
 
+#include "nitro/fs.h"
 #include "game/engine.h"
 
 typedef struct Ov022InitHeader {
@@ -30,7 +31,6 @@ typedef struct Ov022CameraState {
 } Ov022CameraState;
 
 typedef int (*Ov022SceneCallback)(void);
-typedef unsigned int FSOverlayID;
 
 #define FS_OVERLAY_ID_ov029 29u
 

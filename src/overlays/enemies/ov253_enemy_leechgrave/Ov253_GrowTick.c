@@ -23,7 +23,6 @@ typedef struct {
     Fx24 pos[3];        /* +0x5 */
 } PosMsg;
 
-extern long long FX_DivFx64c(int num, int den);
 extern void Ov107_BuildAndSendUpdate(int actor, int id, int kind, void *anchor);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 extern const PosMsg data_ov253_020d49f0;

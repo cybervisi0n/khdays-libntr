@@ -1,11 +1,13 @@
-/* Return &elem[index] (0x14 stride) of the sub-table at *(gEntityMgr+0x61c4),
- * or NULL when that table pointer is null or index is the 0xff sentinel. */
-extern int gEntityMgr;
+#include "game/entity_manager_records.h"
 
-void *EntityMgr_GetRecord(int index) {
-    int invalid = 1;
-    int base = *(int *)(gEntityMgr + 0x6000 + 0x1c4);
-    if (base != 0 && index != 0xff) invalid = 0;
-    if (invalid) return 0;
-    return (void *)(base + index * 0x14);
+extern void *gEntityMgr;
+
+struct unk_struct_Actor_GetRecord_entry *EntityMgr_GetRecord(int index)
+{
+    const struct unk_struct_EntityMgr_AllocRecords *manager = gEntityMgr;
+
+    if (index == 0xff || manager == 0 || manager->records == 0) {
+        return 0;
+    }
+    return &manager->records[index];
 }

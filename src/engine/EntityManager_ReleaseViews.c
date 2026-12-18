@@ -20,6 +20,7 @@
  */
 
 #include "game/engine.h"
+#include "game/entity_manager_records.h"
 
 #pragma thumb on
 
@@ -29,10 +30,9 @@ typedef struct Manager {
     void *blocks[8];                  /* 0x0044 */
     char field_64[0x60];              /* 0x0064 */
     char entries[64][0x184];          /* 0x00c4 */
-    void *buffer;                     /* 0x61c4 */
 } Manager;
 
-extern Manager *gEntityMgr;
+extern void *gEntityMgr;
 
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);
 extern int SNDi_ProcessEntry(int nIndex);
@@ -46,9 +46,10 @@ int EntityManager_ReleaseViews(void)
 
     mgr = gEntityMgr;
     if (mgr != 0) {
-        if (mgr->buffer != 0) {
-            NNSi_FndFreeFromDefaultHeap(mgr->buffer);
-            mgr->buffer = 0;
+        struct unk_struct_EntityMgr_AllocRecords *records = gEntityMgr;
+        if (records->records != 0) {
+            NNSi_FndFreeFromDefaultHeap(records->records);
+            records->records = 0;
         }
 
         entry = (char *)mgr;

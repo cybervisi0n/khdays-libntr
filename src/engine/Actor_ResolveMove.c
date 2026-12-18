@@ -1,24 +1,9 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "game/actor_record.h"
+#include "game/collision_object.h"
 #include "nitro/fx/fx_vec.h"
-
-typedef struct CollCastParams {
-    VecFx32 *origin;
-    VecFx32 *direction;
-    int radius;
-    u16 directionIsUnit;
-    u16 flags;
-    void *exclude;
-} CollCastParams;
-
-typedef struct HitFull {
-    void *model;
-    void *face;
-    int unknown08;
-    int distance;
-    u8 rest[0x98 - 0x10];
-} HitFull;
 
 typedef struct Body {
     u8 field_00[0x80];
@@ -27,11 +12,11 @@ typedef struct Body {
     int radius;
 } Body;
 
-/* Every recorded cast is one HitFull, the world-space contact point, and a
+/* Every recorded cast is one struct unk_struct_Actor_GetRecord, the world-space contact point, and a
    kind code (1 = movable hit, 2 = static hit, 0 = none).  They sit back to
    back from +0xf0, so the actor holds them as one array. */
 typedef struct CastRecord {
-    HitFull hit;
+    struct unk_struct_Actor_GetRecord hit;
     VecFx32 pos;
     int kind;
 } CastRecord;
@@ -59,15 +44,12 @@ typedef struct Obj {
 extern void *GetTrackEntryBase(int id);
 extern void ScaleVec3Fx12(int factor, int *src, int *dst);
 
-extern HitFull *Collision_RunSphereCast(void *world, CollCastParams *params);
 extern void Vec3ScaleAddQ27(int s, const VecFx32 *a, const VecFx32 *b, VecFx32 *c);
 extern void VecFx32FromVecS16(int r0, short *r1, int *r2);
 
-extern HitFull *Collision_RunRayCast(void *world, CollCastParams *params);
 
 extern int GetFrameRateMode(void);
 
-extern HitFull *Collision_CastNearest(void *world, CollCastParams *params);
 
 extern short data_0203d210[];
 
@@ -94,7 +76,7 @@ int Actor_ResolveMove(const Obj *obj, VecFx32 *pOut, Actor *self)
     int heightScale;
     int dx, dz;
     int closeRange;
-    HitFull *hit;
+    struct unk_struct_Actor_GetRecord *hit;
     int moveLen;
     int mag;
     int baseY, baseZ;
@@ -167,7 +149,7 @@ haveMoveVec:
     if (hit == 0) {
         castOrigin.y = obj->pos.y + 0x66 + 0x600;
         hit = Collision_RunSphereCast(world, &params);
-        if (hit != 0 && hit->unknown08 == 0) {
+        if (hit != 0 && hit->object == 0) {
             hit = 0;
         }
     }
@@ -195,7 +177,7 @@ haveMoveVec:
                 hit = 0;
             } else {
                 int reach;
-                self->casts[CAST_FALLBACK].kind = (hit->unknown08 != 0) ? 1 : 2;
+                self->casts[CAST_FALLBACK].kind = (hit->object != 0) ? 1 : 2;
                 self->casts[CAST_FALLBACK].hit = *hit;
                 Vec3ScaleAddQ27(hit->distance, &castDir, &castOrigin, &self->casts[CAST_FALLBACK].pos);
                 reach = VEC_Distance(&self->casts[CAST_FALLBACK].pos, &originVec);
@@ -228,7 +210,7 @@ haveMoveVec:
                 hit = 0;
             } else {
                 int reach;
-                self->casts[CAST_STEP].kind = (hit->unknown08 != 0) ? 1 : 2;
+                self->casts[CAST_STEP].kind = (hit->object != 0) ? 1 : 2;
                 self->casts[CAST_STEP].hit = *hit;
                 Vec3ScaleAddQ27(hit->distance, &castDir, &castOrigin, &self->casts[CAST_STEP].pos);
                 reach = VEC_Distance(&self->casts[CAST_STEP].pos, &originVec);
@@ -252,7 +234,7 @@ haveMoveVec:
     if (hit != 0) {
         if (fallbackHit == 0) {
             hitRecorded = 1;
-            self->casts[CAST_GROUND].kind = (hit->unknown08 != 0) ? 1 : 2;
+            self->casts[CAST_GROUND].kind = (hit->object != 0) ? 1 : 2;
             if (stepFound == 0) {
                 self->casts[CAST_GROUND].hit = *hit;
             }
@@ -293,7 +275,7 @@ haveMoveVec:
         if (hit == 0) {
             castOrigin.y = obj->pos.y + 0x66 + 0x600;
             hit = Collision_RunSphereCast(world, &params);
-            if (hit != 0 && hit->unknown08 == 0) {
+            if (hit != 0 && hit->object == 0) {
                 hit = 0;
             }
         }
@@ -318,7 +300,7 @@ haveMoveVec:
                 }
             }
         } else {
-            self->casts[CAST_RESOLVED].kind = (hit->unknown08 != 0) ? 1 : 2;
+            self->casts[CAST_RESOLVED].kind = (hit->object != 0) ? 1 : 2;
             Vec3ScaleAddQ27(hit->distance, &castDir, &castOrigin, &self->casts[CAST_RESOLVED].pos);
             self->casts[CAST_RESOLVED].pos.y = obj->pos.y;
             self->casts[CAST_RESOLVED].hit = *hit;

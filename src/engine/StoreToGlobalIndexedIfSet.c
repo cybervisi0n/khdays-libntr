@@ -1,10 +1,14 @@
-/* Stores a word (+0xc) of the indexed entry (0x14 bytes each) of the entity manager's table at
- * +0x61c4, when that table exists. */
+#include <string.h>
 
-extern int gEntityMgr;
+#include "game/entity_manager_records.h"
 
-void StoreToGlobalIndexedIfSet(int index, int *arg1) {
-    int base = *(int *)(*(int *)&gEntityMgr + 0x61c4);
-    if (base == 0) return;
-    *(int *)(index * 0x14 + base + 0xc) = *arg1;
+extern void *gEntityMgr;
+
+void StoreToGlobalIndexedIfSet(int index, int *arg1)
+{
+    struct unk_struct_EntityMgr_AllocRecords *manager = gEntityMgr;
+
+    if (manager != 0 && manager->records != 0) {
+        memcpy(manager->records[index].tags, arg1, sizeof(manager->records[index].tags));
+    }
 }

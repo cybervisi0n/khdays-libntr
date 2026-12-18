@@ -38,6 +38,7 @@
 /* Ov022ActorNode */
 
 #include "nitro/types.h"
+#include "game/actor_record.h"
 #include "nitro/fx/fx.h"
 
 struct ActorNode {
@@ -64,12 +65,6 @@ struct Hit {
 };
 
 /* CollSurfaceAttr */
-struct CollSurfaceAttr {
-    u8 pad00[0xc];
-    u8 aTags[4];                 /* 0x0c */
-    u8 pad10[4];
-};
-
 /* Ov022AimState: the jump/aim phase block at actor+0x2bb0 */
 struct AimState {
     u8 nJumpCount;               /* 0x00 */
@@ -200,7 +195,6 @@ extern void func_ov022_02097038(struct Actor *pActor, int nArg);                
 extern int Ov022_FindClimbTarget(struct Actor *pActor);                           /* Ov022_FindClimbTarget */
 extern int Ov022_ActorSetState(struct Actor *pActor, int nState);               /* Ov022_ActorSetState */
 extern int Ov022_DispatchIdleInput(struct Actor *pActor);                           /* Ov022_DispatchIdleInput */
-extern struct CollSurfaceAttr *Actor_GetRecord(struct Hit *pHit, int nTag);
 extern int Ov022_ResetTimersAndMaybeSignal(struct Actor *pActor, int bSignal);              /* Ov022_ResetTimersAndMaybeSignal */
 extern int Ov022_IsBit0Set_2(u8 *pFlags);                                     /* Ov022_IsBit0Set */
 extern int Anim_GetFrame(u16 *pAnimFlags, int nArg);                            /* Anim_GetFrame */
@@ -230,7 +224,7 @@ int Ov022_StepJumpState(struct Actor *pActor)
     int bHold;
     int bOnFloor;
     struct Hit *pGround;
-    struct CollSurfaceAttr *pAttr;
+    struct unk_struct_Actor_GetRecord_entry *pAttr;
     struct AimState *pAim;
 
     pAim = &pActor->aim;
@@ -383,8 +377,8 @@ int Ov022_StepJumpState(struct Actor *pActor)
             }
             if (bOnFloor && pGround != 0 && pGround->pInfo != 0) {
                 for (i = 1; i < 3; i++) {
-                    pAttr = Actor_GetRecord(pGround, pGround->pInfo->aSurfaceSlots[i]);
-                    if (pAttr != 0 && pAttr->aTags[0] == TAG_NO_LAND) {
+                    pAttr = Actor_GetRecord((const struct unk_struct_Actor_GetRecord *)pGround, pGround->pInfo->aSurfaceSlots[i]);
+                    if (pAttr != 0 && pAttr->tags[0] == TAG_NO_LAND) {
                         bOnFloor = 0;
                         bHold = 1;
                         break;

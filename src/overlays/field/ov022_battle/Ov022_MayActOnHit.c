@@ -23,6 +23,7 @@
 
 
 #include "nitro/types.h"
+#include "game/actor_record.h"
 #include "nitro/fx/fx.h"
 
 #define ANGLE_BIAS 0x8000
@@ -36,7 +37,7 @@
 
 /* Ov022CollBlock */
 struct CollBlock {
-    int nHandle;                 /* 0x00 */
+    struct unk_struct_Coll_ResolveModelBlobPointers *model;                 /* 0x00 */
     u8 *pContacts;               /* 0x04 */
     void *pRide;                 /* 0x08 */
     u8 pad00c[0x90];
@@ -46,12 +47,6 @@ struct CollBlock {
 };
 
 /* CollSurfaceAttr */
-struct CollSurfaceAttr {
-    u8 pad00[0xc];
-    u8 aTags[4];                 /* 0x0c */
-    u8 pad10[4];
-};
-
 /* Ov022ActorNode */
 struct ActorNode {
     u8 pad00[0x80];
@@ -94,14 +89,13 @@ struct Actor {
 
 extern int Ov022_IsIndexedRecordBit0Set(struct Actor *pActor, int nIndex);
 extern int Ov022_TestBit4(u32 *pFlags);
-extern struct CollSurfaceAttr *Actor_GetRecord(struct CollBlock *pBlock, int nTag);
-extern void VecFx32FromVecS16(int nHandle, u8 *pFace, VecFx32 *pOut);
+extern void VecFx32FromVecS16(void *nHandle, u8 *pFace, VecFx32 *pOut);
 
 int Ov022_MayActOnHit(struct Actor *pActor)
 {
     struct CollBlock *aBlocks[2];
     VecFx32 vecNormal;
-    struct CollSurfaceAttr *pAttr;
+    struct unk_struct_Actor_GetRecord_entry *pAttr;
     int bResult;
     int bBlocked;
     u16 nFacing;
@@ -164,9 +158,9 @@ int Ov022_MayActOnHit(struct Actor *pActor)
                     continue;
                 }
                 for (j = 1; j < 4; j++) {
-                    pAttr = Actor_GetRecord(aBlocks[i],
+                    pAttr = Actor_GetRecord((const struct unk_struct_Actor_GetRecord *)aBlocks[i],
                                           aBlocks[i]->pContacts[j + 0x80]);
-                    if (pAttr != 0 && pAttr->aTags[0] == TAG_BLOCKING) {
+                    if (pAttr != 0 && pAttr->tags[0] == TAG_BLOCKING) {
                         bBlocking = 1;
                         break;
                     }
@@ -174,7 +168,7 @@ int Ov022_MayActOnHit(struct Actor *pActor)
                 if (bBlocking != 0) {
                     continue;
                 }
-                VecFx32FromVecS16(aBlocks[i]->nHandle, aBlocks[i]->pContacts + 0x14,
+                VecFx32FromVecS16(aBlocks[i]->model, aBlocks[i]->pContacts + 0x14,
                               &vecNormal);
                 nDelta = (u16)(nFacing - (u16)FX_Atan2Idx(-vecNormal.x,
                                                        -vecNormal.z));

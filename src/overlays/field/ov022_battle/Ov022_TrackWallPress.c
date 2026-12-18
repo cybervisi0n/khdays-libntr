@@ -19,22 +19,16 @@
 
 
 #include "nitro/types.h"
+#include "game/actor_record.h"
 #include "nitro/fx/fx.h"
 
-struct Surface {
-    u8 pad00[0xc];
-    u8 nTag;                     /* 0x0c */
-    u8 pad0d[3];
-    int nLandingId;              /* 0x10 */
-};
-
 struct WallHold {
-    struct Surface *pSurface;    /* 0x00 */
+    struct unk_struct_Actor_GetRecord_entry *pSurface;    /* 0x00 */
     unsigned long long nStamp;   /* 0x04 */
 };
 
 struct CollBlock {
-    int nHandle;                 /* 0x00 */
+    struct unk_struct_Coll_ResolveModelBlobPointers *model;                 /* 0x00 */
     u8 *pContacts;               /* 0x04 */
     u8 pad008[0x9c];
     int nContactMode;            /* 0xa4 */
@@ -80,8 +74,7 @@ extern int func_ov022_02095450(u8 *pBlk);
 extern int Ov022_IsState9Or6WithFlag200(u8 *pBlk);
 extern int func_ov022_02083f0c(void);
 extern int Ov002_IsObjectFlag2000Set(int nSlot);
-extern struct Surface *Actor_GetRecord(struct CollBlock *pBlk, u32 nIndex);
-extern void VecFx32FromVecS16(int nHandle, short *pTri, VecFx32 *pOut);
+extern void VecFx32FromVecS16(void *nHandle, short *pTri, VecFx32 *pOut);
 
 
 extern int Ov002_GetSlotTableByte(int nSlot);
@@ -99,7 +92,7 @@ void Ov022_TrackWallPress(struct Actor *pActor)
     VecFx32 vecDir;
     int i;
     struct CollBlock *pBlk;
-    struct Surface *pSurf;
+    struct unk_struct_Actor_GetRecord_entry *pSurf;
     int bClimb;
     int nDot;
     int nIdx;
@@ -175,15 +168,15 @@ void Ov022_TrackWallPress(struct Actor *pActor)
         for (i = 0; i < 2; i++) {
             pBlk = apBlocks[i];
             if (pBlk->pContacts != 0 && pBlk->nContactMode == 2) {
-                pSurf = Actor_GetRecord(pBlk, pBlk->pContacts[0x80]);
+                pSurf = Actor_GetRecord((const struct unk_struct_Actor_GetRecord *)pBlk, pBlk->pContacts[0x80]);
                 if (pSurf != 0) {
-                    VecFx32FromVecS16(pBlk->nHandle,
+                    VecFx32FromVecS16(pBlk->model,
                                   (short *)(pBlk->pContacts + 0x14),
                                   &vecNormal);
                     vecNormal.y = 0;
                     VEC_Normalize(&vecNormal, &vecNormal);
                     nDot = VEC_DotProduct(&vecNormal, &vecDir);
-                    if (nDot <= 0 && pSurf->nTag == 1 && nDot <= 0) {
+                    if (nDot <= 0 && pSurf->tags[0] == 1 && nDot <= 0) {
                         bSkip = 0;
                         if (pHold->pSurface == 0) {
                             pHold->pSurface = pSurf;
@@ -209,9 +202,9 @@ void Ov022_TrackWallPress(struct Actor *pActor)
                 if (pSweep->pContacts != 0 && pSweep->nContactMode == 2) {
                     nInner = 1;
                     do {
-                        pSurf = Actor_GetRecord(pSweep, pSweep->pContacts[nInner + 0x80]);
-                        if (pSurf != 0 && pSurf->nTag == 8) {
-                            VecFx32FromVecS16(pSweep->nHandle,
+                        pSurf = Actor_GetRecord((const struct unk_struct_Actor_GetRecord *)pSweep, pSweep->pContacts[nInner + 0x80]);
+                        if (pSurf != 0 && pSurf->tags[0] == 8) {
+                            VecFx32FromVecS16(pSweep->model,
                                           (short *)(pSweep->pContacts + 0x14),
                                           &vecNormal);
                             vecNormal.y = 0;
@@ -241,6 +234,6 @@ void Ov022_TrackWallPress(struct Actor *pActor)
     if (pHold->nStamp + 0xcc8d > OS_GetTick()) {
         return;
     }
-    pActor->nLandingPoint = pHold->pSurface->nLandingId;
+    pActor->nLandingPoint = pHold->pSurface->landingId;
     func_ov022_02096964(pActor);
 }

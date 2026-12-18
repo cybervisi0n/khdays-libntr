@@ -1,19 +1,11 @@
 
 #include "nitro/types.h"
+#include "game/ov002_collision.h"
+#include "game/collision_cast_state.h"
 #include "nitro/fx/fx.h"
 
 #include "nitro/fx/fx_vec.h"
 #include "stubs.h"
-typedef struct {
-    VecFx32 *pOrigin;   /* +0x00 */
-
-
-    VecFx32 *pDir;      /* +0x04 */
-    int nRadius;        /* +0x08 */
-    u16 wDirIsUnit;     /* +0x0c */
-    u16 wFlags;         /* +0x0e */
-    void *pExclude;     /* +0x10 */
-} CollCastParams;       /* 0x14 */
 
 /* Index of the session's local player, or its delegate. */
 extern int QueryActiveStateOrDelegate(void);
@@ -25,13 +17,8 @@ extern void *GetTrackEntryBase(int nWorldId);
 
 extern void ScaleVec3Fx12(int k, const VecFx32 *v, VecFx32 *out); /* scale */
 /* Sweep one sphere; returns the shared hit record, or 0 when nothing was hit. */
-extern int *Collision_RunSphereCast(void *pWorld, CollCastParams *pParams);
-extern int Ov002_CollCastResolvePassThrough(void *bSphereCast, int *pHit, void *pUnusedPos,
-                               VecFx32 *pUnitDir, VecFx32 *pDispParam,
-                               VecFx32 *pOriginParam, void *pUnusedMotion,
-                               VecFx32 *pHitPos, int *ppPassOwner);
 /* Surface normal of one face, from its three vertex indices. */
-extern void VecFx32FromVecS16(int nModel, const short *pIndices, VecFx32 *pOut);
+extern void VecFx32FromVecS16(void *model, const short *pIndices, VecFx32 *pOut);
 
 /* Sweep a sphere of radius 0x500 from pStart along pMotion and report the first
  * surface it cannot pass through.
@@ -56,7 +43,7 @@ int Ov002_SweepSphereAlongMotion(VecFx32 *pStart, VecFx32 *pMotion, void *pHitPo
     VecFx32 vOrigin;
     VecFx32 vDisp;
     VecFx32 vUnitDir;
-    CollCastParams params;
+    CollCastParams params = {0};
     VecFx32 vNormal;
     void *pPassOwner;
     int nTry;
@@ -64,7 +51,7 @@ int Ov002_SweepSphereAlongMotion(VecFx32 *pStart, VecFx32 *pMotion, void *pHitPo
     int nPlayer;
     int nWorldId;
     int nLen;
-    int *pHit;
+    struct unk_struct_Actor_GetRecord *pHit;
 
     nPlayer = QueryActiveStateOrDelegate();
     nWorldId = Ov022_GetEntryField66(nPlayer);
@@ -86,21 +73,21 @@ int Ov002_SweepSphereAlongMotion(VecFx32 *pStart, VecFx32 *pMotion, void *pHitPo
     ScaleVec3Fx12(nLen - 0x500, &vUnitDir, &vDisp);
 
     for (nTry = 0; nTry < 3; nTry++) {
-        params.nRadius = 0x500;
-        params.wDirIsUnit = 0;
-        params.wFlags = 0xf;
-        params.pExclude = pPassOwner;
-        params.pOrigin = &vOrigin;
-        params.pDir = &vDisp;
+        params.radius = 0x500;
+        params.directionIsUnit = 0;
+        params.flags = 0xf;
+        params.exclude = pPassOwner;
+        params.origin = &vOrigin;
+        params.direction = &vDisp;
         pHit = Collision_RunSphereCast(pWorld, &params);
         if (pHit == 0) {
             return 0;
         }
-        if (Ov002_CollCastResolvePassThrough((void *)1, pHit, pStart, &vUnitDir, &vDisp,
+        if (Ov002_CollCastResolvePassThrough(1, pHit, pStart, &vUnitDir, &vDisp,
                                 &vOrigin, pMotion, pHitPos,
-                                (int *)&pPassOwner) != 0) {
-            if (pOutNormal != 0 && pHit[1] != 0) {
-                VecFx32FromVecS16(pHit[0], (const short *)(pHit[1] + 0x14),
+                                &pPassOwner) != 0) {
+            if (pOutNormal != 0 && pHit->face != 0) {
+                VecFx32FromVecS16(pHit->model, (const short *)((const u8 *)pHit->face + 0x14),
                               &vNormal);
                 VEC_Normalize(&vNormal, &vNormal);
                 *pOutNormal = vNormal;

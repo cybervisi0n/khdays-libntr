@@ -22,7 +22,6 @@ extern Ov005Config data_ov005_0205b85c;
 extern Ov005ResultContext *data_ov005_0205b810;
 extern char gOv005UiSrsltResTextPath_2[],gOv005UiSrsltResPath_3[],gOv005UiSrsltResPath_4[];
 extern void *NNS_FndAllocFromDefaultExpHeapEx(unsigned int,int);
-extern void MIi_CpuClear16(unsigned short,void *,unsigned int);
 extern void Tween_Clear(Tween *);
 extern void Ov005_InitResourceRecord(Ov005TextTable *,const char *);
 

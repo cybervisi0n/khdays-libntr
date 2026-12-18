@@ -10,9 +10,9 @@
  * the two stores through r0, which also fixes the sign-extend/umull scheduling in the loop body.
  */
 
+#include "nitro/fx/fx_cp.h"
 #include "game/engine.h"
 
-extern long long FX_InvFx64c(int x);
 
 int Vec4_Normalize(void *pQ, void *pV)
 {

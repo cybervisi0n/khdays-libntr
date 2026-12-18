@@ -2,64 +2,30 @@
  * normalises the direction when needed and resets the nearest hit. */
 
 #include "nitro/types.h"
+#include "game/collision_cast_state.h"
+#include "game/actor_record.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_vec.h"
 
-typedef struct CollCastParams {
-    VecFx32 *origin00;
-    VecFx32 *direction04;
-    s32 radius08;
-    u16 directionIsUnit0c;
-    u16 flags0e;
-    void *extra10;
-} CollCastParams;
-
-typedef struct CollCastState {
-    u32 mode00;
-    void *modelDataA04;
-    void *modelDataB08;
-    u8 pad0c[0x1c - 0x0c];
-    VecFx32 direction1c;
-    VecFx32 origin28;
-    u8 pad34[0x44 - 0x34];
-    VecFx32 unitDirection44;
-    s32 directionLength50;
-    u8 pad54[0x70 - 0x54];
-    s32 unknown70;
-    s32 radius74;
-    s32 nearestHit78;
-    u8 pad7c[8];
-    void *extra84;
-    u16 flags88;
-} CollCastState;
-
-typedef struct CollisionHitRecord {
-    void *model00;
-    void *face04;
-    u32 unknown08;
-    s32 distance0c;
-} CollisionHitRecord;
 
 
-extern CollisionHitRecord data_027e0764;
-
-void CollCast_InitRayState(CollCastState *state, CollCastParams *params)
+void CollCast_InitRayState(CollCastState *state, const CollCastParams *params)
 {
-    VecFx32 *direction;
+    const VecFx32 *direction;
 
-    state->mode00 = params->directionIsUnit0c;
-    state->origin28 = *params->origin00;
+    state->mode00 = params->directionIsUnit;
+    state->origin28 = *params->origin;
     state->nearestHit78 = 0x50000000;
-    state->extra84 = params->extra10;
-    state->flags88 = params->flags0e;
-    state->unknown70 = 0;
+    state->exclude84 = params->exclude;
+    state->flags88 = params->flags;
+    state->cachedPlane70 = 0;
 
-    direction = params->direction04;
+    direction = params->direction;
     if ((direction->x | direction->z) != 0) {
         state->direction1c = *direction;
-        if (params->directionIsUnit0c == 0) {
-            state->directionLength50 = VEC_Mag(params->direction04);
-            VEC_Normalize(params->direction04, &state->unitDirection44);
+        if (params->directionIsUnit == 0) {
+            state->directionLength50 = VEC_Mag(params->direction);
+            VEC_Normalize(params->direction, &state->unitDirection44);
         }
     } else {
         s32 y = direction->y;
@@ -67,7 +33,7 @@ void CollCast_InitRayState(CollCastState *state, CollCastParams *params)
         state->direction1c.z = 0;
         state->direction1c.x = 0;
         state->direction1c.y = y;
-        if (params->directionIsUnit0c == 0) {
+        if (params->directionIsUnit == 0) {
             state->unitDirection44.z = 0;
             state->unitDirection44.x = 0;
             state->unitDirection44.y = 0x1000;
@@ -79,7 +45,7 @@ void CollCast_InitRayState(CollCastState *state, CollCastParams *params)
         }
     }
 
-    data_027e0764.face04 = 0;
-    data_027e0764.unknown08 = 0;
-    data_027e0764.distance0c = 0x7fffffff;
+    data_027e0764.face = 0;
+    data_027e0764.object = 0;
+    data_027e0764.distance = 0x7fffffff;
 }

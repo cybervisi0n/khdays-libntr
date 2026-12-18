@@ -9,7 +9,6 @@
 
 struct bf { unsigned b : 8; };
 extern void Ov191_ProbeGroundBelowNode(void *state, void *p);
-extern long long FX_DivFx64c(int a, int b);
 extern void Ov191_BoxSweepPush(void *state, long long t, void *p);
 extern void SetIndexedSlot(void *obj, int idx, void *value);
 

@@ -51,7 +51,6 @@ extern int gOv002TextFontEu10SPath[];
 extern void NNSi_FndFreeFromDefaultHeap(int pBlock);
 extern int Archive_LoadFile(unsigned int nFileId, int nHeap);
 extern void Res_LoadSpriteSet(int *pSet, int pFile, int a, int b, int c);
-extern void MIi_CpuCopyFast(const void *pSrc, void *pDst, unsigned int nSize);
 extern void Resource_BindByName(int *pBind, const int *pTable);
 extern void FreeFieldAt8(int *pBind);
 extern void Text_DrawDirectional_2(void *pSurface, int nX, int nY, int nPalette,

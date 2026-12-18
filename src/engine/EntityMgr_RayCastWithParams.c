@@ -1,9 +1,11 @@
 /* Casts a ray (Collision_RunRayCast) with ready-made cast parameters against the collision of the
  * entity manager's model group `index` (8-byte records from +4). EntityMgr_RunRayCast builds the
  * parameters itself. */
-extern void *Collision_RunRayCast();
-extern int gEntityMgr;
+#include "game/collision_cast_state.h"
 
-void *EntityMgr_RayCastWithParams(int index, int params) {
-    return Collision_RunRayCast(gEntityMgr + 4 + index * 8, params);
+extern void *GetTrackEntryBase(int index);
+
+struct unk_struct_Actor_GetRecord *EntityMgr_RayCastWithParams(int index, const CollCastParams *params)
+{
+    return Collision_RunRayCast(GetTrackEntryBase(index), params);
 }

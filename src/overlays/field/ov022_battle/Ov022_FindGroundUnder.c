@@ -8,6 +8,8 @@
  */
 
 #include "nitro/types.h"
+#include "game/collision_object.h"
+#include "game/actor_record.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -16,44 +18,22 @@
 #define CAST_REACH 0x8000
 
 /* CollCastParams */
-struct CollCastParams {
-    VecFx32 *pOrigin;     /* 0x00 */
-    VecFx32 *pDir;        /* 0x04 */
-    int nRadius;                 /* 0x08 */
-    u16 wDirIsUnit;              /* 0x0c */
-    u16 wFlagE;                  /* 0x0e */
-    void *pExtra;                /* 0x10 */
-};
-
 struct HitPass {
     u8 pad0000[0x158];
     void *pElement;              /* 0x0158 */
 };
 
-struct HitState {
-    u8 pad0000[0x28];
-    struct HitPass *pOwner;      /* 0x0028 */
-};
-
 /* Hit */
-struct Hit {
-    void *pModel;                /* 0x00 */
-    u8 *pInfo;                   /* 0x04 */
-    struct HitState *pState;     /* 0x08 */
-    int nNearestHit;             /* 0x0c */
-};
-
-extern struct Hit *EntityMgr_RayCastWithParams(int nSlotIndex, struct CollCastParams *pQry);
 /* Vec3ScaleAddQ27 is Vec3ScaleAddQ27; it still carries its address name. */
 
 int Ov022_FindGroundUnder(int nSlotIndex, const VecFx32 *pvecPos,
-                        VecFx32 *pvecOut, struct Hit **ppHit)
+                        VecFx32 *pvecOut, struct unk_struct_Actor_GetRecord **ppHit)
 {
     VecFx32 vecOrigin;
     VecFx32 vecDir;
     VecFx32 vecHit;
-    struct CollCastParams qry;
-    struct Hit *pHit;
+    CollCastParams qry = {0};
+    struct unk_struct_Actor_GetRecord *pHit;
 
     vecHit = *pvecPos;
     vecOrigin.x = pvecPos->x;
@@ -62,17 +42,17 @@ int Ov022_FindGroundUnder(int nSlotIndex, const VecFx32 *pvecPos,
     vecDir.z = 0;
     vecDir.x = 0;
     vecDir.y = -CAST_REACH;
-    qry.pOrigin = &vecOrigin;
-    qry.pDir = &vecDir;
-    qry.wDirIsUnit = 0;
-    qry.wFlagE = CAST_FLAGS;
-    qry.pExtra = 0;
+    qry.origin = &vecOrigin;
+    qry.direction = &vecDir;
+    qry.directionIsUnit = 0;
+    qry.flags = CAST_FLAGS;
+    qry.exclude = 0;
     pHit = EntityMgr_RayCastWithParams((u16)nSlotIndex, &qry);
     if (pHit != 0) {
-        if (pHit->pState != 0 && pHit->pState->pOwner->pElement == 0) {
+        if (pHit->object != 0 && (pHit->object->owner == 0 || ((struct HitPass *)pHit->object->owner)->pElement == 0)) {
             return 0;
         }
-        Vec3ScaleAddQ27(pHit->nNearestHit, &vecDir, &vecOrigin, &vecHit);
+        Vec3ScaleAddQ27(pHit->distance, &vecDir, &vecOrigin, &vecHit);
         if (pvecOut != 0) {
             *pvecOut = vecHit;
         }

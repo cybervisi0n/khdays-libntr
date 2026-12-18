@@ -3,13 +3,12 @@
 
 #include "nnsys/g2d/g2d_CharCanvas.h"
 #include "nnsys/fnd/list.h"
+#include "nitro/mi/memory.h"
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
 extern void *NNS_FndAllocFromDefaultExpHeapEx(unsigned int a, unsigned int b);
 
 extern void TileSurface_SetCurrentItem(void *a, void *b, int c);
-extern void MI_CpuFill8(void *dest, unsigned char value, unsigned int size);
-extern void MIi_CpuClearFast(unsigned int data, void *destp, unsigned int size);
 
 
 typedef struct {

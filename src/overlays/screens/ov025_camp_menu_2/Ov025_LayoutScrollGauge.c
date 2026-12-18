@@ -8,16 +8,12 @@
  */
 
 #include "nitro/types.h"
+#include "game/ov025_widget.h"
 
 #define SEGMENT_FIRST 0x30
 #define SEGMENT_LAST  0x3d
 #define WIDGET_CAP_TOP    0x2d
 #define WIDGET_CAP_BOTTOM 0x2f
-
-typedef struct UiLayoutPos {
-    int nX;
-    int nY;
-} UiLayoutPos;
 
 typedef struct Ov008ScrollMenu {
     u8  pad_000[0x38];
@@ -30,7 +26,6 @@ typedef struct Ov008ScrollMenu {
 extern int   Ov025_GetBlock4a80(void);                                  /* Ov008_GetCtxBlock4a80 */
 extern void *Ov025_FindEntryById(int nCtx, int nId);                     /* FindEntryById */
 extern int  *Ov025_GetEntryBlock2c(int nCtx, void *pEntry);                /* Ov008_GetEntryBlock2c */
-extern void  Ov025_Widget_SetPoint(int nCtx, void *pEntry, UiLayoutPos *pPos); /* set the base position */
 extern void  Ov025_ApplyOffsetSum(int nCtx, void *pEntry, UiLayoutPos *pPos); /* Ov008_ApplyOffsetSum */
 
 void Ov025_LayoutScrollGauge(Ov008ScrollMenu *pMenu, int nPos)

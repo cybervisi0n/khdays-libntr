@@ -21,6 +21,7 @@
  */
 
 #include "nitro/types.h"
+#include "nitro/mi/memory.h"
 #include "game/engine.h"
 #include "nnsys/g2d/g2d_CharCanvas.h"
 
@@ -74,7 +75,6 @@ typedef struct {
 extern void Tilemap_FillRect(u16 *dst, int width, int height, int x, int y,
                           int mapW, int tile, int palette);
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
-extern void MIi_CpuClearFast(unsigned int data, void *dest, unsigned int size);
 
 
 int TileTextRenderer_Init(Obj *obj, int layer, void *res, Frame *frame)

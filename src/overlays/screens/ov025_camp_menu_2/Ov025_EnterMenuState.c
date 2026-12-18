@@ -12,6 +12,7 @@
  */
 
 #include "nitro/types.h"
+#include "game/ov025_widget.h"
 
 #define STATE_LIST   0
 #define STATE_GRID   1
@@ -21,11 +22,6 @@
 #define POS_LIST_X   0x9000
 #define POS_DRAG_X   0x68000
 #define POS_Y        0x20000
-
-typedef struct UiLayoutPos {
-    int nX;
-    int nY;
-} UiLayoutPos;
 
 typedef struct Ov008MenuContext {
     u8  pad_0000[0x8];
@@ -50,7 +46,6 @@ typedef struct Ov008MenuContext {
 
 extern int  Ov025_GetContext(void);                                    /* Ov008_GetContext */
 extern void *Ov025_FindEntryById(int nCtx, int nId);                      /* FindEntryById */
-extern void Ov025_Widget_SetPoint(int nCtx, void *pEntry, UiLayoutPos *pPos); /* set the base position */
 extern int  Ov025_MoveGridCursor(Ov008MenuContext *pCtx, int nColumn, int nRow, int nStep); /* move the cursor */
 extern void Ov025_ResetGridDrag(Ov008MenuContext *pCtx, int nArg);        /* grid reset */
 extern void Ov025_PushSubitemSet(int nCtx, void *pEntry, int nValue);      /* Ov008_PushSubitemSet */

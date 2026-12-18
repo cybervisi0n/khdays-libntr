@@ -1,20 +1,30 @@
-/* Record index -> pointer: the entity manager's table for a free actor, else the actor's own table
- * (+0xac); NULL for 0xff. */
+#include <stddef.h>
+#include <string.h>
 
-extern void *EntityMgr_GetRecord(int index);
+#include "game/actor_record.h"
+#include "game/collision_model_blob.h"
+#include "game/entity_manager_records.h"
 
-void *Actor_GetRecord(unsigned char *ptr, int index) {
-    if (*(unsigned char **)(ptr + 4) == ptr + 0x10) {
-        if (index == 0xff) {
-            return 0;
-        }
-        return EntityMgr_GetRecord(index);
-    }
+struct unk_struct_Actor_GetRecord_entry *Actor_GetRecord(
+    const struct unk_struct_Actor_GetRecord *hit, int index)
+{
+    struct unk_struct_Coll_ResolveModelBlobPointers *model;
+    const void *face;
+    const u8 *bytes = (const u8 *)hit;
+    const u8 *inlineFace = bytes + offsetof(struct unk_struct_Actor_GetRecord, inlineFace);
+    struct unk_struct_Actor_GetRecord_entry *records;
 
-    ptr = *(unsigned char **)ptr;
     if (index == 0xff) {
         return 0;
     }
 
-    return *(unsigned char **)(ptr + 0xac) + index * 0x14;
+    /* Embedded battle contact blocks share the two pointer fields at the start. */
+    memcpy(&face, bytes + offsetof(struct unk_struct_Actor_GetRecord, face), sizeof(face));
+    if (face == inlineFace) {
+        return EntityMgr_GetRecord(index);
+    }
+
+    memcpy(&model, bytes, sizeof(model));
+    records = model->namedRecordsAc.pointer;
+    return &records[index];
 }

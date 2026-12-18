@@ -1,4 +1,5 @@
 
+#include "nitro/math/math.h"
 #include "nitro/types.h"
 
 typedef struct Ov002SpotStage {
@@ -21,7 +22,7 @@ extern Ov002SpotHolder data_ov002_0207fa28;
 static inline u32 Clz(u32 nValue)
 {
 #ifdef SDK_PORT
-    return nValue != 0 ? (u32)__builtin_clz(nValue) : 32;
+    return nValue != 0 ? (u32)MATH_CountLeadingZeros(nValue) : 32;
 #else
     asm { clz nValue, nValue }
     return nValue;

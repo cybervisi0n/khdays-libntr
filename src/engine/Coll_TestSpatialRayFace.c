@@ -1,6 +1,7 @@
 /* Cached Q27 ray intersection with full XYZ spatial edge planes. */
 
 #include "nitro/types.h"
+#include "game/collision_cast_state.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_cp.h"
 #include "game/engine.h"
@@ -17,18 +18,6 @@ typedef struct CollisionFace84 {
     CollisionPlane edges[4];
     u8 pad50[52];
 } CollisionFace84;
-typedef struct CollCastState {
-    u8 pad00[16];
-    VecFx32 vRayStart;
-    VecFx32 vDir;
-    u8 pad28[44];
-    VecFx32 vRayEnd;
-    VecFx32 vCandidateHit;
-    s32 nCandidateT;
-    const CollisionPlane *pCachedPlane;
-    s32 nRadius;
-    s32 nNearestHit;
-} CollCastState;
 extern s32 Mem_CompareBytes(const void *left, const void *right, s32 count);
 
 
@@ -51,11 +40,11 @@ s32 Coll_TestSpatialRayFace(const CollisionFace84 *face, CollCastState *query)
 {
     /* startDot is reused for the denominator after the endpoint guards. */
     s32 distance, startDot, endDot, planeDistance;
-    if (!query->pCachedPlane ||
-        Mem_CompareBytes(query->pCachedPlane, &face->plane, sizeof(CollisionPlane))) {
-        query->pCachedPlane = &face->plane;
-        startDot = PlaneDot(&face->plane.normal, &query->vRayStart);
-        endDot = PlaneDot(&face->plane.normal, &query->vRayEnd);
+    if (!query->cachedPlane70 ||
+        Mem_CompareBytes(query->cachedPlane70, &face->plane, sizeof(CollisionPlane))) {
+        query->cachedPlane70 = &face->plane;
+        startDot = PlaneDot(&face->plane.normal, &query->modelStart10);
+        endDot = PlaneDot(&face->plane.normal, &query->modelEnd54);
         planeDistance = face->plane.distance;
         if (startDot <= endDot) goto reject;
         distance = startDot - planeDistance;
@@ -63,32 +52,32 @@ s32 Coll_TestSpatialRayFace(const CollisionFace84 *face, CollCastState *query)
         if (endDot - planeDistance > 128) goto reject;
         startDot -= endDot;
         FX_DivAsync(distance, startDot);
-        if (distance >= (s32)(((s64)query->nNearestHit * startDot) >> 27)) {
+        if (distance >= (s32)(((s64)query->nearestHit78 * startDot) >> 27)) {
             WaitDivider();
             goto reject;
         }
         if (distance < 0) {
-            query->nCandidateT = 0;
-            query->vCandidateHit = query->vRayStart;
+            query->candidateT6c = 0;
+            query->candidateHit60 = query->modelStart10;
             WaitDivider();
         } else if (distance >= startDot) {
-            query->nCandidateT = 1 << 27;
-            query->vCandidateHit = query->vRayEnd;
+            query->candidateT6c = 1 << 27;
+            query->candidateHit60 = query->modelEnd54;
             WaitDivider();
         } else {
-            query->nCandidateT = (s32)(FX_GetDivResultFx64c() >> 5);
-            Vec3ScaleAddQ27(query->nCandidateT, &query->vDir,
-                         &query->vRayStart, &query->vCandidateHit);
+            query->candidateT6c = (s32)(FX_GetDivResultFx64c() >> 5);
+            Vec3ScaleAddQ27(query->candidateT6c, &query->direction1c,
+                         &query->modelStart10, &query->candidateHit60);
         }
     } else {
-        if (query->nCandidateT < 0) return -4096;
-        if (query->nCandidateT >= query->nNearestHit) goto reject;
+        if (query->candidateT6c < 0) return -4096;
+        if (query->candidateT6c >= query->nearestHit78) goto reject;
     }
     {
         /* Keep signed64 coordinates live across all three inlined edge tests. */
-        s64 y = query->vCandidateHit.y;
-        s64 x = query->vCandidateHit.x;
-        s64 z = query->vCandidateHit.z;
+        s64 y = query->candidateHit60.y;
+        s64 x = query->candidateHit60.x;
+        s64 z = query->candidateHit60.z;
 #define EDGE_TEST(n) \
         if ((s32)((x * face->edges[n].normal.x + y * face->edges[n].normal.y + z * face->edges[n].normal.z + 0x800) >> 12) < face->edges[n].distance - 128) return -4096
         EDGE_TEST(0);
@@ -97,10 +86,10 @@ s32 Coll_TestSpatialRayFace(const CollisionFace84 *face, CollCastState *query)
 #undef EDGE_TEST
     }
     if (face->vertexCount12 == 4 &&
-        VEC_DotProductFx16(&query->vCandidateHit, &face->edges[3].normal) <
+        VEC_DotProductFx16(&query->candidateHit60, &face->edges[3].normal) <
             face->edges[3].distance - 128) return -4096;
-    return query->nNearestHit = query->nCandidateT;
+    return query->nearestHit78 = query->candidateT6c;
 reject:
-    query->nCandidateT = -4096;
+    query->candidateT6c = -4096;
     return -4096;
 }

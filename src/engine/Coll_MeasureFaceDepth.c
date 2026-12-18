@@ -2,6 +2,7 @@
  * edge planes and computes the hit fraction on the face's plane, keeping the nearest. */
 
 #include "nitro/types.h"
+#include "game/collision_cast_state.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_cp.h"
 
@@ -34,43 +35,13 @@ typedef struct CollisionFace88 {
     u32 tail80[2];
 } CollisionFace88;
 
-typedef struct CollisionRayQuery {
-    u32 flags00;
-    void *faceArray04;
-    u32 pad08[2];
-    s32 x10;
-    s32 y14;
-    s32 z18;
-    u32 pad1c[6];
-    s32 bound34;
-    s32 bound38;
-    s32 bound3c;
-    s32 bound40;
-    u32 pad44[5];
-    s32 endY58;
-    u32 pad5c[4];
-    s32 hitFraction6c;
-    const CollisionPlane *cachedPlane70;
-    u32 pad74;
-    s32 bestFraction78;
-} CollisionRayQuery;
-
-typedef union CollisionObjectView {
-    CollisionFace88 face;
-    CollisionRayQuery query;
-} CollisionObjectView;
-
 extern u32 Mem_CompareBytes(const void *, const void *, int);
 
 
 #define CollisionEdgePlane_Evaluate(edge, px, pz) \
     ((s32)(((s64)(px) * (edge)->x + (s64)(pz) * (edge)->z + 0x800) >> 12))
 
-#define face (&faceObject->face)
-#define query (&queryObject->query)
-
-int Coll_MeasureFaceDepth(CollisionObjectView *faceObject,
-                  CollisionObjectView *queryObject)
+int Coll_MeasureFaceDepth(CollisionFace88 *face, CollCastState *query)
 {
     s64 horizontalDot;
     s32 endPlaneValue;
@@ -79,12 +50,12 @@ int Coll_MeasureFaceDepth(CollisionObjectView *faceObject,
     const CollisionPlane *plane;
     volatile u16 *regDivCnt = (volatile u16 *)0x04000280;
 
-    if (query->bound3c < face->bound00 ||
-        query->bound40 < face->bound04) {
+    if (query->maxX3c < face->bound00 ||
+        query->maxZ40 < face->bound04) {
         goto bounds_reject;
     }
-    if (query->bound34 <= face->bound08 &&
-        query->bound38 <= face->bound0c) {
+    if (query->minX34 <= face->bound08 &&
+        query->minZ38 <= face->bound0c) {
         goto bounds_accept;
     }
 
@@ -110,18 +81,18 @@ recompute_plane:
         query->cachedPlane70 = plane;
 
         if ((face->flags10 & 2) != 0) {
-            startPlaneValue = query->y14;
-            endPlaneValue = query->endY58;
+            startPlaneValue = query->modelStart10.y;
+            endPlaneValue = query->modelEnd54.y;
         } else {
             horizontalDot =
-                (s64)plane->x * query->x10 +
-                (s64)plane->z * query->z18;
+                (s64)plane->x * query->modelStart10.x +
+                (s64)plane->z * query->modelStart10.z;
             startPlaneValue =
                 (s32)((horizontalDot +
-                       (s64)plane->y * query->y14 + 0x800) >> 12);
+                       (s64)plane->y * query->modelStart10.y + 0x800) >> 12);
             endPlaneValue =
                 (s32)((horizontalDot +
-                       (s64)plane->y * query->endY58 + 0x800) >> 12);
+                       (s64)plane->y * query->modelEnd54.y + 0x800) >> 12);
         }
 
         if (startPlaneValue <= endPlaneValue) {
@@ -143,7 +114,7 @@ recompute_plane:
             FX_DivAsync(startPlaneValue, endPlaneValue);
 
             scaledBest =
-                (s32)(((s64)query->bestFraction78 * endPlaneValue) >> 27);
+                (s32)(((s64)query->nearestHit78 * endPlaneValue) >> 27);
             if (startPlaneValue < scaledBest) {
                 goto closer_hit;
             }
@@ -154,15 +125,15 @@ recompute_plane:
 
 closer_hit:
             if (startPlaneValue < 0) {
-                query->hitFraction6c = 0;
+                query->candidateT6c = 0;
                 while ((*regDivCnt & 0x8000) != 0) {
                 }
             } else if (startPlaneValue > endPlaneValue) {
-                query->hitFraction6c = 0x08000000;
+                query->candidateT6c = 0x08000000;
                 while ((*regDivCnt & 0x8000) != 0) {
                 }
             } else {
-                query->hitFraction6c = (s32)(FX_GetDivResultFx64c() >> 5);
+                query->candidateT6c = (s32)(FX_GetDivResultFx64c() >> 5);
             }
             goto test_edges;
         }
@@ -170,44 +141,41 @@ closer_hit:
 
 cached_plane:
     {
-        if (query->hitFraction6c < 0) {
+        if (query->candidateT6c < 0) {
             return -0x1000;
         }
-        if (query->hitFraction6c >= query->bestFraction78) {
+        if (query->candidateT6c >= query->nearestHit78) {
             goto no_hit;
         }
     }
 
 test_edges:
     edgeValue = CollisionEdgePlane_Evaluate(&face->edges20[0],
-                                            query->x10, query->z18);
+                                            query->modelStart10.x, query->modelStart10.z);
     if ((s32)edgeValue < face->edges20[0].distance - 0x80) {
         return -0x1000;
     }
     edgeValue = CollisionEdgePlane_Evaluate(&face->edges20[1],
-                                            query->x10, query->z18);
+                                            query->modelStart10.x, query->modelStart10.z);
     if ((s32)edgeValue < face->edges20[1].distance - 0x80) {
         return -0x1000;
     }
     edgeValue = CollisionEdgePlane_Evaluate(&face->edges20[2],
-                                            query->x10, query->z18);
+                                            query->modelStart10.x, query->modelStart10.z);
     if ((s32)edgeValue < face->edges20[2].distance - 0x80) {
         return -0x1000;
     }
     if (face->vertexCount12 == 4) {
         edgeValue = CollisionEdgePlane_Evaluate(&face->edges20[3],
-                                                query->x10, query->z18);
+                                                query->modelStart10.x, query->modelStart10.z);
         if ((s32)edgeValue < face->edges20[3].distance - 0x80) {
             return -0x1000;
         }
     }
 
-    return query->bestFraction78 = query->hitFraction6c;
+    return query->nearestHit78 = query->candidateT6c;
 
 no_hit:
-    query->hitFraction6c = -0x1000;
+    query->candidateT6c = -0x1000;
     return -0x1000;
 }
-
-#undef query
-#undef face

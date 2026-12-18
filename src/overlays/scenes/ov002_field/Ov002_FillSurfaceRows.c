@@ -24,8 +24,6 @@
 #include "nitro/mi/memory.h"
 
 
-extern void MIi_CpuClearFast(unsigned int nValue, void *pDst,
-                             unsigned int nSize);
 extern void Ov002_FillRowSymmetric(unsigned char *pCtx, int nRow, int nCount,
                                 unsigned short nTile);
 

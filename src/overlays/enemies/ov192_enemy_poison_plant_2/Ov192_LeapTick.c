@@ -22,7 +22,6 @@ struct bf { unsigned b : 8; };
 extern int Ov192_FindTarget(int obj, int *out);
 
 extern void Ov192_ProbeGroundBelowNode(int *node, VecFx32 *out);
-extern long long FX_DivFx64c(int num, int denom);
 extern void Ov192_BoxSweepPush(int *node, long long t, VecFx32 *at);
 extern void SetIndexedSlot(int node, int slot, void *cb);
 extern void Ov192_ChargeAimedShotState(void);

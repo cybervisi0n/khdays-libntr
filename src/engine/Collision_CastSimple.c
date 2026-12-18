@@ -1,24 +1,16 @@
 /* Builds a cast parameter block from the arguments and runs the collision cast. Returns the nearest
  * hit record, or NULL when nothing is hit. */
 
-typedef struct {
-    int word0;
-    int word4;
-    int word8;
-    unsigned short halfc;
-    unsigned short halfe;
-    int word10;
-} func_01fff8b8_args;
+#include "game/collision_cast_state.h"
 
-extern void *Collision_CastNearest(int arg0, func_01fff8b8_args *args);
+struct unk_struct_Actor_GetRecord *Collision_CastSimple(
+    struct unk_struct_Collision_RunRayCast_world *world, const VecFx32 *origin, const VecFx32 *direction, void *exclude)
+{
+    CollCastParams params = {
+        .origin = origin,
+        .direction = direction,
+        .exclude = exclude,
+    };
 
-void *Collision_CastSimple(int arg0, int arg1, int arg2, int arg3) {
-    func_01fff8b8_args args;
-
-    args.word0 = arg1;
-    args.word4 = arg2;
-    args.halfc = 0;
-    args.halfe = 0;
-    args.word10 = arg3;
-    return Collision_CastNearest(arg0, &args);
+    return Collision_CastNearest(world, &params);
 }

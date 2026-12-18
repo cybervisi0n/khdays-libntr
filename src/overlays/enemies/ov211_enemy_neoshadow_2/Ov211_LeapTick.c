@@ -19,7 +19,6 @@ extern void Ov211_BindOwnerAndAttach(int height, int a, int b);
 extern int Ov107_FindNearestObject(int owner, int flag);
 extern int Ov107_BuildAndSendUpdate(int a, int b, int c, int d);
 
-extern long long FX_DivFx64c(int num, int denom);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 void Ov211_LeapTick(int *self) {

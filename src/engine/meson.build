@@ -1,7 +1,8 @@
+if build_target != 'arm'
+    khdays_srcs += files('stubs.c', 'link_compat.c', 'link_data.c')
+endif
+
 khdays_srcs += files(
-    'stubs.c',
-    'link_compat.c',
-    'link_data.c',
     'data/main_exception_index_0203d1bc.c',
     'data/main_gfd_frm_tex_regions_02042418.c',
     'data/main_hmac_alloc_020418c0.c',

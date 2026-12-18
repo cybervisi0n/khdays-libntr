@@ -11,7 +11,6 @@ extern Ov005Context *data_ov005_0205b80c;
 extern unsigned short data_ov005_0205b334[];
 extern char gOv005UiSrsltResTextPath[],gOv005UiSrsltResPath[],gOv005UiSrsltResPath_2[];
 extern void *NNS_FndAllocFromDefaultExpHeapEx(unsigned int,int);
-extern void MIi_CpuClear16(unsigned short,void *,unsigned int);
 extern void Ov005_AllocateResultTextures(void);
 extern void Ov005_InitResourceRecord(void *,const char *);
 extern void *Msg_OpenContainerAndReadHeader(const char *,int);

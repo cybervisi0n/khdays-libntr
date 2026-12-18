@@ -61,7 +61,6 @@ extern int Ov107_QuerySphereContacts_2(void *obj, Sphere *sphere,
 
 
 extern void ScaleVec3Fx12(int factor, const VecFx32 *source, VecFx32 *destination);
-extern long long FX_DivFx64c(int numerator, int denominator);
 extern void Srt_SetTranslation(NodeTransform *dst, VecFx32 *src);
 extern void Ov107_UpdateCollisionSphere(Actor *node);
 extern CollisionHit *Collision_CastRay(void *obj, VecFx32 *origin, VecFx32 *direction);

@@ -1,9 +1,11 @@
 /* Casts a sphere (Collision_RunSphereCast) with ready-made cast parameters against the collision
  * of the entity manager's model group `index` (8-byte records from +4). EntityMgr_RunSphereCast
  * builds the parameters itself. */
-extern void *Collision_RunSphereCast();
-extern int gEntityMgr;
+#include "game/collision_cast_state.h"
 
-void *EntityMgr_SphereCastWithParams(int index, int params) {
-    return Collision_RunSphereCast(gEntityMgr + 4 + index * 8, params);
+extern void *GetTrackEntryBase(int index);
+
+struct unk_struct_Actor_GetRecord *EntityMgr_SphereCastWithParams(int index, const CollCastParams *params)
+{
+    return Collision_RunSphereCast(GetTrackEntryBase(index), params);
 }

@@ -27,6 +27,7 @@
  */
 
 #include "nnsys/fnd/list.h"
+#include "game/ov025_widget.h"
 
 #include "nitro/types.h"
 #include "game/engine.h"
@@ -41,11 +42,6 @@
 #define DB_MESSAGE_15  0x15
 #define DB_MESSAGE_13  0x13
 #define DB_SLOT        0xe
-
-typedef struct UiLayoutPos {
-    int nX;
-    int nY;
-} UiLayoutPos;
 
 typedef struct Ov008ListNode {
     int nId;                  /* 0x00 */
@@ -80,7 +76,6 @@ typedef struct Ov008ScrollMenu {
 extern int   Ov025_GetBlock4a80(void);                                  /* Ov008_GetCtxBlock4a80 */
 extern long long func_02020400(int nNum, int nDen);                      /* _s32_div_f: quotient, remainder in the high word */
 extern void *Ov025_FindEntryById(int nCtx, int nId);                     /* FindEntryById */
-extern void  Ov025_Widget_SetPoint(int nCtx, void *pEntry, UiLayoutPos *pPos); /* set the base position */
 extern void  Ov025_ReleaseTwoSlotsEx(int nCtx, void *pEntry, UiLayoutPos *pPos); /* Ov008_SetEntryPos */
 extern int   Ov025_DrawListWindow(Ov008ScrollMenu *pMenu, int nTop, int bFinal, int nArg); /* Ov008_DrawListWindow */
 extern void  Ov025_LayoutScrollGauge(Ov008ScrollMenu *pMenu, int nPos);      /* Ov008_LayoutScrollGauge */

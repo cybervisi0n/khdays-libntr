@@ -21,7 +21,6 @@ extern int Ov107_QuerySphereContacts(void *collision, Sphere *sphere, VecFx32 *l
 
 
 extern void ScaleVec3Fx12(int factor, const VecFx32 *source, VecFx32 *destination);
-extern long long FX_DivFx64c(int numerator, int denominator);
 
 extern void *Collision_CastRayEx(void *collision, VecFx32 *origin, VecFx32 *direction, int arg3);
 extern void ScaleVec3Fixed27(int plane, VecFx32 *in, VecFx32 *out);

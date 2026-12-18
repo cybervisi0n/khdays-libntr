@@ -4,7 +4,6 @@ extern char *NNSi_FndGetCurrentRootHeap(void);
 
 extern void Ov002_LoadArchiveResource(int a);
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned size);
-extern void MIi_CpuCopyFast(const void *src, void *dst, unsigned size);
 extern void Ov002_TickEntryPool(void);
 extern char *data_ov002_0207f61c;
 

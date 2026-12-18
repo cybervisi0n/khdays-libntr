@@ -31,7 +31,6 @@ extern Ov002PanelCtx *data_ov002_0207f614;
 extern void *G2_GetBG1ScrPtr(void);
 extern void *G2_GetBG2ScrPtr(void);
 extern void *G2_GetBG3ScrPtr(void);
-extern void MIi_CpuClearFast(unsigned int nData, void *pDst, unsigned int nSize);
 
 void Ov002_SetPanelBgLayers(int bClear)
 {

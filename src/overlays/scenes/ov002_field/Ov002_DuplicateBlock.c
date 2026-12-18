@@ -9,7 +9,6 @@
 #include "nitro/mi/memory.h"
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
-extern void MIi_CpuCopyFast(const void *src, void *dest, unsigned int size);
 
 void Ov002_DuplicateBlock(void **out, const void *src, unsigned int size) {
     *out = NNSi_FndAllocFromDefaultExpHeap(size);

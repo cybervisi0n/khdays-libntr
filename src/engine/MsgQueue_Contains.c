@@ -1,3 +1,4 @@
+#include "nitro/math/math.h"
 /*
  * MsgQueue_Contains - is a message with handle `id` still queued?
  *
@@ -15,7 +16,7 @@
  * asm helper -- the minimal primitive needed for the byte-exact match.
  */
 
-static inline unsigned int Clz(unsigned int x) { return x == 0 ? 32 : (unsigned int)__builtin_clz(x); }
+static inline unsigned int Clz(unsigned int x) { return x == 0 ? 32 : (unsigned int)MATH_CountLeadingZeros(x); }
 
 extern int *gMsgQueue;
 

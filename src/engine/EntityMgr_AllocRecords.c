@@ -1,9 +1,12 @@
-/* Allocates the entity manager's record table (n entries of 0x14 bytes). */
+#include "game/entity_manager_records.h"
 
-extern void *NNSi_FndAllocFromDefaultExpHeap(int size);
-extern char *gEntityMgr;
+extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
+extern void *gEntityMgr;
 
-void EntityMgr_AllocRecords(int n) {
-    *(void **)(gEntityMgr + 0x61c4) = NNSi_FndAllocFromDefaultExpHeap(n * 0x14);
-    *(int   *)(gEntityMgr + 0x61c8) = n;
+void EntityMgr_AllocRecords(int count)
+{
+    struct unk_struct_EntityMgr_AllocRecords *manager = gEntityMgr;
+
+    manager->records = NNSi_FndAllocFromDefaultExpHeap(count * sizeof(*manager->records));
+    manager->recordCount = count;
 }

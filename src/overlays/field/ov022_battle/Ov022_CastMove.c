@@ -23,6 +23,8 @@
  */
 
 #include "nitro/fx/fx_vec.h"
+#include "game/collision_object.h"
+#include "game/actor_record.h"
 
 
 #include "nitro/types.h"
@@ -43,36 +45,10 @@ struct MoveProbe {
 };
 
 /* CollCastParams */
-struct CollCastParams {
-    VecFx32 *pOrigin;     /* 0x00 */
-    VecFx32 *pDir;        /* 0x04 */
-    int nRadius;                 /* 0x08 */
-    u16 wDirIsUnit;              /* 0x0c */
-    u16 wFlagE;                  /* 0x0e */
-    void *pExtra;                /* 0x10 */
-};
-
 /* Hit */
-struct Hit {
-    void *pModel;                /* 0x00 */
-    u8 *pInfo;                   /* 0x04 */
-    void *pState;                /* 0x08 */
-    int nNearestHit;             /* 0x0c */
-};
-
 /* CollSurfaceAttr */
-struct CollSurfaceAttr {
-    u8 pad00[0xc];
-    u8 aTags[4];                 /* 0x0c */
-    u8 pad10[4];
-};
-
 struct ReactionCtx;
 
-extern struct Hit *EntityMgr_SphereCastWithParams(int nSlotIndex, struct CollCastParams *pQry);
-extern struct Hit *EntityMgr_RayCastWithParams(int nSlotIndex, struct CollCastParams *pQry);
-extern struct Hit *EntityMgr_CastNearestWithParams(int nSlotIndex, struct CollCastParams *pQry);
-extern struct CollSurfaceAttr *Actor_GetRecord(struct Hit *pHit, int nTag);
 extern void VecFx32FromVecS16(void *pModel, u8 *pFace, VecFx32 *pOut);
 /* VEC_Normalize is VEC_Normalize and Vec3ScaleAddQ27 is Vec3ScaleAddQ27; both
  * still carry their address names in the tree's symbol table. */
@@ -84,34 +60,34 @@ int Ov022_CastMove(struct ReactionCtx *pCtx, struct MoveProbe *pProbe)
 {
     VecFx32 vecDir;
     VecFx32 vecNormal;
-    struct CollCastParams qry;
+    CollCastParams qry = {0};
     int nRet;
-    struct Hit *pHit;
-    struct CollSurfaceAttr *pAttr;
+    struct unk_struct_Actor_GetRecord *pHit;
+    struct unk_struct_Actor_GetRecord_entry *pAttr;
     int nDrop;
     int i;
 
     vecDir = pProbe->vecDir;
     nRet = 0;
-    qry.nRadius = pProbe->nRadius;
-    qry.pOrigin = &pProbe->vecPos;
-    qry.pDir = &vecDir;
-    qry.wDirIsUnit = 0;
-    qry.pExtra = 0;
-    qry.wFlagE = CAST_FLAGS;
+    qry.radius = pProbe->nRadius;
+    qry.origin = &pProbe->vecPos;
+    qry.direction = &vecDir;
+    qry.directionIsUnit = 0;
+    qry.exclude = 0;
+    qry.flags = CAST_FLAGS;
     pHit = EntityMgr_SphereCastWithParams((u16)pProbe->nSlotIndex, &qry);
     if (pHit != 0) {
-        if (pHit->pState == 0) {
+        if (pHit->object == 0) {
             for (i = 0; i < 4; i++) {
-                pAttr = Actor_GetRecord(pHit, pHit->pInfo[i + 0x80]);
-                if (pAttr != 0 && pAttr->aTags[0] == BLOCKING) {
+                pAttr = Actor_GetRecord(pHit, ((u8 *)pHit->face)[i + 0x80]);
+                if (pAttr != 0 && pAttr->tags[0] == BLOCKING) {
                     pHit = 0;
                     break;
                 }
             }
         }
         if (pHit != 0) {
-            Vec3ScaleAddQ27(pHit->nNearestHit, &pProbe->vecDir, &pProbe->vecPos,
+            Vec3ScaleAddQ27(pHit->distance, &pProbe->vecDir, &pProbe->vecPos,
                           &pProbe->vecHit);
             nRet = 1;
         }
@@ -121,11 +97,11 @@ int Ov022_CastMove(struct ReactionCtx *pCtx, struct MoveProbe *pProbe)
         vecDir.y = vecDir.y - pProbe->nDrop;
         pHit = EntityMgr_RayCastWithParams((u16)pProbe->nSlotIndex, &qry);
         if (pHit != 0) {
-            VecFx32FromVecS16(pHit->pModel, pHit->pInfo + 0x14, &vecNormal);
+            VecFx32FromVecS16(pHit->model, ((u8 *)pHit->face) + 0x14, &vecNormal);
             VEC_Normalize(&vecNormal, &vecNormal);
             if (vecNormal.y >= GROUND_BAND || vecNormal.y <= -GROUND_BAND) {
                 nRet = 2;
-                Vec3ScaleAddQ27(pHit->nNearestHit, &vecDir, &pProbe->vecPos,
+                Vec3ScaleAddQ27(pHit->distance, &vecDir, &pProbe->vecPos,
                               &pProbe->vecHit);
                 if (pProbe->vecHit.y > pProbe->vecPos.y) {
                     nRet = 0;
@@ -145,7 +121,7 @@ int Ov022_CastMove(struct ReactionCtx *pCtx, struct MoveProbe *pProbe)
         pHit = EntityMgr_CastNearestWithParams((u16)pProbe->nSlotIndex, &qry);
         if (pHit != 0) {
             nRet = 3;
-            Vec3ScaleAddQ27(pHit->nNearestHit, &vecDir, &pProbe->vecPos,
+            Vec3ScaleAddQ27(pHit->distance, &vecDir, &pProbe->vecPos,
                               &pProbe->vecHit);
             if (pProbe->vecHit.y < pProbe->vecPos.y) {
                 nRet = 0;

@@ -19,9 +19,10 @@
  * as in the sibling MsgQueue_Contains.c.
  */
 
+#include "nitro/math/math.h"
 #include <nitro/mi/memory.h>
 
-static inline unsigned int Clz(unsigned int x) { return x == 0 ? 32 : (unsigned int)__builtin_clz(x); }
+static inline unsigned int Clz(unsigned int x) { return x == 0 ? 32 : (unsigned int)MATH_CountLeadingZeros(x); }
 
 extern char *gMsgQueue;
 

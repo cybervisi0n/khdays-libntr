@@ -1,29 +1,9 @@
 /* Quadtree traversal for the model spatial-face ray test. */
 
 #include "nitro/types.h"
+#include "game/collision_object.h"
 
 typedef struct CollisionFace84 CollisionFace84;
-typedef struct CollCastState CollCastState;
-typedef struct CollisionObject CollisionObject;
-
-typedef struct CollisionObjectVtable {
-    void *slot00;
-    void *slot04;
-    s32 (*test08)(CollisionObject *, CollCastState *);
-    void *slot0c;
-    void (*finish10)(CollisionObject *, CollCastState *, void *);
-} CollisionObjectVtable;
-
-struct CollisionObject {
-    void *field00;
-    CollisionObject *next04;
-    u8 pad08[0x1c - 0x08];
-    CollisionObjectVtable *vtable1c;
-    u16 field20;
-    u16 rejectMask22;
-    u32 field24;
-    u32 rejectId28;
-};
 
 typedef struct CollisionNode {
     u16 flags00;
@@ -40,20 +20,6 @@ struct CollisionFace84 {
     u16 flags10;
     u16 vertexCount12;
     u8 rest14[0x84 - 0x14];
-};
-
-struct CollCastState {
-    u32 flags00;
-    u8 pad04[8];
-    CollisionFace84 *faces0c;
-    u8 pad10[0x34 - 0x10];
-    s32 bound34;
-    s32 bound38;
-    s32 bound3c;
-    s32 bound40;
-    u8 pad44[0x84 - 0x44];
-    u32 rejectId84;
-    u16 rejectMask88;
 };
 
 typedef struct CollisionTraversalFrame {
@@ -108,14 +74,14 @@ restart:
     frameSize = frame->size0c;
     workValue = (u32)frame->centerX04;
     quarter = frameSize / 4;
-    if (query->bound3c < (s32)workValue) {
+    if (query->maxX3c < (s32)workValue) {
         nodeFlags &= 0x5555;
-    } else if (query->bound34 > (s32)workValue) {
+    } else if (query->minX34 > (s32)workValue) {
         nodeFlags &= 0xaaaa;
     }
-    if (query->bound40 < frame->centerZ08) {
+    if (query->maxZ40 < frame->centerZ08) {
         nodeFlags &= 0x3333;
-    } else if (query->bound38 > frame->centerZ08) {
+    } else if (query->minZ38 > frame->centerZ08) {
         nodeFlags &= 0xcccc;
     }
 

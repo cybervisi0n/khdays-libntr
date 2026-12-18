@@ -2,14 +2,14 @@
 /* Index of the session's local player, or its delegate. */
 
 #include "nitro/types.h"
+#include "game/collision_object.h"
+#include "game/actor_record.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
 /* Collision world id of that player's track entry, or -1 when it has none. */
 extern int Ov022_GetEntryField66(int nPlayer);
 /* Cast a ray through one world id; returns the shared hit record, or 0. */
-extern int *EntityMgr_RunCastSimple(int nWorldId, VecFx32 *pOrigin, VecFx32 *pDir,
-                          void *pExclude);
 /* out = origin + t * dir, in fx32. */
 
 /* Cast a ray from pOrigin along pDir and write the contact point to pOut.
@@ -24,7 +24,7 @@ int Ov002_CastRayForContactPoint(VecFx32 *pOrigin, VecFx32 *pDir, VecFx32 *pOut,
 {
     int nPlayer;
     int nWorldId;
-    int *pHit;
+    struct unk_struct_Actor_GetRecord *pHit;
 
     nPlayer = QueryActiveStateOrDelegate();
     nWorldId = Ov022_GetEntryField66(nPlayer);
@@ -37,6 +37,6 @@ int Ov002_CastRayForContactPoint(VecFx32 *pOrigin, VecFx32 *pDir, VecFx32 *pOut,
         return 0;
     }
 
-    Vec3ScaleAddQ27(pHit[3], pDir, pOrigin, pOut);
+    Vec3ScaleAddQ27(pHit->distance, pDir, pOrigin, pOut);
     return 1;
 }

@@ -1,6 +1,7 @@
 /* Cached Q27 segment intersection with a triangle or quad face. */
 
 #include "nitro/types.h"
+#include "game/collision_cast_state.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_cp.h"
 #include "game/engine.h"
@@ -17,18 +18,6 @@ typedef struct CollisionFace88 {
     CollisionPlane edges[4];
     u8 pad50[56];
 } CollisionFace88;
-typedef struct CollCastState {
-    u8 pad00[16];
-    VecFx32 vRayStart;
-    VecFx32 vDir;
-    u8 pad28[44];
-    VecFx32 vRayEnd;
-    VecFx32 vCandidateHit;
-    s32 nCandidateT;
-    const CollisionPlane *pCachedPlane;
-    s32 nRadius;
-    s32 nNearestHit;
-} CollCastState;
 extern s32 Mem_CompareBytes(const void *left, const void *right, s32 count);
 
 
@@ -49,16 +38,16 @@ s32 Coll_TestRayFace(const CollisionFace88 *face, CollCastState *query)
 {
     s32 startDot, endDot;
     s32 denominator, t;
-    if (!query->pCachedPlane ||
-        Mem_CompareBytes(query->pCachedPlane, &face->plane, sizeof(CollisionPlane))) {
+    if (!query->cachedPlane70 ||
+        Mem_CompareBytes(query->cachedPlane70, &face->plane, sizeof(CollisionPlane))) {
         const VecFx16 *normal = &face->plane.normal;
-        query->pCachedPlane = &face->plane;
+        query->cachedPlane70 = &face->plane;
         if (face->flags10 & 2) {
-            startDot = query->vRayStart.y;
-            endDot = query->vRayEnd.y;
+            startDot = query->modelStart10.y;
+            endDot = query->modelEnd54.y;
         } else {
-            startDot = PlaneDot(normal, &query->vRayStart);
-            endDot = PlaneDot(normal, &query->vRayEnd);
+            startDot = PlaneDot(normal, &query->modelStart10);
+            endDot = PlaneDot(normal, &query->modelEnd54);
         }
         if (startDot <= endDot) goto reject;
         if (startDot - face->plane.distance < -128) goto reject;
@@ -67,31 +56,31 @@ s32 Coll_TestRayFace(const CollisionFace88 *face, CollCastState *query)
         /* Preserve the original projection until the denominator is formed.
          * From this point startDot is the signed distance to the face plane. */
         FX_DivAsync(startDot -= face->plane.distance, denominator);
-        if (startDot >= (s32)(((s64)query->nNearestHit * denominator) >> 27)) {
+        if (startDot >= (s32)(((s64)query->nearestHit78 * denominator) >> 27)) {
             WaitDivider();
             goto reject;
         }
         if (startDot < 0) {
-            query->vCandidateHit = query->vRayStart;
+            query->candidateHit60 = query->modelStart10;
             t = 0;
             WaitDivider();
         } else if (startDot >= denominator) {
-            query->vCandidateHit = query->vRayEnd;
+            query->candidateHit60 = query->modelEnd54;
             t = 1 << 27;
             WaitDivider();
         } else {
             t = (s32)(FX_GetDivResultFx64c() >> 5);
-            Vec3ScaleAddQ27(t, &query->vDir, &query->vRayStart, &query->vCandidateHit);
+            Vec3ScaleAddQ27(t, &query->direction1c, &query->modelStart10, &query->candidateHit60);
         }
-        query->nCandidateT = t;
+        query->candidateT6c = t;
     } else {
-        if (query->nCandidateT < 0) return -4096;
-        if (query->nCandidateT >= query->nNearestHit) goto reject;
+        if (query->candidateT6c < 0) return -4096;
+        if (query->candidateT6c >= query->nearestHit78) goto reject;
     }
     {
         /* Retain wide coordinates across the repeated edge-plane products. */
-        s64 z = query->vCandidateHit.z;
-        s64 x = query->vCandidateHit.x;
+        s64 z = query->candidateHit60.z;
+        s64 x = query->candidateHit60.x;
 #define EDGE_TEST(n) \
         if ((s32)((x * face->edges[n].normal.x + z * face->edges[n].normal.z + 0x800) >> 12) < face->edges[n].distance - 128) return -4096
         EDGE_TEST(0);
@@ -100,8 +89,8 @@ s32 Coll_TestRayFace(const CollisionFace88 *face, CollCastState *query)
         if (face->vertexCount12 == 4) { EDGE_TEST(3); }
 #undef EDGE_TEST
     }
-    return query->nNearestHit = query->nCandidateT;
+    return query->nearestHit78 = query->candidateT6c;
 reject:
-    query->nCandidateT = -4096;
+    query->candidateT6c = -4096;
     return -4096;
 }

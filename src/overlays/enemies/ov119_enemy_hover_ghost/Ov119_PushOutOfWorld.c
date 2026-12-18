@@ -15,7 +15,6 @@ extern int Ov107_QuerySphereContacts(void *collision, Sphere *sphere, VecFx32 *l
 
 
 extern void ScaleVec3Fx12(int factor, const VecFx32 *source, VecFx32 *destination);
-extern long long FX_DivFx64c(int numerator, int denominator);
 
 
 static inline int scale_by_ratio(long long ratio, int value)

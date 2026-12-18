@@ -2,12 +2,7 @@
  * quad-tree nodes and their child links, face arrays, named records) and builds the faces' planes,
  * once. */
 
-#include "nitro/types.h"
-
-typedef union CollisionRelPtr {
-    u32 offset;
-    void *pointer;
-} CollisionRelPtr;
+#include "game/collision_model_blob.h"
 
 typedef struct CollisionTreeNode CollisionTreeNode;
 
@@ -29,30 +24,6 @@ typedef struct CollisionFace88 {
 typedef struct CollisionFace84 {
     u8 data[0x84];
 } CollisionFace84;
-
-typedef struct CollisionModelBlob {
-    u32 runtime00;
-    u32 runtime04;
-    u32 runtime08;
-    u32 runtime0c;
-    u8 data10[0x64];
-    u16 flags74;
-    u16 field76;
-    u16 pointerCount78;
-    u16 nodeCount7a;
-    u16 face88Count7c;
-    u16 face84Count7e;
-    u16 face84Count80;
-    u16 namedRecordCount82;
-    u8 data84[0x10];
-    CollisionRelPtr field94;
-    CollisionRelPtr pointerTable98;
-    CollisionRelPtr treeRoot9c;
-    CollisionRelPtr modelDataA0;
-    CollisionRelPtr faces84A4;
-    CollisionRelPtr faces84A8;
-    CollisionRelPtr namedRecordsAc;
-} CollisionModelBlob;
 
 extern void RoomPoly_BuildPlanesVertical(CollisionModelBlob *, CollisionFace88 *);
 extern void RoomPoly_BuildPlanes(CollisionModelBlob *, CollisionFace84 *);

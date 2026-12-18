@@ -12,6 +12,7 @@
  */
 #pragma thumb on
 
+#include <stdint.h>
 #include "nnsys/g2d/g2d_Image.h"
 #include "nnsys/g2d/load/g2d_NCE_load.h"
 #include "nnsys/g2d/load/g2d_NCL_load.h"

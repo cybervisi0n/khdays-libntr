@@ -25,8 +25,6 @@ typedef struct Ov000TileBlitRequest {
 typedef struct Ov005ResultContext { char opaque[0x4b80]; unsigned char dirtyTextBuffers; } Ov005ResultContext;
 extern Ov005ResultContext *data_ov005_0205b810;
 extern void *Ov005_FindResultRowBuffer(int, int *);
-extern void MIi_CpuCopy16(const void *, void *, unsigned int);
-extern void MIi_CpuClear16(u16, void *, unsigned int);
 void Ov005_BlitResultTilemap(int entryAddress,int draw) {
     NNSG2dScreenData *screen;
     int row;

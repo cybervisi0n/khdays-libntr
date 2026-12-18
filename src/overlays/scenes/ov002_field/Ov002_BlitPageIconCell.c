@@ -26,7 +26,6 @@ typedef struct {
 
 extern Ov002PageContext *data_ov002_0207f634;
 
-extern void MIi_CpuCopy16(const void *pSrc, void *pDst, unsigned int nSize);
 
 void Ov002_BlitPageIconCell(int nCell, int nSlot)
 {

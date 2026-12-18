@@ -28,7 +28,6 @@ struct SpinState {
 extern char *Ov107_FindNearestObject(char *pSelf, int nFlags);
 
 
-extern long long FX_DivFx64c(int nNum, int nDen);
 
 
 void Ov128_UpdateChaseFacing(struct SpinState *pState)

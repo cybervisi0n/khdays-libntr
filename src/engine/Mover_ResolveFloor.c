@@ -18,34 +18,14 @@
 
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "game/actor_record.h"
+#include "game/collision_object.h"
 #include <nitro/fx/fx_vec.h>
-
-typedef struct CollCastParams {
-    VecFx32 *origin;                    /* +0x00 */
-    VecFx32 *direction;                 /* +0x04 */
-    fx32 radius;                        /* +0x08 */
-    u16 directionIsUnit;                /* +0x0c */
-    u16 flags;                          /* +0x0e */
-    void *exclude;                      /* +0x10 */
-} CollCastParams;
 
 typedef struct FloorNode {
     char pad000[0x158];
     int moving;                         /* +0x158 */
 } FloorNode;
-
-typedef struct FloorObject {
-    char pad00[0x28];
-    FloorNode *node;                    /* +0x28 */
-} FloorObject;
-
-typedef struct HitRecord {
-    void *model;                        /* +0x00 */
-    char *face;                         /* +0x04 */
-    FloorObject *obj;                   /* +0x08 */
-    fx32 distance;                      /* +0x0c */
-    int rest[34];
-} HitRecord;
 
 typedef struct Rider {
     char pad000[0x20];
@@ -74,7 +54,7 @@ typedef struct Mover {
     fx32 maxFall;                       /* +0x040 */
     s16 height;                         /* +0x044 */
     s16 active;                         /* +0x046 */
-    HitRecord floorHit;                 /* +0x048 */
+    struct unk_struct_Actor_GetRecord floorHit;                 /* +0x048 */
     VecFx32 floorPt;                    /* +0x0e0 */
     int floorState;                     /* +0x0ec */
     char pad0f0[0x43c - 0xf0];
@@ -85,11 +65,10 @@ extern const VecFx32 data_02041dc8;     /* {0, 0, 0} */
 extern const s16 data_0203d210[];       /* sin/cos pairs */
 
 extern void *GetTrackEntryBase(int index);  /* collision world */
-extern HitRecord *Collision_RunRayCast(void *world, CollCastParams *params);
 extern void Vec3ScaleAddQ27(fx32 t, const VecFx32 *dir, const VecFx32 *origin, VecFx32 *out);
 extern void VecFx32FromVecS16(void *model, char *face, VecFx32 *normal);
 extern Rider *GetEntryField20ByIndex(int index);
-extern int IsField1cEqualData42910(FloorObject *obj);     /* sliding floor? */
+extern void (*data_02042910[])(void);
 extern int GetFrameRateMode(void);         /* 0: 30 fps, 1: 20 fps, 2: 60 fps */
 
 
@@ -101,7 +80,7 @@ static inline fx32 MulRound(fx32 a, fx32 b) { return (fx32)(((s64)a * b + 0x800)
 
 int Mover_ResolveFloor(VecFx32 *pos, Mover *mover, fx32 *fall)
 {
-    HitRecord snapshot;
+    struct unk_struct_Actor_GetRecord snapshot;
     VecFx32 base;
     VecFx32 normal = data_02041dc8;
     CollCastParams params;
@@ -127,7 +106,7 @@ int Mover_ResolveFloor(VecFx32 *pos, Mover *mover, fx32 *fall)
     int i;
     int count;
     int steep;
-    HitRecord *hit;
+    struct unk_struct_Actor_GetRecord *hit;
 
     if (mover->active < 0) {
         return 0;
@@ -181,7 +160,7 @@ int Mover_ResolveFloor(VecFx32 *pos, Mover *mover, fx32 *fall)
                     }
                     if (i == 0) {
                         found = 1;
-                        VecFx32FromVecS16(hit->model, hit->face + 0x14, &normal);
+                        VecFx32FromVecS16(hit->model, (char *)hit->face + 0x14, &normal);
                         if (normal.y < 0xf33) {
                             steep = 1;
                         }
@@ -217,7 +196,7 @@ int Mover_ResolveFloor(VecFx32 *pos, Mover *mover, fx32 *fall)
         fx32 dropOffset;
         int slid;
         int carried;
-        FloorObject *obj;
+        CollisionObject *obj;
         fx32 floorY;
 
         params.origin = &origin2;
@@ -232,13 +211,13 @@ int Mover_ResolveFloor(VecFx32 *pos, Mover *mover, fx32 *fall)
             }
             snapshot = *hit;
         }
-        obj = snapshot.obj;
+        obj = snapshot.object;
         if (obj != 0) {
             mover->floorState = 1;
             floorY = bestPt.y;
             if (pos->y - floorY < 0x400) {
                 int k;
-                FloorNode *node = obj->node;
+                FloorNode *node = ((FloorNode *)obj->owner);
 
                 if (node->moving == 0) {
                     onPlatform = 1;
@@ -256,10 +235,10 @@ int Mover_ResolveFloor(VecFx32 *pos, Mover *mover, fx32 *fall)
                         }
                     }
                 }
-                if (IsField1cEqualData42910(obj)) {
+                if ((const void *)obj->vtable1c == (const void *)data_02042910) {
                     mover->flags &= ~4;
                     mover->speedY = 0;
-                    VecFx32FromVecS16(snapshot.model, snapshot.face + 0x14, &normal);
+                    VecFx32FromVecS16(snapshot.model, (char *)snapshot.face + 0x14, &normal);
                     if (!(mover->flags & 0x80)) {
                         if (normal.x == 0 && normal.z == 0) {
                             int angle = mover->owner->angle >> 4;

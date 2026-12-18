@@ -27,7 +27,6 @@ struct Bits40 { int bit0 : 1; int bit1 : 1; };
 struct hw60 { unsigned short lo : 8, hi : 8; };
 struct w8 { unsigned int lo : 8, rest : 24; };
 
-extern long long FX_DivFx64c(int num, int den);
 extern long long func_020201b8(long long a, long long b);
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
 extern int *List_First(int list);

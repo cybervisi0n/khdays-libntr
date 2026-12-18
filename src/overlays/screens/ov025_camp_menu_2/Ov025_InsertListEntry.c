@@ -23,7 +23,6 @@ typedef struct {
 
 extern char *NNSi_FndAllocFromDefaultExpHeap(int size);
 extern int   Wcslen(short *s);
-extern void  MIi_CpuCopy16(const void *src, void *dest, unsigned int size);
 
 
 

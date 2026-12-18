@@ -38,25 +38,13 @@
  *     components chained. Using VEC_Set there instead costs 8 bytes.
  */
 
+#include <string.h>
+
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
+#include "game/actor_record.h"
+#include "game/collision_object.h"
 #include "game/engine.h"
-
-typedef struct CollCastParams {
-    VecFx32 *origin;
-    VecFx32 *direction;
-    fx32 radius;
-    u16 directionIsUnit;
-    u16 flags;
-    void *exclude;
-} CollCastParams;
-
-typedef struct CollisionHit {
-    void *model;
-    void *face;
-    int unknown08;
-    fx32 distance;
-} CollisionHit;
 
 /* Wholesale copy of the collision system's cast-state record. Only its size is
  * known: 0x98 bytes, the gap between self+0x2e8 and self+0x380. */
@@ -65,8 +53,6 @@ typedef struct HitSnapshot {
 } HitSnapshot;
 
 extern void *GetTrackEntryBase(int idx);
-extern CollisionHit *Collision_CastNearest(void *world, CollCastParams *params);
-extern CollisionHit *Collision_RunRayCast(void *world, CollCastParams *params);
 
 
 
@@ -78,7 +64,7 @@ int Actor_ResolveGround(VecFx32 *pos, int *self, int *pOut)
     int flags;
     int record;
     void *world;
-    CollisionHit *hit;
+    struct unk_struct_Actor_GetRecord *hit;
     int isSolid;
     fx32 depth;
     fx32 baseHeight;
@@ -134,10 +120,10 @@ int Actor_ResolveGround(VecFx32 *pos, int *self, int *pOut)
         hit = Collision_CastNearest(world, &params);
 
         if (hit != 0) {
-            *(HitSnapshot *)((char *)self + 0x2e8) = *(HitSnapshot *)hit;
+            memcpy((char *)self + 0x2e8, hit, sizeof(HitSnapshot));
             Vec3ScaleAddQ27(hit->distance, &direction, &origin,
                           (VecFx32 *)((char *)self + 0x380));
-            if (hit->unknown08 != 0) {
+            if (hit->object != 0) {
                 self[0xe3] = 1;                         /* +0x38c */
             } else {
                 self[0xe3] = 2;

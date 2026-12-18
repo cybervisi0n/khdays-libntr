@@ -30,7 +30,6 @@ extern int Ov107_QuerySphereContacts(void *collision, SphereFx32 *sphere,
 
 extern void ScaleVec3Fx12(int factor, const VecFx32 *source,
                           VecFx32 *destination);
-extern long long FX_DivFx64c(int numerator, int denominator);
 
 extern CollisionHit *Collision_CastRayEx(void *collision, VecFx32 *origin,
                                    VecFx32 *direction, void *filter);

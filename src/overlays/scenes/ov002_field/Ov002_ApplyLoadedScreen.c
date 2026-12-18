@@ -43,7 +43,6 @@ extern void Ov002_DestroyOwnedEntry(Ov002LoadNode *pNode, int bFreeOwned);
 
 extern u16 *Ov002_GetItemResource(int nItemId);
 extern void Ov002_SelectEntry(int nItemId);
-extern void MIi_CpuCopyFast(const void *pSrc, void *pDst, unsigned int nSize);
 
 void Ov002_ApplyLoadedScreen(Ov002LoadNode *pNode)
 {

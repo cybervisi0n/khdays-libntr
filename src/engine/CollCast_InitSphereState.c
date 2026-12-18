@@ -2,46 +2,14 @@
  * the direction, and resets the nearest hit and the shared hit record. */
 
 #include "nitro/types.h"
+#include "game/collision_cast_state.h"
+#include "game/actor_record.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_vec.h"
 
-typedef struct CollCastParams {
-    VecFx32 *origin;
-    VecFx32 *direction;
-    s32 radius;
-    u16 directionIsUnit;
-    u16 flags;
-    void *exclude;
-} CollCastParams;
-
-typedef struct CollCastState {
-    u32 mode00;
-    u8 pad04[0x1c - 0x04];
-    VecFx32 direction1c;
-    VecFx32 origin28;
-    u8 pad34[0x44 - 0x34];
-    VecFx32 unitDirection44;
-    s32 directionLength50;
-    u8 pad54[0x74 - 0x54];
-    s32 radius74;
-    s32 nearestHit78;
-    u8 pad7c[0x84 - 0x7c];
-    void *exclude84;
-    u16 flags88;
-    u16 pad8a;
-} CollCastState;
-
-typedef struct CollisionHitRecord {
-    void *model;
-    void *face;
-    void *object;
-    s32 distance;
-} CollisionHitRecord;
 
 
-extern CollisionHitRecord data_027e0764;
-
-void CollCast_InitSphereState(CollCastState *state, CollCastParams *params)
+void CollCast_InitSphereState(CollCastState *state, const CollCastParams *params)
 {
     state->mode00 = params->directionIsUnit;
     state->origin28 = *params->origin;

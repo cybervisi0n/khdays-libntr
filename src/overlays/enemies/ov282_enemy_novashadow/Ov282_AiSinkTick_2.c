@@ -8,7 +8,6 @@
 #include "game/enemy_common.h"
 
 extern int Ov107_BuildAndSendUpdate(int a, int b, int c, int d);
-extern long long FX_DivFx64c(int num, int denom);
 extern void SetIndexedSlot(int self, int idx, int cb);
 
 void Ov282_AiSinkTick_2(int *self) {

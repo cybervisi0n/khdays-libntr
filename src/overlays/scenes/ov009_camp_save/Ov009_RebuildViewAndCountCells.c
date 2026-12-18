@@ -29,7 +29,6 @@
 
 extern void Ov009_ClearStateFreeLists(int *self);
 extern int Ov009_LookupTypeCode(int a);
-extern void MIi_CpuCopy32(const void *src, void *dst, unsigned int n);
 extern void Ov009_LayoutPanelEntry(int *self, int a, void *node, int idx);
 extern void Ov009_FoldPanelIntoTally(int *self, int base, unsigned long long covered, unsigned long long *m);
 

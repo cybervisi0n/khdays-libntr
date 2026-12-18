@@ -1,19 +1,11 @@
 
 #include "nitro/types.h"
+#include "game/ov002_collision.h"
+#include "game/collision_cast_state.h"
 #include "nitro/fx/fx.h"
 
 #include "nitro/fx/fx_vec.h"
 #include "stubs.h"
-typedef struct {
-    VecFx32 *pOrigin;   /* +0x00 */
-
-
-    VecFx32 *pDir;      /* +0x04 */
-    int nRadius;        /* +0x08, left alone by a ray cast */
-    u16 wDirIsUnit;     /* +0x0c */
-    u16 wFlags;         /* +0x0e */
-    void *pExclude;     /* +0x10 */
-} CollCastParams;       /* 0x14 */
 
 /* Index of the session's local player, or its delegate. */
 extern int QueryActiveStateOrDelegate(void);
@@ -23,13 +15,8 @@ extern int Ov022_GetEntryField66(int nPlayer);
 extern void *GetTrackEntryBase(int nWorldId);
    /* normalise */
 /* Cast one ray; returns the shared hit record, or 0 when nothing was hit. */
-extern int *Collision_RunRayCast(void *pWorld, CollCastParams *pParams);
-extern int Ov002_CollCastResolvePassThrough(void *bSphereCast, int *pHit, void *pUnusedPos,
-                               VecFx32 *pUnitDir, VecFx32 *pDispParam,
-                               VecFx32 *pOriginParam, void *pUnusedMotion,
-                               VecFx32 *pHitPos, int *ppPassOwner);
 /* Surface normal of one face, from its three vertex indices. */
-extern void VecFx32FromVecS16(int nModel, const short *pIndices, VecFx32 *pOut);
+extern void VecFx32FromVecS16(void *model, const short *pIndices, VecFx32 *pOut);
 
 /* Cast a ray from pStart along pMotion and report the first surface it cannot
  * pass through, ignoring anything close to horizontal.
@@ -49,14 +36,14 @@ int Ov002_CastRayAlongMotion(VecFx32 *pStart, VecFx32 *pMotion, void *pHitPos,
     VecFx32 vOrigin;
     VecFx32 vDir;
     VecFx32 vUnitDir;
-    CollCastParams params;
+    CollCastParams params = {0};
     VecFx32 vNormal;
     void *pPassOwner;
     int nTry;
     void *pWorld;
     int nPlayer;
     int nWorldId;
-    int *pHit;
+    struct unk_struct_Actor_GetRecord *pHit;
 
     nPlayer = QueryActiveStateOrDelegate();
     nWorldId = Ov022_GetEntryField66(nPlayer);
@@ -77,20 +64,20 @@ int Ov002_CastRayAlongMotion(VecFx32 *pStart, VecFx32 *pMotion, void *pHitPos,
     VEC_NormalizeRet(pMotion, &vUnitDir);
 
     for (nTry = 0; nTry < 3; nTry++) {
-        params.pOrigin = &vOrigin;
-        params.pDir = &vDir;
-        params.wDirIsUnit = 0;
-        params.wFlags = 0xf;
-        params.pExclude = pPassOwner;
+        params.origin = &vOrigin;
+        params.direction = &vDir;
+        params.directionIsUnit = 0;
+        params.flags = 0xf;
+        params.exclude = pPassOwner;
         pHit = Collision_RunRayCast(pWorld, &params);
         if (pHit == 0) {
             return 0;
         }
-        if (Ov002_CollCastResolvePassThrough((void *)0, pHit, pStart, &vUnitDir, &vDir,
+        if (Ov002_CollCastResolvePassThrough(0, pHit, pStart, &vUnitDir, &vDir,
                                 &vOrigin, pMotion, pHitPos,
-                                (int *)&pPassOwner) != 0) {
-            if (pOutNormal != 0 && pHit[1] != 0) {
-                VecFx32FromVecS16(pHit[0], (const short *)(pHit[1] + 0x14),
+                                &pPassOwner) != 0) {
+            if (pOutNormal != 0 && pHit->face != 0) {
+                VecFx32FromVecS16(pHit->model, (const short *)((const u8 *)pHit->face + 0x14),
                               &vNormal);
                 VEC_Normalize(&vNormal, &vNormal);
                 if (vNormal.y < 0x100 && vNormal.y > -0x100) {

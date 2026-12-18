@@ -35,7 +35,6 @@ extern const int data_ov002_0207ec28;
 extern u8 data_0204c240;
 
 extern void *G2S_GetBG1ScrPtr(void);
-extern void MIi_CpuCopy16(const void *src, void *dst, unsigned int size);
 
 extern void TileSurface_InitAndUpload4bpp(void *pCtx, const void *pCfg);
 extern int TileSurface_AddCanvas(void *pCtx, int nIndex);

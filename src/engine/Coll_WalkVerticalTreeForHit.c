@@ -1,29 +1,10 @@
 /* Single-path quadtree traversal for a vertical collision ray. */
 
 #include "nitro/types.h"
+#include "game/collision_object.h"
+#include "game/actor_record.h"
 
 typedef struct CollisionFace88 CollisionFace88;
-typedef struct CollCastState CollCastState;
-typedef struct CollisionObject CollisionObject;
-
-typedef struct CollisionObjectVtable {
-    void *slot00;
-    void *slot04;
-    s32 (*test08)(CollisionObject *, CollCastState *);
-    void *slot0c;
-    void (*finish10)(CollisionObject *, CollCastState *, void *);
-} CollisionObjectVtable;
-
-struct CollisionObject {
-    void *field00;
-    CollisionObject *next04;
-    u8 pad08[0x1c - 0x08];
-    CollisionObjectVtable *vtable1c;
-    u16 field20;
-    u16 rejectMask22;
-    u32 field24;
-    u32 rejectId28;
-};
 
 typedef struct CollisionNode {
     u16 flags00;
@@ -41,19 +22,6 @@ struct CollisionFace88 {
     u8 rest14[0x88 - 0x14];
 };
 
-struct CollCastState {
-    u32 flags00;
-    CollisionFace88 *faces04;
-    u8 pad08[0x34 - 0x08];
-    s32 bound34;
-    s32 bound38;
-    s32 bound3c;
-    s32 bound40;
-    u8 pad44[0x84 - 0x44];
-    u32 rejectId84;
-    u16 rejectMask88;
-};
-
 typedef struct CollisionTraversalFrame {
     s16 childIndex00;
     u16 nodeFlags02;
@@ -62,14 +30,7 @@ typedef struct CollisionTraversalFrame {
     s32 size0c;
 } CollisionTraversalFrame;
 
-typedef struct CollisionHitRecord {
-    u32 pad00[2];
-    CollisionObject *object08;
-} CollisionHitRecord;
-
 extern s32 Coll_MeasureFaceDepth(CollisionFace88 *, CollCastState *);
-extern u8 data_027e0774[];
-extern CollisionHitRecord data_027e0764;
 extern CollisionTraversalFrame *data_027e06e0;
 
 void *Coll_WalkVerticalTreeForHit(CollisionNode *node, CollCastState *query)
@@ -77,7 +38,6 @@ void *Coll_WalkVerticalTreeForHit(CollisionNode *node, CollCastState *query)
     void *hit = 0;
     CollisionFace88 *face;
     CollisionObject *object;
-    /* Reused for the accepted object address, then the frame X coordinate. */
     u32 workValue;
     s32 frameSize;
     CollisionTraversalFrame *frame;
@@ -86,7 +46,6 @@ void *Coll_WalkVerticalTreeForHit(CollisionNode *node, CollCastState *query)
     CollisionTraversalFrame *nextFrame;
     u16 faceFlags;
     u16 rejectMask;
-    s32 rejectId;
     s32 quarter;
     for (;;) {
         if (node->firstFace02 >= 0) {
@@ -101,24 +60,23 @@ void *Coll_WalkVerticalTreeForHit(CollisionNode *node, CollCastState *query)
             } while ((faceFlags & 0x8000) == 0);
         }
 
-        if ((query->flags00 & 1) == 0) {
-            rejectId = (s32)query->rejectId84;
-            rejectMask = query->rejectMask88;
-            workValue = 0;
+        if ((query->mode00 & 1) == 0) {
+            CollisionObject *accepted = 0;
+            rejectMask = query->flags88;
             object = node->objects08;
             while (object != 0) {
-                if (object->rejectId28 != (u32)rejectId &&
+                if (object->owner != query->exclude84 &&
                     (object->rejectMask22 & rejectMask) == 0 &&
                     object->vtable1c->test08(object, query) >= 0) {
-                    workValue = (u32)object;
+                    accepted = object;
                 }
                 object = object->next04;
             }
-            if (workValue != 0) {
-                hit = data_027e0774;
-                ((CollisionObject *)workValue)->vtable1c->finish10(
-                    (CollisionObject *)workValue, query, hit);
-                data_027e0764.object08 = (CollisionObject *)workValue;
+            if (accepted != 0) {
+                hit = data_027e0764.inlineFace;
+                accepted->vtable1c->finish10(
+                    accepted, query, hit);
+                data_027e0764.object = accepted;
             }
         }
 
@@ -129,10 +87,10 @@ void *Coll_WalkVerticalTreeForHit(CollisionNode *node, CollCastState *query)
         workValue = frame->centerX04;
         nextFrame = frame + 1;
         quarter = frameSize / 4;
-        if (query->bound34 < (s32)workValue) {
-            child = query->bound38 < frame->centerZ08 ? 0 : 2;
+        if (query->minX34 < (s32)workValue) {
+            child = query->minZ38 < frame->centerZ08 ? 0 : 2;
         } else {
-            child = query->bound38 < frame->centerZ08 ? 1 : 3;
+            child = query->minZ38 < frame->centerZ08 ? 1 : 3;
         }
         if ((nodeFlags & (0x1001 << child)) == 0) break;
         switch (child) {

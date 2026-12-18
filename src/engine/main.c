@@ -32,6 +32,7 @@
 #include "nitro/os.h"
 
 #include "game/scene.h"
+#include "game/boot_state.h"
 #include "game/heap.h"
 typedef u32 FSOverlayID;
 
@@ -87,10 +88,6 @@ extern unsigned char gPauseMode;   /* display mode byte (0/1/2)                *
 extern unsigned char gObjSystem;   /* frame-rate/skip mode byte                */
 extern void         *gBootTaskClass;       /* root task class descriptor           */
 
-/* scene-render state struct @ data_020442a0: +0x00 u8 displays off (lid closed), +0x04 handle */
-struct SceneState { unsigned char phase; unsigned char _p[3]; int handle; };
-extern struct SceneState data_020442a0;
-
 /* the ARM7's X/Y word @ 0x027fffa8: X, Y and debug in bits 10, 11 and 13 (active low), the
  * hinge in bit 15 (1 = lid closed) */
 #define ARM7_KEYS  (*(volatile unsigned short *)0x027fffa8)
@@ -130,8 +127,8 @@ void NitroMain(void) {
 
     /* --- 3. boot resource tables + root/boot task --- */
     func_02016264(&data_027e0350);
-    data_020442a0.handle = (int)AllocFromExpHeapWrapper(FS_TryLoadTable(0, 0), gMainHeap);
-    FS_TryLoadTable((void*)data_020442a0.handle, FS_TryLoadTable(0, 0));
+    data_020442a0.fileTable = AllocFromExpHeapWrapper(FS_TryLoadTable(0, 0), gMainHeap);
+    FS_TryLoadTable(data_020442a0.fileTable, FS_TryLoadTable(0, 0));
     Obj_InitSystem();
     data_0204c215 = 0;
     Callbacks_Init();

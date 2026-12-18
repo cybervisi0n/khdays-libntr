@@ -267,8 +267,6 @@ typedef struct WMMpRecvHeader {
     WMMpRecvData data[1];
 } WMMpRecvHeader;
 
-#include "simulator/sim_net.h"
-
 /* wm_system.c file statics, one .bss block: wmInitialized (u16) then wm9buf. */
 extern u16 data_ov105_020bfa20;
 #define wmInitialized data_ov105_020bfa20

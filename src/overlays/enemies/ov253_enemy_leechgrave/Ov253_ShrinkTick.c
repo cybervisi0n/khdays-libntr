@@ -5,7 +5,6 @@
 
 #include "nitro/fx/fx_cp.h"
 
-extern long long FX_DivFx64c(int num, int den);
 extern void SetIndexedSlot(int *node, int slot, void *cb);
 
 void Ov253_ShrinkTick(int *node) {

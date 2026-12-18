@@ -1,4 +1,6 @@
 #include "stubs.h"
+#include "game/collision_object.h"
+#include "game/actor_record.h"
 #include "nitro/types.h"
 #include "game/engine.h"
 
@@ -6,7 +8,7 @@
 #pragma push
 #pragma opt_lifetimes off
 #pragma pop
-typedef struct Ov002Vec3 { int x, y, z; } Ov002Vec3;
+typedef VecFx32 Ov002Vec3;
 typedef struct Ov002PieceClass { char pad000[0x4c]; u16 wClassFlags; } Ov002PieceClass;
 typedef struct Ov002PieceElement { char pad000[8]; Ov002PieceClass *pOwner; } Ov002PieceElement;
 typedef struct Ov002SpotActionOwner {
@@ -56,14 +58,6 @@ typedef struct HitInfo {
     int nPlaneDistance;
 } HitInfo;
 typedef struct HitPassOwner { char pad000[0x158]; Ov002PieceElement *pElement; } HitPassOwner;
-typedef struct HitState { char pad000[0x28]; HitPassOwner *pPassOwner; } HitState;
-typedef struct Hit { void *pModel; HitInfo *pInfo; HitState *pState; int nNearestHit; } Hit;
-typedef struct CollCastParams {
-    Ov002Vec3 *pOrigin, *pDir;
-    int nRadius;
-    u16 wDirIsUnit, wFlagE;
-    void *pExtra;
-} CollCastParams;
 typedef struct SinCos { s16 nSin, nCos; } SinCos;
 extern Ov002SpotHolder data_ov002_0207fa28;
 extern SinCos data_0203d210[];
@@ -76,15 +70,8 @@ extern int Ov002_GetCtxTableByte(int);
 extern void Ov002_ReleaseSlotOwner(Ov002Spawned *);
 extern void Ov002_PlaceSlotMarkerOnGround(Ov002Spawned *);
 extern Ov002Vec3 *Ov002_GetElementVelocity(Ov002PieceElement *);
-/* Defined taking argument 0 as int: declared narrower here, which is what makes mwcc truncate the
- * argument at the call as the ROM does (declared as defined, the code comes out different). */
 
 
-extern Hit *EntityMgr_RayCastWithParams(u16, CollCastParams *);
-/* Defined taking the first argument as int: declared narrower here, which is what makes mwcc
- * convert the argument at the call as the ROM does (declared as defined, the code comes out
- * different). */
-extern Hit *EntityMgr_SphereCastWithParams(u16, CollCastParams *);
 static inline int MulRound(int a, int b) { return (int)(((s64)a * b + 0x800) >> 12); }
 static inline int Abs(int a) { return a < 0 ? -a : a; }
 
@@ -100,7 +87,7 @@ void Ov002_UpdateSpawnedSpots(void)
     int nCtx;
     int nScale;
     Ov002PieceElement *pOldGround;
-    CollCastParams params;
+    CollCastParams params = {0};
     Ov002Vec3 vBlend, vDirection, vAttract;
     Ov002Vec3 vOrigin, vDown, vBounceNormal;
     Ov002Vec3 vGroundNormal, vGround, vNegative, vReflected;
@@ -109,8 +96,8 @@ void Ov002_UpdateSpawnedSpots(void)
     Ov002Spawned *pNext;
     Ov002PieceElement *pElement;
     int nSlot;
-    Hit *pHit;
-    HitState *pGroundState;
+    struct unk_struct_Actor_GetRecord *pHit;
+    CollisionObject *pGroundState;
     HitInfo *pGroundInfo;
     HitInfo *pWallInfo;
     Ov002Vec3 *pGroundVelocity;
@@ -127,9 +114,9 @@ void Ov002_UpdateSpawnedSpots(void)
     Ov002SpotStage *const pStage = data_ov002_0207fa28.pStage;
     nCtx = 0;
     if (pStage->nUpdateHold != 0) return;
-    params.wFlagE = 0xf;
-    params.wDirIsUnit = 0;
-    params.pExtra = 0;
+    params.flags = 0xf;
+    params.directionIsUnit = 0;
+    params.exclude = 0;
     pCtxWalk = pStage;
     for (; nCtx < 24; nCtx++, pCtxWalk = (Ov002SpotStage *)((char *)pCtxWalk + 0x184)) {
         nSlot = Ov002_GetCtxTableByte(nCtx);
@@ -180,12 +167,12 @@ void Ov002_UpdateSpawnedSpots(void)
                     vDown.z = 0;
                     vDown.x = 0;
                     vDown.y = -0x4000;
-                    params.pDir = &vDown;
-                    params.pOrigin = &vOrigin;
+                    params.direction = &vDown;
+                    params.origin = &vOrigin;
                     pHit = EntityMgr_RayCastWithParams((u16)nSlot, &params);
                     pRow->pGroundElement = 0;
                     if (pHit != 0) {
-                        if (pHit->pState != 0 && (pElementResting = pHit->pState->pPassOwner->pElement) != 0) {
+                        if (pHit->object != 0 && pHit->object->owner != 0 && (pElementResting = ((HitPassOwner *)pHit->object->owner)->pElement) != 0) {
                             pGroundVelocity = Ov002_GetElementVelocity(pElementResting);
                             if (pGroundVelocity != 0) VEC_Add((const VecFx32 *)&pRow->vPos, (const VecFx32 *)pGroundVelocity, (VecFx32 *)&pRow->vPos);
                             pRow->pGroundElement = pElementResting;
@@ -201,19 +188,19 @@ void Ov002_UpdateSpawnedSpots(void)
             }
             vOrigin = pRow->vPos;
             vOrigin.y -= pRow->nSpeed;
-            params.pDir = &pRow->vVel;
-            params.pOrigin = &vOrigin;
-            params.nRadius = pRow->nSpeed + 0x100;
+            params.direction = &pRow->vVel;
+            params.origin = &vOrigin;
+            params.radius = pRow->nSpeed + 0x100;
             pHit = EntityMgr_RayCastWithParams((u16)nSlot, &params);
             if (pHit != 0) {
-                pGroundState = pHit->pState;
-                pGroundInfo = pHit->pInfo;
-                nGroundFraction = pHit->nNearestHit;
+                pGroundState = pHit->object;
+                pGroundInfo = pHit->face;
+                nGroundFraction = pHit->distance;
             } else nGroundFraction = -1;
             pHit = EntityMgr_SphereCastWithParams((u16)nSlot, &params);
             if (pHit != 0) {
-                pWallInfo = pHit->pInfo;
-                nWallFraction = pHit->nNearestHit;
+                pWallInfo = pHit->face;
+                nWallFraction = pHit->distance;
             } else nWallFraction = -1;
             if (nGroundFraction < 0 && nWallFraction < 0) {
                 if (pStage->bCheckMovingPlatforms != 0) {
@@ -224,22 +211,22 @@ void Ov002_UpdateSpawnedSpots(void)
                     vDown.z = 0;
                     vDown.x = 0;
                     vDown.y = -0x4000;
-                    params.pDir = &vDown;
-                    params.pOrigin = &vOrigin;
+                    params.direction = &vDown;
+                    params.origin = &vOrigin;
                     pHit = EntityMgr_RayCastWithParams((u16)nSlot, &params);
-                    if (pHit != 0 && pHit->pState != 0 &&
-                        (pElement = pHit->pState->pPassOwner->pElement) != 0 &&
+                    if (pHit != 0 && pHit->object != 0 && pHit->object->owner != 0 &&
+                        (pElement = ((HitPassOwner *)pHit->object->owner)->pElement) != 0 &&
                         pElement->pOwner->wClassFlags == 0x13) {
                         pRow->pGroundElement = pElement;
                         if (pElement == pOldGround) {
-                            Vec3ScaleAddQ27(pHit->nNearestHit, (const VecFx32 *)&vDown, (const VecFx32 *)&vOrigin, (VecFx32 *)&vOrigin);
+                            Vec3ScaleAddQ27(pHit->distance, (const VecFx32 *)&vDown, (const VecFx32 *)&vOrigin, (VecFx32 *)&vOrigin);
                             if (vOrigin.y >= pRow->vPos.y) {
                                 pGroundVelocity = Ov002_GetElementVelocity(pElement);
                                 pRow->vPos.y = vOrigin.y;
-                                nDot = VEC_DotProductFx16((const VecFx32 *)&pRow->vVel, (const VecFx16 *)&pHit->pInfo->nX);
-                                vBounceNormal.x = pHit->pInfo->nX;
-                                vBounceNormal.y = pHit->pInfo->nY;
-                                vBounceNormal.z = pHit->pInfo->nZ;
+                                nDot = VEC_DotProductFx16((const VecFx32 *)&pRow->vVel, (const VecFx16 *)&((const HitInfo *)pHit->face)->nX);
+                                vBounceNormal.x = ((const HitInfo *)pHit->face)->nX;
+                                vBounceNormal.y = ((const HitInfo *)pHit->face)->nY;
+                                vBounceNormal.z = ((const HitInfo *)pHit->face)->nZ;
                                 VEC_MultAdd(-2 * nDot, (const VecFx32 *)&vBounceNormal, (const VecFx32 *)&pRow->vVel, (VecFx32 *)&pRow->vVel);
                                 if (pRow->vVel.y < 0) pRow->vVel.y = -pRow->vVel.y;
                                 if (pGroundVelocity != 0 && pGroundVelocity->y > 0)
@@ -254,7 +241,7 @@ void Ov002_UpdateSpawnedSpots(void)
             } else if (nGroundFraction >= 0 && (nWallFraction < 0 || nGroundFraction <= nWallFraction)) {
                 vGround = pRow->vPos;
                 pRow->pGroundElement = 0;
-                if (pGroundState != 0 && (pElementGround = pGroundState->pPassOwner->pElement) != 0) {
+                if (pGroundState != 0 && pGroundState->owner != 0 && (pElementGround = ((HitPassOwner *)pGroundState->owner)->pElement) != 0) {
                     pGroundVelocity = Ov002_GetElementVelocity(pElementGround);
                     if (pGroundVelocity != 0 && pGroundVelocity->y > 0) vGround.y += pGroundVelocity->y;
                     pRow->pGroundElement = pElementGround;

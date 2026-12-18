@@ -45,11 +45,18 @@ struct MobiClipAudioTrack;
 struct MobiClipBlitRequest;
 struct MobiClipDeblockRequest;
 
+#ifdef SDK_ARM9
+static void missing_game_function(const char *name)
+{
+    OS_Panic("khdays: %s is not implemented\n", name);
+}
+#else
 static _Noreturn void missing_game_function(const char *name)
 {
     fprintf(stderr, "khdays: %s is not implemented\n", name);
     abort();
 }
+#endif
 
 #define UNPORTED(result, name, args) \
     result name args { missing_game_function(#name); }

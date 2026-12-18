@@ -31,7 +31,6 @@ typedef struct { VecFx32 center; int nRadius; } Sphere;
 extern int Ov107_FindNearestObject(int obj, int kind);
 
 extern void Ov107_BuildAndSendUpdate(int owner, int id, int mode, void *at);
-extern long long FX_DivFx64c(int num, int den);
 extern int Ov107_CollectSphereOverlaps(int owner, Sphere *sphere, int *hits);
 extern int Ov253_IdIsFree(int owner, int hit);
 

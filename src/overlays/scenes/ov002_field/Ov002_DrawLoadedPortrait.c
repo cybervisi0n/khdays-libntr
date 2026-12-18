@@ -35,7 +35,6 @@ extern int data_ov002_0207f62c;
 extern int data_0204c240;
 
 extern void GetResourceSubBlock_CHAR(int nId, void **ppOut);
-extern void MIi_CpuCopyFast(const void *pSrc, void *pDst, unsigned int nSize);
 extern void *TileSurface_AddCanvas(void *pCtx, int nFlags);
 
 extern void Ov002_DestroyOwnedEntry(void *pNode, int nMode);
