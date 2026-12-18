@@ -4,8 +4,7 @@
 #include "nitro/types.h"
 #include "game/engine.h"
 
-extern u32 OVERLAY_106_ID[1];
-#define FS_OVERLAY_ID_ov106 ((u32)(u32)&OVERLAY_106_ID)
+#define FS_OVERLAY_ID_ov106 106u
 
 typedef struct Ov022RegistrationBuffer {
     u8 payload[0x44];

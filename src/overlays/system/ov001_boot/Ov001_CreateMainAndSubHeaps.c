@@ -26,8 +26,7 @@
 #include "nitro/types.h"
 
 /* FS_EXTERN_OVERLAY(ov028) -- dsd names the absolute symbol OVERLAY_28_ID. */
-extern u32 OVERLAY_28_ID[1];
-#define FS_OVERLAY_ID_ov028 ((FSOverlayID)(u32) & (OVERLAY_28_ID))
+#define FS_OVERLAY_ID_ov028 28u
 
 
 

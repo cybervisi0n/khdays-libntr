@@ -5,8 +5,7 @@
 
 typedef u32 FSOverlayID;
 
-extern u32 OVERLAY_107_ID[1];
-#define FS_OVERLAY_ID_ov107 ((FSOverlayID)(u32) & (OVERLAY_107_ID))
+#define FS_OVERLAY_ID_ov107 107u
 
 void UnloadActorOverlay(void) {
     UnloadOverlaySync(0, FS_OVERLAY_ID_ov107);

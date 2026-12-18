@@ -121,8 +121,8 @@ extern Ov027Scene *NNSi_FndGetCurrentRootHeap(void);                /* the curre
 extern void  Ov027_SetFlag4(int nArg);                         /* Ov027_SetLeaving */
 extern void *Ov027_ConstReturn0(void);                             /* the terminal state */
 /* khdays: shared-bss */
-int data_ov027_02084360 = 0;                                        /* the fade-out frame counter */
-Ov027Scene *data_ov027_02084364 = 0;                                /* the scene work */
+extern int data_ov027_02084360;                                        /* the fade-out frame counter */
+extern Ov027Scene *data_ov027_02084364;                                /* the scene work */
 
 void *Ov027_GameOverFadeOut(void)
 {

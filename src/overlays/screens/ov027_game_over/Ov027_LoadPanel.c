@@ -138,8 +138,8 @@ extern void  Ov027_FillDrawSlot(Ov027Panel *pPanel, int nSlot, int nSrcX, int nS
                                  int nDstX, int nDstY, int nWidth, int nHeight); /* Ov027_SetPanelSlot */
 extern void  Ov027_EnqueueDisplayList(Ov027Panel *pPanel);              /* Ov027_EnqueuePanel */
 /* khdays: shared-bss */
-int data_ov027_02084360 = 0;                                        /* the fade-out frame counter */
-Ov027Scene *data_ov027_02084364 = 0;                                /* the scene work */
+extern int data_ov027_02084360;                                        /* the fade-out frame counter */
+extern Ov027Scene *data_ov027_02084364;                                /* the scene work */
 extern Ov027SessionInfo data_0204c240;
 extern char  gOv027GameoverGameoverbgPath[];                                 /* "gameover/gameoverbg_&.pbg.z" */
 

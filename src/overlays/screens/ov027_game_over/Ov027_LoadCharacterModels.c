@@ -143,8 +143,8 @@ extern void  RegisterSeqAndInit(Ov027Model *pModel, const char *pszDef, int nA, 
 extern void  Snd_RegisterSeqAndBind(Ov027AnimSlot *pSlot, Ov027Model *pModel, u32 nSource, int nHeap); /* AnimSlot_Load */
 extern void  BindAnimTrack(Ov027Model *pModel, int nTrack, Ov027AnimSlot *pSlot, int nFrame); /* Anim_PlayTrack */
 /* khdays: shared-bss */
-int data_ov027_02084360 = 0;                                        /* the fade-out frame counter */
-Ov027Scene *data_ov027_02084364 = 0;                                /* the scene work */
+extern int data_ov027_02084360;                                        /* the fade-out frame counter */
+extern Ov027Scene *data_ov027_02084364;                                /* the scene work */
 extern Ov027SessionInfo data_0204c240;
 extern Ov027PlayerRecord gPartyMembers;
 extern const char *data_ov027_02084190[];                           /* model definition per member kind */

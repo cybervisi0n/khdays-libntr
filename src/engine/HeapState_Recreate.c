@@ -12,8 +12,8 @@
 
 void HeapState_Recreate(GameHeap *heap) {
     char *old = (char *)heap->handle;
-    unsigned int size = (unsigned int)(((char **)old)[7] - old);
+    u32 size = (u32)((char *)NNS_FndGetHeapEndAddress(heap->handle) - old);
     NNS_FndDestroyExpHeap(heap->handle);
     heap->handle = NNS_FndCreateExpHeapEx(old, size, 1);
-    NNS_FndInitAllocatorForExpHeap((NNSFndAllocator *)heap->allocator, heap->handle, 4);
+    NNS_FndInitAllocatorForExpHeap(&heap->allocator, heap->handle, 4);
 }

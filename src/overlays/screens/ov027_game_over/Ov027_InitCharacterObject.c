@@ -150,8 +150,8 @@ typedef struct Ov027SessionInfo {
 
 extern int   Ov002_Slot_LoadCellFile(Ov027Object *pObject, u32 nDescriptor); /* start an object on a resource */
 /* khdays: shared-bss */
-int data_ov027_02084360 = 0;                                        /* the fade-out frame counter */
-Ov027Scene *data_ov027_02084364 = 0;                                /* the scene work */
+extern int data_ov027_02084360;                                        /* the fade-out frame counter */
+extern Ov027Scene *data_ov027_02084364;                                /* the scene work */
 extern Ov027SessionInfo data_0204c240;                                 /* session bits */
 extern const Ov027Data data_ov027_02083ee0;
 

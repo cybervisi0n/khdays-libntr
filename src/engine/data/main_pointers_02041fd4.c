@@ -1,3 +1,5 @@
+#include <nitro/gx.h>
+
 /* main .rodata pointer tables, 0x02041fd4-0x0204208c.
  *
  * 4 tables, all zero in the ROM image because every entry is a relocation;
@@ -11,31 +13,6 @@ extern void Bg_WriteSubBg0Cnt(void);
 extern void PackDisplayReg0x400000e(void);
 extern void PackDisplayReg0x400000c(void);
 extern void Bg_WriteMainBg1Cnt(void);
-extern void G2S_GetBG0ScrPtr(void);
-extern void G2S_GetBG1ScrPtr(void);
-extern void G2S_GetBG2ScrPtr(void);
-extern void G2S_GetBG3ScrPtr(void);
-extern void G2_GetBG0ScrPtr(void);
-extern void G2_GetBG1ScrPtr(void);
-extern void G2_GetBG2ScrPtr(void);
-extern void G2_GetBG3ScrPtr(void);
-extern void GXS_LoadBG0Char(void);
-extern void GXS_LoadBG0Scr(void);
-extern void GXS_LoadBG1Char(void);
-extern void GXS_LoadBG1Scr(void);
-extern void GXS_LoadBG2Char(void);
-extern void GXS_LoadBG2Scr(void);
-extern void GXS_LoadBG3Char(void);
-extern void GXS_LoadBG3Scr(void);
-extern void GXS_LoadBGPltt(void);
-extern void GX_LoadBG0Char(void);
-extern void GX_LoadBG0Scr(void);
-extern void GX_LoadBG1Char(void);
-extern void GX_LoadBG1Scr(void);
-extern void GX_LoadBG2Char(void);
-extern void GX_LoadBG2Scr(void);
-extern void GX_LoadBG3Char(void);
-extern void GX_LoadBG3Scr(void);
 
 
 void *const data_02041fd4[1] = {

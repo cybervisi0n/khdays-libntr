@@ -134,8 +134,8 @@ extern void  Ov027_EnqueueDisplayList(Ov027Panel *pPanel);              /* Ov027
 extern void *Ov027_GameOverMenu(void);                             /* Ov027_GameOverMenu */
 extern void *Ov027_GameOverIdle(void);                             /* Ov027_GameOverIdle */
 /* khdays: shared-bss */
-int data_ov027_02084360 = 0;                                        /* the fade-out frame counter */
-Ov027Scene *data_ov027_02084364 = 0;                                /* the scene work */
+extern int data_ov027_02084360;                                        /* the fade-out frame counter */
+extern Ov027Scene *data_ov027_02084364;                                /* the scene work */
 
 /* the scene work read back as a word from the root (the original's own accessor; reading it as
  * the typed field would let the compiler share the load with the loop condition) */

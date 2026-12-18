@@ -38,8 +38,8 @@ struct Scene {
 #define CURSOR_INDEX 4
 
 /* khdays: shared-bss */
-int data_ov011_0205e960 = 0;                                                  /* gOv011Cursor */
-struct Scene *data_ov011_0205e964 = 0;                                         /* gpOv011Scene */
+extern int data_ov011_0205e960;                                                  /* gOv011Cursor */
+extern struct Scene *data_ov011_0205e964;                                         /* gpOv011Scene */
 
 extern void ObjNode_InitFromDesc(void *pManager, struct ObjDesc *pDesc);              /* ObjNode_InitFromDesc */
 extern int Ov011_AllocAndRegisterObject(void *pManager, int nIndex);                     /* ov011_AllocAndRegisterObject */

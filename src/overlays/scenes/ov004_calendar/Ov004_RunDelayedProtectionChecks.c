@@ -17,7 +17,6 @@ typedef struct {
     int sourceSlotState;
 } Ov004Context;
 extern Ov004Context *data_ov004_02051384;
-extern char OVERLAY_28_ID[];
 
 extern int Ov028_DSProt_DetectNotDummy(Ov004AlarmCallback callback);
 extern int Ov028_DSProt_DetectFlashcart(Ov004AlarmCallback callback);
@@ -32,7 +31,7 @@ void Ov004_RunDelayedProtectionChecks(void)
         return;
     if (context->sourceSlotState != 2)
         return;
-    LoadOverlaySync(0, (int)OVERLAY_28_ID);
+    LoadOverlaySync(0, 28u);
     if (Ov028_DSProt_DetectNotDummy(0))
         data_ov004_02051384->lastTick += elapsed + 0x7fd88;
     if (Ov028_DSProt_DetectFlashcart(Ov004_RearmIdleAlarm)) {
@@ -43,7 +42,7 @@ void Ov004_RunDelayedProtectionChecks(void)
         data_ov004_02051384->lastTick += elapsed + 0x7fd88;
         Ov004_RearmIdleAlarm((void *)1);
     }
-    UnloadOverlaySync(0, (int)OVERLAY_28_ID);
+    UnloadOverlaySync(0, 28u);
     context = data_ov004_02051384;
     context->lastTick = OS_GetTick();
     context->transitionPhase = 3;

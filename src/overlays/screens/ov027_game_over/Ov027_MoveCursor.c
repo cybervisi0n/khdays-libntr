@@ -129,8 +129,8 @@ typedef struct Ov027SessionInfo {
 
 extern void  Ov027_DrawPanelSlotShifted(Ov027Panel *pPanel, int nSlot, int nShift); /* Ov027_DrawPanelSlotShifted */
 /* khdays: shared-bss */
-int data_ov027_02084360 = 0;                                        /* the fade-out frame counter */
-Ov027Scene *data_ov027_02084364 = 0;                                /* the scene work */
+extern int data_ov027_02084360;                                        /* the fade-out frame counter */
+extern Ov027Scene *data_ov027_02084364;                                /* the scene work */
 extern Ov027SessionInfo data_0204c240;                                 /* session bits */
 extern u16   gPadPressed;                                         /* the keys pressed this frame */
 

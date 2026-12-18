@@ -134,8 +134,8 @@ extern void  TileTextRenderer_Init(void *pText, int nLayer, void *pFont, Ov027Te
 extern void  CallVirtSlot1(void *pText, int nArg);                  /* TileTextRenderer_Clear */
 extern void  Text_UploadTileBuffer(void *pText);                            /* TileTextRenderer_Flush */
 /* khdays: shared-bss */
-int data_ov027_02084360 = 0;                                        /* the fade-out frame counter */
-Ov027Scene *data_ov027_02084364 = 0;                                /* the scene work */
+extern int data_ov027_02084360;                                        /* the fade-out frame counter */
+extern Ov027Scene *data_ov027_02084364;                                /* the scene work */
 extern char  gOv027TextFontEu10AllPath[];                                 /* "/text/font_eu_10all.nftr" */
 extern u8    data_02042958[];                                       /* the text palette */
 

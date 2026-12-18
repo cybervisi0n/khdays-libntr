@@ -12,7 +12,7 @@ typedef struct LangPath {
     char *buf;                          /* +0x04 */
 } LangPath;
 
-extern LangPath gLangPath;
+LangPath gLangPath;
 extern void *gMainHeap;
 
 void Msg_SetLanguage(int language, int unused) {

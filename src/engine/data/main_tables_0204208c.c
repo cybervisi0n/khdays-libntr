@@ -5,10 +5,10 @@
 /* main .rodata 0x0204208c-0x02042124: NNS G3D material masks, matrix/quaternion helper constants
  * and the class descriptor of the session's transfer-channel task. */
 
-typedef struct VecFx16 {
+typedef struct PaddedVecFx16 {
     fx16 x, y, z;
     fx16 pad;
-} VecFx16;
+} PaddedVecFx16;
 
 /* Quaternion as the game stores it: w first, then the vector part. */
 typedef struct Quat {
@@ -35,7 +35,7 @@ const u8 data_020420ac[9][4] = {
 };
 
 /* The unit Y axis as a VecFx16 (RoomPoly_BuildPlanesVertical). */
-const VecFx16 data_020420d0 = { 0, 0x1000, 0, 0 };
+const PaddedVecFx16 data_020420d0 = { 0, 0x1000, 0, 0 };
 
 /* Rotation quaternion {w 0, x sqrt(1/2), y sqrt(1/2), z 0}: half a turn about the (1, 1, 0)
  * diagonal, applied by Mtx33_ApplyFixedRotation. */

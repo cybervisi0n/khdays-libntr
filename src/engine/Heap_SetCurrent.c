@@ -3,10 +3,11 @@
 
 #include "game/heap.h"
 
-extern GameHeap *gCurrentHeap;  /* gSubHeap follows it */
+extern GameHeap *gCurrentHeap;
+extern GameHeap *gSubHeap;
 
 GameHeap *Heap_SetCurrent(GameHeap *heap) {
     GameHeap *previous = gCurrentHeap;
-    gCurrentHeap = (heap == 0) ? (&gCurrentHeap)[1] : heap;
+    gCurrentHeap = (heap == 0) ? gSubHeap : heap;
     return previous;
 }

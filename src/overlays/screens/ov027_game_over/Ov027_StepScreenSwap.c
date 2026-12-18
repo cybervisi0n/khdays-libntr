@@ -119,8 +119,8 @@ static volatile u32 *const REG_DISPCNT = (volatile u32 *)0x04000000;
 
 extern long long func_02020400(int nNum, int nDen);                 /* _s32_div_f: remainder in the high word */
 /* khdays: shared-bss */
-int data_ov027_02084360 = 0;                                        /* the fade-out frame counter */
-Ov027Scene *data_ov027_02084364 = 0;                                /* the scene work */
+extern int data_ov027_02084360;                                        /* the fade-out frame counter */
+extern Ov027Scene *data_ov027_02084364;                                /* the scene work */
 
 void Ov027_StepScreenSwap(void)
 {

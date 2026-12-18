@@ -35,7 +35,6 @@ typedef struct Ov005Config {
 extern GameState *gGameState;
 extern Ov005Context *data_ov005_0205b80c;
 extern Ov005Config data_ov005_0205b85c;
-extern u32 OVERLAY_28_ID[1];
 extern int Ov005_StartTouchSampling(void);
 extern int Ov028_DSProt_DetectDummy(int (*)(void));
 extern int Ov028_DSProt_DetectFlashcart(int (*)(void));
@@ -66,7 +65,7 @@ void Ov005_CommitMenuRewards(void) {
         GameState_SetFlag(0x51a);
         if(gGameState->itemCounts[63]>99)gGameState->itemCounts[63]=99;
     }
-    LoadOverlaySync(0,(u32)OVERLAY_28_ID);
+    LoadOverlaySync(0, 28u);
     if(Ov028_DSProt_DetectDummy(0)) {
         flags=GameState_GetField(config->missionIndex*4+0x92b,4)|config->specialItemMask;
         GameState_SetField(config->missionIndex*4+0x92b,4,flags);
@@ -75,7 +74,7 @@ void Ov005_CommitMenuRewards(void) {
         if(!Ov028_DSProt_DetectFlashcart(Ov005_StartTouchSampling))Ov028_DSProt_DetectEmulator(Ov005_StartTouchSampling);
         GameState_SetField(config->missionIndex*4+0x92b,4,flags);
     }
-    UnloadOverlaySync(0,(u32)OVERLAY_28_ID);
+    UnloadOverlaySync(0, 28u);
     switch(config->rewardMode) {
     case 8: {
         int total;

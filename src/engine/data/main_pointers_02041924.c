@@ -1,3 +1,5 @@
+#include <nitro/gx.h>
+
 /* main .rodata pointer tables, 0x02041924-0x020419c4.
  *
  * 2 tables, all zero in the ROM image because every entry is a relocation;
@@ -14,26 +16,6 @@ extern void Gfd_LoadSubObjExtPltt(void);
 extern void Gfd_LoadSubBgExtPltt(void);
 extern void AllocatorAllocForExpHeap(void);
 extern void AllocatorFreeForExpHeap(void);
-extern void GXS_LoadBG0Char(void);
-extern void GXS_LoadBG0Scr(void);
-extern void GXS_LoadBG1Char(void);
-extern void GXS_LoadBG1Scr(void);
-extern void GXS_LoadBG2Char(void);
-extern void GXS_LoadBG2Scr(void);
-extern void GXS_LoadBG3Char(void);
-extern void GXS_LoadBG3Scr(void);
-extern void GXS_LoadBGPltt(void);
-extern void GXS_LoadOAM(void);
-extern void GXS_LoadOBJ(void);
-extern void GXS_LoadOBJPltt(void);
-extern void GX_LoadBG0Char(void);
-extern void GX_LoadBG0Scr(void);
-extern void GX_LoadBG1Char(void);
-extern void GX_LoadBG1Scr(void);
-extern void GX_LoadBG2Char(void);
-extern void GX_LoadBG2Scr(void);
-extern void GX_LoadBG3Char(void);
-extern void GX_LoadBG3Scr(void);
 
 
 

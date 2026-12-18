@@ -125,10 +125,10 @@ extern void  Ov027_MoveCursor(int *pCursor);                     /* Ov027_MoveCu
 extern void  Ov027_EnqueueDisplayList(Ov027Panel *pPanel);              /* Ov027_EnqueuePanel */
 extern void  Ov027_BlinkPanelSlot(int nSlot);                        /* Ov027_BlinkPanelSlot */
 /* khdays: shared-data */
-int data_ov027_02083ee0 = 1;                                        /* the choice cursor: 1 = no */
+extern int data_ov027_02083ee0;                                        /* the choice cursor: 1 = no */
 /* khdays: shared-bss */
-int data_ov027_02084360 = 0;                                        /* the fade-out frame counter */
-Ov027Scene *data_ov027_02084364 = 0;                                /* the scene work */
+extern int data_ov027_02084360;                                        /* the fade-out frame counter */
+extern Ov027Scene *data_ov027_02084364;                                /* the scene work */
 extern u16   gPadPressed;                                         /* the keys pressed this frame */
 
 void Ov027_PollChoice(void)

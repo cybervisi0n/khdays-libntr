@@ -6,8 +6,7 @@
 
 typedef u32 FSOverlayID;
 
-extern u32 OVERLAY_302_ID[1];
-#define FS_OVERLAY_ID_ov302 ((FSOverlayID)(u32)&OVERLAY_302_ID)
+#define FS_OVERLAY_ID_ov302 302u
 
 typedef struct Ov009ListConfig {
     u32 field0;

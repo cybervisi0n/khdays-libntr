@@ -42,8 +42,8 @@ typedef struct Ov011Scene {
 } Ov011Scene;
 
 /* khdays: shared-bss */
-u32 data_ov011_0205e960 = 0;
-Ov011Scene *data_ov011_0205e964 = 0;
+extern u32 data_ov011_0205e960;
+extern Ov011Scene *data_ov011_0205e964;
 
 extern void         Ov011_RefreshCurrentPhase(void);
 extern void         Ov011_StepPaneScroll(int nPane, int nUnused);

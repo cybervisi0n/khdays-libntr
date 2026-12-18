@@ -137,8 +137,8 @@ extern void  Ov027_UpdateModels(void);                             /* Ov027_Upda
 extern void  Camera_CommitMatrices(Ov027Camera *pCamera);                  /* Camera_Commit */
 extern void  Ov027_DrawHintText(void);                             /* Ov027_DrawHintText */
 /* khdays: shared-bss */
-int data_ov027_02084360 = 0;                                        /* the fade-out frame counter */
-Ov027Scene *data_ov027_02084364 = 0;                                /* the scene work */
+extern int data_ov027_02084360;                                        /* the fade-out frame counter */
+extern Ov027Scene *data_ov027_02084364;                                /* the scene work */
 extern u8    data_0204c240;                                         /* session bits */
 
 void *Ov027_GameOverIdle(void)

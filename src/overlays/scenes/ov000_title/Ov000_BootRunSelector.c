@@ -25,8 +25,7 @@
 #include "game/scene.h"
 typedef u32 FSOverlayID;
 
-extern u32 OVERLAY_28_ID[1];
-#define FS_OVERLAY_ID_ov028 ((FSOverlayID)(u32) & (OVERLAY_28_ID))
+#define FS_OVERLAY_ID_ov028 28u
 
 typedef struct Ov000DisplayConfig {
     int enabled;

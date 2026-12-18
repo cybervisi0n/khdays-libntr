@@ -127,8 +127,8 @@ extern void  Utf8_ToUcs2(const char *pszSrc, u16 *pDst);          /* widen a str
 extern void  Text_DrawDirectional(void *pText, int nX, int nColour, int nShadow, int nHeight, u16 *pText16); /* TileTextRenderer_Draw */
 extern void  Text_UploadTileBuffer(void *pText);                            /* TileTextRenderer_Flush */
 /* khdays: shared-bss */
-int data_ov027_02084360 = 0;                                        /* the fade-out frame counter */
-Ov027Scene *data_ov027_02084364 = 0;                                /* the scene work */
+extern int data_ov027_02084360;                                        /* the fade-out frame counter */
+extern Ov027Scene *data_ov027_02084364;                                /* the scene work */
 extern Ov027GameInfo data_0204c4d8;                                 /* the game state block */
 extern const char *data_ov027_02083f0c[];                           /* the hint per language */
 

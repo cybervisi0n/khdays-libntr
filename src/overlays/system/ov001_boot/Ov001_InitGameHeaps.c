@@ -11,24 +11,17 @@
 
 extern void Ov001_CreateMainAndSubHeaps(NNSFndHeapHandle *outMainHeap, NNSFndHeapHandle *outSubHeap);
 
-extern GameHeap *gMainHeap;
-extern GameHeap *gCurrentHeap;
-extern GameHeap *gSubHeap;
-extern NNSFndHeapHandle gSubHeapHandle;
-extern NNSFndAllocator gSubHeapAllocator;
-extern NNSFndHeapHandle gMainHeapHandle;
-extern NNSFndAllocator gMainHeapAllocator;
+static GameHeap mainHeap;
+static GameHeap subHeap;
 
-void Ov001_InitGameHeaps(void) {
-    NNSFndHeapHandle mainHeap;
-    NNSFndHeapHandle subHeap;
+GameHeap *gMainHeap = &mainHeap;
+GameHeap *gSubHeap = &subHeap;
+GameHeap *gCurrentHeap = &subHeap;
 
-    Ov001_CreateMainAndSubHeaps(&mainHeap, &subHeap);
-    gMainHeapHandle = mainHeap;
-    NNS_FndInitAllocatorForExpHeap(&gMainHeapAllocator, mainHeap, 4);
-    gMainHeap = (GameHeap *)&gMainHeapHandle;
-    gSubHeapHandle = subHeap;
-    NNS_FndInitAllocatorForExpHeap(&gSubHeapAllocator, subHeap, 4);
-    gSubHeap = (GameHeap *)&gSubHeapHandle;
-    gCurrentHeap = (GameHeap *)&gSubHeapHandle;
+void Ov001_InitGameHeaps(void)
+{
+    Ov001_CreateMainAndSubHeaps(&mainHeap.handle, &subHeap.handle);
+    NNS_FndInitAllocatorForExpHeap(&mainHeap.allocator, mainHeap.handle, 4);
+    NNS_FndInitAllocatorForExpHeap(&subHeap.allocator, subHeap.handle, 4);
+    gCurrentHeap = &subHeap;
 }

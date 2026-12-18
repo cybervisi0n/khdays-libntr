@@ -7,8 +7,7 @@ extern char *NNSi_FndGetCurrentRootHeap(void);
 extern void NNSi_FndFreeFromDefaultHeap(void *block);
 extern int func_ov012_0205bb78(void *renderer);
 
-extern unsigned int OVERLAY_24_ID[1];
-#define FS_OVERLAY_ID_ov024 ((unsigned int)&OVERLAY_24_ID)
+#define FS_OVERLAY_ID_ov024 24u
 
 extern int data_ov012_0205c2a0;
 extern char *data_ov012_0205cb20;

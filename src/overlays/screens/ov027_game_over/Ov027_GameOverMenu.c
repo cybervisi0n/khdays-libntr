@@ -135,8 +135,8 @@ extern void  Camera_CommitMatrices(Ov027Camera *pCamera);                  /* Ca
 extern void *Ov027_GameOverIdle(void);                             /* Ov027_GameOverIdle */
 extern void *Ov027_GameOverChoice(void);                             /* Ov027_GameOverChoice */
 /* khdays: shared-bss */
-int data_ov027_02084360 = 0;                                        /* the fade-out frame counter */
-Ov027Scene *data_ov027_02084364 = 0;                                /* the scene work */
+extern int data_ov027_02084360;                                        /* the fade-out frame counter */
+extern Ov027Scene *data_ov027_02084364;                                /* the scene work */
 extern u8    data_0204c240;                                         /* session bits */
 
 void *Ov027_GameOverMenu(void)

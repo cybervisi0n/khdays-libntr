@@ -32,8 +32,7 @@ typedef struct Ov022CameraState {
 typedef int (*Ov022SceneCallback)(void);
 typedef unsigned int FSOverlayID;
 
-extern unsigned int OVERLAY_29_ID;
-#define FS_OVERLAY_ID_ov029 ((FSOverlayID)(unsigned int)&OVERLAY_29_ID)
+#define FS_OVERLAY_ID_ov029 29u
 
 extern Ov022CameraState *NNSi_FndGetCurrentRootHeap(void);
 extern char data_ov022_020b2e78;

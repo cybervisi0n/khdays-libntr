@@ -9,9 +9,7 @@ extern void Gfd_DefaultFreeTexVram(void);
 extern void Gfd_DefaultAllocPlttVram(void);
 extern void Gfd_DefaultFreePlttVram(void);
 
-/* The five party roster entries (src/engine/data/main_party_roster_02042418.c). */
-typedef struct PartyRosterEntry { unsigned int w[6]; } PartyRosterEntry;
-extern PartyRosterEntry gGfdFrmTexRegions[5];
+#include "gfd_regions.h"
 
 void *data_020423ec[1] = {
 

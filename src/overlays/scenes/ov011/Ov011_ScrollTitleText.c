@@ -47,8 +47,8 @@ typedef struct Ov011Scene {
 } Ov011Scene;
 
 /* khdays: shared-bss */
-u32 data_ov011_0205e960 = 0;
-Ov011Scene *data_ov011_0205e964 = 0;
+extern u32 data_ov011_0205e960;
+extern Ov011Scene *data_ov011_0205e964;
 
 extern void Obj_InvokeInnerVtable8(void *pSurface, int nX, int nY, int nWidth, int nHeight);
 extern int  Ov011_IsTagString(const u16 *pText, int nFont);

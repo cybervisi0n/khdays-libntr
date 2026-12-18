@@ -156,8 +156,8 @@ typedef struct Ov027SessionInfo {
                          /* FX_Mul */
 extern void  Ov027_ObjectAimAt(Ov027Object *pObject, Fx32Pair *pTarget); /* Ov027_ObjectAimAt */
 /* khdays: shared-bss */
-int data_ov027_02084360 = 0;                                        /* the fade-out frame counter */
-Ov027Scene *data_ov027_02084364 = 0;                                /* the scene work */
+extern int data_ov027_02084360;                                        /* the fade-out frame counter */
+extern Ov027Scene *data_ov027_02084364;                                /* the scene work */
 extern Ov027SessionInfo data_0204c240;                              /* session bits */
 extern const Ov027Data data_ov027_02083ee0;
 extern const short data_0203d210[];                                 /* FX_SinCosTable_ */

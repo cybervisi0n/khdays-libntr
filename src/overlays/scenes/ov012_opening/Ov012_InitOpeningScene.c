@@ -19,8 +19,7 @@ extern int data_ov012_0205c2d0;
 extern char gOv012OpOpPath[];
 extern int data_ov012_0205caf4;
 extern char gOv012OpScrPath[];
-extern u32 OVERLAY_24_ID[1];
-#define FS_OVERLAY_ID_ov024 ((u32)&OVERLAY_24_ID)
+#define FS_OVERLAY_ID_ov024 24u
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
 extern void LoadOverlaySync(int processor, int overlayId);

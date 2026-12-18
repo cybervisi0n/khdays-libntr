@@ -69,8 +69,8 @@ typedef struct Ov011TitleTag {
 } Ov011TitleTag;
 
 /* khdays: shared-bss */
-u32 data_ov011_0205e960 = 0;
-Ov011Scene *data_ov011_0205e964 = 0;
+extern u32 data_ov011_0205e960;
+extern Ov011Scene *data_ov011_0205e964;
 
 extern const Ov011TitleTag data_ov011_0205dca0[4];
 extern const u16 data_ov011_0205dc82[];

@@ -24,7 +24,7 @@ typedef struct FileLoader {
     LoaderRequest *pool;                /* +0x1c */
 } FileLoader;
 
-extern FileLoader gFileLoader;
+FileLoader gFileLoader;
 extern GameHeap *gMainHeap;             /* the main heap */
 extern void *data_0204bc1c;             /* request queue */
 extern void *data_0204bc3c[32];         /* request queue buffer */

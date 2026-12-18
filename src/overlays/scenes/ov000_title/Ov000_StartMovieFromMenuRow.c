@@ -23,8 +23,7 @@
 typedef u32 FSOverlayID;
 typedef void (*Ov000StateFn)(void);
 
-extern u32 OVERLAY_24_ID[1];
-#define FS_OVERLAY_ID_ov024 ((FSOverlayID)(u32) & (OVERLAY_24_ID))
+#define FS_OVERLAY_ID_ov024 24u
 
 typedef struct Ov000RowDescriptor {
     int displayValue;

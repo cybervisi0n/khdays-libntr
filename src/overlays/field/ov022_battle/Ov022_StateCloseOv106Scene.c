@@ -20,8 +20,7 @@
 typedef u32 FSOverlayID;
 
 /* FS_EXTERN_OVERLAY(ov106) -- dsd names the absolute symbol OVERLAY_106_ID. */
-extern u32 OVERLAY_106_ID[1];
-#define FS_OVERLAY_ID_ov106 ((FSOverlayID)(u32) & (OVERLAY_106_ID))
+#define FS_OVERLAY_ID_ov106 106u
 
 extern void VeneerTo_Obj_Destroy(int handle);
 extern int data_ov022_020b2e60[];

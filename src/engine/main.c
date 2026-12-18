@@ -35,8 +35,7 @@
 #include "game/heap.h"
 typedef u32 FSOverlayID;
 
-extern u32 OVERLAY_1_ID[1];
-#define FS_OVERLAY_ID_ov001 ((FSOverlayID)(u32)&OVERLAY_1_ID)
+#define FS_OVERLAY_ID_ov001 1u
 
 /* ---- core services / overlays ---- */
                  /* early system init            */

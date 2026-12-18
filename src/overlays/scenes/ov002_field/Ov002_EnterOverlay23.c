@@ -5,8 +5,7 @@
 typedef void (*Ov002OverlayHook)(void);
 typedef unsigned int FSOverlayID;
 
-extern unsigned int OVERLAY_23_ID[1];
-#define FS_OVERLAY_ID_ov023 ((FSOverlayID)(unsigned int)&OVERLAY_23_ID)
+#define FS_OVERLAY_ID_ov023 23u
 
 typedef struct {
     unsigned char pad0000[0x8b50];

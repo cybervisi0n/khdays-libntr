@@ -26,8 +26,8 @@ typedef struct Ov011FadeHookTable {
 } Ov011FadeHookTable;
 
 /* khdays: shared-bss */
-int data_ov011_0205e960 = 0;             /* gOv011Cursor */
-u8 *data_ov011_0205e964 = 0;             /* gpOv011Scene */
+extern int data_ov011_0205e960;             /* gOv011Cursor */
+extern u8 *data_ov011_0205e964;             /* gpOv011Scene */
 extern Ov011FadeHookTable data_ov011_0205dc90;
 extern long long Math_DivMod(int nNum, int nDen);
 

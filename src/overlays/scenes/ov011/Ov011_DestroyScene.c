@@ -12,8 +12,7 @@
 
 typedef u32 FSOverlayID;
 
-extern u32 OVERLAY_24_ID[1];
-#define FS_OVERLAY_ID_ov024 ((FSOverlayID)(u32) & (OVERLAY_24_ID))
+#define FS_OVERLAY_ID_ov024 24u
 
 typedef struct Ov011SceneFlags {
     int bThreadAvail : 1;

@@ -46,14 +46,14 @@ typedef struct Ov011GfxTemplate { int a[4][4]; } Ov011GfxTemplate;
 
 extern Ov011GfxTemplate data_ov011_0205dcd0;
 /* khdays: shared-bss */
-int data_ov011_0205e960 = 0;   /* gOv011Cursor */
-int data_ov011_0205e964 = 0;   /* gpOv011Scene (kept as an int: the earlier candidate reaches the scene by arithmetic) */
+extern int data_ov011_0205e960;   /* gOv011Cursor */
+extern u8 *data_ov011_0205e964;
 
 extern int  GFXi_EnqueueCommand(int a, int b, int c, int d);
-extern void Ov011_Window_SetCorners(int a, int b);
+extern void Ov011_Window_SetCorners(void *window, const void *placement);
 extern void Ov011_BlitPaneTiles(int a, int b, int c, int d);
 
-void Ov011_EmitSlotGfx(int *disp, int slot, int arg, int entry)
+void Ov011_EmitSlotGfx(int *disp, int slot, int arg, const void *entry)
 {
     int half;
     Ov011GfxTemplate t;
@@ -71,7 +71,7 @@ void Ov011_EmitSlotGfx(int *disp, int slot, int arg, int entry)
     if (entry != 0) {
         Ov011_Window_SetCorners(data_ov011_0205e964 + 0x14 + off, entry);
         {
-            int base = data_ov011_0205e964 + off;
+            u8 *base = data_ov011_0205e964 + off;
             Ov011_BlitPaneTiles((int)piVar1, half,
                                 (int)*(short *)(base + 0x10930) >> 3,
                                 ((int)*(short *)(base + 0x10932) >> 3) - 1);

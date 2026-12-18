@@ -18,10 +18,8 @@
 
 typedef u32 FSOverlayID;
 
-extern u32 OVERLAY_22_ID[1];
-extern u32 OVERLAY_69_ID[1];
-#define FS_OVERLAY_ID_ov022 ((FSOverlayID)(u32) & (OVERLAY_22_ID))
-#define FS_OVERLAY_ID_ov069 ((FSOverlayID)(u32) & (OVERLAY_69_ID))
+#define FS_OVERLAY_ID_ov022 22u
+#define FS_OVERLAY_ID_ov069 69u
 
 extern char *data_ov002_0207fa00;
 extern char data_ov069_020baa84[];

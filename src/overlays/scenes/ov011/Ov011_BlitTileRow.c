@@ -46,8 +46,8 @@ typedef struct Ov011Scene {
 } Ov011Scene;
 
 /* khdays: shared-bss */
-int data_ov011_0205e960 = 0;
-Ov011Scene *data_ov011_0205e964 = 0;
+extern int data_ov011_0205e960;
+extern Ov011Scene *data_ov011_0205e964;
 
 extern void MIi_CpuCopy32(const void *pSrc, void *pDst, u32 nSize);
 extern void GFXi_EnqueueCommand(int nType, int nOffset, const void *pSrc,

@@ -5,13 +5,9 @@
 
 #include "nitro/types.h"
 
-typedef struct {
-    u16 cont;       /* 0x00 */
-    u16 prev;       /* 0x02 */
-    u16 trig;       /* 0x04 */
-} PadState;
-
-extern PadState gPadHeld;
+u16 gPadPrevious;
+extern u16 gPadHeld;
+extern u16 gPadPressed;
 extern unsigned int gPadPressTimes[];
 extern unsigned int VBlank_GetCount(void);   /* GetVBlankCount */
 
@@ -23,16 +19,16 @@ int Pad_Sample(void)
     unsigned int now;
     int i;
 
-    gPadHeld.prev = gPadHeld.cont;
+    gPadPrevious = gPadHeld;
     if ((*(volatile u16 *)0x027fffa8 & 0x8000) >> 15) {
         cont = 0;
     } else {
         cont = ((*(volatile u16 *)0x04000130 | *(volatile u16 *)0x027fffa8) ^ 0x2fff) & 0x2fff;
     }
-    gPadHeld.cont = cont;
-    prev = gPadHeld.prev;
-    cont = (u16)gPadHeld.cont;     /* the cast gives the reloaded state its own value, allocated after prev */
-    gPadHeld.trig = ~prev & cont;
+    gPadHeld = cont;
+    prev = gPadPrevious;
+    cont = (u16)gPadHeld;     /* the cast gives the reloaded state its own value, allocated after prev */
+    gPadPressed = ~prev & cont;
     now = VBlank_GetCount();
     for (i = 0; i < 12; i++) {
         if ((u16)(prev ^ cont) & bit) {

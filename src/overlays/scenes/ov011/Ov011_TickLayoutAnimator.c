@@ -54,20 +54,10 @@ typedef struct Ov011Scene {
     u16 wDeadline;
 } Ov011Scene;
 
-typedef struct Ov011Globals {
-    u32 nTimer;
-    Ov011Scene *pScene;
-} Ov011Globals;
-
-typedef struct Ov011CheckState {
-    u32 nTimer;
-    u8 *pScene;
-} Ov011CheckState;
-
-/* khdays: shared-bss */
-Ov011Globals data_ov011_0205e960 = {0};
-#define OV011_TIMER data_ov011_0205e960.nTimer
-#define OV011_SCENE data_ov011_0205e960.pScene
+extern int data_ov011_0205e960;
+extern Ov011Scene *data_ov011_0205e964;
+#define OV011_TIMER ((u32)data_ov011_0205e960)
+#define OV011_SCENE data_ov011_0205e964
 
 extern void Ov011_EmitSlotGfx(void *pGfx, int nPane, int nResource,
                                 const Ov011AnimEntry *pEntry);
@@ -85,7 +75,7 @@ void Ov011_TickLayoutAnimator(u8 *nScene, u32 nNow)
     u32 nEntryIndex;
 
     while ((nScene = (u8 *)OV011_SCENE,
-            nNow = *(volatile u32 *)&data_ov011_0205e960,
+            nNow = OV011_TIMER,
             nNow >= *(u16 *)(nScene + 0x2cf52)) &&
            (nEntryIndex = *(u16 *)(nScene + 0x23ac8)) <
                *(u16 *)(nScene + 0x23aca)) {
@@ -147,8 +137,7 @@ void Ov011_TickLayoutAnimator(u8 *nScene, u32 nNow)
         {
             u16 *pTiming;
             nDuration = pEntry->wDuration;
-            nScene = (u8 *)*(Ov011Scene * volatile *)
-                ((u8 *)&data_ov011_0205e960 + 4);
+            nScene = (u8 *)OV011_SCENE;
             nPane = ((Ov011Scene *)nScene)->nPane ^ 1;
             pTiming = (u16 *)((u8 *)nScene + 0x1093c
                               + nPane * 0x10940);
@@ -163,8 +152,8 @@ void Ov011_TickLayoutAnimator(u8 *nScene, u32 nNow)
             if (pEntry->nMode == 1)
                 OV011_SCENE->nPane = OV011_SCENE->nPane ^ 1;
             nDuration = pEntry->wDuration;
-            nNow = ((Ov011Globals *)&data_ov011_0205e960)->nTimer;
-            nScene = (u8 *)((Ov011Globals *)&data_ov011_0205e960)->pScene;
+            nNow = OV011_TIMER;
+            nScene = (u8 *)OV011_SCENE;
             nPane = ((Ov011Scene *)nScene)->nPane;
             pTiming = (u16 *)((u8 *)nScene + 0x1093c
                               + nPane * 0x10940);
@@ -213,8 +202,7 @@ void Ov011_TickLayoutAnimator(u8 *nScene, u32 nNow)
             break;
 
         case 9:
-            nScene = (u8 *)*(Ov011Scene * volatile *)
-                ((u8 *)&data_ov011_0205e960 + 4);
+            nScene = (u8 *)OV011_SCENE;
             Slot_SetVisible(&((Ov011Scene *)nScene)->slotManager,
                           ((Ov011Scene *)nScene)->nSlot, 1);
             break;

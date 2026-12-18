@@ -1,37 +1,28 @@
-/* main .rodata pointer tables, 0x0204185c-0x02041880.
- *
- * 1 table, all zero in the ROM image because every entry is a relocation;
- * a zero word is a null entry.
+/* The DS table at 0x0204185c contains the nine default filesystem handlers.
+ * libntr exposes the dispatch table and keeps the individual handlers private.
  */
+#include <nitro.h>
 
-extern void FSi_CloseFileCommand(void);
-extern void FSi_FindPathCommand(void);
-extern void FSi_GetPathCommand(void);
-extern void FSi_OpenFileDirectCommand(void);
-extern void FSi_OpenFileFastCommand(void);
-extern void FSi_ReadDirCommand(void);
-extern void FSi_ReadFileCommand(void);
-extern void FSi_SeekDirCommand(void);
-extern void FSi_WriteFileCommand(void);
+typedef FSResult (*FsCommandHandler)(FSFile *);
 
-void *const data_0204185c[9] = {
+extern const FsCommandHandler fsi_default_command[];
 
-    &FSi_ReadFileCommand,
+#define FS_COMMAND_WRAPPER(name, command) \
+    static FSResult name(FSFile *file) { return fsi_default_command[command](file); }
 
-    &FSi_WriteFileCommand,
+FS_COMMAND_WRAPPER(ReadFile, FS_COMMAND_READFILE)
+FS_COMMAND_WRAPPER(WriteFile, FS_COMMAND_WRITEFILE)
+FS_COMMAND_WRAPPER(SeekDir, FS_COMMAND_SEEKDIR)
+FS_COMMAND_WRAPPER(ReadDir, FS_COMMAND_READDIR)
+FS_COMMAND_WRAPPER(FindPath, FS_COMMAND_FINDPATH)
+FS_COMMAND_WRAPPER(GetPath, FS_COMMAND_GETPATH)
+FS_COMMAND_WRAPPER(OpenFileFast, FS_COMMAND_OPENFILEFAST)
+FS_COMMAND_WRAPPER(OpenFileDirect, FS_COMMAND_OPENFILEDIRECT)
+FS_COMMAND_WRAPPER(CloseFile, FS_COMMAND_CLOSEFILE)
 
-    &FSi_SeekDirCommand,
+#undef FS_COMMAND_WRAPPER
 
-    &FSi_ReadDirCommand,
-
-    &FSi_FindPathCommand,
-
-    &FSi_GetPathCommand,
-
-    &FSi_OpenFileFastCommand,
-
-    &FSi_OpenFileDirectCommand,
-
-    (void *)FSi_CloseFileCommand,
-
+const FsCommandHandler data_0204185c[] = {
+    ReadFile, WriteFile, SeekDir, ReadDir, FindPath, GetPath,
+    OpenFileFast, OpenFileDirect, CloseFile,
 };

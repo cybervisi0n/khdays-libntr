@@ -1,4 +1,6 @@
 #include <nitro.h>
+#include <stdio.h>
+#include <stdlib.h>
 #include "stubs.h"
 
 void *NNS_FndAllocFromDefaultExpHeapEx(unsigned int size, int alignment)
@@ -35,4 +37,95 @@ fx32 VEC_NormalizeRet(const VecFx32 *src, VecFx32 *dst)
 
     VEC_Normalize(src, dst);
     return mag;
+}
+
+/* Unported entry points. Stop at the missing operation when continuing would
+ * consume invalid game data or leave a subsystem in an inconsistent state. */
+struct MobiClipAudioTrack;
+struct MobiClipBlitRequest;
+struct MobiClipDeblockRequest;
+
+static _Noreturn void missing_game_function(const char *name)
+{
+    fprintf(stderr, "khdays: %s is not implemented\n", name);
+    abort();
+}
+
+#define UNPORTED(result, name, args) \
+    result name args { missing_game_function(#name); }
+
+UNPORTED(void, DispCnt_ApplyPendingMode, (void))
+UNPORTED(void, FrameStep_UpdateTaskQueue, (void))
+UNPORTED(int, GFXi_EnqueueCommand, (int type, u32 offset, const void *src, u32 size))
+UNPORTED(void, GFXi_SaveStateTo, (void *state))
+UNPORTED(void, GXi_FlushCommandList, (void))
+UNPORTED(void, GfxQueue_Configure, (void *queue, int capacity))
+UNPORTED(void, MaterialColorScale_SetRgb555, (u32 value))
+UNPORTED(void, NNSi_FndDestroyDoubleList, (void *list))
+UNPORTED(void *, NNSi_FndGetCurrentRootHeap, (void))
+UNPORTED(void, NNSi_G3dSendTexMtxMode0, (void))
+UNPORTED(void, NNSi_G3dSendTexMtxMode2, (void))
+UNPORTED(u32, NTRi_GetRegionTableSize, (u8 *node, void *region))
+UNPORTED(void, Node_SeedTransform, (void))
+UNPORTED(int, OSi_FreeStackAlloc, (void *block))
+UNPORTED(int, Ov024_MobiClip_AudioTransformDecode, (struct MobiClipAudioTrack *track))
+UNPORTED(void, Ov024_MobiClip_BlitRows, (struct MobiClipBlitRequest *request))
+UNPORTED(int, Ov105_WmInitCore, (void *buffer, int dma, u32 size))
+UNPORTED(void, Pltt_Upload, (void *desc, int address, int slot, int *out))
+UNPORTED(void, SNDi_BroadcastChannelOp, (int op))
+UNPORTED(int, SNDi_ProcessEntry, (int index))
+UNPORTED(void, SNDi_ProcessEntryAlt, (int voice))
+UNPORTED(void, StoreGlobalPairAt118, (int a, int b))
+UNPORTED(void, Text_AlignAnchor, (int *ctx, int x, int y, int width, u32 flags, int height, int dir))
+UNPORTED(int, Text_DrawGlyph, (void *canvas, int word, int x, int y, int flags, u16 glyph))
+UNPORTED(void, Tilemap_FillRect, (u16 *dst, int width, int height, int x, int y, int stride, int tile, int palette))
+UNPORTED(void, UploadNodeMatricesByFlags, (void))
+UNPORTED(void, func_01ffa218, (void))
+UNPORTED(void, func_01ffa2dc, (void))
+UNPORTED(void, func_01ffa7fc, (VecFx32 *first, VecFx32 *second))
+UNPORTED(BOOL, func_01ffae5c, (MtxFx33 *rot, const void *rot3, const void *rot5, u32 info))
+UNPORTED(int, func_02004484, (void *state, void *src, int len))
+UNPORTED(u32, func_020111c0, (int size, int a, int b))
+UNPORTED(void, func_020116e4, (int member, int *out))
+UNPORTED(void, func_02013408, (int bg, const void *screen, const void *characters,
+                              const void *palette, const void *position,
+                              const void *compression, int screenBase, int characterBase))
+UNPORTED(void, func_02013484, (void *dst, void *src, int srcX, int srcY, int dstX, int dstY,
+                              u32 dstWidth, u32 dstHeight, int width, int height))
+UNPORTED(void, func_020145c0, (void *canvas, int x, int y, int width, const u16 *str,
+                              void (*glyphCallback)(void), const void *size, void (*step)(void)))
+UNPORTED(int, func_0201653c, (const VecFx32 *world, int *screenX, int *screenY))
+UNPORTED(void, func_020166c4, (int a, int b, int *out, int *work))
+UNPORTED(int, func_ov024_02087318_unk, (struct MobiClipAudioTrack *track))
+UNPORTED(void, func_ov024_02092e60_unk, (struct MobiClipDeblockRequest *request))
+
+#undef UNPORTED
+
+/* NitroSystem's default VRAM callbacks report failure until a manager is installed. */
+u32 Gfd_DefaultAllocTexVram(u32 size, BOOL compressed, u32 options)
+{
+    (void)size;
+    (void)compressed;
+    (void)options;
+    return 0;
+}
+
+u32 Gfd_DefaultAllocPlttVram(u32 size, BOOL smallPalette, u32 options)
+{
+    (void)size;
+    (void)smallPalette;
+    (void)options;
+    return 0;
+}
+
+int Gfd_DefaultFreeTexVram(u32 key)
+{
+    (void)key;
+    return -1;
+}
+
+int Gfd_DefaultFreePlttVram(u32 key)
+{
+    (void)key;
+    return -1;
 }

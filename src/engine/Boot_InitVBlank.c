@@ -6,11 +6,11 @@
 
 
 
-extern char data_027e0088[];
+extern void VBlank_ResetState(void);
 extern void OSi_VBlankInterruptHandler(void);
 
 void Boot_InitVBlank(void) {
-    MI_CpuFill8(data_027e0088, 0, 0x88);
+    VBlank_ResetState();
     OS_SetIrqFunction(1, OSi_VBlankInterruptHandler);
     OS_EnableIrqMask(1);
     GX_VBlankIntr(1);

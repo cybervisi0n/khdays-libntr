@@ -1,19 +1,15 @@
-/* Clears the two three-word tables and the two flag bytes, and returns 1.
- * The zero stored everywhere is taken FROM the loop counter (`z = i`), which is how the
- * ROM gets its `mov r2, r3` instead of a second `mov #0`. */
-extern int gPauseHooks[];
-extern int gPauseHookArgs[];
-extern char gPauseMode[];
+/* Clear the pause callbacks, their arguments and the display flags. */
+extern void (*gPauseHooks[3])(void *);
+extern void *gPauseHookArgs[3];
+extern unsigned char gPauseMode[];
 
-int Callbacks_Init(void) {
-    int i = 0;
-    int z = i;
-    do {
-        gPauseHooks[i] = z;
-        gPauseHookArgs[i] = z;
-        i = i + 1;
-    } while (i < 3);
-    gPauseMode[0] = (char)z;
-    gPauseMode[1] = (char)z;
+int Callbacks_Init(void)
+{
+    for (int i = 0; i < 3; ++i) {
+        gPauseHooks[i] = 0;
+        gPauseHookArgs[i] = 0;
+    }
+    gPauseMode[0] = 0;
+    gPauseMode[1] = 0;
     return 1;
 }

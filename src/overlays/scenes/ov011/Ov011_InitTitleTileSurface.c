@@ -36,8 +36,8 @@ struct Scene {
 #define SURFACE_STRIDE 0x20
 
 /* khdays: shared-bss */
-int data_ov011_0205e960 = 0;                                                  /* gOv011Cursor */
-struct Scene *data_ov011_0205e964 = 0;                                         /* gpOv011Scene */
+extern int data_ov011_0205e960;                                                  /* gOv011Cursor */
+extern struct Scene *data_ov011_0205e964;                                         /* gpOv011Scene */
 
 int Ov011_InitTitleTileSurface(void *pSurface, int nHeightTiles, void *pVramTarget, int nUnk1c)
 {

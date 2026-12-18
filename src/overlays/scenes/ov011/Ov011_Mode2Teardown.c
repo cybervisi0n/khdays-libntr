@@ -51,8 +51,8 @@ struct Scene {
 #define PANE_FLAG_ACTIVE 0x1
 
 /* khdays: shared-bss */
-int data_ov011_0205e960 = 0;                                                  /* gOv011Cursor */
-struct Scene *data_ov011_0205e964 = 0;                                         /* gpOv011Scene */
+extern int data_ov011_0205e960;                                                  /* gOv011Cursor */
+extern struct Scene *data_ov011_0205e964;                                         /* gpOv011Scene */
 extern const int data_ov011_0205dd70;                                          /* kOv011ModeTwoLayout */
 
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);

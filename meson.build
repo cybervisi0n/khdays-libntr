@@ -1,5 +1,6 @@
 project('khdays', ['c', 'cpp'],
     version: '1.0',
+    default_options: ['c_std=gnu17'],
 )
 
 fs = import('fs')
@@ -45,6 +46,65 @@ endif
 ############################################################
 khdays_link_args = []
 khdays_libs = []
+# Resolve SDK entry points and aliases for labels inside shared data.
+khdays_link_args += [
+    '-Wl,--undefined=FX_SinCosTable_',
+    '-Wl,--undefined=NNS_G3dGlbFlushP',
+    '-Wl,--defsym=NNS_G3dGlbFlush=NNS_G3dGlbFlushP',
+    '-Wl,--undefined=NNSi_G3dAnmBlendJnt',
+    '-Wl,--defsym=func_02015df0=NNSi_G3dAnmBlendJnt',
+    '-Wl,--defsym=Obj_SetField14_2=Obj_SetField14',
+    '-Wl,--defsym=StackAlloc_FreeIfSetB=StackAlloc_FreeIfSet',
+    '-Wl,--defsym=data_0204be08_params=data_0204be08',
+    '-Wl,--defsym=data_0204be0a=data_0204be08+2',
+    '-Wl,--defsym=data_0204c215=data_0204c214+1',
+    '-Wl,--defsym=data_ov024_02093b20=data_ov024_02093a48+0xd8',
+    '-Wl,--defsym=data_ov024_0209ba48=data_ov024_02093a48+0x8000',
+    '-Wl,--defsym=GetResourceSubBlock_CHAR=NNS_G2dGetUnpackedCharacterData',
+    '-Wl,--defsym=GetResourceSubBlock_CHAR2=NNS_G2dGetUnpackedCharacterData',
+    '-Wl,--undefined=NNS_G2dGetUnpackedCharacterData',
+    '-Wl,--defsym=gSceneCtl=data_0204bda4+4',
+    '-Wl,--defsym=data_0203d210=FX_SinCosTable_',
+    '-Wl,--defsym=data_0203da10=FX_SinCosTable_+0x800',
+    '-Wl,--defsym=data_0203e110=FX_SinCosTable_+0xf00',
+    '-Wl,--defsym=data_0203e210=FX_SinCosTable_+0x1000',
+    '-Wl,--defsym=data_02040210=FX_SinCosTable_+0x3000',
+]
+
+# Overlay 105 uses its own names for the corresponding wireless SDK entry points.
+foreach wm_symbol : [
+    'WM_Disconnect',
+    'WM_End',
+    'WM_EndMP',
+    'WM_EndParent',
+    'WM_EndScan',
+    'WM_GetAllowedChannel',
+    'WM_GetDispersionBeaconPeriod',
+    'WM_GetDispersionScanPeriod',
+    'WM_GetLinkLevel',
+    'WM_GetNextTgid',
+    'WM_MeasureChannel',
+    'WM_Reset',
+    'WM_SetEntry',
+    'WM_SetMPDataToPortEx',
+    'WM_SetParentParameter',
+    'WM_SetPortCallback',
+    'WM_SetWEPKey',
+    'WM_StartConnectEx',
+    'WM_StartMP',
+    'WM_StartParent',
+    'WM_StartScan',
+    'WMi_CheckInitialized',
+    'WMi_CheckStateEx',
+    'WMi_GetSystemWork',
+    'WMi_InitializeEx',
+]
+    khdays_link_args += [
+        '-Wl,--undefined=' + wm_symbol,
+        '-Wl,--defsym=Ov105_' + wm_symbol + '=' + wm_symbol,
+    ]
+endforeach
+
 if(build_target == 'arm')
     khdays_link_args += [
         'spec/main.lcf'

@@ -11,13 +11,14 @@
  * sub heap current (gCurrentHeap). HeapState_Recreate remakes one over its own region. Sizes are
  * u32, as NitroSystem gives them. */
 
-#include "nitro/types.h"
-
-struct NNSiFndHeapHead;
+#include <nitro/types.h>
+#include <nitro/os/common/arena.h>
+#include <nitro/os/common/alloc.h>
+#include <nnsys/fnd/allocator.h>
 
 typedef struct GameHeap {
-    struct NNSiFndHeapHead *handle;  /* 0x00: the expanded heap (NNSFndHeapHandle) */
-    u32 allocator[4];                /* 0x04: an NNSFndAllocator over it, 4-byte aligned */
+    NNSFndHeapHandle handle;  /* expanded heap */
+    NNSFndAllocator allocator;                /* allocator over the expanded heap */
 } GameHeap;
 
 /* The current heap; Heap_SetCurrent(0) makes the sub heap current. Each returns the previous one. */

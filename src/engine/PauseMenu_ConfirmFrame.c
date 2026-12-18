@@ -32,7 +32,7 @@ typedef struct {
 extern Root0204be08 data_0204be08;
 extern unsigned short gPadPressed;    /* keys pressed this frame */
 /* khdays: shared-bss */
-int data_02042730 = 1;                  /* two-tab page cursor */
+extern int data_02042730;                  /* two-tab page cursor */
 
 extern int PauseMenu_GetMode(void);
 extern void PlaySound(int a, int b);            /* play menu sound */

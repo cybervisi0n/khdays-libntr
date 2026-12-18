@@ -24,8 +24,7 @@ typedef u32 FSOverlayID;
 typedef void *StateFn;
 
 /* FS_EXTERN_OVERLAY(ov012) -- dsd names the absolute symbol OVERLAY_12_ID. */
-extern u32 OVERLAY_12_ID[1];
-#define FS_OVERLAY_ID_ov012 ((FSOverlayID)(u32) & (OVERLAY_12_ID))
+#define FS_OVERLAY_ID_ov012 12u
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
 extern int  Ov012_IsGlobalFlag3Set(void);

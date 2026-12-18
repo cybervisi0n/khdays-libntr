@@ -466,30 +466,30 @@ typedef struct WhStatics {
 } WhStatics;
 
 /* khdays: shared-bss */
-u16 sWh_nChannelBusyRatio = 0;
-u16 sWh_nDisconnectReason = 0;
-u16 sWh_nField0e = 0;
-u16 sWh_nMpFreq = 0;
-u16 sWh_nMeasuredChannel = 0;
-u16 sWh_nChannelBitmap = 0;
-u16 sWh_bAutoConnect = 0;
-u16 data_ov105_020c04c0 = 0;
-void *sWh_pField3c = 0;
-WHSysState sWh_nSysState = 0;
-WhReceiverFunc sWh_pReceiver = 0;
-u8 *sWh_pSendBuffer = 0;
-u8 *sWh_pRecvBuffer = 0;
-u32 sWh_nSendBufferSize = 0;
-int sWh_nErrCode = 0;
-WhJudgeAcceptFunc sWh_pJudgeAccept = 0;
-WhChildWEPKeyGeneratorFunc sWh_pChildWEPKeyGenerator = 0;
-WhScanCallbackFunc sWh_pScanCallback = 0;
-u32 sWh_nRand = 0;
-int sWh_nConnectMode = 0;
-WhParentWEPKeyGeneratorFunc sWh_pParentWEPKeyGenerator = 0;
-u32 sWh_nRecvBufferSize = 0;
-int sWh_bPictoCatch = 0;
-void *sWh_pWmBuffer = 0;
+extern u16 sWh_nChannelBusyRatio;
+extern u16 sWh_nDisconnectReason;
+extern u16 sWh_nField0e;
+extern u16 sWh_nMpFreq;
+extern u16 sWh_nMeasuredChannel;
+extern u16 sWh_nChannelBitmap;
+extern u16 sWh_bAutoConnect;
+extern u16 data_ov105_020c04c0;
+extern void *sWh_pField3c;
+extern WHSysState sWh_nSysState;
+extern WhReceiverFunc sWh_pReceiver;
+extern u8 *sWh_pSendBuffer;
+extern u8 *sWh_pRecvBuffer;
+extern u32 sWh_nSendBufferSize;
+extern int sWh_nErrCode;
+extern WhJudgeAcceptFunc sWh_pJudgeAccept;
+extern WhChildWEPKeyGeneratorFunc sWh_pChildWEPKeyGenerator;
+extern WhScanCallbackFunc sWh_pScanCallback;
+extern u32 sWh_nRand;
+extern int sWh_nConnectMode;
+extern WhParentWEPKeyGeneratorFunc sWh_pParentWEPKeyGenerator;
+extern u32 sWh_nRecvBufferSize;
+extern int sWh_bPictoCatch;
+extern void *sWh_pWmBuffer;
 extern u16 data_ov105_020c0520[16];         /* sWh_aWEPKey */
 extern WMScanParam data_ov105_020c0540;     /* sWh_scanParam */
 extern u8 data_ov105_020c0560[24];          /* sWh_aConnectionSsid */
