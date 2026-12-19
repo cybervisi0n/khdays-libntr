@@ -3,8 +3,16 @@
  * the marked ranges after compilation. Reconstruction after taxicat1's decompilation of DS
  * Protect (github.com/taxicat1/dsprot, branch 1.10), whose spellings are the ones that reproduce
  * the library's obfuscated code. */
-#include "dsprot_types.h"
 #include "dsprot_ranges.h"
+
+#ifdef SDK_BUILD_LINUX
+#include <stdio.h>
+#include <stdlib.h>
+#include "nitro/card/rom.h"
+#include "nitro/fs/file.h"
+#else
+#include "dsprot_types.h"
+#endif
 
 extern s32 OS_GetLockID(void);
 extern void OS_ReleaseLockID(u16 lockID);
@@ -27,14 +35,76 @@ extern void CARD_UnlockRom(u16 lock_id);
 #define CARD_RESET_HI               0x20000000
 #define CARD_DATA_READY             0x00800000
 #define CARDMST_ENABLE              0x80
-#define CARD_ROM_PAGE_SIZE          0x200
+#define DSPROT_ROM_PAGE_SIZE        0x200
 #define MROMOP_G_READ_PAGE          0xb7000000
 #define HW_ROM_CTRL_NORMAL          (*(vs32 *)0x027ffe60)   /* card header: port setting */
+
+#ifdef SDK_BUILD_LINUX
+static BOOL ReadExtractedRom(void *dest, u32 address, u32 size)
+{
+    CARDRomHeader header;
+    FSFile file;
+    u8 *out = dest;
+    u32 headerSize;
+    u32 offset;
+    BOOL read;
+
+    FS_InitFile(&file);
+    if (!FS_OpenFile(&file, "header.bin")) {
+        return FALSE;
+    }
+
+    /* libntr extracts these two files as byte ranges from the selected ROM. */
+    headerSize = FS_GetLength(&file);
+    if (address < headerSize) {
+        u32 chunk = headerSize - address;
+        if (chunk > size) {
+            chunk = size;
+        }
+        if (!FS_SeekFile(&file, address, FS_SEEK_SET) || FS_ReadFile(&file, out, chunk) != (s32)chunk) {
+            FS_CloseFile(&file);
+            return FALSE;
+        }
+        address += chunk;
+        out += chunk;
+        size -= chunk;
+    }
+    if (size == 0) {
+        FS_CloseFile(&file);
+        return TRUE;
+    }
+
+    read = FS_SeekFile(&file, 0, FS_SEEK_SET) &&
+           FS_ReadFile(&file, &header, sizeof(header)) == sizeof(header);
+    FS_CloseFile(&file);
+    if (!read || address < header.main_rom_offset) {
+        return FALSE;
+    }
+    offset = address - header.main_rom_offset;
+    if (offset > header.main_size || size > header.main_size - offset) {
+        return FALSE;
+    }
+
+    FS_InitFile(&file);
+    if (!FS_OpenFile(&file, "arm9.bin")) {
+        return FALSE;
+    }
+    read = FS_SeekFile(&file, offset, FS_SEEK_SET) && FS_ReadFile(&file, out, size) == (s32)size;
+    FS_CloseFile(&file);
+    return read;
+}
+#endif
 
 /* ROMUtil_Read: read `size` bytes of cartridge ROM at `addr` into `dest` by driving the card
  * registers directly (page reads of 0x200 bytes, rounded down to the page). */
 void Ov028_DSProt_ROMUtil_Read(void *dest, u32 addr, s32 size)
 {
+#ifdef SDK_BUILD_LINUX
+    if (size > 0 && !ReadExtractedRom(dest, addr, size)) {
+        fprintf(stderr, "khdays: could not read %d bytes at ROM offset 0x%x from the extracted files\n", size, addr);
+        exit(EXIT_FAILURE);
+    }
+#else
     u32 registerBase;
     vu8 *cardCmd;
     s32 offset;
@@ -63,7 +133,7 @@ void Ov028_DSProt_ROMUtil_Read(void *dest, u32 addr, s32 size)
 
     cardCtrl = (HW_ROM_CTRL_NORMAL & ~CARD_COMMAND_MASK)
              | (CARD_COMMAND_PAGE | CARD_READ_MODE | CARD_START | CARD_RESET_HI);
-    offset = 0 - (addr & (CARD_ROM_PAGE_SIZE - 1));
+    offset = 0 - (addr & (DSPROT_ROM_PAGE_SIZE - 1));
 
     while (*(vu32 *)(registerBase + REG_CARDCNT_OFFSET) & CARD_START) {
         continue;
@@ -93,7 +163,7 @@ void Ov028_DSProt_ROMUtil_Read(void *dest, u32 addr, s32 size)
                 offset += 4;
             }
         } while (*(vu32 *)(registerBase + REG_CARDCNT_OFFSET) & CARD_START);
-        addr += CARD_ROM_PAGE_SIZE;
+        addr += DSPROT_ROM_PAGE_SIZE;
     }
 
     for (i = 0; i < 8; i++) {
@@ -105,6 +175,7 @@ void Ov028_DSProt_ROMUtil_Read(void *dest, u32 addr, s32 size)
 
     CARD_UnlockRom(lockId);
     OS_ReleaseLockID(lockId);
+#endif
 }
 
 /* ROMUtil_CRC32: reflected CRC-32 over `size` bytes -- with the branch inverted from the usual

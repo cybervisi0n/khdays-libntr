@@ -5,35 +5,12 @@
  * queue and starts the loader thread (FileLoader_ThreadMain, priority 0x11, 0x240-byte stack in DTCM).
  * Returns TRUE. */
 
-#include "nitro/types.h"
-#include "game/heap.h"
-
-typedef struct LoaderRequest {
-    struct LoaderRequest *next;         /* +0x00 */
-    char pad04[0x30 - 4];
-} LoaderRequest;
-
-typedef struct FileLoader {
-    char *reader;                       /* +0x00: streaming reader (0x420) */
-    char *reader2;                      /* +0x04: reader with FSFile at +0x400 (0x460) */
-    void *work;                         /* +0x08: 0x1800-byte work area */
-    void *hookA;                        /* +0x0c */
-    void *hookB;                        /* +0x10 */
-    int **heap;                         /* +0x14 */
-    LoaderRequest *freeList;            /* +0x18 */
-    LoaderRequest *pool;                /* +0x1c */
-} FileLoader;
+#include "game/file_loader.h"
+#include "nitro/mi/memory.h"
 
 FileLoader gFileLoader;
-extern GameHeap *gMainHeap;             /* the main heap */
-extern void *data_0204bc1c;             /* request queue */
-extern void *data_0204bc3c[32];         /* request queue buffer */
-extern char data_0204bcbc[];            /* loader thread */
-extern char data_027e0350[];            /* loader thread stack top (DTCM) */
-#include "nitro/mi/memory.h"
-#include "nitro/fs/file.h"
-#include "nitro/os/common/message.h"
-#include "nitro/os/common/thread.h"
+extern GameHeap *gMainHeap;
+extern unsigned char data_027e0350[0x240];
 
 extern void EnqueueGfxCmd0(void);
 extern void EnqueueGfxCmd1(void);
@@ -49,20 +26,28 @@ BOOL FileLoader_Init(void)
     if (gFileLoader.work == 0) {
         gFileLoader.work = AllocFromExpHeapWrapper(0x1800, gMainHeap);
         MI_CpuFill8(gFileLoader.work, 0, 0x1800);
-        gFileLoader.reader = ExpHeap_AllocOrDefault(0x420, 0x20, gMainHeap);
-        gFileLoader.reader2 = ExpHeap_AllocOrDefault(0x460, 0x20, gMainHeap);
-        FS_InitFile((FSFile *)(gFileLoader.reader2 + 0x400));
-        gFileLoader.pool = AllocFromExpHeapWrapper(0x600, gMainHeap);
+        gFileLoader.reader = ExpHeap_AllocOrDefault(sizeof(*gFileLoader.reader), 0x20, gMainHeap);
+        gFileLoader.reader2 = ExpHeap_AllocOrDefault(sizeof(*gFileLoader.reader2), 0x20, gMainHeap);
+#ifdef SDK_BUILD_LINUX
+        gFileLoader.reader2->request = 0;
+#endif
+        FS_InitFile(&gFileLoader.reader2->file);
+        gFileLoader.pool = AllocFromExpHeapWrapper(32 * sizeof(*gFileLoader.pool), gMainHeap);
         for (i = 0; i < 32; i++) {
             gFileLoader.pool[i].next = (i < 31) ? &gFileLoader.pool[i + 1] : 0;
         }
         gFileLoader.freeList = gFileLoader.pool;
         gFileLoader.hookA = EnqueueGfxCmd0;
         gFileLoader.hookB = EnqueueGfxCmd1;
-        OS_InitMessageQueue((OSMessageQueue *)&data_0204bc1c, (OSMessage *)data_0204bc3c, 32);
-        OS_InitThreadQueue((OSThreadQueue *)(gFileLoader.reader2 + 0x44c));
-        OS_CreateThread((OSThread *)data_0204bcbc, FileLoader_ThreadMain, 0, data_027e0350, 0x240, 0x11);
-        OS_WakeupThreadDirect((OSThread *)data_0204bcbc);
+        OS_InitMessageQueue(&data_0204bc1c, data_0204bc3c, 32);
+        OS_InitThreadQueue(&gFileLoader.reader2->idleQueue);
+#ifdef SDK_BUILD_LINUX
+        OS_CreateThread(&data_0204bcbc, FileLoader_ThreadMain, 0,
+                        data_027e0350 + sizeof(data_027e0350), sizeof(data_027e0350), 0x11);
+#else
+        OS_CreateThread(&data_0204bcbc, FileLoader_ThreadMain, 0, data_027e0350, 0x240, 0x11);
+#endif
+        OS_WakeupThreadDirect(&data_0204bcbc);
     }
     return 1;
 }

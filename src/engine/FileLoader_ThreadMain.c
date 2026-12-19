@@ -20,60 +20,13 @@
 #include "nitro/os/common/message.h"
 #include "nnsys/snd/sndarc_loader.h"
 
-typedef struct LoaderRequest {
-    struct LoaderRequest *next;         /* +0x00 */
-    int type;                           /* +0x04 */
-    union {
-        struct {
-            void *archive;              /* +0x08 */
-            u32 imageTop;               /* +0x0c */
-            u32 imageBottom;            /* +0x10 */
-        } file;
-        struct {
-            u16 dataId;                 /* +0x08 */
-            u16 waveId;                 /* +0x0a */
-            void *heap;                 /* +0x0c */
-            u8 *pState;                 /* +0x10 */
-        } snd;
-    } u;
-    char uncomp[0x28 - 0x14];           /* +0x14: uncompress context */
-    char *dest;                         /* +0x28 */
-    int size;                           /* +0x2c */
-} LoaderRequest;
-
-typedef struct LoaderBlockFlags {
-    u8 cur : 1;
-    u8 prev : 1;
-    u8 first : 1;
-} LoaderBlockFlags;
-
-typedef struct LoaderReader {
-    char block[2][0x200];               /* +0x000 */
-    char file[0x48];                    /* +0x400: FSFile */
-    LoaderRequest *request;             /* +0x448 */
-    OSThreadQueue idleQueue;            /* +0x44c */
-    int len[2];                         /* +0x454 (raw reads: last length, bytes done) */
-    LoaderBlockFlags flags;             /* +0x45c */
-} LoaderReader;
-
-typedef struct FileLoader {
-    char *reader;                       /* +0x00 */
-    LoaderReader *reader2;              /* +0x04 */
-    char pad08[0x3c - 8];
-    int hold;                           /* +0x3c */
-} FileLoader;
-
-extern FileLoader gFileLoader;
-extern char data_0204bc1c[];            /* request queue */
-
-
+#include "game/file_loader.h"
 
 extern void FSi_WaitForCardThread(void);
    /* FS_ReadFile */
 
 
 extern int func_02004484(void *context, void *src, int len);
-extern void FileLoader_FreeRequest(LoaderRequest *request);
 
 static inline void FlushLoaded(void *buffer, u32 size)
 {
@@ -97,7 +50,7 @@ void FileLoader_ThreadMain(void *arg)
                 OS_WakeupThread(&rd->idleQueue);
                 rd->request = 0;
             }
-            OS_ReceiveMessage((OSMessageQueue *)data_0204bc1c, (OSMessage *)&rd->request, 1);
+            OS_ReceiveMessage(&data_0204bc1c, (OSMessage *)&rd->request, 1);
             if (rd->request == 0) {
                 return;
             }
@@ -106,11 +59,11 @@ void FileLoader_ThreadMain(void *arg)
             req = rd->request;
             switch (req->type) {
             case 0:
-                FS_OpenFileDirect((FSFile *)rd->file, req->u.file.archive, req->u.file.imageTop, req->u.file.imageBottom, 0);
+                FS_OpenFileDirect(&rd->file, req->u.file.archive, req->u.file.imageTop, req->u.file.imageBottom, 0);
                 state = 4;
                 break;
             case 1:
-                FS_OpenFileDirect((FSFile *)rd->file, req->u.file.archive, req->u.file.imageTop, req->u.file.imageBottom, 0);
+                FS_OpenFileDirect(&rd->file, req->u.file.archive, req->u.file.imageTop, req->u.file.imageBottom, 0);
                 state = 2;
                 break;
             case 2:
@@ -126,14 +79,14 @@ void FileLoader_ThreadMain(void *arg)
             rd->flags.prev = 1;
             rd->flags.first = 1;
             FSi_WaitForCardThread();
-            rd->len[rd->flags.cur] = FS_ReadFile((FSFile *)rd->file, rd->block[rd->flags.cur], 0x200);
+            rd->len[rd->flags.cur] = FS_ReadFile(&rd->file, rd->block[rd->flags.cur], 0x200);
             state = 3;
             break;
         case 3:
             rd->flags.cur ^= 1;
             rd->flags.prev ^= 1;
             FSi_WaitForCardThread();
-            rd->len[rd->flags.cur] = FS_ReadFileAsync((FSFile *)rd->file, rd->block[rd->flags.cur], 0x200);
+            rd->len[rd->flags.cur] = FS_ReadFileAsync(&rd->file, rd->block[rd->flags.cur], 0x200);
             if (rd->len[rd->flags.prev] == 0) {
                 break;
             }
@@ -149,24 +102,24 @@ void FileLoader_ThreadMain(void *arg)
                     len -= 4;
                     rd->flags.first = 0;
                 }
-                if (func_02004484(req->uncomp, src, len) == 0) {
-                    FS_CloseFile((FSFile *)rd->file);
+                if (func_02004484(&req->uncomp, src, len) == 0) {
+                    FS_CloseFile(&rd->file);
                     FlushLoaded(req->dest, req->size);
                     state = 7;
                 }
             }
-            FS_WaitAsync((FSFile *)rd->file);
+            FS_WaitAsync(&rd->file);
             OS_RescheduleThread();
             break;
         case 4:
             FSi_WaitForCardThread();
-            rd->len[0] = FS_ReadFile((FSFile *)rd->file, req->dest + rd->len[1], 0x200);
+            rd->len[0] = FS_ReadFile(&rd->file, req->dest + rd->len[1], 0x200);
             if (rd->len[0] == -1) {
                 OS_Terminate();
             } else {
                 rd->len[1] += rd->len[0];
                 if (rd->len[1] >= req->size) {
-                    FS_CloseFile((FSFile *)rd->file);
+                    FS_CloseFile(&rd->file);
                     state = 7;
                 }
             }

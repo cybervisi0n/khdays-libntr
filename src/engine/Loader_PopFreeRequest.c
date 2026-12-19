@@ -1,14 +1,14 @@
 /* Pops a free request slot from the loader's free list, or NULL. */
 
-extern int gFileLoader[];
+#include "game/file_loader.h"
 
-int *Loader_PopFreeRequest(void)
+LoaderRequest *Loader_PopFreeRequest(void)
 {
-    int *p = (int *)gFileLoader[0x18 / 4];
+    LoaderRequest *request = gFileLoader.freeList;
 
-    if (p != 0) {
-        gFileLoader[0x18 / 4] = p[0];
-        p[0] = 0;
+    if (request != 0) {
+        gFileLoader.freeList = request->next;
+        request->next = 0;
     }
-    return p;
+    return request;
 }

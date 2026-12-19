@@ -1,27 +1,14 @@
 /* Records (id, kind) in the 32-slot recent-events ring at base+0xb4718, stamped with the current
  * tick: returns 0 when the pair is already queued; a full ring overwrites its oldest slot,
  * otherwise the record is appended. Returns 1 when recorded. */
-extern int gSoundMgr;
-
-typedef struct {
-    unsigned short id;
-    unsigned char kind;
-    unsigned char stamp;
-} RingSlot;
-
-typedef struct {
-    RingSlot slots[32];
-    unsigned short from;
-    unsigned short count;
-    unsigned char tick;
-} RingQueue;
+#include "game/sound_context.h"
 
 int RecentRing_Record(unsigned short id, unsigned char kind)
 {
-    RingQueue *q = (RingQueue *)(*(int *)&gSoundMgr + 0xb4718);
+    SoundRequestRing *q = &gSoundMgr->bankMap.requests.recentRequests;
     unsigned short i = 0;
     unsigned short count = q->count;
-    RingSlot *slot;
+    SoundRequestSlot *slot;
 
     for (; i < count; i++) {
         slot = &q->slots[(q->from + i) & 0x1f];

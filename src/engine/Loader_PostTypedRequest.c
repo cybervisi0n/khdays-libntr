@@ -1,33 +1,18 @@
 /* Posts a type-3 request (two ids and two arguments) to the loader thread. */
 
-#include "game/engine.h"
-#include "nitro/os/common/message.h"
+#include "game/file_loader.h"
 
-extern void *Loader_PopFreeRequest(void);
-
-
-extern int data_0204bc1c;
-
-typedef struct {
-    char _0[4];
-    int type;
-    unsigned short id0;
-    unsigned short id1;
-    int arg2;
-    int arg3;
-} Message_0201f750;
-
-void Loader_PostTypedRequest(unsigned short id0, unsigned short id1, int arg2, int arg3)
+void Loader_PostTypedRequest(u16 id, u16 waveId, NNSSndHeapHandle heap, u8 *state)
 {
-    Message_0201f750 *msg = Loader_PopFreeRequest();
+    LoaderRequest *request = Loader_PopFreeRequest();
 
-    if (msg == 0)
+    if (request == 0)
         return;
 
-    msg->type = 3;
-    msg->id0 = id0;
-    msg->id1 = id1;
-    msg->arg2 = arg2;
-    msg->arg3 = arg3;
-    OS_SendMessage((OSMessageQueue *)&data_0204bc1c, (OSMessage)msg, 1);
+    request->type = 3;
+    request->u.snd.dataId = id;
+    request->u.snd.waveId = waveId;
+    request->u.snd.heap = heap;
+    request->u.snd.pState = state;
+    OS_SendMessage(&data_0204bc1c, (OSMessage)request, 1);
 }

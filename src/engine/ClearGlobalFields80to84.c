@@ -1,10 +1,9 @@
-/* Clears three fields of the global state block. */
-
-extern int gSoundMgr;
+/* Reset the recent sound request ring. */
+#include "game/sound_context.h"
 
 void ClearGlobalFields80to84(void) {
-    int base = *(int *)&gSoundMgr + 0xb4718;
-    *(short *)(base + 0x80) = 0;
-    *(short *)(base + 0x82) = 0;
-    *(char *)(base + 0x84) = 0;
+    SoundRequestRing *ring = &gSoundMgr->bankMap.requests.recentRequests;
+    ring->from = 0;
+    ring->count = 0;
+    ring->tick = 0;
 }

@@ -19,33 +19,27 @@
 #include "nitro/fx/fx_cp.h"
 #include "nnsys/snd/player.h"
 
-extern unsigned char *gSoundMgr;
+#include "game/sound_context.h"
 
-
-
-
-
-
-
-void Sound_UpdateSpatial(int param_1)
+void Sound_UpdateSpatial(SoundNode *node)
 {
-    int base = (int)gSoundMgr;
+    SoundCtx *ctx = gSoundMgr;
     int delta[3];
     int vol;
 
-    if ((*(unsigned short *)(param_1 + 0x14) & 4) != 0) {
+    if ((node->flags & 4) != 0) {
         vol = 0;
     } else {
         int dist;
-        VEC_Subtract((const VecFx32 *)(param_1 + 8), (const VecFx32 *)(base + 0xb44cc), (VecFx32 *)delta);
+        VEC_Subtract(&node->position, &ctx->listener, (VecFx32 *)delta);
         dist = VEC_Mag((const VecFx32 *)delta);
-        if ((*(unsigned short *)(param_1 + 0x14) & 2) == 0) {
-            int near = *(int *)(base + 0xb46ec);
+        if ((node->flags & 2) == 0) {
+            int near = ctx->volumeA;
             if (dist <= near) {
-                vol = *(short *)(base + 0xb46f4);
-            } else if (dist < *(int *)(base + 0xb46f0)) {
-                int t = FX_Div(dist - near, *(int *)(base + 0xb46f0) - near);
-                vol = (0x1000 - t) * (int)*(short *)(base + 0xb46f4) >> 0xc;
+                vol = (short)ctx->level;
+            } else if (dist < ctx->volumeB) {
+                int t = FX_Div(dist - near, ctx->volumeB - near);
+                vol = (0x1000 - t) * (int)(short)ctx->level >> 0xc;
             } else {
                 vol = 0;
             }
@@ -53,10 +47,10 @@ void Sound_UpdateSpatial(int param_1)
             vol = 0x7f;
         }
         {
-            int dot = VEC_DotProduct((const VecFx32 *)delta, (const VecFx32 *)(base + 0xb44d8));
+            int dot = VEC_DotProduct((const VecFx32 *)delta, &ctx->listenerRight);
             int p = FX_Div(dot, dist);
-            NNS_SndPlayerSetTrackPan((struct NNSSndHandle *)(param_1 + 0x1c), 0xffff, (p << 7) >> 0xc);
+            NNS_SndPlayerSetTrackPan(&node->handle, 0xffff, (p << 7) >> 0xc);
         }
     }
-    NNS_SndPlayerSetTrackVolume((struct NNSSndHandle *)(param_1 + 0x1c), 0xffff, vol);
+    NNS_SndPlayerSetTrackVolume(&node->handle, 0xffff, vol);
 }

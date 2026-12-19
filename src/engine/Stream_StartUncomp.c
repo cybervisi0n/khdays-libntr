@@ -5,40 +5,34 @@
  * (func_02004484); unless that already finished (*pDone), block 0 of the double buffer is queued
  * with FS_ReadFileAsync. Returns the destination (0 when it does not fit). */
 
-#include "game/heap.h"
-#include "nitro/fs/file.h"
-#include "nitro/mi/uncomp_stream.h"
-
-   /* FS_ReadFile */
-
+#include "game/file_loader.h"
 
 extern int func_02004484(void *context, void *src, int len);
-extern char *gFileLoader[];
 
-void *Stream_StartUncomp(char *rd, FSFile *file, void *dest, int *pSize, int **heap, int unused,
+void *Stream_StartUncomp(LoaderStream *rd, FSFile *file, void *dest, int *pSize, GameHeap *heap, int unused,
                     int *pDone)
 {
     int size;
-    char *m = gFileLoader[0];
+    LoaderStream *m = gFileLoader.reader;
 
-    *(int *)(rd + 0x418) = FS_ReadFile(file, rd, 0x200);
-    size = *(unsigned *)rd >> 8;
+    rd->readLen[0] = FS_ReadFile(file, rd->sector[0], 0x200);
+    size = *(unsigned *)rd->sector[0] >> 8;
     if (dest == 0) {
-        dest = ExpHeap_AllocOrDefault(size, 0x20, (GameHeap *)heap);
+        dest = ExpHeap_AllocOrDefault(size, 0x20, heap);
     } else if (size > *pSize) {
         return 0;
     }
     *pSize = size;
-    MI_InitUncompContextLZ((MIUncompContextLZ *)(rd + 0x400), (u8 *)dest, (const MICompressionHeader *)rd);
-    *(int *)(m + 0x418) -= 4;
-    *pDone = func_02004484(m + 0x400, m + 4, *(int *)(m + 0x418)) == 0;
+    MI_InitUncompContextLZ(&rd->uncomp, (u8 *)dest, (const MICompressionHeader *)rd->sector[0]);
+    m->readLen[0] -= 4;
+    *pDone = func_02004484(&m->uncomp, m->sector[0] + 4, m->readLen[0]) == 0;
     if (*pDone == 0) {
-        *(unsigned char *)(rd + 0x414) = 0;
-        *(unsigned char *)(rd + 0x415) = 1;
-        *(int *)(rd + 0x41c) = 0;
-        *(int *)(rd + 0x418) = 0;
-        ((int *)(rd + 0x418))[*(unsigned char *)(rd + 0x414)] =
-            FS_ReadFileAsync(file, rd + (*(unsigned char *)(rd + 0x414) << 9), 0x200);
+        rd->readIdx = 0;
+        rd->useIdx = 1;
+        rd->readLen[1] = 0;
+        rd->readLen[0] = 0;
+        rd->readLen[rd->readIdx] =
+            FS_ReadFileAsync(file, rd->sector[rd->readIdx], 0x200);
     }
     return dest;
 }

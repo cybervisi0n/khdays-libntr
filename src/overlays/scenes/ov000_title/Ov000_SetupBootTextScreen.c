@@ -12,17 +12,8 @@
 #include "nitro/types.h"
 #include "game/heap.h"
 
-typedef struct Ov000MessageArchive {
-    u32 words[3];
-} Ov000MessageArchive;
-
-typedef struct Ov000FontResource {
-    u32 words[3];
-} Ov000FontResource;
-
-typedef struct Ov000TileTextRenderer {
-    u32 words[16];
-} Ov000TileTextRenderer;
+#include "game/tile_text.h"
+#include "message_archive.h"
 
 typedef struct Ov000TextFrame {
     u16 destinationX;
@@ -50,18 +41,18 @@ extern void SetMasterBrightnessSub(int brightness);
 extern void *G2_GetBG3ScrPtr(void);
 extern void Ov000_InitResourceRecord(Ov000MessageArchive *archive,
                                 const char *resourceName);
-extern void Font_LoadUTF16(Ov000FontResource *font, const char *resourceName);
+extern void Font_LoadUTF16(FontResource *font, const char *resourceName);
 
-extern void TileTextRenderer_Init(Ov000TileTextRenderer *renderer, int layer,
-                          Ov000FontResource *font,
+extern void TileTextRenderer_Init(TileTextRenderer *renderer, int layer,
+                          FontResource *font,
                           const Ov000TextFrame *frame);
-extern void CallVirtSlot1(Ov000TileTextRenderer *renderer, int mode);
+extern void CallVirtSlot1(TileTextRenderer *renderer, int mode);
 extern void *Ov000_GetVarRecordByIndex(Ov000MessageArchive *archive, int index);
-extern void Text_DrawDirectional(Ov000TileTextRenderer *renderer, int x, int y,
+extern void Text_DrawDirectional(TileTextRenderer *renderer, int x, int y,
                           int field, int width, const void *record);
-extern void Text_UploadTileBuffer(Ov000TileTextRenderer *renderer);
+extern void Text_UploadTileBuffer(TileTextRenderer *renderer);
 extern void FrameStep_UpdateTaskQueue(void);
-extern void TileTextRenderer_Destroy(Ov000TileTextRenderer *renderer);
+extern void TileTextRenderer_Destroy(TileTextRenderer *renderer);
 extern void Ov000_FreeResourceRecordBuffer(Ov000MessageArchive *archive);
 
 extern const char gOv000UiLoadLrdTextPath[];
@@ -69,8 +60,8 @@ extern const char gOv000TextFontEu10AllPath[];
 extern const u16 data_02042958[];
 
 void Ov000_SetupBootTextScreen(int mode) {
-    Ov000FontResource font;
-    Ov000TileTextRenderer renderer;
+    FontResource font;
+    TileTextRenderer renderer;
     Ov000MessageArchive messages;
     Ov000TextFrame frame;
     Ov000BootContext *context;

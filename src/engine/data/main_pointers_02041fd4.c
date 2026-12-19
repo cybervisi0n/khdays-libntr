@@ -1,5 +1,19 @@
 #include <nitro/gx.h>
 
+#ifdef SDK_PORT
+#include "game/background_layers.h"
+
+const BackgroundLayer gBackgroundLayers[8] = {
+    { G2_GetBG0ScrPtr, GX_LoadBG0Scr, GX_LoadBG0Char, GX_LoadBGPltt },
+    { G2_GetBG1ScrPtr, GX_LoadBG1Scr, GX_LoadBG1Char, GX_LoadBGPltt },
+    { G2_GetBG2ScrPtr, GX_LoadBG2Scr, GX_LoadBG2Char, GX_LoadBGPltt },
+    { G2_GetBG3ScrPtr, GX_LoadBG3Scr, GX_LoadBG3Char, GX_LoadBGPltt },
+    { G2S_GetBG0ScrPtr, GXS_LoadBG0Scr, GXS_LoadBG0Char, GXS_LoadBGPltt },
+    { G2S_GetBG1ScrPtr, GXS_LoadBG1Scr, GXS_LoadBG1Char, GXS_LoadBGPltt },
+    { G2S_GetBG2ScrPtr, GXS_LoadBG2Scr, GXS_LoadBG2Char, GXS_LoadBGPltt },
+    { G2S_GetBG3ScrPtr, GXS_LoadBG3Scr, GXS_LoadBG3Char, GXS_LoadBGPltt },
+};
+#else
 /* main .rodata pointer tables, 0x02041fd4-0x0204208c.
  *
  * 4 tables, all zero in the ROM image because every entry is a relocation;
@@ -122,3 +136,4 @@ void *const data_02041fe0[43] = {
     &GXS_LoadBGPltt,
 
 };
+#endif

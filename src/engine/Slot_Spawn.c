@@ -15,38 +15,38 @@
  * (its early register is reused for the slot pointer after the allocation).
  */
 
-extern unsigned char *gSoundMgr;
-extern int RecentRing_Record(unsigned int a, unsigned int b);
-extern int ScriptPool_AllocSlot(void);
-
+#include "game/sound_context.h"
 #include "nnsys/snd/sndarc_player.h"
 
-extern void Sound_UpdateSpatial(int slot);
-
-typedef struct { unsigned int w[3]; } Blk3;
+#ifdef SDK_ARM9
+/* The original caller passes both command words in registers. */
+extern int RecentRing_Record(unsigned int id, unsigned int kind);
+#else
+extern int RecentRing_Record(u16 id, u8 kind);
+#endif
 
 unsigned int Slot_Spawn(unsigned int param_1, unsigned int param_2, unsigned int *param_3, unsigned int param_4)
 {
-    unsigned char *base = gSoundMgr;
-    int slot;
+    SoundCtx *ctx = gSoundMgr;
+    SoundNode *slot;
     int idx;
 
-    if (base[0xb47b5] == 0)
+    if (ctx->enabled == 0)
         return 0;
     if (param_1 == 0)
-        param_1 = *(unsigned int *)(base + 0x9c);
+        param_1 = (unsigned int)ctx->waveState;
     if ((param_4 & 2) == 0 && RecentRing_Record(param_1, param_2) == 0)
         return 0;
     slot = ScriptPool_AllocSlot();
     if (slot == 0)
         return 0;
-    *(Blk3 *)(slot + 8) = *(Blk3 *)param_3;
+    slot->position = *(const VecFx32 *)param_3;
     if (param_4 & 1)
-        *(unsigned short *)(slot + 0x14) |= 2;
+        slot->flags |= 2;
     else
-        *(unsigned short *)(slot + 0x14) &= ~2;
-    NNS_SndArcPlayerStartSeqArcEx((struct NNSSndHandle *)(slot + 0x1c), *(short *)(slot + 0x16), -1, -1, param_1, param_2);
+        slot->flags &= ~2;
+    NNS_SndArcPlayerStartSeqArcEx(&slot->handle, (short)slot->id, -1, -1, param_1, param_2);
     Sound_UpdateSpatial(slot);
-    idx = slot - (int)(gSoundMgr + 0xb44e4);
-    return ((idx / 32) << 24) | *(unsigned int *)(slot + 0x18);
+    idx = (const char *)slot - (const char *)gSoundMgr->node;
+    return ((u32)(idx / (int)sizeof(SoundNode)) << 24) | slot->serial;
 }

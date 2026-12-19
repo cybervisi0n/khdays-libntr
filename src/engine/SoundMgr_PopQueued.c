@@ -2,24 +2,17 @@
  * base+0xb47a2, copying it into the "current" output field at base+0xb479e.
  * If the queue is already empty (count byte at +0xb47b3 == 0), only the low
  * byte of the output field is cleared and the head/count are left alone. */
-extern char *gSoundMgr;
-
-typedef struct {
-    unsigned short field_00;
-    unsigned short field_02;
-} QueueRec;
+#include "game/sound_context.h"
 
 void SoundMgr_PopQueued(void) {
-    char *base = gSoundMgr;
+    SoundCtx *ctx = gSoundMgr;
 
-    if (*(unsigned char *)(base + 0xb47b3) == 0) {
-        *(unsigned char *)(base + 0xb479e) = 0;
+    if (ctx->queueCount == 0) {
+        ctx->command.type = 0;
         return;
     }
 
-    *(QueueRec *)(base + 0xb479e) =
-        *(QueueRec *)(base + *(unsigned char *)(base + 0xb47b2) * 4 + 0xb47a2);
-
-    *(unsigned char *)(base + 0xb47b2) = (*(unsigned char *)(base + 0xb47b2) + 1) % 4;
-    *(unsigned char *)(base + 0xb47b3) = *(unsigned char *)(base + 0xb47b3) - 1;
+    ctx->command = ctx->queuedCommands[ctx->queueHead];
+    ctx->queueHead = (ctx->queueHead + 1) % 4;
+    ctx->queueCount = ctx->queueCount - 1;
 }

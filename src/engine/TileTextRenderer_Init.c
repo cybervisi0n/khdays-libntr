@@ -25,33 +25,7 @@
 #include "game/engine.h"
 #include "nnsys/g2d/g2d_CharCanvas.h"
 
-typedef struct {
-    u16 x;         /* +0x00 */
-    u16 y;         /* +0x02 */
-    u16 width;     /* +0x04 */
-    u16 height;    /* +0x06 */
-    u16 charBase;  /* +0x08 */
-    u16 palette;   /* +0x0a */
-    u16 field_0c;  /* +0x0c */
-    u16 field_0e;  /* +0x0e */
-} Frame;
-
-typedef struct {
-    void *res;         /* +0x00 */
-    u8 field_04[0x18]; /* +0x04, opaque sub-buffer handed to NNS_G2dCharCanvasInitForBG */
-    void *field_1c;    /* +0x1c */
-    void *field_20;    /* +0x20 */
-    u32 field_24;      /* +0x24 */
-    u32 field_28;      /* +0x28 */
-    void *pixels;      /* +0x2c */
-    int mode;          /* +0x30 */
-    u32 size;          /* +0x34 */
-    u16 field_38;      /* +0x38 */
-    u16 width;         /* +0x3a */
-    u16 height;        /* +0x3c */
-    u8 tileBytes;      /* +0x3e */
-    u8 layer;          /* +0x3f */
-} Obj;
+#include "game/tile_text.h"
 
 /* NDS BGxCNT, LSB-first. */
 typedef union {
@@ -77,7 +51,7 @@ extern void Tilemap_FillRect(u16 *dst, int width, int height, int x, int y,
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
 
 
-int TileTextRenderer_Init(Obj *obj, int layer, void *res, Frame *frame)
+int TileTextRenderer_Init(TileTextRenderer *obj, int layer, FontResource *res, TileTextFrame *frame)
 {
     BgControlBackup backup0, backup1, backup2, backup3;
     BgControlBackup backup4, backup5, backup6, backup7;
@@ -157,7 +131,7 @@ int TileTextRenderer_Init(Obj *obj, int layer, void *res, Frame *frame)
         break;
     }
 
-    obj->field_38 = frame->charBase;
+    obj->charBase = frame->charBase;
     if (screenSize == 0 || screenSize == 2) {
         mapW = 0x20;
     } else {
@@ -175,20 +149,20 @@ int TileTextRenderer_Init(Obj *obj, int layer, void *res, Frame *frame)
     obj->pixels = NNSi_FndAllocFromDefaultExpHeap(obj->size);
     MIi_CpuClearFast(0, obj->pixels, obj->size);
 
-    NNS_G2dCharCanvasInitForBG((NNSG2dCharCanvas *)obj->field_04, obj->pixels, frame->width, frame->height,
+    NNS_G2dCharCanvasInitForBG(&obj->canvas, obj->pixels, frame->width, frame->height,
                   (NNSG2dCharaColorMode)(colorMode == 0 ? 4 : 8));
 
     {
         u16 field_0e = frame->field_0e;
         u16 field_0c = frame->field_0c;
-        void *resource = obj->res;
+        FontResource *resource = obj->res;
 
-        obj->field_1c = obj->field_04;
-        obj->field_20 = resource;
+        obj->contextCanvas = &obj->canvas;
+        obj->contextFont = resource;
         obj->field_24 = field_0c;
         obj->field_28 = field_0e;
     }
-    obj->field_20 = obj->res;
+    obj->contextFont = obj->res;
 
     return 1;
 }

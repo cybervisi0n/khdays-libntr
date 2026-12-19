@@ -1,13 +1,19 @@
 #include <nitro.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include "game/object_system.h"
 #include "stubs.h"
 #include "nnsys/gfd/VramTransferMan/gfd_VramTransferManager.h"
+#include "nnsys/g2d/g2d_CharCanvas.h"
 
 void *NNS_FndAllocFromDefaultExpHeapEx(unsigned int size, int alignment)
 {
+#ifdef SDK_BUILD_LINUX
+    return ExpHeap_AllocOrDefault(size, alignment, NULL);
+#else
     (void)size; (void)alignment;
     return 0;
+#endif
 }
 
 fx32 VEC_DotProductFx16(const VecFx32 *point, const VecFx16 *normal)
@@ -61,7 +67,7 @@ struct MobiClipAudioTrack;
 struct MobiClipBlitRequest;
 struct MobiClipDeblockRequest;
 
-#ifdef SDK_ARM9
+#ifdef SDK_BUILD_ARM
 static void missing_game_function(const char *name)
 {
     OS_Panic("khdays: %s is not implemented\n", name);
@@ -77,13 +83,27 @@ static _Noreturn void missing_game_function(const char *name)
 #define UNPORTED(result, name, args) \
     result name args { missing_game_function(#name); }
 
+#ifdef SDK_BUILD_LINUX
+void DispCnt_ApplyPendingMode(void)
+{
+    GX_DispOn();
+}
+#else
 UNPORTED(void, DispCnt_ApplyPendingMode, (void))
+#endif
 UNPORTED(int, GFXi_EnqueueCommand, (int type, u32 offset, const void *src, u32 size))
 UNPORTED(void, GFXi_SaveStateTo, (void *state))
 UNPORTED(void, GXi_FlushCommandList, (void))
 UNPORTED(void, MaterialColorScale_SetRgb555, (u32 value))
 UNPORTED(void, NNSi_FndDestroyDoubleList, (void *list))
+#ifdef SDK_BUILD_LINUX
+void *NNSi_FndGetCurrentRootHeap(void)
+{
+    return Obj_GetCurrent()->aux;
+}
+#else
 UNPORTED(void *, NNSi_FndGetCurrentRootHeap, (void))
+#endif
 UNPORTED(void, NNSi_G3dSendTexMtxMode0, (void))
 UNPORTED(void, NNSi_G3dSendTexMtxMode2, (void))
 UNPORTED(u32, NTRi_GetRegionTableSize, (u8 *node, void *region))
@@ -98,7 +118,14 @@ UNPORTED(int, SNDi_ProcessEntry, (int index))
 UNPORTED(void, SNDi_ProcessEntryAlt, (int voice))
 UNPORTED(void, Text_AlignAnchor, (int *ctx, int x, int y, int width, u32 flags, int height, int dir))
 UNPORTED(int, Text_DrawGlyph, (void *canvas, int word, int x, int y, int flags, u16 glyph))
+#ifdef SDK_BUILD_LINUX
+void Tilemap_FillRect(u16 *dst, int width, int height, int x, int y, int stride, int tile, int palette)
+{
+    NNS_G2dMapScrToCharText(dst, width, height, x, y, (NNSG2dTextBGWidth)stride, tile, palette);
+}
+#else
 UNPORTED(void, Tilemap_FillRect, (u16 *dst, int width, int height, int x, int y, int stride, int tile, int palette))
+#endif
 UNPORTED(void, UploadNodeMatricesByFlags, (void))
 UNPORTED(void, func_01ffa218, (void))
 UNPORTED(void, func_01ffa2dc, (void))
@@ -116,7 +143,7 @@ UNPORTED(void, func_020145c0, (void *canvas, int x, int y, int width, const u16 
                               void (*glyphCallback)(void), const void *size, void (*step)(void)))
 UNPORTED(int, func_0201653c, (const VecFx32 *world, int *screenX, int *screenY))
 UNPORTED(void, func_020166c4, (int a, int b, int *out, int *work))
-#ifndef SDK_ARM9
+#ifndef SDK_BUILD_ARM
 UNPORTED(int, func_ov024_02087318_unk, (struct MobiClipAudioTrack *track))
 UNPORTED(void, func_ov024_02092e60_unk, (struct MobiClipDeblockRequest *request))
 #endif

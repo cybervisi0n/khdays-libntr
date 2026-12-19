@@ -1,21 +1,16 @@
 /* Returns a sound handle entry to the free pool: unlinks it from the active list (fixing the tail)
  * and pushes it on the free list, marking it unused. */
 
-extern char *gSoundMgr;
-
-typedef struct SlotLink {
-    struct SlotLink *next;
-    struct SlotLink *prev;
-} SlotLink;
+#include "game/sound_context.h"
 
 void ScriptPool_FreeSlot(void *ptr) {
-    SlotLink *node = (SlotLink *)ptr;
-    char *base = gSoundMgr;
+    SoundNode *node = ptr;
+    SoundCtx *ctx = gSoundMgr;
 
     {
-        SlotLink *tailVal = *(SlotLink **)(base + 0xb46e8);
-        if (tailVal == node) {
-            *(SlotLink **)(base + 0xb46e8) = tailVal->next;
+        SoundNode *tail = ctx->activeNode;
+        if (tail == node) {
+            ctx->activeNode = tail->next;
         }
     }
     if (node->next != 0) {
@@ -24,11 +19,11 @@ void ScriptPool_FreeSlot(void *ptr) {
     if (node->prev != 0) {
         node->prev->next = node->next;
     }
-    node->next = *(SlotLink **)(base + 0xb46e4);
+    node->next = ctx->freeNode;
     node->prev = 0;
-    if (*(SlotLink **)(base + 0xb46e4) != 0) {
-        (*(SlotLink **)(base + 0xb46e4))->prev = node;
+    if (ctx->freeNode != 0) {
+        ctx->freeNode->prev = node;
     }
-    *(SlotLink **)(base + 0xb46e4) = node;
-    *(unsigned short *)((char *)node + 0x14) = 0;
+    ctx->freeNode = node;
+    node->flags = 0;
 }

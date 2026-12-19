@@ -13,16 +13,18 @@
  * axis offset explicitly instead of deriving it).
  */
 
+#include "game/tile_text.h"
+
 typedef struct { signed char dx, dy; } TextDir;
 
-extern void Text_AlignAnchor(int *ctx, int x, int y, int p4, unsigned int flags, int p6, TextDir dir);
+extern void Text_AlignAnchor(int *ctx, int x, int y, int p4, unsigned int flags, const void *p6, TextDir dir);
 
-void Text_DrawDirectional(int self, int x, int y, int p4, unsigned int flags, int p6)
+void Text_DrawDirectional(TileTextRenderer *self, int x, int y, int p4, unsigned int flags, const void *p6)
 {
-    int *p = *(int **)(self + 0x20);
+    FontResource *font = self->contextFont;
     TextDir dir = {0, 0};
 
-    switch (*(unsigned char *)(*(int *)(*p + 8) + 7)) {
+    switch (font->font.pRes->pGlyph->flags) {
     case 0:
     case 7:
         dir.dx = 1;
@@ -40,5 +42,5 @@ void Text_DrawDirectional(int self, int x, int y, int p4, unsigned int flags, in
         dir.dy = -1;
         break;
     }
-    Text_AlignAnchor((int *)(self + 0x1c), x, y, p4, flags, p6, dir);
+    Text_AlignAnchor((int *)&self->contextCanvas, x, y, p4, flags, p6, dir);
 }

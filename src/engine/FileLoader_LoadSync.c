@@ -10,7 +10,7 @@
 #include "nitro/types.h"
 #include "game/engine.h"
 
-typedef struct FSFile FSFile;
+#include "game/file_loader.h"
 
 
 extern void FSi_WaitForCardThread(void);
@@ -20,15 +20,9 @@ extern int Archive_OpenSubfileByHandle(void *file, u32 id);
 #include <string.h>
 extern char *Msg_BuildLangPath(char *name);
 
-extern void *Stream_StartUncomp(char *rd, FSFile *file, void *dest, int *pSize, int **heap, int unused,
-                           int *pDone);
-
-
-
 extern int func_02004484(void *context, void *src, int len);
    /* FS_ReadFile */
 
-extern char *gFileLoader[];
 extern const unsigned char data_02041c48[128];
 
 static inline int LoadSync_ToUpper(int c)
@@ -47,21 +41,21 @@ static inline void FlushLoaded(void *buffer, u32 size)
 
 int FileLoader_LoadSync(const void *data, void *buffer, int size)
 {
-    u32 file[0x12];
+    FSFile file;
     int done;
     int flag;
     int len;
-    char *rd = gFileLoader[0];
+    LoaderStream *rd = gFileLoader.reader;
 
-    FS_InitFile((FSFile *)file);
+    FS_InitFile(&file);
     FSi_WaitForCardThread();
 
     if ((u32)data & 0x80000000) {
-        Archive_OpenSubfileByHandle(file, (u32)data);
+        Archive_OpenSubfileByHandle(&file, (u32)data);
         flag = (int)Archive_SubfileIsCompressed((u32)data);
     } else {
         int nameLen = strlen((const char *)data);
-        FS_OpenFile((FSFile *)file, Msg_BuildLangPath((char *)data));
+        FS_OpenFile(&file, Msg_BuildLangPath((char *)data));
 
         flag = 0;
         if (((const char *)data)[nameLen - 2] == '.' &&
@@ -71,31 +65,31 @@ int FileLoader_LoadSync(const void *data, void *buffer, int size)
     }
 
     if (flag != 0) {
-        Stream_StartUncomp(rd, (FSFile *)file, buffer, &size, 0, 0, &done);
+        Stream_StartUncomp(rd, &file, buffer, &size, 0, 0, &done);
         len = size;
         if (done == 0) {
             do {
-                *(unsigned char *)(rd + 0x414) ^= 1;
-                *(unsigned char *)(rd + 0x415) ^= 1;
-                FS_WaitAsync((FSFile *)file);
-                ((int *)(rd + 0x418))[*(unsigned char *)(rd + 0x414)] =
-                    FS_ReadFileAsync((FSFile *)file, rd + (*(unsigned char *)(rd + 0x414) << 9), 0x200);
-                if (((int *)(rd + 0x418))[*(unsigned char *)(rd + 0x415)] != 0 &&
-                    ((int *)(rd + 0x418))[*(unsigned char *)(rd + 0x415)] == -1) {
+                rd->readIdx ^= 1;
+                rd->useIdx ^= 1;
+                FS_WaitAsync(&file);
+                rd->readLen[rd->readIdx] =
+                    FS_ReadFileAsync(&file, rd->sector[rd->readIdx], 0x200);
+                if (rd->readLen[rd->useIdx] != 0 &&
+                    rd->readLen[rd->useIdx] == -1) {
                     OS_Terminate();
                 }
-            } while (func_02004484(rd + 0x400, rd + (*(unsigned char *)(rd + 0x415) << 9),
-                                   ((int *)(rd + 0x418))[*(unsigned char *)(rd + 0x415)]) != 0);
+            } while (func_02004484(&rd->uncomp, rd->sector[rd->useIdx],
+                                   rd->readLen[rd->useIdx]) != 0);
         }
         FlushLoaded(buffer, len);
     } else {
-        len = file[10] - file[9];
+        len = file.prop.file.bottom - file.prop.file.top;
         if (len > size) {
             len = -1;
         } else {
-            FS_ReadFile((FSFile *)file, buffer, len);
+            FS_ReadFile(&file, buffer, len);
         }
     }
-    FS_CloseFile((FSFile *)file);
+    FS_CloseFile(&file);
     return len;
 }

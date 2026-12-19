@@ -23,85 +23,74 @@
 #include "nnsys/snd/main.h"
 #include "nnsys/snd/sndarc_player.h"
 
-extern char *gSoundMgr;
-
+#include "game/sound_context.h"
 
 extern int *SoundMgr_PeekQueued(int i);
-
-
-
-
-
 extern const unsigned char data_02042124[48];
-
-typedef struct SlotLink {
-    struct SlotLink *next;
-    struct SlotLink *prev;
-} SlotLink;
 
 void SoundMgr_Update(void)
 {
-    char *base = gSoundMgr;
+    SoundCtx *ctx = gSoundMgr;
 
     SoundMgr_ExpireRequests();
 
-    switch (*(unsigned char *)(base + 0xb46fc)) {
+    switch (ctx->bgmState) {
     case 0:
-        if (*(unsigned char *)(base + 0xb47b3) != 0) {
+        if (ctx->queueCount != 0) {
             SoundMgr_PopQueued();
-            switch (*(unsigned char *)(base + 0xb479e)) {
+            switch (ctx->command.type) {
             case 1:
             case 2:
             case 4:
             case 5:
-                *(short *)(base + 0xb46f8) = -1;
-                if (*(unsigned char *)(base + 0xb479e) != 1) {
-                    *(unsigned char *)(base + 0xb479e) = 2;
+                ctx->nextBgm = -1;
+                if (ctx->command.type != 1) {
+                    ctx->command.type = 2;
                 }
-                StoreU16FieldAndRefresh(*(unsigned char *)(base + 0xb479f));
+                StoreU16FieldAndRefresh(ctx->command.parameter);
                 break;
             case 0:
             case 3:
             default:
-                *(unsigned char *)(base + 0xb479e) = 0;
+                ctx->command.type = 0;
                 break;
             }
         }
         break;
 
     case 3:
-        if (*(unsigned char *)(base + 0xb47b3) != 0) {
-            short target = *(short *)(base + 0xb46f6);
+        if (ctx->queueCount != 0) {
+            short target = ctx->curBgm;
             unsigned char cmdId;
             unsigned char param;
             int targetKind;
 
             SoundMgr_PopQueued();
-            cmdId = *(unsigned char *)(base + 0xb479e);
-            param = *(unsigned char *)(base + 0xb479f);
+            cmdId = ctx->command.type;
+            param = ctx->command.parameter;
 
             switch (cmdId) {
             case 0:
                 break;
             case 1:
             case 2:
-                *(short *)(base + 0xb46f8) = -1;
+                ctx->nextBgm = -1;
                 StoreU16FieldAndRefresh(param);
                 break;
             case 3:
-                *(short *)(base + 0xb46f8) = -1;
-                SoundMgr_StopBgm(*(unsigned short *)(base + 0xb47a0));
+                ctx->nextBgm = -1;
+                SoundMgr_StopBgm(ctx->command.duration);
                 break;
             case 4:
-                *(short *)(base + 0xb46f8) = -1;
+                ctx->nextBgm = -1;
                 if (target == param) {
                     break;
                 }
                 if (target >= 0) {
-                    *(short *)(base + 0xb46f6) = -1;
-                    NNS_SndPlayerStopSeq((struct NNSSndHandle *)(base + 0xb44c4), *(unsigned short *)(base + 0xb47a0));
-                    *(int *)(base + 0xb4700) = *(unsigned short *)(base + 0xb47a0);
-                    *(unsigned char *)(base + 0xb46fc) = 4;
+                    ctx->curBgm = -1;
+                    NNS_SndPlayerStopSeq(&ctx->seHandle, ctx->command.duration);
+                    ctx->bgmTimer = ctx->command.duration;
+                    ctx->bgmState = 4;
                 } else {
                     StoreU16FieldAndRefresh(param);
                 }
@@ -112,23 +101,23 @@ void SoundMgr_Update(void)
                 }
                 if (target >= 0) {
                     targetKind = data_02042124[target];
-                    *(short *)(base + 0xb46f6) = -1;
+                    ctx->curBgm = -1;
                     if (targetKind == 1 && data_02042124[param] == 2) {
-                        *(short *)(base + 0xb46f8) = target;
-                        *(unsigned char *)(base + 0xb479e) = 4;
-                        NNS_SndPlayerReadVariable((struct NNSSndHandle *)(base + 0xb44c4), 0, (short *)(base + 0xb46fa));
-                    } else if (!(*(short *)(base + 0xb46f8) >= 0 &&
-                                 *(short *)(base + 0xb46f8) == param &&
+                        ctx->nextBgm = target;
+                        ctx->command.type = 4;
+                        NNS_SndPlayerReadVariable(&ctx->seHandle, 0, (short *)&ctx->bgmFlags);
+                    } else if (!(ctx->nextBgm >= 0 &&
+                                 ctx->nextBgm == param &&
                                  data_02042124[param] == 1)) {
-                        *(short *)(base + 0xb46f8) = -1;
-                        *(unsigned char *)(base + 0xb479e) = 4;
+                        ctx->nextBgm = -1;
+                        ctx->command.type = 4;
                     }
-                    NNS_SndPlayerStopSeq((struct NNSSndHandle *)(base + 0xb44c4), *(unsigned short *)(base + 0xb47a0));
-                    *(int *)(base + 0xb4700) = *(unsigned short *)(base + 0xb47a0);
-                    *(unsigned char *)(base + 0xb46fc) = 4;
+                    NNS_SndPlayerStopSeq(&ctx->seHandle, ctx->command.duration);
+                    ctx->bgmTimer = ctx->command.duration;
+                    ctx->bgmState = 4;
                 } else {
-                    *(short *)(base + 0xb46f8) = -1;
-                    *(unsigned char *)(base + 0xb479e) = 4;
+                    ctx->nextBgm = -1;
+                    ctx->command.type = 4;
                     StoreU16FieldAndRefresh(param);
                 }
                 break;
@@ -137,7 +126,7 @@ void SoundMgr_Update(void)
         break;
 
     case 2:
-        switch (*(unsigned char *)(base + 0xb479e)) {
+        switch (ctx->command.type) {
         case 0:
             SoundMgr_PopQueued();
             break;
@@ -147,58 +136,58 @@ void SoundMgr_Update(void)
             }
             SoundMgr_PopQueued();
             {
-                unsigned char cmdId = *(unsigned char *)(base + 0xb479e);
+                unsigned char cmdId = ctx->command.type;
                 if (cmdId == 2 || cmdId == 4) {
-                    unsigned char param = *(unsigned char *)(base + 0xb479f);
-                    if (*(short *)(base + 0xb46f6) != param) {
+                    unsigned char param = ctx->command.parameter;
+                    if (ctx->curBgm != param) {
                         StoreU16FieldAndRefresh(param);
                         break;
                     }
                 }
                 if (cmdId == 3) {
-                    *(short *)(base + 0xb46f8) = -1;
-                    SoundMgr_StopBgm(*(unsigned short *)(base + 0xb47a0));
+                    ctx->nextBgm = -1;
+                    SoundMgr_StopBgm(ctx->command.duration);
                 }
             }
             break;
         }
         case 2:
         case 4:
-            NNS_SndArcPlayerStartSeq((struct NNSSndHandle *)(base + 0xb44c4), *(short *)(base + 0xb46f6));
-            NNS_SndPlayerWriteVariable((struct NNSSndHandle *)(base + 0xb44c4), 0, 0);
-            NNS_SndPlayerMoveVolume((struct NNSSndHandle *)(base + 0xb44c4), *(unsigned char *)(base + 0xb46fd), 0);
-            *(unsigned char *)(base + 0xb479e) = 0;
-            *(unsigned char *)(base + 0xb46fc) = 3;
+            NNS_SndArcPlayerStartSeq(&ctx->seHandle, ctx->curBgm);
+            NNS_SndPlayerWriteVariable(&ctx->seHandle, 0, 0);
+            NNS_SndPlayerMoveVolume(&ctx->seHandle, ctx->masterLevel, 0);
+            ctx->command.type = 0;
+            ctx->bgmState = 3;
             break;
         case 3:
             break;
         case 5:
-            NNS_SndArcPlayerStartSeq((struct NNSSndHandle *)(base + 0xb44c4), *(short *)(base + 0xb46f6));
-            NNS_SndPlayerWriteVariable((struct NNSSndHandle *)(base + 0xb44c4), 0, *(short *)(base + 0xb46fa));
-            NNS_SndPlayerMoveVolume((struct NNSSndHandle *)(base + 0xb44c4), *(unsigned char *)(base + 0xb46fd), 0x14);
-            *(unsigned char *)(base + 0xb479e) = 0;
-            *(unsigned char *)(base + 0xb46fc) = 3;
+            NNS_SndArcPlayerStartSeq(&ctx->seHandle, ctx->curBgm);
+            NNS_SndPlayerWriteVariable(&ctx->seHandle, 0, *(short *)&ctx->bgmFlags);
+            NNS_SndPlayerMoveVolume(&ctx->seHandle, ctx->masterLevel, 0x14);
+            ctx->command.type = 0;
+            ctx->bgmState = 3;
             break;
         }
         break;
 
     case 4: {
-        int timer = *(int *)(base + 0xb4700);
+        int timer = ctx->bgmTimer;
         if (timer > 0) {
-            *(int *)(base + 0xb4700) = timer - 1;
+            ctx->bgmTimer = timer - 1;
         }
-        if (*(int *)(base + 0xb4700) != 0) {
+        if (ctx->bgmTimer != 0) {
             break;
         }
         {
-            switch (*(unsigned char *)(base + 0xb479e)) {
+            switch (ctx->command.type) {
             case 4:
             case 5:
-                StoreU16FieldAndRefresh(*(unsigned char *)(base + 0xb479f));
+                StoreU16FieldAndRefresh(ctx->command.parameter);
                 break;
             default:
-                *(unsigned char *)(base + 0xb479e) = 0;
-                *(unsigned char *)(base + 0xb46fc) = 0;
+                ctx->command.type = 0;
+                ctx->bgmState = 0;
                 break;
             }
         }
@@ -207,14 +196,14 @@ void SoundMgr_Update(void)
     }
 
     {
-        SlotLink *node = *(SlotLink **)(base + 0xb46e8);
+        SoundNode *node = ctx->activeNode;
         while (node != 0) {
-            short idx = *(short *)((char *)node + 0x16);
-            SlotLink *next = node->next;
+            short idx = (short)node->id;
+            SoundNode *next = node->next;
             if (NNS_SndPlayerCountPlayingSeqByPlayerNo(idx) == 0) {
                 ScriptPool_FreeSlot(node);
             } else {
-                Sound_UpdateSpatial((int)node);
+                Sound_UpdateSpatial(node);
             }
             node = next;
         }

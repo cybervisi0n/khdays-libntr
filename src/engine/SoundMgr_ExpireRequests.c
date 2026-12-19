@@ -1,21 +1,9 @@
 /* Advances the request ring's tick and drops the requests older than 8 ticks. */
 
-extern int gSoundMgr;
-
-typedef struct {
-    unsigned char pad0[3];
-    unsigned char stamp;
-} RingSlot;
-
-typedef struct {
-    RingSlot slots[32];
-    unsigned short from;
-    unsigned short count;
-    unsigned char tick;
-} RingQueue;
+#include "game/sound_context.h"
 
 void SoundMgr_ExpireRequests(void) {
-    RingQueue *q = (RingQueue *)(*(int *)&gSoundMgr + 0xb4718);
+    SoundRequestRing *q = &gSoundMgr->bankMap.requests.recentRequests;
     unsigned short i = 0;
     unsigned char tick;
     unsigned short count;

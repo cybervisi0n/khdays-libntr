@@ -6,7 +6,7 @@
  * Parked as an address-CSE tie -- the original recomputes `obj+0x9c` in each branch (in THUMB
  * that is two instructions, since 0x9c is past the scaled ldr offset) while mwcc hoisted it into
  * a callee-saved register. Reaching the fields through a STRUCT is what reproduces it: each
- * `obj->uId` is its own address computation, where a single `*(unsigned int *)(obj + 0x9c)`
+ * `obj->waveState` is its own address computation, where a single `*(unsigned int *)(obj + 0x9c)`
  * expression is one value mwcc is free to keep. */
 
 #include <nnsys/snd/heap.h>
@@ -17,27 +17,18 @@ extern void SoundMgr_WaitLoaderIfState1(long long tick);
 
 
 
-struct CardCtx {
-    char _pad0[0x94];
-    int nPrevSlot;              /* +0x94 */
-    int nCurSlot;               /* +0x98 */
-    unsigned int uId;           /* +0x9c */
-    char _pada0[0xb04a0 - 0xa0];
-    int *pList;                 /* +0xb04a0 */
-};
-
-extern struct CardCtx *gSoundMgr;
+#include "game/sound_context.h"
 
 void FSi_BindCardTransfer(unsigned int id) {
-    struct CardCtx *obj = gSoundMgr;
+    SoundCtx *obj = gSoundMgr;
 
-    if (obj->uId == id) {
-        NNS_SndHeapLoadState((NNSSndHeapHandle)obj->pList, obj->nCurSlot);
+    if ((unsigned int)obj->waveState == id) {
+        NNS_SndHeapLoadState(obj->mainHeap, obj->waveLevel);
         return;
     }
-    obj->uId = id;
+    obj->waveState = id;
     SoundMgr_WaitLoaderIfState1(FSi_WaitForCardThread());
-    NNS_SndHeapLoadState((NNSSndHeapHandle)obj->pList, obj->nPrevSlot);
-    NNS_SndArcLoadSeqArc(id, (NNSSndHeapHandle)obj->pList);
-    obj->nCurSlot = NNS_SndHeapSaveState((NNSSndHeapHandle)obj->pList);
+    NNS_SndHeapLoadState(obj->mainHeap, obj->prevWaveLevel);
+    NNS_SndArcLoadSeqArc(id, obj->mainHeap);
+    obj->waveLevel = NNS_SndHeapSaveState(obj->mainHeap);
 }

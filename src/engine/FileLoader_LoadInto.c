@@ -7,8 +7,8 @@
 
 #include "nitro/types.h"
 #include "game/engine.h"
+#include "game/file_loader.h"
 
-extern int *Loader_PopFreeRequest(void);
 
 extern void FSi_WaitForCardThread(void);
 extern int Archive_OpenSubfileByHandle(void *file, u32 id);
@@ -17,10 +17,8 @@ extern int Archive_OpenSubfileByHandle(void *file, u32 id);
 #include <string.h>
 extern char *Msg_BuildLangPath(char *name);
 
-extern void *Loader_SetupLZDecompress(char *self, void *file, void *existing, int maxSize, int **heap, int id);
 
 
-extern char data_0204bc1c[];
 extern const unsigned char data_02041c48[128];
 
 static inline int LoadInto_ToUpper(int c)
@@ -30,8 +28,8 @@ static inline int LoadInto_ToUpper(int c)
 
 int FileLoader_LoadInto(const void *data, void *buffer, int maxSize)
 {
-    u32 file[0x12]; /* FSFile: [2] = start offset, [9] = image base, [10] = field_10 */
-    int *self;
+    FSFile file;
+    LoaderRequest *self;
     int flag;
 
     self = Loader_PopFreeRequest();
@@ -39,15 +37,15 @@ int FileLoader_LoadInto(const void *data, void *buffer, int maxSize)
         return 0;
     }
 
-    FS_InitFile((FSFile *)file);
+    FS_InitFile(&file);
     FSi_WaitForCardThread();
 
     if ((u32)data & 0x80000000) {
-        Archive_OpenSubfileByHandle(file, (u32)data);
+        Archive_OpenSubfileByHandle(&file, (u32)data);
         flag = (int)Archive_SubfileIsCompressed((u32)data);
     } else {
         int len = strlen((const char *)data);
-        FS_OpenFile((FSFile *)file, Msg_BuildLangPath((char *)data));
+        FS_OpenFile(&file, Msg_BuildLangPath((char *)data));
 
         flag = 0;
         if (((const char *)data)[len - 2] == '.' &&
@@ -56,29 +54,29 @@ int FileLoader_LoadInto(const void *data, void *buffer, int maxSize)
         }
     }
 
-    self[2] = file[2];
-    self[3] = file[9];
-    self[4] = file[10];
+    self->u.file.archive = file.arc;
+    self->u.file.imageTop = file.prop.file.top;
+    self->u.file.imageBottom = file.prop.file.bottom;
 
     if (flag != 0) {
-        if (Loader_SetupLZDecompress((char *)self, file, buffer, maxSize, 0, 0) == 0) {
+        if (Loader_SetupLZDecompress(self, &file, buffer, maxSize, 0, 0) == 0) {
             goto fail;
         }
-        self[1] = 1;
+        self->type = 1;
     } else {
-        self[11] = self[4] - self[3];
-        self[10] = (int)buffer;
-        self[1] = 0;
-        if (self[11] > maxSize) {
+        self->size = self->u.file.imageBottom - self->u.file.imageTop;
+        self->dest = buffer;
+        self->type = 0;
+        if (self->size > maxSize) {
             goto fail;
         }
     }
 
-    FS_CloseFile((FSFile *)file);
-    OS_SendMessage((OSMessageQueue *)data_0204bc1c, (OSMessage)self, 1);
-    return self[11];
+    FS_CloseFile(&file);
+    OS_SendMessage(&data_0204bc1c, (OSMessage)self, 1);
+    return self->size;
 
 fail:
-    FS_CloseFile((FSFile *)file);
+    FS_CloseFile(&file);
     return -1;
 }
