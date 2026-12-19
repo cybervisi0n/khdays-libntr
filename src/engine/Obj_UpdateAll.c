@@ -8,46 +8,44 @@
  * paused, the frame counter ([2]) advances.
  */
 
-#include "game/engine.h"
-
-extern int  gObjSystem[];
+#include "game/object_system.h"
 
 void Obj_UpdateAll(int paused)
 {
-    int *obj;
-    int next;
+    struct unk_struct_RunClassConstructor *obj;
+    struct unk_struct_RunClassConstructor *next;
 
-    gObjSystem[1] = gObjSystem[3];
-    obj = (int *)gObjSystem[1];
+    gObjSystem.current = gObjSystem.head;
+    obj = gObjSystem.current;
     while (obj != 0) {
-        switch (obj[5]) {
+        switch (obj->state) {
         case -2:
-            next = obj[3];
-            if (!(obj[0] & 1)) {
+            next = obj->next;
+            if (!(obj->flags & 1)) {
                 next = Obj_Destroy(obj);
             }
             break;
         case -1:
-            next = obj[3];
+            next = obj->next;
             break;
         default:
-            if (paused == 0 || (obj[0] & 4)) {
-                GameHeap *arena = Heap_SetCurrent((GameHeap *)obj[7]);
-                int cb = ((int (*)(void))((int *)gObjSystem[1])[5])();
+            if (paused == 0 || (obj->flags & 4)) {
+                GameHeap *arena = Heap_SetCurrent(obj->heap);
+                intptr_t cb = ((intptr_t (*)(void))gObjSystem.current->state)();
 
                 Heap_SetCurrent(arena);
                 if (cb != 0) {
-                    ((int *)gObjSystem[1])[5] = cb;
+                    gObjSystem.current->state = Obj_NormalizeState(cb);
                 }
             }
-            next = ((int *)gObjSystem[1])[3];
+            next = gObjSystem.current->next;
             break;
         }
-        gObjSystem[1] = next;
-        obj = (int *)next;
+        gObjSystem.current = next;
+        obj = next;
     }
-    gObjSystem[1] = 0;
+    gObjSystem.current = 0;
     if (paused == 0) {
-        gObjSystem[2]++;
+        gObjSystem.frameCount++;
     }
 }

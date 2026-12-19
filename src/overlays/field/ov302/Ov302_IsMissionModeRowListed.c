@@ -5,21 +5,22 @@
  * if the record is eligible, else 0. */
 
 #include "game/engine.h"
+#include "game/ov302.h"
 
-int Ov302_IsMissionModeRowListed(int param_1, unsigned int param_2) {
+int Ov302_IsMissionModeRowListed(const struct unk_struct_ov008_mission_list_record *record, unsigned int param_2) {
     unsigned int bit;
     unsigned int m;
 
-    if (*(unsigned char *)(param_1 + 0x23) == 0) {
+    if (record->nKind == 0) {
         return 0;
     }
-    if (*(unsigned short *)(param_1 + 4) >= 0x384) {
+    if (record->nMissionNumber >= 0x384) {
         return 0;
     }
-    if ((unsigned int)*(unsigned short *)(param_1 + 0xa) != ((param_2 >> 8) & 0xff)) {
+    if ((unsigned int)record->nCategory != ((param_2 >> 8) & 0xff)) {
         return 0;
     }
-    if ((param_2 & 8) != 0 && *(unsigned short *)(param_1 + 2) == 10) {
+    if ((param_2 & 8) != 0 && record->nFileNumber == 10) {
         return 1;
     }
     if ((param_2 & 3) != 0) {
@@ -30,17 +31,17 @@ int Ov302_IsMissionModeRowListed(int param_1, unsigned int param_2) {
         } else {
             iv = GameState_GetField(0, 9);
         }
-        if ((int)(unsigned int)*(unsigned short *)(param_1 + 8) >= iv) {
+        if ((int)(unsigned int)record->nLastDay >= iv) {
             return 0;
         }
     }
-    bit = (param_2 & 0xf) & (1 << (*(unsigned char *)(param_1 + 0x23) - 1));
-    m = GameState_GetField((unsigned int)*(unsigned short *)(param_1 + 4) * 4 + 0x92b, 4);
+    bit = (param_2 & 0xf) & (1 << (record->nKind - 1));
+    m = GameState_GetField((unsigned int)record->nMissionNumber * 4 + 0x92b, 4);
     if ((bit & m) != 0) {
         return 1;
     }
-    if ((param_2 & 2) != 0 && *(unsigned char *)(param_1 + 0x23) == 2) {
-        unsigned int v = *(unsigned short *)(param_1 + 4);
+    if ((param_2 & 2) != 0 && record->nKind == 2) {
+        unsigned int v = record->nMissionNumber;
         if (v > 100) {
             int iv = (int)v;
             int mod = iv % 100;

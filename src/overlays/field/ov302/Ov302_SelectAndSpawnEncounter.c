@@ -1,18 +1,15 @@
-extern void *Ov302_CreateEncounterRecord(int rec, void *sub);
-
-
 /* Scan the count-prefixed candidate array `param_2` for the best entry whose
- * level window brackets `param_3` (or that starts above it), preferring the
+ * level window brackets `value` (or that starts above it), preferring the
  * lowest window start; if one is found, instantiate it via Ov302_CreateEncounterRecord
  * and append to the list at param_1+0x18. Returns 1 if an entry was appended. */
 
-#include "nnsys/fnd/list.h"
+#include "game/ov302.h"
 
-int Ov302_SelectAndSpawnEncounter(int param_1, unsigned short *param_2, unsigned int param_3) {
+int Ov302_SelectAndSpawnEncounter(struct unk_struct_ov302 *query, const u16 *list, unsigned int value) {
     int i;
     int ret;
-    unsigned short *best;
-    unsigned short *bestsub;
+    const struct unk_struct_ov008_mission_list_record *best;
+    const u16 *bestsub;
     int count;
     unsigned int stride;
 
@@ -20,23 +17,27 @@ int Ov302_SelectAndSpawnEncounter(int param_1, unsigned short *param_2, unsigned
     bestsub = 0;
     best = 0;
     i = 0;
-    count = *param_2++;
+
+    count = *list++;
     if (count > 0) {
         do {
-            unsigned int v = param_2[3];
-            if (((v <= param_3 + 1 && param_3 + 1 <= param_2[4]) || param_3 < v) &&
-                (best == 0 || v < best[3])) {
-                bestsub = param_2 + 0x18;
-                best = param_2;
+            const struct unk_struct_ov008_mission_list_record *record =
+                (const struct unk_struct_ov008_mission_list_record *)list;
+
+            unsigned int v = record->nFirstDay;
+            if (((v <= value + 1 && value + 1 <= record->nLastDay) || value < v) &&
+                (best == 0 || v < best->nFirstDay)) {
+                bestsub = list + sizeof(*record) / sizeof(*list);
+                best = record;
             }
-            stride = *param_2;
+            stride = *list;
             i = i + 1;
-            param_2 = (unsigned short *)((char *)param_2 + stride);
+            list = (const u16 *)((const u8 *)list + stride);
         } while (i < count);
     }
     if (best != 0) {
-        void *rec = Ov302_CreateEncounterRecord((int)best, bestsub);
-        NNS_FndAppendListObject((void *)(param_1 + 0x18), rec);
+        void *rec = Ov302_CreateEncounterRecord(best, bestsub);
+        NNS_FndAppendListObject(&query->entries, rec);
         ret = 1;
     }
     return ret;

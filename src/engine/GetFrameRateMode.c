@@ -2,8 +2,8 @@
  * waits for one more (mode 0), two more (mode 1) or none (mode 2): 0 = 30 fps, 1 = 20 fps,
  * 2 = 60 fps. Game code scales per-frame speeds and timings by 1.5 in mode 1. */
 
-extern int gObjSystem;
+#include "game/object_system.h"
 
 int GetFrameRateMode(void) {
-    return *(unsigned char *)&gObjSystem;
+    return gObjSystem.frameRateMode;
 }

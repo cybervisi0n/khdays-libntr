@@ -1,31 +1,25 @@
 /* Frees and clears the four buffers at +0x3c..+0x48. */
 
+#include "game/ov302.h"
+
 extern void NNSi_FndFreeFromDefaultHeap(void *block);
 
-struct S {
-    char pad[0x3c];
-    int f3c;
-    int f40;
-    int f44;
-    int f48;
-};
-
-void Ov302_FreeWorkBuffers(struct S *p)
+void Ov302_FreeWorkBuffers(struct unk_struct_ov008_mission_list_entry *p)
 {
-    if (p->f3c) {
-        NNSi_FndFreeFromDefaultHeap((void *)p->f3c);
-        p->f3c = 0;
+    if (p->pName) {
+        NNSi_FndFreeFromDefaultHeap(p->pName);
+        p->pName = 0;
     }
-    if (p->f40) {
-        NNSi_FndFreeFromDefaultHeap((void *)p->f40);
-        p->f40 = 0;
+    if (p->pBriefing) {
+        NNSi_FndFreeFromDefaultHeap(p->pBriefing);
+        p->pBriefing = 0;
     }
-    if (p->f44) {
-        NNSi_FndFreeFromDefaultHeap((void *)p->f44);
-        p->f44 = 0;
+    if (p->pObjective) {
+        NNSi_FndFreeFromDefaultHeap(p->pObjective);
+        p->pObjective = 0;
     }
-    if (p->f48) {
-        NNSi_FndFreeFromDefaultHeap((void *)p->f48);
-        p->f48 = 0;
+    if (p->pDescFormat) {
+        NNSi_FndFreeFromDefaultHeap(p->pDescFormat);
+        p->pDescFormat = 0;
     }
 }

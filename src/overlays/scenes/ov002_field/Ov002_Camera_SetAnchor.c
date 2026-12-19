@@ -3,6 +3,7 @@
 
 
 
+#include "game/object_system.h"
 #include "nitro/fx/fx.h"
 
 typedef struct {
@@ -26,25 +27,21 @@ typedef struct {
     VecFx32 anchor;                /* +0x70 */
 } Ov002MotionState;
 
-typedef struct {
-    char pad00[0x20];
-    Ov002MotionState *motion;       /* +0x20 */
-} Ov002Actor;
 
 extern short data_0203d210[];
 extern Ov002MotionPreset data_ov002_0207e768[];
 
-extern void Ov002_TickCameraTransition(Ov002Actor *actor);
-extern void Ov002_ReaimActor(Ov002Actor *actor, int reaim);
+extern int Ov002_TickCameraTransition(struct unk_struct_RunClassConstructor *actor);
+extern void Ov002_ReaimActor(struct unk_struct_RunClassConstructor *actor, int reaim);
 
 static inline int Local_FX_Mul(int a, int b)
 {
     return (int)(((long long)a * b + 0x800) >> 12);
 }
 
-void Ov002_Camera_SetAnchor(Ov002Actor *actor, const VecFx32 *origin)
+void Ov002_Camera_SetAnchor(struct unk_struct_RunClassConstructor *actor, const VecFx32 *origin)
 {
-    Ov002MotionState *motion = actor->motion;
+    Ov002MotionState *motion = actor->aux;
     VecFx32 anchor;
     int angleIndex;
     int computedX;

@@ -17,7 +17,7 @@ typedef struct Quat {
 
 extern void ContextEntry_Set(void);
 extern void func_0203123c(void);
-extern int gMainHeap;
+extern struct GameHeap *gMainHeap;
 
 /* NitroSystem G3D material SBC (NNSi_G3dFuncSbc_MAT): the diffuse/ambient colour-field mask selected by
  * the material's three flag bits. */

@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "stubs.h"
+#include "nnsys/gfd/VramTransferMan/gfd_VramTransferManager.h"
 
 void *NNS_FndAllocFromDefaultExpHeapEx(unsigned int size, int alignment)
 {
@@ -39,6 +40,21 @@ fx32 VEC_NormalizeRet(const VecFx32 *src, VecFx32 *dst)
     return mag;
 }
 
+void StoreGlobalPairAt118(u32 icache, u32 dcache)
+{
+    CARD_SetCacheFlushThreshold(icache, dcache);
+}
+
+void GfxQueue_Configure(NNSGfdVramTransferTask *queue, u32 capacity)
+{
+    NNS_GfdInitVramTransferManager(queue, capacity);
+}
+
+void FrameStep_UpdateTaskQueue(void)
+{
+    NNS_GfdDoVramTransfer();
+}
+
 /* Unported entry points. Stop at the missing operation when continuing would
  * consume invalid game data or leave a subsystem in an inconsistent state. */
 struct MobiClipAudioTrack;
@@ -62,11 +78,9 @@ static _Noreturn void missing_game_function(const char *name)
     result name args { missing_game_function(#name); }
 
 UNPORTED(void, DispCnt_ApplyPendingMode, (void))
-UNPORTED(void, FrameStep_UpdateTaskQueue, (void))
 UNPORTED(int, GFXi_EnqueueCommand, (int type, u32 offset, const void *src, u32 size))
 UNPORTED(void, GFXi_SaveStateTo, (void *state))
 UNPORTED(void, GXi_FlushCommandList, (void))
-UNPORTED(void, GfxQueue_Configure, (void *queue, int capacity))
 UNPORTED(void, MaterialColorScale_SetRgb555, (u32 value))
 UNPORTED(void, NNSi_FndDestroyDoubleList, (void *list))
 UNPORTED(void *, NNSi_FndGetCurrentRootHeap, (void))
@@ -82,7 +96,6 @@ UNPORTED(void, Pltt_Upload, (void *desc, int address, int slot, int *out))
 UNPORTED(void, SNDi_BroadcastChannelOp, (int op))
 UNPORTED(int, SNDi_ProcessEntry, (int index))
 UNPORTED(void, SNDi_ProcessEntryAlt, (int voice))
-UNPORTED(void, StoreGlobalPairAt118, (int a, int b))
 UNPORTED(void, Text_AlignAnchor, (int *ctx, int x, int y, int width, u32 flags, int height, int dir))
 UNPORTED(int, Text_DrawGlyph, (void *canvas, int word, int x, int y, int flags, u16 glyph))
 UNPORTED(void, Tilemap_FillRect, (u16 *dst, int width, int height, int x, int y, int stride, int tile, int palette))
@@ -103,8 +116,10 @@ UNPORTED(void, func_020145c0, (void *canvas, int x, int y, int width, const u16 
                               void (*glyphCallback)(void), const void *size, void (*step)(void)))
 UNPORTED(int, func_0201653c, (const VecFx32 *world, int *screenX, int *screenY))
 UNPORTED(void, func_020166c4, (int a, int b, int *out, int *work))
+#ifndef SDK_ARM9
 UNPORTED(int, func_ov024_02087318_unk, (struct MobiClipAudioTrack *track))
 UNPORTED(void, func_ov024_02092e60_unk, (struct MobiClipDeblockRequest *request))
+#endif
 
 #undef UNPORTED
 

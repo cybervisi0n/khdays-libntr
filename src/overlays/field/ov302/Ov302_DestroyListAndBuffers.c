@@ -1,20 +1,23 @@
-/* Frees the resource record buffer, destroys the list objects and frees the buffer at +0x14. */
+#include "game/ov302.h"
 
-extern void Ov002_FreeResourceRecordBuffer();
-extern void Ov302_DestroyAllListObjects();
-extern void NNSi_FndFreeFromDefaultHeap();
+extern void NNSi_FndFreeFromDefaultHeap(void *buffer);
 
-struct S {
-    char pad[0x14];
-    void *f14;
-};
+#ifdef SDK_ARM9
+extern void Ov002_FreeResourceRecordBuffer(struct unk_struct_ov302_resource *resource);
+#endif
 
-void Ov302_DestroyListAndBuffers(struct S *p)
+void Ov302_DestroyListAndBuffers(struct unk_struct_ov302 *query)
 {
-    Ov002_FreeResourceRecordBuffer(p);
-    Ov302_DestroyAllListObjects(p);
-    if (p->f14) {
-        NNSi_FndFreeFromDefaultHeap(p->f14);
-        p->f14 = 0;
+#ifdef SDK_ARM9
+    Ov002_FreeResourceRecordBuffer(&query->resource);
+#else
+    if (query->resource.buffer != 0) {
+        NNSi_FndFreeFromDefaultHeap(query->resource.buffer);
+    }
+#endif
+    Ov302_DestroyAllListObjects(query);
+    if (query->records != 0) {
+        NNSi_FndFreeFromDefaultHeap((void *)query->records);
+        query->records = 0;
     }
 }

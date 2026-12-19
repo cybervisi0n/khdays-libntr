@@ -1,6 +1,6 @@
-/* Returns the record count (+0x10). */
+#include "game/ov302.h"
 
-unsigned short Ov302_GetId10(void *self)
+u16 Ov302_GetId10(const struct unk_struct_ov302 *query)
 {
-    return *(unsigned short *)((char *)self + 0x10);
+    return query->count;
 }

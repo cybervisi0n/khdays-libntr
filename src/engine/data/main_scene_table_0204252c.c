@@ -1,4 +1,4 @@
-#include "game/class_descriptor.h"
+#include "game/scene_control.h"
 /* main .data, 0x0204252c-0x020425ec: the root task descriptor main() instantiates (BootTask,
  * 02020928 / 02020974) and the scene table the scene switcher 0202099c indexes by scene id: each
  * row names the overlay to load (-1 = none) and the InstantiateClass descriptor of the scene task
@@ -13,15 +13,10 @@
  * black, still in scene 2, until A is pressed; scene 6 then shows the mission as cancelled, and
  * closing it returns to the lobby (19).
  */
-typedef struct SceneEntry {
-    int overlayId;            /* 0x00: overlay to load, -1 = none */
-    void *classDesc;          /* 0x04: InstantiateClass descriptor */
-} SceneEntry;
-
-extern void Boot_InitScene(void);   /* BootTask_Construct */
-extern void func_02020974(void);
-extern int gMainHeap;          /* the main heap arena */
-extern int gOv000TitleSceneClass, gOv002FieldSceneClass, data_ov003_0204f8e4, gOv004CalendarSceneClass,
+extern void *Boot_InitScene(void);   /* BootTask_Construct */
+extern void *func_02020974(void *arg);
+extern struct GameHeap *gMainHeap;          /* the main heap arena */
+extern GameClassDescriptor gOv000TitleSceneClass, gOv002FieldSceneClass, data_ov003_0204f8e4, gOv004CalendarSceneClass,
            gOv005MissionResultSceneClass, gOv006MissionSelectSceneClass, data_ov011_0205e8a0, data_ov006_02056220,
            gOv007MonologueSceneClass, gOv012OpeningSceneClass, gOv010ConnectionErrorSceneClass, gOv008MissionCampSceneClass;
 
@@ -33,13 +28,13 @@ int data_02042530 = 5;
 GameClassDescriptor gBootTaskClass = {
     0,     /* nClassId */
     0xf,   /* nGroupId */
-    Boot_InitScene,  /* pfnCtor */
-    func_02020974,  /* pfnMethod */
+    (GameClassFn)Boot_InitScene,  /* pfnCtor */
+    (GameClassFn)func_02020974,  /* pfnMethod */
     8,     /* nAuxSize */
     &gMainHeap,  /* pArena */
 };
 
-SceneEntry gSceneTable[20] = {
+struct unk_struct_main_scene_table_0204252c gSceneTable[20] = {
     { -1, 0 },                        /* 0 */
     { 0, &gOv000TitleSceneClass },      /* 1: logos, title, menus, save files (ov000) */
     { 2, &gOv002FieldSceneClass },      /* 2: field (ov002) */

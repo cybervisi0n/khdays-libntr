@@ -1,6 +1,8 @@
 /* Record filter: true when the record kind (+0x23) is not 0. */
 
-int Ov004_RecordFilter_MissionModeEntry(unsigned char *r0)
+#include "game/ov008_mission_list.h"
+
+int Ov004_RecordFilter_MissionModeEntry(const struct unk_struct_ov008_mission_list_record *record, unsigned int value)
 {
-    return r0[0x23] != 0;
+    return record->nKind != 0;
 }

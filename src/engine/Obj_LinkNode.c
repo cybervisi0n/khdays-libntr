@@ -10,23 +10,22 @@
  * (or another order) the next/prev/cur registers rotate.
  */
 
-extern int gObjSystem[];   /* object list: head at [3] (+0xc) */
-extern int gObjKeyBuckets[];   /* hash bucket table, indexed by key */
+#include "game/object_system.h"
 
 #pragma push
 #pragma opt_common_subs off
-void Obj_LinkNode(int node)
+void Obj_LinkNode(struct unk_struct_RunClassConstructor *node)
 {
-    unsigned int key = *(unsigned short *)(node + 0x10);
-    int prev;
-    int cur;
-    int next;
+    unsigned int key = node->classId;
+    struct unk_struct_RunClassConstructor *prev;
+    struct unk_struct_RunClassConstructor *cur;
+    struct unk_struct_RunClassConstructor *next;
     int k;
 
-    if (gObjSystem[3] == 0) {
-        gObjSystem[3] = node;
-        *(int *)(node + 8) = 0;
-        *(int *)(node + 0xc) = 0;
+    if (gObjSystem.head == 0) {
+        gObjSystem.head = node;
+        node->prev = 0;
+        node->next = 0;
         gObjKeyBuckets[key] = node;
         return;
     }
@@ -34,7 +33,7 @@ void Obj_LinkNode(int node)
     prev = 0;
     cur = gObjKeyBuckets[key];
     if (cur != 0) {
-        while ((next = *(int *)(cur + 0xc)) != 0 && *(unsigned short *)(next + 0x10) == key) {
+        while ((next = cur->next) != 0 && next->classId == key) {
             cur = next;
         }
         prev = cur;
@@ -49,9 +48,9 @@ void Obj_LinkNode(int node)
     for (k = key - 1; k >= 0; k--) {
         cur = gObjKeyBuckets[k];
         if (cur != 0) {
-            int nx;
+            struct unk_struct_RunClassConstructor *nx;
 
-            while ((nx = *(int *)(cur + 0xc)) != 0 && *(unsigned short *)(nx + 0x10) == k) {
+            while ((nx = cur->next) != 0 && nx->classId == k) {
                 cur = nx;
             }
             prev = cur;
@@ -60,15 +59,15 @@ void Obj_LinkNode(int node)
     }
     gObjKeyBuckets[key] = node;
 link:
-    *(int *)(node + 0xc) = next;
-    *(int *)(node + 8) = prev;
+    node->next = next;
+    node->prev = prev;
     if (next != 0) {
-        *(int *)(next + 8) = node;
+        next->prev = node;
     }
     if (prev != 0) {
-        *(int *)(prev + 0xc) = node;
+        prev->next = node;
     } else {
-        gObjSystem[3] = node;
+        gObjSystem.head = node;
     }
 }
 #pragma pop

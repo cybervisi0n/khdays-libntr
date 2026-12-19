@@ -6,38 +6,7 @@
 
 #include "nitro/mi/memory.h"
 
-#include "nitro/types.h"
-
-/* A record of the missions' list, led by its size. */
-typedef struct Ov008MissionListRecord {
-    u16 nSize;                /* 0x00 */
-    u16 nFileNumber;          /* 0x02: the mission's file (mi/mi/<number>), the room key */
-    u16 nMissionNumber;       /* 0x04 */
-    u16 nFirstDay;            /* 0x06 */
-    u16 nLastDay;             /* 0x08 */
-    u16 nCategory;            /* 0x0a: the world */
-    u16 nHidden;              /* 0x0c: 1 for a record the list does not count */
-    u16 nShownNumber;         /* 0x0e: the number the row shows */
-    u16 nTier;                /* 0x10 */
-    u16 nBackPayload;         /* 0x12 */
-    u8  bSpecial;             /* 0x14 */
-    u8  b15;                  /* 0x15 */
-    u8  nFlags;               /* 0x16 */
-    u8  nCompletionWeight;    /* 0x17 */
-    u16 nTimeLimit;           /* 0x18: in seconds */
-    u16 nEnemies;             /* 0x1a */
-    u16 nInfoFlags;           /* 0x1c */
-    u16 nStatA;               /* 0x1e */
-    u16 nStatB;               /* 0x20 */
-    u8  nStatC;               /* 0x22 */
-    u8  nKind;                /* 0x23: 0 the story's row, 4 Mission Mode's, 1/2 its badges */
-    u16 nStatD;               /* 0x24 */
-    u16 nStatE;               /* 0x26 */
-    u16 nRewardKind;          /* 0x28 */
-    u16 w2a;                  /* 0x2a */
-    u16 w2c;                  /* 0x2c */
-    u16 w2e;                  /* 0x2e */
-} Ov008MissionListRecord;
+#include "game/ov008_mission_list.h"
 
 /* The list's node of a record. */
 typedef struct Ov008MissionListEntry {
@@ -78,7 +47,7 @@ typedef struct Ov008MissionListEntry {
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
 extern short *Ov008_DupWideString(short **cursor, short *in);
-Ov008MissionListEntry *Ov008_BuildRecordNode(const Ov008MissionListRecord *pRecord, short *pTexts) {
+Ov008MissionListEntry *Ov008_BuildRecordNode(const struct unk_struct_ov008_mission_list_record *pRecord, short *pTexts) {
     short *cur;
     Ov008MissionListEntry *n = (Ov008MissionListEntry *)NNSi_FndAllocFromDefaultExpHeap(0x58);
     MI_CpuFill8(n, 0, 0x58);

@@ -4,10 +4,10 @@
 
 
 
-extern int gObjSystem;
+#include "game/object_system.h"
 
 int func_ov022_02094678(int arg0, unsigned int arg1) {
-    unsigned char c = *(unsigned char *)&gObjSystem;
+    unsigned char c = gObjSystem.frameRateMode;
     int r;
     int x;
     switch (c) {

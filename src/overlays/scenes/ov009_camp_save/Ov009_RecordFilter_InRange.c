@@ -1,18 +1,13 @@
 /* Record filter: true for an enabled record whose range contains the value. */
 
-struct S {
-    unsigned char pad0[6];
-    unsigned short lo;   /* +6 */
-    unsigned short hi;   /* +8 */
-    unsigned char pad1[0x23 - 0xA];
-    unsigned char flag;  /* +0x23 */
-};
+#include "game/ov008_mission_list.h"
 
-int Ov009_RecordFilter_InRange(struct S *p, unsigned int v) {
-    if (p->flag) {
+
+int Ov009_RecordFilter_InRange(const struct unk_struct_ov008_mission_list_record *record, unsigned int value) {
+    if (record->nKind) {
         return 0;
     }
-    if (p->lo <= v && v <= p->hi) {
+    if (record->nFirstDay <= value && value <= record->nLastDay) {
         return 1;
     }
     return 0;

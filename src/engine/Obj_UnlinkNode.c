@@ -11,32 +11,31 @@
  * (`bkt = tbl[key]; if (bkt == node)`) so it lands in the register the compare reads first.
  */
 
-extern int gObjSystem[];   /* object list: head at [3] (+0xc) */
-extern int gObjKeyBuckets[];   /* hash bucket table, indexed by key */
+#include "game/object_system.h"
 
-void Obj_UnlinkNode(int param_1)
+void Obj_UnlinkNode(struct unk_struct_RunClassConstructor *node)
 {
-    unsigned int uVar3;
-    int iVar2;
-    int bkt;
+    unsigned int key;
+    struct unk_struct_RunClassConstructor *next;
+    struct unk_struct_RunClassConstructor *bkt;
 
-    uVar3 = *(unsigned short *)(param_1 + 0x10);
-    if (gObjSystem[3] == param_1) {
-        gObjSystem[3] = *(int *)(param_1 + 0xc);
+    key = node->classId;
+    if (gObjSystem.head == node) {
+        gObjSystem.head = node->next;
     }
-    bkt = gObjKeyBuckets[uVar3];
-    if (bkt == param_1) {
-        iVar2 = *(int *)(param_1 + 0xc);
-        if (iVar2 != 0 && *(unsigned short *)(iVar2 + 0x10) == uVar3) {
-            gObjKeyBuckets[uVar3] = iVar2;
+    bkt = gObjKeyBuckets[key];
+    if (bkt == node) {
+        next = node->next;
+        if (next != 0 && next->classId == key) {
+            gObjKeyBuckets[key] = next;
         } else {
-            gObjKeyBuckets[uVar3] = 0;
+            gObjKeyBuckets[key] = 0;
         }
     }
-    if (*(int *)(param_1 + 0xc) != 0) {
-        *(int *)(*(int *)(param_1 + 0xc) + 8) = *(int *)(param_1 + 8);
+    if (node->next != 0) {
+        node->next->prev = node->prev;
     }
-    if (*(int *)(param_1 + 8) != 0) {
-        *(int *)(*(int *)(param_1 + 8) + 0xc) = *(int *)(param_1 + 0xc);
+    if (node->prev != 0) {
+        node->prev->next = node->next;
     }
 }

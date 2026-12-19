@@ -1,7 +1,7 @@
 /* Returns a global halfword. */
 
-extern int data_0204bda4;
+#include "game/scene_control.h"
 
 int LoadGlobalU16At0(void) {
-    return *(unsigned short *)&data_0204bda4;
+    return data_0204bda4.field00;
 }

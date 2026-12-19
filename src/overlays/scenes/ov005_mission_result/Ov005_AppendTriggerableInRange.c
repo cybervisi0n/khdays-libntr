@@ -2,8 +2,12 @@
  * flag set). */
 
 /* Dispatch to Ov005_WalkRecordsAppendMatching with handler Ov005_CanTriggerActionInRange. */
-extern unsigned short Ov005_WalkRecordsAppendMatching(int a, int b, int c, void *handler);
-extern void Ov005_CanTriggerActionInRange(void);
+#include "game/ov008_mission_list.h"
+#include <stdint.h>
+
+extern unsigned short Ov005_WalkRecordsAppendMatching(int context, unsigned short *list,
+                                                        unsigned int value, MissionListRecordFilter filter);
+extern int Ov005_CanTriggerActionInRange(const struct unk_struct_ov008_mission_list_record *record, unsigned int value);
 int Ov005_AppendTriggerableInRange(int param_1, int param_2, int param_3) {
-    return Ov005_WalkRecordsAppendMatching(param_1, param_2, param_3, (void *)&Ov005_CanTriggerActionInRange);
+    return Ov005_WalkRecordsAppendMatching(param_1, (unsigned short *)(intptr_t)param_2, param_3, Ov005_CanTriggerActionInRange);
 }

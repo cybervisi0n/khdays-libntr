@@ -1,8 +1,12 @@
 /* Walks the record list appending the records whose kind byte (+0x23) is nonzero. */
 
-extern unsigned short Ov025_WalkRecordsAppendMatching();
-extern int Ov025_RecordFilter_MissionModeEntry();
+#include "game/ov008_mission_list.h"
+#include <stdint.h>
+
+extern unsigned short Ov025_WalkRecordsAppendMatching(int context, unsigned short *list,
+                                                        unsigned int value, MissionListRecordFilter filter);
+extern int Ov025_RecordFilter_MissionModeEntry(const struct unk_struct_ov008_mission_list_record *record, unsigned int value);
 
 int Ov025_AppendRecordsKindNonZero(int arg0, int arg1, int arg2) {
-    return Ov025_WalkRecordsAppendMatching(arg0, arg1, arg2, Ov025_RecordFilter_MissionModeEntry);
+    return Ov025_WalkRecordsAppendMatching(arg0, (unsigned short *)(intptr_t)arg1, arg2, Ov025_RecordFilter_MissionModeEntry);
 }

@@ -1,15 +1,11 @@
 /* Record filter: true for an enabled record whose maximum is below the value. */
 
-struct S {
-    char pad0[8];
-    unsigned short h;
-    char pad1[0x19];
-    unsigned char b;
-};
+#include "game/ov008_mission_list.h"
 
-int Ov008_RecordFilter_BelowMax(struct S *p, unsigned int n) {
-    if (p->b != 0) {
+
+int Ov008_RecordFilter_BelowMax(const struct unk_struct_ov008_mission_list_record *record, unsigned int value) {
+    if (record->nKind != 0) {
         return 0;
     }
-    return p->h < n;
+    return record->nLastDay < value;
 }

@@ -5,6 +5,9 @@
 #include <nitro.h>
 #include "game/actor_record.h"
 #include "game/boot_state.h"
+#include "game/object_system.h"
+#include "game/scene_control.h"
+#include "nnsys/gfd/VramTransferMan/gfd_VramTransferManager.h"
 
 #ifdef SDK_CW
 #define LINK_DATA_ALIGN(size) ATTRIBUTE_ALIGN(size)
@@ -39,14 +42,14 @@ void (*data_0204bc0c)(void);
 OSMessageQueue data_0204bc1c;
 OSMessage data_0204bc3c[32];
 OSThread data_0204bcbc;
-LINK_DATA_ALIGN(8) u8 data_0204bda4[0x18];
+LINK_DATA_ALIGN(8) struct unk_struct_Scene_ClearPending data_0204bda4;
 LINK_DATA_ALIGN(8) u8 data_0204bdbc[0x48];
 u32 data_0204be04;
 void *data_0204be08[2];
 u16 data_0204be10;
 void *data_0204be14;
 u64 data_0204be1c;
-int data_0204be24;
+NNSGfdVramTransferTask data_0204be24[32];
 LINK_DATA_ALIGN(8) u32 data_0204c168[10];
 LINK_DATA_ALIGN(8) u32 data_0204c174[6];
 LINK_DATA_ALIGN(8) u8 data_0204c1c4[0x30];
@@ -213,7 +216,9 @@ LINK_DATA_ALIGN(8) u8 data_ov023_0208a790[0x10];
 LINK_DATA_ALIGN(8) u8 data_ov023_0208a7a0[0x38];
 int data_ov023_0208a7c0;
 
+#ifndef SDK_ARM9
 LINK_DATA_ALIGN(8) u8 data_ov024_0208c8c4[0x1000];
+#endif
 LINK_DATA_ALIGN(8) u8 data_ov024_02093a20[0x8];
 LINK_DATA_ALIGN(8) u8 data_ov024_02093a28[0x4];
 LINK_DATA_ALIGN(8) u8 data_ov024_02093a2c[0x10];
@@ -422,8 +427,8 @@ void *gGameState;
 int gMasterBrightness;
 u16 gMissionNumber;
 void *gMsgQueue;
-LINK_DATA_ALIGN(8) u8 gObjKeyBuckets[0x100];
-LINK_DATA_ALIGN(8) u8 gObjSystem[0x20];
+LINK_DATA_ALIGN(8) struct unk_struct_RunClassConstructor *gObjKeyBuckets[64];
+LINK_DATA_ALIGN(8) struct unk_struct_Obj_InitSystem gObjSystem;
 void *gOv107ActorManager;
 u16 gPadHeld;
 u32 gPadPressTimes[12];

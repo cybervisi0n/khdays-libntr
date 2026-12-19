@@ -12,6 +12,7 @@
  * cleared, the file closed and the buffer (or 0 on an open failure) returned.
  */
 
+#include <stdint.h>
 #include "nitro/types.h"
 #include "nitro/fs/file.h"
 #include "nitro/os/common/system.h"
@@ -57,13 +58,20 @@ void *Archive_LoadFile(char *name, u32 kind)
     int opened;
     u32 compressed;
     void *buf;
+    uintptr_t source = (uintptr_t)name;
     LoadStream *stream = (LoadStream *)gFileLoader[0];
 
     FS_InitFile(&file);
     FSi_WaitForCardThread();
-    if ((u32)name & 0x80000000) {
-        opened = Archive_OpenSubfileByHandle(&file, (u32)name);
-        compressed = Archive_SubfileIsCompressed((u32)name);
+#ifdef SDK_64BIT
+    /* Handles can arrive as a zero- or sign-extended 32-bit value. */
+    if ((source <= UINT32_MAX || source == (uintptr_t)(intptr_t)(s32)source) &&
+        (source & 0x80000000u)) {
+#else
+    if (source & 0x80000000u) {
+#endif
+        opened = Archive_OpenSubfileByHandle(&file, (u32)source);
+        compressed = Archive_SubfileIsCompressed((u32)source);
     } else {
         int len = strlen(name);
         opened = FS_OpenFile(&file, Msg_BuildLangPath(name));

@@ -34,6 +34,7 @@
 #include "game/scene.h"
 #include "game/boot_state.h"
 #include "game/heap.h"
+#include "game/object_system.h"
 typedef u32 FSOverlayID;
 
 #define FS_OVERLAY_ID_ov001 1u
@@ -54,7 +55,6 @@ extern int   func_02016264(void *list);           /* init global list           
 extern void  Obj_InitSystem(void);
 extern void  Callbacks_Init(void);
 extern void  SoundCtx_Init(void);
-extern void  InstantiateClass(void *classDesc, int ctorArg);
 
 /* ---- per-frame ---- */
              /* 0x02003878  frame begin      */
@@ -85,8 +85,7 @@ extern void         *data_027e0350;   /* boot resource list head                
 extern GameHeap     *gMainHeap;   /* the main heap                            */
 extern unsigned char data_0204c215;   /* "present pending" flag                   */
 extern unsigned char gPauseMode;   /* display mode byte (0/1/2)                */
-extern unsigned char gObjSystem;   /* frame-rate/skip mode byte                */
-extern void         *gBootTaskClass;       /* root task class descriptor           */
+extern GameClassDescriptor gBootTaskClass;
 
 /* the ARM7's X/Y word @ 0x027fffa8: X, Y and debug in bits 10, 11 and 13 (active low), the
  * hinge in bit 15 (1 = lid closed) */
@@ -151,8 +150,8 @@ void NitroMain(void) {
         SoundMgr_Update();
 
         /* frame-rate pacing: advance whole frames until we reach the target */
-        if (gObjSystem != 2) {
-            frameTarget += (gObjSystem == 1) ? 2 : 1;
+        if (gObjSystem.frameRateMode != 2) {
+            frameTarget += (gObjSystem.frameRateMode == 1) ? 2 : 1;
             while (VBlank_GetCount() < frameTarget) {
                 OS_WaitVBlankIntr();
                 FrameStep_UpdateTaskQueue();

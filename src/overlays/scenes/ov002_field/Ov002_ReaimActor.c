@@ -3,6 +3,7 @@
  * commit either way. The turn is skipped in the boot mode where data_0204be04
  * is set. */
 
+#include "game/object_system.h"
 #include "nitro/fx/fx_vec.h"
 
 
@@ -14,8 +15,8 @@ extern void Camera_CommitMatrices(void *actor);
 
 extern unsigned char data_0204be04;
 
-void Ov002_ReaimActor(char *self, int reaim) {
-    char *actor = *(char **)(self + 0x20);
+void Ov002_ReaimActor(struct unk_struct_RunClassConstructor *self, int reaim) {
+    char *actor = self->aux;
     VecFx32 delta;
 
     if (reaim != 0) {

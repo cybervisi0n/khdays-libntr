@@ -1,5 +1,5 @@
 /* Construct a 0x4a80-byte subsystem object: zero it, set the +0x4a78 tag to 0xf0, pick a
- * pool budget by the global mode (gObjSystem: 0=>0x1e, 1=>0x14, 2=>0x3c), allocate it
+ * pool budget by the global mode (gObjSystem.frameRateMode: 0=>0x1e, 1=>0x14, 2=>0x3c), allocate it
  * (func_02020400(0x3c000, budget)) at +0x4a74, init the sub-object at +0x4a54 and the list
  * at +0x4a38. If a template (param_2) is given, apply it (Ov000_InitFromDescAndMark) and, when it
  * carries a non-empty payload (param_2[5], param_2[4]>0), load it via Ov000_LoadBlockProcessAndFree. */
@@ -12,12 +12,12 @@ extern void Tween_Clear(void *p);
 
 extern void Ov000_InitFromDescAndMark(char *obj, int *tmpl);
 extern void Ov000_LoadBlockProcessAndFree(char *obj, char *data, int count);
-extern unsigned char gObjSystem;
+#include "game/object_system.h"
 int Ov000_InitSubsystemObject(char *param_1, int *param_2, int param_3, int param_4) {
     int budget;
     MI_CpuFill8(param_1, 0, 0x4a80);
     *(unsigned short *)(param_1 + 0x4a78) = 0xf0;
-    switch (gObjSystem) {
+    switch (gObjSystem.frameRateMode) {
         case 1: budget = 0x14; break;
         case 0: budget = 0x1e; break;
         case 2: budget = 0x3c; break;

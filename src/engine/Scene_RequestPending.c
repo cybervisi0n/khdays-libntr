@@ -2,9 +2,9 @@
  * instantiated with (+0x14) in the scene-control record. Scene_AdvanceToPending switches to it
  * once the current scene has ended. */
 
-extern int data_0204bda4;
+#include "game/scene_control.h"
 
 void Scene_RequestPending(int arg0, int arg1) {
-    *(int *)((char *)&data_0204bda4 + 0x10) = arg0;
-    *(int *)((char *)&data_0204bda4 + 0x14) = arg1;
+    data_0204bda4.control.pendId = arg0;
+    data_0204bda4.control.pendArg = arg1;
 }

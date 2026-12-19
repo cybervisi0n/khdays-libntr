@@ -1,7 +1,11 @@
 /* Tail-call the shared dispatcher Ov008_WalkRecordsAppendMatching with Ov008_IsMissionModeRowListed as handler. */
-extern unsigned short Ov008_WalkRecordsAppendMatching(int a, int b, int c, int handler);
-extern void Ov008_IsMissionModeRowListed(void);
+#include "game/ov008_mission_list.h"
+#include <stdint.h>
+
+extern unsigned short Ov008_WalkRecordsAppendMatching(int context, unsigned short *list,
+                                                        unsigned int value, MissionListRecordFilter filter);
+extern int Ov008_IsMissionModeRowListed(const struct unk_struct_ov008_mission_list_record *record, unsigned int value);
 
 int Ov008_AppendEligibleRecords(int param_1, int param_2, int param_3) {
-    return Ov008_WalkRecordsAppendMatching(param_1, param_2, param_3, (int)&Ov008_IsMissionModeRowListed);
+    return Ov008_WalkRecordsAppendMatching(param_1, (unsigned short *)(intptr_t)param_2, param_3, Ov008_IsMissionModeRowListed);
 }

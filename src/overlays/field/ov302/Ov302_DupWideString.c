@@ -1,18 +1,20 @@
-/* Heap copy of a wide string; optionally reports the source end. */
+#include "game/ov302.h"
 
-extern int Wcslen();
-extern int StrCopy16();
-extern int NNSi_FndAllocFromDefaultExpHeap();
+extern u32 Wcslen(const u16 *text);
+extern u16 *StrCopy16(u16 *dest, const u16 *src);
+extern void *NNSi_FndAllocFromDefaultExpHeap(u32 size);
 
-int Ov302_DupWideString(int *a, char *b) {
-    char *p;
-    int n;
+u16 *Ov302_DupWideString(const u16 **end, const u16 *text)
+{
+    u16 *copy;
+    int size;
 
-    n = (Wcslen(b) + 1) * 2;
-    p = (char *)NNSi_FndAllocFromDefaultExpHeap(n);
-    StrCopy16(p, b);
-    if (a) {
-        *a = (int)(b + n);
+    size = (Wcslen(text) + 1) * sizeof(*text);
+    copy = NNSi_FndAllocFromDefaultExpHeap(size);
+
+    StrCopy16(copy, text);
+    if (end != 0) {
+        *end = (const u16 *)((const u8 *)text + size);
     }
-    return (int)p;
+    return copy;
 }

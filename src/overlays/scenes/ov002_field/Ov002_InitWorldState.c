@@ -1,6 +1,7 @@
 /* World screen open handler: resets the world state, camera presets and feature flags from the game
  * state. */
 
+#include "game/object_system.h"
 #include "nitro/fx/fx.h"
 #include "game/engine.h"
 
@@ -59,7 +60,7 @@ extern Ov002WorldState *NNSi_FndGetCurrentRootHeap(void);
 extern int Ov002_UpdateCameraDistance(int selector);
 extern int Ov002_Camera_GetPresetHeight(int selector);
 extern int Ov002_GetCameraDistance(int selector);
-extern void Ov002_Camera_SetAnchor(int actor, const VecFx32 *origin);
+extern void Ov002_Camera_SetAnchor(struct unk_struct_RunClassConstructor *actor, const VecFx32 *origin);
 extern void Ov002_Camera_UpdateFollow(void);
 
 extern VecFx32 data_02041dc8;

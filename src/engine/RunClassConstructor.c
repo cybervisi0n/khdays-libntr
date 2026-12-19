@@ -1,43 +1,40 @@
-/* RunClassConstructor(obj, desc, ctorArg): build a 0x2c-byte task object from the class
- * descriptor, link it into the global object list (gObjSystem+4), then run the
- * descriptor's constructor with `obj` as the current object; the ctor's return becomes the
- * object's initial per-frame state fn (obj+0x14). Descriptor: +0/+2 u16 magics, +4 ctor,
- * +8 method, +0xc auxSize, +0x10 arenaRef. */
-
-#include "game/heap.h"
+#include "game/object_system.h"
 #include "nitro/mi/memory.h"
-extern void Obj_LinkNode(int obj);
-extern char gObjSystem;
 
-int *RunClassConstructor(int *obj, unsigned short *desc, int ctorArg) {
-    int def, saved;
+struct unk_struct_RunClassConstructor *RunClassConstructor(
+    struct unk_struct_RunClassConstructor *obj, const GameClassDescriptor *desc, intptr_t ctorArg)
+{
+    GameHeap *heap;
+    struct unk_struct_RunClassConstructor *saved;
     GameHeap *token;
-    obj[0] = 0;
-    obj[1] = ((int *)&gObjSystem)[1];
-    *(unsigned short *)((char *)obj + 0x10) = desc[0];
-    *(unsigned short *)((char *)obj + 0x12) = desc[1];
-    def = 0;
-    if (*(int **)((char *)desc + 0x10) != 0) {
-        def = **(int **)((char *)desc + 0x10);
+    intptr_t state;
+
+    obj->flags = 0;
+    obj->previousCurrent = gObjSystem.current;
+    obj->classId = desc->nClassId;
+    obj->groupId = desc->nGroupId;
+    heap = 0;
+    if (desc->pArena != 0) {
+        heap = *desc->pArena;
     }
-    obj[7] = def;
-    obj[9] = *(int *)((char *)desc + 0xc);
-    obj[5] = 0;
-    obj[6] = *(int *)((char *)desc + 8);
-    obj[10] = 0;
-    token = Heap_SetCurrent((GameHeap *)obj[7]);
-    if (obj[9] == 0) {
-        obj[8] = 0;
+    obj->heap = heap;
+    obj->auxSize = desc->nAuxSize;
+    obj->state = 0;
+    obj->method = desc->pfnMethod;
+    obj->field28 = 0;
+    token = Heap_SetCurrent(obj->heap);
+    if (obj->auxSize == 0) {
+        obj->aux = 0;
     } else {
-        obj[8] = (int)AllocFromExpHeapWrapper(obj[9], (GameHeap *)obj[7]);
-        MI_CpuFill8((void *)obj[8], 0, obj[9]);
+        obj->aux = AllocFromExpHeapWrapper(obj->auxSize, obj->heap);
+        MI_CpuFill8(obj->aux, 0, obj->auxSize);
     }
-    Obj_LinkNode((int)obj);
-    saved = ((int *)&gObjSystem)[1];
-    ((int *)&gObjSystem)[1] = (int)obj;
-    *(int *)(((int *)&gObjSystem)[1] + 0x14) =
-        (*(int (**)(int))((char *)desc + 4))(ctorArg);
-    ((int *)&gObjSystem)[1] = saved;
+    Obj_LinkNode(obj);
+    saved = gObjSystem.current;
+    gObjSystem.current = obj;
+    state = ((intptr_t (*)(intptr_t))desc->pfnCtor)(ctorArg);
+    gObjSystem.current->state = Obj_NormalizeState(state);
+    gObjSystem.current = saved;
     Heap_SetCurrent(token);
     return obj;
 }

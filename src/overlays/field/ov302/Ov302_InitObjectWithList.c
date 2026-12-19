@@ -1,21 +1,36 @@
-/* Initialises an encounter query: sets up its list and resource record, loads its table and runs
- * the query for the selector. */
-
+#include "game/ov302.h"
 #include "nitro/mi/memory.h"
-#include "nnsys/fnd/list.h"
 
+extern void *Archive_LoadFile(char *name, u32 kind);
+extern char gOv302UiCmStrWorldIdTextPath[];
 
+#ifdef SDK_ARM9
+extern void Ov002_InitResourceRecord(struct unk_struct_ov302_resource *resource, char *path);
+#endif
 
-extern void Ov002_InitResourceRecord(void *this_, void *vtable);
-extern int Archive_LoadFile(int arg0, int arg1);
-extern void Ov302_QueryFieldBySelector(int this_, int arg1, int arg2);
-extern void gOv302UiCmStrWorldIdTextPath(void);
+void Ov302_InitObjectWithList(struct unk_struct_ov302 *query, const struct unk_struct_ov302_init *init)
+{
+    MI_CpuFill8(query, 0, sizeof(*query));
+    NNS_FND_INIT_LIST(&query->entries, struct unk_struct_ov008_mission_list_entry, link);
+#ifdef SDK_ARM9
+    Ov002_InitResourceRecord(&query->resource, gOv302UiCmStrWorldIdTextPath);
+#else
+    {
+        u32 *buffer = Archive_LoadFile(gOv302UiCmStrWorldIdTextPath, 0xe);
 
-void Ov302_InitObjectWithList(int this_, int *init) {
-    MI_CpuFill8((void *)this_, 0, 0x24);
-    NNS_FndInitList((void *)(this_ + 0x18), 0x4c);
-    Ov002_InitResourceRecord((void *)this_, gOv302UiCmStrWorldIdTextPath);
-    *(int *)(this_ + 0xc) = init[2];
-    *(int *)(this_ + 0x14) = Archive_LoadFile(init[0], 0xe);
-    Ov302_QueryFieldBySelector((int)this_, init[2], init[1]);
+        query->resource.buffer = buffer;
+        if (buffer != 0) {
+            query->resource.count = buffer[1];
+            query->resource.entries = (u8 *)buffer + buffer[0];
+        }
+    }
+#endif
+    query->selector = init->selector;
+    query->records = Archive_LoadFile(init->archive, 0xe);
+#ifndef SDK_ARM9
+    if (query->records == 0) {
+        return;
+    }
+#endif
+    Ov302_QueryFieldBySelector(query, init->selector, init->value);
 }

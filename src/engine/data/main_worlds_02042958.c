@@ -11,7 +11,7 @@ extern void Session_Init_2(void);
 extern void CloseDebugOverlay(void);
 extern void MsgQueue_Init_2(void);
 extern void Session_Shutdown(void);
-extern int gMainHeap;   /* the main heap arena the three tasks allocate from */
+extern struct GameHeap *gMainHeap;   /* the main heap arena the three tasks allocate from */
 
 /* A 16-colour BGR555 palette (black, white, black, red, green, blue, yellow, magenta, cyan, ...)
  * loaded by ov000 0204d358 and ov027 02083ccc. */

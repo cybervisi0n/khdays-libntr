@@ -1,4 +1,5 @@
 
+#include "game/object_system.h"
 #include "nitro/fx/fx.h"
 
 #include "nitro/fx/fx_cp.h"
@@ -78,7 +79,7 @@ typedef struct {
     char pad0b[32];
 } CameraState;
 
-int Ov002_TickCameraTransition(void *pScene)
+int Ov002_TickCameraTransition(struct unk_struct_RunClassConstructor *pScene)
 {
     VecFx32 vToTarget;
     VecFx32 vDir;
@@ -115,7 +116,7 @@ int Ov002_TickCameraTransition(void *pScene)
     int nY;
     int nZ;
 
-    pCam = *(CameraState **)((char *)pScene + 0x20);
+    pCam = pScene->aux;
     nPlayer = QueryActiveStateOrDelegate();
     pTarget = func_ov022_020881f8(nPlayer);
     pEntry = GetEntryField20ByIndex(nPlayer);

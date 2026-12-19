@@ -2,8 +2,9 @@
  * [rec[3],rec[4]] range contains param_3+1 (or that starts above param_3), preferring the
  * smallest rec[3]; if one is found, build a node via Ov008_BuildRecordNode and append it to
  * the list at param_1+0x18. Returns whether a record was appended. */
-#include "nnsys/fnd/list.h"
-extern int *Ov008_BuildRecordNode(unsigned short *rec, short *sub);
+#include "game/ov008_mission_list.h"
+extern struct Ov008MissionListEntry *Ov008_BuildRecordNode(
+    const struct unk_struct_ov008_mission_list_record *rec, short *sub);
 
 int Ov008_FindBestRecordAppend(int param_1, unsigned short *param_2, unsigned int param_3) {
     int i;
@@ -22,7 +23,8 @@ int Ov008_FindBestRecordAppend(int param_1, unsigned short *param_2, unsigned in
         param_2 = (unsigned short *)((char *)param_2 + *param_2);
     }
     if (best != 0) {
-        int *node = Ov008_BuildRecordNode(best, bestSub);
+        int *node = (int *)Ov008_BuildRecordNode(
+                (const struct unk_struct_ov008_mission_list_record *)best, bestSub);
         NNS_FndAppendListObject((void *)(param_1 + 0x18), node);
         found = 1;
     }

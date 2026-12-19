@@ -11,6 +11,9 @@
 #include "game/ai_task.h"
 #include "game/heap.h"
 
+struct unk_struct_RunClassConstructor;
+struct unk_struct_RunClassConstructor *Obj_GetCurrent(void);
+
 void AccumulateVec3Scaled(int *a, int *b, int scale, int flag);
 void Actor_ArmWithMessage(void *obj, int a, int b, void *c, int d);
 int Actor_InitEntityLink(char *pSelf, int record);
@@ -241,7 +244,6 @@ int InitNodeAndStoreParamsMode2(int this_, int arg1, int arg2, int arg3, int arg
 int InputState_Init(void);
 void Input_DebounceSlot(int index);
 void InstallHandlerPairByFlag(int arg0);
-int Instance_ReleaseIfDead(int *p);
 void InvokeSubObjectMethod(int this_, int arg1);
 void InvokeSubStructAndStampByte(int arg0, int arg1);
 int IsDerefZero(int arg0, int *arg1);
@@ -330,11 +332,10 @@ int ObjNode_InitFromDesc(char *obj, int *desc);
 void Obj_AdvanceGauges(int *self, int elapsed);
 void Obj_CommitAllSlots(char *arg0);
 void Obj_CommitAlphaBlend(void *pBase, int idx);
-int Obj_Destroy(int *param_1);
+
 int Obj_ForwardInnerPayload(void *pPtr, int arg1, int arg2, int arg3, unsigned short arg4);
 void Obj_ForwardToSub1c(unsigned char *pPtr, int arg1, int arg2, int arg3, int arg4, int arg5);
 int Obj_GetCellScaledField(int *obj, int idx, int idx2);
-int Obj_GetCurrent(void);
 int Obj_GetFrameCount(void);
 int Obj_GetIndirectWord(int *r0, int r1);
 int Obj_GetSub2c(int r0);
@@ -346,7 +347,6 @@ void Obj_InitSystem(void);
 void Obj_InvokeInnerVtable4(unsigned char *pPtr);
 void Obj_InvokeInnerVtable8(unsigned char *pPtr, int arg1, int arg2, int arg3, int arg4);
 int Obj_IsIdFree(int param_1);
-void Obj_LinkNode(int node);
 int Obj_LoadResourceNode(void *a, void *b);
 int Obj_MarkIfSubObjectReady(unsigned char *o);
 void Obj_PrepAltTransform(int param_1);
@@ -363,7 +363,6 @@ void Obj_SetWord4(int *p, int v);
 void Obj_SetWord54(int *p, int v);
 void Obj_SetWord8(int *p, int v);
 void Obj_StepMotionTransform(int *param_1, int *param_2, int *param_3, int *param_4, int *param_5);
-void Obj_UnlinkNode(int param_1);
 void Obj_UpdateAll(int paused);
 void Overlay105_Load(void);
 void Overlay105_Release(void);

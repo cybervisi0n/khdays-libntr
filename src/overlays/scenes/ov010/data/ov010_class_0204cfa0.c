@@ -9,7 +9,7 @@
 
 extern void Ov010_TitleSceneInit(void);
 extern void Ov010_TeardownWorkArea(void);
-extern int gMainHeap;
+extern struct GameHeap *gMainHeap;
 
 GameClassDescriptor gOv010ConnectionErrorSceneClass = {
     0,  /* nClassId */

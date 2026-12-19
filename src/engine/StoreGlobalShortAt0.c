@@ -1,7 +1,7 @@
 /* Stores the halfword into a global. */
 
-extern int data_0204bda4;
+#include "game/scene_control.h"
 
 void StoreGlobalShortAt0(short arg0) {
-    *(short *)&data_0204bda4 = arg0;
+    data_0204bda4.field00 = arg0;
 }

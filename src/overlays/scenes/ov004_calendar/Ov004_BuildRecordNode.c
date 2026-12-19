@@ -6,39 +6,39 @@
 #include "nitro/mi/memory.h"
 
 
-#include "nitro/types.h"
+#include "game/ov008_mission_list.h"
 
 extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
 extern short *Ov004_DupWideString(short **cursor, short *in);
-unsigned int *Ov004_BuildRecordNode(int param_1, short *param_2) {
+unsigned int *Ov004_BuildRecordNode(const struct unk_struct_ov008_mission_list_record *record, short *param_2) {
     short *cur;
     unsigned int *n = (unsigned int *)NNSi_FndAllocFromDefaultExpHeap(0x58);
     MI_CpuFill8(n, 0, 0x58);
-    *(u16 *)((char *)n + 0x00) = *(u16 *)(param_1 + 2);
-    *(u16 *)((char *)n + 0x02) = *(u16 *)(param_1 + 4);
-    *(u16 *)((char *)n + 0x04) = *(u16 *)(param_1 + 0xa);
-    *(u16 *)((char *)n + 0x06) = *(u16 *)(param_1 + 0xe);
-    *(u16 *)((char *)n + 0x08) = *(u16 *)(param_1 + 0x10);
-    *(u16 *)((char *)n + 0x0a) = *(u16 *)(param_1 + 0x12);
-    *(u8 *)((char *)n + 0x0c) = *(u8 *)(param_1 + 0x14);
-    *(int *)((char *)n + 0x10) = (*(u16 *)(param_1 + 0xc) == 1);
-    *(u8 *)((char *)n + 0x14) = *(u8 *)(param_1 + 0x16);
-    *(u8 *)((char *)n + 0x0d) = *(u8 *)(param_1 + 0x15);
-    *(u8 *)((char *)n + 0x15) = *(u8 *)(param_1 + 0x17);
-    *(int *)((char *)n + 0x1c) = *(u16 *)(param_1 + 6);
-    *(int *)((char *)n + 0x18) = *(u8 *)(param_1 + 0x23);
-    *(u16 *)((char *)n + 0x20) = *(u16 *)(param_1 + 0x18);
-    *(u16 *)((char *)n + 0x22) = *(u16 *)(param_1 + 0x1a);
-    *(u16 *)((char *)n + 0x24) = *(u16 *)(param_1 + 0x1c);
-    *(u8 *)((char *)n + 0x26) = (u8)*(u16 *)(param_1 + 0x1e);
-    *(u8 *)((char *)n + 0x27) = (u8)*(u16 *)(param_1 + 0x20);
-    *(u8 *)((char *)n + 0x28) = *(u8 *)(param_1 + 0x22);
-    *(u16 *)((char *)n + 0x2a) = *(u16 *)(param_1 + 0x24);
-    *(u16 *)((char *)n + 0x2c) = *(u16 *)(param_1 + 0x26);
-    *(u16 *)((char *)n + 0x2e) = *(u16 *)(param_1 + 0x28);
-    *(int *)((char *)n + 0x30) = *(u16 *)(param_1 + 0x2a);
-    *(int *)((char *)n + 0x34) = *(u16 *)(param_1 + 0x2c);
-    *(int *)((char *)n + 0x38) = *(u16 *)(param_1 + 0x2e);
+    *(u16 *)((char *)n + 0x00) = record->nFileNumber;
+    *(u16 *)((char *)n + 0x02) = record->nMissionNumber;
+    *(u16 *)((char *)n + 0x04) = record->nCategory;
+    *(u16 *)((char *)n + 0x06) = record->nShownNumber;
+    *(u16 *)((char *)n + 0x08) = record->nTier;
+    *(u16 *)((char *)n + 0x0a) = record->nBackPayload;
+    *(u8 *)((char *)n + 0x0c) = record->bSpecial;
+    *(int *)((char *)n + 0x10) = (record->nHidden == 1);
+    *(u8 *)((char *)n + 0x14) = record->nFlags;
+    *(u8 *)((char *)n + 0x0d) = record->b15;
+    *(u8 *)((char *)n + 0x15) = record->nCompletionWeight;
+    *(int *)((char *)n + 0x1c) = record->nFirstDay;
+    *(int *)((char *)n + 0x18) = record->nKind;
+    *(u16 *)((char *)n + 0x20) = record->nTimeLimit;
+    *(u16 *)((char *)n + 0x22) = record->nEnemies;
+    *(u16 *)((char *)n + 0x24) = record->nInfoFlags;
+    *(u8 *)((char *)n + 0x26) = (u8)record->nStatA;
+    *(u8 *)((char *)n + 0x27) = (u8)record->nStatB;
+    *(u8 *)((char *)n + 0x28) = record->nStatC;
+    *(u16 *)((char *)n + 0x2a) = record->nStatD;
+    *(u16 *)((char *)n + 0x2c) = record->nStatE;
+    *(u16 *)((char *)n + 0x2e) = record->nRewardKind;
+    *(int *)((char *)n + 0x30) = record->w2a;
+    *(int *)((char *)n + 0x34) = record->w2c;
+    *(int *)((char *)n + 0x38) = record->w2e;
     n[0xf] = (unsigned int)Ov004_DupWideString(&cur, param_2);
     n[0x10] = (unsigned int)Ov004_DupWideString(&cur, cur);
     n[0x11] = (unsigned int)Ov004_DupWideString(&cur, cur);

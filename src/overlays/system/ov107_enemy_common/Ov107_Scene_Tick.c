@@ -34,7 +34,7 @@ typedef struct {
 
 extern void *NNSi_FndGetCurrentRootHeap(void);
 
-extern u8 gObjSystem;
+#include "game/object_system.h"
 
 int Ov107_Scene_Tick(void) {
     Root *root = (Root *)NNSi_FndGetCurrentRootHeap();
@@ -46,11 +46,11 @@ int Ov107_Scene_Tick(void) {
     mode = LoadGlobalU16At0();
 
     if (mode == 0x2a) {
-        mul = (gObjSystem == 1) ? 0x1800 : 0x1000;
+        mul = (gObjSystem.frameRateMode == 1) ? 0x1800 : 0x1000;
     } else {
-        if (gObjSystem == 1) {
+        if (gObjSystem.frameRateMode == 1) {
             mul = 0x1800;
-        } else if (gObjSystem == 2) {
+        } else if (gObjSystem.frameRateMode == 2) {
             mul = 0x800;
         } else {
             mul = 0x1000;

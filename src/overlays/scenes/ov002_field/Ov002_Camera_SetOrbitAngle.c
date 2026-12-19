@@ -2,6 +2,7 @@
 
 
 
+#include "game/object_system.h"
 #include "nitro/fx/fx.h"
 
 typedef struct {
@@ -22,15 +23,11 @@ typedef struct {
     int appliedAngle;              /* +0x80 */
 } Ov002MotionState;
 
-typedef struct {
-    char pad00[0x20];
-    Ov002MotionState *motion;       /* +0x20 */
-} Ov002Actor;
 
 extern const short data_0203d210[];
 
-extern void Ov002_TickCameraTransition(Ov002Actor *actor);
-extern void Ov002_ReaimActor(Ov002Actor *actor, int reaim);
+extern int Ov002_TickCameraTransition(struct unk_struct_RunClassConstructor *actor);
+extern void Ov002_ReaimActor(struct unk_struct_RunClassConstructor *actor, int reaim);
 
 static inline int Local_FX_Mul(int a, int b)
 {
@@ -42,7 +39,7 @@ static inline void VEC_Copy(VecFx32 *destination, const VecFx32 *source)
     *destination = *source;
 }
 
-void Ov002_Camera_SetOrbitAngle(Ov002Actor *actor, int angle)
+void Ov002_Camera_SetOrbitAngle(struct unk_struct_RunClassConstructor *actor, int angle)
 {
     int tableIndex;
     Ov002MotionState *motion;
@@ -51,7 +48,7 @@ void Ov002_Camera_SetOrbitAngle(Ov002Actor *actor, int angle)
     int computedZ;
     int cosOffset;
 
-    motion = actor->motion;
+    motion = actor->aux;
     motion->orbit.angle = angle;
     tableIndex = (motion->orbit.angle >> 4) * 2;
     cosOffset = Local_FX_Mul(data_0203d210[tableIndex + 1], motion->orbit.radius);

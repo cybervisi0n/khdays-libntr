@@ -1,8 +1,8 @@
 /* Stores the byte argument into a global. */
 
-extern unsigned char gObjSystem;
+#include "game/object_system.h"
 
 void SetGameMode(int arg0)
 {
-    *(unsigned char *)&gObjSystem = (unsigned char)arg0;
+    gObjSystem.frameRateMode = (unsigned char)arg0;
 }

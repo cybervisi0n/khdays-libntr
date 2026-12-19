@@ -3,18 +3,20 @@
  * param_4(rec, param_3) is nonzero, build a node via Ov005_BuildRecordNode and append it
  * to the list at param_1+0x18; return how many appended nodes had node[4]==0. */
 
-#include "nnsys/fnd/list.h"
+#include "game/ov008_mission_list.h"
 
-extern int *Ov005_BuildRecordNode(unsigned short *rec, short *sub);
+extern unsigned int *Ov005_BuildRecordNode(
+    const struct unk_struct_ov008_mission_list_record *rec, short *sub);
 
-unsigned short Ov005_WalkRecordsAppendMatching(int param_1, unsigned short *param_2, int param_3,
-                                   int (*param_4)(unsigned short *, int)) {
+unsigned short Ov005_WalkRecordsAppendMatching(int param_1, unsigned short *param_2, unsigned int param_3,
+                                   MissionListRecordFilter param_4) {
     int i;
     unsigned short added = 0;
     int count = *param_2++;
     for (i = 0; i < count; i++) {
-        if (param_4(param_2, param_3)) {
-            int *node = Ov005_BuildRecordNode(param_2, (short *)(param_2 + 0x18));
+        if (param_4((const struct unk_struct_ov008_mission_list_record *)param_2, param_3)) {
+            int *node = (int *)Ov005_BuildRecordNode(
+                (const struct unk_struct_ov008_mission_list_record *)param_2, (short *)(param_2 + 0x18));
             NNS_FndAppendListObject((void *)(param_1 + 0x18), node);
             if (node[4] == 0) {
                 added++;

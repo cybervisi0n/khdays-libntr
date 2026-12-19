@@ -13,7 +13,7 @@ extern void Obj_RenderModel(void *self, int region);
 
 
 extern void ScaleVec3Fx12(int factor, VecFx32 *src, VecFx32 *dst);
-extern unsigned char gObjSystem;
+#include "game/object_system.h"
 
 typedef struct {
     unsigned char bit0 : 1;
@@ -73,11 +73,11 @@ void Ov107_TrackJointMotion(char *self, int region)
             node->f38 = VEC_Mag((const VecFx32 *)&node->f2c);
             VEC_Normalize((const VecFx32 *)&node->f2c,(VecFx32 *)&node->f14);
 
-            if (gObjSystem == 1) {
+            if (gObjSystem.frameRateMode == 1) {
                 node->f38 = (int)(((long long)node->f38 * 0xaaa + 0x800) >> 12);
                 ScaleVec3Fx12(node->f38, &node->f14, &node->f2c);
             } else if (LoadGlobalU16At0() != 0x2a) {
-                if (gObjSystem == 2) {
+                if (gObjSystem.frameRateMode == 2) {
                     node->f38 = node->f38 * 2;
                     ScaleVec3Fx12(node->f38, &node->f14, &node->f2c);
                 }

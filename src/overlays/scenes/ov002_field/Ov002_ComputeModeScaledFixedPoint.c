@@ -8,13 +8,13 @@
  * the 12-bit shift.
  */
 
+#include "game/object_system.h"
 #include "game/engine.h"
 
-extern int Obj_GetCurrent(void);
 
 int Ov002_ComputeModeScaledFixedPoint(void)
 {
-    int flags = *(int *)(*(int *)(Obj_GetCurrent() + 0x20) + 0x3c);
+    int flags = *(int *)((char *)Obj_GetCurrent()->aux + 0x3c);
     int scale = 0x1000;
     int factor;
     if (flags & 2) scale = 0x800;

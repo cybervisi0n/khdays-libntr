@@ -59,6 +59,8 @@ if build_target == 'arm'
 
     arm9_objects = static_library('khdays_arm9',
         sources: khdays_srcs,
+        c_args: ['-flag', 'force_active'],
+        cpp_args: ['-flag', 'force_active'],
         include_directories: khdays_includes,
         dependencies: arm_headers,
         pic: false,
@@ -74,7 +76,11 @@ if build_target == 'arm'
         output: 'arm9.lcf',
         command: [
             find_program('awk', native: true),
+            '-v', 'force_symbols=' + ' '.join(force_link_symbols),
             'FNR == NR { aliases = aliases "    " $0 ";" ORS; next } ' +
+            '/^[[:space:]]+SVC_SoftReset[[:space:]]*$/ { ' +
+            'count = split(force_symbols, symbols); ' +
+            'for (i = 1; i <= count; ++i) print "    " symbols[i] "," } ' +
             '/SDK_SYS_STACKSIZE_SIGN =/ { printf "%s", aliases } ' +
             '{ sub(/libsyscall[.]a/, "libsubpsyscall_arm7.a"); print }',
             '@INPUT@',
@@ -92,16 +98,31 @@ if build_target == 'arm'
     foreach runtime_lib : arm9_runtime
         arm9_runtime_args += runtime_lib.full_path()
     endforeach
+    arm_assembler = find_program('arm-none-eabi-as', native: true)
+    arm9_payloads = []
+    foreach name : ['mobiclip_deblock', 'mobiclip_fastaudio', 'mobiclip_payload']
+        arm9_payloads += custom_target('arm9-' + name,
+            input: 'src/overlays/system/ov024_mobiclip/data' / (name + '.s'),
+            output: 'arm9-' + name + '.o',
+            command: [arm_assembler, '-mcpu=arm946e-s', '-meabi=gnu', '-o', '@OUTPUT@', '@INPUT@'],
+        )
+    endforeach
+    arm9_game_objects = arm9_objects.extract_all_objects(recursive: false)
+    custom_target('arm9-match-objects',
+        input: [arm9_game_objects] + arm9_payloads,
+        output: 'arm9-match-objects.stamp',
+        command: [find_program('touch', native: true), '@OUTPUT@'],
+    )
     executable('arm9',
-        sources: files('src/engine/stubs.c', 'src/engine/link_compat.c', 'src/engine/link_data.c'),
-        objects: arm9_objects.extract_all_objects(recursive: false),
+        sources: files('src/engine/stubs.c', 'src/engine/link_compat.c', 'src/engine/link_data.c') + arm9_payloads,
+        c_args: ['-flag', 'force_active'],
+        objects: arm9_game_objects,
         include_directories: khdays_includes,
         dependencies: khdays_deps,
         link_with: libntr_prj.get_variable('libsubpsyscall_arm7'),
         link_args: [
             '-proc', 'arm946e', '-nopic', '-nopid', '-interworking',
-            '-m', '_start', '-nodead', '-nostdlib',
-            '-force_active', ','.join(force_link_symbols),
+            '-m', '_start', '-deadstrip', '-nostdlib', '-maxerrors', '0',
             arm9_lcf.full_path(),
             arm9_runtime_args,
         ],

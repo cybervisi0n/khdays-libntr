@@ -8,40 +8,21 @@
 #include "nitro/mi/memory.h"
 
 
-#include "nitro/types.h"
-
-struct RecordInit {
-    int nFile;
-    int nLevel;
-    int nMode;
-};
-
-struct Record {
-    char pad000[2];
-    u16 nId;                /* +0x02 */
-    char pad004[8];
-    u8 bDone;               /* +0x0c */
-    char pad00d[7];
-    u8 nFlags14;            /* +0x14 */
-};
+#include "game/ov302.h"
 
 extern int Ov069_IsLevelFlagSet(void);
 extern unsigned int GameState_GetField(int id, int kind);
 extern void LoadOverlaySync(int processor, int overlay);
 extern void UnloadOverlaySync(int processor, int overlay);
-extern void Ov302_InitObjectWithList(void *set, struct RecordInit *init);
-extern unsigned short Ov302_GetId10(void *set);
-extern struct Record *Ov302_FindListObjectWithField10Zero(void *set, struct Record *cur);
-extern void Ov302_DestroyListAndBuffers(void *set);
-extern const struct RecordInit data_ov069_020ba7ec;
+extern const struct unk_struct_ov302_init data_ov069_020ba7ec;
 
 void Ov069_TallyMissionRecords(int *out)
 {
-    char set[0x24];
-    struct RecordInit init;
+    struct unk_struct_ov302 set;
+    struct unk_struct_ov302_init init;
     int level;
     int done;
-    struct Record *rec;
+    struct unk_struct_ov008_mission_list_entry *rec;
     int ok;
 
     init = data_ov069_020ba7ec;
@@ -53,22 +34,22 @@ void Ov069_TallyMissionRecords(int *out)
     out[4] = 1;
     level = GameState_GetField(0, 9);
     LoadOverlaySync(0, 0x12e);
-    init.nLevel = level;
-    Ov302_InitObjectWithList(set, &init);
-    out[3] = Ov302_GetId10(set);
-    for (rec = Ov302_FindListObjectWithField10Zero(set, 0); rec != 0; rec = Ov302_FindListObjectWithField10Zero(set, rec)) {
-        if (rec->bDone != 0 || (rec->nFlags14 & 2) != 0) {
+    init.value = level;
+    Ov302_InitObjectWithList(&set, &init);
+    out[3] = Ov302_GetId10(&set);
+    for (rec = Ov302_FindListObjectWithField10Zero(&set, 0); rec != 0; rec = Ov302_FindListObjectWithField10Zero(&set, rec)) {
+        if (rec->bSpecial != 0 || (rec->nFlags & 2) != 0) {
             done = 1;
         } else {
             done = 0;
         }
         out[1] += done;
-        ok = GameState_GetField(rec->nId * 3 + 0x28e4, 3) >= 2 ? 1 : 0;
+        ok = GameState_GetField(rec->missionId * 3 + 0x28e4, 3) >= 2 ? 1 : 0;
         if (ok != 0) {
             out[2]++;
             out[0] += done;
         }
     }
-    Ov302_DestroyListAndBuffers(set);
+    Ov302_DestroyListAndBuffers(&set);
     UnloadOverlaySync(0, 0x12e);
 }

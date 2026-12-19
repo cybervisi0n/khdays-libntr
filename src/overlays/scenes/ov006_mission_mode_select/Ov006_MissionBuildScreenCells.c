@@ -85,7 +85,7 @@ typedef struct {
     int slotCells[19];                /* 0x9714 */
 } Ov006MissionContext;
 
-extern u8 gObjSystem[];
+#include "game/object_system.h"
 extern Ov006MissionContext *data_ov006_02056664;
 extern const MissionSetupParams data_ov006_0205628c;
 extern const MissionOffsetTable data_ov006_0205630c;
@@ -119,7 +119,7 @@ void Ov006_MissionBuildScreenCells(int mode)
 
     ctx = (Ov006MissionContext *)NNSi_FndGetCurrentRootHeap();
 
-    switch (gObjSystem[0]) {
+    switch (gObjSystem.frameRateMode) {
     case 1:
         step = 20;
         break;

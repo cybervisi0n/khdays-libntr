@@ -1,4 +1,5 @@
 
+#include "game/object_system.h"
 #include "nitro/fx/fx.h"
 
 #include "nitro/fx/fx_cp.h"
@@ -7,7 +8,6 @@
 extern void *NNSi_FndGetCurrentRootHeap(void);
 extern int QueryActiveStateOrDelegate(void);
 extern void *GetEntryField20ByIndex(int nPlayer);
-extern void *Obj_GetCurrent(void);   /* the active actor */
 
 
 
@@ -38,7 +38,7 @@ extern int Ov002_TurnAngleToward(int nAngleA, int nAngleB);
 extern void Ov002_PlaceCameraForFrame(VecFx32 *pOutFocus, VecFx32 *pOutCamera,
                                 int *pOutDist, VecFx32 *pAnchor, int nAngle,
                                 int nDist, int nPrevDist);
-extern void Ov002_TickCameraTransition(void *pActor);
+extern int Ov002_TickCameraTransition(struct unk_struct_RunClassConstructor *obj);
 extern int Ov002_GetCameraDistance(int nSlot);
 extern int Ov002_Camera_GetPresetHeight(int nSlot);
 extern int Ov002_UpdateCameraDistance(int nSlot);

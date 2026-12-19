@@ -1,13 +1,10 @@
-/* Allocates a class instance (0x2c bytes) from the class heap and runs its constructor with the
- * descriptor and the argument. Returns the new instance. */
+#include "game/object_system.h"
 
-#include "game/heap.h"
+extern GameHeap *gMainHeap;
 
-extern void *gMainHeap;
-extern int *RunClassConstructor(void *ptr, int arg1, int arg2);
+struct unk_struct_RunClassConstructor *InstantiateClass(const GameClassDescriptor *desc, intptr_t arg)
+{
+    struct unk_struct_RunClassConstructor *obj = AllocFromExpHeapWrapper(sizeof(*obj), gMainHeap);
 
-int *InstantiateClass(int arg1, int arg2) {
-    void *ptr = AllocFromExpHeapWrapper(0x2c, gMainHeap);
-
-    return RunClassConstructor(ptr, arg1, arg2);
+    return RunClassConstructor(obj, desc, arg);
 }

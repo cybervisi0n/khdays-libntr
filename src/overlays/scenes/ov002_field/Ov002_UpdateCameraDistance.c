@@ -16,6 +16,7 @@
  * registers the ROM uses.
  */
 
+#include "game/object_system.h"
 #include "nitro/fx/fx_vec.h"
 
 
@@ -33,7 +34,7 @@ int Ov002_UpdateCameraDistance(int nIndex) {
     int aAim[3];
     int aTo[3];
     int nOffset = nIndex * 0xc;
-    int nCam = *(int *)(Obj_GetCurrent() + 0x20);
+    char *nCam = (char *)Obj_GetCurrent()->aux;
     int i;
     int nTarget = *(int *)(data_ov002_0207e764 + nOffset);
 

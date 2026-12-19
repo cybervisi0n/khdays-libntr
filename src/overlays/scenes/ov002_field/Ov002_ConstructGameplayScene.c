@@ -27,6 +27,7 @@
  * case bodies in source order, so the cases are listed 5,6,4,0x6c,0x6f,0x514,0x72,0x515 to match.
  */
 
+#include "game/object_system.h"
 #include "nitro/mi/memory.h"
 #include "nitro/os/common/printf.h"
 
@@ -47,7 +48,6 @@ extern int   data_ov002_0207f134;
 extern int  NNSi_FndGetCurrentRootHeap(void);
 extern int  GameState_IsFlagSet(int archiveId);
 extern void Ov002_SetLazyClassEnabled(int enabled);
-extern int  Obj_GetCurrent(void);
 extern void StoreGlobalArrayEntry(int a, void *b);
 extern int  Session_IsActive(void);
 extern int  Session_GetSetup(void);
@@ -107,7 +107,7 @@ void *Ov002_ConstructGameplayScene(void *param_1)
     if (GameState_IsFlagSet(0x18bd) == 0 && GameState_IsFlagSet(0x18c9) == 0) {
         Ov002_SetLazyClassEnabled(1);
     }
-    *(int *)heap = Obj_GetCurrent();
+    *(int *)heap = (int)(intptr_t)Obj_GetCurrent();
     StoreGlobalArrayEntry((int)2, &data_ov002_0207f134);
     *(int *)(heap + 0x8b58) = -1;
     *(int *)(heap + 0x8b4c) = -1;

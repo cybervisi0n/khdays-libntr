@@ -2,9 +2,9 @@
  * Ov302_RecordFilter_InRange as the per-variant handler (4th arg). Returns what
  * Ov302_ParseRecordListAppendMatches returns. */
 
-extern int Ov302_ParseRecordListAppendMatches(void *a, void *b, void *c, void *cb);
-extern void Ov302_RecordFilter_InRange(void);
+#include "game/ov302.h"
 
-int Ov302_AppendRecordsInRange(void *a, void *b, void *c) {
-    return Ov302_ParseRecordListAppendMatches(a, b, c, Ov302_RecordFilter_InRange);
+int Ov302_AppendRecordsInRange(struct unk_struct_ov302 *query, const u16 *list, unsigned int value)
+{
+    return Ov302_ParseRecordListAppendMatches(query, list, value, Ov302_RecordFilter_InRange);
 }

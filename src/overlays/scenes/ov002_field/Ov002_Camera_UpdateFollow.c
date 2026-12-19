@@ -1,3 +1,4 @@
+#include "game/object_system.h"
 #include "nitro/fx/fx.h"
 
 #include "game/config.h"
@@ -93,8 +94,7 @@ extern unsigned short func_ov022_02088254(uint);
 extern int func_ov022_020886d0(uint);
 extern int Ov022_IsBit2SetVia0x20(undefined4);
 extern void Ov002_PlaceCameraForFrame(int *,uint *,int *,undefined4 *,int,int,int);
-extern int Obj_GetCurrent(void);
-extern void Ov002_TickCameraTransition(int);
+extern int Ov002_TickCameraTransition(struct unk_struct_RunClassConstructor *);
 extern void Ov002_TickLockedCamera(void);
 extern void Ov002_TickCamera(void);
 extern void Ov002_TickScriptedCamera(void);

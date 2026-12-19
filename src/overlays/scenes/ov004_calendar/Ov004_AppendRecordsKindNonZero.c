@@ -1,6 +1,10 @@
 /* Dispatch to Ov004_WalkRecordsAppendMatching with handler Ov004_RecordFilter_MissionModeEntry. */
-extern unsigned short Ov004_WalkRecordsAppendMatching(int a, int b, int c, void *handler);
-extern void Ov004_RecordFilter_MissionModeEntry(void);
+#include "game/ov008_mission_list.h"
+#include <stdint.h>
+
+extern unsigned short Ov004_WalkRecordsAppendMatching(int context, unsigned short *list,
+                                                        unsigned int value, MissionListRecordFilter filter);
+extern int Ov004_RecordFilter_MissionModeEntry(const struct unk_struct_ov008_mission_list_record *record, unsigned int value);
 int Ov004_AppendRecordsKindNonZero(int param_1, int param_2, int param_3) {
-    return Ov004_WalkRecordsAppendMatching(param_1, param_2, param_3, (void *)&Ov004_RecordFilter_MissionModeEntry);
+    return Ov004_WalkRecordsAppendMatching(param_1, (unsigned short *)(intptr_t)param_2, param_3, Ov004_RecordFilter_MissionModeEntry);
 }

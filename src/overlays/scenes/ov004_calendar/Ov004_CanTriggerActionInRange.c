@@ -3,15 +3,16 @@
  * one. */
 
 #include "game/engine.h"
+#include "game/ov008_mission_list.h"
 
-int Ov004_CanTriggerActionInRange(int entry, unsigned int value) {
+int Ov004_CanTriggerActionInRange(const struct unk_struct_ov008_mission_list_record *record, unsigned int value) {
     int kind;
 
-    if (*(unsigned char *)(entry + 0x23) != 0) return 0;
-    if (*(unsigned short *)(entry + 6) > value) return 0;
-    if (*(unsigned short *)(entry + 8) < value) return 0;
+    if (record->nKind != 0) return 0;
+    if (record->nFirstDay > value) return 0;
+    if (record->nLastDay < value) return 0;
 
-    kind = *(unsigned char *)(entry + 0x15);
+    kind = record->b15;
     if (kind != 0) {
         int enabled;
         kind--;
