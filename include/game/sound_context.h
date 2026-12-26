@@ -86,7 +86,7 @@ typedef struct SoundCtx {
     u8 flagC;
     u8 enabled;
     u8 busy;
-    u8 tailPadding;
+    u8 streamId;
 } SoundCtx;
 
 extern SoundCtx *gSoundMgr;

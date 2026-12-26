@@ -178,3 +178,11 @@ void PlayRecord_FoldFrame(int nIdx, State *pState)
         pEvent = (Event *)NNS_FndGetNextListObject(&pState->listC, pEvent);
     }
 }
+
+#ifdef SDK_BUILD_LINUX
+void PlayRecord_FoldEmptyFrame(int player)
+{
+    State state = {0};
+    PlayRecord_FoldFrame(player, &state);
+}
+#endif

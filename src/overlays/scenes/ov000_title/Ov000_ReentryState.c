@@ -24,6 +24,10 @@ extern void  Ov000_RegisterLogoObjects(void);
 extern void  Camera_CommitMatricesEx(void *, int, int, int, int);
 extern void  Scene_DrawNode(void *);
 extern void  Ov000_TickBootFadeIn(void);
+#ifdef SDK_BUILD_LINUX
+extern void Ov000_DrawTitleModel(void *scene);
+extern void Ov000_RestoreReentryGraphics(void);
+#endif
 
 StateFn Ov000_ReentryState(void) {
     int *h = (int *)NNSi_FndGetCurrentRootHeap();
@@ -31,6 +35,15 @@ StateFn Ov000_ReentryState(void) {
     MIi_CpuClearFast(0, G2S_GetBG2CharPtr(), 0x20);
     GXS_SetGraphicsMode(0);
 
+#ifdef SDK_BUILD_LINUX
+    reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x40) | 0x4087;
+    reg_G2S_DB_BG2CNT = (reg_G2S_DB_BG2CNT & 0x40) | 0x4286;
+    reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x40) | 0x405;
+    reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1200;
+    G2S_SetBlendAlpha(0x10, 0x22, 0x10, 0);
+    Ov000_RestoreReentryGraphics();
+    h[0] = 0;
+#else
     {
         vu16 *sub = (vu16 *)0x0400100a;
         vu32 *subd = (vu32 *)0x04001000;
@@ -52,10 +65,15 @@ StateFn Ov000_ReentryState(void) {
         sub[1] = (sub[1] & ~3) | 2;
         sub[2] = (sub[2] & ~3) | 1;
     }
+#endif
 
     Ov000_RefreshMenuLayout();
     Ov000_RegisterLogoObjects();
+#ifdef SDK_BUILD_LINUX
+    Ov000_DrawTitleModel(h);
+#else
     Camera_CommitMatricesEx((void *)(h + 0x45), 0x3b33, -0x3b33, -0x4d9a, 0x4d9a);
     Scene_DrawNode((void *)(h + 3));
+#endif
     return (StateFn)Ov000_TickBootFadeIn;
 }

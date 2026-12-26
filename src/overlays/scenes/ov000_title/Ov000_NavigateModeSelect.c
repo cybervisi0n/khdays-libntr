@@ -8,6 +8,10 @@
 #include "nitro/types.h"
 #include "game/engine.h"
 
+#ifdef SDK_BUILD_LINUX
+#include "new_game_context.h"
+typedef Ov000NewGameHostContext Ov000ModeSelectContext;
+#else
 typedef struct Ov000ModeSelectContext {
     u8 pad_0000[0x14];
     u32 actionTickLow;
@@ -20,6 +24,9 @@ typedef struct Ov000ModeSelectContext {
     int activeMode;
     int pendingMode;
 } Ov000ModeSelectContext;
+
+
+#endif
 
 extern Ov000ModeSelectContext *data_ov000_0205ac28;
 extern u16 gPadPressed;
@@ -41,8 +48,10 @@ void Ov000_NavigateModeSelect(void) {
             data_ov000_0205ac28->selection = 2;
         }
         PlaySound(0, 0);
+#ifndef SDK_BUILD_LINUX
         Ov000_DispatchLogoAction(2, data_ov000_0205ac28->activeMode);
         Ov000_DispatchLogoAction(1, data_ov000_0205ac28->activeMode);
+#endif
         break;
     case 0x80:
         context->selection = oldSelection + 1;
@@ -50,8 +59,10 @@ void Ov000_NavigateModeSelect(void) {
             data_ov000_0205ac28->selection = 0;
         }
         PlaySound(0, 0);
+#ifndef SDK_BUILD_LINUX
         Ov000_DispatchLogoAction(2, data_ov000_0205ac28->activeMode);
         Ov000_DispatchLogoAction(1, data_ov000_0205ac28->activeMode);
+#endif
         break;
     default:
         switch (gPadPressed) {
@@ -80,9 +91,11 @@ void Ov000_NavigateModeSelect(void) {
     case 3:
         data_ov000_0205ac28->actionAccepted = 1;
         data_ov000_0205ac28->activeMode = action;
+#ifndef SDK_BUILD_LINUX
         Ov000_DispatchLogoAction(0, data_ov000_0205ac28->activeMode);
         Ov000_DispatchLogoAction(1, data_ov000_0205ac28->activeMode);
         Ov000_DispatchLogoAction(2, data_ov000_0205ac28->activeMode);
+#endif
         break;
     case 4: {
         Ov000ModeSelectContext *current = data_ov000_0205ac28;
@@ -98,6 +111,11 @@ void Ov000_NavigateModeSelect(void) {
         break;
     }
 
+#ifdef SDK_BUILD_LINUX
+    if (action == 3 || oldSelection != context->selection) {
+        Ov000_DrawNewGameText(context, context->activeMode);
+    }
+#else
     if (action != -1) {
         Ov000_ModeSelect_ShowGroup(action);
         Ov000_PlaceModeMarker(action);
@@ -106,4 +124,5 @@ void Ov000_NavigateModeSelect(void) {
     if (oldSelection != data_ov000_0205ac28->selection) {
         Ov000_PlaceModeMarker(data_ov000_0205ac28->activeMode);
     }
+#endif
 }

@@ -9,6 +9,11 @@
  */
 
 #include "nitro/types.h"
+#ifdef SDK_BUILD_LINUX
+#include "logo_linux.h"
+#include "game/object_system.h"
+extern GameClassDescriptor data_ov000_0205ab0c;
+#endif
 
 typedef void (*OverlayCallback)(void);
 
@@ -21,24 +26,42 @@ typedef struct {
     void *pResource;        /* +0x5070 */
 } Ov000SceneContext;
 
-extern u8 data_ov000_0205ab0c[];
 extern Ov000SceneContext *NNSi_FndGetCurrentRootHeap(void);
 extern void Scene_DrawNode(void *object);
 extern void SetMasterBrightnessSub(int value);
+#ifndef SDK_BUILD_LINUX
+extern u8 data_ov000_0205ab0c[];
 extern void Slot_UnlinkAll(void *manager);
 extern void DispObjList_UpdateQueued(void *manager);
 extern void Obj_CommitAllSlots(void *manager);
 extern void Obj_Release(void *manager);
 extern void *InstantiateClass(const void *descriptor, int argument);
+#endif
 extern void Ov000_WaitSubMenuResult(void);
 
 OverlayCallback Ov000_TickFadeOutToScene(void) {
     Ov000SceneContext *context = NNSi_FndGetCurrentRootHeap();
 
+#ifdef SDK_BUILD_LINUX
+    Ov000LogoState *logo = (void *)context;
+    Ov000_DrawTitleModel(logo);
+#else
     Scene_DrawNode(context->renderNode);
+#endif
     if (context->nStateFrame <= 16) {
         SetMasterBrightnessSub(-context->nStateFrame);
     } else {
+#ifdef SDK_BUILD_LINUX
+        reg_G2S_DB_BG1CNT = (reg_G2S_DB_BG1CNT & 0x40) | 0x400b;
+        reg_G2S_DB_BG3CNT = (reg_G2S_DB_BG3CNT & 0x40) | 0x210;
+        reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1a00;
+        for (unsigned i = 0; i < sizeof(logo->oam) / sizeof(*logo->oam); ++i) {
+            logo->oam[i].attr01 = 0x200;
+        }
+        GXS_LoadOAM(logo->oam, 0, sizeof(logo->oam));
+        SetMasterBrightnessSub(-16);
+        logo->subMenu = InstantiateClass(&data_ov000_0205ab0c, 0);
+#else
         *(volatile u16 *)0x0400100a =
             (*(volatile u16 *)0x0400100a & 0x43) | 0x4008;
         *(volatile u16 *)0x0400100e =
@@ -56,6 +79,7 @@ OverlayCallback Ov000_TickFadeOutToScene(void) {
         SetMasterBrightnessSub(-16);
 
         context->pResource = InstantiateClass(data_ov000_0205ab0c, 0);
+#endif
         context->nResourceState = 0;
         context->nStateFrame = 0;
         return Ov000_WaitSubMenuResult;

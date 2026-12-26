@@ -8,6 +8,16 @@
 #include "nitro/types.h"
 #include "game/engine.h"
 
+#ifdef SDK_BUILD_LINUX
+#include "new_game_context.h"
+#define tickLow actionTickLow
+#define tickHigh actionTickHigh
+#define inputCode inputMask
+#define setupSlot selection
+#define baseMode actionAccepted
+#define transitionMode activeMode
+typedef Ov000NewGameHostContext Ov000SubSceneContext;
+#else
 typedef struct Ov000SubSceneContext {
     u8 pad_0000[0x14];
     u32 tickLow;
@@ -20,6 +30,8 @@ typedef struct Ov000SubSceneContext {
     int transitionMode;
 } Ov000SubSceneContext;
 
+
+#endif
 extern Ov000SubSceneContext *volatile data_ov000_0205ac28;
 extern volatile u16 gPadPressed;
 extern void Ov000_DispatchLogoAction(int selector, int argument);
@@ -76,12 +88,14 @@ input_done:
     switch (mode) {
     case 2:
         data_ov000_0205ac28->transitionMode = mode;
+#ifndef SDK_BUILD_LINUX
         Ov000_DispatchLogoAction(
             0, data_ov000_0205ac28->transitionMode);
         Ov000_DispatchLogoAction(
             1, data_ov000_0205ac28->transitionMode);
         Ov000_DispatchLogoAction(
             2, data_ov000_0205ac28->transitionMode);
+#endif
         break;
     case 5:
     {
@@ -97,6 +111,11 @@ input_done:
         break;
     }
 
+#ifdef SDK_BUILD_LINUX
+    if (mode == 2 || previousBaseMode != context->baseMode) {
+        Ov000_DrawNewGameText(context, context->transitionMode);
+    }
+#else
     if (mode != -1) {
         Ov000_ModeSelect_ShowGroup(mode);
         Ov000_PlaceModeMarker(mode);
@@ -110,4 +129,5 @@ input_done:
             Ov000_PlaceModeMarker(finalContext->transitionMode);
         }
     }
+#endif
 }

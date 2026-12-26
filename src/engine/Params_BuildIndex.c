@@ -5,7 +5,13 @@
 #pragma thumb on
 
 #include "nitro/types.h"
+#ifndef SDK_BUILD_LINUX
 #include "game/engine.h"
+#else
+#include "game/archive.h"
+#include "nnsys/fnd/expheap.h"
+#include "nitro/utest.h"
+#endif
 
 struct Params {
     unsigned short lo : 4;
@@ -20,6 +26,46 @@ typedef struct {
 
 extern struct Params data_0204c590[];
 
+#ifdef SDK_BUILD_LINUX
+extern char gDbDbPath[];
+extern void *Msg_OpenContainerAndReadHeader(const char *name, int mode);
+extern void *Archive_LoadFile(const char *key, u32 mode);
+extern int NNSi_FndFreeFromDefaultHeap(void *memory);
+
+void Params_BuildIndex(void)
+{
+    enum { dbId = 0x13, recordCount = 0x73, recordSize = 4 };
+    void *archive = Msg_OpenContainerAndReadHeader(gDbDbPath, 0xf);
+    if (archive == NULL) {
+        OS_Terminate();
+        return;
+    }
+    u32 handle = ARCHIVE_HANDLE(archive, dbId);
+    const u32 *table = Archive_LoadFile((const char *)(uintptr_t)handle, 0xf);
+    NNSi_FndFreeFromDefaultHeap(archive);
+    if (table == NULL || *table < recordCount ||
+        NNS_FndGetSizeForMBlockExpHeap(table) < sizeof(*table) + recordCount * recordSize) {
+        NNSi_FndFreeFromDefaultHeap((void *)table);
+        OS_Terminate();
+        return;
+    }
+
+    /* Db13's numeric columns contain the width mask and presence flag. */
+    const u8 *record = (const u8 *)(table + 1);
+    int start = 0;
+    for (int i = 0; i < recordCount; ++i, record += recordSize) {
+        unsigned mask = record[3] != 0 ? record[2] : 0;
+        unsigned width = 0;
+        for (; mask != 0; mask >>= 1) {
+            ++width;
+        }
+        data_0204c590[i].lo = width;
+        data_0204c590[i].hi = start;
+        start += width;
+    }
+    NNSi_FndFreeFromDefaultHeap((void *)table);
+}
+#else
 void Params_BuildIndex(void)
 {
     int start;
@@ -49,3 +95,4 @@ void Params_BuildIndex(void)
     }
     ResSlot_Release_2(0x13);
 }
+#endif

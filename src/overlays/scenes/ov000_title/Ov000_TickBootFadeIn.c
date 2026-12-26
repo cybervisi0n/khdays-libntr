@@ -13,6 +13,9 @@
 
 #include "nitro/types.h"
 #include "game/engine.h"
+#ifdef SDK_BUILD_LINUX
+extern void Ov000_DrawTitleModel(void *scene);
+#endif
 
 typedef void (*OverlayCallback)(void);
 
@@ -36,9 +39,13 @@ extern void Ov000_TickMenuLoop(void);
 OverlayCallback Ov000_TickBootFadeIn(void) {
     Ov000SceneContext *context = NNSi_FndGetCurrentRootHeap();
 
+#ifdef SDK_BUILD_LINUX
+    Ov000_DrawTitleModel(context);
+#else
     Camera_CommitMatricesEx(context->scrollBounds, 0x3b33, -0x3b33, -0x4d9a,
                   0x4d9a);
     Scene_DrawNode(context->renderNode);
+#endif
 
     if (context->nStateFrame <= 16) {
         SetMasterBrightnessSub(context->nStateFrame - 16);

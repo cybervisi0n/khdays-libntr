@@ -30,6 +30,7 @@ typedef struct unk_struct_ov000_logo_state {
     void *cellArchive;
     Ov000MenuCell cells[10];
     GXOamAttr oam[128];
+    struct unk_struct_RunClassConstructor *subMenu;
 } Ov000LogoState;
 
 BOOL Ov000_LoadMenuCells(Ov000LogoState *logo, u32 handle);

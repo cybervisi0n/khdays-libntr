@@ -1,4 +1,7 @@
 #include "game/class_descriptor.h"
+#ifdef SDK_BUILD_LINUX
+#include "../new_game_context.h"
+#endif
 /* ov000 class descriptor data_ov000_0205ab0c, 0x0205ab0c-0x0205ab20 (.data).
  *
  * InstantiateClass (02023930 / 02023960) builds a task object from it: the
@@ -15,6 +18,10 @@ GameClassDescriptor data_ov000_0205ab0c = {
     14,  /* nGroupId */
     Ov000_InitSubScene,  /* pfnCtor */
     Ov000_TeardownSubScene,  /* pfnMethod */
+#ifdef SDK_BUILD_LINUX
+    sizeof(Ov000NewGameHostContext),
+#else
     19404,  /* nAuxSize */
+#endif
     0,  /* pArena */
 };

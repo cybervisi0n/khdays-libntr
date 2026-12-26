@@ -6,6 +6,10 @@
 #include "nitro/types.h"
 #include "game/engine.h"
 #include "nitro/gx/g2.h"
+#ifdef SDK_BUILD_LINUX
+extern void Ov000_DrawTitleModel(void *scene);
+extern void Ov000_DestroyNewGameMenu(void *scene);
+#endif
 
 typedef void (*Ov000StateFn)(void);
 
@@ -33,24 +37,42 @@ Ov000StateFn Ov000_TickBootFadeTransition(void) {
     Ov000BootContext *context = NNSi_FndGetCurrentRootHeap();
 
     Ov000_FadeStateHookNoOp();
+#ifdef SDK_BUILD_LINUX
+    Ov000_DrawTitleModel(context);
+#else
     Camera_CommitMatricesEx(context->scrollBounds, 0x3b33, -0x3b33,
                   -0x4d9a, 0x4d9a);
     Scene_DrawNode(context->renderNode);
+#endif
 
     if (context->frame <= 0x20) {
         SetMasterBrightnessMain(context->frame / 2);
         SetMasterBrightnessSub(context->frame / 2);
     } else if (context->frame < 0x28) {
+#ifdef SDK_BUILD_LINUX
+        reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0x1f00) | 0x1200;
+#else
         *(volatile u32 *)0x04001000 =
             *(volatile u32 *)0x04001000 & ~0x1f00 | 0x1200;
+#endif
     } else if (context->frame < 0x30) {
+#ifdef SDK_BUILD_LINUX
+        G2_SetBlendBrightness(3, 0x10);
+        G2S_SetBlendBrightness(0x12, 0x10);
+#else
         G2x_SetBlendBrightness_(0x04000050, 3, 0x10);
         G2x_SetBlendBrightness_(0x04001050, 0x12, 0x10);
+#endif
         SetMasterBrightnessMain((-(context->frame - 0x28)) << 1);
         SetMasterBrightnessSub((-(context->frame - 0x28)) << 1);
     } else {
+#ifdef SDK_BUILD_LINUX
+        reg_G2_BLDCNT = 0;
+        reg_G2S_DB_BLDCNT = 0;
+#else
         *(volatile u16 *)0x04000050 = 0;
         *(volatile u16 *)0x04001050 = 0;
+#endif
         SetMasterBrightnessMain(-0x10);
         SetMasterBrightnessSub(-0x10);
 
@@ -60,6 +82,11 @@ Ov000StateFn Ov000_TickBootFadeTransition(void) {
 
         if (SoundStrm_HasPlaybackPos(1) == 0) {
             context->frame = 0;
+#ifdef SDK_BUILD_LINUX
+            if (context->transitionMode == 0) {
+                Ov000_DestroyNewGameMenu(context);
+            }
+#else
             switch (context->transitionMode) {
             case 0:
                 if (context->pSceneObject != 0) {
@@ -79,6 +106,7 @@ Ov000StateFn Ov000_TickBootFadeTransition(void) {
                 }
                 break;
             }
+#endif
             return Ov000_BootDispatch;
         }
     }

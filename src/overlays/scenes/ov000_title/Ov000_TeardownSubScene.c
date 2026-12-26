@@ -6,6 +6,29 @@
 
 
 #include "nitro/types.h"
+#ifdef SDK_BUILD_LINUX
+#include "new_game_context.h"
+#include "nitro/gx/g2.h"
+#include "nnsys/gfd/VramTransferMan/gfd_VramTransferManager.h"
+
+extern Ov000NewGameHostContext *volatile data_ov000_0205ac28;
+extern int TileTextRenderer_Destroy(void *renderer);
+extern int NNSi_FndFreeFromDefaultHeap(void *allocation);
+
+void Ov000_TeardownSubScene(void)
+{
+    Ov000NewGameHostContext *context = data_ov000_0205ac28;
+    NNS_GfdDoVramTransfer();
+    for (unsigned i = 0; i < sizeof(context->text) / sizeof(*context->text); ++i) {
+        TileTextRenderer_Destroy(&context->text[i]);
+    }
+    NNSi_FndFreeFromDefaultHeap((void *)context->messages.data);
+    NNSi_FndFreeFromDefaultHeap(context->font.data);
+    NNSi_FndFreeFromDefaultHeap(context->archive);
+    MIi_CpuClearFast(0, G2S_GetBG3ScrPtr(), 0x800);
+    data_ov000_0205ac28 = NULL;
+}
+#else
 #include "game/engine.h"
 
 typedef struct Ov000SubSceneContext {
@@ -84,3 +107,4 @@ void Ov000_TeardownSubScene(void) {
 
     data_ov000_0205ac28 = 0;
 }
+#endif

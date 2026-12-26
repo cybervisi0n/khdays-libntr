@@ -123,7 +123,11 @@ int TileTextRenderer_Init(TileTextRenderer *obj, int layer, FontResource *res, T
         break;
     case 7:
         obj->mode = 0x17;
+#ifdef SDK_BUILD_LINUX
+        saved7.raw = reg_G2S_DB_BG3CNT;
+#else
         saved7.raw = reg_G2S_DB_BG2CNT;
+#endif
         backup7.field_02 = saved7;
         screenSize = backup7.field_02.f.screenSize;
         backup7.field_00 = backup7.field_02;
