@@ -2,6 +2,7 @@
  * viewport and the sub screen. */
 
 #include "nitro/gx/gx.h"
+#include "nitro/gx/g3imm.h"
 #include "nitro/gx/gx_vramcnt.h"
 #include "nnsys/g3d/util.h"
 
@@ -17,14 +18,12 @@ extern void Ov001_SetupSubScreenBanks(void);
 extern void DispCnt_ApplyPendingMode(void);
 
 void Ov001_SetupDisplayRegs(void) {
-    volatile unsigned int *reg_dispcnt = (volatile unsigned int *)0x04000000;
-    volatile unsigned short *reg_bg0cnt = (volatile unsigned short *)0x04000008;
-    volatile unsigned short *reg_bg1cnt = (volatile unsigned short *)0x0400000a;
-    volatile unsigned short *reg_bldcnt = (volatile unsigned short *)0x04000050;
-    volatile unsigned short *reg_disp3dcnt = (volatile unsigned short *)0x04000060;
-    volatile unsigned int *reg_swap_buffers = (volatile unsigned int *)0x04000540;
-    volatile unsigned int *reg_viewport = (volatile unsigned int *)0x04000580;
-    volatile unsigned int *reg_04001000 = (volatile unsigned int *)0x04001000;
+    volatile unsigned int *reg_dispcnt = &reg_GX_DISPCNT;
+    volatile unsigned short *reg_bg0cnt = &reg_G2_BG0CNT;
+    volatile unsigned short *reg_bg1cnt = &reg_G2_BG1CNT;
+    volatile unsigned short *reg_bldcnt = &reg_G2_BLDCNT;
+    volatile unsigned short *reg_disp3dcnt = &reg_G3X_DISP3DCNT;
+    volatile unsigned int *reg_04001000 = &reg_GXS_DB_DISPCNT;
 
     NNS_G3dInit();
     G3X_InitMtxStack();
@@ -44,10 +43,10 @@ void Ov001_SetupDisplayRegs(void) {
     *reg_disp3dcnt = (unsigned short)(*reg_disp3dcnt & ~0x3002);
     *reg_disp3dcnt = (unsigned short)((*reg_disp3dcnt & ~0x3000) | 0x10);
     *reg_bldcnt = 0;
-    *reg_swap_buffers = 2;
+    G3_SwapBuffers(GX_SORTMODE_AUTO, GX_BUFFERMODE_W);
     *reg_disp3dcnt = (unsigned short)(*reg_disp3dcnt & 0xcffb);
     *reg_disp3dcnt = (unsigned short)((*reg_disp3dcnt & ~0x3000) | 8);
-    *reg_viewport = 0xbfff0000;
+    G3_ViewPort(0, 0, 255, 191);
 
     Ov001_SetupSubScreenBanks();
     DispCnt_ApplyPendingMode();

@@ -1,5 +1,6 @@
 /* Maps the sub BG/OBJ VRAM banks and enables the sub engine's 1D OBJ mapping. */
 
+#include "nitro/gx/gx.h"
 #include "nitro/gx/gx_vramcnt.h"
 
 
@@ -11,6 +12,6 @@ void Ov001_SetupSubScreenBanks(void) {
 
     GX_SetBankForSubBG(0x180);
     GX_SetBankForSubOBJ(8);
-    p = (volatile unsigned int *)0x04001000;
+    p = &reg_GXS_DB_DISPCNT;
     *p = (*p & 0xffcfffefu) | 0x10u | 0x200000u;
 }

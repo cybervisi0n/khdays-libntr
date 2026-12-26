@@ -16,9 +16,16 @@
 #include "nitro/fs/file.h"
 #include "stubs.h"
 
+#ifdef SDK_BUILD_LINUX
+#include <string.h>
+#include "game/archive_linux.h"
+
+extern int NNSi_FndFreeFromDefaultHeap(void *memory);
+#else
 typedef struct {
     u32 word[4];
 } FileHeader;
+#endif
 
 
 extern void FSi_WaitForCardThread(void);
@@ -27,6 +34,39 @@ extern char *Msg_BuildLangPath(char *name);
 
 void *Msg_OpenContainerAndReadHeader(const char *name, int mode)
 {
+#ifdef SDK_BUILD_LINUX
+    FSFile file;
+    ArchiveHeader header;
+    ArchiveHeader *container = NULL;
+    const char *path = Msg_BuildLangPath((char *)name);
+
+    FS_InitFile(&file);
+    FSi_WaitForCardThread();
+    if (!FS_OpenFile(&file, path)) {
+        return NULL;
+    }
+    if (FS_ReadFile(&file, &header, sizeof(header)) == sizeof(header)) {
+        u32 tableSize = Archive_TableSize(&header);
+        u32 headerSize = sizeof(header) + tableSize;
+        size_t pathSize = strlen(path) + 1;
+
+        if (headerSize <= header.dataOffset && header.dataOffset <= FS_GetLength(&file)) {
+            container = NNS_FndAllocFromDefaultExpHeapEx(headerSize + pathSize, 4);
+            if (container != NULL) {
+                if (FS_ReadFile(&file, container + 1, tableSize) == (s32)tableSize) {
+                    *container = header;
+                    container->mode = mode;
+                    memcpy((u8 *)container + headerSize, path, pathSize);
+                } else {
+                    NNSi_FndFreeFromDefaultHeap(container);
+                    container = NULL;
+                }
+            }
+        }
+    }
+    FS_CloseFile(&file);
+    return container;
+#else
     FSFile file;
     FileHeader header;
     u16 count;
@@ -58,4 +98,5 @@ void *Msg_OpenContainerAndReadHeader(const char *name, int mode)
     FS_ReadFile(&file, buf + 4, size);
     FS_CloseFile(&file);
     return buf;
+#endif
 }

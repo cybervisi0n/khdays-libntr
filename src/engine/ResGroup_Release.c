@@ -3,6 +3,23 @@
 /* Drops a reference to an 'HPAK' resource group; at zero releases every G3D resource of its section
  * 7. */
 
+#ifdef SDK_BUILD_LINUX
+#include "game/resource_pack.h"
+void ResGroup_Release(ResourcePack *pack)
+{
+    if (!pack->ready || pack->signature != RESOURCE_PACK_MODEL) {
+        return;
+    }
+    const ResourcePackSection *models = ResourcePack_GetSection(pack, 7);
+    if (models != NULL) {
+        for (u32 i = 0; i < models->count; ++i) {
+            NNS_G3dResDefaultRelease((u8 *)pack + models->offsets[i]);
+        }
+    }
+    pack->ready = 0;
+}
+
+#else
 typedef struct {
     int tag;
     int counter;
@@ -33,3 +50,4 @@ void ResGroup_Release(ResGroup *state)
         }
     }
 }
+#endif

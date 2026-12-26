@@ -1,4 +1,7 @@
 #include "stubs.h"
+#ifdef SDK_BUILD_LINUX
+#include <stdint.h>
+#endif
 
 extern void InstallHandlerPairByFlag(int a);
 extern int ResSlot_Acquire(int h, int a);
@@ -12,7 +15,11 @@ extern char *data_ov002_0207fa28;
 /* Loads the shop's item table out of the archive: opens it, walks the seven-kind entry list and
  * copies each record into the 8-byte slots at +0x60. */
 void Ov002_LoadShopTable(void) {
+#ifdef SDK_BUILD_LINUX
+    int arc = (int)(uintptr_t)SND_RegisterSeq(&gOv002MoPrizePackPath, 4);
+#else
     int arc = SND_RegisterSeq(&gOv002MoPrizePackPath, 4);
+#endif
     int list;
     int count;
     int i;

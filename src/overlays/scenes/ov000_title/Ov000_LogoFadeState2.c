@@ -6,6 +6,9 @@
  * (0x3b..0x5a), then resets and advances. */
 
 #include "game/engine.h"
+#ifdef SDK_BUILD_LINUX
+extern void Ov000_QueueLogoScreens(const void *scene, unsigned mainIndex, unsigned subIndex);
+#endif
 
 typedef void *StateFn;
 
@@ -17,8 +20,12 @@ StateFn Ov000_LogoFadeState2(void) {
     int *h = (int *)NNSi_FndGetCurrentRootHeap();
     Ov000_FadeStateHookNoOp();
     if (h[0] == 0) {
+#ifdef SDK_BUILD_LINUX
+        Ov000_QueueLogoScreens(h, 5, 1);
+#else
         Gfx_EnqueueTableCmdAtC(1, (void *)h[0x63], 0, *(int *)(h[0x63] + 8));
         Gfx_EnqueueTableCmdAtC(5, (void *)h[0x57], 0, *(int *)(h[0x57] + 8));
+#endif
     }
     if (h[0] < 0x20) {
         SetMasterBrightnessMain(0x10 - h[0] / 2);

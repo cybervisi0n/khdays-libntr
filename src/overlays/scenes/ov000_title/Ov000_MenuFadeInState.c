@@ -25,19 +25,19 @@
 #include "nitro/os/common/tick.h"
 
 
-#include "nitro/types.h"
+#include "menu_context.h"
+#ifdef SDK_BUILD_LINUX
+#include "logo_linux.h"
+#include "nnsys/g3d/glbstate.h"
+#include "nnsys/g3d/sbc.h"
+#else
+extern void G2x_SetBlendBrightnessExt_(u32 reg, int a, int b, int c, int d, int e);
+extern void G2x_SetBlendAlpha_(u32 reg, int a, int b, int c, int d);
+#endif
 
 typedef void         *StateFn;
 
-typedef struct Ov000MenuContext {
-    int       counter;
-    u8        pad_0004[8];
-    u8        node[0x108];
-    u8        scrollBounds[0x4b28];
-    int       layoutReady;
-    u8        pad_4c40[0x24];
-    long long enterTick;
-} Ov000MenuContext;
+
 
 extern Ov000MenuContext *NNSi_FndGetCurrentRootHeap(void);
 extern void      Ov000_FadeStateHookNoOp(void);
@@ -45,8 +45,6 @@ extern void      Ov000_RestoreReentryGraphics(void);
 extern void      SetMasterBrightnessMain(int brightness);
 extern void      SetMasterBrightnessSub(int brightness);
 extern int       Anim_SetFrameWrapped(void *node, int track, int frame);
-extern void      G2x_SetBlendBrightnessExt_(u32 reg, int a, int b, int c, int d, int e);
-extern void      G2x_SetBlendAlpha_(u32 reg, int a, int b, int c, int d);
 extern void      StampByteAndInvokeSubStructAt(int a, int b);
 extern void      Ov000_ReleaseLogoResources(void);
 extern int       Ov000_IsConfirmPressed(void);
@@ -61,10 +59,51 @@ extern unsigned short       Sequence_UpdateTracks(void *node, int mask);
 extern int       BuildSlotMask(void *node, int mask);
 extern void      Ov000_TickMenuLoop(void);
 
+#ifdef SDK_BUILD_LINUX
+void Ov000_DrawTitleModel(void *scene)
+{
+    Ov000LogoState *logo = scene;
+    ModelInst *model = &logo->model;
+    if (model->resMdl == NULL) {
+        return;
+    }
+
+    const s32 *camera = (const void *)(logo->scene + 0x114);
+    const VecFx32 *target = (const void *)(camera + 5);
+    const VecFx32 *eye = (const void *)(camera + 8);
+    const VecFx32 *up = (const void *)(camera + 11);
+    NNS_G3dGlbOrtho(0x3b33, -0x3b33, -0x4d9a, 0x4d9a, camera[3], camera[4]);
+    NNS_G3dGlbLookAt(eye, up, target);
+    NNS_G3dGlbSetBaseRot(&model->rot);
+    NNS_G3dGlbSetBaseTrans(&model->trans);
+    NNS_G3dGlbSetBaseScale(&model->scale);
+    NNS_G3dGlbFlush();
+    NNS_G3dDraw(&model->renderObj);
+}
+
+static void SetTitleFrame(NNSG3dAnmObj *animation, fx32 frame)
+{
+    if (animation != NULL) {
+        NNS_G3dAnmObjSetFrame(animation, frame);
+    }
+}
+#define TITLE_SUB_BLEND(a, b, c, d) G2S_SetBlendAlpha(a, b, c, d)
+#define TITLE_MAIN_BLEND(a, b, c, d, e) G2_SetBlendBrightnessExt(a, b, c, d, e)
+#else
+#define TITLE_SUB_BLEND(a, b, c, d) G2x_SetBlendAlpha_(0x04001050, a, b, c, d)
+#define TITLE_MAIN_BLEND(a, b, c, d, e) G2x_SetBlendBrightnessExt_(0x04000050, a, b, c, d, e)
+#endif
+
 StateFn Ov000_MenuFadeInState(void) {
     Ov000MenuContext *ctx;
     int level;
+#ifdef SDK_BUILD_LINUX
+    vu32 *dispcnt = &reg_GX_DISPCNT;
+    Ov000LogoState *logo = (void *)NNSi_FndGetCurrentRootHeap();
+    ModelInst *model = &logo->model;
+#else
     vu32 *dispcnt = (vu32 *)0x04000000;
+#endif
 
     ctx = NNSi_FndGetCurrentRootHeap();
     Ov000_FadeStateHookNoOp();
@@ -73,9 +112,14 @@ StateFn Ov000_MenuFadeInState(void) {
         SetMasterBrightnessMain(0);
         SetMasterBrightnessSub(0x10);
         *dispcnt = (*dispcnt & ~0x1f00) | 0x100;
+#ifdef SDK_BUILD_LINUX
+        SetTitleFrame(model->anim[0], ctx->counter << 12);
+        SetTitleFrame(model->anim[2], ctx->counter << 12);
+#else
         Anim_SetFrameWrapped(ctx->node, 0, ctx->counter << 12);
         Anim_SetFrameWrapped(ctx->node, 2, ctx->counter << 12);
-        G2x_SetBlendBrightnessExt_(0x04000050, 2, 2, 0, 0x10, 0);
+#endif
+        TITLE_MAIN_BLEND(2, 2, 0, 0x10, 0);
         StampByteAndInvokeSubStructAt(0, 0);
         Ov000_ReleaseLogoResources();
         ctx->layoutReady = 1;
@@ -83,17 +127,29 @@ StateFn Ov000_MenuFadeInState(void) {
 
     if (Ov000_IsConfirmPressed() != 0) {
         ctx->counter = 0x79;
+#ifdef SDK_BUILD_LINUX
+        for (unsigned i = 0; i <= 2; i += 2) {
+            if (model->anim[i] != NULL) {
+                SetTitleFrame(model->anim[i], NNS_G3dAnmObjGetNumFrame(model->anim[i]) - 1);
+            }
+        }
+#else
         Anim_SetFrameWrapped(ctx->node, 0, Anim_GetLengthQ12(ctx->node, 0) - 1);
         Anim_SetFrameWrapped(ctx->node, 2, Anim_GetLengthQ12(ctx->node, 2) - 1);
+#endif
         *dispcnt = (*dispcnt & ~0x1f00) | 0x300;
-        G2x_SetBlendBrightnessExt_(0x04000050, 2, 0x20, 0, 0, 0);
+        TITLE_MAIN_BLEND(2, 0x20, 0, 0, 0);
         SetMasterBrightnessSub(0);
         Ov000_FadePaletteToWhite(0);
-        G2x_SetBlendAlpha_(0x04001050, 0x10, 0x22, 0x10, 0);
+        TITLE_SUB_BLEND(0x10, 0x22, 0x10, 0);
         Ov000_RefreshMenuLayout();
         Ov000_RegisterLogoObjects();
+#ifdef SDK_BUILD_LINUX
+        Ov000_DrawTitleModel(logo);
+#else
         Camera_CommitMatricesEx(ctx->scrollBounds, 0x3b33, -0x3b33, -0x4d9a, 0x4d9a);
         Scene_DrawNode(ctx->node);
+#endif
         ctx->enterTick = OS_GetTick();
         return (StateFn)Ov000_TickMenuLoop;
     }
@@ -104,10 +160,10 @@ StateFn Ov000_MenuFadeInState(void) {
         if (level < 0) {
             level = 0;
         }
-        G2x_SetBlendBrightnessExt_(0x04000050, 2, 2, 0x10 - level, level, 0);
+        TITLE_MAIN_BLEND(2, 2, 0x10 - level, level, 0);
         Ov000_FadePaletteToWhite(level);
     } else {
-        G2x_SetBlendBrightnessExt_(0x04000050, 2, 0x20, 0, 0, 0);
+        TITLE_MAIN_BLEND(2, 0x20, 0, 0, 0);
         Ov000_FadePaletteToWhite(0x10);
     }
 
@@ -115,19 +171,34 @@ StateFn Ov000_MenuFadeInState(void) {
         SetMasterBrightnessSub(0x10);
     } else if (ctx->counter <= 0x5c) {
         SetMasterBrightnessSub(0x10 - (ctx->counter - 0x3c) / 2);
-        G2x_SetBlendAlpha_(0x04001050, 0x10, 0x22, (ctx->counter - 0x3c) / 2,
+        TITLE_SUB_BLEND(0x10, 0x22, (ctx->counter - 0x3c) / 2,
                            0x10 - (ctx->counter - 0x3c) / 2);
     } else {
         SetMasterBrightnessSub(0);
-        G2x_SetBlendAlpha_(0x04001050, 0x10, 0x22, 0x10, 0);
+        TITLE_SUB_BLEND(0x10, 0x22, 0x10, 0);
     }
 
     Ov000_RefreshMenuLayout();
     Ov000_RegisterLogoObjects();
+#ifdef SDK_BUILD_LINUX
+    Ov000_DrawTitleModel(logo);
+#else
     Camera_CommitMatricesEx(ctx->scrollBounds, 0x3b33, -0x3b33, -0x4d9a, 0x4d9a);
     Scene_DrawNode(ctx->node);
+#endif
+#ifdef SDK_BUILD_LINUX
+    for (unsigned i = 0; i <= 2; i += 2) {
+        NNSG3dAnmObj *animation = model->anim[i];
+        if (animation != NULL && animation->frame + FX32_ONE < NNS_G3dAnmObjGetNumFrame(animation)) {
+            SetTitleFrame(animation, animation->frame + FX32_ONE);
+        }
+    }
+    if (ctx->counter > 0x5c && (model->anim[0] == NULL ||
+        model->anim[0]->frame + FX32_ONE >= NNS_G3dAnmObjGetNumFrame(model->anim[0]))) {
+#else
     Sequence_UpdateTracks(ctx->node, 0x1000);
     if ((BuildSlotMask(ctx->node, 0x1000) & 1) != 0) {
+#endif
         ctx->enterTick = OS_GetTick();
         return (StateFn)Ov000_TickMenuLoop;
     }

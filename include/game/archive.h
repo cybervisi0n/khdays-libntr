@@ -16,10 +16,37 @@
 #define ARCHIVE_HANDLE_BASE 0x01ff8000
 #define ARCHIVE_HANDLE_MASK 0x00fffffc
 
+#ifdef SDK_BUILD_LINUX
+#include <stdint.h>
+#include "nitro/memorymap.h"
+
+static inline BOOL Archive_IsHandle(const void *key)
+{
+    uintptr_t value = (uintptr_t)key;
+    return (value <= UINT32_MAX || value == (uintptr_t)(intptr_t)(s32)value) &&
+           (value & 0x80000000u) != 0;
+}
+
+static inline u32 Archive_EncodeHeader(const void *header)
+{
+    return (u32)((uintptr_t)header - HW_MAIN_MEM);
+}
+
+static inline const void *Archive_DecodeHeader(u32 offset)
+{
+    return (const void *)((uintptr_t)HW_MAIN_MEM + offset);
+}
+
+#define ARCHIVE_HANDLE(header, index) \
+    ((Archive_EncodeHeader((const void *)(header)) << 7) | 0x80000000u | (index))
+#define ARCHIVE_HANDLE_HEADER(handle) \
+    Archive_DecodeHeader(((u32)(handle) >> 7) & ARCHIVE_HANDLE_MASK)
+#else
 #define ARCHIVE_HANDLE(header, index) \
     (((((u32)(header) + 0x8000) & ARCHIVE_HANDLE_MASK) << 7) | 0x80000000 | (index))
 
 #define ARCHIVE_HANDLE_HEADER(handle) ((((u32)(handle) >> 7) & ARCHIVE_HANDLE_MASK) + ARCHIVE_HANDLE_BASE)
+#endif
 #define ARCHIVE_HANDLE_INDEX(handle) ((u32)(handle) & 0x1ff)
 
 #endif

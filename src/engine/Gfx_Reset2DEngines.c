@@ -12,6 +12,10 @@
 #include "nitro/mi/memory.h"
 #include "nitro/gx/gx_vramcnt.h"
 
+#ifdef SDK_PORT
+#include "nitro/gx/gx.h"
+#include "nitro/memorymap.h"
+#else
 #define reg_GX_DISPCNT      (*(vu32 *)0x04000000)
 #define reg_G2_BG0CNT       (*(vu16 *)0x04000008)
 #define reg_G2_BG1CNT       (*(vu16 *)0x0400000a)
@@ -43,6 +47,7 @@
 #define HW_DB_BG_PLTT       ((void *)0x05000400)
 #define HW_OAM              ((void *)0x07000000)
 #define HW_DB_OAM           ((void *)0x07000400)
+#endif
 
 extern void DispCnt_ApplyPendingMode(void);                        /* GX_DispOn */
 /* The GX_DisableBankFor* calls return the banks they released (u32), as in the SDK; declaring them
@@ -62,6 +67,7 @@ extern void DispCnt_ApplyPendingMode(void);                        /* GX_DispOn 
 extern void G2x_SetBGyAffine_(vu16 *reg, const MtxFx22 *mtx, int centerX, int centerY, int x1, int y1);
 extern void G3X_SetClearColor(int rgb, int alpha, int depth, int polygonID, int fog);
 
+#ifndef SDK_PORT
 static inline void GXS_DispOn(void)
 {
     reg_GXS_DB_DISPCNT |= 0x10000;
@@ -87,6 +93,8 @@ static inline void GXS_SetVisibleWnd(int window)
     reg_GXS_DB_DISPCNT = (reg_GXS_DB_DISPCNT & ~0xe000) | (window << 13);
 }
 
+#endif
+
 #define BG_OFFSET(h, v) ((u32)((((h) << 0) & 0x1ff) | (((v) << 16) & 0x1ff0000)))
 #define BG_PRIORITY(reg, p) ((reg) = (u16)(((reg) & ~3) | ((p) << 0)))
 
@@ -111,13 +119,13 @@ void Gfx_Reset2DEngines(void)
     GX_DisableBankForSubOBJExtPltt();
 
     GX_SetBankForLCDC(0x1ff);
-    MIi_CpuClearFast(0, HW_LCDC_VRAM, HW_LCDC_VRAM_SIZE);
+    MIi_CpuClearFast(0, (void *)HW_LCDC_VRAM, HW_LCDC_VRAM_SIZE);
     GX_DisableBankForLCDC();
 
-    MIi_CpuClearFast(0, HW_BG_PLTT, 0x400);
-    MIi_CpuClearFast(0, HW_DB_BG_PLTT, 0x400);
-    MIi_CpuClearFast(0xc0, HW_OAM, 0x400);
-    MIi_CpuClearFast(0xc0, HW_DB_OAM, 0x400);
+    MIi_CpuClearFast(0, (void *)HW_BG_PLTT, 0x400);
+    MIi_CpuClearFast(0, (void *)HW_DB_BG_PLTT, 0x400);
+    MIi_CpuClearFast(0xc0, (void *)HW_OAM, 0x400);
+    MIi_CpuClearFast(0xc0, (void *)HW_DB_OAM, 0x400);
 
     reg_G2_BG0OFS = BG_OFFSET(0, 0);
     reg_G2_BG1OFS = BG_OFFSET(0, 0);

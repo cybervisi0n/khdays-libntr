@@ -31,9 +31,9 @@ extern int data_020422b8;
 extern NNSGfdVramTransferTask data_0204be24[32];
 
 void Ov001_BootInit(void) {
-    volatile unsigned short *reg304 = (volatile unsigned short *)0x04000304;
-    volatile unsigned int *reg1000 = (volatile unsigned int *)0x04001000;
-    volatile unsigned short *reg208 = (volatile unsigned short *)0x04000208;
+    volatile unsigned short *reg304 = &reg_GX_POWCNT;
+    volatile unsigned int *reg1000 = &reg_GXS_DB_DISPCNT;
+    volatile unsigned short *reg208 = &reg_OS_IME;
     unsigned short dummy;
 
     BootInitHookNoOp();

@@ -7,6 +7,9 @@
 
 #include "game/file_loader.h"
 #include "nitro/mi/memory.h"
+#ifdef SDK_BUILD_LINUX
+#include "game/resource_cache.h"
+#endif
 
 FileLoader gFileLoader;
 extern GameHeap *gMainHeap;
@@ -24,8 +27,17 @@ BOOL FileLoader_Init(void)
     int i;
 
     if (gFileLoader.work == 0) {
+#ifdef SDK_BUILD_LINUX
+        u32 cacheSize = RESOURCE_CACHE_CAPACITY * sizeof(ResourceSlot);
+        gFileLoader.work = AllocFromExpHeapWrapper(cacheSize, gMainHeap);
+        if (gFileLoader.work == NULL) {
+            return FALSE;
+        }
+        MI_CpuFill8(gFileLoader.work, 0, cacheSize);
+#else
         gFileLoader.work = AllocFromExpHeapWrapper(0x1800, gMainHeap);
         MI_CpuFill8(gFileLoader.work, 0, 0x1800);
+#endif
         gFileLoader.reader = ExpHeap_AllocOrDefault(sizeof(*gFileLoader.reader), 0x20, gMainHeap);
         gFileLoader.reader2 = ExpHeap_AllocOrDefault(sizeof(*gFileLoader.reader2), 0x20, gMainHeap);
 #ifdef SDK_BUILD_LINUX

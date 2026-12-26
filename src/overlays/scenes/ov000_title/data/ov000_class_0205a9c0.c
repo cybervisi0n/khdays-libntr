@@ -1,4 +1,7 @@
 #include "game/class_descriptor.h"
+#ifdef SDK_BUILD_LINUX
+#include "../logo_linux.h"
+#endif
 /* ov000 class descriptor gOv000TitleSceneClass, 0x0205a9c0-0x0205a9d4 (.data).
  *
  * InstantiateClass (02023930 / 02023960) builds a task object from it: the
@@ -15,6 +18,10 @@ GameClassDescriptor gOv000TitleSceneClass = {
     15,  /* nGroupId */
     Ov000_TitleInit,  /* pfnCtor */
     Ov000_TeardownTitleScene,  /* pfnMethod */
+#ifdef SDK_BUILD_LINUX
+    sizeof(Ov000LogoState),
+#else
     20604,  /* nAuxSize */
+#endif
     0,  /* pArena */
 };

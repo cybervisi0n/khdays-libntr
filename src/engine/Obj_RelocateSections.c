@@ -21,6 +21,33 @@
  * predicated moveq/streq.
  */
 
+#ifdef SDK_BUILD_LINUX
+#include "game/resource_pack.h"
+#include "nnsys/g3d/util.h"
+
+extern BOOL G3dRes_DefaultSetup(void *file);
+void Obj_RelocateSections(void *data, int setup)
+{
+    ResourcePack *pack = data;
+    if (pack == NULL || !setup || pack->signature != RESOURCE_PACK_MODEL || pack->ready) {
+        return;
+    }
+    const ResourcePackSection *models = ResourcePack_GetSection(pack, 7);
+    if (models != NULL) {
+        for (u32 i = 0; i < models->count; ++i) {
+            if (!G3dRes_DefaultSetup((u8 *)pack + models->offsets[i])) {
+                while (i != 0) {
+                    --i;
+                    NNS_G3dResDefaultRelease((u8 *)pack + models->offsets[i]);
+                }
+                return;
+            }
+        }
+    }
+    pack->ready = 1;
+}
+
+#else
 typedef struct {
     int tag;
     int relocated;
@@ -58,3 +85,4 @@ void Obj_RelocateSections(int *param_1, int param_2)
     } while (iVar4 < 8);
     state->relocated = state->relocated + 1;
 }
+#endif

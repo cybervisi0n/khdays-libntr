@@ -19,6 +19,76 @@
 #include <nnsys/g3d/binres/res_struct_accessor.h>
 #include <nnsys/g3d/binres/res_struct_accessor_anm.h>
 
+#ifdef SDK_BUILD_LINUX
+#include "game/model_linux.h"
+
+extern void *Archive_GetMember(void *file, int section, int index);
+extern int NitroFile_GetSection0Byte9(void *file);
+extern void *NNSi_FndAllocFromDefaultExpHeap(unsigned int size);
+extern int NNSi_FndFreeFromDefaultHeap(void *block);
+extern NNSFndAllocator *NNSi_FndGetAllocatorForDefaultHeap(int index);
+
+void ModelAnimSet_Release(ModelAnimSet *set)
+{
+    if (set->storage == NULL) {
+        return;
+    }
+    for (int track = 0; track < MODEL_ANIMATION_TRACKS; ++track) {
+        for (int i = 0; i < set->count[track]; ++i) {
+            NNS_G3dFreeAnmObj(set->allocator, set->objects[track][i]);
+        }
+    }
+    NNSi_FndFreeFromDefaultHeap(set->storage);
+    MI_CpuFill8(set, 0, sizeof(*set));
+}
+
+BOOL ModelAnimSet_Bind(ModelAnimSet *set, ModelInst *inst, void *file, int mode)
+{
+    void *files[MODEL_ANIMATION_TRACKS];
+    int counts[MODEL_ANIMATION_TRACKS];
+    int total = 0;
+
+    MI_CpuFill8(set, 0, sizeof(*set));
+    set->mode = mode;
+    for (int track = 0; track < MODEL_ANIMATION_TRACKS; ++track) {
+        files[track] = Archive_GetMember(file, track, 0);
+        counts[track] = NitroFile_GetSection0Byte9(files[track]);
+        total += counts[track];
+    }
+    if (total == 0) {
+        return TRUE;
+    }
+
+    set->allocator = NNSi_FndGetAllocatorForDefaultHeap(0);
+    set->storage = NNSi_FndAllocFromDefaultExpHeap(total * sizeof(*set->storage));
+    if (set->storage == NULL) {
+        return FALSE;
+    }
+    NNSG3dAnmObj **next = set->storage;
+    for (int track = 0; track < MODEL_ANIMATION_TRACKS; ++track) {
+        if (counts[track] == 0) {
+            continue;
+        }
+        set->objects[track] = next;
+        const NNSG3dResTex *textures = track == 3
+            ? NNS_G3dGetTex(Archive_GetMember(file, 7, 0)) : NULL;
+        for (int i = 0; i < counts[track]; ++i) {
+            void *animation = NNS_G3dGetAnmByIdx(files[track], i);
+            NNSG3dAnmObj *object = animation != NULL
+                ? NNS_G3dAllocAnmObj(set->allocator, animation, inst->resMdl) : NULL;
+            if (object == NULL) {
+                ModelAnimSet_Release(set);
+                return FALSE;
+            }
+            NNS_G3dAnmObjInit(object, animation, inst->resMdl, textures);
+            *next++ = object;
+            ++set->count[track];
+        }
+    }
+    return TRUE;
+}
+
+#else
 typedef struct ModelResList {
     char pad00[0xc];
     void *texFile;                      /* +0x0c */
@@ -81,3 +151,4 @@ void ModelAnimSet_Bind(ModelAnimSet *set, ModelInst *inst, void *file, int texSr
     }
     set->texSrc = texSrc;
 }
+#endif

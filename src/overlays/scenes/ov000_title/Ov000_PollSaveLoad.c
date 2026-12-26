@@ -7,21 +7,17 @@
 
 #include "game/engine.h"
 
-typedef struct {
-    unsigned char blockCounter;
-    unsigned char slot;
-    unsigned char pad02[2];
-    int resultCode;
-    void *thread;
-} CardTransferCtx;
+#include "card_transfer.h"
 
 extern int Ov000_ReapTerminatedJobResult(void);
 extern int Ov000_VerifySha1Signature(void *buf);
+#ifndef SDK_BUILD_LINUX
 extern void Ov000_StartCardThread(int a, int b, int c);
+#endif
 
 extern char *data_0204be14;
 extern char *gGameState;
-extern CardTransferCtx data_ov000_0205ac2c;
+extern Ov000CardTransfer data_ov000_0205ac2c;
 
 int Ov000_PollSaveLoad(void) {
     int ret;
@@ -55,7 +51,11 @@ int Ov000_PollSaveLoad(void) {
                 Ov000_StartCardThread(
                     (data_ov000_0205ac2c.blockCounter
                      + data_ov000_0205ac2c.slot * 2) * 0x2018 + 0x20,
+#ifdef SDK_BUILD_LINUX
+                    data_0204be14, 0x2018);
+#else
                     (int)data_0204be14, 0x2018);
+#endif
                 return 1;
             }
         }

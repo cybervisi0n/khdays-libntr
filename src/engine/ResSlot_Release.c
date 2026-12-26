@@ -1,6 +1,23 @@
 /* Drops one reference; at zero releases the resource (packed 'HPAK' group or G3D resource), frees
  * its memory and clears the slot. Returns 1 when freed. */
 
+#ifdef SDK_BUILD_LINUX
+#include "game/resource_cache.h"
+int ResSlot_Release(ResourceSlot *slot)
+{
+    if (slot == NULL || slot->references == 0 || --slot->references != 0) {
+        return FALSE;
+    }
+    if (slot->users != 0) {
+        slot->users = 1;
+        ResSlot_ReleaseResource(slot);
+    }
+    ExpHeap_Free(slot->data, slot->heap);
+    slot->data = NULL;
+    return TRUE;
+}
+
+#else
 #include "game/engine.h"
 #include "nnsys/g3d/util.h"
 
@@ -39,3 +56,4 @@ int ResSlot_Release(struct S *p)
     }
     return 0;
 }
+#endif

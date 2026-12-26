@@ -1,8 +1,17 @@
 #include <nitro.h>
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "game/object_system.h"
 #include "stubs.h"
+#ifdef SDK_BUILD_LINUX
+#include "game/archive.h"
+#include "game/file_loader.h"
+#include "game/resource_cache.h"
+
+extern void *Archive_LoadFile(const char *key, u32 mode);
+extern GameHeap *Heap_GetCurrent(void);
+#endif
 #include "nnsys/gfd/VramTransferMan/gfd_VramTransferManager.h"
 #include "nnsys/g2d/g2d_CharCanvas.h"
 
@@ -27,15 +36,68 @@ void NNS_FndAppendDoubleListObject(void *list, void *object)
     (void)list; (void)object;
 }
 
+#ifdef SDK_BUILD_LINUX
+ResourceSlot *SND_RegisterSeq(const void *path, int mode)
+{
+    BOOL isHandle = Archive_IsHandle(path);
+    ResourceSlot *slot = ResCache_FindSlot(path);
+
+    if (slot == NULL || (!isHandle && strlen(path) >= sizeof(slot->key.name))) {
+        gFileLoader.heap = NULL;
+        return NULL;
+    }
+    if (slot->references != 0) {
+        ++slot->references;
+        gFileLoader.heap = NULL;
+        return slot;
+    }
+
+    GameHeap *heap = gFileLoader.heap != NULL ? gFileLoader.heap : Heap_GetCurrent();
+    void *data = Archive_LoadFile(path, mode);
+    gFileLoader.heap = NULL;
+    if (data == NULL) {
+        return NULL;
+    }
+
+    slot->references = 1;
+    slot->users = 0;
+    slot->textureUsers = 0;
+    slot->mode = mode;
+    slot->heap = heap;
+    slot->data = data;
+    slot->keyIsHandle = isHandle;
+    if (isHandle) {
+        slot->key.handle = (u32)(uintptr_t)path;
+    } else {
+        strcpy(slot->key.name, path);
+    }
+    return slot;
+}
+#else
 int SND_RegisterSeq(const void *path, int arg)
 {
     (void)path; (void)arg;
     return 0;
 }
+#endif
 
 void GX_SendFifoWords(unsigned int command, const void *src, unsigned int words)
 {
+#ifdef SDK_BUILD_LINUX
+    u32 list[1 + G3OP_SHININESS_NPARAMS];
+
+    if (words > G3OP_SHININESS_NPARAMS) {
+        OS_Terminate();
+        return;
+    }
+    list[0] = command;
+    if (words != 0) {
+        memcpy(list + 1, src, words * sizeof(*list));
+    }
+    MI_SendGXCommand(3, list, (words + 1) * sizeof(*list));
+#else
     (void)command; (void)src; (void)words;
+#endif
 }
 
 fx32 VEC_NormalizeRet(const VecFx32 *src, VecFx32 *dst)
@@ -91,9 +153,24 @@ void DispCnt_ApplyPendingMode(void)
 #else
 UNPORTED(void, DispCnt_ApplyPendingMode, (void))
 #endif
+#ifdef SDK_BUILD_LINUX
+int GFXi_EnqueueCommand(int type, u32 offset, const void *src, u32 size)
+{
+    if ((unsigned int)type >= NNS_GFD_DST_MAX) {
+        return FALSE;
+    }
+    return NNS_GfdRegisterNewVramTransferTask((NNS_GFD_DST_TYPE)type, offset, (void *)src, size);
+}
+
+void GXi_FlushCommandList(void)
+{
+    /* Linux submits geometry command lists to libntr as they are issued. */
+}
+#else
 UNPORTED(int, GFXi_EnqueueCommand, (int type, u32 offset, const void *src, u32 size))
-UNPORTED(void, GFXi_SaveStateTo, (void *state))
 UNPORTED(void, GXi_FlushCommandList, (void))
+#endif
+UNPORTED(void, GFXi_SaveStateTo, (void *state))
 UNPORTED(void, MaterialColorScale_SetRgb555, (u32 value))
 UNPORTED(void, NNSi_FndDestroyDoubleList, (void *list))
 #ifdef SDK_BUILD_LINUX

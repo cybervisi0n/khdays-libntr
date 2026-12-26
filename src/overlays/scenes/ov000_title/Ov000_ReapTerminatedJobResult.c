@@ -8,7 +8,12 @@
 #include "nitro/os/common/thread.h"
 
 
+#ifdef SDK_BUILD_LINUX
+#include "card_transfer.h"
+extern Ov000CardTransfer data_ov000_0205ac2c;
+#else
 extern char data_ov000_0205ac2c[];
+#endif
 
 extern void NNSi_FndFreeFromDefaultHeap(void *ptr);
 
@@ -16,10 +21,17 @@ extern void NNSi_FndFreeFromDefaultHeap(void *ptr);
 
 int Ov000_ReapTerminatedJobResult(void) {
     int result = -1;
+#ifdef SDK_BUILD_LINUX
+    if (data_ov000_0205ac2c.resultReady) {
+        result = data_ov000_0205ac2c.resultCode;
+        data_ov000_0205ac2c.resultReady = FALSE;
+    }
+#else
     if (g_saveThread != 0 && OS_IsThreadTerminated(g_saveThread) != 0) {
         result = *(int *)((char *)g_saveThread + 0x2cc);
         NNSi_FndFreeFromDefaultHeap(g_saveThread);
         g_saveThread = 0;
     }
+#endif
     return result;
 }

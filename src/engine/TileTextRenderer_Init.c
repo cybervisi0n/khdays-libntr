@@ -67,7 +67,7 @@ int TileTextRenderer_Init(TileTextRenderer *obj, int layer, FontResource *res, T
     switch (layer) {
     case 0:
         obj->mode = 4;
-        saved0.raw = *(volatile u16 *)0x4000008;
+        saved0.raw = reg_G2_BG0CNT;
         backup0.field_02 = saved0;
         screenSize = backup0.field_02.f.screenSize;
         backup0.field_00 = backup0.field_02;
@@ -75,7 +75,7 @@ int TileTextRenderer_Init(TileTextRenderer *obj, int layer, FontResource *res, T
         break;
     case 1:
         obj->mode = 5;
-        saved1.raw = *(volatile u16 *)0x400000a;
+        saved1.raw = reg_G2_BG1CNT;
         backup1.field_02 = saved1;
         screenSize = backup1.field_02.f.screenSize;
         backup1.field_00 = backup1.field_02;
@@ -83,7 +83,7 @@ int TileTextRenderer_Init(TileTextRenderer *obj, int layer, FontResource *res, T
         break;
     case 2:
         obj->mode = 6;
-        saved2.raw = *(volatile u16 *)0x400000c;
+        saved2.raw = reg_G2_BG2CNT;
         backup2.field_02 = saved2;
         screenSize = backup2.field_02.f.screenSize;
         backup2.field_00 = backup2.field_02;
@@ -91,7 +91,7 @@ int TileTextRenderer_Init(TileTextRenderer *obj, int layer, FontResource *res, T
         break;
     case 3:
         obj->mode = 7;
-        saved3.raw = *(volatile u16 *)0x400000e;
+        saved3.raw = reg_G2_BG3CNT;
         backup3.field_02 = saved3;
         screenSize = backup3.field_02.f.screenSize;
         backup3.field_00 = backup3.field_02;
@@ -99,7 +99,7 @@ int TileTextRenderer_Init(TileTextRenderer *obj, int layer, FontResource *res, T
         break;
     case 4:
         obj->mode = 0x14;
-        saved4.raw = *(volatile u16 *)0x4001008;
+        saved4.raw = reg_G2S_DB_BG0CNT;
         backup4.field_02 = saved4;
         screenSize = backup4.field_02.f.screenSize;
         backup4.field_00 = backup4.field_02;
@@ -107,7 +107,7 @@ int TileTextRenderer_Init(TileTextRenderer *obj, int layer, FontResource *res, T
         break;
     case 5:
         obj->mode = 0x15;
-        saved5.raw = *(volatile u16 *)0x400100a;
+        saved5.raw = reg_G2S_DB_BG1CNT;
         backup5.field_02 = saved5;
         screenSize = backup5.field_02.f.screenSize;
         backup5.field_00 = backup5.field_02;
@@ -115,7 +115,7 @@ int TileTextRenderer_Init(TileTextRenderer *obj, int layer, FontResource *res, T
         break;
     case 6:
         obj->mode = 0x16;
-        saved6.raw = *(volatile u16 *)0x400100c;
+        saved6.raw = reg_G2S_DB_BG2CNT;
         backup6.field_02 = saved6;
         screenSize = backup6.field_02.f.screenSize;
         backup6.field_00 = backup6.field_02;
@@ -123,7 +123,7 @@ int TileTextRenderer_Init(TileTextRenderer *obj, int layer, FontResource *res, T
         break;
     case 7:
         obj->mode = 0x17;
-        saved7.raw = *(volatile u16 *)0x400100c;
+        saved7.raw = reg_G2S_DB_BG2CNT;
         backup7.field_02 = saved7;
         screenSize = backup7.field_02.f.screenSize;
         backup7.field_00 = backup7.field_02;

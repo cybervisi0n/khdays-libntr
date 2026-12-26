@@ -15,13 +15,26 @@
 
 #include "game/tile_text.h"
 
+#ifdef SDK_BUILD_LINUX
+#include "nnsys/g2d/g2d_TextCanvas.h"
+#else
 typedef struct { signed char dx, dy; } TextDir;
 
 extern void Text_AlignAnchor(int *ctx, int x, int y, int p4, unsigned int flags, const void *p6, TextDir dir);
+#endif
 
 void Text_DrawDirectional(TileTextRenderer *self, int x, int y, int p4, unsigned int flags, const void *p6)
 {
     FontResource *font = self->contextFont;
+#ifdef SDK_BUILD_LINUX
+    NNSG2dTextCanvas text;
+
+    if (p6 == NULL) {
+        return;
+    }
+    NNS_G2dTextCanvasInit(&text, self->contextCanvas, &font->font, self->field_24, self->field_28);
+    NNS_G2dTextCanvasDrawText(&text, x, y, p4, flags, p6);
+#else
     TextDir dir = {0, 0};
 
     switch (font->font.pRes->pGlyph->flags) {
@@ -43,4 +56,5 @@ void Text_DrawDirectional(TileTextRenderer *self, int x, int y, int p4, unsigned
         break;
     }
     Text_AlignAnchor((int *)&self->contextCanvas, x, y, p4, flags, p6, dir);
+#endif
 }

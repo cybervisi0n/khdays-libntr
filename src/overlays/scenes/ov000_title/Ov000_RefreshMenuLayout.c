@@ -23,31 +23,28 @@
  * this pair of stack stores in reverse source order.
  */
 
-#include "nitro/types.h"
+#include "menu_context.h"
 
 typedef struct OverlayVector {
     int x;
     int y;
 } OverlayVector;
 
-typedef struct Ov000MenuContext {
-    u8  pad_0000[0x1b0];
-    u8  objectManager[0x4a54];
-    int cells[10];              /* 0x4c04 -- cell 0 is the cursor, 1..9 the options */
-    u8  pad_4c2c;
-    s8  page;                   /* 0x4c2d -- 0 = root page, >0 = sub-page */
-    s8  cursorRow[3];           /* 0x4c2e -- selected row, one per page */
-    s8  altLayout;              /* 0x4c31 -- sub-page uses cells 8,9 instead of 3,4 */
-    u8  pad_4c32[0x21];
-    u8  loadAvailable;          /* 0x4c53 -- keeps cell 4 on the sub-page */
-    int extraOptionAvailable;   /* 0x4c54 -- root page has three rows, not two */
-} Ov000MenuContext;
+
 
 extern Ov000MenuContext *NNSi_FndGetCurrentRootHeap(void);
+#ifdef SDK_BUILD_LINUX
+#include "logo_linux.h"
+#define Slot_ForwardToEntry Ov000_SetMenuCellFrame
+#define Slot_ClearFlagBit1 Ov000_StopMenuCell
+#define Slot_SetVisible Ov000_ShowMenuCell
+#define Slot_SetPosition Ov000_PositionMenuCell
+#else
 extern void Slot_ForwardToEntry(void *mgr, int cell, int frame);
 extern void Slot_ClearFlagBit1(void *mgr, int cell);
 extern void Slot_SetVisible(void *mgr, int cell, int visible);
 extern void Slot_SetPosition(void *mgr, int cell, const OverlayVector *position);
+#endif
 
 void Ov000_RefreshMenuLayout(void) {
     Ov000MenuContext *ctx;

@@ -31,31 +31,19 @@
 #include "nitro/os/common/tick.h"
 
 
-#include "nitro/types.h"
+#include "menu_context.h"
 #include "game/engine.h"
 #include "nitro/gx/g2.h"
+#ifdef SDK_BUILD_LINUX
+extern void Ov000_DrawTitleModel(void *scene);
+#define TITLE_SUB_BLEND(a, b, c, d) G2S_SetBlendAlpha(a, b, c, d)
+#else
+#define TITLE_SUB_BLEND(a, b, c, d) G2x_SetBlendAlpha_(0x04001050, a, b, c, d)
+#endif
 
 typedef void         *StateFn;
 
-typedef struct Ov000MenuContext {
-    int       counter;
-    u8        pad_0004[8];
-    u8        node[0x108];
-    u8        scrollBounds[0x9c];
-    u8        pad_01b0[0x4a38];
-    u8        inputSource[0x1c];
-    u8        pad_4c04[0x28];
-    s8        pendingPage;
-    s8        page;
-    s8        cursorRow[3];
-    s8        altLayout;
-    u8        pad_4c32[0x21];
-    u8        loadAvailable;
-    int       extraOptionAvailable;
-    int       inputReady;
-    u8        pad_4c5c[8];
-    long long enterTick;
-} Ov000MenuContext;
+
 
 extern unsigned short gPadHeld;
 extern unsigned short gPadPressed;
@@ -99,12 +87,12 @@ StateFn Ov000_TickMenuLoop(void) {
         ctx->counter = ctx->counter + 1;
     } else if (ctx->counter <= 0x5c) {
         SetMasterBrightnessSub(0x10 - (ctx->counter - 0x3c) / 2);
-        G2x_SetBlendAlpha_(0x04001050, 0x10, 0x22, (ctx->counter - 0x3c) / 2,
+        TITLE_SUB_BLEND(0x10, 0x22, (ctx->counter - 0x3c) / 2,
                            0x10 - (ctx->counter - 0x3c) / 2);
         ctx->counter = ctx->counter + 1;
     } else {
         SetMasterBrightnessSub(0);
-        G2x_SetBlendAlpha_(0x04001050, 0x10, 0x22, 0x10, 0);
+        TITLE_SUB_BLEND(0x10, 0x22, 0x10, 0);
     }
 
     Ov000_RefreshMenuLayout();
@@ -114,8 +102,12 @@ StateFn Ov000_TickMenuLoop(void) {
     } else if ((gPadPressed & 2) != 0) {
         cancel = 1;
     }
+#ifdef SDK_BUILD_LINUX
+    Ov000_DrawTitleModel(ctx);
+#else
     Camera_CommitMatricesEx(ctx->scrollBounds, 0x3b33, -0x3b33, -0x4d9a, 0x4d9a);
     Scene_DrawNode(ctx->node);
+#endif
 
     if (confirm != 0) {
         if (ctx->page == 0) {

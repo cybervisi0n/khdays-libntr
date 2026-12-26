@@ -75,8 +75,8 @@ void Ov000_SetupBootTextScreen(int mode) {
     GX_SetBankForBGExtPltt(0);
     GX_SetGraphicsMode(1, 0, 1);
 
-    *(vu16 *)0x0400000e =
-        (*(vu16 *)0x0400000e & 0x43) | 0x204;
+    reg_G2_BG3CNT =
+        (reg_G2_BG3CNT & 0x43) | 0x204;
     MIi_CpuClearFast(0, G2_GetBG3ScrPtr(), 0x600);
 
     Ov000_InitResourceRecord(&messages, gOv000UiLoadLrdTextPath);
@@ -93,9 +93,9 @@ void Ov000_SetupBootTextScreen(int mode) {
     frame.paletteCount = 6;
 
     TileTextRenderer_Init(&renderer, 3, &font, &frame);
-    *(vu16 *)0x04000304 |= 0x8000;
-    *(vu32 *)0x04000000 =
-        (*(vu32 *)0x04000000 & ~0x1f00) | 0x800;
+    reg_GX_POWCNT |= 0x8000;
+    reg_GX_DISPCNT =
+        (reg_GX_DISPCNT & ~0x1f00) | 0x800;
     CallVirtSlot1(&renderer, 0);
 
     if (mode == 0) {

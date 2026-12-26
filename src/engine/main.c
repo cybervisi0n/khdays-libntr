@@ -89,9 +89,7 @@ extern GameClassDescriptor gBootTaskClass;
 
 /* the ARM7's X/Y word @ 0x027fffa8: X, Y and debug in bits 10, 11 and 13 (active low), the
  * hinge in bit 15 (1 = lid closed) */
-#define ARM7_KEYS  (*(volatile unsigned short *)0x027fffa8)
-#define LID_CLOSED ((ARM7_KEYS & 0x8000) >> 15)
-#define REG_0540   (*(volatile unsigned int   *)0x04000540)
+#define LID_CLOSED PAD_DetectFold()
 
 void NitroMain(void) {
     OSOwnerInfo owner;
@@ -161,7 +159,7 @@ void NitroMain(void) {
         /* present (unless mode 1 already did its own swap) */
         if (gPauseMode != 1) {
             GXi_FlushCommandList();
-            REG_0540 = 1;
+            G3_SwapBuffers(GX_SORTMODE_MANUAL, GX_BUFFERMODE_Z);
             data_0204c215 = 1;
         }
 

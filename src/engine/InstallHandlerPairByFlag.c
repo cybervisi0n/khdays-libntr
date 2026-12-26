@@ -1,17 +1,14 @@
-/* Installs a pair of function pointers into the struct at gFileLoader: if arg0 is nonzero stores
- * EnqueueGfxCmd0 at +0xc and EnqueueGfxCmd1 at +0x10, otherwise stores Gfd_LoadTexB and
- * Gfd_LoadTexPlttB. */
+/* Switches between direct texture uploads and queued texture uploads. */
 
 #include "game/engine.h"
-
-extern char gFileLoader[];
+#include "game/file_loader.h"
 
 void InstallHandlerPairByFlag(int arg0) {
     if (arg0 == 0) {
-        *(void **)(gFileLoader + 0xc) = (void *)Gfd_LoadTexB;
-        *(void **)(gFileLoader + 0x10) = (void *)Gfd_LoadTexPlttB;
+        gFileLoader.hookA = (void *)Gfd_LoadTexB;
+        gFileLoader.hookB = (void *)Gfd_LoadTexPlttB;
     } else {
-        *(void **)(gFileLoader + 0xc) = (void *)EnqueueGfxCmd0;
-        *(void **)(gFileLoader + 0x10) = (void *)EnqueueGfxCmd1;
+        gFileLoader.hookA = (void *)EnqueueGfxCmd0;
+        gFileLoader.hookB = (void *)EnqueueGfxCmd1;
     }
 }

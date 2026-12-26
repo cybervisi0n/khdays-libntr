@@ -14,7 +14,17 @@
  * The `(e + 1) / 2` is a SIGNED divide -- the ROM's `add r0,r0,r0,lsr#31 ; asr r0,r0,#1`. */
 
 #include "game/archive.h"
+#ifdef SDK_BUILD_LINUX
+#include "game/archive_linux.h"
+#endif
 unsigned int Archive_SubfileIsCompressed(unsigned int handle) {
+#ifdef SDK_BUILD_LINUX
+    const ArchiveHeader *header = ARCHIVE_HANDLE_HEADER(handle);
+    u32 count = Archive_EntryCount(header);
+    u32 index = ARCHIVE_HANDLE_INDEX(handle);
+    const u32 *sizes = (const u32 *)((const u8 *)(header + 1) + Archive_SectorTableSize(count));
+    return index < count ? sizes[index] & 0x80000000 : 0;
+#else
     unsigned int mask = 0xfffffc;
     unsigned int base = ARCHIVE_HANDLE_HEADER(handle);
     unsigned short lo = handle & (mask >> 15);
@@ -22,4 +32,5 @@ unsigned int Archive_SubfileIsCompressed(unsigned int handle) {
 
     return *(unsigned int *)(base + ((unsigned int)(((e + 1) / 2) << 0x11) >> 0xf)
                                   + lo * 4 + 0x10) & 0x80000000;
+#endif
 }

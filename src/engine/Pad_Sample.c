@@ -4,6 +4,7 @@
  * Always returns 1. */
 
 #include "nitro/types.h"
+#include "nitro/pad/common/pad.h"
 
 u16 gPadPrevious;
 extern u16 gPadHeld;
@@ -20,10 +21,10 @@ int Pad_Sample(void)
     int i;
 
     gPadPrevious = gPadHeld;
-    if ((*(volatile u16 *)0x027fffa8 & 0x8000) >> 15) {
+    if (PAD_DetectFold()) {
         cont = 0;
     } else {
-        cont = ((*(volatile u16 *)0x04000130 | *(volatile u16 *)0x027fffa8) ^ 0x2fff) & 0x2fff;
+        cont = PAD_Read();
     }
     gPadHeld = cont;
     prev = gPadPrevious;

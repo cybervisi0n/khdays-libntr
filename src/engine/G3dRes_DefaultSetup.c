@@ -9,6 +9,16 @@
 #include <nnsys/g3d/kernel.h>
 #include <nnsys/g3d/binres/res_struct_accessor.h>
 
+#ifdef SDK_BUILD_LINUX
+#include "nnsys/g3d/util.h"
+
+extern BOOL data_020427f0;
+
+BOOL G3dRes_DefaultSetup(void *data)
+{
+    return !data_020427f0 || NNS_G3dResDefaultSetup(data);
+}
+#else
 #define NNS_GFD_ALLOC_ERROR_TEXKEY  0
 #define NNS_GFD_ALLOC_ERROR_PLTTKEY 0
 
@@ -120,3 +130,4 @@ BOOL G3dRes_DefaultSetup(void *pResData)
         return 0;
     }
 }
+#endif

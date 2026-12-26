@@ -15,21 +15,18 @@
  * so 0x79 lands it past both, in the fully-lit steady state.
  */
 
-#include "nitro/types.h"
+#include "menu_context.h"
+#include "nitro/gx/g2.h"
 
 typedef void (*OverlayCallback)(void);
 
-typedef struct {
-    int nStateFrame;      /* +0x00    frame counter, reset on every state change */
-    u8 pad_0004[8];
-    u8 render_node[0x4c20]; /* +0x0c  scene root node; RenderNode() takes this in 0204e5b0 */
-    s8 nPendingDepthDelta; /* +0x4c2c */
-    s8 nMenuDepth;         /* +0x4c2d */
-} Ov000SceneContext;
-
-extern Ov000SceneContext *NNSi_FndGetCurrentRootHeap(void);
-extern void G2x_SetBlendAlpha_(int reg, int first_mask, int second_mask,
-                               int eva, int evb);
+extern Ov000MenuContext *NNSi_FndGetCurrentRootHeap(void);
+#ifdef SDK_BUILD_LINUX
+extern void Ov000_DrawTitleModel(void *scene);
+#define TITLE_SUB_BLEND(a, b, c, d) G2S_SetBlendAlpha(a, b, c, d)
+#else
+#define TITLE_SUB_BLEND(a, b, c, d) G2x_SetBlendAlpha_(0x04001050, a, b, c, d)
+#endif
 extern void Ov000_RefreshMenuLayout(void);
 extern void Ov000_RegisterLogoObjects(void);
 extern void Scene_DrawNode(void *object);
@@ -37,28 +34,32 @@ extern void Ov000_TickMenuLoop(void);
 
 OverlayCallback Ov000_TickMenuLevelChange(void) {
     OverlayCallback next = 0;
-    Ov000SceneContext *context = NNSi_FndGetCurrentRootHeap();
+    Ov000MenuContext *context = NNSi_FndGetCurrentRootHeap();
     int alpha;
 
-    context->nStateFrame++;
-    if (context->nStateFrame == 4) {
-        context->nMenuDepth += context->nPendingDepthDelta;
-        context->nPendingDepthDelta = 0;
+    context->counter++;
+    if (context->counter == 4) {
+        context->page += context->pendingPage;
+        context->pendingPage = 0;
     }
 
-    if (context->nStateFrame <= 4) {
-        alpha = context->nStateFrame << 2;
-        G2x_SetBlendAlpha_(0x04001050, 16, 2, 16 - alpha, alpha);
-    } else if (context->nStateFrame < 8) {
-        alpha = context->nStateFrame << 2;
-        G2x_SetBlendAlpha_(0x04001050, 16, 2, alpha - 16, 32 - alpha);
+    if (context->counter <= 4) {
+        alpha = context->counter << 2;
+        TITLE_SUB_BLEND(16, 2, 16 - alpha, alpha);
+    } else if (context->counter < 8) {
+        alpha = context->counter << 2;
+        TITLE_SUB_BLEND(16, 2, alpha - 16, 32 - alpha);
     } else {
-        context->nStateFrame = 0x79;
+        context->counter = 0x79;
         next = Ov000_TickMenuLoop;
     }
 
     Ov000_RefreshMenuLayout();
     Ov000_RegisterLogoObjects();
-    Scene_DrawNode(context->render_node);
+#ifdef SDK_BUILD_LINUX
+    Ov000_DrawTitleModel(context);
+#else
+    Scene_DrawNode(context->node);
+#endif
     return next;
 }

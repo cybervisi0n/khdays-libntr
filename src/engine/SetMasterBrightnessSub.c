@@ -7,9 +7,9 @@ extern unsigned char gMasterBrightness;
 void SetMasterBrightnessSub(int brightness) {
     (&gMasterBrightness)[1] = (unsigned char)brightness;
     {
-        volatile unsigned short *reg_dispstat = (volatile unsigned short *)0x04000004;
+        volatile unsigned short *reg_dispstat = &reg_GX_DISPSTAT;
         if (*reg_dispstat & 1) {
-            GXx_SetMasterBrightness_((vu16 *)0x0400106C, brightness); /* MASTER_BRIGHT (sub) */
+            GXS_SetMasterBrightness(brightness);
             data_027e0080 &= ~2;
         } else {
             data_027e0080 |= 2;

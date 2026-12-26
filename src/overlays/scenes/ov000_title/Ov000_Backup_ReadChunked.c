@@ -14,6 +14,7 @@
 
 
 extern unsigned short data_0204be10;
+#ifndef SDK_BUILD_LINUX
 extern int data_ov000_0205ac2c[];
 
 void Ov000_Backup_ReadChunked(int ctx) {
@@ -50,3 +51,4 @@ void Ov000_Backup_ReadChunked(int ctx) {
 
     *(int *)(ctx + 0x2cc) = 0;
 }
+#endif

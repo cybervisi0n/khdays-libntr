@@ -3,6 +3,28 @@
 /* Drops one reference; at zero releases the resource (HPAK group or G3D resource). Returns 1 when
  * released. */
 
+#ifdef SDK_BUILD_LINUX
+#include "game/resource_cache.h"
+#include "game/resource_pack.h"
+
+extern void ResGroup_Release(ResourcePack *pack);
+int ResSlot_ReleaseResource(ResourceSlot *slot)
+{
+    if (slot->users == 0 || --slot->users != 0) {
+        return FALSE;
+    }
+    if (slot->textureUsers != 0) {
+        if (*(u32 *)slot->data == RESOURCE_PACK_MODEL) {
+            ResGroup_Release(slot->data);
+        } else {
+            NNS_G3dResDefaultRelease(slot->data);
+        }
+        slot->textureUsers = 0;
+    }
+    return TRUE;
+}
+
+#else
 extern int ResGroup_Release(void *p);
 
 
@@ -28,3 +50,4 @@ int ResSlot_ReleaseResource(struct S *p)
     }
     return 0;
 }
+#endif

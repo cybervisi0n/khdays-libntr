@@ -118,7 +118,12 @@ LINK_DATA_ALIGN(8) u8 data_027e07fc[0x100];
 void *data_ov000_0205ac20;
 void *data_ov000_0205ac24;
 void *data_ov000_0205ac28;
+#ifdef SDK_BUILD_LINUX
+#include "../overlays/scenes/ov000_title/card_transfer.h"
+Ov000CardTransfer data_ov000_0205ac2c;
+#else
 LINK_DATA_ALIGN(8) u8 data_ov000_0205ac2c[0xc];
+#endif
 int data_ov000_0205ac38;
 int data_ov000_0205ac3c;
 

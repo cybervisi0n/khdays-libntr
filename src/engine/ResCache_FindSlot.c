@@ -4,6 +4,36 @@
  * entries. Returns the entry, or else the last unused entry seen (0 when the table is full); the
  * caller takes a reference by bumping refCount. */
 
+#ifdef SDK_BUILD_LINUX
+#include <string.h>
+#include "game/archive.h"
+#include "game/file_loader.h"
+#include "game/resource_cache.h"
+
+ResourceSlot *ResCache_FindSlot(const char *key)
+{
+    ResourceSlot *entries = gFileLoader.work;
+    ResourceSlot *unused = NULL;
+    if (entries == NULL || key == NULL) {
+        return NULL;
+    }
+    BOOL isHandle = Archive_IsHandle(key);
+
+    for (int i = 0; i < RESOURCE_CACHE_CAPACITY; ++i) {
+        ResourceSlot *entry = &entries[i];
+        if (entry->references == 0) {
+            unused = entry;
+        } else if (isHandle && entry->keyIsHandle) {
+            if (entry->key.handle == (u32)(uintptr_t)key) {
+                return entry;
+            }
+        } else if (!isHandle && !entry->keyIsHandle && strcmp(entry->key.name, key) == 0) {
+            return entry;
+        }
+    }
+    return unused;
+}
+#else
 #include "nitro/types.h"
 
 typedef struct ResCacheEntry {
@@ -56,3 +86,4 @@ ResCacheEntry *ResCache_FindSlot(const char *key)
     }
     return unused;
 }
+#endif

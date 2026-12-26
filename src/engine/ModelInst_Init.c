@@ -13,6 +13,49 @@
 #include <nnsys/g3d/binres/res_struct_accessor.h>
 #include <nnsys/g3d/kernel.h>
 
+#ifdef SDK_BUILD_LINUX
+#include "game/model_linux.h"
+
+BOOL ModelInst_Init(ModelInst *inst, int texSrcFlag, int fileId, int mode)
+{
+    extern void *Archive_GetMember(void *file, int section, int index);
+    /* Keep the backing texture data available to libntr and bound animations. */
+    (void)texSrcFlag;
+    void *file = ResSlot_Acquire(inst->resList, fileId);
+    if (file == NULL) {
+        return FALSE;
+    }
+
+    const NNSG3dResFileHeader *resource = Archive_GetMember(file, 7, 0);
+    NNSG3dResMdlSet *models = resource != NULL ? NNS_G3dGetMdlSet(resource) : NULL;
+    inst->resMdl = models != NULL ? NNS_G3dGetMdlByIdx(models, 0) : NULL;
+    if (inst->resMdl == NULL) {
+        return FALSE;
+    }
+    NNS_G3dRenderObjInit(&inst->renderObj, inst->resMdl);
+    if (!ModelAnimSet_Bind(&inst->animBlock, inst, file, mode)) {
+        return FALSE;
+    }
+
+    for (int i = 0; i < MODEL_ANIMATION_TRACKS; ++i) {
+        inst->animId[i] = -1;
+        inst->animSlot[i] = -1;
+        inst->anim[i] = NULL;
+    }
+    inst->frame = 0;
+    inst->frameSpeed = 0;
+    MTX_Identity33_(&inst->rot);
+    inst->trans.x = inst->trans.y = inst->trans.z = 0;
+    inst->scale.x = inst->scale.y = inst->scale.z = FX32_ONE;
+    inst->flags = 0;
+    inst->offset.x = inst->offset.y = inst->offset.z = 0;
+    inst->jointId = -1;
+    inst->userA = 0;
+    inst->userB = 0;
+    return TRUE;
+}
+
+#else
 typedef struct ModelResList {
     char pad00[8];
     void *texSet;                       /* +0x08 */
@@ -104,3 +147,4 @@ BOOL ModelInst_Init(ModelInst *inst, int texSrcFlag, int fileId, int texSrc)
     inst->userB = 0;
     return 1;
 }
+#endif

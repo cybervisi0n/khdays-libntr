@@ -15,6 +15,12 @@
 extern int data_027e0088;
 extern u32 data_0204c168[10];
 
+#ifdef SDK_BUILD_LINUX
+extern u8 data_027e0080;
+extern int GetMasterBrightnessMain(void);
+extern int GetMasterBrightnessSub(void);
+#endif
+
 void ScaleVec3Fx12(fx32 scale, const VecFx32 *src, VecFx32 *dst)
 {
     dst->x = FX_Mul(scale, src->x);
@@ -114,6 +120,16 @@ void AllocatorFreeForSDKHeap(NNSFndAllocator *allocator, void *block)
 
 void OSi_VBlankInterruptHandler(void)
 {
+#ifdef SDK_BUILD_LINUX
+    u8 pendingBrightness = data_027e0080 & 3;
+    data_027e0080 &= ~pendingBrightness;
+    if (pendingBrightness & 1) {
+        GX_SetMasterBrightness(GetMasterBrightnessMain());
+    }
+    if (pendingBrightness & 2) {
+        GXS_SetMasterBrightness(GetMasterBrightnessSub());
+    }
+#endif
     ++data_027e0088;
     OS_SetIrqCheckFlag(OS_IE_V_BLANK);
 }

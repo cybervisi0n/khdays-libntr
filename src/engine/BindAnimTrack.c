@@ -3,6 +3,33 @@
 
 #include "nnsys/g3d/kernel.h"
 
+#ifdef SDK_BUILD_LINUX
+#include "game/model_linux.h"
+
+void BindAnimTrack(ModelInst *model, unsigned short track, ModelAnimSet *table, short blend)
+{
+    if (track >= MODEL_ANIMATION_TRACKS || table->count[track] == 0 ||
+        blend >= table->count[track]) {
+        return;
+    }
+    NNSG3dAnmObj *current = model->anim[track];
+    NNSG3dAnmObj *target = blend >= 0 ? table->objects[track][blend] : NULL;
+    if (current == target) {
+        return;
+    }
+    if (current != NULL) {
+        NNS_G3dRenderObjRemoveAnmObj(&model->renderObj, current);
+    }
+    model->animId[track] = blend;
+    model->anim[track] = target;
+    if (target != NULL) {
+        NNS_G3dRenderObjAddAnmObj(&model->renderObj, target);
+        target->ratio = FX32_ONE;
+        target->frame = 0;
+    }
+}
+
+#else
 /* pAnim: per-track animation binding state, embeds an NNSG3dRenderObj at +0x20. */
 typedef struct {
     short field_00;
@@ -42,3 +69,4 @@ void BindAnimTrack(AnimState *anim, unsigned short nTrack, BlendTable *table, sh
     }
     anim->boundAnm[nTrack] = 0;
 }
+#endif

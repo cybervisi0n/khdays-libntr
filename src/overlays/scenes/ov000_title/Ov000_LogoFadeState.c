@@ -12,6 +12,9 @@
  * Otherwise it increments the counter and stays (returns 0). */
 
 #include "game/engine.h"
+#ifdef SDK_BUILD_LINUX
+extern void Ov000_QueueLogoScreens(const void *scene, unsigned mainIndex, unsigned subIndex);
+#endif
 
 typedef void *StateFn;
 
@@ -23,8 +26,12 @@ StateFn Ov000_LogoFadeState(void) {
     int *h = (int *)NNSi_FndGetCurrentRootHeap();
     Ov000_FadeStateHookNoOp();
     if (h[0] == 0) {
+#ifdef SDK_BUILD_LINUX
+        Ov000_QueueLogoScreens(h, 4, 0);
+#else
         Gfx_EnqueueTableCmdAtC(1, (void *)h[0x60], 0, *(int *)(h[0x60] + 8));
         Gfx_EnqueueTableCmdAtC(5, (void *)h[0x54], 0, *(int *)(h[0x54] + 8));
+#endif
     }
     if (h[0] < 0x20) {
         SetMasterBrightnessMain(0x10 - h[0] / 2);

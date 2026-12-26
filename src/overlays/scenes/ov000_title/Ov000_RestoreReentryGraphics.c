@@ -8,9 +8,42 @@
 #include "nitro/gx/gx_load.h"
 
 
+#ifndef SDK_BUILD_LINUX
 #include "game/engine.h"
+#endif
 #include "game/archive.h"
 
+#ifdef SDK_BUILD_LINUX
+#include "logo_linux.h"
+#include "nnsys/g2d/g2d_Load.h"
+
+extern void *NNSi_FndGetCurrentRootHeap(void);
+extern void *Archive_LoadFile(const char *key, u32 mode);
+extern void NNSi_FndFreeFromDefaultHeap(void *handle);
+
+void Ov000_RestoreReentryGraphics(void)
+{
+    Ov000LogoState *logo = NNSi_FndGetCurrentRootHeap();
+    const u32 *scene = (const void *)logo->scene;
+    Ov000_QueueLogoTiles(&logo->tiles[7], FALSE);
+    Ov000_QueueLogoTiles(&logo->tiles[3], TRUE);
+    Ov000_QueueLogoScreens(logo, 7, 3);
+
+    if (scene[2] != 0) {
+        u32 handle = ARCHIVE_HANDLE(Archive_DecodeHeader(scene[2]), 2);
+        void *file = Archive_LoadFile((const char *)(uintptr_t)handle, 0xe);
+        if (file != NULL) {
+            const NNSG2dBinaryBlockHeader *block =
+                NNS_G2dFindBinaryBlock(file, NNS_G2D_BINBLK_SIG_CHARACTERDATA);
+            if (block != NULL) {
+                const WIN_NNSG2dCharacterData *data = (const void *)(block + 1);
+                GXS_LoadBG1Char((const u8 *)data + data->pRawData, 0x9000, data->szByte);
+            }
+            NNSi_FndFreeFromDefaultHeap(file);
+        }
+    }
+}
+#else
 extern void *NNSi_FndGetCurrentRootHeap(void);
 extern void  Bg_LoadPaletteForScreen(int, void *, void *, int, int);
 extern void *Archive_LoadFile(unsigned int addr, int mode);
@@ -37,3 +70,4 @@ void Ov000_RestoreReentryGraphics(void) {
         }
     }
 }
+#endif
