@@ -4,8 +4,11 @@
 
 
 #include "nitro/types.h"
-#include "game/engine.h"
+extern void SetMasterBrightnessMain(int brightness);
 
+#ifdef SDK_BUILD_LINUX
+#include "calendar.h"
+#else
 typedef struct {
     unsigned char opaque0000[0xaf8];
     int transitionPhase;
@@ -22,6 +25,7 @@ typedef struct {
     int tweenProgressFx16;
 } Ov004Context;
 extern Ov004Context *data_ov004_02051384;
+#endif
 
 extern long long func_02020400(int numerator, int denominator);
 

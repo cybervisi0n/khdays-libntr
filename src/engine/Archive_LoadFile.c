@@ -41,7 +41,7 @@ static inline int Archive_ToUpper(int c)
 }
 
 #ifdef SDK_BUILD_LINUX
-static BOOL Archive_DecodeLz(const u8 *src, u32 srcSize, u8 *dst, u32 dstSize, BOOL extended)
+BOOL Archive_DecodeLz(const u8 *src, u32 srcSize, u8 *dst, u32 dstSize, BOOL extended)
 {
     u32 read = 4;
     u32 written = 0;

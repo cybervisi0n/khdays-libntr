@@ -1,13 +1,13 @@
 /* Tears the wireless session down: releases its two service instances and clears the session
  * pointer. */
 
-extern int *NNSi_FndGetCurrentRootHeap(void);
-extern void VeneerTo_Obj_Destroy(int arg);
-extern int data_0204c228;
+#include "game/session.h"
+extern SessionCtx *NNSi_FndGetCurrentRootHeap(void);
+extern struct unk_struct_RunClassConstructor *VeneerTo_Obj_Destroy(struct unk_struct_RunClassConstructor *obj);
 
 void Session_Destroy(void) {
-    int *p = NNSi_FndGetCurrentRootHeap();
-    VeneerTo_Obj_Destroy(p[9]);
-    VeneerTo_Obj_Destroy(p[10]);
+    SessionCtx *p = NNSi_FndGetCurrentRootHeap();
+    VeneerTo_Obj_Destroy(p->handleA);
+    VeneerTo_Obj_Destroy(p->handleB);
     data_0204c228 = 0;
 }

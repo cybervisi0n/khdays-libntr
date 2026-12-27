@@ -118,6 +118,7 @@ void AllocatorFreeForSDKHeap(NNSFndAllocator *allocator, void *block)
     OS_FreeToHeap((OSArenaId)allocator->heapParam1, (OSHeapHandle)allocator->heapParam2, block);
 }
 
+#include "game/vblank.h"
 void OSi_VBlankInterruptHandler(void)
 {
 #ifdef SDK_BUILD_LINUX
@@ -130,6 +131,12 @@ void OSi_VBlankInterruptHandler(void)
         GXS_SetMasterBrightness(GetMasterBrightnessSub());
     }
 #endif
+    VBlankCallbackEntry *entry = data_027e008c;
+    while (entry) {
+        VBlankCallbackEntry *next = entry->next;
+        if (entry->active) entry->callback();
+        entry = next;
+    }
     ++data_027e0088;
     OS_SetIrqCheckFlag(OS_IE_V_BLANK);
 }

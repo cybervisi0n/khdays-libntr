@@ -2,7 +2,10 @@
  * next scene. */
 
 #include "nitro/types.h"
-#include "game/engine.h"
+extern void GameState_ClearFlag(int);
+extern void PartyState_ResetBuffers(void);
+extern void GameState_SetField(unsigned, unsigned, unsigned);
+extern void Scene_RequestPending(int, int);
 
 #include "game/scene.h"
 typedef struct BootModeState {
@@ -12,12 +15,7 @@ typedef struct BootModeState {
     u16 resetWord;
 } BootModeState;
 
-typedef struct Ov004SceneState {
-    void *task;
-    int selectedDay;
-} Ov004SceneState;
-
-extern Ov004SceneState *data_ov004_02051380;
+#include "calendar.h"
 extern BootModeState data_0204c240;
 
 extern int Ov004_GetResult(void);

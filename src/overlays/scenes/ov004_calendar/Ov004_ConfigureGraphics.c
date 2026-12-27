@@ -1,3 +1,25 @@
+#ifdef SDK_BUILD_LINUX
+#include "nitro.h"
+#include "nnsys/gfd/VramManager/gfd_FramePlttVramMan.h"
+#include "nnsys/gfd/VramManager/gfd_FrameTexVramMan.h"
+
+extern void Gfx_Reset2DEngines(void);
+extern void SetMasterBrightnessMain(int value);
+
+void Ov004_ConfigureGraphics(void)
+{
+    Gfx_Reset2DEngines();
+    GX_SetBankForTex(7);
+    GX_SetBankForTexPltt(0x60);
+    GX_SetBankForBG(8);
+    GX_SetBankForOBJ(0x10);
+    GX_SetGraphicsMode(1, 0, 1);
+    GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
+    NNS_GfdInitFrmTexVramManager(3, 1);
+    NNS_GfdInitFrmPlttVramManager(0x8000, 1);
+    SetMasterBrightnessMain(-16);
+}
+#else
 /* Initializes ov004 display banks, BG priorities and maps, blend planes, 3D control and display
  * selection; clears three BG screen buffers and restores brightness. */
 
@@ -235,3 +257,5 @@ void Ov004_ConfigureGraphics(void)
     SetMasterBrightnessMain(0);
     SetMasterBrightnessSub(0);
 }
+
+#endif

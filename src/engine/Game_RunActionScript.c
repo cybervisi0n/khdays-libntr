@@ -36,7 +36,7 @@
 typedef int (*Fn)(void *st, int arg);
 
 extern int  Game_UnwindActionStack(void *st);
-extern int  data_020425ec;
+#include "game/action_script.h"
 extern u8   data_0204be04;
 extern void Game_UpdateObjectMotion(int a);
 extern int  LoadGlobalIntAtC(void);
@@ -57,22 +57,22 @@ int Game_RunActionScript(char *st)
         Game_UnwindActionStack(st);
     }
     for (i = 0, e = cur; i < 5; i++, e += 8) {
-        Fn f = *(Fn *)(e + 0x20);
+        Fn f = (Fn)*(u32 *)(e + 0x20);
         if (f != 0 && f(st, *(int *)(e + 0x24)) != 0) {
             *(int *)(e + 0x20) = 0;
             *(int *)(e + 0x24) = 0;
         }
     }
     {
-        Fn af = *(Fn *)(cur + 0x18);
+        Fn af = (Fn)*(u32 *)(cur + 0x18);
         if (af != 0) {
             r = af(st, *(int *)(cur + 0x1c));
             switch (r) {
             case 0:
                 goto frame_tail;
             case 1:
-                cmd = *(char **)(cur + 0x10);
-                *(char **)(cur + 0x10) = cmd + ((*(u16 *)(cmd + 2) & 0x7ff) << 2);
+                cmd = (char *)((ScriptEntry *)cur)->ip;
+                ((ScriptEntry *)cur)->ip = (u32)cmd + ((*(u16 *)(cmd + 2) & 0x7ff) << 2);
                 break;
             case 2:
                 *(int *)(cur + 0x18) = 0;
@@ -83,14 +83,14 @@ int Game_RunActionScript(char *st)
 
 mainloop:
     e = st + 4 + *(int *)(st + 0x124) * 0x48;
-    cmd = *(char **)(e + 0x10);
+    cmd = (char *)((ScriptEntry *)e)->ip;
     {
-        int h = (&data_020425ec)[*(u8 *)*(char **)(e + 0x10)];
+        void *h = data_020425ec[*(u8 *)(char *)((ScriptEntry *)e)->ip];
         if (h != 0) {
-            hb = (char *)h + *(u8 *)(cmd + 1) * 8;
+            hb = (char *)h + *(u8 *)(cmd + 1) * (2 * sizeof(Fn));
         } else {
             *(int *)(e + 0x18) = 0;
-            *(char **)(e + 0x10) = cmd + ((*(u16 *)(cmd + 2) & 0x7ff) << 2);
+            ((ScriptEntry *)e)->ip = (u32)cmd + ((*(u16 *)(cmd + 2) & 0x7ff) << 2);
             goto mainloop;
         }
     }
@@ -100,7 +100,7 @@ mainloop:
         {
             u8 field = (u8)((*(u16 *)(cmd + 2) >> 0xb) & 0x1f);
             if (r == 0) {
-                *(int *)(e + (field << 3) + 0x18) = *(int *)(hb + 4);
+                *(int *)(e + (field << 3) + 0x18) = (u32)((Fn *)hb)[1];
                 *(int *)(e + (field << 3) + 0x1c) = *(int *)(e + 0x1c);
             } else {
                 *(int *)(e + (field << 3) + 0x18) = 0;
@@ -108,7 +108,7 @@ mainloop:
             }
         }
         *(int *)(e + 0x18) = 0;
-        *(char **)(e + 0x10) = cmd + ((*(u16 *)(cmd + 2) & 0x7ff) << 2);
+        ((ScriptEntry *)e)->ip = (u32)cmd + ((*(u16 *)(cmd + 2) & 0x7ff) << 2);
         goto mainloop;
     } else {
         Fn hf = *(Fn *)hb;
@@ -116,11 +116,11 @@ mainloop:
         r = hf(st, (int)(cmd + 4));
         switch ((unsigned)r) {
         case 0:
-            *(int *)(e + 0x18) = *(int *)(hb + 4);
+            *(int *)(e + 0x18) = (u32)((Fn *)hb)[1];
             goto frame_tail;
         case 1:
             *(int *)(e + 0x18) = 0;
-            *(char **)(e + 0x10) = cmd + ((*(u16 *)(cmd + 2) & 0x7ff) << 2);
+            ((ScriptEntry *)e)->ip = (u32)cmd + ((*(u16 *)(cmd + 2) & 0x7ff) << 2);
             goto mainloop;
         case 2:
             *(int *)(e + 0x18) = 0;
@@ -134,8 +134,8 @@ mainloop:
                 {
                     char *pe = st + 4 + *(int *)(st + 0x124) * 0x48;
                     *(int *)(pe + 0x18) = 0;
-                    *(char **)(pe + 0x10) = *(char **)(pe + 0x10)
-                        + ((*(u16 *)(*(char **)(pe + 0x10) + 2) & 0x7ff) << 2);
+                    ((ScriptEntry *)pe)->ip = (u32)(char *)((ScriptEntry *)pe)->ip
+                        + ((*(u16 *)((char *)((ScriptEntry *)pe)->ip + 2) & 0x7ff) << 2);
                 }
                 goto mainloop;
             }
@@ -144,7 +144,7 @@ mainloop:
         case 5:
             goto mainloop;
         case 6:
-            *(char **)(e + 0x10) = cmd + ((*(u16 *)(cmd + 2) & 0x7ff) << 2);
+            ((ScriptEntry *)e)->ip = (u32)cmd + ((*(u16 *)(cmd + 2) & 0x7ff) << 2);
             goto frame_tail;
         default:
             goto mainloop;

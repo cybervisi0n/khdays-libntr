@@ -13,23 +13,11 @@ typedef struct {
     u16 size : 10;
 } CmdHeader;
 
-typedef struct {
-    u8 *data;           /* 0x00 */
-    u16 len;            /* 0x04 */
-    int busy;           /* 0x08 */
-} CmdPacket;
+#include "game/session.h"
 
-typedef struct {
-    char pad00[0xc];
-    void (*handlers[20])(void *buf, int size);    /* 0x0c */
-    void *buf;                                    /* 0x5c */
-} EffectMgr;
-
-extern EffectMgr *data_0204c22c;
-
-void CmdPacket_Dispatch(CmdPacket *pk)
+void CmdPacket_Dispatch(PacketSlot *pk)
 {
-    EffectMgr *m = data_0204c22c;
+    PacketCtx *m = data_0204c22c;
     u8 *p;     /* one cursor for the dispatch pass and the resync pass */
 
     if (pk->len == 0) {
@@ -49,8 +37,8 @@ void CmdPacket_Dispatch(CmdPacket *pk)
 
             p += 2;
             if (m->handlers[hdr->handler] != 0) {
-                MI_CpuCopy8(p, m->buf, hdr->size);
-                m->handlers[hdr->handler](m->buf, (u8)hdr->size);
+                MI_CpuCopy8(p, m->scratch, hdr->size);
+                m->handlers[hdr->handler](m->scratch, (u8)hdr->size);
             }
             p += hdr->size;
         }

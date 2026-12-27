@@ -18,12 +18,12 @@
 
 static inline unsigned int Clz(unsigned int x) { return x == 0 ? 32 : (unsigned int)MATH_CountLeadingZeros(x); }
 
-extern int *gMsgQueue;
+#include "game/msg_queue.h"
 
 int MsgQueue_Contains(unsigned int id)
 {
-    int *base = gMsgQueue;
-    char *slots = (char *)base + 0xc;
+    MsgQueueCtx *base = gMsgQueue;
+    char *slots = (char *)&base->pool;
     unsigned int used = ~*(unsigned int *)slots;
     int idx;
 

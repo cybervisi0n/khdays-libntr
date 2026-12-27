@@ -4,20 +4,7 @@
 #include "nitro/types.h"
 #include "nitro/os/common/interrupt.h"
 
-typedef struct VBlankCallbackEntry VBlankCallbackEntry;
-
-struct VBlankCallbackEntry {
-    int active;
-    char name[16];
-    void (*callback)(void);
-    VBlankCallbackEntry *next;
-    VBlankCallbackEntry *previous;
-};
-
-extern VBlankCallbackEntry data_027e0090[4];
-extern VBlankCallbackEntry *data_027e008c;
-
-
+#include "game/vblank.h"
 
 void VBlank_UnregisterCallback(int unused, const char *name)
 {

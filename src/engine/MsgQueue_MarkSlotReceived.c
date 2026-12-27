@@ -13,13 +13,11 @@
 
 #include "game/engine.h"
 
-typedef struct { unsigned short handle; unsigned short size; unsigned char type; unsigned char flags; } MsgSlot;
-
-extern char *gMsgQueue;
+#include "game/msg_queue.h"
 
 void MsgQueue_MarkSlotReceived(unsigned int handle, unsigned int playerIndex, unsigned int bit)
 {
-    char *ctx = gMsgQueue;
+    MsgQueueCtx *ctx = gMsgQueue;
     MsgSlot *found = 0;
     char *p;
     int i;
@@ -28,10 +26,10 @@ void MsgQueue_MarkSlotReceived(unsigned int handle, unsigned int playerIndex, un
     if (playerIndex != Session_GetLocalPlayerIndex()) {
         return;
     }
-    p = ctx + 0xc;
+    p = (char *)&ctx->pool;
     for (i = 0; i < 0x20; i++) {
         if (handle == *(unsigned short *)(p + 4)) {
-            found = (MsgSlot *)(ctx + 0x10 + i * 6);
+            found = &ctx->pool.slots[i];
             break;
         }
         p += 6;
@@ -39,7 +37,7 @@ void MsgQueue_MarkSlotReceived(unsigned int handle, unsigned int playerIndex, un
     if (found == 0) {
         return;
     }
-    if ((*(unsigned int *)(ctx + 0xc) & (0x80000000U >> i)) != 0) {
+    if ((ctx->pool.freeMask & (0x80000000U >> i)) != 0) {
         return;
     }
     found->flags |= 1 << bit;
@@ -51,6 +49,6 @@ void MsgQueue_MarkSlotReceived(unsigned int handle, unsigned int playerIndex, un
         done = 1;
     }
     if (done != 0) {
-        *(unsigned int *)(ctx + 0xc) |= (0x80000000U >> i);
+        ctx->pool.freeMask |= (0x80000000U >> i);
     }
 }

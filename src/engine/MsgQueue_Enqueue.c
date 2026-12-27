@@ -19,11 +19,7 @@
 
 #include "game/engine.h"
 
-typedef struct { int state; unsigned char *pBuffer; unsigned short writeOffset; unsigned short pad; } MsgQueueBuf;
-typedef struct { MsgQueueBuf slots[2]; MsgQueueBuf *pActive; int field1c; } MsgQueueEntry;
-typedef struct { int f0; MsgQueueEntry *entries; int count; } MsgQueueCtx;
-
-extern MsgQueueCtx *gMsgQueue;
+#include "game/msg_queue.h"
 
 int MsgQueue_Enqueue(int param1, int param2, unsigned short *param3)
 {

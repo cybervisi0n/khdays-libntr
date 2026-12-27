@@ -6,6 +6,9 @@
 #include "nitro/types.h"
 #include "nitro/fx/fx.h"
 
+#ifdef SDK_BUILD_LINUX
+#include "calendar.h"
+#else
 typedef struct { unsigned char opaque[0x108]; } Ov004DigitGlyph;
 typedef struct {
     Ov004DigitGlyph digitGlyphs[10];
@@ -15,6 +18,7 @@ typedef struct {
     u16 digitDrawColors[6];
 } Ov004Context;
 extern Ov004Context *data_ov004_02051384;
+#endif
 extern void Ov004_EncodeDecimalDigits(s8 *digits, int value);
 
 void Ov004_LayoutRollingDigits(int valueFx12)

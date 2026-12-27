@@ -8,18 +8,12 @@ extern void *NNS_FndAllocFromDefaultExpHeapEx(unsigned int size, int align);
 extern void INITi_CpuClear32_0x01ff86fc(unsigned int value, void *dest,
                                         unsigned int size);
 
-typedef struct {
-    void *pSrc;                 /* +0 */
-    unsigned short wStride;     /* +4 */
-    unsigned char bWidth;       /* +6 */
-    unsigned char bHeight;      /* +7 */
-    void *pParams;              /* +8 */
-} Ov002BlitDesc;
+#include "game/ov002.h"
 
 void Ov002_CloneBlitDesc(Ov002BlitDesc *dest, const Ov002BlitDesc *src) {
     int size = (src->bWidth * src->bHeight) << 5;
 
-    dest->pSrc = src->pSrc;
+    dest->source = src->source;
     dest->wStride = src->wStride;
     dest->bWidth = src->bWidth;
     dest->bHeight = src->bHeight;

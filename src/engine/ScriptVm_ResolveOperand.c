@@ -5,7 +5,7 @@
  * (1 = immediate, 0x10 = ?, 0x40 = table-indexed, 0 = empty).
  *
  * cmd->mode is the addressing mode:
- *  - 8: the slot already lives at cur->table + cmd->field; return that computed address
+ *  - 8: the slot already lives at (char *)cur->table + cmd->field; return that computed address
  *       directly.
  *  - 4: cmd->field is a raw literal; convert it via GameState_GetField (split into its low and high
  *       halfwords) and store the immediate slot {kind=1, value=result} in the per-state scratch
@@ -13,8 +13,8 @@
  *  - bit 0x80 clear: the command words already form a valid slot in place; return cmd itself.
  *  - bit 0x80 set: further decode using cmd->sel as a byte offset into cur->table: the index
  *       comes from GameState_GetField(cmd->field) when bit 4 is set, from
- *       *(cur->table + cmd->field + 4) when bit 8 is set, otherwise straight from cmd->field.
- *       Store {kind = cmd->mode & ~0x8c, value = *(cur->table + sel + index*4)} into the
+ *       *((char *)cur->table + cmd->field + 4) when bit 8 is set, otherwise straight from cmd->field.
+ *       Store {kind = cmd->mode & ~0x8c, value = *((char *)cur->table + sel + index*4)} into the
  *       per-state scratch slot and return it.
  *
  * THUMB.
@@ -22,11 +22,7 @@
 
 #include "game/engine.h"
 
-typedef struct {
-    short kind;
-    short pad;
-    int   value;
-} OperandSlot;
+#include "game/action_script.h"
 
 typedef struct {
     short mode;   /* addressing mode */
@@ -34,10 +30,7 @@ typedef struct {
     int   field;  /* literal / offset payload, meaning depends on mode */
 } OperandCmd;
 
-typedef struct {
-    char  pad[0x14];
-    char *table;  /* +0x14: base of this context's index-lookup table */
-} CtxEntry;
+
 
 typedef struct {
     char        pad0[0x124];
@@ -48,12 +41,12 @@ typedef struct {
 
 OperandSlot *ScriptVm_ResolveOperand(ScriptVmState *st, OperandCmd *cmd)
 {
-    CtxEntry *cur = (CtxEntry *)((char *)st + 4 + st->ctx * 0x48);
+    ScriptEntry *cur = (ScriptEntry *)((char *)st + 4 + st->ctx * 0x48);
     int mode = cmd->mode;
     OperandSlot *result;
 
     if (mode == 8) {
-        result = (OperandSlot *)(cur->table + cmd->field);
+        result = (OperandSlot *)((char *)cur->table + cmd->field);
     } else if (mode == 4) {
         unsigned v;
         st->slot.kind = 1;
@@ -69,14 +62,14 @@ OperandSlot *ScriptVm_ResolveOperand(ScriptVmState *st, OperandCmd *cmd)
             unsigned v = (unsigned)cmd->field;
             idx = GameState_GetField((unsigned short)v, (unsigned short)(v >> 16));
         } else if (mode & 8) {
-            idx = *(int *)(cur->table + cmd->field + 4);
+            idx = *(int *)((char *)cur->table + cmd->field + 4);
         } else {
             idx = cmd->field;
         }
         {
             short kind = (short)(cmd->mode & ~0x8c);
             st->slot.kind = kind;
-            st->slot.value = *(int *)(cur->table + sel + (idx << 2));
+            st->slot.value = *(int *)((char *)cur->table + sel + (idx << 2));
         }
         result = &st->slot;
     }

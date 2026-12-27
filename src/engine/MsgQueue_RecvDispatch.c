@@ -17,7 +17,7 @@
 
 #include "game/engine.h"
 
-extern int *data_0204c22c;
+#include "game/session.h"
 
 typedef struct {
     unsigned char kind:2, ch:3, hi:3;
@@ -31,7 +31,7 @@ typedef struct {
 
 void MsgQueue_RecvDispatch(unsigned char *param_1, int param_2)
 {
-    int *ctx = data_0204c22c;
+    PacketCtx *ctx = data_0204c22c;
     RxHdr *m = (RxHdr *)param_1;
     unsigned int ch;
     AckMsg msg;
@@ -39,20 +39,20 @@ void MsgQueue_RecvDispatch(unsigned char *param_1, int param_2)
     switch (m->kind) {
     case 1:
         ch = m->ch;
-        if (*(unsigned short *)((char *)ctx + ch * 2 + 0x60) == *(unsigned short *)(param_1 + 2)) {
-            if (*(int *)((char *)ctx + param_1[1] * 4 + 0xc) != 0) {
-                *(unsigned char **)((char *)ctx + 0x70) = param_1;
-                (*(void (**)(unsigned char *, unsigned int))((char *)ctx + param_1[1] * 4 + 0xc))(param_1 + 4, (param_2 - 4) & 0xff);
+        if (ctx->sequence[ch] == *(unsigned short *)(param_1 + 2)) {
+            if (ctx->handlers[param_1[1]] != 0) {
+                ctx->message = param_1;
+                ctx->handlers[param_1[1]](param_1 + 4, (param_2 - 4) & 0xff);
             }
             ch = m->ch;
-            *(unsigned short *)((char *)ctx + 0x60 + ch * 2) = *(unsigned short *)((char *)ctx + 0x60 + ch * 2) + 1;
+            ctx->sequence[ch] = ctx->sequence[ch] + 1;
             ch = m->ch;
-            if (*(unsigned short *)((char *)ctx + ch * 2 + 0x60) == 0xffff) {
-                *(unsigned short *)((char *)ctx + ch * 2 + 0x60) = 0;
+            if (ctx->sequence[ch] == 0xffff) {
+                ctx->sequence[ch] = 0;
             }
         }
         ch = m->ch;
-        if (*(unsigned short *)(param_1 + 2) <= *(unsigned short *)((char *)ctx + ch * 2 + 0x60)) {
+        if (*(unsigned short *)(param_1 + 2) <= ctx->sequence[ch]) {
             msg.kind = 2;
             msg.hi = Session_GetLocalPlayerIndex();
             msg.mid = m->ch;

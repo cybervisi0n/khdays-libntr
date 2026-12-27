@@ -25,7 +25,7 @@ void Ov002_RefreshSlotOccupancy(void)
 {
     int base = 0x2001;
     int i = 0;
-    int setup;
+    int *setup;
     int count;
     int j;
 
@@ -42,7 +42,7 @@ void Ov002_RefreshSlotOccupancy(void)
     }
 
     setup = Session_GetSetup();
-    data_02042a1d = (u8)*(int *)(setup + 4);
+    data_02042a1d = (u8)setup[1];
     base = 0x2001;
     for (j = 0, count = 0; j < data_02042a1d; j++) {
         if (Slot4_GetIfOccupied(j) == 0) {

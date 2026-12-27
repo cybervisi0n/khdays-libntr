@@ -1,3 +1,12 @@
+#ifdef SDK_BUILD_LINUX
+#include "calendar.h"
+void Ov004_ReleaseSceneObjects(void)
+{
+    for (int i = 0; i < 10; ++i)
+        ReleaseField74AndCleanup(&data_ov004_02051384->digitGlyphs[i]);
+    data_ov004_02051384 = NULL;
+}
+#else
 /* Releases the calendar's text renderer, font, digit models, sprites and text, and turns the
  * windows off. */
 
@@ -32,3 +41,5 @@ void Ov004_ReleaseSceneObjects(void) {
     data_ov004_02051384 = 0;
 }
 
+
+#endif

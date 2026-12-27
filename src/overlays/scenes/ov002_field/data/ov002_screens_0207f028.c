@@ -5,19 +5,11 @@
  * size the screen needs, and a word that is zero in every record.
  */
 
-typedef void (*Ov002ScreenFn)(void);
-
-typedef struct {
-    unsigned int nClassId;
-    Ov002ScreenFn pfnOpen;
-    Ov002ScreenFn pfnClose;
-    int nWorkSize;
-    int nReserved;
-} Ov002ScreenDesc;
+#include "game/class_descriptor.h"
 
 extern void Ov002_SubScene9_Create(void);
 extern void Ov002_SubScene9_Destroy(void);
 
-Ov002ScreenDesc data_ov002_0207f028 = {
-    0x0f0008, Ov002_SubScene9_Create, Ov002_SubScene9_Destroy, 32, 0,
+GameClassDescriptor data_ov002_0207f028 = {
+    8, 15, Ov002_SubScene9_Create, Ov002_SubScene9_Destroy, 32, 0,
 };

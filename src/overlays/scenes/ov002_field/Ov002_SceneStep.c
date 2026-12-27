@@ -2,12 +2,7 @@
 #include "nitro/types.h"
 #include "game/engine.h"
 
-typedef struct {
-    char pad00[4];
-    char *pContext;                 /* +0x04 */
-} Ov002SceneRef;
-
-extern Ov002SceneRef data_ov002_0207fa20;
+#include "game/ov002.h"
 extern u8 data_0204be04;
 
 extern int Ov002_GetCtxTableByte(int nList);

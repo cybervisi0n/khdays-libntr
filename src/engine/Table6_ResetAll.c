@@ -6,17 +6,17 @@
  * the zeroed counter) while the 0xffff is an UNSIGNED SHORT literal -- as a plain -1 mwcc
  * notices the two constants agree in 16 bits and reuses the register, dropping the pool
  * entry and eight bytes.  And `i` must be declared before `p` to keep the ROM's r3/ip. */
-extern char *gMsgQueue;
+#include "game/msg_queue.h"
 
 void Table6_ResetAll(void) {
     int i;
     char *p;
-    char *base;
+    MsgQueueCtx *base;
     base = gMsgQueue;
-    p = base + 0xc;
+    p = (char *)&base->pool;
     i = 0;
-    *(short *)(p + 0x744) = (short)i;
-    *(int *)(base + 0xc) = i - 1;
+    ((MsgCtx *)p)->seq = (short)i;
+    base->pool.freeMask = i - 1;
     do {
         i = i + 1;
         *(unsigned short *)(p + 4) = 0xffff;

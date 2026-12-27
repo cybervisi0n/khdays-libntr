@@ -24,30 +24,11 @@
 
 static inline unsigned int Clz(unsigned int x) { return x == 0 ? 32 : (unsigned int)MATH_CountLeadingZeros(x); }
 
-extern char *gMsgQueue;
-
-typedef struct {
-    unsigned short handle;
-    unsigned short size;
-    unsigned char type;
-    unsigned char peer;
-} MsgSlot;
-
-typedef struct {
-    unsigned int field_00;
-    unsigned char payload[0x30];
-} MsgState;
-
-typedef struct {
-    unsigned int freeMask;
-    MsgSlot slots[32];
-    MsgState states[32];
-    unsigned short seq;
-} MsgCtx;
+#include "game/msg_queue.h"
 
 unsigned short MsgQueue_Post(int nKind, const void *pCmd, unsigned short nSize)
 {
-    MsgCtx *ctx = (MsgCtx *)(gMsgQueue + 0xc);
+    MsgCtx *ctx = &gMsgQueue->pool;
     MsgSlot *slot = 0;
     MsgState *state;
     unsigned int freeMask = ctx->freeMask;
@@ -67,7 +48,7 @@ unsigned short MsgQueue_Post(int nKind, const void *pCmd, unsigned short nSize)
     handle = ctx->seq;
     ctx->seq = handle + 1;
     slot->handle = handle;
-    slot->peer = 0;
+    slot->flags = 0;
     MI_CpuCopy8(pCmd, state->payload, nSize);
 
     if (ctx->seq >= 0xffff) {

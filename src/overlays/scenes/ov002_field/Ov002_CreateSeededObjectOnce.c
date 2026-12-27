@@ -2,6 +2,7 @@
  * two-word template at data_ov002_0207e358. Already-created is the common case
  * and does nothing -- but the template is copied to the stack BEFORE the check,
  * because it is an ordinary initialised local. */
+#include "game/ov002.h"
 typedef struct {
     int nFirst;
     int nSecond;
@@ -18,7 +19,7 @@ void Ov002_CreateSeededObjectOnce(void) {
     Ov002SeedTemplate seed = data_ov002_0207e358;
 
     if (data_ov002_0207f62c == 0) {
-        void *obj = NNSi_FndAllocFromDefaultExpHeap(0xc);
+        void *obj = NNSi_FndAllocFromDefaultExpHeap(sizeof(Ov002BlitDesc));
 
         data_ov002_0207f62c = obj;
         Ov002_CloneBlitDesc(obj, &seed);

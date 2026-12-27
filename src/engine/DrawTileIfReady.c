@@ -3,7 +3,7 @@
 
 extern int IsKind1Or4();
 extern void ChannelBuf_Append();
-extern int data_0204c22c;
+#include "game/session.h"
 void DrawTileIfReady(int param_1)
 {
     int v;

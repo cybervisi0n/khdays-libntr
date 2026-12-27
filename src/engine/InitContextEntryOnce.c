@@ -3,11 +3,11 @@
 
 #include "game/engine.h"
 
-extern int *gMsgQueue;
+#include "game/msg_queue.h"
 
 void InitContextEntryOnce(int param_1) {
-    int *ctx = gMsgQueue;
-    if (*ctx != 0) return;
+    MsgQueueCtx *ctx = gMsgQueue;
+    if (ctx->moviePlaying != 0) return;
     MsgQueue_ResendForPeer(param_1);
-    Node_FlipDoubleBuffer(ctx[1] + param_1 * 0x20);
+    Node_FlipDoubleBuffer(&ctx->entries[param_1]);
 }

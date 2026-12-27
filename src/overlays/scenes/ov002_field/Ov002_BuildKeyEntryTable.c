@@ -33,7 +33,7 @@ typedef struct {
 } Ov002EntryRow;
 
 typedef struct {
-    Ov002EntryRow *pRows;               /* +0x00 */
+    u32 pRows;               /* +0x00 */
     u8 pad0004;
     u8 nCount;                          /* +0x05 */
     u8 nNamed;                          /* +0x06 */
@@ -107,9 +107,9 @@ int Ov002_BuildKeyEntryTable(void)
     } while (i <= 0xb);
 
     pTable->nCount = (u8)nCount;
-    pTable->pRows = (Ov002EntryRow *)
+    pTable->pRows = (u32)
         NNSi_FndAllocFromDefaultExpHeap(pTable->nCount * 0x44);
-    MI_CpuFill8(pTable->pRows, 0, pTable->nCount * 0x44);
+    MI_CpuFill8((void *)pTable->pRows, 0, pTable->nCount * 0x44);
     nRecord = 0;
     MsgDb_LoadDb(0x15, 2);
 
@@ -120,7 +120,7 @@ int Ov002_BuildKeyEntryTable(void)
         do {
             MsgDb_FetchRecord(&nRecord, 0x15, *pRead, 2);
             StrCopy16((u16 *)((char *)pTable->pRows + nOffset),
-                          *(u16 **)(nRecord + 0xc));
+                          (u16 *)*(u32 *)(nRecord + 0xc));
             *(short *)((char *)pTable->pRows + nOffset + 0x42) =
                 (short)*(int *)(nRecord + 0x1c);
             *(short *)((char *)pTable->pRows + nOffset + 0x40) = *pRead;

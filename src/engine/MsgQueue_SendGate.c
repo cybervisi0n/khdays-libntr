@@ -41,7 +41,7 @@ int MsgQueue_SendGate(int param_1, void *pArg2, unsigned short param_3)
             ((MsgHdr *)buf)->type = param_1;
             ((MsgHdr *)buf)->size = param_3;
             MI_CpuCopy8(param_2, (unsigned char *)buf + 2, param_3);
-            dispatchByObjTypeBits((int)buf, param_3 + 2);
+            dispatchByObjTypeBits(buf, param_3 + 2);
             doSend = 0;
         }
         break;

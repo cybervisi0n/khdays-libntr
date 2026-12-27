@@ -1,3 +1,26 @@
+#ifdef SDK_BUILD_LINUX
+#include "calendar.h"
+#include "nnsys/g3d/glbstate.h"
+#include "nnsys/g3d/sbc.h"
+
+void Ov004_DrawRollingDigits(void)
+{
+    Ov004Context *ctx = data_ov004_02051384;
+    VecFx32 target = {0, 0, 0}, eye = {0, 0, 100 * FX32_ONE}, up = {0, FX32_ONE, 0};
+    NNS_G3dGlbOrtho(0x3b33, -0x3b33, -0x4d9a, 0x4d9a, FX32_ONE, 1000 * FX32_ONE);
+    NNS_G3dGlbLookAt(&eye, &up, &target);
+    for (int i = 0; i < ctx->digitDrawCount; ++i) {
+        ModelInst *glyph = ctx->digitDrawGlyphs[i];
+        if (!glyph->resMdl) continue;
+        glyph->scale.x = glyph->scale.y = glyph->scale.z = 0x5e3;
+        NNS_G3dGlbSetBaseRot(&glyph->rot);
+        NNS_G3dGlbSetBaseTrans(&ctx->digitDrawPositions[i]);
+        NNS_G3dGlbSetBaseScale(&glyph->scale);
+        NNS_G3dGlbFlush();
+        NNS_G3dDraw(&glyph->renderObj);
+    }
+}
+#else
 /* Draws the calendar's rolling day digits. */
 
 #include "nitro/types.h"
@@ -43,3 +66,5 @@ void Ov004_DrawRollingDigits(void)
     }
 }
 
+
+#endif

@@ -10,23 +10,20 @@
 
 #include "game/engine.h"
 
-extern int *data_0204c22c;
+#include "game/session.h"
 extern GameHeap *gSubHeap;
-extern void CmdPacket_Dispatch(int entry, int base);
 
 int List_TryInvokeEntry(int param_1)
 {
-    int *ctx = data_0204c22c;
-    int off;
+    PacketCtx *ctx = data_0204c22c;
     GameHeap *saved;
 
     if (ctx == 0)
         return 0;
-    off = param_1 * 0xc;
-    if (*(unsigned short *)(ctx[1] + off + 4) == 0)
+    if (ctx->slot[param_1].len == 0)
         return 0;
     saved = Heap_SetCurrent(gSubHeap);
-    CmdPacket_Dispatch(ctx[1] + off, ctx[1]);
+    CmdPacket_Dispatch(&ctx->slot[param_1]);
     Heap_SetCurrent(saved);
     return 1;
 }

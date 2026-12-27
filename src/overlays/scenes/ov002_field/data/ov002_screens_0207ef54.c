@@ -5,19 +5,11 @@
  * size the screen needs, and a word that is zero in every record.
  */
 
-typedef void (*Ov002ScreenFn)(void);
-
-typedef struct {
-    unsigned int nClassId;
-    Ov002ScreenFn pfnOpen;
-    Ov002ScreenFn pfnClose;
-    int nWorkSize;
-    int nReserved;
-} Ov002ScreenDesc;
+#include "game/class_descriptor.h"
 
 extern void Ov002_ConstructGameplayScene(void);
 extern void Ov002_ShutDownMissionScene(void);
 
-Ov002ScreenDesc gOv002FieldSceneClass = {
-    0x0f0008, Ov002_ConstructGameplayScene, Ov002_ShutDownMissionScene, 36292, 0,
+GameClassDescriptor gOv002FieldSceneClass = {
+    8, 15, Ov002_ConstructGameplayScene, Ov002_ShutDownMissionScene, 36292, 0,
 };

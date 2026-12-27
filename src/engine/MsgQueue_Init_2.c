@@ -10,26 +10,8 @@
  * transfer tasks are instantiated (InstantiateClass, InstantiateClass) from the descriptor template
  * data_02042110 with the class ids of data_02042108. Returns MsgQueue_GetHeap (MsgQueue_GetHeap). */
 
-typedef struct MsgQueueBuf {
-    int state;                          /* +0x0 */
-    unsigned char *pBuffer;             /* +0x4 */
-    u16 writeOffset;                    /* +0x8 */
-    u16 pad;
-} MsgQueueBuf;
-
-typedef struct MsgQueueEntry {
-    MsgQueueBuf slots[2];               /* +0x00 */
-    MsgQueueBuf *pActive;               /* +0x18 */
-    int field1c;                        /* +0x1c */
-} MsgQueueEntry;
-
-typedef struct MsgQueueCtx {
-    int f0;                             /* +0x000 */
-    MsgQueueEntry *entries;             /* +0x004 */
-    int count;                          /* +0x008 */
-    char pad00c[0x758 - 0xc];
-    int classHandle[2];                 /* +0x758: the two transfer tasks */
-} MsgQueueCtx;
+#include "game/msg_queue.h"
+#include "game/object_system.h"
 
 typedef struct MsgQueueClassIds {
     int id[2];
@@ -37,9 +19,7 @@ typedef struct MsgQueueClassIds {
 
 extern MsgQueueCtx *NNSi_FndGetCurrentRootHeap(void);
 extern void Table6_ResetAll(void);                                /* Table6_ResetAll */
-extern int InstantiateClass(const GameClassDescriptor *desc, int param);  /* InstantiateClass */
 extern void MsgQueue_GetHeap(void);                                /* MsgQueue_GetHeap */
-extern MsgQueueCtx *gMsgQueue;
 extern GameHeap *gMainHeap;
 extern const GameClassDescriptor data_02042110;
 extern const MsgQueueClassIds data_02042108;
@@ -66,11 +46,11 @@ void *MsgQueue_Init_2(void)
             ctx[n]->entries[i].slots[j].writeOffset = 0;
             ctx[n]->entries[i].slots[j].state = 0;
         }
-        ctx[n]->entries[i].field1c = 0;
+        ctx[n]->entries[i].activeIndex = 0;
         ctx[n]->entries[i].pActive = &ctx[n]->entries[i].slots[0];
     }
     Table6_ResetAll();
-    ctx[n]->f0 = 0;
+    ctx[n]->moviePlaying = 0;
     desc = data_02042110;
     ids = data_02042108;
     for (i = 0; i < 2; i++) {

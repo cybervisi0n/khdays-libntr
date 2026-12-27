@@ -3,8 +3,8 @@
 #include "nitro/mi/memory.h"
 
 
-extern int data_ov002_0207f9a0;
+#include "game/ov002.h"
 
 void Ov002_ClearPlayerFlagRecords(void) {
-    MI_CpuFill8(&data_ov002_0207f9a0, 0, 0x50);
+    MI_CpuFill8(data_ov002_0207f9a0, 0, sizeof(data_ov002_0207f9a0));
 }

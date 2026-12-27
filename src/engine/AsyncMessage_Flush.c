@@ -4,45 +4,40 @@
 #include "nitro/types.h"
 #include "nitro/wm.h"
 
-typedef struct AsyncMessage {
-    int active00;
-    void *data04;
-    u16 size08;
-} AsyncMessage;
+#include "game/msg_queue.h"
 
 extern int Session_GetLinkMode(void);
 extern u16 GetGlobalU16At4(void);
-extern void AsyncMessage_OnSendDone(void *arg);
 extern WMErrCode Ov105_WM_SetMPDataToPortEx(WMCallbackFunc callback, void *arg, const u16 *sendData, u16 sendDataSize, u16 destBitmap, u16 port, u16 prio);
 extern void AsyncMessage_FlushHookNoOp(void);
 extern void dispatchByObjTypeBits(void *data, int size);
 
-int AsyncMessage_Flush(AsyncMessage *message)
+int AsyncMessage_Flush(MsgQueueBuf *message)
 {
     int result;
 
-    if (message->size08 == 0) {
+    if (message->writeOffset == 0) {
         return 0;
     }
 
     switch (Session_GetLinkMode()) {
     case 2:
-        message->active00 = 1;
+        message->state = 1;
         result = Ov105_WM_SetMPDataToPortEx(AsyncMessage_OnSendDone, message,
-                                    message->data04, message->size08,
+                                    (const u16 *)message->pBuffer, message->writeOffset,
                                     (u16)(GetGlobalU16At4() & 0xfffe), 12, 0);
         if (result != 2) {
             AsyncMessage_FlushHookNoOp();
         }
-        dispatchByObjTypeBits(message->data04, message->size08);
+        dispatchByObjTypeBits(message->pBuffer, message->writeOffset);
         break;
     case 1:
-        dispatchByObjTypeBits(message->data04, message->size08);
+        dispatchByObjTypeBits(message->pBuffer, message->writeOffset);
         break;
     case 3:
-        message->active00 = 1;
+        message->state = 1;
         result = Ov105_WM_SetMPDataToPortEx(AsyncMessage_OnSendDone, message,
-                                    message->data04, message->size08,
+                                    (const u16 *)message->pBuffer, message->writeOffset,
                                     0, 12, 0);
         if (result != 2) {
             AsyncMessage_FlushHookNoOp();
@@ -50,6 +45,6 @@ int AsyncMessage_Flush(AsyncMessage *message)
         break;
     }
 
-    message->size08 = 0;
+    message->writeOffset = 0;
     return 1;
 }

@@ -12,7 +12,11 @@ extern void NNSi_FndFreeFromDefaultHeap();
 void *AllocAndRegisterOrFree(NNSG2dScreenData ** this_, int arg1, int arg2) {
     void *r = Archive_LoadFile(arg1, arg2);
     if (r == 0) goto ret0;
-    if (NNS_G2dGetUnpackedScreenData(r, this_) != 0) return r;
+    NNSG2dScreenData *screen;
+    if (NNS_G2dGetUnpackedScreenData(r, &screen) != 0) {
+        *(unsigned *)this_ = (unsigned)screen;
+        return r;
+    }
     NNSi_FndFreeFromDefaultHeap(r);
 ret0:
     return 0;

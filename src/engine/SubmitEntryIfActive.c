@@ -2,7 +2,7 @@
  * the channel buffer (flagged). */
 
 extern void ChannelBuf_Append();
-extern int data_0204c22c;
+#include "game/session.h"
 
 void SubmitEntryIfActive(int arg0) {
     if (data_0204c22c == 0) return;

@@ -1,3 +1,27 @@
+#ifdef SDK_BUILD_LINUX
+#include "calendar.h"
+#include "game/object_system.h"
+#include "nitro/os/common/tick.h"
+
+extern void *data_ov004_02051300[10];
+extern int Ov004_StepSceneFrame(void);
+extern void Ov004_LayoutRollingDigits(int value);
+
+void *Ov004_CreateSceneObjects(const int *days)
+{
+    Ov004Context *ctx = Obj_GetCurrent()->aux;
+    data_ov004_02051384 = ctx;
+    ctx->startValueFx12 = (days[0] == 0x190 ? 255 : days[0]) << 12;
+    ctx->targetValueFx12 = (days[0] == 0x190 ? 255 : days[1]) << 12;
+    ctx->currentValueFx12 = ctx->startValueFx12;
+    ctx->valueDeltaFx12 = ctx->targetValueFx12 - ctx->startValueFx12;
+    for (int i = 0; i < 10; ++i)
+        RegisterSeqAndInit(&ctx->digitGlyphs[i], data_ov004_02051300[i], 0, 14);
+    Ov004_LayoutRollingDigits(ctx->currentValueFx12);
+    ctx->lastTick = OS_GetTick();
+    return Ov004_StepSceneFrame;
+}
+#else
 /* Creates the calendar's objects: records the start and target day (as rolling values), loads its
  * text and graphics, and starts the first state. */
 
@@ -48,3 +72,5 @@ void *Ov004_CreateSceneObjects(void *args) {
     return (void *)Ov004_StepSceneFrame;
 }
 
+
+#endif

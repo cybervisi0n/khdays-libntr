@@ -12,14 +12,13 @@
  * mwcc schedule the operand loads mult-first only for that order.
  */
 
-typedef struct { char pad[8]; long long seed; long long mult; long long inc; } GameSession;
-extern GameSession *data_0204c228;
+#include "game/session.h"
 
 unsigned Session_RandNextScaled(unsigned range)
 {
-    GameSession *s = data_0204c228;
-    s->seed = s->mult * s->seed + s->inc;
+    SessionCtx *s = data_0204c228;
+    s->rand.x = s->rand.mul * s->rand.x + s->rand.add;
     if (range == 0)
-        return (unsigned)(s->seed >> 32);
-    return (unsigned)((unsigned long long)(unsigned)(s->seed >> 32) * range >> 32);
+        return (unsigned)(s->rand.x >> 32);
+    return (unsigned)((unsigned long long)(unsigned)(s->rand.x >> 32) * range >> 32);
 }

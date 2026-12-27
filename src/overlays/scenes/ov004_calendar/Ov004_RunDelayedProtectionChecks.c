@@ -5,9 +5,13 @@
 
 
 #include "nitro/types.h"
-#include "game/engine.h"
+extern void LoadOverlaySync(int processor, int id);
+extern void UnloadOverlaySync(int processor, int id);
 
 typedef void (*Ov004AlarmCallback)(void *arg);
+#ifdef SDK_BUILD_LINUX
+#include "calendar.h"
+#else
 typedef struct {
     unsigned char opaque0000[0xaf8];
     int transitionPhase;
@@ -17,6 +21,7 @@ typedef struct {
     int sourceSlotState;
 } Ov004Context;
 extern Ov004Context *data_ov004_02051384;
+#endif
 
 extern int Ov028_DSProt_DetectNotDummy(Ov004AlarmCallback callback);
 extern int Ov028_DSProt_DetectFlashcart(Ov004AlarmCallback callback);

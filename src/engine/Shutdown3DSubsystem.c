@@ -15,8 +15,8 @@ void Shutdown3DSubsystem(void) {
     if ((LoadGlobalU16At0() & 2) == 0) {
         ClearGlobalArrayInt(0x12);
     }
-    NNSi_FndFreeFromDefaultHeap(*(void **)(ctx + 0x9c));
-    NNSi_FndFreeFromDefaultHeap(*(void **)(ctx + 0x10));
-    NNSi_FndFreeFromDefaultHeap(*(void **)(ctx + 0x14));
-    NNSi_FndFreeFromDefaultHeap(*(void **)(ctx + 0xc));
+    NNSi_FndFreeFromDefaultHeap((void *)*(unsigned *)(ctx + 0x9c));
+    NNSi_FndFreeFromDefaultHeap((void *)*(unsigned *)(ctx + 0x10));
+    NNSi_FndFreeFromDefaultHeap((void *)*(unsigned *)(ctx + 0x14));
+    NNSi_FndFreeFromDefaultHeap((void *)*(unsigned *)(ctx + 0xc));
 }

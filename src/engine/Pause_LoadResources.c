@@ -2,7 +2,7 @@ extern int Archive_LoadFile(void *path, int heap);
 extern void Res_LoadSpriteSet(void *info, int arch, int a, int b, int c);
 extern void *AllocAndRegisterOrFree(int slot, int path, int heap);
 
-extern int data_0204be08[];
+extern void *data_0204be08[];
 extern char gPausePausebgPath[];
 extern char gPausePauseiconPath[];
 extern char gPausePausemsgPath[];

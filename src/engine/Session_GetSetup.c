@@ -1,8 +1,8 @@
 /* Returns the session setup block (gSessionSetup: state, player slot count, key, member mask),
  * stored by Session_StoreSetup. */
 
-extern int gSessionSetup;
+extern int gSessionSetup[4];
 
-int Session_GetSetup(void) {
-    return (int)&gSessionSetup;
+void *Session_GetSetup(void) {
+    return gSessionSetup;
 }

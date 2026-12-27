@@ -19,24 +19,14 @@ typedef struct SessionSource {
     u16 memberMask;                     /* +0x0c */
 } SessionSource;
 
-typedef struct SessionCtx {
-    int id;                             /* +0x00 */
-    u16 memberMask;                     /* +0x04 */
-    u16 packedMask;                     /* +0x06 */
-    MATHRandContext32 rand;             /* +0x08 */
-    u16 selfIndex;                      /* +0x20 */
-    u16 selfPos;                        /* +0x22 */
-    void *handleA;                      /* +0x24 */
-    void *handleB;                      /* +0x28 */
-} SessionCtx;
+#include "game/session.h"
+#include "game/object_system.h"
 
 extern SessionCtx *NNSi_FndGetCurrentRootHeap(void);
 extern unsigned short WH_GetBitmap(void);
-extern void *InstantiateClass(const void *desc, int flags);
 extern unsigned short WH_GetCurrentAid(void);
-extern SessionCtx *data_0204c228;
-extern const char data_02042990[];
-extern const char data_020429a4[];
+extern GameClassDescriptor data_02042990;
+extern GameClassDescriptor data_020429a4;
 
 void *Session_Init(void)
 {
@@ -60,8 +50,8 @@ void *Session_Init(void)
         ctx->memberMask = 1;
     }
     MATH_InitRand32(&ctx->rand, RandNextScaled(-1));
-    ctx->handleA = InstantiateClass(data_02042990, 0);
-    ctx->handleB = InstantiateClass(data_020429a4, 0);
+    ctx->handleA = InstantiateClass(&data_02042990, 0);
+    ctx->handleB = InstantiateClass(&data_020429a4, 0);
     ctx->packedMask = ctx->memberMask;
     k = bits = 0;
     for (i = 0; i < 4; i++) {

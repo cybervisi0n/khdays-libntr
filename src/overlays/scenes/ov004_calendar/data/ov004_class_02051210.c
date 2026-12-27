@@ -1,3 +1,4 @@
+#include "../calendar.h"
 #include "game/class_descriptor.h"
 /* ov004 class descriptor gOv004CalendarSceneClass, 0x02051210-0x02051224 (.data).
  *
@@ -15,6 +16,6 @@ GameClassDescriptor gOv004CalendarSceneClass = {
     15,  /* nGroupId */
     Ov004_CreateMissionSelectScene,  /* pfnCtor */
     Ov004_ClassTeardown,  /* pfnMethod */
-    8,  /* nAuxSize */
+    sizeof(Ov004SceneState),  /* nAuxSize */
     0,  /* pArena */
 };

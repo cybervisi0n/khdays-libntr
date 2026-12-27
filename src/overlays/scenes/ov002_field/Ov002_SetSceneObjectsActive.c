@@ -18,27 +18,27 @@
 
 typedef void (*Fn)(int obj, int active);
 
-extern int data_ov002_0207fa20[];
+#include "game/ov002.h"
 
 void Ov002_SetSceneObjectsActive(int param_1)
 {
-    int obj;
+    char *obj;
     int active;
     int i;
     int v;
 
     if (param_1 != 0) {
-        obj = data_ov002_0207fa20[1];
+        obj = data_ov002_0207fa20.pContext;
         v = *(u8 *)(obj + 0x68) | 1;
         active = 1;
     } else {
-        obj = data_ov002_0207fa20[1];
+        obj = data_ov002_0207fa20.pContext;
         v = *(u8 *)(obj + 0x68) & ~1;
         active = 0;
     }
     *(u8 *)(obj + 0x68) = v;
     for (i = 0; i < 0x18; i++) {
-        int node = ((int *)data_ov002_0207fa20[1])[i];
+        int node = ((int *)data_ov002_0207fa20.pContext)[i];
         while (node != 0) {
             Fn fn = *(Fn *)(*(int *)(node + 8) + 0x3c);
             if (fn != 0) fn(node, active);

@@ -1,3 +1,4 @@
+#include "game/session.h"
 /* Storage for game state and data still missing from the decompilation.
  * Unrecovered tables are zero-initialized placeholders. The surrounding code
  * still contains DS offsets and needs a separate host-layout pass.
@@ -6,6 +7,7 @@
 #include "game/actor_record.h"
 #include "game/boot_state.h"
 #include "game/object_system.h"
+#include "game/msg_queue.h"
 #include "game/scene_control.h"
 #include "nnsys/gfd/VramTransferMan/gfd_VramTransferManager.h"
 
@@ -15,15 +17,8 @@
 #define LINK_DATA_ALIGN(size) _Alignas(size)
 #endif
 
-typedef struct VBlankCallbackEntry VBlankCallbackEntry;
-
-struct VBlankCallbackEntry {
-    int active;
-    char name[16];
-    void (*callback)(void);
-    VBlankCallbackEntry *next;
-    VBlankCallbackEntry *previous;
-};
+#include "game/vblank.h"
+#include "game/ov002.h"
 
 const u8 data_02041c48[128] = {0};
 int data_020422b8;
@@ -57,8 +52,8 @@ void *data_0204c1f4;
 LINK_DATA_ALIGN(8) u8 data_0204c1f8[0x14];
 void *data_0204c20c[2];
 u8 data_0204c214[2];
-void *data_0204c228;
-void *data_0204c22c;
+SessionCtx *data_0204c228;
+PacketCtx *data_0204c22c;
 void *data_0204c238;
 LINK_DATA_ALIGN(8) u8 data_0204c240[0x30];
 LINK_DATA_ALIGN(8) u8 data_0204c248[0xc];
@@ -113,7 +108,7 @@ LINK_DATA_ALIGN(16) u8 data_027e0350[0x240];
 void *data_027e06e0;
 LINK_DATA_ALIGN(8) u8 data_027e06e4[0x100];
 struct unk_struct_Actor_GetRecord data_027e0764;
-LINK_DATA_ALIGN(8) u8 data_027e07fc[0x100];
+LINK_DATA_ALIGN(8) u8 data_027e07fc[SESSION_PACKET_BYTES];
 
 void *data_ov000_0205ac20;
 void *data_ov000_0205ac24;
@@ -131,9 +126,9 @@ const u16 data_ov002_0207e9f4_default[16] = {0};
 const VecFx32 data_ov002_0207ef80_offsets[8] = {0};
 int data_ov002_0207f600;
 int data_ov002_0207f608;
-int data_ov002_0207f60c;
+void *data_ov002_0207f60c;
 int data_ov002_0207f610;
-int data_ov002_0207f614;
+void *data_ov002_0207f614;
 void *data_ov002_0207f618;
 void *data_ov002_0207f61c;
 void *data_ov002_0207f620;
@@ -145,22 +140,19 @@ int data_ov002_0207f638;
 LINK_DATA_ALIGN(8) u8 data_ov002_0207f63c[0x60];
 LINK_DATA_ALIGN(8) u8 data_ov002_0207f69c[0x300];
 int data_ov002_0207f99c;
-LINK_DATA_ALIGN(8) u8 data_ov002_0207f9a0[0x4];
-LINK_DATA_ALIGN(8) u8 data_ov002_0207f9a4[0x4];
-LINK_DATA_ALIGN(8) u8 data_ov002_0207f9a8[0x8];
-int data_ov002_0207f9b0;
+Ov002PlayerFlag data_ov002_0207f9a0[4];
 int data_ov002_0207f9f0;
 void *data_ov002_0207f9f4;
 int data_ov002_0207f9f8;
 void *data_ov002_0207f9fc;
-int data_ov002_0207fa00;
+void *data_ov002_0207fa00;
 void *data_ov002_0207fa04;
 void *data_ov002_0207fa08;
 int data_ov002_0207fa0c;
 void *data_ov002_0207fa10;
-int data_ov002_0207fa14;
-LINK_DATA_ALIGN(8) u8 data_ov002_0207fa18[0x8];
-LINK_DATA_ALIGN(8) u8 data_ov002_0207fa20[0x8];
+void *data_ov002_0207fa14;
+Ov002Loading data_ov002_0207fa18;
+Ov002SceneRef data_ov002_0207fa20;
 LINK_DATA_ALIGN(8) u8 data_ov002_0207fa28[0x100];
 
 LINK_DATA_ALIGN(8) u8 data_ov003_0204f9a0[0x100];
@@ -193,7 +185,7 @@ LINK_DATA_ALIGN(8) u8 data_ov009_020563ec[0x8];
 int data_ov009_020563f4;
 LINK_DATA_ALIGN(8) u8 data_ov009_020563f8[0x100];
 
-int data_ov012_0205cb20;
+void *data_ov012_0205cb20;
 LINK_DATA_ALIGN(8) u8 data_ov012_0205cb24[0x100];
 
 int data_ov018_0207fa60;
@@ -431,7 +423,7 @@ void *gEntityMgr;
 void *gGameState;
 int gMasterBrightness;
 u16 gMissionNumber;
-void *gMsgQueue;
+MsgQueueCtx *gMsgQueue;
 LINK_DATA_ALIGN(8) struct unk_struct_RunClassConstructor *gObjKeyBuckets[64];
 LINK_DATA_ALIGN(8) struct unk_struct_Obj_InitSystem gObjSystem;
 void *gOv107ActorManager;

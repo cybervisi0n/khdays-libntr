@@ -10,16 +10,16 @@
  * reserved r0; ask whether the function returns something before touching the body. Third park
  * closed on this axis (cf. Ov010_BindResourceHandle, func_ov022_020aeef8).
  */
-extern int AsyncMessage_Flush(int *node);
+#include "game/msg_queue.h"
 
-int Node_FlipDoubleBuffer(int p) {
+int Node_FlipDoubleBuffer(MsgQueueEntry *entry) {
     unsigned int v;
-    int ok = AsyncMessage_Flush(*(int **)(p + 0x18));
+    int ok = AsyncMessage_Flush(entry->pActive);
     if (ok == 0) {
         return ok;
     }
-    v = *(unsigned int *)(p + 0x1c) ^ 1;
-    *(unsigned int *)(p + 0x1c) = v;
-    *(unsigned int *)(p + 0x18) = v * 0xc + p;
+    v = entry->activeIndex ^ 1;
+    entry->activeIndex = v;
+    entry->pActive = &entry->slots[v];
     return ok;
 }

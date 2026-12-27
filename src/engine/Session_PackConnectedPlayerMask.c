@@ -2,16 +2,11 @@
 
 #include "nitro/types.h"
 
-struct Foo {
-    u32 a;
-    u16 mask;
-};
-
-extern struct Foo *data_0204c228;
+#include "game/session.h"
 extern unsigned short WH_GetBitmap(void);
 
 u32 Session_PackConnectedPlayerMask(void) {
-    struct Foo *p = data_0204c228;
+    SessionCtx *p = data_0204c228;
     u16 mask;
     u32 cur;
     u16 out;
@@ -21,7 +16,7 @@ u32 Session_PackConnectedPlayerMask(void) {
     if (p == 0) {
         return 0;
     }
-    mask = p->mask;
+    mask = p->memberMask;
     cur = WH_GetBitmap();
     out = 0;
     j = 0;

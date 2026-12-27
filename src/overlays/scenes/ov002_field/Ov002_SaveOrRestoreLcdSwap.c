@@ -11,12 +11,12 @@
  * round costs two instructions.
  */
 
-#include "nitro/types.h"
+#include "nitro/gx/gx.h"
 
 extern int data_ov002_0207f408;
 
 void Ov002_SaveOrRestoreLcdSwap(int hide) {
-    volatile u16 *reg304 = (volatile u16 *)0x04000304;
+    volatile u16 *reg304 = &reg_GX_POWCNT;
 
     if (hide != 0) {
         if (data_ov002_0207f408 < 0) {

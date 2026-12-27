@@ -1,3 +1,7 @@
+#ifdef SDK_BUILD_LINUX
+extern void Ov012_CloseOpening(void);
+void Ov012_DestroyOpeningScene(void) { Ov012_CloseOpening(); }
+#else
 /* Releases the opening archives, renderer and font resource, clears sound slot 3, unloads ov024,
  * invalidates the opening clip id and restores the LCD swap bit. */
 
@@ -26,3 +30,5 @@ void Ov012_DestroyOpeningScene(void) {
     data_ov012_0205cb20 = 0;
     *(volatile unsigned short *)0x04000304 |= 0x8000;
 }
+
+#endif

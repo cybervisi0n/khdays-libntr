@@ -1,10 +1,8 @@
-extern int InstantiateClass(int desc, int arg);
-extern char data_ov002_0207fa18[];
-extern char data_ov002_0207f40c[];
-/* Lazily instantiate the subsystem's class (descriptor data_0207f40c) into the slot at
- * data_0207fa18+4. */
+#include "game/ov002.h"
+#include "game/object_system.h"
+extern GameClassDescriptor data_ov002_0207f40c;
+
 void Ov002_LazyInitClass(void) {
-    if (*(int *)(data_ov002_0207fa18 + 4) == 0) {
-        *(int *)(data_ov002_0207fa18 + 4) = InstantiateClass((int)data_ov002_0207f40c, 0);
-    }
+    if (!data_ov002_0207fa18.task)
+        data_ov002_0207fa18.task = InstantiateClass(&data_ov002_0207f40c, 0);
 }

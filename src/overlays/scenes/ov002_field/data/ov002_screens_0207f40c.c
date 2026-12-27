@@ -5,19 +5,12 @@
  * size the screen needs, and a word that is zero in every record.
  */
 
-typedef void (*Ov002ScreenFn)(void);
-
-typedef struct {
-    unsigned int nClassId;
-    Ov002ScreenFn pfnOpen;
-    Ov002ScreenFn pfnClose;
-    int nWorkSize;
-    int nReserved;
-} Ov002ScreenDesc;
+#include "game/class_descriptor.h"
+#include "game/ov002.h"
 
 extern void Ov002_InitLoadingScreen(void);
 extern void Ov002_TearDownScreen(void);
 
-Ov002ScreenDesc data_ov002_0207f40c = {
-    0x0e003a, Ov002_InitLoadingScreen, Ov002_TearDownScreen, 20, 0,
+GameClassDescriptor data_ov002_0207f40c = {
+    0x3a, 14, Ov002_InitLoadingScreen, Ov002_TearDownScreen, sizeof(Ov002BlinkState), 0,
 };

@@ -3,16 +3,10 @@
 
 #include "nitro/types.h"
 
-typedef void (*Ov012OpeningLifecycleFn)(void);
-
-typedef struct Ov012OpeningSceneDescriptor {
-    u16 kind;
-    u16 slot;
-    Ov012OpeningLifecycleFn create;
-    Ov012OpeningLifecycleFn destroy;
-    u32 contextSize;
-    u32 reserved;
-} Ov012OpeningSceneDescriptor;
+#include "game/class_descriptor.h"
+#ifdef SDK_BUILD_LINUX
+#include "../opening_linux.h"
+#endif
 
 typedef struct Ov012OpeningEvent {
     u32 triggerThreadDelta;
@@ -25,11 +19,15 @@ typedef struct Ov012OpeningEvent {
 extern void Ov012_InitOpeningScene(void);
 extern void Ov012_DestroyOpeningScene(void);
 
-Ov012OpeningSceneDescriptor gOv012OpeningSceneClass = {
+GameClassDescriptor gOv012OpeningSceneClass = {
     8, 13,
     Ov012_InitOpeningScene,
     Ov012_DestroyOpeningScene,
+#ifdef SDK_BUILD_LINUX
+    sizeof(Opening), 0
+#else
     0x8df0, 0
+#endif
 };
 
 u16 data_ov012_0205c2d0[32] = {

@@ -11,6 +11,10 @@
 #include "game/engine.h"
 
 #include "game/file_loader.h"
+#ifdef SDK_BUILD_LINUX
+#include <stdlib.h>
+extern BOOL Archive_DecodeLz(const u8 *src, u32 srcSize, u8 *dst, u32 dstSize, BOOL extended);
+#endif
 
 
 extern void FSi_WaitForCardThread(void);
@@ -65,6 +69,18 @@ int FileLoader_LoadSync(const void *data, void *buffer, int size)
     }
 
     if (flag != 0) {
+#ifdef SDK_BUILD_LINUX
+        u32 bytes = FS_GetLength(&file);
+        u8 *input = bytes >= 4 ? malloc(bytes) : NULL;
+        len = -1;
+        if (input && FS_ReadFile(&file, input, bytes) == (s32)bytes &&
+            (input[0] == 0x10 || input[0] == 0x11)) {
+            int decoded = input[1] | (input[2] << 8) | (input[3] << 16);
+            if (decoded <= size && Archive_DecodeLz(input, bytes, buffer, decoded, input[0] == 0x11))
+                len = decoded;
+        }
+        free(input);
+#else
         Stream_StartUncomp(rd, &file, buffer, &size, 0, 0, &done);
         len = size;
         if (done == 0) {
@@ -82,6 +98,7 @@ int FileLoader_LoadSync(const void *data, void *buffer, int size)
                                    rd->readLen[rd->useIdx]) != 0);
         }
         FlushLoaded(buffer, len);
+#endif
     } else {
         len = file.prop.file.bottom - file.prop.file.top;
         if (len > size) {

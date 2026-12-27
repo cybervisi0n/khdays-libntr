@@ -19,11 +19,7 @@
 
 #include "game/engine.h"
 
-typedef struct {
-    short kind;
-    short pad;
-    int   value;
-} OperandSlot;
+#include "game/action_script.h"
 
 extern OperandSlot *ScriptVm_ResolveOperand(void *st, void *operand);
 

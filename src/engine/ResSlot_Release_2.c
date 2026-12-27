@@ -10,16 +10,7 @@
  * THUMB. The freed flag lives in r1 (0-init, re-set to 1 after each free) and is the return value.
  */
 
-typedef struct {
-    int pBuf0;
-    int pBuf1;
-    int nUnk8;
-    short nUnkC;
-    short nRefCount;
-    int nUnk10;
-} ResEntry;
-
-extern ResEntry *data_0204c238;
+#include "game/msg_db.h"
 extern void NNSi_FndFreeFromDefaultHeap(int p);
 
 int ResSlot_Release_2(int param_1)

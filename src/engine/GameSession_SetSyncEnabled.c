@@ -4,16 +4,11 @@
 
 #include "nitro/types.h"
 
-typedef struct GameSession {
-    char pad00[0x2c];
-    u16 bSyncDisabled : 1;              /* +0x2c bit 0 */
-} GameSession;
-
-extern GameSession *data_0204c228;
+#include "game/session.h"
 
 void GameSession_SetSyncEnabled(int enable)
 {
-    GameSession *session = data_0204c228;
+    SessionCtx *session = data_0204c228;
 
-    session->bSyncDisabled = enable ? 0 : 1;
+    session->syncDisabled = enable ? 0 : 1;
 }

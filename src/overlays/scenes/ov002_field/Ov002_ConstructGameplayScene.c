@@ -34,7 +34,7 @@
 
 #include "nitro/types.h"
 
-extern int   data_ov002_0207fa00;
+extern char *data_ov002_0207fa00;
 extern short gMissionNumber;
 extern u8    data_0204c240;
 extern u8    data_0204c248;
@@ -45,7 +45,7 @@ extern int   gOv002SName;
 extern int   gOv002IName;
 extern int   data_ov002_0207f134;
 
-extern int  NNSi_FndGetCurrentRootHeap(void);
+extern char *NNSi_FndGetCurrentRootHeap(void);
 extern int  GameState_IsFlagSet(int archiveId);
 extern void Ov002_SetLazyClassEnabled(int enabled);
 extern void StoreGlobalArrayEntry(int a, void *b);
@@ -103,7 +103,7 @@ void *Ov002_ConstructGameplayScene(void *param_1)
 
     heap = (char *)NNSi_FndGetCurrentRootHeap();
     rec = heap + 0x8ba8;
-    data_ov002_0207fa00 = (int)heap;
+    data_ov002_0207fa00 = heap;
     if (GameState_IsFlagSet(0x18bd) == 0 && GameState_IsFlagSet(0x18c9) == 0) {
         Ov002_SetLazyClassEnabled(1);
     }

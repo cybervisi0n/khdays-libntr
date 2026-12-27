@@ -9,22 +9,25 @@
 typedef struct MsgRecord {
     short id;                           /* +0x00 */
     short pad02;
-    u16 *textA;                         /* +0x04 */
-    u16 *textB;                         /* +0x08 */
+    u32 textA;                         /* +0x04 */
+    u32 textB;                         /* +0x08 */
 } MsgRecord;
 
 extern int P2_ExtractString(u16 **out_ptr, u32 *out_count, int db, int k, int keep);   /* P2_ExtractString */
 
-int MsgDb_FetchStringPair(MsgRecord *rec, u16 **ptrA, u16 **ptrB, u32 *cntA, u32 *cntB, int db, volatile int index, int keep)
+int MsgDb_FetchStringPair(MsgRecord *rec, u32 *ptrA, u32 *ptrB, u32 *cntA, u32 *cntB, int db, volatile int index, int keep)
 {
+    u16 *a, *b;
     *ptrA = 0;
     *ptrB = 0;
-    if (P2_ExtractString(ptrA, cntA, db, index * 2, keep) == 0) {
+    if (P2_ExtractString(&a, cntA, db, index * 2, keep) == 0) {
         return 0;
     }
-    if (P2_ExtractString(ptrB, cntB, db, index * 2 + 1, keep) == 0) {
+    if (P2_ExtractString(&b, cntB, db, index * 2 + 1, keep) == 0) {
         return 0;
     }
+    *ptrA = (u32)a;
+    *ptrB = (u32)b;
     if (rec->id >= 0) {
         rec->textA = *ptrA;
         rec->textB = *ptrB;

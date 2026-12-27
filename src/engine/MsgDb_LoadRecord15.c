@@ -31,22 +31,15 @@ typedef struct DbRecord {
     u16 h62;                            /* +0x62 */
 } DbRecord;
 
-typedef struct DbEntry {
-    u32 pad00;
-    u32 *strings;                       /* +0x04 */
-    DbRecord *records;                  /* +0x08 */
-    u16 count;                          /* +0x0c */
-    u16 pad0e;
-    u32 pad10;
-} DbEntry;
+#include "game/msg_db.h"
 
 typedef struct DbObject {
     s16 id;                             /* +0x00 */
     s16 pad02;
-    u16 *textA;                         /* +0x04 */
-    u16 *textB;                         /* +0x08 */
-    u16 *ptrA;                          /* +0x0c */
-    u16 *ptrB;                          /* +0x10 */
+    u32 textA;                         /* +0x04 */
+    u32 textB;                         /* +0x08 */
+    u32 ptrA;                          /* +0x0c */
+    u32 ptrB;                          /* +0x10 */
     int index;                          /* +0x14 */
     int a0;                             /* +0x18 */
     int a2;                             /* +0x1c */
@@ -84,15 +77,15 @@ typedef struct DbObject {
     u32 cntB;                           /* +0x98 */
 } DbObject;
 
-extern DbEntry *data_0204c238;
+
 
 extern int MsgDb_IsLoaded(int db);                                        /* db open? */
-extern int MsgDb_AllocRecord(DbObject **out, int size, int db, int keep);   /* allocate */
-extern int MsgDb_FetchStringPair(DbObject *rec, u16 **ptrA, u16 **ptrB, u32 *cntA, u32 *cntB, int db, int index,
+extern int MsgDb_AllocRecord(u32 *out, int size, int db, int keep);   /* allocate */
+extern int MsgDb_FetchStringPair(DbObject *rec, u32 *ptrA, u32 *ptrB, u32 *cntA, u32 *cntB, int db, int index,
                          int keep);                                     /* MsgDb_FetchStringPair */
-extern void DispatchByNodeKind(DbObject **obj);                              /* release */
+extern void DispatchByNodeKind(u32 *obj);                              /* release */
 
-int MsgDb_LoadRecord15(DbObject **out, int id, int keep)
+int MsgDb_LoadRecord15(u32 *out, int id, int keep)
 {
     int index = id - 1;
     DbRecord *rec;
@@ -100,60 +93,60 @@ int MsgDb_LoadRecord15(DbObject **out, int id, int keep)
     if (MsgDb_IsLoaded(0x15) == 0 || (keep >= 0 && *out != 0)) {
         return 0;
     }
-    if (index >= 0 && index < data_0204c238[0x15].count) {
-        rec = &data_0204c238[0x15].records[index];
+    if (index >= 0 && index < data_0204c238[0x15].nUnkC) {
+        rec = &((DbRecord *)data_0204c238[0x15].nUnk8)[index];
         if (MsgDb_AllocRecord(out, 0x9c, 0x15, keep) == 0 || *out == 0) {
             return 0;
         }
-        if (MsgDb_FetchStringPair(*out, &(*out)->ptrA, &(*out)->ptrB, &(*out)->cntA, &(*out)->cntB, 0x15, index, keep) == 0) {
+        if (MsgDb_FetchStringPair((DbObject *)*out, &((DbObject *)*out)->ptrA, &((DbObject *)*out)->ptrB, &((DbObject *)*out)->cntA, &((DbObject *)*out)->cntB, 0x15, index, keep) == 0) {
             DispatchByNodeKind(out);
             return 0;
         }
-        (*out)->index = id;
-        (*out)->a0 = rec->a0;
-        (*out)->a2 = rec->a2;
-        (*out)->nIconId = rec->nIconId;
-        (*out)->a6 = rec->a6;
-        (*out)->bb = rec->bb;
-        (*out)->bc = rec->bc;
-        (*out)->bd = rec->bd;
-        (*out)->be = rec->be;
-        (*out)->bf = rec->bf;
-        (*out)->x10 = rec->x10;
-        (*out)->x14 = rec->x14;
-        (*out)->b18 = rec->b18[0];
-        (*out)->b19 = rec->b18[1];
-        (*out)->b1a = rec->b18[2];
-        (*out)->b1b = rec->b18[3];
-        (*out)->b1c = rec->b18[4];
-        (*out)->b1d = rec->b18[5];
-        (*out)->b1e = rec->b18[6];
-        (*out)->b1f = rec->b18[7];
-        (*out)->b20 = rec->b18[8];
-        (*out)->b21 = rec->b18[9];
-        (*out)->b22 = rec->b18[10];
-        (*out)->b23 = rec->b18[11];
-        (*out)->x24[0] = rec->x24[0];
-        (*out)->x24[1] = rec->x24[1];
-        (*out)->x24[2] = rec->x24[2];
-        (*out)->x24[3] = rec->x24[3];
-        (*out)->x24[4] = rec->x24[4];
-        (*out)->x24[5] = rec->x24[5];
-        (*out)->x24[6] = rec->x24[6];
-        (*out)->x24[7] = rec->x24[7];
-        (*out)->x24[8] = rec->x24[8];
-        (*out)->x24[9] = rec->x24[9];
-        (*out)->x24[10] = rec->x24[10];
-        (*out)->x24[11] = rec->x24[11];
-        (*out)->x24[12] = rec->x24[12];
-        (*out)->b8 = rec->b8;
-        (*out)->b9 = rec->b9;
-        (*out)->ba = rec->ba;
-        (*out)->x58 = rec->x24[13];
-        (*out)->h5c = rec->h5c;
-        (*out)->h5e = rec->h5e;
-        (*out)->h60 = rec->h60;
-        (*out)->h62 = rec->h62;
+        ((DbObject *)*out)->index = id;
+        ((DbObject *)*out)->a0 = rec->a0;
+        ((DbObject *)*out)->a2 = rec->a2;
+        ((DbObject *)*out)->nIconId = rec->nIconId;
+        ((DbObject *)*out)->a6 = rec->a6;
+        ((DbObject *)*out)->bb = rec->bb;
+        ((DbObject *)*out)->bc = rec->bc;
+        ((DbObject *)*out)->bd = rec->bd;
+        ((DbObject *)*out)->be = rec->be;
+        ((DbObject *)*out)->bf = rec->bf;
+        ((DbObject *)*out)->x10 = rec->x10;
+        ((DbObject *)*out)->x14 = rec->x14;
+        ((DbObject *)*out)->b18 = rec->b18[0];
+        ((DbObject *)*out)->b19 = rec->b18[1];
+        ((DbObject *)*out)->b1a = rec->b18[2];
+        ((DbObject *)*out)->b1b = rec->b18[3];
+        ((DbObject *)*out)->b1c = rec->b18[4];
+        ((DbObject *)*out)->b1d = rec->b18[5];
+        ((DbObject *)*out)->b1e = rec->b18[6];
+        ((DbObject *)*out)->b1f = rec->b18[7];
+        ((DbObject *)*out)->b20 = rec->b18[8];
+        ((DbObject *)*out)->b21 = rec->b18[9];
+        ((DbObject *)*out)->b22 = rec->b18[10];
+        ((DbObject *)*out)->b23 = rec->b18[11];
+        ((DbObject *)*out)->x24[0] = rec->x24[0];
+        ((DbObject *)*out)->x24[1] = rec->x24[1];
+        ((DbObject *)*out)->x24[2] = rec->x24[2];
+        ((DbObject *)*out)->x24[3] = rec->x24[3];
+        ((DbObject *)*out)->x24[4] = rec->x24[4];
+        ((DbObject *)*out)->x24[5] = rec->x24[5];
+        ((DbObject *)*out)->x24[6] = rec->x24[6];
+        ((DbObject *)*out)->x24[7] = rec->x24[7];
+        ((DbObject *)*out)->x24[8] = rec->x24[8];
+        ((DbObject *)*out)->x24[9] = rec->x24[9];
+        ((DbObject *)*out)->x24[10] = rec->x24[10];
+        ((DbObject *)*out)->x24[11] = rec->x24[11];
+        ((DbObject *)*out)->x24[12] = rec->x24[12];
+        ((DbObject *)*out)->b8 = rec->b8;
+        ((DbObject *)*out)->b9 = rec->b9;
+        ((DbObject *)*out)->ba = rec->ba;
+        ((DbObject *)*out)->x58 = rec->x24[13];
+        ((DbObject *)*out)->h5c = rec->h5c;
+        ((DbObject *)*out)->h5e = rec->h5e;
+        ((DbObject *)*out)->h60 = rec->h60;
+        ((DbObject *)*out)->h62 = rec->h62;
         return 1;
     }
     return 0;

@@ -1,3 +1,5 @@
+#include "game/session.h"
+#include "game/msg_queue.h"
 #include "nitro/types.h"
 
 #include "game/class_descriptor.h"
@@ -27,7 +29,7 @@ GameClassDescriptor data_0204297c = {
     0xf,   /* nGroupId */
     Session_Init,  /* pfnCtor */
     Session_Destroy,  /* pfnMethod */
-    0x30,  /* nAuxSize */
+    sizeof(SessionCtx),  /* nAuxSize */
     &gMainHeap,  /* pArena */
 };
 
@@ -36,7 +38,7 @@ GameClassDescriptor data_02042990 = {
     0xf,   /* nGroupId */
     Session_Init_2,  /* pfnCtor */
     CloseDebugOverlay,  /* pfnMethod */
-    0x74,  /* nAuxSize */
+    sizeof(PacketCtx),  /* nAuxSize */
     &gMainHeap,  /* pArena */
 };
 
@@ -45,7 +47,7 @@ GameClassDescriptor data_020429a4 = {
     0xf,   /* nGroupId */
     MsgQueue_Init_2,  /* pfnCtor */
     Session_Shutdown,  /* pfnMethod */
-    0x760, /* nAuxSize */
+    sizeof(MsgQueueCtx), /* nAuxSize */
     &gMainHeap,  /* pArena */
 };
 

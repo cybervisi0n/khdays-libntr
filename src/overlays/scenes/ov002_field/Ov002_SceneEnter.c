@@ -2,14 +2,7 @@
 #include "nitro/types.h"
 
 #include "nitro/mi/memory.h"
-typedef struct {
-    char pad00[4];
-    char *pContext;                 /* +0x04 */
-
-
-} Ov002SceneRef;
-
-extern Ov002SceneRef data_ov002_0207fa20;
+#include "game/ov002.h"
 extern int gOv002MoMoPath[];
 
 extern char *NNSi_FndGetCurrentRootHeap(void);

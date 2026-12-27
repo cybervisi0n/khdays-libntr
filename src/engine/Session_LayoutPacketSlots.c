@@ -8,30 +8,14 @@
 #include "nitro/types.h"
 #include "game/heap.h"
 
-typedef struct PacketSlot {
-    void *buf;                          /* +0x0 */
-    u16 len;                            /* +0x4 */
-    u16 size;                           /* +0x6 */
-    int state;                          /* +0x8 */
-} PacketSlot;
-
-typedef struct PacketCtx {
-    int pad00;
-    PacketSlot *slot;                   /* +0x04 */
-    int slotCount;                      /* +0x08 */
-    char pad0c[0x5c - 0xc];
-    void *scratch;                      /* +0x5c */
-} PacketCtx;
-
-extern PacketCtx *data_0204c22c;
-extern char data_027e07fc[];
+#include "game/session.h"
 extern GameHeap *gMainHeap;
 extern int Session_GetLinkMode(void);
 
 void Session_LayoutPacketSlots(int mode)
 {
     PacketCtx *ctx = data_0204c22c;
-    char *buf = data_027e07fc;
+    u8 *buf = data_027e07fc;
     int i;
 
     switch (mode) {
@@ -62,10 +46,10 @@ void Session_LayoutPacketSlots(int mode)
         break;
     }
     for (i = 0; i < ctx->slotCount; i++) {
-        ctx->slot[i].buf = buf;
+        ctx->slot[i].data = buf;
         buf += (ctx->slot[i].size + 3) / 4 * 4;
         ctx->slot[i].len = 0;
-        ctx->slot[i].state = 0;
+        ctx->slot[i].busy = 0;
     }
     ctx->scratch = AllocFromExpHeapWrapper(0x3c0, gMainHeap);
 }

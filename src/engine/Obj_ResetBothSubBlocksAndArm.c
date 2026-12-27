@@ -14,7 +14,7 @@ int Obj_ResetBothSubBlocksAndArm(char *o) {
     i = 0;
     off = i;
     do {
-        CamAnim_Release(*(char **)(o + 0x128) + 0x6c + off);
+        CamAnim_Release((char *)*(unsigned *)(o + 0x128) + 0x6c + off);
         i = i + 1;
         off = off + 0x104;
     } while (i < 2);

@@ -21,36 +21,30 @@
 
 static inline unsigned int Clz(unsigned int x) { return x == 0 ? 32 : (unsigned int)MATH_CountLeadingZeros(x); }
 
-extern int *gMsgQueue;
-
-typedef struct {
-    unsigned char state:2, lpi:3, top:3;
-    unsigned char peer;
-    unsigned short handle;
-} SlotState;
+#include "game/msg_queue.h"
 
 void MsgQueue_ResendForPeer(int param_1)
 {
-    int *base = gMsgQueue;
+    MsgQueueCtx *base = gMsgQueue;
     unsigned char *states;
     unsigned char *entries;
     unsigned char *entry;
     unsigned int occupied;
     int idx;
-    SlotState *state;
+    MsgState *state;
 
-    if (*(unsigned int *)((char *)base + 0xc) == 0xffffffff) return;
-    occupied = ~*(unsigned int *)((char *)base + 0xc);
+    if (base->pool.freeMask == 0xffffffff) return;
+    occupied = ~base->pool.freeMask;
     idx = Clz(occupied);
-    entries = (unsigned char *)base + 0x10;
-    states = (unsigned char *)base + 0xd0;
+    entries = (unsigned char *)base->pool.slots;
+    states = (unsigned char *)base->pool.states;
     while (idx < 0x20) {
         entry = entries + idx * 6;
         if (param_1 != IsKind1Or4(entry[4])) {
             occupied = occupied & ~(0x80000000U >> idx);
             idx = Clz(occupied);
         } else {
-            state = (SlotState *)(states + idx * 0x34);
+            state = (MsgState *)(states + idx * 0x34);
             state->state = 1;
             state->lpi = (unsigned char)Session_GetLocalPlayerIndex();
             state->top = 7;

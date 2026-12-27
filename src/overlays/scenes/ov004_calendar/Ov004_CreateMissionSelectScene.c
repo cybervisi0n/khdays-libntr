@@ -5,7 +5,8 @@
 
 
 #include "nitro/types.h"
-#include "game/engine.h"
+extern int GameState_GetField(int, int);
+extern void GameState_SetField(unsigned, unsigned, unsigned);
 
 typedef struct Ov004SceneArgs {
     int currentDay;
@@ -13,17 +14,19 @@ typedef struct Ov004SceneArgs {
 } Ov004SceneArgs;
 
 extern const Ov004SceneArgs data_ov004_0205109c;
-extern char *data_ov004_02051380;
+#include "calendar.h"
+#include "game/object_system.h"
+#include "nitro/gx/gx.h"
 extern u8 data_0204c300[];
-extern char data_ov004_020512ec[];
+extern GameClassDescriptor data_ov004_020512ec;
 
-extern char *NNSi_FndGetCurrentRootHeap(void);
+extern Ov004SceneState *NNSi_FndGetCurrentRootHeap(void);
 extern int Ov004_MapMissionToRankSlot(int value);
 extern void Ov004_TryAwardAllMissionsPlayed(void);
 extern void Ov004_TryAwardAllMissionsCleared(void);
 extern void Ov004_BuildMissionObjectLists(void);
 extern void Ov004_ConfigureGraphics(void);
-extern void *InstantiateClass(void *config, void *args);
+
 extern void *Ov004_StepMissionSelectScene(void);
 
 void *Ov004_CreateMissionSelectScene(int requestedDay) {
@@ -42,22 +45,22 @@ void *Ov004_CreateMissionSelectScene(int requestedDay) {
 
     NNSi_FndGetCurrentRootHeap();
     data_ov004_02051380 = NNSi_FndGetCurrentRootHeap();
-    MI_CpuFill8(data_ov004_02051380, 0, 8);
+    MI_CpuFill8(data_ov004_02051380, 0, sizeof(Ov004SceneState));
 
     switch (requestedDay) {
     case 0x190:
         currentDay = 0x190;
-        *(int *)(data_ov004_02051380 + 4) = currentDay;
+        data_ov004_02051380->selectedDay = currentDay;
         break;
     case 0x191:
-        *(int *)(data_ov004_02051380 + 4) = 7;
+        data_ov004_02051380->selectedDay = 7;
         currentDay = 0xff;
         break;
     default:
-        *(int *)(data_ov004_02051380 + 4) = requestedDay;
+        data_ov004_02051380->selectedDay = requestedDay;
         break;
     case 0:
-        *(int *)(data_ov004_02051380 + 4) = Ov004_MapMissionToRankSlot(currentDay);
+        data_ov004_02051380->selectedDay = Ov004_MapMissionToRankSlot(currentDay);
         break;
     }
 
@@ -100,14 +103,18 @@ void *Ov004_CreateMissionSelectScene(int requestedDay) {
     }
 
     args.currentDay = currentDay;
-    args.selectedDay = *(int *)(data_ov004_02051380 + 4);
+    args.selectedDay = data_ov004_02051380->selectedDay;
 
     data_ov004_02051380 = NNSi_FndGetCurrentRootHeap();
     Ov004_ConfigureGraphics();
-    *(void **)data_ov004_02051380 = InstantiateClass(data_ov004_020512ec, &args);
+    data_ov004_02051380->task = InstantiateClass(&data_ov004_020512ec, (intptr_t)&args);
 
+#ifdef SDK_BUILD_LINUX
+    GX_SetVisiblePlane(GX_PLANEMASK_BG0);
+#else
     *(volatile u32 *)0x04000000 =
         (*(volatile u32 *)0x04000000 & ~0x1f00) | 0x1f00;
+#endif
 
     return (void *)Ov004_StepMissionSelectScene;
 }

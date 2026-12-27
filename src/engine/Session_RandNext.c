@@ -12,15 +12,14 @@
  * forces the generic mov #0 / lsl #12 / orr ...,lsr #20 merge codegen the ROM has.
  */
 
-typedef struct { char pad[8]; long long seed; long long mult; long long inc; } GameSession;
-extern GameSession *data_0204c228;
+#include "game/session.h"
 
 int Session_RandNext(void)
 {
-    GameSession *s = data_0204c228;
+    SessionCtx *s = data_0204c228;
     unsigned int newSeedHi;
 
-    s->seed = s->mult * s->seed + s->inc;
-    newSeedHi = (unsigned int)(s->seed >> 32);
+    s->rand.x = s->rand.mul * s->rand.x + s->rand.add;
+    newSeedHi = (unsigned int)(s->rand.x >> 32);
     return (int)(((unsigned long long)newSeedHi << 12) >> 32);
 }

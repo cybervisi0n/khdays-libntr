@@ -30,6 +30,7 @@ typedef struct VmCtx {
     int pending;                        /* +0x488 */
 } VmCtx;
 
+#include "game/action_script.h"
 typedef struct VmState {
     char pad00[0x20];
     int regs[10];                       /* +0x24 of the owner */
@@ -50,6 +51,7 @@ int Script_Start(char *o, const char *name, VmCtx *vm)
     int index;
     int i;
     char *buf;
+    ScriptEntry *entry = (ScriptEntry *)(o + 4);
 
     buf = o + 0x594;
     *(int *)(o + 0x124) = 0;
@@ -64,15 +66,15 @@ int Script_Start(char *o, const char *name, VmCtx *vm)
             index = 0;
         }
         member = Archive_GetMember(buf, 1, index);
-        *(char **)(o + 0xc) = member;
-        *(char **)(o + 0x10) = member + 4;
-        *(char **)(o + 0x14) = member + 4;
-        *(char **)(o + 0x18) = *(char **)(o + 0xc) + **(int **)(o + 0xc);
+        entry->base = (u32)member;
+        entry->start = (u32)member + 4;
+        entry->ip = (u32)member + 4;
+        entry->table = entry->base + *(int *)entry->base;
     } else {
-        *(char **)(o + 0xc) = buf;
-        *(char **)(o + 0x10) = buf + 4;
-        *(char **)(o + 0x14) = buf + 4;
-        *(char **)(o + 0x18) = buf + **(int **)(o + 0xc);
+        entry->base = (u32)buf;
+        entry->start = (u32)buf + 4;
+        entry->ip = (u32)buf + 4;
+        entry->table = (u32)buf + *(int *)entry->base;
     }
     *(int *)(o + 0x1c) = 0;
     *(int *)(o + 0x20) = 0;
@@ -84,11 +86,11 @@ int Script_Start(char *o, const char *name, VmCtx *vm)
     }
     vm->current = -1;
     vm->pending = 0;
-    *(VmCtx **)(o + 0x128) = vm;
+    *(u32 *)(o + 0x128) = (u32)vm;
     for (k = 0; k < 2; k++) {
-        Camera_Init(&(*(VmCtx **)(o + 0x128))->recA[k]);
-        (*(VmCtx **)(o + 0x128))->recA[k].id = -1;
-        Camera_Init(&(*(VmCtx **)(o + 0x128))->recB[k]);
+        Camera_Init(&((VmCtx *)*(u32 *)(o + 0x128))->recA[k]);
+        ((VmCtx *)*(u32 *)(o + 0x128))->recA[k].id = -1;
+        Camera_Init(&((VmCtx *)*(u32 *)(o + 0x128))->recB[k]);
     }
     return 1;
 }

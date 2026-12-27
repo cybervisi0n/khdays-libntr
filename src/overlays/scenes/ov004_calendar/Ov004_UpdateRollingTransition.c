@@ -7,6 +7,9 @@
 #include "nitro/types.h"
 
 typedef struct { short nSin, nCos; } FxSinCos;
+#ifdef SDK_BUILD_LINUX
+#include "calendar.h"
+#else
 typedef struct { unsigned char opaque[0x4a38]; } Ov004SpriteManager;
 typedef struct {
     unsigned char opaque0000[0xaf8];
@@ -23,9 +26,12 @@ typedef struct {
     int sourceSlotFlagSet;
 } Ov004Context;
 extern Ov004Context *data_ov004_02051384;
+#endif
 extern const FxSinCos data_0203d210[4096];
 extern void Ov004_LayoutRollingDigits(int valueFx12);
+#ifndef SDK_BUILD_LINUX
 extern void Slot_SetFlagBit1(Ov004SpriteManager *manager, int slotIndex);
+#endif
 
 extern void SetMasterBrightnessMain(int brightness);
 
@@ -47,6 +53,10 @@ void Ov004_UpdateRollingTransition(void)
         }
     }
     Ov004_LayoutRollingDigits(data_ov004_02051384->currentValueFx12);
+#ifdef SDK_BUILD_LINUX
+    if (data_ov004_02051384->tweenDone) {
+        data_ov004_02051384->sourceSlotState = 2;
+#else
     if (easeWeight >= 0x1fe8 && !data_ov004_02051384->sourceSlotFlagSet) {
         Slot_SetFlagBit1(&data_ov004_02051384->slotManager, data_ov004_02051384->spriteSlotIds[0]);
         data_ov004_02051384->sourceSlotFlagSet = 1;
@@ -56,6 +66,7 @@ void Ov004_UpdateRollingTransition(void)
             Slot_SetFlagBit1(&data_ov004_02051384->slotManager, data_ov004_02051384->spriteSlotIds[0]);
             data_ov004_02051384->sourceSlotFlagSet = 1;
         }
+#endif
         context = data_ov004_02051384;
         context->lastTick = OS_GetTick();
         context->transitionPhase = 2;

@@ -1,17 +1,12 @@
+#include "game/ov002.h"
 
 #include "nitro/types.h"
 #include "game/engine.h"
 
 #include "nitro/mi/memory.h"
-typedef struct Ov002ScreenCtx {
-    char pad000[0xc];
-    void *pOverlay;             /* 0x0c */
 
 
-    void *pBuffer;              /* 0x10 */
-} Ov002ScreenCtx;
 
-extern Ov002ScreenCtx *data_ov002_0207fa18;
 extern char gOv002UinowldtaskfuncName[];
 
 extern void NNSi_FndFreeFromDefaultHeap(void *pBlock);
@@ -39,25 +34,25 @@ void Ov002_TearDownScreen(void)
     VBlank_UnregisterCallback(1, gOv002UinowldtaskfuncName);
     SetMasterBrightnessMain(-16);
 
-    if (data_ov002_0207fa18->pBuffer != 0) {
-        NNSi_FndFreeFromDefaultHeap(data_ov002_0207fa18->pBuffer);
-        data_ov002_0207fa18->pBuffer = 0;
+    if (data_ov002_0207fa18.state->pTileData != 0) {
+        NNSi_FndFreeFromDefaultHeap(data_ov002_0207fa18.state->pTileData);
+        data_ov002_0207fa18.state->pTileData = 0;
     }
 
-    if (data_ov002_0207fa18->pOverlay != 0) {
+    if (data_ov002_0207fa18.state->bHoldsPanel != 0) {
         Ov002_World_SetField4(0);
         Ov002_HoldPanelScreen(0, 0);
         Ov002_SelectEntry(9);
     }
 
     if (Ov002_HasAssignedPeerId() != 0) {
-        pDispCnt = (vu32 *)0x04000000;
+        pDispCnt = &reg_GX_DISPCNT;
         *pDispCnt = (*pDispCnt & 0xffffe0ff) | 0xf00;
-        pSubDispCnt = (vu32 *)0x04001000;
+        pSubDispCnt = &reg_GXS_DB_DISPCNT;
         *pSubDispCnt = (*pSubDispCnt & 0xffffe0ff) | 0xf00;
     }
 
     MIi_CpuClearFast(0, G2_GetBG3ScrPtr(), 0x800);
     Ov002_SaveOrRestoreLcdSwap(0);
-    data_ov002_0207fa18 = 0;
+    data_ov002_0207fa18.state = 0;
 }

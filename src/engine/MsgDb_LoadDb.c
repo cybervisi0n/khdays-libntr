@@ -6,16 +6,7 @@
 #include "game/engine.h"
 #include "game/archive.h"
 
-typedef struct {
-    int   pBuf0;
-    int   pBuf1;
-    int   nUnk8;
-    short nUnkC;
-    short nRefCount;
-    int   nUnk10;
-} ResEntry;
-
-extern ResEntry *data_0204c238;
+#include "game/msg_db.h"
 extern char gDbDbPath[];
 extern char gDbDbPath_2[];
 

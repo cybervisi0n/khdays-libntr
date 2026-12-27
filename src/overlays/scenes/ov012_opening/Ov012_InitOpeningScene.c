@@ -1,3 +1,96 @@
+#ifdef SDK_BUILD_LINUX
+/* The opening script op/scr.z plays mv/802.mods on the lower screen.
+ * libntr does not implement the DS video decoder. Feed decoded pixels to
+ * the direct-colour background and keep input on the normal frame loop. */
+#include <stdio.h>
+#include "nitro.h"
+#include "game/object_system.h"
+
+#include "opening_linux.h"
+
+extern void Gfx_Reset2DEngines(void);
+extern void SetMasterBrightnessSub(int level);
+extern void SetMasterBrightnessMain(int level);
+extern void MsgQueue_SetMoviePlaying(int playing);
+extern void Session_SetMoviePlaying(int playing);
+extern int Ov012_SetHeapFlag8CheckFlag10(void);
+extern u16 gPadPressed;
+extern unsigned VBlank_GetCount(void);
+
+static void StopOpening(Opening *scene)
+{
+    if (scene->video) {
+        pclose(scene->video);
+        scene->video = NULL;
+    }
+    MsgQueue_SetMoviePlaying(0);
+    Session_SetMoviePlaying(0);
+    SetMasterBrightnessMain(-16);
+    SetMasterBrightnessSub(-16);
+}
+
+static int Clamp5(int sample)
+{
+    return sample < 0 ? 0 : sample > 255 ? 31 : sample >> 3;
+}
+
+static int RunOpening(void)
+{
+    Opening *scene = data_ov012_0205cb20;
+    if (scene->flags & 8) return 0;
+    if (scene->video && !(gPadPressed & PAD_BUTTON_START)) {
+        unsigned now = VBlank_GetCount();
+        if ((int)(now - scene->nextFrame) < 0) return 0;
+        if (fread(scene->planes, sizeof(scene->planes), 1, scene->video) == 1) {
+            /* FFmpeg exposes MobiClip's Y/Cg/Co planes as planar 4:2:0.
+             * Apply the DS blitter's checkerboard bias before RGB555 packing. */
+            for (int y = 0; y < 160; ++y) {
+                for (int x = 0; x < 256; ++x) {
+                    int uv = (y / 2) * 128 + x / 2;
+                    int luma = scene->planes[y * 256 + x] - ((x + y) & 1) * 4;
+                    int cg = scene->planes[256 * 160 + uv] - 128;
+                    int co = scene->planes[256 * 160 + 128 * 80 + uv] - 128;
+                    scene->pixels[y][x] = 0x8000 | GX_RGB(Clamp5(luma + co - cg),
+                        Clamp5(luma + cg), Clamp5(luma - co - cg));
+                }
+            }
+            GX_LoadBG2Scr(scene->pixels, 16 * 256 * 2, sizeof(scene->pixels));
+            scene->nextFrame = now + 4;
+            return 0;
+        }
+    }
+    StopOpening(scene);
+    return Ov012_SetHeapFlag8CheckFlag10();
+}
+
+void *Ov012_InitOpeningScene(int alternateMode)
+{
+    Opening *scene = Obj_GetCurrent()->aux;
+    data_ov012_0205cb20 = scene;
+    scene->flags = alternateMode ? 0 : 0x10;
+    Gfx_Reset2DEngines();
+    GX_SetBankForBG(GX_VRAM_BG_128_A);
+    GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_5, GX_BG0_AS_2D);
+    G2_SetBG2ControlDCBmp(GX_BG_SCRSIZE_DCBMP_256x256, 0, 0);
+    GX_SetVisiblePlane(GX_PLANEMASK_BG2);
+    GX_SetDispSelect(GX_DISP_SELECT_SUB_MAIN);
+    SetMasterBrightnessMain(0);
+    SetMasterBrightnessSub(0);
+    MsgQueue_SetMoviePlaying(1);
+    Session_SetMoviePlaying(1);
+    scene->nextFrame = VBlank_GetCount();
+    scene->video = popen("ffmpeg -nostdin -loglevel fatal -threads 1 -i mv/802.mods "
+                         "-an -pix_fmt yuv420p -f rawvideo pipe:1", "r");
+    return RunOpening;
+}
+
+void Ov012_CloseOpening(void)
+{
+    StopOpening(data_ov012_0205cb20);
+    data_ov012_0205cb20 = NULL;
+    GX_SetDispSelect(GX_DISP_SELECT_MAIN_SUB);
+}
+#else
 /* Initializes the opening scene, clears its script workspace, loads the NFTR font and opening
  * archives, builds 41 sprite resource sets, starts op/scr.z and returns the opening-scene update
  * callback. */
@@ -107,3 +200,4 @@ void *Ov012_InitOpeningScene(int alternateMode) {
     *(int *)(root + 0x8bec) = keys & 8;
     return (void *)Ov012_RunOpeningScene;
 }
+#endif

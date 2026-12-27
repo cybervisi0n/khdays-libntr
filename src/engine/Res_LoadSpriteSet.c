@@ -12,6 +12,54 @@
 #include "nnsys/g2d/load/g2d_NSC_load.h"
 #include "nnsys/g2d/load/g2d_NCL_load.h"
 
+#ifdef SDK_BUILD_LINUX
+#include "game/sprite_set.h"
+#include "nnsys/g2d/g2d_Load.h"
+#include "nnsys/g2d/fmt/g2d_Character_data.h"
+
+extern void *Archive_GetMember(void *archive, int section, int index);
+
+void Res_LoadSpriteSetView(void *dst, void *archive, int screen, int character, int palette)
+{
+    SpriteResSet *set = dst;
+    void *file = Archive_GetMember(archive, 6, screen);
+    set->pScreen = NULL;
+    if (file) NNS_G2dGetUnpackedScreenData(file, (NNSG2dScreenData **)&set->pScreen);
+
+    /* Packed NCGR/NCLR offsets are 32-bit even on the host. Keep the
+     * source blocks untouched and resolve their offsets in the result. */
+    file = Archive_GetMember(archive, 1, character);
+    const NNSG2dBinaryBlockHeader *block = file ?
+        NNS_G2dFindBinaryBlock(file, NNS_G2D_BINBLK_SIG_CHARACTERDATA) : NULL;
+    set->pChar = NULL;
+    if (block) {
+        const WIN_NNSG2dCharacterData *raw = (const void *)(block + 1);
+        set->characters.nCharSize = raw->szByte;
+        set->characters.pCharData = (const u8 *)raw + raw->pRawData;
+        set->pChar = &set->characters;
+    }
+    file = Archive_GetMember(archive, 0, palette);
+    block = file ? NNS_G2dFindBinaryBlock(file, NNS_G2D_BINBLK_SIG_PALETTEDATA) : NULL;
+    set->pPalette = NULL;
+    if (block) {
+        const WIN_NNSG2dPaletteData *raw = (const void *)(block + 1);
+        set->palette.nFormat = raw->fmt;
+        set->palette.dwSize = raw->szByte;
+        set->palette.pData = (const u8 *)raw + raw->pRawData;
+        set->pPalette = &set->palette;
+    }
+}
+/* Fixed-size records in the original scene buffers contain three DS words. */
+void Res_LoadSpriteSet(void *dst, void *archive, int screen, int character, int palette)
+{
+    u32 *words = dst;
+    SpriteResSet view;
+    Res_LoadSpriteSetView(&view, archive, screen, character, palette);
+    words[0] = (u32)view.pScreen;
+    words[1] = view.pChar ? (u32)(view.pChar->pCharData - sizeof(WIN_NNSG2dCharacterData)) : 0;
+    words[2] = view.pPalette ? (u32)((const u8 *)view.pPalette->pData - sizeof(WIN_NNSG2dPaletteData)) : 0;
+}
+#else
 extern void Obj_RelocateSections(int *arc, int a, int b, int c);
 extern int Archive_GetMember(int arc, int type, int idx);
 
@@ -40,3 +88,5 @@ void Res_LoadSpriteSet(void *pArg1, void *pArg2, int param_3, int param_4, int p
         }
     }
 }
+
+#endif

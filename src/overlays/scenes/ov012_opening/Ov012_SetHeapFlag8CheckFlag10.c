@@ -4,7 +4,7 @@
 #include "game/engine.h"
 
 #include "game/scene.h"
-extern int NNSi_FndGetCurrentRootHeap();
+extern char *NNSi_FndGetCurrentRootHeap(void);
 
 int Ov012_SetHeapFlag8CheckFlag10(void) {
     unsigned short *p = (unsigned short *)(NNSi_FndGetCurrentRootHeap() + 2);
