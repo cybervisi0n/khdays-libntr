@@ -23,6 +23,9 @@ typedef void (*DSProtCallback)(void);
 /* DSProt_DetectFlashcart: run the ROM test; TRUE (and the callback) when a flashcart is detected. */
 u32 Ov028_DSProt_DetectFlashcart(void *callback)
 {
+    #ifdef SDK_PORT
+    return FALSE;
+    #endif
     u32 queue[32];
     BOOL taskResult;
     s32 resultSum;
@@ -59,6 +62,12 @@ u32 Ov028_DSProt_DetectFlashcart(void *callback)
 /* DSProt_DetectNotFlashcart: run the ROM test; TRUE (and the callback) when NO flashcart is detected. */
 u32 Ov028_DSProt_DetectNotFlashcart(void *callback)
 {
+    #ifdef SDK_PORT
+    if(callback != NULL) {
+        ((DSProtCallback)callback)();
+    }
+    return TRUE;
+    #endif
     u32 queue[32];
     BOOL taskResult;
     s32 resultSum;
@@ -95,6 +104,9 @@ u32 Ov028_DSProt_DetectNotFlashcart(void *callback)
 /* DSProt_DetectEmulator: run the MAC/owner check; TRUE (and the callback) when an emulator is detected. */
 u32 Ov028_DSProt_DetectEmulator(void *callback)
 {
+    #ifdef SDK_PORT
+    return FALSE;
+    #endif
     u32 queue[32];
     BOOL taskResult;
     s32 resultSum;
@@ -131,6 +143,12 @@ u32 Ov028_DSProt_DetectEmulator(void *callback)
 /* DSProt_DetectNotEmulator: run the MAC/owner check; TRUE (and the callback) when NO emulator is detected. */
 u32 Ov028_DSProt_DetectNotEmulator(void *callback)
 {
+    #ifdef SDK_PORT
+    if(callback != NULL) {
+        ((DSProtCallback)callback)();
+    }
+    return TRUE;
+    #endif
     u32 queue[32];
     BOOL taskResult;
     s32 resultSum;
@@ -167,6 +185,9 @@ u32 Ov028_DSProt_DetectNotEmulator(void *callback)
 /* DSProt_DetectDummy: an empty task list: always FALSE, the callback never runs (a decoy). */
 u32 Ov028_DSProt_DetectDummy(void *callback)
 {
+    #ifdef SDK_PORT
+    return FALSE;
+    #endif
     u32 queue[32];
     BOOL taskResult;
     s32 resultSum;
@@ -203,6 +224,12 @@ u32 Ov028_DSProt_DetectDummy(void *callback)
 /* DSProt_DetectNotDummy: an empty task list: always TRUE, the callback always runs (a decoy). */
 u32 Ov028_DSProt_DetectNotDummy(void *callback)
 {
+    #ifdef SDK_PORT
+    if(callback != NULL) {
+        ((DSProtCallback)callback)();
+    }
+    return TRUE;
+    #endif
     u32 queue[32];
     BOOL taskResult;
     s32 resultSum;
